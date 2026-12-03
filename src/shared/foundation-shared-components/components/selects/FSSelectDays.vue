@@ -24,7 +24,7 @@ export default defineComponent({
   },
   props: {
     modelValue: {
-      type: Number as PropType<Days>,
+      type: [Number, Array] as PropType<Days | Days[]>,
       required: false,
       default: Days.Monday
     },

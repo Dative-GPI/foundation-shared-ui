@@ -68,7 +68,7 @@ import { defineComponent, ref, type PropType } from "vue";
 
 import { useColors } from "@dative-gpi/foundation-shared-components/composables";
 
-import { ColorEnum } from '@dative-gpi/foundation-shared-components/models';
+import { type ColorBase, ColorEnum } from '@dative-gpi/foundation-shared-components/models';
 
 import FSRow from '@dative-gpi/foundation-shared-components/components/FSRow.vue';
 import FSMenu from '@dative-gpi/foundation-shared-components/components/FSMenu.vue';

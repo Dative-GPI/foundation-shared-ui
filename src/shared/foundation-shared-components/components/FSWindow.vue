@@ -124,7 +124,7 @@ export default defineComponent({
     const windowRef = ref<any | null>(null);
     
     const showOverflow = ref(true);
-    const overflowTimeout = ref<NodeJS.Timeout | null>(null);
+    const overflowTimeout = ref<ReturnType<typeof setTimeout> | null>(null);
 
     const style = computed((): StyleValue => ({
       "--fs-window-overflow": showOverflow.value ? "visible" : "hidden",
@@ -132,7 +132,7 @@ export default defineComponent({
       "--fs-window-width"   : sizeToVar(props.width)
     }));
 
-    const value = (component: VNode, index: number): any => {
+    const value = (component: VNode, index: string | number): any => {
       return component?.props?.value ?? index;
     };
 

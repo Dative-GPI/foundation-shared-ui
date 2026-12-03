@@ -3,7 +3,7 @@
     v-if="getting"
     :selectable="$props.selectable"
     :modelValue="$props.modelValue"
-    @update:modelValue="(value) => $emit('update:modelValue', value)"
+    @update:modelValue="$emit('update:modelValue', $event)"
   />
   <FSFolderTileUI
     v-else-if="entity"
@@ -13,10 +13,11 @@
     :imageId="entity.imageId"
     :bottomColor="entity.colors"
     :recursiveFoldersIds="entity.recursiveFoldersIds"
-    :recursiveDashboardsIds="entity.recursiveDashboardsIds"
+    :recursiveDashboardOrganisationsIds="entity.recursiveDashboardOrganisationsIds"
+    :recursiveDashboardShallowsIds="entity.recursiveDashboardShallowsIds"
     :selectable="$props.selectable"
     :modelValue="$props.modelValue"
-    @update:modelValue="(value) => $emit('update:modelValue', value)"
+    @update:modelValue="$emit('update:modelValue', $event)"
     v-bind="$attrs"
   />
 </template>

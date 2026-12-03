@@ -1,4 +1,4 @@
-import { type RouteLocation, useRouter } from "vue-router";
+import { type RouteLocationRaw, useRouter } from "vue-router";
 
 import { useAppHost } from "@dative-gpi/foundation-shared-services/composables";
 
@@ -6,7 +6,7 @@ export const useRouting = () => {
   const { host } = useAppHost();
   const router = useRouter();
 
-  const handleRoutingEvent = (event: MouseEvent, target: string | RouteLocation, handleDefaultBehavior: boolean = false): void => {
+  const handleRoutingEvent = (event: MouseEvent, target: RouteLocationRaw, handleDefaultBehavior: boolean = false): void => {
     // If a redirection is requested, check if it comes from an extension and act accordingly
     if (event.ctrlKey || event.metaKey || event.button === 1) {
       event.preventDefault();
@@ -17,7 +17,7 @@ export const useRouting = () => {
     }
   };
 
-  const openTab = (target: string | RouteLocation): void => {
+  const openTab = (target: RouteLocationRaw): void => {
     // Check if target is a href (string) or a to (RouteLocation), get the absolute url in either case
     const href = typeof target === "string" ? target : router.resolve(target).href;
 

@@ -13,7 +13,7 @@
 <script lang="ts">
 import type { PropType} from "vue";
 
-import type VForm from "vuetify/lib/components/VForm";
+import type { VForm } from "vuetify/components";
 
 import { computed, defineComponent, provide, ref } from "vue";
 
@@ -33,7 +33,7 @@ export default defineComponent({
   },
   emits: ["update:modelValue", "submit"],
   setup(props, { emit }) {
-    const formRef = ref<typeof VForm | null>(null);
+    const formRef = ref<VForm | null>(null);
     const submitted = ref(false);
 
     const validateOn = computed((): "submit" | "input"  => {
@@ -47,24 +47,24 @@ export default defineComponent({
       event.stopImmediatePropagation();
       event.preventDefault();
       submitted.value = true;
-      await formRef.value.validate();
-      emit("update:modelValue", !!(formRef.value.isValid ?? true));
-      emit("submit", !!(formRef.value.isValid ?? true));
+      await formRef.value?.validate();
+      emit("update:modelValue", !!(formRef.value?.isValid ?? true));
+      emit("submit", !!(formRef.value?.isValid ?? true));
     }; 
 
     const validate = async () => {
       submitted.value = true;
-      return await formRef.value.validate();
+      return await formRef.value?.validate();
     };
 
     const reset = () => {
       submitted.value = false;
-      formRef.value.reset();
+      formRef.value?.reset();
     };
 
     const resetValidation = () => {
       submitted.value = false;
-      formRef.value.resetValidation();
+      formRef.value?.resetValidation();
     };
 
     provide("validateOn", validateOn);

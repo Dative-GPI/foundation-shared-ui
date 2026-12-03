@@ -62,9 +62,9 @@ export default defineComponent({
       "--fs-tab-tag-size"               : isMobileSized.value ? "24px" : "28px"
     }));
 
-    const onUpdateTab = (tab: number): void => {
+    const onUpdateTab = (tab: unknown): void => {
       if (props.recordNavigation) {
-        router.replace({ query: { tab: tab.toString() } });
+        router.replace({ query: { tab: String(tab) } });
       }
       emit("update:tab", tab);
     }

@@ -2,7 +2,7 @@
   <v-menu
     :modelValue="$props.modelValue"
     :scrollStrategy="$props.scrollStrategy"
-    :offset="$props.offset"
+    :offset="$props.offset ?? undefined"
     @update:modelValue="$emit('update:modelValue', $event)"
   >
     <template
@@ -29,7 +29,7 @@ export default defineComponent({
       default: false
     },
     scrollStrategy: {
-      type: String,
+      type: String as PropType<"close" | "block" | "none" | "reposition">,
       default: "close"
     },
     offset: {

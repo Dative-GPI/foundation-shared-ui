@@ -64,7 +64,7 @@ export default defineComponent({
       "--fs-breadcrumbs-disabled-color": darks.soft
     }));
 
-    const items = computed((): FSBreadcrumbItem[] => {
+    const displayedItems = computed((): FSBreadcrumbItem[] => {
       if (isExtraSmall.value && props.items.length > 3) {
         const mobileItems: FSBreadcrumbItem[] = [0, -2, -1].map((index) => props.items.at(index)!)
         mobileItems.splice(1, 0, {
@@ -75,6 +75,16 @@ export default defineComponent({
       }
       return props.items;
     });
+
+    // v-breadcrumbs types its optional item fields as `undefined`, not `null`
+    const items = computed(() => displayedItems.value.map((item: FSBreadcrumbItem) => ({
+      title   : item.title ?? "",
+      to      : item.to ?? undefined,
+      href    : item.href ?? undefined,
+      replace : item.replace ?? undefined,
+      exact   : item.exact ?? undefined,
+      disabled: item.disabled ?? undefined
+    })));
 
     return {
       items,

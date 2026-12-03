@@ -14,21 +14,17 @@
       :deviceAlerts="$props.deviceAlerts"
       :alertTo="$props.alertTo"
     />
-    <template
-      v-for="(modelStatus, index) in $props.modelStatuses"
-    >
-      <FSStatus
-        v-if="deviceStatus(modelStatus)"
-        :statusGroup="deviceStatus(modelStatus)"
-        :modelStatus="modelStatus"
-        :key="index"
-      />
-    </template>
+    <FSStatus
+      v-for="status in statuses"
+      :key="status.modelStatus.id"
+      :statusGroup="status.statusGroup"
+      :modelStatus="status.modelStatus"
+    />
   </FSRow>
 </template>
 
 <script lang="ts">
-import { defineComponent, type PropType } from "vue";
+import { computed, defineComponent, type PropType } from "vue";
 
 import type { FSDeviceAlert, FSDeviceConnectivity, FSDeviceStatus, FSDeviceStatusGroup, FSModelStatus } from "@dative-gpi/foundation-shared-components/models";
 import { ConnectivityStatus } from "@dative-gpi/foundation-shared-domain/enums";
@@ -48,12 +44,12 @@ export default defineComponent({
   },
   props: {
     deviceConnectivity: {
-      type: Object as PropType<FSDeviceConnectivity>,
+      type: Object as PropType<FSDeviceConnectivity | null>,
       required: false,
       default: null
     },
     deviceWorstAlert: {
-      type: Object as PropType<FSDeviceAlert>,
+      type: Object as PropType<FSDeviceAlert | null>,
       required: false,
       default: null
     },
@@ -93,9 +89,19 @@ export default defineComponent({
       return null;
     };
 
+    const statuses = computed((): { modelStatus: FSModelStatus, statusGroup: FSDeviceStatusGroup }[] => {
+      return props.modelStatuses.reduce((acc, modelStatus) => {
+        const statusGroup = deviceStatus(modelStatus);
+        if (statusGroup) {
+          acc.push({ modelStatus, statusGroup });
+        }
+        return acc;
+      }, [] as { modelStatus: FSModelStatus, statusGroup: FSDeviceStatusGroup }[]);
+    });
+
     return {
       ConnectivityStatus,
-      deviceStatus
+      statuses
     };
   }
 });

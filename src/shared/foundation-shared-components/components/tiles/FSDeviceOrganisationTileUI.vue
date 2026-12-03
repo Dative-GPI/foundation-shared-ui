@@ -113,7 +113,7 @@ export default defineComponent({
       default: null
     },
     deviceWorstAlert: {
-      type: Object as PropType<FSDeviceAlert>,
+      type: Object as PropType<FSDeviceAlert | null>,
       required: false,
       default: null
     },

@@ -1,8 +1,8 @@
-import { defineAsyncComponent } from "vue";
+import { type Component, defineAsyncComponent } from "vue";
 
 import { MagicFieldType } from "@dative-gpi/foundation-shared-domain/enums";
 
-const FIELDS = {
+const FIELDS: Partial<Record<MagicFieldType, Component>> = {
   [MagicFieldType.NumberField]    : defineAsyncComponent(() => import("@dative-gpi/foundation-shared-components/components/fields/FSNumberField.vue")),
   [MagicFieldType.TextField]      : defineAsyncComponent(() => import("@dative-gpi/foundation-shared-components/components/fields/FSTextField.vue")),
   [MagicFieldType.Switch]         : defineAsyncComponent(() => import("@dative-gpi/foundation-shared-components/components/FSSwitch.vue")),
@@ -14,8 +14,8 @@ const FIELDS = {
 };
 
 export const useMagicFieldProvider = () => {
-  const get = (code: keyof typeof FIELDS) => {
-    return FIELDS[code];
+  const get = (code: MagicFieldType): Component | null => {
+    return FIELDS[code] ?? null;
   };
 
   return {

@@ -3,7 +3,7 @@
 </template>
 
 <script lang="ts">
-import { inject, type PropType, onMounted, type Ref, watch, ref, onUnmounted } from 'vue';
+import { inject, type PropType, onMounted, type Ref, watch, ref, shallowRef, onUnmounted } from 'vue';
 
 import { type Map, type LatLng, type Polygon, type FeatureGroup, polygon } from 'leaflet';
 
@@ -30,7 +30,7 @@ export default {
 
     const { getColors } = useColors();
 
-    const lastPolygon = ref<Polygon | null>(null); 
+    const lastPolygon = shallowRef<Polygon | null>(null); 
 
     if(!map) {
       throw new Error('FSMapTileLayer must be used inside a FSMap component');
@@ -47,9 +47,9 @@ export default {
 
       if(lastPolygon.value) {
         if(featureGroup && featureGroup.value) {
-          featureGroup.value.removeLayer(lastPolygon.value as Polygon);
+          featureGroup.value.removeLayer(lastPolygon.value);
         } else {
-          map.value.removeLayer(lastPolygon.value as Polygon);
+          map.value.removeLayer(lastPolygon.value);
         }
       }
 
