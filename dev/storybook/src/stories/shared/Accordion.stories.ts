@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/vue3';
+import type { Meta, StoryObj } from '@storybook/vue3-vite';
 
 import FSAccordionPanel from "@dative-gpi/foundation-shared-components/components/FSAccordionPanel.vue";
 import FSAccordion from "@dative-gpi/foundation-shared-components/components/FSAccordion.vue";

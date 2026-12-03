@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/vue3';
+import type { Meta, StoryObj } from '@storybook/vue3-vite';
 
 import FSMagicConfigField from "@dative-gpi/foundation-core-components/components/fields/FSMagicConfigField.vue";
 import FSCol from "@dative-gpi/foundation-shared-components/components/FSCol.vue";

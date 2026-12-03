@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/vue3';
+import type { Meta, StoryObj } from '@storybook/vue3-vite';
 import { addSubcomponentsArgTypes, addComponentEmits } from '@/utils/properties';
 
 import FSTimeline from "@dative-gpi/foundation-shared-components/components/timelines/FSTimeline.vue";

@@ -1,4 +1,4 @@
-import type { StoryObj } from '@storybook/vue3';
+import type { StoryObj } from '@storybook/vue3-vite';
 
 import FSButton from "@dative-gpi/foundation-shared-components/components/FSButton.vue";
 import FSText from "@dative-gpi/foundation-shared-components/components/FSText.vue";

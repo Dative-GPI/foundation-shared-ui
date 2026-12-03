@@ -1,5 +1,5 @@
 import { withVuetifyTheme } from "./withVuetifyTheme.decorator";
-import { type Preview, setup } from "@storybook/vue3";
+import { type Preview, setup } from "@storybook/vue3-vite";
 import { mockApp } from "../src/plugins/axiosmock";
 import type { App } from "vue";
 
@@ -7,21 +7,20 @@ import { registerPlugins } from "../src/plugins";
 
 const preview: Preview = {
   parameters: {
-    backgrounds: {
-      default: "light",
-    },
+    backgrounds: {},
     controls: {
       matchers: {
         color: /(background|color)$/i,
         date: /Date$/,
       },
-    },
-    options: {
-      storySort: {
-        order: ["Foundation-UI", "Foundation", "Pages"],
-      }
     }
   },
+
+  initialGlobals: {
+    backgrounds: {
+      value: "light"
+    }
+  }
 };
 
 mockApp();

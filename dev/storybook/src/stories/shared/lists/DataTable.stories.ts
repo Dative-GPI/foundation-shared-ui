@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/vue3';
+import type { Meta, StoryObj } from '@storybook/vue3-vite';
 
 import { VDataTable } from 'vuetify/components';
 import FSStatusesCarousel from '@dative-gpi/foundation-shared-components/components/deviceOrganisations/FSStatusesCarousel.vue';

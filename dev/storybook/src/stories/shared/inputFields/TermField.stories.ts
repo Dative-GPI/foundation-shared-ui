@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/vue3';
+import type { Meta, StoryObj } from '@storybook/vue3-vite';
 import { reactive, computed, ref } from 'vue';
 
 import { useDateFormat, useDateExpression } from '@dative-gpi/foundation-shared-services/composables';

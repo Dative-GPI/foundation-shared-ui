@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/vue3';
+import type { Meta, StoryObj } from '@storybook/vue3-vite';
 
 import FSDashboardShallowTile from "@dative-gpi/foundation-core-components/components/tiles/FSDashboardShallowTile.vue";
 

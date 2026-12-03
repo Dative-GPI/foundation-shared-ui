@@ -1,7 +1,7 @@
 import { ref } from 'vue';
 import { isSameDay } from 'date-fns';
 
-import type { Meta, StoryObj } from '@storybook/vue3';
+import type { Meta, StoryObj } from '@storybook/vue3-vite';
 
 import FSCol from "@dative-gpi/foundation-shared-components/components/FSCol.vue";
 import FSSimpleCalendarHeader from "@dative-gpi/foundation-shared-components/components/calendar/FSSimpleCalendarHeader.vue";

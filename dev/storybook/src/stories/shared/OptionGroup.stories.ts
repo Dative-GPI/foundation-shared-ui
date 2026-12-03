@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/vue3';
+import type { Meta, StoryObj } from '@storybook/vue3-vite';
 
 import FSOptionGroup from "@dative-gpi/foundation-shared-components/components/FSOptionGroup.vue";
 import FSOptionItem from "@dative-gpi/foundation-shared-components/components/FSOptionItem.vue";
