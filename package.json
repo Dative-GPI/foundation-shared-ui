@@ -8,7 +8,7 @@
     "lint": "eslint",
     "fix": "eslint --fix",
     "test": "npm run test -w tests",
-    "type-check": "vue-tsc --build --force"
+    "type-check": "vue-tsc --noEmit -p tsconfig.app.json --composite false && vue-tsc --noEmit -p tsconfig.node.json --composite false"
   },
   "workspaces": [
     "src/admin/foundation-admin-services",
