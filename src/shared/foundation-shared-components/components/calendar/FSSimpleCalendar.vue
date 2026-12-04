@@ -1,7 +1,7 @@
 <template>
   <FSCol>
     <FSRow
-      v-if="$props.showHeader"
+      v-if="props.showHeader"
       :wrap="false"
     >
       <FSCol
@@ -19,7 +19,7 @@
     <FSRow>
       <FSCol
         v-for="date in days"
-        :key="$props.month + $props.year + date.date.toISOString()"
+        :key="props.month + props.year + date.date.toISOString()"
         :style="{
           minWidth: `calc((100% - 8px * 7) / 7)`, 
           maxWidth: `calc((100% - 8px * 7) / 7)`
@@ -137,6 +137,7 @@ export default defineComponent({
     });
 
     return {
+      props,
       dayLabel,
       days
     };

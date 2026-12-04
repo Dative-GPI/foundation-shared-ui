@@ -2,18 +2,18 @@
   <FSTranslateField
     property="title"
     :label="$tr('ui.common.title', 'Title')"
-    :modelValue="$props.title"
+    :modelValue="props.title"
     :maxWidth="null"
-    :translations="$props.translations"
+    :translations="props.translations"
     @update:modelValue="$emit('update:title', $event)"
     @update:translations="$emit('update:translations', $event)"
   />
   <FSTranslateField
-    v-if="$props.showSubtitle"
+    v-if="props.showSubtitle"
     property="subtitle"
     :maxWidth="null"
     :label="$tr('ui.widget.subtitle', 'Subtitle')"
-    :modelValue="$props.subtitle"
+    :modelValue="props.subtitle"
     @update:modelValue="$emit('update:subtitle', $event)"
     @update:translations="$emit('update:translations', $event)"
   />
@@ -49,6 +49,11 @@ export default defineComponent({
       default: true
     }
   },
-  emits: ["update:title", "update:subtitle", "update:translations"]
+  emits: ["update:title", "update:subtitle", "update:translations"],
+  setup(props) {
+    return {
+      props
+    };
+  }
 });
 </script>

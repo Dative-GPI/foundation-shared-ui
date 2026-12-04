@@ -1,10 +1,10 @@
 <template>
   <FSEntityField
     v-bind="$attrs"
-    :filters="$props.filters"
-    :singleSelect="$props.singleEntity"
-    :entityType="entityType"
-    :modelValue="$props.entitiesIds"
+    :filters="props.filters"
+    :singleSelect="props.singleEntity"
+    :entityType="props.entityType"
+    :modelValue="props.entitiesIds"
     @update:entityType="onChangeEntityType"
     @update:modelValue="$emit('update:entitiesIds', $event)"
     @update="$emit('update', { entityType: $event.entityType, entitiesIds: $event.modelValue })"
@@ -67,6 +67,7 @@ export default defineComponent({
     };
 
     return {
+      props,
       EntityType,
       ColorEnum,
       dialog,

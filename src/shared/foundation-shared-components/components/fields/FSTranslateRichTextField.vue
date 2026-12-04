@@ -1,6 +1,6 @@
 <template>
   <FSCol
-    v-if="$props.translationsExpanded"
+    v-if="props.translationsExpanded"
   >
     <FSCol
       gap="16px"
@@ -8,12 +8,12 @@
       <FSRichTextField
         :disabled="true"
         :label="$tr('ui.common.default-value', 'Default value')"
-        :modelValue="$props.modelValue"
+        :modelValue="props.modelValue"
         v-bind="$attrs"
       />
       <FSRichTextField
         v-for="(language, index) in languages"
-        :disabled="$props.disabled"
+        :disabled="props.disabled"
         :key="index"
         :modelValue="getTranslation(language.code)"
         @update:modelValue="setTranslation(language.code, $event)"
@@ -48,7 +48,7 @@
         @click="onCancelTranslations"
       />
       <FSButton
-        v-if="!$props.disabled"
+        v-if="!props.disabled"
         prependIcon="mdi-check"
         color="primary"
         width="100%"
@@ -59,8 +59,8 @@
   </FSCol>
   <FSRichTextField
     v-else
-    :disabled="$props.disabled"
-    :modelValue="$props.modelValue"
+    :disabled="props.disabled"
+    :modelValue="props.modelValue"
     @update:modelValue="$emit('update:modelValue', $event)"
     v-bind="$attrs"
   >
@@ -79,22 +79,22 @@
 </template>
 
 <script lang="ts">
-import { defineComponent, type PropType, ref, watch } from 'vue';
+import { defineComponent, type PropType, ref, watch } from "vue";
 
 import { useAppLanguages } from "@dative-gpi/foundation-shared-services/composables";
 
-import { emptyLexicalState } from '../../utils';
+import { emptyLexicalState } from "../../utils";
 
-import FSButtonCancelLabel from '../buttons/FSButtonCancelLabel.vue';
-import FSRichTextField from './FSRichTextField.vue';
-import FSButton from '../FSButton.vue';
-import FSIcon from '../FSIcon.vue';
-import FSSpan from '../FSSpan.vue';
-import FSCol from '../FSCol.vue';
-import FSRow from '../FSRow.vue';
+import FSButtonCancelLabel from "../buttons/FSButtonCancelLabel.vue";
+import FSRichTextField from "./FSRichTextField.vue";
+import FSButton from "../FSButton.vue";
+import FSIcon from "../FSIcon.vue";
+import FSSpan from "../FSSpan.vue";
+import FSCol from "../FSCol.vue";
+import FSRow from "../FSRow.vue";
 
 export default defineComponent({
-  name: 'FSTranslateRichTextField',
+  name: "FSTranslateRichTextField",
   components: {
     FSButtonCancelLabel,
     FSRichTextField,
@@ -132,7 +132,7 @@ export default defineComponent({
       default: "label"
     }
   },
-  emits: ['update:translationsExpanded', 'update:modelValue', 'update:translations'],
+  emits: ["update:translationsExpanded", "update:modelValue", "update:translations"],
   setup(props, { emit }) {
     const { languages } = useAppLanguages();
 
@@ -176,16 +176,16 @@ export default defineComponent({
       if (!props.disabled) {
         emit("update:translations", innerTranslations.value);
       }
-      emit('update:translationsExpanded', false);
+      emit("update:translationsExpanded", false);
     };
 
     const onCancelTranslations  = (): void => {
-      emit('update:translationsExpanded', false);
+      emit("update:translationsExpanded", false);
     };
 
     watch(() => props.translations, (newTranslations) => {
       innerTranslations.value = newTranslations.map((translation) => {
-        if(translation[props.property] == null || typeof translation[props.property] === 'string'){
+        if(translation[props.property] == null || typeof translation[props.property] === "string"){
           return translation;
         }
         return {
@@ -196,6 +196,7 @@ export default defineComponent({
     }, { immediate: true, deep: true });
 
     return {
+      props,
       languages,
       onCancelTranslations,
       onSubmitTranslations,

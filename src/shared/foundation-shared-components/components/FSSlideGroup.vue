@@ -2,7 +2,7 @@
   <v-slide-group
     class="fs-slide-group"
     ref="slideGroupRef"
-    :showArrows="$props.showArrows"
+    :showArrows="props.showArrows"
     :id="elementId"
     :style="style"
     v-bind="$attrs"
@@ -173,6 +173,7 @@ export default defineComponent({
     });
 
     return {
+      props,
       slideGroupRef,
       nextClasses,
       ColorEnum,

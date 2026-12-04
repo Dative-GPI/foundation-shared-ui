@@ -68,7 +68,7 @@ const BASE = ["now"];
 const WIDGET = ["from", "to"];
 const ALERT = ["alert", "alertstart", "alertend"];
 
-const fromExpression = (expression: string, variant: 'default' | 'before-after'): boolean => {
+const fromExpression = (expression: string, variant: "default" | "before-after"): boolean => {
   if (
     /^\d{2}\/\d{2}\/\d{4} \d{2}:\d{2}(:\d{2})?$/g.test(expression) ||
     /^\d{4}-\d{2}-\d{2}[ |T]\d{2}:\d{2}(:\d{2})?$/g.test(expression)

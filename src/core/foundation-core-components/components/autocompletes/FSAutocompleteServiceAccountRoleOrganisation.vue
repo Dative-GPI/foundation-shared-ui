@@ -1,12 +1,12 @@
 <template>
   <FSAutocompleteField
-    :label="$props.label ?? $tr('ui.common.service-account-role', 'Service account role')"
-    :toggleSet="!$props.toggleSetDisabled && toggleSet"
+    :label="props.label ?? $tr('ui.common.service-account-role', 'Service account role')"
+    :toggleSet="!props.toggleSetDisabled && toggleSet"
     :items="serviceAccountRoleOrganisations"
-    :multiple="$props.multiple"
+    :multiple="props.multiple"
     :placeholder="placeholder"
     :loading="loading"
-    :modelValue="$props.modelValue"
+    :modelValue="props.modelValue"
     @update:modelValue="onUpdate"
     v-bind="$attrs"
   >
@@ -94,6 +94,7 @@ export default defineComponent({
     );
 
     return {
+      props,
       serviceAccountRoleOrganisations,
       placeholder,
       toggleSet,

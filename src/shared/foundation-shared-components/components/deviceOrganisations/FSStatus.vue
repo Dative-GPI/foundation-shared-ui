@@ -5,22 +5,22 @@
     location="bottom center"
   >
     <template
-      #activator="{ props }"
+      #activator="{ props: activatorProps }"
     >
       <FSColorIcon
         class="fs-stopclick"
-        :size="$props.size"
+        :size="props.size"
         :color="color"
-        :padding="$props.padding"
+        :padding="props.padding"
         @click.prevent.stop
-        v-bind="props"
+        v-bind="activatorProps"
       >
         {{ icon }}
       </FSColorIcon>
     </template>
     <FSStatusCard
-      :modelStatus="$props.modelStatus"
-      :statusGroup="$props.statusGroup"
+      :modelStatus="props.modelStatus"
+      :statusGroup="props.statusGroup"
       @close="menu = false"
     />
   </FSMenu>
@@ -34,7 +34,7 @@ import { ColorEnum, type FSDeviceStatusGroup, type FSModelStatus } from "@dative
 
 import FSStatusCard from "./FSStatusCard.vue";
 import FSColorIcon from "../FSColorIcon.vue";
-import FSMenu from '../FSMenu.vue';
+import FSMenu from "../FSMenu.vue";
 
 export default defineComponent({
   name: "FSStatus",
@@ -73,6 +73,7 @@ export default defineComponent({
     });
 
     return {
+      props,
       menu,
       icon,
       color

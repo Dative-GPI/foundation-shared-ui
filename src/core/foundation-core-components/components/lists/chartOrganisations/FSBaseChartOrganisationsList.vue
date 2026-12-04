@@ -2,13 +2,13 @@
   <FSDataTable
     defaultMode="iterator"
     :items="chartOrganisations"
-    :itemTo="$props.itemTo"
+    :itemTo="props.itemTo"
     :loading="fetchingChartOrganisations"
     :headersOptions="headersOptions"
-    :tableCode="$props.tableCode"
-    :modelValue="$props.modelValue"
-    :singleSelect="$props.singleSelect"
-    :selectable="$props.selectable"
+    :tableCode="props.tableCode"
+    :modelValue="props.modelValue"
+    :singleSelect="props.singleSelect"
+    :selectable="props.selectable"
     @update:modelValue="$emit('update:modelValue', $event)"
     v-bind="$attrs"
   >
@@ -84,8 +84,8 @@
       <FSChartTileUI
         :key="index"
         :label="item.label"
-        :singleSelect="$props.singleSelect"
-        :selectable="$props.selectable"
+        :singleSelect="props.singleSelect"
+        :selectable="props.selectable"
         :categoryLabel="item.chartCategoryLabel"
         :icon="item.icon"
         :imageId="item.imageId"
@@ -93,7 +93,7 @@
         :scope="item.scope"
         :modelValue="isSelected(item.id)"
         @update:modelValue="toggleSelect(item)"
-        :to="$props.itemTo && $props.itemTo(item)"
+        :to="props.itemTo && props.itemTo(item)"
       />
     </template>
   </FSDataTable>
@@ -181,17 +181,17 @@ export default defineComponent({
           value: m.id,
           text: m.label
         })).concat({
-          value: '',
-          text: '--'
+          value: "",
+          text: "--"
         }),
-        methodFilter: (value: string, items: ModelInfos[]) => (items.length == 0 && value == '') || (items.length  > 0 && items.some(ml => ml.id == value))
+        methodFilter: (value: string, items: ModelInfos[]) => (items.length === 0 && value === "") || (items.length  > 0 && items.some(ml => ml.id === value))
       },
       chartType: {
         fixedFilters: getEnumEntries(ChartType).map(e => ({
           value: e.value,
           text: chartTypeLabel(e.value)
         })),
-        methodFilter: (value: ChartType, item: ChartType) => value == item
+        methodFilter: (value: ChartType, item: ChartType) => value === item
       }
     }));
 
@@ -211,6 +211,7 @@ export default defineComponent({
     }, { immediate: true });
 
     return {
+      props,
       fetchingChartOrganisations,
       chartOrganisations,
       headersOptions,

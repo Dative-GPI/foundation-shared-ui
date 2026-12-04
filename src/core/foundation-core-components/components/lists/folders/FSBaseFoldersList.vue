@@ -2,10 +2,10 @@
   <FSDataTable
     defaultMode="iterator"
     :items="folders"
-    :itemTo="$props.itemTo"
+    :itemTo="props.itemTo"
     :loading="fetchingFolders"
-    :tableCode="$props.tableCode"
-    :modelValue="$props.modelValue"
+    :tableCode="props.tableCode"
+    :modelValue="props.modelValue"
     @update:modelValue="$emit('update:modelValue', $event)"
     v-bind="$attrs"
   >
@@ -45,7 +45,7 @@
         v-bind="item"
         :modelValue="isSelected(item.id)"
         @update:modelValue="toggleSelect(item)"
-        :to="$props.itemTo && $props.itemTo(item)"
+        :to="props.itemTo && props.itemTo(item)"
       />
     </template>
   </FSDataTable>
@@ -114,6 +114,7 @@ export default defineComponent({
     }, { immediate: true });
 
     return {
+      props,
       fetchingFolders,
       folders,
       onSelect,

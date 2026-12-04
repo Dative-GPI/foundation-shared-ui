@@ -1,7 +1,7 @@
 <template>
   <component
-    v-if="!$props.useOnlyAllowedValues"
-    :is="get(type)"
+    v-if="!props.useOnlyAllowedValues"
+    :is="get(props.type)"
     :modelValue="valueToInput"
     @update:modelValue="inputToValue"
     v-bind="{ ...$attrs, ...bindedProps }"
@@ -10,12 +10,12 @@
     v-else
     itemValue="value"
     :items="items"
-    :modelValue="$props.modelValue"
+    :modelValue="props.modelValue"
     @update:modelValue="$emit('update:modelValue', $event)"
     v-bind="$attrs"
   >
     <template
-      v-if="$props.type === MagicFieldType.IconField"
+      v-if="props.type === MagicFieldType.IconField"
       #selection="{ item }"
     >
       <FSRow
@@ -35,7 +35,7 @@
       </FSRow>
     </template>
     <template
-      v-if="$props.type === MagicFieldType.IconField"
+      v-if="props.type === MagicFieldType.IconField"
       #item-label="{ item }"
     >
       <FSRow
@@ -202,6 +202,7 @@ export default defineComponent({
     });
 
     return {
+      props,
       MagicFieldType,
       valueToInput,
       bindedProps,

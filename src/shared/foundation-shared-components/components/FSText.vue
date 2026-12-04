@@ -6,7 +6,7 @@
   >
     <span>
       <slot>
-        {{ $props.label }}
+        {{ props.label }}
       </slot>
     </span>
   </div>
@@ -89,6 +89,7 @@ export default defineComponent({
     });
 
     return {
+      props,
       classes,
       style
     };

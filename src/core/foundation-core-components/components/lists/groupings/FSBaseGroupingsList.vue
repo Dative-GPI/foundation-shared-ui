@@ -2,11 +2,11 @@
   <FSDataTable
     defaultMode="iterator"
     :loading="fetchingGroupings"
-    :singleSelect="$props.singleSelect"
-    :selectable="$props.selectable"
+    :singleSelect="props.singleSelect"
+    :selectable="props.selectable"
     :items="groupings"
-    :itemTo="$props.itemTo"
-    :modelValue="$props.modelValue"
+    :itemTo="props.itemTo"
+    :modelValue="props.modelValue"
     @update:modelValue="$emit('update:modelValue', $event)"
     v-bind="$attrs"
   >
@@ -30,15 +30,15 @@
       #item.tile="{ item, toggleSelect }"
     >
       <FSGroupingTileUI
-        :selectable="$props.selectable"
+        :selectable="props.selectable"
         :modelValue="isSelected(item.id)"
-        :singleSelect="$props.singleSelect"
+        :singleSelect="props.singleSelect"
         :subgroupingCount="item.subgroupingCount"
         :iconColor="item.color"
         :label="item.label"
         :icon="item.icon"
         :code="item.code"
-        :to="$props.itemTo && $props.itemTo(item)"
+        :to="props.itemTo && props.itemTo(item)"
         @update:modelValue="toggleSelect(item)"
       />
     </template>
@@ -108,6 +108,7 @@ export default defineComponent({
     }, { immediate: true });
 
     return {
+      props,
       fetchingGroupings,
       groupings,
       isSelected

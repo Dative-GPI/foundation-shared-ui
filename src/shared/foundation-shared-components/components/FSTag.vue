@@ -2,28 +2,28 @@
   <FSRow
     align="center-center"
     class="fs-tag"
-    :height="$props.height"
-    :width="$props.width"
+    :height="props.height"
+    :width="props.width"
     :style="style"
     :wrap="false"
     v-bind="$attrs"
   >
     <slot
-      v-bind="{ color: $props.color, colors }"
+      v-bind="{ color: props.color, colors }"
     >
       <FSSpan
-        v-if="$props.label"
+        v-if="props.label"
         class="fs-tag-label"
       >
-        {{ $props.label }}
+        {{ props.label }}
       </FSSpan>
     </slot>
     <slot
       name="button"
-      v-bind="{ color: $props.color, colors }"
+      v-bind="{ color: props.color, colors }"
     >
       <v-btn
-        v-if="$props.showRemove"
+        v-if="props.showRemove"
         class="fs-tag-button"
         :ripple="false"
         @click="$emit('remove')"
@@ -115,6 +115,7 @@ export default defineComponent({
     });
 
     return {
+      props,
       colors,
       style
     };

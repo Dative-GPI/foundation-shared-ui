@@ -61,7 +61,7 @@
           :multiple="false"
           :showAdjacentMonths="true"
           :allowedDates="allowedDates"
-          :modelValue="[epochToPicker($props.modelValue)]"
+          :modelValue="[epochToPicker(props.modelValue)]"
           @update:modelValue="onClickDate"
           @update:month="null"
           @update:year="null"
@@ -220,6 +220,7 @@ export default defineComponent({
     });
 
     return {
+      props,
       ColorEnum,
       languageCode,
       style,

@@ -1,17 +1,17 @@
 <template>
   <FSEntityFieldUI
-    :description="$props.description"
-    :hideHeader="$props.hideHeader"
-    :required="$props.required"
-    :disabled="$props.disabled"
-    :label="$props.label"
-    :messages="$props.messages"
-    :entityType="$props.entityType"
-    :allowedEntityTypes="$props.allowedEntityTypes || []"
-    :itemsCount="($props.modelValue || []).length"
+    :description="props.description"
+    :hideHeader="props.hideHeader"
+    :required="props.required"
+    :disabled="props.disabled"
+    :label="props.label"
+    :messages="props.messages"
+    :entityType="props.entityType"
+    :allowedEntityTypes="props.allowedEntityTypes || []"
+    :itemsCount="(props.modelValue || []).length"
     @update:entityType="onEntityTypeChanged"
-    :showEntities="$props.showEntities"
-    :showCount="$props.showCount"
+    :showEntities="props.showEntities"
+    :showCount="props.showCount"
     @click:select="dialog = true"
     v-bind="$attrs"
   >
@@ -19,7 +19,7 @@
       #items
     >
       <FSSimpleEntitiesList
-        :entity-type="$props.entityType"
+        :entity-type="props.entityType"
         :filters="simpleListFilters"
         :showEdit="false"
         @click:remove="onRemove"
@@ -27,11 +27,11 @@
     </template>
   </FSEntityFieldUI>
   <FSDialogSelectEntities
-    :singleSelect="$props.singleSelect"
-    :entity-type="$props.entityType"
-    :filters="$props.filters"
+    :singleSelect="props.singleSelect"
+    :entity-type="props.entityType"
+    :filters="props.filters"
     v-model="dialog"
-    :selecteds="$props.modelValue || []"
+    :selecteds="props.modelValue || []"
     @update:selecteds="onModelValueChanged"
   />
 </template>
@@ -184,8 +184,8 @@ export default defineComponent({
     }
 
     const onEntityTypeChanged = (entityType: EntityType) => {
-      emit('update:entityType', entityType); 
-      emit('update:modelValue', []);
+      emit("update:entityType", entityType); 
+      emit("update:modelValue", []);
       emit("update", {
         entityType,
         modelValue: []
@@ -193,7 +193,7 @@ export default defineComponent({
     }
 
     const onModelValueChanged = (modelValue: string[]) => {
-      emit('update:modelValue', modelValue);
+      emit("update:modelValue", modelValue);
       emit("update", {
         entityType: props.entityType,
         modelValue
@@ -201,6 +201,7 @@ export default defineComponent({
     }
 
     return {
+      props,
       dialog,
       simpleListFilters,
       onRemove,

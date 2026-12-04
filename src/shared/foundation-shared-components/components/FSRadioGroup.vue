@@ -1,14 +1,14 @@
 <template>
   <FSCol
     width="hug"
-    :gap="$props.gap"
+    :gap="props.gap"
   >
     <FSRadio
-      v-for="(item, index) in $props.values"
+      v-for="(item, index) in props.values"
       :selected="isSelected(item.value)"
       :description="item.description"
-      :disabled="$props.disabled"
-      :color="$props.color"
+      :disabled="props.disabled"
+      :color="props.color"
       :label="item.label"
       :item="item.item"
       :key="index"
@@ -72,16 +72,17 @@ export default defineComponent({
   emits: ["update:modelValue"],
   setup(props, { emit }) {
     const isSelected = (item: string | boolean | number): boolean => {
-      return item == props.modelValue;
+      return item === props.modelValue;
     };
 
     const onToggle = (item: string | boolean | number): void => {
-      if (item != props.modelValue) {
+      if (item !== props.modelValue) {
         emit("update:modelValue", item);
       }
     };
 
     return {
+      props,
       isSelected,
       onToggle
     };

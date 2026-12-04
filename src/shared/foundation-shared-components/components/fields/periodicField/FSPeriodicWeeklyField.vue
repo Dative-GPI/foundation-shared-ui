@@ -1,7 +1,7 @@
 <template>
   <FSRadioGroup
     :values="availableConfigurations"
-    :disabled="$props.disabled"
+    :disabled="props.disabled"
     v-model="selectedConfiguration"
   >
     <template
@@ -19,7 +19,7 @@
         <FSSelectDays
           width="200px"
           :placeholder="$tr('ui.common.selected-days', '{0} selected day(s)', days.length)"
-          :disabled="$props.disabled"
+          :disabled="props.disabled"
           :multiple="true"
           :useAllDays="false"
           :hideHeader="true"
@@ -32,7 +32,7 @@
           {{ $tr("ui.common.at", "at") }}
         </FSSpan>
         <FSClock
-          :disabled="$props.disabled"
+          :disabled="props.disabled"
           :color="ColorEnum.Light"
           :hideHeader="true"
           :slider="false"
@@ -106,17 +106,18 @@ export default defineComponent({
       const hours = Math.floor(time.value / (60 * 60 * 1000));
       const minutes = Math.floor(time.value / (60 * 1000) % 60);
       const daysCron = value.map((day) => day + 1).join(",");
-      emit("update:modelValue", [`${minutes}`, `${hours}`, `*`, `*`, `${daysCron}`]);
+      emit("update:modelValue", [`${minutes}`, `${hours}`, "*", "*", `${daysCron}`]);
     };
 
     const onUpdateHours = (value: number): void => {
       const hours = Math.floor(value / (60 * 60 * 1000));
       const minutes = Math.floor(value / (60 * 1000) % 60);
       const daysCron = days.value.map((day) => day + 1).join(",");
-      emit("update:modelValue", [`${minutes}`, `${hours}`, `*`, `*`, `${daysCron}`]);
+      emit("update:modelValue", [`${minutes}`, `${hours}`, "*", "*", `${daysCron}`]);
     };
 
     return {
+      props,
       availableConfigurations,
       selectedConfiguration,
       ColorEnum,

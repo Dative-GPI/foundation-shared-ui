@@ -1,10 +1,10 @@
 <template>
   <FSBaseField
-    :description="$props.description"
-    :hideHeader="$props.hideHeader"
-    :required="$props.required"
-    :disabled="$props.disabled"
-    :label="$props.label"
+    :description="props.description"
+    :hideHeader="props.hideHeader"
+    :required="props.required"
+    :disabled="props.disabled"
+    :label="props.label"
     :messages="messages"
   >
     <FSForm
@@ -15,9 +15,9 @@
       >
         <FSSelectDateSetting
           minWidth="180px"
-          :lastPeriod="$props.lastPeriod"
-          :disabled="$props.disabled"
-          :variant="$props.variant"
+          :lastPeriod="props.lastPeriod"
+          :disabled="props.disabled"
+          :variant="props.variant"
           :hideHeader="true"
           :modelValue="innerDateSetting"
           @update:modelValue="innerDateSettingChange"
@@ -26,7 +26,7 @@
           minWidth="60px"
           v-if="pastSettings.includes(innerDateSetting)"
           :rules="[NumberRules.required(), NumberRules.min(0)]"
-          :disabled="$props.disabled"
+          :disabled="props.disabled"
           :hideHeader="true"
           :clearable="false"
           :modelValue="innerDateValue"
@@ -43,8 +43,8 @@
               mdi-clock-start
             </FSIcon>
             <FSTextField
-              :rules="[TextRules.required(), DateRules.validateExpression($props.variant)]"
-              :disabled="$props.disabled"
+              :rules="[TextRules.required(), DateRules.validateExpression(props.variant)]"
+              :disabled="props.disabled"
               :hideHeader="true"
               :clearable="false"
               :modelValue="innerStartDate"
@@ -59,8 +59,8 @@
               mdi-clock-end
             </FSIcon>
             <FSTextField
-              :rules="[TextRules.required(), DateRules.validateExpression($props.variant)]"
-              :disabled="$props.disabled"
+              :rules="[TextRules.required(), DateRules.validateExpression(props.variant)]"
+              :disabled="props.disabled"
               :hideHeader="true"
               :clearable="false"
               :modelValue="innerEndDate"
@@ -73,7 +73,7 @@
         >
           <FSDateTimeRangeField
             :width="['350px', '310px']"
-            :disabled="$props.disabled"
+            :disabled="props.disabled"
             :hideHeader="true"
             :clearable="false"
             :modelValue="actualValue"
@@ -100,7 +100,7 @@ import { useRules } from "@dative-gpi/foundation-shared-components/composables";
 import { DateSetting } from "@dative-gpi/foundation-shared-domain/enums";
 
 import FSSelectDateSetting from "../selects/FSSelectDateSetting.vue";
-import FSDateTimeRangeDialog from './FSDateTimeRangeDialog.vue';
+import FSDateTimeRangeDialog from "./FSDateTimeRangeDialog.vue";
 import FSDateTimeRangeField from "./FSDateTimeRangeField.vue";
 import FSNumberField from "./FSNumberField.vue";
 import FSBaseField from "./FSBaseField.vue";
@@ -285,35 +285,35 @@ export default defineComponent({
           innerEndDate.value = "now";
           break;
         case DateSetting.LastDay:
-          innerStartDate.value = `now - 1d/d`;
+          innerStartDate.value = "now - 1d/d";
           innerEndDate.value = "now/d";
           break;
         case DateSetting.LastWeek:
-          innerStartDate.value = `now - 1w/w`;
+          innerStartDate.value = "now - 1w/w";
           innerEndDate.value = "now/w";
           break;
         case DateSetting.LastMonth:
-          innerStartDate.value = `now - 1M/M`;
+          innerStartDate.value = "now - 1M/M";
           innerEndDate.value = "now/M";
           break;
         case DateSetting.LastYear:
-          innerStartDate.value = `now - 1y/y`;
+          innerStartDate.value = "now - 1y/y";
           innerEndDate.value = "now/y";
           break;
         case DateSetting.SinceLastDay:
-          innerStartDate.value = `now - 1d/d`;
+          innerStartDate.value = "now - 1d/d";
           innerEndDate.value = "now";
           break;
         case DateSetting.SinceLastWeek:
-          innerStartDate.value = `now - 1w/w`;
+          innerStartDate.value = "now - 1w/w";
           innerEndDate.value = "now";
           break;
         case DateSetting.SinceLastMonth:
-          innerStartDate.value = `now - 1M/M`;
+          innerStartDate.value = "now - 1M/M";
           innerEndDate.value = "now";
           break;
         case DateSetting.SinceLastYear:
-          innerStartDate.value = `now - 1y/y`;
+          innerStartDate.value = "now - 1y/y";
           innerEndDate.value = "now";
           break;
         case DateSetting.LastPeriod:
@@ -471,19 +471,19 @@ export default defineComponent({
           if (match != null) {
             innerDateValue.value = parseInt(match[1]);
             switch (match[2]) {
-              case 'm': {
+              case "m": {
                 innerDateSetting.value = DateSetting.MinutesBefore;
                 return;
               }
-              case 'h': {
+              case "h": {
                 innerDateSetting.value = DateSetting.HoursBefore;
                 return;
               }
-              case 'd': {
+              case "d": {
                 innerDateSetting.value = DateSetting.DaysBefore;
                 return;
               }
-              case 'w': {
+              case "w": {
                 innerDateSetting.value = DateSetting.WeeksBefore;
                 return;
               }
@@ -505,19 +505,19 @@ export default defineComponent({
           if (startMatch != null && endMatch != null && startMatch[1] === endMatch[1] && startMatch[2] === endMatch[2]) {
             innerDateValue.value = parseInt(startMatch[1]);
             switch(startMatch[2]) {
-              case 'm': {
+              case "m": {
                 innerDateSetting.value = DateSetting.MinutesBeforeAfter;
                 return;
               }
-              case 'h': {
+              case "h": {
                 innerDateSetting.value = DateSetting.HoursBeforeAfter;
                 return;
               }
-              case 'd': {
+              case "d": {
                 innerDateSetting.value = DateSetting.DaysBeforeAfter;
                 return;
               }
-              case 'w': {
+              case "w": {
                 innerDateSetting.value = DateSetting.WeeksBeforeAfter;
                 return;
               }
@@ -561,19 +561,19 @@ export default defineComponent({
         if (match != null) {
           innerDateValue.value = 1;
           switch (match[1]) {
-            case 'd': {
+            case "d": {
               innerDateSetting.value = DateSetting.SinceLastDay;
               return;
             }
-            case 'w': {
+            case "w": {
               innerDateSetting.value = DateSetting.SinceLastWeek;
               return;
             }
-            case 'M': {
+            case "M": {
               innerDateSetting.value = DateSetting.SinceLastMonth;
               return;
             }
-            case 'y': {
+            case "y": {
               innerDateSetting.value = DateSetting.SinceLastYear;
               return;
             }
@@ -587,23 +587,23 @@ export default defineComponent({
         if (match != null) {
           innerDateValue.value = parseInt(match[1]);
           switch (match[2]) {
-            case 'h': {
+            case "h": {
               innerDateSetting.value = DateSetting.PastHours;
               return;
             }
-            case 'd': {
+            case "d": {
               innerDateSetting.value = DateSetting.PastDays;
               return;
             }
-            case 'w': {
+            case "w": {
               innerDateSetting.value = DateSetting.PastWeeks;
               return;
             }
-            case 'M': {
+            case "M": {
               innerDateSetting.value = DateSetting.PastMonths;
               return;
             }
-            case 'y': {
+            case "y": {
               innerDateSetting.value = DateSetting.PastYears;
               return;
             }
@@ -619,23 +619,23 @@ export default defineComponent({
         if (match != null) {
           innerDateValue.value = 1;
           switch (match[1]) {
-            case 'h': {
+            case "h": {
               innerDateSetting.value = DateSetting.CurrentHour;
               return;
             }
-            case 'd': {
+            case "d": {
               innerDateSetting.value = DateSetting.CurrentDay;
               return;
             }
-            case 'w': {
+            case "w": {
               innerDateSetting.value = DateSetting.CurrentWeek;
               return;
             }
-            case 'M': {
+            case "M": {
               innerDateSetting.value = DateSetting.CurrentMonth;
               return;
             }
-            case 'y': {
+            case "y": {
               innerDateSetting.value = DateSetting.CurrentYear;
               return;
             }
@@ -670,6 +670,7 @@ export default defineComponent({
     });
 
     return {
+      props,
       dateTimeRangeDialog,
       innerDateSetting,
       innerDateValue,

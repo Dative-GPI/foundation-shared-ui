@@ -1,8 +1,8 @@
 <template>
   <FSCard
     class="fs-image-card"
-    :height="height"
-    :width="width"
+    :height="props.height"
+    :width="props.width"
     :style="style"
     v-bind="$attrs"
   >
@@ -18,7 +18,7 @@
         <FSSpan
           font="text-overline"
         >
-          {{ $props.label }}
+          {{ props.label }}
         </FSSpan>
       </FSRow>
     </FSRow>
@@ -51,12 +51,12 @@ export default defineComponent({
     height: {
       type: [Array, String, Number] as PropType<string[] | number[] | string | number | null>,
       required: false,
-      default: '110px'
+      default: "110px"
     },
     width: {
       type: [Array, String, Number] as PropType<string[] | number[] | string | number | null>,
       required: false,
-      default: '200px'
+      default: "200px"
     }
   },
   setup(props) {
@@ -65,6 +65,7 @@ export default defineComponent({
     }));
 
     return {
+      props,
       style
     };
   }

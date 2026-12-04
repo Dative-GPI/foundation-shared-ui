@@ -41,7 +41,7 @@
       />
     </FSRow>
     <template 
-      v-if="$props.selectable"
+      v-if="props.selectable"
       #top-right
     >
       <FSCard
@@ -49,9 +49,9 @@
         :border="false"
       >
         <FSCheckbox
-          :modelValue="$props.modelValue"
+          :modelValue="props.modelValue"
           :disabled="true"
-          @update:modelValue="() => $emit('update:modelValue', !$props.modelValue)"
+          @update:modelValue="() => $emit('update:modelValue', !props.modelValue)"
         />
       </FSCard>
     </template>
@@ -92,7 +92,7 @@ export default defineComponent({
     }
   },
   emits: ["update:modelValue"],
-  setup() {
+  setup(props) {
     const { isMobileSized } = useBreakpoints();
     const { getColors } = useColors();
 
@@ -119,6 +119,7 @@ export default defineComponent({
     });
 
     return {
+      props,
       heights,
       widths,
       style

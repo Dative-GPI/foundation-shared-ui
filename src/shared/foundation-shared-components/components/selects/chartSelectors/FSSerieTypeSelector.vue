@@ -1,8 +1,8 @@
 <template>
   <FSAutocompleteField
-    :label="label ?? $tr('autocomplete.serie-type.label','Serie type')"
+    :label="props.label ?? $tr('autocomplete.serie-type.label','Serie type')"
     :items="serieTypeItems"
-    :modelValue="modelValue"
+    :modelValue="props.modelValue"
     @update:modelValue="$emit('update:modelValue', $event)"
     v-bind="$attrs"
   />
@@ -34,11 +34,11 @@ export default defineComponent({
       required: false
     }
   },
-  emits: ['update:modelValue'],
-  setup() {
+  emits: ["update:modelValue"],
+  setup(props) {
     
     const serieTypeItems = computed(()=>{
-      return getEnumEntries(SerieType).filter(f=>f.value != SerieType.None).map((f)=>{
+      return getEnumEntries(SerieType).filter(f=>f.value !== SerieType.None).map((f)=>{
         return {
           id: f.value,
           label: serieTypeLabel(f.value)
@@ -47,6 +47,7 @@ export default defineComponent({
     });
 
     return {
+      props,
       serieTypeItems
     }
   }

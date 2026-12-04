@@ -1,8 +1,8 @@
 <template>
   <v-menu
-    :modelValue="$props.modelValue"
-    :scrollStrategy="$props.scrollStrategy"
-    :offset="$props.offset ?? undefined"
+    :modelValue="props.modelValue"
+    :scrollStrategy="props.scrollStrategy"
+    :offset="props.offset ?? undefined"
     @update:modelValue="$emit('update:modelValue', $event)"
   >
     <template
@@ -38,9 +38,10 @@ export default defineComponent({
     },
   },
   emits: ["update:modelValue"],
-  setup() {
+  setup(props) {
 
     return {
+      props,
     };
   }
 });

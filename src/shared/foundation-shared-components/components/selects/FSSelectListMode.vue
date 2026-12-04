@@ -2,7 +2,7 @@
   <FSSelectField
     :clearable="false"
     :items="items"
-    :modelValue="$props.modelValue"
+    :modelValue="props.modelValue"
     @update:modelValue="$emit('update:modelValue', $event)"
     v-bind="$attrs"
   >
@@ -35,7 +35,7 @@ export default defineComponent({
     },
   },
   emits: ["update:modelValue"],
-  setup() {
+  setup(props) {
     const { $tr } = useTranslationsProvider();
   
     const items = [
@@ -44,6 +44,7 @@ export default defineComponent({
     ];
   
     return {
+      props,
       items
     };
   }

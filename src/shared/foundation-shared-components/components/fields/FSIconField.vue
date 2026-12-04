@@ -1,17 +1,17 @@
 <template>
   <FSCol
-    :maxWidth="$props.maxWidth"
+    :maxWidth="props.maxWidth"
   >
     <FSTextField
-      :label="$props.label"
-      :description="$props.description"
-      :hideHeader="$props.hideHeader"
-      :required="$props.required"
-      :disabled="$props.disabled"
-      :rules="$props.rules"
+      :label="props.label"
+      :description="props.description"
+      :hideHeader="props.hideHeader"
+      :required="props.required"
+      :disabled="props.disabled"
+      :rules="props.rules"
       :messages="messages"
       :validateOn="validateOn"
-      :validationValue="$props.modelValue"
+      :validationValue="props.modelValue"
       :maxWidth="null"
       v-model="innerValue"
       v-bind="$attrs"
@@ -20,10 +20,10 @@
         #append-inner
       >
         <FSIcon
-          v-if="$props.modelValue"
+          v-if="props.modelValue"
           size="l"
         >
-          {{ $props.modelValue }}
+          {{ props.modelValue }}
         </FSIcon>
         <slot
           name="append-inner"
@@ -33,11 +33,11 @@
     <FSToggleSet
       ref="toggleSetRef"
       variant="slide"
-      :buttonColor="$props.buttonColor"
-      :activeColor="$props.activeColor"
-      :modelValue="$props.modelValue"
-      :required="$props.required"
-      :disabled="$props.disabled"
+      :buttonColor="props.buttonColor"
+      :activeColor="props.activeColor"
+      :modelValue="props.modelValue"
+      :required="props.required"
+      :disabled="props.disabled"
       :values="icons"
       @update:modelValue="$emit('update:modelValue', $event)"
     />
@@ -207,6 +207,7 @@ export default defineComponent({
     });
 
     return {
+      props,
       toggleSetRef,
       innerValue,
       validateOn,

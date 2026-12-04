@@ -9,18 +9,18 @@
     >
       <FSNumberField
         :label="$tr('entity.widget.width', 'Width')"
-        :modelValue="widgetWidth"
+        :modelValue="props.widgetWidth"
         @update:modelValue="$emit('update:widgetWidth', $event)"
       />
       <FSNumberField
         :label="$tr('entity.widget.height', 'Height')"
-        :modelValue="widgetHeight"
+        :modelValue="props.widgetHeight"
         @update:modelValue="$emit('update:widgetHeight', $event)"
       />
       <FSSwitch
         class="dialog-configure-widget-hide-borders"
         :label="$tr('entity.widget.hide-borders', 'Hide borders')"
-        :modelValue="hideBorders"
+        :modelValue="props.hideBorders"
         @update:modelValue="$emit('update:hideBorders', $event)"
       />
     </FSRow>
@@ -55,6 +55,11 @@ export default defineComponent({
       required: true
     }
   },
-  emits: ["update:widgetWidth", "update:widgetHeight", "update:hideBorders"]
+  emits: ["update:widgetWidth", "update:widgetHeight", "update:hideBorders"],
+  setup(props) {
+    return {
+      props
+    };
+  }
 });
 </script>

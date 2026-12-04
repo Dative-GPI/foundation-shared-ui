@@ -12,7 +12,7 @@
         font="text-body"
         word-break="break-word"
         :ellipsis="false"
-        :label="$props.event.content"
+        :label="props.event.content"
       />
     </FSCard>
   </FSRow>
@@ -40,8 +40,9 @@ export default defineComponent({
       required: true
     }
   },
-  setup() {
+  setup(props) {
     return {
+      props,
       CardVariants,
       ColorEnum
     };

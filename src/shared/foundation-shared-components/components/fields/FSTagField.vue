@@ -1,15 +1,15 @@
 <template>
   <FSCol>
     <FSTextField
-      :label="$props.label"
-      :description="$props.description"
-      :hideHeader="$props.hideHeader"
-      :required="$props.required"
-      :disabled="$props.disabled"
-      :rules="$props.rules"
+      :label="props.label"
+      :description="props.description"
+      :hideHeader="props.hideHeader"
+      :required="props.required"
+      :disabled="props.disabled"
+      :rules="props.rules"
       :messages="messages"
       :validateOn="validateOn"
-      :validationValue="$props.modelValue"
+      :validationValue="props.modelValue"
       @keydown.enter="onAdd"
       v-model="innerValue"
       v-bind="$attrs"
@@ -29,7 +29,7 @@
         <FSButton
           variant="icon"
           icon="mdi-tag-outline"
-          :disabled="$props.disabled"
+          :disabled="props.disabled"
           :color="ColorEnum.Dark"
           @click="onAdd"
         />
@@ -39,10 +39,10 @@
       </template>
     </FSTextField>
     <FSTagGroup
-      :tagVariant="$props.tagVariant"
-      :showRemove="!$props.disabled"
-      :tags="$props.modelValue"
-      :color="$props.tagColor"
+      :tagVariant="props.tagVariant"
+      :showRemove="!props.disabled"
+      :tags="props.modelValue"
+      :color="props.tagColor"
       @remove="onRemove"
     />
   </FSCol>
@@ -168,6 +168,7 @@ export default defineComponent({
     }
 
     return {
+      props,
       innerValue,
       validateOn,
       ColorEnum,

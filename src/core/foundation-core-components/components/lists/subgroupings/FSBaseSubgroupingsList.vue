@@ -2,13 +2,13 @@
   <FSDataTable
     :loading="fetchingSubgroupings"
     :items="subgroupings"
-    :itemTo="$props.itemTo"
-    :tableCode="$props.tableCode"
-    :selectable="$props.selectable"
-    :showSearch="$props.showSearch"
-    :singleSelect="$props.singleSelect"
+    :itemTo="props.itemTo"
+    :tableCode="props.tableCode"
+    :selectable="props.selectable"
+    :showSearch="props.showSearch"
+    :singleSelect="props.singleSelect"
     :groupBy="groupBy"
-    :modelValue="$props.modelValue"
+    :modelValue="props.modelValue"
     @update:modelValue="$emit('update:modelValue', $event)"
     v-bind="$attrs"
   >
@@ -55,16 +55,16 @@
       #item.tile="{ item, toggleSelect }"
     >
       <FSSubgroupingTileUI
-        :selectable="$props.selectable"
+        :selectable="props.selectable"
         :modelValue="isSelected(item.id)"
-        :singleSelect="$props.singleSelect"
+        :singleSelect="props.singleSelect"
         :deviceOrganisationsCount="item.deviceOrganisationsCount"
         :groupingLabel="item.groupingLabel"
         :groupingIcon="item.groupingIcon"
         :groupingColor="item.groupingColor"
         :label="item.label"
         :icon="item.icon"
-        :to="$props.itemTo && $props.itemTo(item)"
+        :to="props.itemTo && props.itemTo(item)"
         @update:modelValue="toggleSelect(item)"
       />
     </template>
@@ -149,7 +149,7 @@ export default defineComponent({
 
     const groupingMap = computed(() => {
       return _.chain(subgroupings.value)
-        .keyBy('groupingId')
+        .keyBy("groupingId")
         .mapValues(s => ({
           label: s.groupingLabel,
           color: s.groupingColor,
@@ -181,6 +181,7 @@ export default defineComponent({
     }, { immediate: true });
 
     return {
+      props,
       fetchingSubgroupings,
       getGroupingLabel,
       getGroupingColor,

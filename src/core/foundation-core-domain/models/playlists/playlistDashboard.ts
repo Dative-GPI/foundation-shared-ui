@@ -1,4 +1,4 @@
-import type { DashboardType } from '@dative-gpi/foundation-shared-domain/enums';
+import type { DashboardType } from "@dative-gpi/foundation-shared-domain/enums";
 
 export class PlaylistDashboard
 {

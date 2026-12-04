@@ -1,7 +1,7 @@
 <template>
   <FSTile
-    :width="$props.width"
-    :modelValue="$props.modelValue"
+    :width="props.width"
+    :modelValue="props.modelValue"
     v-bind="$attrs"
   >
     <FSRow
@@ -16,22 +16,22 @@
         <FSSpan
           font="text-button"
         >
-          {{ `${$props.firstName} ${$props.lastName}` }}
+          {{ `${props.firstName} ${props.lastName}` }}
         </FSSpan>
         <FSSpan
           font="text-overline"
         >
-          {{ $props.email }}
+          {{ props.email }}
         </FSSpan>
         <FSSpan
           font="text-overline"
         >
-          {{ $props.phoneNumber }}
+          {{ props.phoneNumber }}
         </FSSpan>
       </FSCol>
       <FSImage
-        v-if="$props.imageId"
-        :imageId="$props.imageId"
+        v-if="props.imageId"
+        :imageId="props.imageId"
         :width="imageSize"
       />
     </FSRow>
@@ -111,6 +111,7 @@ export default defineComponent({
     });
 
     return {
+      props,
       imageSize,
       infoWidth
     };

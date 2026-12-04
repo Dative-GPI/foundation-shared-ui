@@ -10,8 +10,8 @@
         type="number"
         hide-details
         :style="style"
-        :disabled="$props.disabled"
-        :readonly="$props.readonly"
+        :disabled="props.disabled"
+        :readonly="props.readonly"
         :modelValue="innerHours.toString().padStart(2, '0')"
         @update:modelValue="onChangeHours"
       />
@@ -22,20 +22,20 @@
         type="number"
         hide-details
         :style="style"
-        :disabled="$props.disabled"
-        :readonly="$props.readonly"
+        :disabled="props.disabled"
+        :readonly="props.readonly"
         :modelValue="innerMinutes.toString().padStart(2, '0')"
         @update:modelValue="onChangeMinutes"
       />
     </FSRow>
     <FSCol
-      v-if="$props.slider"
+      v-if="props.slider"
     >
       <FSSlider
         :label="$tr('ui.common.hours', 'Hours')"
-        :disabled="$props.disabled"
-        :readonly="$props.readonly"
-        :color="$props.color"
+        :disabled="props.disabled"
+        :readonly="props.readonly"
+        :color="props.color"
         :step="1"
         :max="23"
         :min="0"
@@ -43,9 +43,9 @@
       />
       <FSSlider
         :label="$tr('ui.common.minutes', 'Minutes')"
-        :disabled="$props.disabled"
-        :readonly="$props.readonly"
-        :color="$props.color"
+        :disabled="props.disabled"
+        :readonly="props.readonly"
+        :color="props.color"
         :step="1"
         :max="59"
         :min="0"
@@ -183,6 +183,7 @@ export default defineComponent({
     });
 
     return {
+      props,
       style,
       innerHours,
       innerMinutes,

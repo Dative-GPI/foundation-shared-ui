@@ -1,8 +1,8 @@
 <template>
   <FSAutocompleteField
-    :label="label ?? $tr('autocomplete.planning-type.label','Planning type')"
+    :label="props.label ?? $tr('autocomplete.planning-type.label','Planning type')"
     :items="planningTypeItems"
-    :modelValue="modelValue"
+    :modelValue="props.modelValue"
     @update:modelValue="$emit('update:modelValue', $event)"
     v-bind="$attrs"
   />
@@ -34,11 +34,11 @@ export default defineComponent({
       required: false
     }
   },
-  emits: ['update:modelValue'],
-  setup() {
+  emits: ["update:modelValue"],
+  setup(props) {
     
     const planningTypeItems = computed(()=>{
-      return getEnumEntries(PlanningType).filter(f=>f.value != PlanningType.None).map((f)=>{
+      return getEnumEntries(PlanningType).filter(f=>f.value !== PlanningType.None).map((f)=>{
         return {
           id: f.value,
           label: planningTypeLabel(f.value)
@@ -47,6 +47,7 @@ export default defineComponent({
     });
 
     return {
+      props,
       planningTypeItems
     }
   }

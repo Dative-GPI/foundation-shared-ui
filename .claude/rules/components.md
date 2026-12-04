@@ -16,7 +16,9 @@ paths:
 - Chaînes et imports entre guillemets doubles. lodash s'importe en `import _ from "lodash"`.
 
 ## Props, events et attributs
-- Dans le template, une prop se lit toujours `$props.x`, jamais `x` : explicite, et une valeur de même nom renvoyée par `setup()` ne peut pas la masquer.
+- Dans le template, une prop se lit toujours `props.x`, `setup(props)` renvoyant `props` (`return { props, ... }`), jamais `x` ni `$props.x` : explicite, une valeur de même nom renvoyée par `setup()` ne peut pas la masquer, et `props.x` a le type avec le `default` appliqué (`$props` est typé comme les props publiques, donc `T | undefined`). Un composant sans logique a quand même `setup(props) { return { props }; }`.
+- Une variable de slot ne s'appelle jamais `props` (`#activator="{ props }"` de Vuetify) : dans le slot, elle masquerait les props du composant. La renommer : `#activator="{ props: activatorProps }"`.
+  ESLint (`vue/no-restricted-syntax`) refuse `$props` et une variable de slot nommée `props`.
 - Chaque prop déclare `type`, `required` et, si elle est optionnelle, `default` : `null` pour l'absence de valeur (jamais `undefined`), une fonction pour un objet ou un tableau.
 - Les props sont immuables : on émet une nouvelle valeur (`emit("update:modelValue", { ...props.modelValue, champ })`).
 - Nom d'un event : `update:x`, un verbe seul (`click`, `submit`, `remove`) ou `verbe:objet`, l'objet en camelCase (`click:submitButton`, comme `update:modelValue`).

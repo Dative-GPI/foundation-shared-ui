@@ -1,10 +1,10 @@
 <template>
   <FSBaseField
-    :description="$props.description"
-    :hideHeader="$props.hideHeader"
-    :required="$props.required"
-    :disabled="$props.disabled"
-    :label="$props.label"
+    :description="props.description"
+    :hideHeader="props.hideHeader"
+    :required="props.required"
+    :disabled="props.disabled"
+    :label="props.label"
     :messages="messages"
   >
     <FSRow
@@ -15,7 +15,7 @@
         suffix="h"
         :hideHeader="true"
         :modelValue="innerHours"
-        :disabled="$props.disabled"
+        :disabled="props.disabled"
         :rules="[() => messages.length === 0 || '']"
         @update:modelValue="onChangeHours"
       />
@@ -23,7 +23,7 @@
       <FSNumberField
         suffix="min"
         :hideHeader="true"
-        :disabled="$props.disabled"
+        :disabled="props.disabled"
         :rules="[() => messages.length === 0 || '']"
         :modelValue="innerMinutes"
         @update:modelValue="onChangeMinutes"
@@ -120,13 +120,13 @@ export default defineComponent({
       if (props.minDuration != null) {
         const minHours = Math.floor(props.minDuration / MS_PER_HOUR);
         const minMinutes = Math.floor((props.minDuration % MS_PER_HOUR) / MS_PER_MINUTE);
-        const label = minHours > 0 ? `${minHours}h${minMinutes.toString().padStart(2, '0')}` : `${minMinutes}min`;
+        const label = minHours > 0 ? `${minHours}h${minMinutes.toString().padStart(2, "0")}` : `${minMinutes}min`;
         rules.push((v: any) => (v != null && v >= props.minDuration!) || `Min. ${label}`);
       }
       if (props.maxDuration != null) {
         const maxHours = Math.floor(props.maxDuration / MS_PER_HOUR);
         const maxMinutes = Math.floor((props.maxDuration % MS_PER_HOUR) / MS_PER_MINUTE);
-        const label = maxHours > 0 ? `${maxHours}h${maxMinutes.toString().padStart(2, '0')}` : `${maxMinutes}min`;
+        const label = maxHours > 0 ? `${maxHours}h${maxMinutes.toString().padStart(2, "0")}` : `${maxMinutes}min`;
         rules.push((v: any) => (v != null && v <= props.maxDuration!) || `Max. ${label}`);
       }
       return rules;
@@ -171,6 +171,7 @@ export default defineComponent({
     }, { immediate: true });
 
     return {
+      props,
       NumberRules,
       innerHours,
       innerMinutes,

@@ -9,21 +9,21 @@
     >
       <FSChip
         :label="$tr('ui.common.alert', 'Alert')"
-        :prependIcon="AlertTools.statusIcon($props.deviceAlert?.status)"
-        :color="AlertTools.criticityColor($props.deviceAlert?.criticity)"
+        :prependIcon="AlertTools.statusIcon(props.deviceAlert?.status)"
+        :color="AlertTools.criticityColor(props.deviceAlert?.criticity)"
       />
       <FSCol
         align="center-center"
         gap="0px"
       >
         <FSText>
-          {{ $tr('entity.alert.current-status', 'Status') }} : {{ AlertTools.statusLabel($props.deviceAlert?.status) }}
+          {{ $tr('entity.alert.current-status', 'Status') }} : {{ AlertTools.statusLabel(props.deviceAlert?.status) }}
         </FSText>
         <FSText
           font="text-button"
-          :color="AlertTools.criticityColor($props.deviceAlert?.criticity)"
+          :color="AlertTools.criticityColor(props.deviceAlert?.criticity)"
         >
-          {{ $props.deviceAlert.label }}
+          {{ props.deviceAlert.label }}
         </FSText>
       </FSCol>
       <FSText
@@ -34,10 +34,10 @@
         {{ deviceTimestamp }}
       </FSText>
       <FSButton
-        v-if="$props.alertTo"
+        v-if="props.alertTo"
         icon="mdi-information-outline"
         :label="$tr('ui.alert.details', 'Alert details')"
-        :to="$props.alertTo($props.deviceAlert.id)"
+        :to="props.alertTo(props.deviceAlert.id)"
       />
     </FSCol>
   </FSCard>
@@ -88,6 +88,7 @@ export default defineComponent({
     });
 
     return {
+      props,
       deviceTimestamp,
       AlertTools
     };

@@ -1,9 +1,9 @@
 <template>
   <FSTreeViewField
-    :multiple="$props.multiple"
+    :multiple="props.multiple"
     :loading="fetchingFolders"
     :items="folders"
-    :modelValue="$props.modelValue"
+    :modelValue="props.modelValue"
     @update:modelValue="onUpdate"
     v-bind="$attrs"
   >
@@ -80,6 +80,7 @@ export default defineComponent({
     );
 
     return {
+      props,
       fetchingFolders,
       folders,
       onUpdate

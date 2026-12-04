@@ -22,7 +22,7 @@ export const useRouting = () => {
     const href = typeof target === "string" ? target : router.resolve(target).href;
 
     // If the app is in an iframe, open the link in a new tab with the parent iframe host
-    if (window.top != window.self && host.value) {
+    if (window.top !== window.self && host.value) {
       window.open(host.value + href, "_blank");
     }
     else {

@@ -16,7 +16,7 @@
         :ellipsis="true"
         :color="ColorEnum.Light"
       >
-        {{ $props.event.content }}
+        {{ props.event.content }}
       </FSText>
     </FSRow>
   </FSRow>
@@ -44,8 +44,9 @@ export default defineComponent({
       required: true
     }
   },
-  setup() {
+  setup(props) {
     return {
+      props,
       ColorEnum
     };
   }

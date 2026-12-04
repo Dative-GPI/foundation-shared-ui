@@ -1,7 +1,7 @@
 <template>
   <FSRadioGroup
     :values="availableConfigurations"
-    :disabled="$props.disabled"
+    :disabled="props.disabled"
     v-model="selectedConfiguration"
   >
     <template
@@ -17,7 +17,7 @@
           {{ $tr('ui.common.every', 'Every') }}
         </FSSpan>
         <FSNumberField
-          :disabled="$props.disabled"
+          :disabled="props.disabled"
           :modelValue="days"
           :hideHeader="true"
           :clearable="false"
@@ -29,7 +29,7 @@
           {{ $tr('periodic-field.daysat', 'day(s) at') }}
         </FSSpan>
         <FSClock
-          :disabled="$props.disabled"
+          :disabled="props.disabled"
           :color="ColorEnum.Light"
           :modelValue="time"
           :hideHeader="true"
@@ -107,6 +107,7 @@ export default defineComponent({
     };
 
     return {
+      props,
       availableConfigurations,
       selectedConfiguration,
       ColorEnum,

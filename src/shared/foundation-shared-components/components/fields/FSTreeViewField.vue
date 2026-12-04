@@ -1,14 +1,14 @@
 <template>
   <template
-    v-if="$props.loading"
+    v-if="props.loading"
   >
     <FSCol>
       <FSLoader
-        v-if="!$props.hideHeader"
+        v-if="!props.hideHeader"
         variant="text-overline"
       />
       <FSLoader
-        v-if="$props.loading"
+        v-if="props.loading"
         width="100%"
         :height="['40px', '36px']"
       />
@@ -23,15 +23,15 @@
       >
         <FSTextField
           class="fs-tree-view-field"
-          :validationValue="$props.modelValue"
-          :description="$props.description"
-          :hideHeader="$props.hideHeader"
-          :clearable="$props.clearable"
-          :disabled="$props.disabled"
-          :required="$props.required"
+          :validationValue="props.modelValue"
+          :description="props.description"
+          :hideHeader="props.hideHeader"
+          :clearable="props.clearable"
+          :disabled="props.disabled"
+          :required="props.required"
           :validateOn="validateOn"
-          :label="$props.label"
-          :rules="$props.rules"
+          :label="props.label"
+          :rules="props.rules"
           :messages="messages"
           :readonly="true"
           :style="style"
@@ -60,8 +60,8 @@
               :maxHeight="maxHeight"
             >
               <FSTreeView
-                :itemTitle="itemTitle"
-                :itemValue="itemValue"
+                :itemTitle="props.itemTitle"
+                :itemValue="props.itemValue"
                 :items="treeItems"
               >
                 <template
@@ -77,10 +77,10 @@
                   #prepend="{ item }"
                 >
                   <FSCheckbox
-                    v-if="$props.multiple"
-                    :class="listItemClass(item[itemValue])"
-                    :disabled="$props.disabled"
-                    :modelValue="isSelected(item[itemValue])"
+                    v-if="props.multiple"
+                    :class="listItemClass(item[props.itemValue])"
+                    :disabled="props.disabled"
+                    :modelValue="isSelected(item[props.itemValue])"
                     @update:modelValue="() => onCheckboxChange(item[itemValue])"
                   >
                     <template
@@ -93,16 +93,16 @@
                       <FSSpan
                         :font="font"
                       >
-                        {{ item[itemTitle] }}
+                        {{ item[props.itemTitle] }}
                       </FSSpan>
                     </template>
                   </FSCheckbox>
                   <FSRadio
-                    v-if="!$props.multiple"
-                    :selected="$props.modelValue === item[itemValue]"
-                    :class="listItemClass(item[itemValue])"
-                    :disabled="$props.disabled"
-                    :modelValue="item[itemValue]"
+                    v-if="!props.multiple"
+                    :selected="props.modelValue === item[props.itemValue]"
+                    :class="listItemClass(item[props.itemValue])"
+                    :disabled="props.disabled"
+                    :modelValue="item[props.itemValue]"
                     @update:modelValue="onRadioChange"
                   >
                     <template
@@ -115,7 +115,7 @@
                       <FSSpan
                         :font="font"
                       >
-                        {{ item[itemTitle] }}
+                        {{ item[props.itemTitle] }}
                       </FSSpan>
                     </template>
                   </FSRadio>
@@ -133,29 +133,29 @@
       >
         <FSMenu
           :closeOnContentClick="false"
-          :modelValue="menu && !$props.disabled"
+          :modelValue="menu && !props.disabled"
           @update:modelValue="menu = $event"
         >
           <template
-            #activator="{ props }"
+            #activator="{ props: activatorProps }"
           >
             <FSTextField
               class="fs-tree-view-field"
-              :validationValue="$props.modelValue"
-              :description="$props.description"
-              :hideHeader="$props.hideHeader"
-              :clearable="$props.clearable"
-              :disabled="$props.disabled"
-              :required="$props.required"
+              :validationValue="props.modelValue"
+              :description="props.description"
+              :hideHeader="props.hideHeader"
+              :clearable="props.clearable"
+              :disabled="props.disabled"
+              :required="props.required"
               :validateOn="validateOn"
-              :label="$props.label"
-              :rules="$props.rules"
+              :label="props.label"
+              :rules="props.rules"
               :messages="messages"
               :readonly="true"
               :style="style"
               :modelValue="innerValue"
               @update:modelValue="$emit('update:modelValue', $event)"
-              v-bind="{ ...$attrs, ...props }"
+              v-bind="{ ...$attrs, ...activatorProps }"
             >
               <template
                 v-for="(_, name) in fieldSlots"
@@ -169,8 +169,8 @@
             </FSTextField>
           </template>
           <FSTreeView
-            :itemTitle="itemTitle"
-            :itemValue="itemValue"
+            :itemTitle="props.itemTitle"
+            :itemValue="props.itemValue"
             :items="treeItems"
           >
             <template
@@ -186,10 +186,10 @@
               #prepend="{ item }"
             >
               <FSCheckbox
-                v-if="$props.multiple"
-                :class="listItemClass(item[itemValue])"
-                :disabled="$props.disabled"
-                :modelValue="isSelected(item[itemValue])"
+                v-if="props.multiple"
+                :class="listItemClass(item[props.itemValue])"
+                :disabled="props.disabled"
+                :modelValue="isSelected(item[props.itemValue])"
                 @update:modelValue="() => onCheckboxChange(item[itemValue])"
               >
                 <template
@@ -202,16 +202,16 @@
                   <FSSpan
                     :font="font"
                   >
-                    {{ item[itemTitle] }}
+                    {{ item[props.itemTitle] }}
                   </FSSpan>
                 </template>
               </FSCheckbox>
               <FSRadio
-                v-if="!$props.multiple"
-                :selected="$props.modelValue === item[itemValue]"
-                :class="listItemClass(item[itemValue])"
-                :disabled="$props.disabled"
-                :modelValue="item[itemValue]"
+                v-if="!props.multiple"
+                :selected="props.modelValue === item[props.itemValue]"
+                :class="listItemClass(item[props.itemValue])"
+                :disabled="props.disabled"
+                :modelValue="item[props.itemValue]"
                 @update:modelValue="onRadioChange"
               >
                 <template
@@ -224,7 +224,7 @@
                   <FSSpan
                     :font="font"
                   >
-                    {{ item[itemTitle] }}
+                    {{ item[props.itemTitle] }}
                   </FSSpan>
                 </template>
               </FSRadio>
@@ -253,7 +253,7 @@ import FSFadeOut from "../FSFadeOut.vue";
 import FSLoader from "../FSLoader.vue";
 import FSRadio from "../FSRadio.vue";
 import FSSpan from "../FSSpan.vue";
-import FSMenu from '../FSMenu.vue';
+import FSMenu from "../FSMenu.vue";
 import FSCol from "../FSCol.vue";
 
 export default defineComponent({
@@ -428,7 +428,7 @@ export default defineComponent({
           if (props.exclude.includes(item[props.itemValue])) {
             return false;
           }
-          return item[props.itemParent] == parentId;
+          return (item[props.itemParent] ?? null) === parentId;
         });
       });
       const process = ((item: any): any => {
@@ -503,6 +503,7 @@ export default defineComponent({
     };
 
     return {
+      props,
       isExtraSmall,
       innerValue,
       fieldSlots,

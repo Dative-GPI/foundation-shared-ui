@@ -1,12 +1,12 @@
 <template>
   <FSAutocompleteField
-    :label="$props.label ?? $tr('ui.common.dashboard', 'Dashboard')"
-    :toggleSet="!$props.toggleSetDisabled && toggleSet"
+    :label="props.label ?? $tr('ui.common.dashboard', 'Dashboard')"
+    :toggleSet="!props.toggleSetDisabled && toggleSet"
     :items="dashboardOrganisations"
-    :multiple="$props.multiple"
+    :multiple="props.multiple"
     :placeholder="placeholder"
     :loading="loading"
-    :modelValue="$props.modelValue"
+    :modelValue="props.modelValue"
     @update:modelValue="onUpdate"
     v-bind="$attrs"
   >
@@ -95,6 +95,7 @@ export default defineComponent({
     );
 
     return {
+      props,
       dashboardOrganisations,
       placeholder,
       toggleSet,

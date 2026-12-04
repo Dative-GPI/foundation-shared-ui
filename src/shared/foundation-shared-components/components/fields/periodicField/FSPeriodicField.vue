@@ -5,7 +5,7 @@
   >
     <FSRadioGroup
       :values="availablePeriods"
-      :disabled="disabled"
+      :disabled="props.disabled"
       v-model="selectedPeriod"
     />
     <FSRow
@@ -19,26 +19,26 @@
       />
       <FSPeriodicDailyField
         v-if="selectedPeriod === CronPeriod.Daily"
-        :disabled="disabled"
-        :modelValue="$props.modelValue.split(' ')"
+        :disabled="props.disabled"
+        :modelValue="props.modelValue.split(' ')"
         @update:modelValue="$emit('update:modelValue', $event.join(' '))"
       />
       <FSPeriodicWeeklyField
         v-else-if="selectedPeriod === CronPeriod.Weekly"
-        :disabled="disabled"
-        :modelValue="$props.modelValue.split(' ')"
+        :disabled="props.disabled"
+        :modelValue="props.modelValue.split(' ')"
         @update:modelValue="$emit('update:modelValue', $event.join(' '))"
       />
       <FSPeriodicMonthlyField
         v-else-if="selectedPeriod === CronPeriod.Monthly"
-        :disabled="disabled"
-        :modelValue="$props.modelValue.split(' ')"
+        :disabled="props.disabled"
+        :modelValue="props.modelValue.split(' ')"
         @update:modelValue="$emit('update:modelValue', $event.join(' '))"
       />
       <FSPeriodicYearlyField
         v-else-if="selectedPeriod === CronPeriod.Yearly"
-        :disabled="disabled"
-        :modelValue="$props.modelValue.split(' ')"
+        :disabled="props.disabled"
+        :modelValue="props.modelValue.split(' ')"
         @update:modelValue="$emit('update:modelValue', $event.join(' '))"
       />
     </FSRow>
@@ -88,14 +88,14 @@ export default defineComponent({
     const selectedPeriod = ref(CronPeriod.Daily);
 
     watch(() => selectedPeriod.value, () => {
-      if (getCronPeriod(props.modelValue).value == selectedPeriod.value) {
+      if (getCronPeriod(props.modelValue).value === selectedPeriod.value) {
         return;
       }
-      const period = availablePeriods.find((item) => item.value == selectedPeriod.value);
+      const period = availablePeriods.find((item) => item.value === selectedPeriod.value);
       if (!period) {
         return;
       }
-      emit('update:modelValue', period.item.default);
+      emit("update:modelValue", period.item.default);
     });
 
     watch(() => props.modelValue, () => {
@@ -103,6 +103,7 @@ export default defineComponent({
     }, { immediate: true });
 
     return {
+      props,
       availablePeriods,
       selectedPeriod,
       CronPeriod
