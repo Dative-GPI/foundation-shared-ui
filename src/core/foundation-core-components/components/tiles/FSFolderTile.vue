@@ -23,7 +23,7 @@
 </template>
 
 <script lang="ts">
-import { defineComponent, onMounted, watch } from "vue";
+import { defineComponent, watch } from "vue";
 
 import { useFolder } from "@dative-gpi/foundation-core-services/composables";
 
@@ -56,13 +56,9 @@ export default defineComponent({
   setup(props) {
     const { get, getting, entity } = useFolder();
 
-    onMounted(() => {
-      get(props.folderId);
-    });
-
     watch(() => props.folderId, () => {
       get(props.folderId);
-    });
+    }, { immediate: true });
 
     return {
       getting,

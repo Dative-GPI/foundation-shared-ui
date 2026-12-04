@@ -19,7 +19,7 @@
 </template>
   
 <script lang="ts">
-import { defineComponent, onMounted, watch } from "vue";
+import { defineComponent, watch } from "vue";
   
 import { useServiceAccountOrganisation } from "@dative-gpi/foundation-core-services/composables";
   
@@ -52,13 +52,9 @@ export default defineComponent({
   setup(props) {
     const { get, getting, entity } = useServiceAccountOrganisation();
 
-    onMounted(() => {
-      get(props.serviceAccountOrganisationId);
-    });
-
     watch(() => props.serviceAccountOrganisationId, () => {
       get(props.serviceAccountOrganisationId);
-    });
+    }, { immediate: true });
 
     return {
       getting,

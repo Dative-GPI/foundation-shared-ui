@@ -20,7 +20,7 @@
 </template>
 
 <script lang="ts">
-import { defineComponent, onMounted, watch } from "vue";
+import { defineComponent, watch } from "vue";
 
 import { useDashboardShallow } from "@dative-gpi/foundation-core-services/composables";
 
@@ -53,13 +53,9 @@ export default defineComponent({
   setup(props) {
     const { get, getting, entity } = useDashboardShallow();
 
-    onMounted(() => {
-      get(props.dashboardShallowId);
-    });
-
     watch(() => props.dashboardShallowId, () => {
       get(props.dashboardShallowId);
-    });
+    }, { immediate: true });
 
     return {
       getting,
