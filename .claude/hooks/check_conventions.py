@@ -61,20 +61,6 @@ def is_component_file(path: str) -> bool:
     return path.endswith(".vue") and path.startswith(COMPONENT_PACKAGES)
 
 
-CALLBACK_METHODS = r"(?:filter|map|find|findIndex|findLast|findLastIndex|some|every|forEach|flatMap|reduce|sort|toSorted)"
-CALLBACK_RE = re.compile(r"\." + CALLBACK_METHODS + r"\(\s*(?:async\s*)?(?:\(([^()]*)\)|([A-Za-z_$][\w$]*))\s*(?::[^=]*)?=>")
-
-
-def one_letter_params(line: str) -> Optional[str]:
-    for match in CALLBACK_RE.finditer(line):
-        raw = match.group(1) if match.group(1) is not None else match.group(2)
-        for param in raw.split(","):
-            name = param.split(":")[0].strip().lstrip(".")
-            if len(name) == 1 and name != "_":
-                return name
-    return None
-
-
 def import_from(pattern: str) -> Callable[[str], bool]:
     compiled = re.compile(r"""(?:\bfrom\s*|\bimport\s*\(\s*|^\s*import\s+)["']@dative-gpi/""" + pattern)
     return lambda line: compiled.search(line) is not None
@@ -106,8 +92,6 @@ CHECKS: List[Check] = [
           rx(r"(?<!ComposableFactory\.)\bgetMany\w*\([^;]*,\s*(?:\(\s*\w*\s*(?::[^)]*)?\)|\w+)\s*=>"),
           "Fonction de filtre passée à `getMany` : Bones.UI ≥ 1.1 ne l'accepte plus, le filtrage est fait par l'API.",
           "services.md"),
-    Check("TS-ONE-LETTER-PARAM", is_code, lambda line: one_letter_params(line) is not None,
-          "Paramètre de callback à une lettre : le nommer (`folder => ...`).", "components.md"),
     Check("TS-VAR", is_code, rx(r"(?:^|[;{(]\s*)var\s+[A-Za-z_$]"),
           "`var` interdit : `const` (ou `let` si réassigné).", "components.md"),
     Check("TS-SUPPRESS", is_code, rx(r"@ts-(?:ignore|expect-error|nocheck)(?!\s*[:\-–—]?\s*\S.{8,})"),
@@ -117,6 +101,11 @@ CHECKS: List[Check] = [
           "`reactive()` interdit : `ref()` uniquement.", "components.md"),
     Check("VUE-SCRIPT-SETUP", lambda path: path.endswith(".vue"), rx(r"<script\b[^>]*\bsetup\b"),
           "`<script setup>` interdit : `defineComponent({ setup() {...} })`.", "components.md"),
+    Check("VUE-STYLE-BLOCK", lambda path: is_code(path) and path.endswith(".vue"), rx(r"^\s*<style\b"),
+          "Pas de `<style>` dans un composant : le SCSS va dans `styles/`, avec des classes `fs-*`.", "components.md"),
+    Check("VUE-LITERAL-STYLE", lambda path: is_code(path) and path.endswith(".vue"), rx(r"(?<![:\w-])style=\""),
+          "Style littéral : passer par une classe `fs-*` ; `:style` seulement pour une valeur calculée (variable CSS).",
+          "components.md"),
     Check("VUE-HTTP-IN-COMPONENT", lambda path: is_code(path) and path.endswith(".vue"),
           rx(r"\bServiceFactory\.http\b|\baxios\s*\.|from\s*[\"']axios[\"']"),
           "Appel HTTP dans un composant : passer par une ServiceFactory et un composable du paquet services.",

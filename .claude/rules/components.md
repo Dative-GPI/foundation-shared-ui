@@ -9,18 +9,32 @@ paths:
 
 ## Forme
 - `defineComponent({ name: "FSXxx", components: { ... }, props: { ... }, emits: [...], setup(props, { emit }) { ... } })` ; jamais de `<script setup>`. `name` est égal au nom du fichier.
-- Ordre dans `setup()` : 1. composables, 2. `ref`, 3. `computed`, 4. méthodes et handlers, 5. `watch` (toujours en dernier), 6. `onMounted`, 7. `return` à plat, constantes du template comprises (`ColorEnum`…).
-- `ref()` uniquement, jamais `reactive()`. Toute valeur dérivée passe par `computed()`, jamais par une expression calculée dans le template.
-- Les props sont immuables : on émet une nouvelle valeur (`emit("update:modelValue", { ...props.modelValue, champ })`). Tout event émis est déclaré dans `emits`.
-- Chaque prop déclare `type`, `required` et, si elle est optionnelle, `default` (une fonction pour un objet ou un tableau).
-- Dans les callbacks (`.filter`, `.map`, `.find`, `.some`, `.every`, `.forEach`, `.reduce`, `.sort`…), jamais de paramètre à une lettre : `.filter(folder => ...)`, pas `.filter(f => ...)`.
-- Textes affichés : `$tr("clé.en-kebab-case", "Fallback anglais", ...paramètres)` (règle ESLint `tr-kebab-case`).
+- Ordre dans `setup()` : 1. composables, 2. `ref`, 3. `computed`, 4. méthodes et handlers, 5. `watch` (toujours en dernier), 6. `return` à plat, constantes du template comprises (`ColorEnum`…).
+- `ref()` uniquement, jamais `reactive()`. Toute valeur dérivée passe par `computed()`, jamais par une expression calculée dans le template. Le type de retour d'un `computed` n'est annoté que si l'inférence l'élargit (`null`, union, objet littéral).
+- Premier chargement : `watch(source, handler, { immediate: true })`, jamais `onMounted` suivi du même appel dans un `watch` : un seul chemin pour le premier chargement et les suivants.
+- Égalité stricte (`===`, `!==`). Seule exception : `== null` / `!= null` pour « null ou undefined ».
+- Chaînes et imports entre guillemets doubles. lodash s'importe en `import _ from "lodash"`.
+
+## Props, events et attributs
+- Dans le template, une prop se lit toujours `$props.x`, jamais `x` : explicite, et une valeur de même nom renvoyée par `setup()` ne peut pas la masquer.
+- Chaque prop déclare `type`, `required` et, si elle est optionnelle, `default` : `null` pour l'absence de valeur (jamais `undefined`), une fonction pour un objet ou un tableau.
+- Les props sont immuables : on émet une nouvelle valeur (`emit("update:modelValue", { ...props.modelValue, champ })`).
+- Nom d'un event : `update:x`, un verbe seul (`click`, `submit`, `remove`) ou `verbe:objet`, l'objet en camelCase (`click:submitButton`, comme `update:modelValue`).
+- **Tout event émis ou relayé est déclaré dans `emits`.** Sinon le listener du parent reste dans `$attrs`, part vers l'enfant, puis est rappelé par le relais : le handler du parent s'exécute deux fois. Attention en ajoutant une déclaration : un event déclaré sort de `$attrs`, donc un sous-composant qui le recevait implicitement ne le reçoit plus. Il faut alors le relayer explicitement (`@click="$emit('click', $event)"`) et vérifier chaque relais.
+- `v-bind="$attrs"` sur un autre élément que la racine impose `inheritAttrs: false`, sinon les attributs arrivent deux fois (racine et enfant). Sur la racine, il est redondant mais toléré (lisible quand la racine a des branches `v-if` / `v-else`).
+
+## Affichage
+- Aucun `<style>` dans un composant : le SCSS vit dans `styles/`, avec des classes `fs-*`. Pas de `style="..."` littéral : une classe. `:style` seulement pour une valeur calculée (variable CSS).
+- Mise en page avec `FSRow` / `FSCol`, pas de `<div>`. Couleurs par `ColorEnum`, jamais par une chaîne.
+- `core-components` n'utilise pas Vuetify directement (`<v-…>`) : il passe par les composants `FS*` de `shared-components`, dont c'est le rôle d'envelopper Vuetify.
+- Textes affichés : `$tr("clé.en-kebab-case", "Fallback anglais", ...paramètres)`, toujours avec le fallback anglais (règle ESLint `tr-kebab-case`).
 
 ## Nommage et emplacement
 - Composant exporté : préfixe `FS` et nom de fichier **unique dans tout le dépôt** (l'auto-import des consommateurs indexe par nom de fichier). Vérifier avec `find src -name "<Nom>.vue"` avant de créer.
 - Dans la lib, un composant en importe un autre explicitement, par son chemin de paquet (`@dative-gpi/foundation-shared-components/components/...`), et le déclare dans `components`. Jamais de chemin relatif qui traverse un paquet.
 - Séparation présentation / données :
-  - `shared-components` : composants de présentation. Ils reçoivent tout par props et n'appellent aucun service. Un composant d'affichage d'entité y prend le suffixe `UI` (`FSFolderTileUI`).
+  - `shared-components` : composants de présentation. Ils reçoivent tout par props et n'appellent aucun service.
+  - Le suffixe `UI` désigne un composant purement front : il ne charge aucune entité et affiche ce qu'on lui donne (`FSFolderTileUI`). C'est ce qui permet d'afficher une liste comme on affiche une entité (les tuiles). Il n'implique pas qu'une version connectée existe.
   - `core-components` : composants connectés. Ils chargent les données via les composables de `core-services` et délèguent l'affichage au composant `UI` (`FSFolderTile` → `FSFolderTileUI`).
 - Un composant partagé vit à un seul endroit ; jamais de copie entre paquets.
 
