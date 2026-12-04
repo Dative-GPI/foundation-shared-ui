@@ -5,15 +5,57 @@
       "name": "FSWidgetStandardOptions",
       "path": "./src/stories/shared/WidgetStandardOptions.stories.ts",
       "stories": {
+        "shared-components-widgetstandardoptions--playground": {
+          "id": "shared-components-widgetstandardoptions--playground",
+          "name": "Playground",
+          "snippet": "<script lang=\"ts\" setup>\nimport { ref } from \"vue\";\nimport FSWidgetStandardOptions from '@dative-gpi/foundation-shared-components/components/FSWidgetStandardOptions.vue';\n\nconst hideBorders = ref(false);\n\nconst widgetHeight = ref(200);\n\nconst widgetWidth = ref(300);\n</script>\n\n<template>\n  <FSWidgetStandardOptions\n    v-model:hideBorders=\"hideBorders\"\n    v-model:widgetHeight=\"widgetHeight\"\n    v-model:widgetWidth=\"widgetWidth\"\n  />\n</template>",
+          "template": [
+            "<script lang=\"ts\" setup>\nimport { ref } from \"vue\";\nimport FSWidgetStandardOptions from '@dative-gpi/foundation-shared-components/components/FSWidgetStandardOptions.vue';\n\nconst hideBorders = ref(",
+            {
+              "kind": "value",
+              "in": "script",
+              "arg": "hideBorders",
+              "text": "false"
+            },
+            ");\n\nconst widgetHeight = ref(",
+            {
+              "kind": "value",
+              "in": "script",
+              "arg": "widgetHeight",
+              "text": "200"
+            },
+            ");\n\nconst widgetWidth = ref(",
+            {
+              "kind": "value",
+              "in": "script",
+              "arg": "widgetWidth",
+              "text": "300"
+            },
+            ");\n</script>\n\n<template>\n  <FSWidgetStandardOptions\n    v-model:hideBorders=\"hideBorders\"\n    v-model:widgetHeight=\"widgetHeight\"\n    v-model:widgetWidth=\"widgetWidth\"",
+            {
+              "kind": "props",
+              "except": [
+                "widgetWidth",
+                "widgetHeight",
+                "hideBorders"
+              ],
+              "separator": "\n    ",
+              "spread": true,
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n</template>"
+          ]
+        },
         "shared-components-widgetstandardoptions--default": {
           "id": "shared-components-widgetstandardoptions--default",
           "name": "Default",
-          "warning": "No static snippet: the story template could not be resolved statically."
+          "snippet": "<template>\n  <FSCard\n    padding=\"20px\"\n    :color=\"ColorEnum.Background\"\n  >\n    <FSCol\n      gap=\"20px\"\n    >\n      <FSText\n        font=\"text-h3\"\n      >\n        {{ $tr(\"ui.examples.widget-configuration-options\", \"Widget configuration options\") }}\n      </FSText>\n      <FSWidgetStandardOptions\n        v-model:widgetWidth=\"widgetWidth\"\n        v-model:widgetHeight=\"widgetHeight\"\n        v-model:hideBorders=\"hideBorders\"\n      />\n      <FSCard\n        padding=\"10px\"\n      >\n        <FSCol>\n          <FSText\n            font=\"text-button\"\n          >\n            {{ $tr(\"ui.examples.current-values\", \"Current values\") }}\n          </FSText>\n          <FSText>\n            {{ $tr(\"ui.examples.width-px\", \"Width: {0}px\", widgetWidth) }}\n          </FSText>\n          <FSText>\n            {{ $tr(\"ui.examples.height-px\", \"Height: {0}px\", widgetHeight) }}\n          </FSText>\n          <FSText>\n            {{ $tr(\"ui.examples.hide-borders\", \"Hide borders: {0}\", hideBorders.toString()) }}\n          </FSText>\n        </FSCol>\n      </FSCard>\n    </FSCol>\n  </FSCard>\n</template>\n\n<script lang=\"ts\">\nimport { defineComponent, ref } from \"vue\";\n\nimport { ColorEnum } from \"@dative-gpi/foundation-shared-components/models\";\n\nexport default defineComponent({\n  name: \"WidgetStandardOptionsDefault\",\n  setup() {\n    const widgetWidth = ref(300);\n    const widgetHeight = ref(200);\n    const hideBorders = ref(false);\n\n    return {\n      ColorEnum,\n      hideBorders,\n      widgetHeight,\n      widgetWidth\n    };\n  }\n});\n</script>\n"
         },
         "shared-components-widgetstandardoptions--interactive": {
           "id": "shared-components-widgetstandardoptions--interactive",
           "name": "Interactive",
-          "warning": "No static snippet: the story template could not be resolved statically."
+          "snippet": "<template>\n  <FSRow\n    gap=\"20px\"\n    :wrap=\"false\"\n  >\n    <FSCol\n      gap=\"12px\"\n    >\n      <FSText\n        font=\"text-h3\"\n      >\n        {{ $tr(\"ui.examples.widget-options\", \"Widget options\") }}\n      </FSText>\n      <FSWidgetStandardOptions\n        v-model:widgetWidth=\"widgetWidth\"\n        v-model:widgetHeight=\"widgetHeight\"\n        v-model:hideBorders=\"hideBorders\"\n      />\n    </FSCol>\n    <FSCol\n      gap=\"12px\"\n    >\n      <FSText\n        font=\"text-h3\"\n      >\n        {{ $tr(\"ui.examples.widget-preview\", \"Widget preview\") }}\n      </FSText>\n      <FSCard\n        :width=\"`${widgetWidth}px`\"\n        :height=\"`${widgetHeight}px`\"\n        maxWidth=\"100%\"\n        :border=\"!hideBorders\"\n        :color=\"ColorEnum.Primary\"\n        variant=\"standard\"\n      >\n        <FSCol\n          align=\"center-center\"\n        >\n          <FSText>\n            {{ $tr(\"ui.examples.widget-size\", \"{0} x {1}\", widgetWidth, widgetHeight) }}\n          </FSText>\n        </FSCol>\n      </FSCard>\n    </FSCol>\n  </FSRow>\n</template>\n\n<script lang=\"ts\">\nimport { defineComponent, ref } from \"vue\";\n\nimport { ColorEnum } from \"@dative-gpi/foundation-shared-components/models\";\n\nexport default defineComponent({\n  name: \"WidgetStandardOptionsInteractive\",\n  setup() {\n    const widgetWidth = ref(400);\n    const widgetHeight = ref(300);\n    const hideBorders = ref(false);\n\n    return {\n      ColorEnum,\n      hideBorders,\n      widgetHeight,\n      widgetWidth\n    };\n  }\n});\n</script>\n"
         }
       }
     }

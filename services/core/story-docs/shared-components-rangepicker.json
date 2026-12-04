@@ -13,7 +13,7 @@
         "shared-components-rangepicker--with-refresh": {
           "id": "shared-components-rangepicker--with-refresh",
           "name": "With Refresh",
-          "warning": "No static snippet: the `setup` function could not be read statically."
+          "snippet": "<template>\n  <FSCol\n    gap=\"20px\"\n  >\n    <FSRangePicker\n      ref=\"pickerRef\"\n      v-model=\"modelValue\"\n      v-model:start-date=\"startDate\"\n      v-model:end-date=\"endDate\"\n    />\n    <FSButton\n      @click=\"refresh\"\n      :label=\"$tr('ui.examples.refresh', 'Refresh')\"\n    />\n  </FSCol>\n</template>\n\n<script lang=\"ts\">\nimport { defineComponent, ref } from \"vue\";\n\nimport type FSRangePicker from \"@dative-gpi/foundation-shared-components/components/FSRangePicker.vue\";\n\nexport default defineComponent({\n  name: \"RangePickerWithRefresh\",\n  setup() {\n    const startDate = ref(\"now - 3d\");\n    const endDate = ref(\"now\");\n    const modelValue = ref<[number, number]>([0, 0]);\n    const pickerRef = ref<typeof FSRangePicker | null>(null);\n\n    const refresh = (): void => {\n      pickerRef.value?.refresh();\n    };\n\n    return {\n      endDate,\n      modelValue,\n      pickerRef,\n      refresh,\n      startDate\n    };\n  }\n});\n</script>\n"
         },
         "shared-components-rangepicker--stops-playing-when-unmounted": {
           "id": "shared-components-rangepicker--stops-playing-when-unmounted",

@@ -5,25 +5,42 @@
       "name": "FSAccordion",
       "path": "./src/stories/shared/Accordion.stories.ts",
       "stories": {
+        "shared-components-accordion--default": {
+          "id": "shared-components-accordion--default",
+          "name": "Default",
+          "snippet": "<script lang=\"ts\" setup>\nimport FSAccordion from '@dative-gpi/foundation-shared-components/components/FSAccordion.vue';\nimport FSAccordionPanel from '@dative-gpi/foundation-shared-components/components/FSAccordionPanel.vue';\n</script>\n\n<template>\n  <FSAccordion\n  >\n    <FSAccordionPanel\n      title=\"First panel\"\n      content=\"Hello there\"\n    />\n    <FSAccordionPanel\n      title=\"Second panel\"\n      content=\"General Kenobi\"\n    />\n  </FSAccordion>\n</template>",
+          "template": [
+            "<script lang=\"ts\" setup>\nimport FSAccordion from '@dative-gpi/foundation-shared-components/components/FSAccordion.vue';\nimport FSAccordionPanel from '@dative-gpi/foundation-shared-components/components/FSAccordionPanel.vue';\n</script>\n\n<template>\n  <FSAccordion",
+            {
+              "kind": "props",
+              "except": [],
+              "separator": " ",
+              "spread": true,
+              "text": "",
+              "space": " "
+            },
+            "\n  >\n    <FSAccordionPanel\n      title=\"First panel\"\n      content=\"Hello there\"\n    />\n    <FSAccordionPanel\n      title=\"Second panel\"\n      content=\"General Kenobi\"\n    />\n  </FSAccordion>\n</template>"
+          ]
+        },
         "shared-components-accordion--slot-panel-one": {
           "id": "shared-components-accordion--slot-panel-one",
           "name": "Slot Panel One",
-          "warning": "No static snippet: the story template could not be resolved statically."
+          "snippet": "<template>\n  <FSAccordion\n    v-model=\"modelValue\"\n  >\n    <FSAccordionPanel\n      expandIcon=\"mdi-chevron-left\"\n      collapseIcon=\"mdi-chevron-down\"\n    >\n      <template\n        #title\n      >\n        <FSText>\n          {{ $tr(\"ui.examples.first-panel\", \"First panel\") }}\n        </FSText>\n      </template>\n      <template\n        #content\n      >\n        <FSIcon>\n          mdi-emoticon-cool-outline\n        </FSIcon>\n        <FSText>\n          {{ $tr(\"ui.examples.hello-there\", \"Hello there\") }}\n        </FSText>\n      </template>\n    </FSAccordionPanel>\n    <FSAccordionPanel\n      expandIcon=\"mdi-chevron-right\"\n      collapseIcon=\"mdi-chevron-down\"\n      actionPosition=\"start\"\n    >\n      <template\n        #title\n      >\n        <FSText>\n          {{ $tr(\"ui.examples.second-panel\", \"Second panel\") }}\n        </FSText>\n      </template>\n      <template\n        #content\n      >\n        <FSIcon>\n          mdi-emoticon-cool-outline\n        </FSIcon>\n        <FSText>\n          {{ $tr(\"ui.examples.hello-there\", \"Hello there\") }}\n        </FSText>\n      </template>\n    </FSAccordionPanel>\n  </FSAccordion>\n</template>\n\n<script lang=\"ts\">\nimport { defineComponent, ref } from \"vue\";\n\nexport default defineComponent({\n  name: \"AccordionSlotPanelOne\",\n  setup() {\n    const modelValue = ref<number | null>(null);\n\n    return {\n      modelValue\n    };\n  }\n});\n</script>\n"
         },
         "shared-components-accordion--slot-panel-two": {
           "id": "shared-components-accordion--slot-panel-two",
           "name": "Slot Panel Two",
-          "warning": "No static snippet: the story template could not be resolved statically."
+          "snippet": "<template>\n  <FSAccordion\n    v-model=\"modelValue\"\n  >\n    <FSAccordionPanel>\n      <template\n        #title\n      >\n        <FSText>\n          {{ $tr(\"ui.examples.second-panel\", \"Second panel\") }}\n        </FSText>\n      </template>\n      <template\n        #content\n      >\n        <FSIcon>\n          mdi-robot-angry-outline\n        </FSIcon>\n        <FSText>\n          {{ $tr(\"ui.examples.general-kenobi\", \"General kenobi\") }}\n        </FSText>\n        <FSButton\n          :label=\"$tr('ui.examples.click-here-to-see-more', 'Click here to see more')\"\n        />\n      </template>\n    </FSAccordionPanel>\n  </FSAccordion>\n</template>\n\n<script lang=\"ts\">\nimport { defineComponent, ref } from \"vue\";\n\nexport default defineComponent({\n  name: \"AccordionSlotPanelTwo\",\n  setup() {\n    const modelValue = ref<number | null>(null);\n\n    return {\n      modelValue\n    };\n  }\n});\n</script>\n"
         },
         "shared-components-accordion--prop-panel-one": {
           "id": "shared-components-accordion--prop-panel-one",
           "name": "Prop Panel One",
-          "warning": "No static snippet: the story template could not be resolved statically."
+          "snippet": "<template>\n  <FSAccordion\n    v-model=\"modelValue\"\n  >\n    <FSAccordionPanel\n      :title=\"$tr('ui.examples.first-panel', 'First panel')\"\n      content=\"Hello there\"\n    />\n  </FSAccordion>\n</template>\n\n<script lang=\"ts\">\nimport { defineComponent, ref } from \"vue\";\n\nexport default defineComponent({\n  name: \"AccordionPropPanelOne\",\n  setup() {\n    const modelValue = ref<number | null>(null);\n\n    return {\n      modelValue\n    };\n  }\n});\n</script>\n"
         },
         "shared-components-accordion--prop-panel-two": {
           "id": "shared-components-accordion--prop-panel-two",
           "name": "Prop Panel Two",
-          "warning": "No static snippet: the story template could not be resolved statically."
+          "snippet": "<template>\n  <FSAccordion\n    v-model=\"modelValue\"\n  >\n    <FSAccordionPanel\n      :title=\"$tr('ui.examples.second-panel', 'Second panel')\"\n      content=\"General Kenobi\"\n    />\n  </FSAccordion>\n</template>\n\n<script lang=\"ts\">\nimport { defineComponent, ref } from \"vue\";\n\nexport default defineComponent({\n  name: \"AccordionPropPanelTwo\",\n  setup() {\n    const modelValue = ref<number | null>(null);\n\n    return {\n      modelValue\n    };\n  }\n});\n</script>\n"
         }
       }
     }

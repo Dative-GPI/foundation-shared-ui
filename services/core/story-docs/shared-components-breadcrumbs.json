@@ -5,10 +5,36 @@
       "name": "FSBreadcrumbs",
       "path": "./src/stories/shared/Breadcrumbs.stories.ts",
       "stories": {
+        "shared-components-breadcrumbs--default": {
+          "id": "shared-components-breadcrumbs--default",
+          "name": "Default",
+          "snippet": "<script lang=\"ts\" setup>\nimport FSBreadcrumbs from '@dative-gpi/foundation-shared-components/components/FSBreadcrumbs.vue';\n\nconst items = [\n  { title: \"First\", disabled: false, to: \"/first\" },\n  { title: \"Second\", disabled: false, to: \"/second\" },\n  { title: \"Last\", disabled: true }\n];\n</script>\n\n<template>\n  <FSBreadcrumbs :items=\"items\" />\n</template>",
+          "template": [
+            "<script lang=\"ts\" setup>\nimport FSBreadcrumbs from '@dative-gpi/foundation-shared-components/components/FSBreadcrumbs.vue';\n\nconst items = ",
+            {
+              "kind": "value",
+              "in": "script",
+              "arg": "items",
+              "text": "[\n  { title: \"First\", disabled: false, to: \"/first\" },\n  { title: \"Second\", disabled: false, to: \"/second\" },\n  { title: \"Last\", disabled: true }\n]"
+            },
+            ";\n</script>\n\n<template>\n  <FSBreadcrumbs :items=\"items\"",
+            {
+              "kind": "props",
+              "except": [
+                "items"
+              ],
+              "separator": " ",
+              "spread": true,
+              "text": "",
+              "space": " "
+            },
+            " />\n</template>"
+          ]
+        },
         "shared-components-breadcrumbs--standard": {
           "id": "shared-components-breadcrumbs--standard",
           "name": "Standard",
-          "warning": "No static snippet: the `render` function could not be resolved statically."
+          "snippet": "<template>\n  <FSCol>\n    <FSBreadcrumbs\n      :items=\"items1\"\n    />\n    <FSBreadcrumbs\n      :items=\"items2\"\n    />\n    <FSBreadcrumbs\n      :items=\"items3\"\n    />\n  </FSCol>\n</template>\n\n<script lang=\"ts\">\nimport { defineComponent } from \"vue\";\n\nexport default defineComponent({\n  name: \"BreadcrumbsStandard\",\n  setup() {\n    const items1 = [\n      { title: \"First (clickable)\", disabled: false, to: \"/first\" },\n      { title: \"Second (disabled)\", disabled: true },\n      { title: \"Third (clickable)\", disabled: false, to: \"/third\" },\n      { title: \"Last (active)\", disabled: true }\n    ];\n    const items2 = [\n      { title: \"First\",  disabled: false, to: \"/first\" },\n      { title: \"Second\", disabled: true },\n      { title: \"Last with a really long name\", disabled: true }\n    ];\n    const items3 = [\n      { title: \"First\", disabled: false, to: \"/first\" },\n      { title: \"Second with a really long name\", disabled: true },\n      { title: \"Last\", disabled: true }\n    ];\n\n    return {\n      items1,\n      items2,\n      items3\n    };\n  }\n});\n</script>\n"
         }
       }
     }

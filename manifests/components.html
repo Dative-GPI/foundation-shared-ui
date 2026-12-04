@@ -620,7 +620,7 @@
 <header>
   <div class="wrap">
     <h1>Manifest Debugger</h1>
-    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">5/206 API errors</a><a class="filter-pill info" data-k="infos" href="#filter-infos">206/206 infos</a><a class="filter-pill" data-k="no-api" href="#filter-no-api">3/206 without API description</a><span class="filter-pill ok" aria-disabled="true">390 stories ok</span><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">297/390 incomplete snippets</a><a class="filter-pill ok" data-k="docs" href="#filter-docs">1 doc ok</a></div>
+    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">5/206 API errors</a><a class="filter-pill info" data-k="infos" href="#filter-infos">206/206 infos</a><a class="filter-pill" data-k="no-api" href="#filter-no-api">3/206 without API description</a><span class="filter-pill ok" aria-disabled="true">411 stories ok</span><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">265/411 incomplete snippets</a><a class="filter-pill ok" data-k="docs" href="#filter-docs">1 doc ok</a></div>
   </div>
 </header>
 <main>
@@ -1578,7 +1578,7 @@ export const NestedFadeOut: Story = {
   no-error
   has-info
   no-story-error
-  has-story-warning
+  no-story-warning
   
   no-doc-error"
   role="listitem"
@@ -1589,7 +1589,7 @@ export const NestedFadeOut: Story = {
       <div class="badges">
         <label for="c-4-shared-components-accordion-props" class="badge ok as-toggle">API description</label>
         <label for="c-4-shared-components-accordion-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-4-shared-components-accordion-stories" class="badge ok as-toggle">4 stories · 4 incomplete</label>
+        <label for="c-4-shared-components-accordion-stories" class="badge ok as-toggle">5 stories</label>
         
         
       </div>
@@ -1650,43 +1650,229 @@ export type FSAccordionExposed = {
           
             <div class="note ok">
               <div class="row">
-                <span class="ex-name">Slot Panel One</span>
-                <span class="badge info">incomplete example</span>
+                <span class="ex-name">Default</span>
+                <span class="badge ok">story ok</span>
               </div>
               
               
+              <pre><code>&lt;script lang=&quot;ts&quot; setup&gt;
+import FSAccordion from &#39;@dative-gpi/foundation-shared-components/components/FSAccordion.vue&#39;;
+import FSAccordionPanel from &#39;@dative-gpi/foundation-shared-components/components/FSAccordionPanel.vue&#39;;
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;FSAccordion
+  &gt;
+    &lt;FSAccordionPanel
+      title=&quot;First panel&quot;
+      content=&quot;Hello there&quot;
+    /&gt;
+    &lt;FSAccordionPanel
+      title=&quot;Second panel&quot;
+      content=&quot;General Kenobi&quot;
+    /&gt;
+  &lt;/FSAccordion&gt;
+&lt;/template&gt;</code></pre>
               
-              <div class="snippet-warning">No static snippet: the story template could not be resolved statically.</div>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Slot Panel One</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>&lt;template&gt;
+  &lt;FSAccordion
+    v-model=&quot;modelValue&quot;
+  &gt;
+    &lt;FSAccordionPanel
+      expandIcon=&quot;mdi-chevron-left&quot;
+      collapseIcon=&quot;mdi-chevron-down&quot;
+    &gt;
+      &lt;template
+        #title
+      &gt;
+        &lt;FSText&gt;
+          {{ $tr(&quot;ui.examples.first-panel&quot;, &quot;First panel&quot;) }}
+        &lt;/FSText&gt;
+      &lt;/template&gt;
+      &lt;template
+        #content
+      &gt;
+        &lt;FSIcon&gt;
+          mdi-emoticon-cool-outline
+        &lt;/FSIcon&gt;
+        &lt;FSText&gt;
+          {{ $tr(&quot;ui.examples.hello-there&quot;, &quot;Hello there&quot;) }}
+        &lt;/FSText&gt;
+      &lt;/template&gt;
+    &lt;/FSAccordionPanel&gt;
+    &lt;FSAccordionPanel
+      expandIcon=&quot;mdi-chevron-right&quot;
+      collapseIcon=&quot;mdi-chevron-down&quot;
+      actionPosition=&quot;start&quot;
+    &gt;
+      &lt;template
+        #title
+      &gt;
+        &lt;FSText&gt;
+          {{ $tr(&quot;ui.examples.second-panel&quot;, &quot;Second panel&quot;) }}
+        &lt;/FSText&gt;
+      &lt;/template&gt;
+      &lt;template
+        #content
+      &gt;
+        &lt;FSIcon&gt;
+          mdi-emoticon-cool-outline
+        &lt;/FSIcon&gt;
+        &lt;FSText&gt;
+          {{ $tr(&quot;ui.examples.hello-there&quot;, &quot;Hello there&quot;) }}
+        &lt;/FSText&gt;
+      &lt;/template&gt;
+    &lt;/FSAccordionPanel&gt;
+  &lt;/FSAccordion&gt;
+&lt;/template&gt;
+
+&lt;script lang=&quot;ts&quot;&gt;
+import { defineComponent, ref } from &quot;vue&quot;;
+
+export default defineComponent({
+  name: &quot;AccordionSlotPanelOne&quot;,
+  setup() {
+    const modelValue = ref&lt;number | null&gt;(null);
+
+    return {
+      modelValue
+    };
+  }
+});
+&lt;/script&gt;
+</code></pre>
+              
             </div>
             <div class="note ok">
               <div class="row">
                 <span class="ex-name">Slot Panel Two</span>
-                <span class="badge info">incomplete example</span>
+                <span class="badge ok">story ok</span>
               </div>
               
               
+              <pre><code>&lt;template&gt;
+  &lt;FSAccordion
+    v-model=&quot;modelValue&quot;
+  &gt;
+    &lt;FSAccordionPanel&gt;
+      &lt;template
+        #title
+      &gt;
+        &lt;FSText&gt;
+          {{ $tr(&quot;ui.examples.second-panel&quot;, &quot;Second panel&quot;) }}
+        &lt;/FSText&gt;
+      &lt;/template&gt;
+      &lt;template
+        #content
+      &gt;
+        &lt;FSIcon&gt;
+          mdi-robot-angry-outline
+        &lt;/FSIcon&gt;
+        &lt;FSText&gt;
+          {{ $tr(&quot;ui.examples.general-kenobi&quot;, &quot;General kenobi&quot;) }}
+        &lt;/FSText&gt;
+        &lt;FSButton
+          :label=&quot;$tr(&#39;ui.examples.click-here-to-see-more&#39;, &#39;Click here to see more&#39;)&quot;
+        /&gt;
+      &lt;/template&gt;
+    &lt;/FSAccordionPanel&gt;
+  &lt;/FSAccordion&gt;
+&lt;/template&gt;
+
+&lt;script lang=&quot;ts&quot;&gt;
+import { defineComponent, ref } from &quot;vue&quot;;
+
+export default defineComponent({
+  name: &quot;AccordionSlotPanelTwo&quot;,
+  setup() {
+    const modelValue = ref&lt;number | null&gt;(null);
+
+    return {
+      modelValue
+    };
+  }
+});
+&lt;/script&gt;
+</code></pre>
               
-              <div class="snippet-warning">No static snippet: the story template could not be resolved statically.</div>
             </div>
             <div class="note ok">
               <div class="row">
                 <span class="ex-name">Prop Panel One</span>
-                <span class="badge info">incomplete example</span>
+                <span class="badge ok">story ok</span>
               </div>
               
               
+              <pre><code>&lt;template&gt;
+  &lt;FSAccordion
+    v-model=&quot;modelValue&quot;
+  &gt;
+    &lt;FSAccordionPanel
+      :title=&quot;$tr(&#39;ui.examples.first-panel&#39;, &#39;First panel&#39;)&quot;
+      content=&quot;Hello there&quot;
+    /&gt;
+  &lt;/FSAccordion&gt;
+&lt;/template&gt;
+
+&lt;script lang=&quot;ts&quot;&gt;
+import { defineComponent, ref } from &quot;vue&quot;;
+
+export default defineComponent({
+  name: &quot;AccordionPropPanelOne&quot;,
+  setup() {
+    const modelValue = ref&lt;number | null&gt;(null);
+
+    return {
+      modelValue
+    };
+  }
+});
+&lt;/script&gt;
+</code></pre>
               
-              <div class="snippet-warning">No static snippet: the story template could not be resolved statically.</div>
             </div>
             <div class="note ok">
               <div class="row">
                 <span class="ex-name">Prop Panel Two</span>
-                <span class="badge info">incomplete example</span>
+                <span class="badge ok">story ok</span>
               </div>
               
               
+              <pre><code>&lt;template&gt;
+  &lt;FSAccordion
+    v-model=&quot;modelValue&quot;
+  &gt;
+    &lt;FSAccordionPanel
+      :title=&quot;$tr(&#39;ui.examples.second-panel&#39;, &#39;Second panel&#39;)&quot;
+      content=&quot;General Kenobi&quot;
+    /&gt;
+  &lt;/FSAccordion&gt;
+&lt;/template&gt;
+
+&lt;script lang=&quot;ts&quot;&gt;
+import { defineComponent, ref } from &quot;vue&quot;;
+
+export default defineComponent({
+  name: &quot;AccordionPropPanelTwo&quot;,
+  setup() {
+    const modelValue = ref&lt;number | null&gt;(null);
+
+    return {
+      modelValue
+    };
+  }
+});
+&lt;/script&gt;
+</code></pre>
               
-              <div class="snippet-warning">No static snippet: the story template could not be resolved statically.</div>
             </div>
         </div>
     
@@ -2530,6 +2716,8 @@ export type FSAutocompleteChartProps = {
   label?: string | null;
   /** @default false */
   multiple?: boolean;
+  /** @default false */
+  toggleSetDisabled?: boolean;
   /** @default null */
   chartOrganisationTypeFilters?: ChartOrganisationTypeFilters;
   /** @default null */
@@ -2538,8 +2726,6 @@ export type FSAutocompleteChartProps = {
   ignoreChartOrganisationTypes?: boolean;
   /** @default false */
   ignoreChartOrganisations?: boolean;
-  /** @default false */
-  toggleSetDisabled?: boolean;
 }
 ```
 
@@ -2671,8 +2857,6 @@ export type FSAutocompleteDashboardProps = {
   label?: string | null;
   /** @default false */
   multiple?: boolean;
-  /** @default false */
-  toggleSetDisabled?: boolean;
   /** @default null */
   dashboardOrganisationTypeFilters?: DashboardOrganisationTypeFilters;
   /** @default null */
@@ -2683,6 +2867,8 @@ export type FSAutocompleteDashboardProps = {
   ignoreDashboardOrganisationTypes?: boolean;
   /** @default false */
   ignoreDashboardOrganisations?: boolean;
+  /** @default false */
+  toggleSetDisabled?: boolean;
 }
 ```
 
@@ -2812,10 +2998,10 @@ export type FSAutocompleteDashboardOrganisationProps = {
   label?: string | null;
   /** @default false */
   multiple?: boolean;
-  /** @default false */
-  toggleSetDisabled?: boolean;
   /** @default null */
   dashboardOrganisationFilters?: DashboardOrganisationFilters;
+  /** @default false */
+  toggleSetDisabled?: boolean;
 }
 ```
 
@@ -10053,7 +10239,7 @@ export type FSDataTableExposed = {
   no-error
   has-info
   no-story-error
-  has-story-warning
+  no-story-warning
   
   no-doc-error"
   role="listitem"
@@ -10064,7 +10250,7 @@ export type FSDataTableExposed = {
       <div class="badges">
         <label for="c-56-shared-components-breadcrumbs-props" class="badge ok as-toggle">API description</label>
         <label for="c-56-shared-components-breadcrumbs-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-56-shared-components-breadcrumbs-stories" class="badge ok as-toggle">1 story · 1 incomplete</label>
+        <label for="c-56-shared-components-breadcrumbs-stories" class="badge ok as-toggle">2 stories</label>
         
         
       </div>
@@ -10124,13 +10310,80 @@ export type FSBreadcrumbsProps = {
           
             <div class="note ok">
               <div class="row">
-                <span class="ex-name">Standard</span>
-                <span class="badge info">incomplete example</span>
+                <span class="ex-name">Default</span>
+                <span class="badge ok">story ok</span>
               </div>
               
               
+              <pre><code>&lt;script lang=&quot;ts&quot; setup&gt;
+import FSBreadcrumbs from &#39;@dative-gpi/foundation-shared-components/components/FSBreadcrumbs.vue&#39;;
+
+const items = [
+  { title: &quot;First&quot;, disabled: false, to: &quot;/first&quot; },
+  { title: &quot;Second&quot;, disabled: false, to: &quot;/second&quot; },
+  { title: &quot;Last&quot;, disabled: true }
+];
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;FSBreadcrumbs :items=&quot;items&quot; /&gt;
+&lt;/template&gt;</code></pre>
               
-              <div class="snippet-warning">No static snippet: the `render` function could not be resolved statically.</div>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Standard</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>&lt;template&gt;
+  &lt;FSCol&gt;
+    &lt;FSBreadcrumbs
+      :items=&quot;items1&quot;
+    /&gt;
+    &lt;FSBreadcrumbs
+      :items=&quot;items2&quot;
+    /&gt;
+    &lt;FSBreadcrumbs
+      :items=&quot;items3&quot;
+    /&gt;
+  &lt;/FSCol&gt;
+&lt;/template&gt;
+
+&lt;script lang=&quot;ts&quot;&gt;
+import { defineComponent } from &quot;vue&quot;;
+
+export default defineComponent({
+  name: &quot;BreadcrumbsStandard&quot;,
+  setup() {
+    const items1 = [
+      { title: &quot;First (clickable)&quot;, disabled: false, to: &quot;/first&quot; },
+      { title: &quot;Second (disabled)&quot;, disabled: true },
+      { title: &quot;Third (clickable)&quot;, disabled: false, to: &quot;/third&quot; },
+      { title: &quot;Last (active)&quot;, disabled: true }
+    ];
+    const items2 = [
+      { title: &quot;First&quot;,  disabled: false, to: &quot;/first&quot; },
+      { title: &quot;Second&quot;, disabled: true },
+      { title: &quot;Last with a really long name&quot;, disabled: true }
+    ];
+    const items3 = [
+      { title: &quot;First&quot;, disabled: false, to: &quot;/first&quot; },
+      { title: &quot;Second with a really long name&quot;, disabled: true },
+      { title: &quot;Last&quot;, disabled: true }
+    ];
+
+    return {
+      items1,
+      items2,
+      items3
+    };
+  }
+});
+&lt;/script&gt;
+</code></pre>
+              
             </div>
         </div>
     
@@ -10949,7 +11202,7 @@ import FSButton from &#39;@dative-gpi/foundation-shared-components/components/FS
       <div class="badges">
         <label for="c-58-shared-components-card-props" class="badge ok as-toggle">API description</label>
         <label for="c-58-shared-components-card-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-58-shared-components-card-stories" class="badge ok as-toggle">3 stories · 2 incomplete</label>
+        <label for="c-58-shared-components-card-stories" class="badge ok as-toggle">4 stories · 1 incomplete</label>
         
         
       </div>
@@ -11085,8 +11338,8 @@ export type FSCardExposed = {
           
             <div class="note ok">
               <div class="row">
-                <span class="ex-name">Default</span>
-                <span class="badge ok">story ok</span>
+                <span class="ex-name">Playground</span>
+                <span class="badge info">incomplete example</span>
               </div>
               
               
@@ -11097,125 +11350,205 @@ import FSSpan from &#39;@dative-gpi/foundation-shared-components/components/FSSp
 
 &lt;template&gt;
   &lt;FSCard
-    :clickable=&quot;false&quot; padding=&quot;16px&quot;
+    padding=&quot;16px&quot;
   &gt;
-    &lt;FSSpan&gt;I am a card content&lt;/FSSpan&gt;
+    &lt;FSSpan&gt;
+      I am a card content
+    &lt;/FSSpan&gt;
   &lt;/FSCard&gt;
 &lt;/template&gt;</code></pre>
+              <div class="snippet-warning">Incomplete snippet: `variant: CardVariants.Background` could not be resolved statically.</div>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Default</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>&lt;template&gt;
+  &lt;FSCard
+    padding=&quot;16px&quot;
+    :clickable=&quot;false&quot;
+  &gt;
+    &lt;FSSpan&gt;
+      {{ $tr(&quot;ui.examples.i-am-a-card-content&quot;, &quot;I am a card content&quot;) }}
+    &lt;/FSSpan&gt;
+  &lt;/FSCard&gt;
+&lt;/template&gt;
+
+&lt;script lang=&quot;ts&quot;&gt;
+import { defineComponent } from &quot;vue&quot;;
+
+export default defineComponent({
+  name: &quot;CardDefault&quot;
+});
+&lt;/script&gt;
+</code></pre>
               
             </div>
             <div class="note ok">
               <div class="row">
                 <span class="ex-name">Variants</span>
-                <span class="badge info">incomplete example</span>
+                <span class="badge ok">story ok</span>
               </div>
               
               
-              <pre><code>&lt;script lang=&quot;ts&quot; setup&gt;
-import { ColorEnum } from &quot;@dative-gpi/foundation-shared-components/models&quot;;
-import FSCard from &#39;@dative-gpi/foundation-shared-components/components/FSCard.vue&#39;;
-import FSSpan from &#39;@dative-gpi/foundation-shared-components/components/FSSpan.vue&#39;;
-&lt;/script&gt;
-
-&lt;template&gt;
-  &lt;div
-      style=&quot;display: flex; flex-direction: row; gap: 16px;&quot;
+              <pre><code>&lt;template&gt;
+  &lt;FSRow
+    gap=&quot;16px&quot;
+    :wrap=&quot;false&quot;
   &gt;
-      &lt;FSCard
+    &lt;FSCard
       padding=&quot;16px&quot;
+      :color=&quot;ColorEnum.Primary&quot;
       variant=&quot;background&quot;
-      &gt;
-      &lt;FSSpan&gt;Variant : background&lt;/FSSpan&gt;
-      &lt;/FSCard&gt;
-      &lt;FSCard
+    &gt;
+      &lt;FSSpan&gt;
+        {{ $tr(&quot;ui.examples.variant-background&quot;, &quot;Variant : background&quot;) }}
+      &lt;/FSSpan&gt;
+    &lt;/FSCard&gt;
+    &lt;FSCard
       padding=&quot;16px&quot;
+      :color=&quot;ColorEnum.Primary&quot;
       variant=&quot;standard&quot;
-      &gt;
-      &lt;FSSpan&gt;Variant : standard&lt;/FSSpan&gt;
-      &lt;/FSCard&gt;
-      &lt;FSCard
+    &gt;
+      &lt;FSSpan&gt;
+        {{ $tr(&quot;ui.examples.variant-standard&quot;, &quot;Variant : standard&quot;) }}
+      &lt;/FSSpan&gt;
+    &lt;/FSCard&gt;
+    &lt;FSCard
       padding=&quot;16px&quot;
+      :color=&quot;ColorEnum.Primary&quot;
       variant=&quot;full&quot;
-      &gt;
-      &lt;FSSpan&gt;Variant : full&lt;/FSSpan&gt;
-      &lt;/FSCard&gt;
-      &lt;FSCard
+    &gt;
+      &lt;FSSpan&gt;
+        {{ $tr(&quot;ui.examples.variant-full&quot;, &quot;Variant : full&quot;) }}
+      &lt;/FSSpan&gt;
+    &lt;/FSCard&gt;
+    &lt;FSCard
       padding=&quot;16px&quot;
       :color=&quot;[ColorEnum.Primary, ColorEnum.Error]&quot;
       variant=&quot;gradient&quot;
-      &gt;
-      &lt;FSSpan&gt;Variant : gradient&lt;/FSSpan&gt;
-      &lt;/FSCard&gt;
-  &lt;/div&gt;
-&lt;/template&gt;</code></pre>
-              <div class="snippet-warning">Incomplete snippet: `color: ColorEnum.Primary` could not be resolved statically.</div>
+    &gt;
+      &lt;FSSpan&gt;
+        {{ $tr(&quot;ui.examples.variant-gradient&quot;, &quot;Variant : gradient&quot;) }}
+      &lt;/FSSpan&gt;
+    &lt;/FSCard&gt;
+  &lt;/FSRow&gt;
+&lt;/template&gt;
+
+&lt;script lang=&quot;ts&quot;&gt;
+import { defineComponent } from &quot;vue&quot;;
+
+import { ColorEnum } from &quot;@dative-gpi/foundation-shared-components/models&quot;;
+
+export default defineComponent({
+  name: &quot;CardVariants&quot;,
+  setup() {
+    return {
+      ColorEnum
+    };
+  }
+});
+&lt;/script&gt;
+</code></pre>
+              
             </div>
             <div class="note ok">
               <div class="row">
                 <span class="ex-name">Clickables</span>
-                <span class="badge info">incomplete example</span>
+                <span class="badge ok">story ok</span>
               </div>
               
               
-              <pre><code>&lt;script lang=&quot;ts&quot; setup&gt;
-import { ColorEnum } from &quot;@dative-gpi/foundation-shared-components/models&quot;;
-import FSCard from &#39;@dative-gpi/foundation-shared-components/components/FSCard.vue&#39;;
-import FSIcon from &#39;@dative-gpi/foundation-shared-components/components/FSIcon.vue&#39;;
-import FSSpan from &#39;@dative-gpi/foundation-shared-components/components/FSSpan.vue&#39;;
-&lt;/script&gt;
-
-&lt;template&gt;
-  &lt;div
-      style=&quot;display: flex; flex-direction: row; gap: 16px;&quot;
+              <pre><code>&lt;template&gt;
+  &lt;FSRow
+    gap=&quot;16px&quot;
+    :wrap=&quot;false&quot;
   &gt;
-      &lt;FSCard
-          padding=&quot;16px&quot; variant=&quot;standard&quot;
-          href=&quot;https://dative-gpi.com&quot;
+    &lt;FSCard
+      padding=&quot;16px&quot;
+      :color=&quot;ColorEnum.Primary&quot;
+      variant=&quot;standard&quot;
+      href=&quot;https://dative-gpi.com&quot;
+    &gt;
+      &lt;FSSpan&gt;
+        {{ $tr(&quot;ui.examples.href&quot;, &quot;Href&quot;) }}
+      &lt;/FSSpan&gt;
+    &lt;/FSCard&gt;
+    &lt;FSCard
+      padding=&quot;16px&quot;
+      :color=&quot;ColorEnum.Primary&quot;
+      variant=&quot;standard&quot;
+      :to=&quot;{ name: &#39;About&#39; }&quot;
+    &gt;
+      &lt;FSSpan&gt;
+        {{ $tr(&quot;ui.examples.router-link&quot;, &quot;Router Link&quot;) }}
+      &lt;/FSSpan&gt;
+    &lt;/FSCard&gt;
+    &lt;FSCard
+      padding=&quot;16px&quot;
+      :color=&quot;ColorEnum.Primary&quot;
+      variant=&quot;standard&quot;
+      @click=&quot;onClick&quot;
+    &gt;
+      &lt;template
+        #default=&quot;{ contentVariant }&quot;
       &gt;
+        &lt;FSIcon
+          icon=&quot;mdi-check&quot;
+          :variant=&quot;contentVariant&quot;
+          :color=&quot;ColorEnum.Error&quot;
+          size=&quot;16&quot;
+        /&gt;
         &lt;FSSpan&gt;
-          Href
+          {{ $tr(&quot;ui.examples.clicked-times&quot;, &quot;Clicked {0} times&quot;, clicks) }}
         &lt;/FSSpan&gt;
-      &lt;/FSCard&gt;
-      &lt;FSCard
-          padding=&quot;16px&quot; variant=&quot;standard&quot;
-          :to=&quot;{ name: &#39;About&#39; }&quot;
-      &gt;
-        &lt;FSSpan&gt;
-          Router Link
-        &lt;/FSSpan&gt;
-      &lt;/FSCard&gt;
-     &lt;FSCard
-          padding=&quot;16px&quot; variant=&quot;standard&quot; 
-          @click=&quot;() =&gt; console.log(&#39;Card clicked&#39;)&quot;
-      &gt;
-          &lt;template #default=&quot;{ contentVariant }&quot;&gt;
-              &lt;FSIcon
-                  icon=&quot;mdi-check&quot;
-                  :variant=&quot;contentVariant&quot;
-                  color=&quot;error&quot;
-                  size=&quot;16&quot;
-              /&gt;
-              &lt;FSSpan&gt;
-                Clickable event
-              &lt;/FSSpan&gt;
-          &lt;/template&gt;
-      &lt;/FSCard&gt;
-      &lt;FSCard
-        :clickable=&quot;true&quot;
-        type=&quot;submit&quot;
-        padding=&quot;16px&quot; variant=&quot;standard&quot;
-      &gt;
-          &lt;FSIcon
-              icon=&quot;mdi-check&quot;
-              size=&quot;16&quot;
-          /&gt;
-          &lt;FSSpan&gt;
-            Clickable submit
-          &lt;/FSSpan&gt;
-      &lt;/FSCard&gt;
-  &lt;/div&gt;
-&lt;/template&gt;</code></pre>
-              <div class="snippet-warning">Incomplete snippet: `color: ColorEnum.Primary` could not be resolved statically.</div>
+      &lt;/template&gt;
+    &lt;/FSCard&gt;
+    &lt;FSCard
+      :clickable=&quot;true&quot;
+      type=&quot;submit&quot;
+      padding=&quot;16px&quot;
+      :color=&quot;ColorEnum.Primary&quot;
+      variant=&quot;standard&quot;
+    &gt;
+      &lt;FSIcon
+        icon=&quot;mdi-check&quot;
+        size=&quot;16&quot;
+      /&gt;
+      &lt;FSSpan&gt;
+        {{ $tr(&quot;ui.examples.clickable-submit&quot;, &quot;Clickable submit&quot;) }}
+      &lt;/FSSpan&gt;
+    &lt;/FSCard&gt;
+  &lt;/FSRow&gt;
+&lt;/template&gt;
+
+&lt;script lang=&quot;ts&quot;&gt;
+import { defineComponent, ref } from &quot;vue&quot;;
+
+import { ColorEnum } from &quot;@dative-gpi/foundation-shared-components/models&quot;;
+
+export default defineComponent({
+  name: &quot;CardClickables&quot;,
+  setup() {
+    const clicks = ref(0);
+
+    const onClick = (): void =&gt; {
+      clicks.value++;
+    };
+
+    return {
+      ColorEnum,
+      clicks,
+      onClick
+    };
+  }
+});
+&lt;/script&gt;
+</code></pre>
+              
             </div>
         </div>
     
@@ -11239,7 +11572,7 @@ import FSSpan from &#39;@dative-gpi/foundation-shared-components/components/FSSp
       <div class="badges">
         <label for="c-59-shared-components-cardplaceholder-props" class="badge ok as-toggle">API description</label>
         <label for="c-59-shared-components-cardplaceholder-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-59-shared-components-cardplaceholder-stories" class="badge ok as-toggle">1 story</label>
+        <label for="c-59-shared-components-cardplaceholder-stories" class="badge ok as-toggle">2 stories</label>
         
         
       </div>
@@ -11327,7 +11660,7 @@ export type FSCardPlaceholderExposed = {
           
             <div class="note ok">
               <div class="row">
-                <span class="ex-name">Variations</span>
+                <span class="ex-name">Default</span>
                 <span class="badge ok">story ok</span>
               </div>
               
@@ -11337,14 +11670,55 @@ import FSCardPlaceholder from &#39;@dative-gpi/foundation-shared-components/comp
 &lt;/script&gt;
 
 &lt;template&gt;
-  &lt;div style=&quot;display: flex; flex-direction: column; gap: 10px;&quot;&gt;
-      &lt;FSCardPlaceholder
-          icon=&quot;mdi-plus-circle-outline&quot;
-          label=&quot;Click here to start&quot;
-          @click=&quot;console.log(&#39;clicked&#39;)&quot;
-      /&gt;
-  &lt;/div&gt;
+  &lt;FSCardPlaceholder
+    icon=&quot;mdi-plus-circle-outline&quot;
+    label=&quot;Click here to start&quot;
+  /&gt;
 &lt;/template&gt;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Variations</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>&lt;template&gt;
+  &lt;FSCol
+    gap=&quot;10px&quot;
+  &gt;
+    &lt;FSCardPlaceholder
+      icon=&quot;mdi-plus-circle-outline&quot;
+      :label=&quot;$tr(&#39;ui.examples.click-here-to-start&#39;, &#39;Click here to start&#39;)&quot;
+      @click=&quot;onClick&quot;
+    /&gt;
+    &lt;FSText&gt;
+      {{ $tr(&quot;ui.examples.clicked-times&quot;, &quot;Clicked {0} times&quot;, clicks) }}
+    &lt;/FSText&gt;
+  &lt;/FSCol&gt;
+&lt;/template&gt;
+
+&lt;script lang=&quot;ts&quot;&gt;
+import { defineComponent, ref } from &quot;vue&quot;;
+
+export default defineComponent({
+  name: &quot;CardPlaceholderVariations&quot;,
+  setup() {
+    const clicks = ref(0);
+
+    const onClick = (): void =&gt; {
+      clicks.value++;
+    };
+
+    return {
+      clicks,
+      onClick
+    };
+  }
+});
+&lt;/script&gt;
+</code></pre>
               
             </div>
         </div>
@@ -11369,7 +11743,7 @@ import FSCardPlaceholder from &#39;@dative-gpi/foundation-shared-components/comp
       <div class="badges">
         <span class="badge">no API description</span>
         <label for="c-60-shared-components-carousel-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-60-shared-components-carousel-stories" class="badge ok as-toggle">1 story</label>
+        <label for="c-60-shared-components-carousel-stories" class="badge ok as-toggle">2 stories</label>
         
         
       </div>
@@ -11413,34 +11787,74 @@ import FSCardPlaceholder from &#39;@dative-gpi/foundation-shared-components/comp
           
             <div class="note ok">
               <div class="row">
-                <span class="ex-name">Variations</span>
+                <span class="ex-name">Default</span>
                 <span class="badge ok">story ok</span>
               </div>
               
               
               <pre><code>&lt;script lang=&quot;ts&quot; setup&gt;
-import FSButton from &#39;@dative-gpi/foundation-shared-components/components/FSButton.vue&#39;;
 import FSCarousel from &#39;@dative-gpi/foundation-shared-components/components/carousels/FSCarousel.vue&#39;;
 import FSCarouselItem from &#39;@dative-gpi/foundation-shared-components/components/carousels/FSCarouselItem.vue&#39;;
 &lt;/script&gt;
 
 &lt;template&gt;
-  &lt;div style=&quot;display: flex; flex-direction: column; gap: 10px; align: center;&quot;&gt;
-    &lt;FSCarousel  direction=&quot;vertical&quot; :continuous=&quot;false&quot; :interval=&quot;1000&quot; :cycle=&quot;false&quot; :showArrows=&quot;&#39;hover&#39;&quot; &gt;
-        &lt;FSCarouselItem&gt;
-            &lt;FSButton&gt; Primary color &lt;/FSButton&gt; 
-        &lt;/FSCarouselItem&gt;
-
-        &lt;FSCarouselItem&gt;
-            &lt;FSButton&gt; Secondary color &lt;/FSButton&gt;
-        &lt;/FSCarouselItem&gt;
-
-        &lt;FSCarouselItem&gt;
-            &lt;FSButton&gt; Tertiary color &lt;/FSButton&gt;
-        &lt;/FSCarouselItem&gt;
-    &lt;/FSCarousel&gt;
-  &lt;/div&gt;
+  &lt;FSCarousel
+  &gt;
+    &lt;FSCarouselItem&gt;
+      First slide
+    &lt;/FSCarouselItem&gt;
+    &lt;FSCarouselItem&gt;
+      Second slide
+    &lt;/FSCarouselItem&gt;
+  &lt;/FSCarousel&gt;
 &lt;/template&gt;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Variations</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>&lt;template&gt;
+  &lt;FSCol
+    gap=&quot;10px&quot;
+  &gt;
+    &lt;FSCarousel
+      direction=&quot;vertical&quot;
+      :continuous=&quot;false&quot;
+      :interval=&quot;1000&quot;
+      :cycle=&quot;false&quot;
+      showArrows=&quot;hover&quot;
+    &gt;
+      &lt;FSCarouselItem&gt;
+        &lt;FSButton&gt;
+          {{ $tr(&quot;ui.examples.primary-color&quot;, &quot;Primary color&quot;) }}
+        &lt;/FSButton&gt;
+      &lt;/FSCarouselItem&gt;
+      &lt;FSCarouselItem&gt;
+        &lt;FSButton&gt;
+          {{ $tr(&quot;ui.examples.secondary-color&quot;, &quot;Secondary color&quot;) }}
+        &lt;/FSButton&gt;
+      &lt;/FSCarouselItem&gt;
+      &lt;FSCarouselItem&gt;
+        &lt;FSButton&gt;
+          {{ $tr(&quot;ui.examples.tertiary-color&quot;, &quot;Tertiary color&quot;) }}
+        &lt;/FSButton&gt;
+      &lt;/FSCarouselItem&gt;
+    &lt;/FSCarousel&gt;
+  &lt;/FSCol&gt;
+&lt;/template&gt;
+
+&lt;script lang=&quot;ts&quot;&gt;
+import { defineComponent } from &quot;vue&quot;;
+
+export default defineComponent({
+  name: &quot;CarouselVariations&quot;
+});
+&lt;/script&gt;
+</code></pre>
               
             </div>
         </div>
@@ -12477,167 +12891,259 @@ import FSChip from &#39;@dative-gpi/foundation-shared-components/components/FSCh
               </div>
               
               
-              <pre><code>&lt;script lang=&quot;ts&quot; setup&gt;
-import FSChip from &#39;@dative-gpi/foundation-shared-components/components/FSChip.vue&#39;;
-import FSIcon from &#39;@dative-gpi/foundation-shared-components/components/FSIcon.vue&#39;;
-import FSSpan from &#39;@dative-gpi/foundation-shared-components/components/FSSpan.vue&#39;;
-import FSText from &#39;@dative-gpi/foundation-shared-components/components/FSText.vue&#39;;
-&lt;/script&gt;
-
-&lt;template&gt;
-  &lt;div style=&quot;display: flex; flex-direction: column; gap: 10px;&quot;&gt;
-    &lt;FSText&gt; With slots (default &amp; button) &lt;/FSText&gt;
-    &lt;div style=&quot;display: flex; gap: 10px; flex-wrap: wrap;&quot;&gt;
-      &lt;FSChip color=&quot;primary&quot; clickable&gt;
-        &lt;FSIcon size=&quot;s&quot;&gt; mdi-emoticon-cool-outline &lt;/FSIcon&gt;
-        &lt;FSSpan font=&quot;text-overline&quot;&gt; Primary, full&lt;/FSSpan&gt;
+              <pre><code>&lt;template&gt;
+  &lt;FSCol
+    gap=&quot;10px&quot;
+  &gt;
+    &lt;FSText&gt;
+      {{ $tr(&quot;ui.examples.with-slots-default-button&quot;, &quot;With slots (default &amp; button)&quot;) }}
+    &lt;/FSText&gt;
+    &lt;FSRow
+      gap=&quot;10px&quot;
+    &gt;
+      &lt;FSChip
+        :color=&quot;ColorEnum.Primary&quot;
+        :clickable=&quot;true&quot;
+      &gt;
+        &lt;FSIcon
+          size=&quot;s&quot;
+        &gt;
+          mdi-emoticon-cool-outline
+        &lt;/FSIcon&gt;
+        &lt;FSSpan
+          font=&quot;text-overline&quot;
+        &gt;
+          {{ $tr(&quot;ui.examples.primary-full&quot;, &quot;Primary, full&quot;) }}
+        &lt;/FSSpan&gt;
       &lt;/FSChip&gt;
-      &lt;FSChip color=&quot;success&quot; variant=&quot;standard&quot; clickable&gt;
-        &lt;FSSpan font=&quot;text-overline&quot;&gt; Success, standard&lt;/FSSpan&gt;
+      &lt;FSChip
+        :color=&quot;ColorEnum.Success&quot;
+        variant=&quot;standard&quot;
+        :clickable=&quot;true&quot;
+      &gt;
+        &lt;FSSpan
+          font=&quot;text-overline&quot;
+        &gt;
+          {{ $tr(&quot;ui.examples.success-standard&quot;, &quot;Success, standard&quot;) }}
+        &lt;/FSSpan&gt;
       &lt;/FSChip&gt;
-      &lt;FSChip color=&quot;warning&quot; clickable&gt;
-        &lt;FSSpan font=&quot;text-overline&quot;&gt; Warning, full&lt;/FSSpan&gt;
+      &lt;FSChip
+        :color=&quot;ColorEnum.Warning&quot;
+        :clickable=&quot;true&quot;
+      &gt;
+        &lt;FSSpan
+          font=&quot;text-overline&quot;
+        &gt;
+          {{ $tr(&quot;ui.examples.warning-full&quot;, &quot;Warning, full&quot;) }}
+        &lt;/FSSpan&gt;
       &lt;/FSChip&gt;
-      &lt;FSChip color=&quot;error&quot; variant=&quot;standard&quot; clickable&gt;
-        &lt;FSIcon size=&quot;s&quot;&gt; mdi-thermometer &lt;/FSIcon&gt;
-        &lt;FSSpan font=&quot;text-overline&quot;&gt; Error, standard &lt;/FSSpan&gt;
+      &lt;FSChip
+        :color=&quot;ColorEnum.Error&quot;
+        variant=&quot;standard&quot;
+        :clickable=&quot;true&quot;
+      &gt;
+        &lt;FSIcon
+          size=&quot;s&quot;
+        &gt;
+          mdi-thermometer
+        &lt;/FSIcon&gt;
+        &lt;FSSpan
+          font=&quot;text-overline&quot;
+        &gt;
+          {{ $tr(&quot;ui.examples.error-standard&quot;, &quot;Error, standard&quot;) }}
+        &lt;/FSSpan&gt;
       &lt;/FSChip&gt;
-      &lt;FSChip color=&quot;light&quot; clickable&gt;
-        &lt;FSSpan font=&quot;text-overline&quot;&gt; Light, full &lt;/FSSpan&gt;
+      &lt;FSChip
+        :color=&quot;ColorEnum.Light&quot;
+        :clickable=&quot;true&quot;
+      &gt;
+        &lt;FSSpan
+          font=&quot;text-overline&quot;
+        &gt;
+          {{ $tr(&quot;ui.examples.light-full&quot;, &quot;Light, full&quot;) }}
+        &lt;/FSSpan&gt;
       &lt;/FSChip&gt;
-      &lt;FSChip color=&quot;dark&quot; variant=&quot;standard&quot; clickable&gt;
-        &lt;template #default=&quot;{ contentVariant }&quot;&gt;
+      &lt;FSChip
+        :color=&quot;ColorEnum.Dark&quot;
+        variant=&quot;standard&quot;
+        :clickable=&quot;true&quot;
+      &gt;
+        &lt;template
+          #default=&quot;{ contentVariant }&quot;
+        &gt;
           &lt;FSIcon
             icon=&quot;mdi-check&quot;
             :variant=&quot;contentVariant&quot;
-            color=&quot;error&quot;
+            :color=&quot;ColorEnum.Error&quot;
             size=&quot;16&quot;
           /&gt;
-          &lt;FSSpan font=&quot;text-button&quot;&gt;contentVariant slot passage&lt;/FSSpan&gt;
+          &lt;FSSpan
+            font=&quot;text-button&quot;
+          &gt;
+            {{ $tr(&quot;ui.examples.contentvariant-slot-passage&quot;, &quot;contentVariant slot passage&quot;) }}
+          &lt;/FSSpan&gt;
         &lt;/template&gt;
       &lt;/FSChip&gt;
-    &lt;/div&gt;
-    &lt;div style=&quot;width: 100%; border-bottom: 2px dotted lightgrey&quot; /&gt;
-    &lt;FSText&gt; With props &lt;/FSText&gt;
-    &lt;div style=&quot;display: flex; gap: 10px;&quot;&gt;
+    &lt;/FSRow&gt;
+    &lt;FSDivider /&gt;
+    &lt;FSText&gt;
+      {{ $tr(&quot;ui.examples.with-props&quot;, &quot;With props&quot;) }}
+    &lt;/FSText&gt;
+    &lt;FSRow
+      gap=&quot;10px&quot;
+      :wrap=&quot;false&quot;
+    &gt;
       &lt;FSChip
-        color=&quot;primary&quot;
+        :color=&quot;ColorEnum.Primary&quot;
         variant=&quot;standard&quot;
-        label=&quot;Primary, standard&quot;
-        clickable
+        :label=&quot;$tr(&#39;ui.examples.primary-standard&#39;, &#39;Primary, standard&#39;)&quot;
+        :clickable=&quot;true&quot;
       /&gt;
       &lt;FSChip
-        color=&quot;success&quot;
+        :color=&quot;ColorEnum.Success&quot;
         prependIcon=&quot;mdi-check&quot;
-        label=&quot;Success, full&quot;
-        clickable
+        :label=&quot;$tr(&#39;ui.examples.success-full&#39;, &#39;Success, full&#39;)&quot;
+        :clickable=&quot;true&quot;
       /&gt;
       &lt;FSChip
-        color=&quot;warning&quot;
+        :color=&quot;ColorEnum.Warning&quot;
         variant=&quot;standard&quot;
-        label=&quot;Warning, standard&quot;
-        clickable
+        :label=&quot;$tr(&#39;ui.examples.warning-standard&#39;, &#39;Warning, standard&#39;)&quot;
+        :clickable=&quot;true&quot;
       /&gt;
       &lt;FSChip
-        color=&quot;error&quot;
-        label=&quot;Error, full&quot;
+        :color=&quot;ColorEnum.Error&quot;
+        :label=&quot;$tr(&#39;ui.examples.error-full&#39;, &#39;Error, full&#39;)&quot;
         appendIcon=&quot;mdi-close&quot;
-        clickable
+        :clickable=&quot;true&quot;
       /&gt;
       &lt;FSChip
-        color=&quot;light&quot;
+        :color=&quot;ColorEnum.Light&quot;
         variant=&quot;standard&quot;
-        label=&quot;Light, standard&quot;
-        clickable
+        :label=&quot;$tr(&#39;ui.examples.light-standard&#39;, &#39;Light, standard&#39;)&quot;
+        :clickable=&quot;true&quot;
       /&gt;
-      &lt;FSChip color=&quot;dark&quot; label=&quot;Dark, full&quot; clickable /&gt;
-    &lt;/div&gt;
-    &lt;div style=&quot;width: 100%; border-bottom: 2px dotted lightgrey&quot; /&gt;
-    &lt;FSText&gt;Variants&lt;/FSText&gt;
-    &lt;div style=&quot;display: flex; gap: 10px;&quot;&gt;
+      &lt;FSChip
+        :color=&quot;ColorEnum.Dark&quot;
+        :label=&quot;$tr(&#39;ui.examples.dark-full&#39;, &#39;Dark, full&#39;)&quot;
+        :clickable=&quot;true&quot;
+      /&gt;
+    &lt;/FSRow&gt;
+    &lt;FSDivider /&gt;
+    &lt;FSText&gt;
+      {{ $tr(&quot;ui.examples.variants&quot;, &quot;Variants&quot;) }}
+    &lt;/FSText&gt;
+    &lt;FSRow
+      gap=&quot;10px&quot;
+      :wrap=&quot;false&quot;
+    &gt;
       &lt;FSChip
         width=&quot;200px&quot;
-        color=&quot;primary&quot;
+        :color=&quot;ColorEnum.Primary&quot;
         variant=&quot;standard&quot;
-        label=&quot;standard&quot;
-        clickable
+        :label=&quot;$tr(&#39;ui.examples.standard&#39;, &#39;standard&#39;)&quot;
+        :clickable=&quot;true&quot;
       /&gt;
       &lt;FSChip
         width=&quot;200px&quot;
-        color=&quot;primary&quot;
+        :color=&quot;ColorEnum.Primary&quot;
         variant=&quot;standard&quot;
         :border=&quot;false&quot;
-        label=&quot;standard no border&quot;
-        clickable
+        :label=&quot;$tr(&#39;ui.examples.standard-no-border&#39;, &#39;standard no border&#39;)&quot;
+        :clickable=&quot;true&quot;
       /&gt;
       &lt;FSChip
         width=&quot;200px&quot;
-        color=&quot;primary&quot;
+        :color=&quot;ColorEnum.Primary&quot;
         variant=&quot;full&quot;
-        label=&quot;full (default)&quot;
-        clickable
+        :label=&quot;$tr(&#39;ui.examples.full-default&#39;, &#39;full (default)&#39;)&quot;
+        :clickable=&quot;true&quot;
       /&gt;
       &lt;FSChip
         width=&quot;200px&quot;
-        color=&quot;primary&quot;
+        :color=&quot;ColorEnum.Primary&quot;
         variant=&quot;background&quot;
-        label=&quot;background&quot;
-        clickable
+        :label=&quot;$tr(&#39;ui.examples.background&#39;, &#39;background&#39;)&quot;
+        :clickable=&quot;true&quot;
       /&gt;
       &lt;FSChip
         width=&quot;200px&quot;
-        :color=&quot;[&#39;primary&#39;, &#39;aqua&#39;]&quot;
+        :color=&quot;[ColorEnum.Primary, &#39;aqua&#39;]&quot;
         variant=&quot;gradient&quot;
-        label=&quot;gradient&quot;
-        clickable
+        :label=&quot;$tr(&#39;ui.examples.gradient&#39;, &#39;gradient&#39;)&quot;
+        :clickable=&quot;true&quot;
       /&gt;
       &lt;FSChip
         width=&quot;200px&quot;
-        :color=&quot;[&#39;primary&#39;, &#39;aqua&#39;]&quot;
+        :color=&quot;[ColorEnum.Primary, &#39;aqua&#39;]&quot;
         variant=&quot;gradient&quot;
-        label=&quot;gradient no border&quot;
+        :label=&quot;$tr(&#39;ui.examples.gradient-no-border&#39;, &#39;gradient no border&#39;)&quot;
         :border=&quot;false&quot;
-        clickable
+        :clickable=&quot;true&quot;
       /&gt;
-    &lt;/div&gt;
-    &lt;div style=&quot;width: 100%; border-bottom: 2px dotted lightgrey&quot; /&gt;
-    &lt;FSText&gt; Text align &lt;/FSText&gt;
-    &lt;div style=&quot;display: flex; gap: 10px;&quot;&gt;
+    &lt;/FSRow&gt;
+    &lt;FSDivider /&gt;
+    &lt;FSText&gt;
+      {{ $tr(&quot;ui.examples.text-align&quot;, &quot;Text align&quot;) }}
+    &lt;/FSText&gt;
+    &lt;FSRow
+      gap=&quot;10px&quot;
+      :wrap=&quot;false&quot;
+    &gt;
       &lt;FSChip
         width=&quot;200px&quot;
-        color=&quot;primary&quot;
+        :color=&quot;ColorEnum.Primary&quot;
         variant=&quot;standard&quot;
-        label=&quot;200px with long labelllllllllllllllllllllllll&quot;
-        clickable
+        :label=&quot;$tr(&#39;ui.examples.200px-with-long-labelllllllllllllllllllllllll&#39;, &#39;200px with long labelllllllllllllllllllllllll&#39;)&quot;
+        :clickable=&quot;true&quot;
       /&gt;
       &lt;FSChip
         width=&quot;500px&quot;
         align=&quot;center-center&quot;
-        color=&quot;primary&quot;
+        :color=&quot;ColorEnum.Primary&quot;
         variant=&quot;standard&quot;
-        label=&quot;500px with align center-center&quot;
-        clickable
+        :label=&quot;$tr(&#39;ui.examples.500px-with-align-center-center&#39;, &#39;500px with align center-center&#39;)&quot;
+        :clickable=&quot;true&quot;
       /&gt;
-    &lt;/div&gt;
-    &lt;div style=&quot;display: flex; gap: 10px;&quot;&gt;
+    &lt;/FSRow&gt;
+    &lt;FSRow
+      gap=&quot;10px&quot;
+      :wrap=&quot;false&quot;
+    &gt;
       &lt;FSChip
         width=&quot;100%&quot;
         align=&quot;center-left&quot;
-        color=&quot;primary&quot;
+        :color=&quot;ColorEnum.Primary&quot;
         variant=&quot;standard&quot;
-        label=&quot;100% with align center-left&quot;
-        clickable
+        :label=&quot;$tr(&#39;ui.examples.100-with-align-center-left&#39;, &#39;100% with align center-left&#39;)&quot;
+        :clickable=&quot;true&quot;
       /&gt;
       &lt;FSChip
         width=&quot;100%&quot;
-        color=&quot;primary&quot;
+        :color=&quot;ColorEnum.Primary&quot;
         variant=&quot;standard&quot;
-        label=&quot;100% without align center-left&quot;
-        clickable
+        :label=&quot;$tr(&#39;ui.examples.100-without-align-center-left&#39;, &#39;100% without align center-left&#39;)&quot;
+        :clickable=&quot;true&quot;
       /&gt;
-    &lt;/div&gt;
-  &lt;/div&gt;
-&lt;/template&gt;</code></pre>
+    &lt;/FSRow&gt;
+  &lt;/FSCol&gt;
+&lt;/template&gt;
+
+&lt;script lang=&quot;ts&quot;&gt;
+import { defineComponent } from &quot;vue&quot;;
+
+import { ColorEnum } from &quot;@dative-gpi/foundation-shared-components/models&quot;;
+
+export default defineComponent({
+  name: &quot;ChipVariations&quot;,
+  setup() {
+    return {
+      ColorEnum
+    };
+  }
+});
+&lt;/script&gt;
+</code></pre>
               
             </div>
         </div>
@@ -12662,7 +13168,7 @@ import FSText from &#39;@dative-gpi/foundation-shared-components/components/FSTe
       <div class="badges">
         <label for="c-67-shared-components-chipgroup-props" class="badge ok as-toggle">API description</label>
         <label for="c-67-shared-components-chipgroup-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-67-shared-components-chipgroup-stories" class="badge ok as-toggle">3 stories</label>
+        <label for="c-67-shared-components-chipgroup-stories" class="badge ok as-toggle">4 stories</label>
         
         
       </div>
@@ -12755,25 +13261,54 @@ export type FSChipGroupExposed = {
           
             <div class="note ok">
               <div class="row">
-                <span class="ex-name">Slide</span>
+                <span class="ex-name">Default</span>
                 <span class="badge ok">story ok</span>
               </div>
               
               
               <pre><code>&lt;script lang=&quot;ts&quot; setup&gt;
 import FSChipGroup from &#39;@dative-gpi/foundation-shared-components/components/FSChipGroup.vue&#39;;
-import FSText from &#39;@dative-gpi/foundation-shared-components/components/FSText.vue&#39;;
+
+const items = [&quot;Primary&quot;, &quot;Success&quot;, &quot;Warning&quot;, &quot;Error&quot;];
 &lt;/script&gt;
 
 &lt;template&gt;
-  &lt;div style=&quot;display: flex; flex-direction: column; gap: 10px; width: 400px;&quot;&gt;
-    &lt;FSText font=&quot;text-h3&quot;&gt; Slide &lt;/FSText&gt;
+  &lt;FSChipGroup :items=&quot;items&quot; /&gt;
+&lt;/template&gt;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Slide</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>&lt;template&gt;
+  &lt;FSCol
+    gap=&quot;10px&quot;
+    width=&quot;400px&quot;
+  &gt;
+    &lt;FSText
+      font=&quot;text-h3&quot;
+    &gt;
+      {{ $tr(&quot;ui.examples.slide&quot;, &quot;Slide&quot;) }}
+    &lt;/FSText&gt;
     &lt;FSChipGroup
       :items=&quot;[&#39;Primary&#39;, &#39;Success&#39;, &#39;Warning&#39;, &#39;Error&#39;, &#39;Light&#39;, &#39;Dark&#39;]&quot;
       variant=&quot;slide&quot;
     /&gt;
-  &lt;/div&gt;
-&lt;/template&gt;</code></pre>
+  &lt;/FSCol&gt;
+&lt;/template&gt;
+
+&lt;script lang=&quot;ts&quot;&gt;
+import { defineComponent } from &quot;vue&quot;;
+
+export default defineComponent({
+  name: &quot;ChipGroupSlide&quot;
+});
+&lt;/script&gt;
+</code></pre>
               
             </div>
             <div class="note ok">
@@ -12783,19 +13318,30 @@ import FSText from &#39;@dative-gpi/foundation-shared-components/components/FSTe
               </div>
               
               
-              <pre><code>&lt;script lang=&quot;ts&quot; setup&gt;
-import FSChipGroup from &#39;@dative-gpi/foundation-shared-components/components/FSChipGroup.vue&#39;;
-import FSText from &#39;@dative-gpi/foundation-shared-components/components/FSText.vue&#39;;
-&lt;/script&gt;
-
-&lt;template&gt;
-  &lt;div style=&quot;display: flex; flex-direction: column; gap: 10px; width: 400px;&quot;&gt;
-    &lt;FSText font=&quot;text-h3&quot;&gt; Wrap &lt;/FSText&gt;
+              <pre><code>&lt;template&gt;
+  &lt;FSCol
+    gap=&quot;10px&quot;
+    width=&quot;400px&quot;
+  &gt;
+    &lt;FSText
+      font=&quot;text-h3&quot;
+    &gt;
+      {{ $tr(&quot;ui.examples.wrap&quot;, &quot;Wrap&quot;) }}
+    &lt;/FSText&gt;
     &lt;FSChipGroup
       :items=&quot;[&#39;Primary&#39;, &#39;Success&#39;, &#39;Warning&#39;, &#39;Error&#39;, &#39;Light&#39;, &#39;Dark&#39;]&quot;
     /&gt;
-  &lt;/div&gt;
-&lt;/template&gt;</code></pre>
+  &lt;/FSCol&gt;
+&lt;/template&gt;
+
+&lt;script lang=&quot;ts&quot;&gt;
+import { defineComponent } from &quot;vue&quot;;
+
+export default defineComponent({
+  name: &quot;ChipGroupWrap&quot;
+});
+&lt;/script&gt;
+</code></pre>
               
             </div>
             <div class="note ok">
@@ -12805,47 +13351,61 @@ import FSText from &#39;@dative-gpi/foundation-shared-components/components/FSTe
               </div>
               
               
-              <pre><code>&lt;script lang=&quot;ts&quot; setup&gt;
-import FSChipGroup from &#39;@dative-gpi/foundation-shared-components/components/FSChipGroup.vue&#39;;
-import FSSubgroupingChip from &#39;@dative-gpi/foundation-shared-components/components/FSSubgroupingChip.vue&#39;;
-import FSText from &#39;@dative-gpi/foundation-shared-components/components/FSText.vue&#39;;
-&lt;/script&gt;
-
-&lt;template&gt;
-  &lt;div style=&quot;display: flex; flex-direction: column; gap: 20px;&quot;&gt;
-    &lt;FSText font=&quot;text-h3&quot;&gt; With labels (maxItems=1) &lt;/FSText&gt;
+              <pre><code>&lt;template&gt;
+  &lt;FSCol
+    gap=&quot;20px&quot;
+  &gt;
+    &lt;FSText
+      font=&quot;text-h3&quot;
+    &gt;
+      {{ $tr(&quot;ui.examples.with-labels-maxitems-1&quot;, &quot;With labels (maxItems=1)&quot;) }}
+    &lt;/FSText&gt;
     &lt;FSChipGroup
       variant=&quot;menu&quot;
       :items=&quot;[&#39;Bâtiment&#39;, &#39;Usage énergétique&#39;, &#39;Remontées mécaniques&#39;, &#39;Parking&#39;]&quot;
       :maxItems=&quot;1&quot;
     /&gt;
-    &lt;div style=&quot;width: 100%; border-bottom: 2px dotted lightgrey&quot; /&gt;
-    &lt;FSText font=&quot;text-h3&quot;&gt; With labels (single, maxItems=1) &lt;/FSText&gt;
+    &lt;FSDivider /&gt;
+    &lt;FSText
+      font=&quot;text-h3&quot;
+    &gt;
+      {{ $tr(&quot;ui.examples.with-labels-single-maxitems-1&quot;, &quot;With labels (single, maxItems=1)&quot;) }}
+    &lt;/FSText&gt;
     &lt;FSChipGroup
       variant=&quot;menu&quot;
       :items=&quot;[&#39;Bâtiment&#39;]&quot;
       :maxItems=&quot;1&quot;
     /&gt;
-    &lt;div style=&quot;width: 100%; border-bottom: 2px dotted lightgrey&quot; /&gt;
-    &lt;FSText font=&quot;text-h3&quot;&gt; With labels (maxItems=2) &lt;/FSText&gt;
+    &lt;FSDivider /&gt;
+    &lt;FSText
+      font=&quot;text-h3&quot;
+    &gt;
+      {{ $tr(&quot;ui.examples.with-labels-maxitems-2&quot;, &quot;With labels (maxItems=2)&quot;) }}
+    &lt;/FSText&gt;
     &lt;FSChipGroup
       variant=&quot;menu&quot;
       :items=&quot;[&#39;Bâtiment&#39;, &#39;Usage énergétique&#39;, &#39;Remontées mécaniques&#39;, &#39;Parking&#39;]&quot;
       :maxItems=&quot;2&quot;
     /&gt;
-    &lt;div style=&quot;width: 100%; border-bottom: 2px dotted lightgrey&quot; /&gt;
-    &lt;FSText font=&quot;text-h3&quot;&gt; With slot item.chip (maxItems=1) &lt;/FSText&gt;
+    &lt;FSDivider /&gt;
+    &lt;FSText
+      font=&quot;text-h3&quot;
+    &gt;
+      {{ $tr(&quot;ui.examples.with-slot-item-chip-maxitems-1&quot;, &quot;With slot item.chip (maxItems=1)&quot;) }}
+    &lt;/FSText&gt;
     &lt;FSChipGroup
       variant=&quot;menu&quot;
       :items=&quot;[
-        { groupingIcon: &#39;mdi-flash&#39;, groupingLabel: &#39;Usage énergétique&#39;, groupingColor: &#39;#FF9800&#39;, icon: &#39;mdi-office-building&#39;, label: &#39;Bâtiment&#39; },
-        { groupingIcon: &#39;mdi-office-building&#39;, groupingLabel: &#39;Bâtiment&#39;, groupingColor: &#39;#2196F3&#39;, icon: &#39;mdi-flash&#39;, label: &#39;Usage énergétique&#39; },
-        { groupingIcon: &#39;mdi-snowflake&#39;, groupingLabel: &#39;Station de ski&#39;, groupingColor: &#39;#4CAF50&#39;, icon: &#39;mdi-gondola&#39;, label: &#39;Remontées mécaniques&#39; },
-        { groupingIcon: &#39;mdi-car&#39;, groupingLabel: &#39;Transport&#39;, groupingColor: &#39;#9C27B0&#39;, icon: &#39;mdi-parking&#39;, label: &#39;Parking&#39; }
-      ]&quot;
+          { groupingIcon: &#39;mdi-flash&#39;, groupingLabel: &#39;Usage énergétique&#39;, groupingColor: &#39;#FF9800&#39;, icon: &#39;mdi-office-building&#39;, label: &#39;Bâtiment&#39; },
+          { groupingIcon: &#39;mdi-office-building&#39;, groupingLabel: &#39;Bâtiment&#39;, groupingColor: &#39;#2196F3&#39;, icon: &#39;mdi-flash&#39;, label: &#39;Usage énergétique&#39; },
+          { groupingIcon: &#39;mdi-snowflake&#39;, groupingLabel: &#39;Station de ski&#39;, groupingColor: &#39;#4CAF50&#39;, icon: &#39;mdi-gondola&#39;, label: &#39;Remontées mécaniques&#39; },
+          { groupingIcon: &#39;mdi-car&#39;, groupingLabel: &#39;Transport&#39;, groupingColor: &#39;#9C27B0&#39;, icon: &#39;mdi-parking&#39;, label: &#39;Parking&#39; }
+        ]&quot;
       :maxItems=&quot;1&quot;
     &gt;
-      &lt;template #item.chip=&quot;{ item }&quot;&gt;
+      &lt;template
+        #item.chip=&quot;{ item }&quot;
+      &gt;
         &lt;FSSubgroupingChip
           :groupingLabel=&quot;item.groupingLabel&quot;
           :groupingIcon=&quot;item.groupingIcon&quot;
@@ -12855,14 +13415,27 @@ import FSText from &#39;@dative-gpi/foundation-shared-components/components/FSTe
         /&gt;
       &lt;/template&gt;
     &lt;/FSChipGroup&gt;
-    &lt;div style=&quot;width: 100%; border-bottom: 2px dotted lightgrey&quot; /&gt;
-    &lt;FSText font=&quot;text-h3&quot;&gt; Without maxItems (all visible) &lt;/FSText&gt;
+    &lt;FSDivider /&gt;
+    &lt;FSText
+      font=&quot;text-h3&quot;
+    &gt;
+      {{ $tr(&quot;ui.examples.without-maxitems-all-visible&quot;, &quot;Without maxItems (all visible)&quot;) }}
+    &lt;/FSText&gt;
     &lt;FSChipGroup
       variant=&quot;menu&quot;
       :items=&quot;[&#39;Bâtiment&#39;, &#39;Usage énergétique&#39;, &#39;Remontées mécaniques&#39;, &#39;Parking&#39;]&quot;
     /&gt;
-  &lt;/div&gt;
-&lt;/template&gt;</code></pre>
+  &lt;/FSCol&gt;
+&lt;/template&gt;
+
+&lt;script lang=&quot;ts&quot;&gt;
+import { defineComponent } from &quot;vue&quot;;
+
+export default defineComponent({
+  name: &quot;ChipGroupMenu&quot;
+});
+&lt;/script&gt;
+</code></pre>
               
             </div>
         </div>
@@ -13024,41 +13597,54 @@ export type FSClockExposed = {
               </div>
               
               
-              <pre><code>&lt;script lang=&quot;ts&quot; setup&gt;
-import { ref } from &quot;vue&quot;;
-import FSClock from &#39;@dative-gpi/foundation-shared-components/components/FSClock.vue&#39;;
-import FSCol from &#39;@dative-gpi/foundation-shared-components/components/FSCol.vue&#39;;
-
-const value1 = ref(0);
-const value2 = ref(3600000);
-const value3 = ref(45900000);
-const value4 = ref(7200000);
-&lt;/script&gt;
-
-&lt;template&gt;
-  &lt;FSCol gap=&quot;20px&quot;&gt;
+              <pre><code>&lt;template&gt;
+  &lt;FSCol
+    gap=&quot;20px&quot;
+  &gt;
     &lt;FSClock
       v-model=&quot;value1&quot;
       :slider=&quot;true&quot;
     /&gt;
-    &lt;div style=&quot;width: 100%; border-bottom: 2px dotted lightgrey&quot; /&gt;
+    &lt;FSDivider /&gt;
     &lt;FSClock
       v-model=&quot;value2&quot;
       :slider=&quot;true&quot;
     /&gt;
-    &lt;div style=&quot;width: 100%; border-bottom: 2px dotted lightgrey&quot; /&gt;
+    &lt;FSDivider /&gt;
     &lt;FSClock
       v-model=&quot;value3&quot;
       :slider=&quot;false&quot;
     /&gt;
-    &lt;div style=&quot;width: 100%; border-bottom: 2px dotted lightgrey&quot; /&gt;
+    &lt;FSDivider /&gt;
     &lt;FSClock
       v-model=&quot;value4&quot;
       :disabled=&quot;true&quot;
       :slider=&quot;true&quot;
     /&gt;
   &lt;/FSCol&gt;
-&lt;/template&gt;</code></pre>
+&lt;/template&gt;
+
+&lt;script lang=&quot;ts&quot;&gt;
+import { defineComponent, ref } from &quot;vue&quot;;
+
+export default defineComponent({
+  name: &quot;ClockVariations&quot;,
+  setup() {
+    const value1 = ref(0);
+    const value2 = ref(3600000);
+    const value3 = ref(45900000);
+    const value4 = ref(7200000);
+
+    return {
+      value1,
+      value2,
+      value3,
+      value4
+    };
+  }
+});
+&lt;/script&gt;
+</code></pre>
               
             </div>
         </div>
@@ -13210,7 +13796,7 @@ export type FSClosableSearchFieldExposed = {
       <div class="badges">
         <label for="c-70-shared-components-color-props" class="badge ok as-toggle">API description</label>
         <label for="c-70-shared-components-color-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-70-shared-components-color-stories" class="badge ok as-toggle">1 story</label>
+        <label for="c-70-shared-components-color-stories" class="badge ok as-toggle">2 stories</label>
         
         
       </div>
@@ -13295,28 +13881,63 @@ export type FSColorExposed = {
           
             <div class="note ok">
               <div class="row">
-                <span class="ex-name">Variations</span>
+                <span class="ex-name">Default</span>
                 <span class="badge ok">story ok</span>
               </div>
               
               
               <pre><code>&lt;script lang=&quot;ts&quot; setup&gt;
 import FSColor from &#39;@dative-gpi/foundation-shared-components/components/FSColor.vue&#39;;
-import FSRow from &#39;@dative-gpi/foundation-shared-components/components/FSRow.vue&#39;;
 import FSSpan from &#39;@dative-gpi/foundation-shared-components/components/FSSpan.vue&#39;;
 &lt;/script&gt;
 
 &lt;template&gt;
-  &lt;div style=&quot;display: flex; flex-direction: column; gap: 10px;&quot;&gt;
-      &lt;div style=&quot;display: flex; gap: 10px;&quot;&gt;
-          &lt;FSColor&gt;
-              &lt;FSRow padding=&quot;8px 16px&quot;&gt;
-                  &lt;FSSpan&gt; Primary color &lt;/FSSpan&gt;
-              &lt;/FSRow&gt;
-          &lt;/FSColor&gt;
-      &lt;/div&gt;
-  &lt;/div&gt;
+  &lt;FSColor
+    color=&quot;primary&quot;
+  &gt;
+    &lt;FSSpan&gt;
+      Colored content
+    &lt;/FSSpan&gt;
+  &lt;/FSColor&gt;
 &lt;/template&gt;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Variations</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>&lt;template&gt;
+  &lt;FSCol
+    gap=&quot;10px&quot;
+  &gt;
+    &lt;FSRow
+      gap=&quot;10px&quot;
+      :wrap=&quot;false&quot;
+    &gt;
+      &lt;FSColor&gt;
+        &lt;FSRow
+          padding=&quot;8px 16px&quot;
+        &gt;
+          &lt;FSSpan&gt;
+            {{ $tr(&quot;ui.examples.primary-color&quot;, &quot;Primary color&quot;) }}
+          &lt;/FSSpan&gt;
+        &lt;/FSRow&gt;
+      &lt;/FSColor&gt;
+    &lt;/FSRow&gt;
+  &lt;/FSCol&gt;
+&lt;/template&gt;
+
+&lt;script lang=&quot;ts&quot;&gt;
+import { defineComponent } from &quot;vue&quot;;
+
+export default defineComponent({
+  name: &quot;ColorVariations&quot;
+});
+&lt;/script&gt;
+</code></pre>
               
             </div>
         </div>
@@ -17580,7 +18201,7 @@ const breadcrumbs = [
   no-error
   has-info
   no-story-error
-  has-story-warning
+  no-story-warning
   
   no-doc-error"
   role="listitem"
@@ -17591,7 +18212,7 @@ const breadcrumbs = [
       <div class="badges">
         <label for="c-92-shared-components-errortoast-props" class="badge ok as-toggle">API description</label>
         <label for="c-92-shared-components-errortoast-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-92-shared-components-errortoast-stories" class="badge ok as-toggle">1 story · 1 incomplete</label>
+        <label for="c-92-shared-components-errortoast-stories" class="badge ok as-toggle">2 stories</label>
         
         
       </div>
@@ -17675,13 +18296,75 @@ export type FSErrorToastExposed = {
           
             <div class="note ok">
               <div class="row">
-                <span class="ex-name">Variations</span>
-                <span class="badge info">incomplete example</span>
+                <span class="ex-name">Default</span>
+                <span class="badge ok">story ok</span>
               </div>
               
               
+              <pre><code>&lt;script lang=&quot;ts&quot; setup&gt;
+import FSErrorToast from &#39;@dative-gpi/foundation-shared-components/components/FSErrorToast.vue&#39;;
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;FSErrorToast errorCode=&quot;errors.missingorganisation&quot; /&gt;
+&lt;/template&gt;</code></pre>
               
-              <div class="snippet-warning">No static snippet: the `render` function could not be resolved statically.</div>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Variations</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>&lt;template&gt;
+  &lt;FSRow
+    gap=&quot;10px&quot;
+    align=&quot;bottom-center&quot;
+  &gt;
+    &lt;FSErrorToast
+      errorCode=&quot;errors.missingorganisation&quot;
+      variant=&quot;standard&quot;
+    &gt;
+      &lt;template
+        #footer
+      &gt;
+        &lt;FSRow
+          align=&quot;center-center&quot;
+        &gt;
+          &lt;FSButton
+            :color=&quot;ColorEnum.Error&quot;
+            :label=&quot;$tr(&#39;ui.examples.delete&#39;, &#39;Delete&#39;)&quot;
+            variant=&quot;full&quot;
+          /&gt;
+        &lt;/FSRow&gt;
+      &lt;/template&gt;
+    &lt;/FSErrorToast&gt;
+    &lt;FSErrorToast
+      errorCode=&quot;errors.noadminprivilege&quot;
+    /&gt;
+    &lt;FSErrorToast
+      errorCode=&quot;errors.alreadyregistereduser&quot;
+    /&gt;
+  &lt;/FSRow&gt;
+&lt;/template&gt;
+
+&lt;script lang=&quot;ts&quot;&gt;
+import { defineComponent } from &quot;vue&quot;;
+
+import { ColorEnum } from &quot;@dative-gpi/foundation-shared-components/models&quot;;
+
+export default defineComponent({
+  name: &quot;ErrorToastVariations&quot;,
+  setup() {
+    return {
+      ColorEnum
+    };
+  }
+});
+&lt;/script&gt;
+</code></pre>
+              
             </div>
         </div>
     
@@ -17968,7 +18651,7 @@ export type FSGradientFieldExposed = {
   no-error
   has-info
   no-story-error
-  has-story-warning
+  no-story-warning
   
   no-doc-error"
   role="listitem"
@@ -17979,7 +18662,7 @@ export type FSGradientFieldExposed = {
       <div class="badges">
         <label for="c-95-shared-components-lists-grid-props" class="badge ok as-toggle">API description</label>
         <label for="c-95-shared-components-lists-grid-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-95-shared-components-lists-grid-stories" class="badge ok as-toggle">1 story · 1 incomplete</label>
+        <label for="c-95-shared-components-lists-grid-stories" class="badge ok as-toggle">2 stories</label>
         
         
       </div>
@@ -18052,13 +18735,109 @@ export type FSGridExposed = {
           
             <div class="note ok">
               <div class="row">
-                <span class="ex-name">Variations</span>
-                <span class="badge info">incomplete example</span>
+                <span class="ex-name">Default</span>
+                <span class="badge ok">story ok</span>
               </div>
               
               
+              <pre><code>&lt;script lang=&quot;ts&quot; setup&gt;
+import FSGrid from &#39;@dative-gpi/foundation-shared-components/components/FSGrid.vue&#39;;
+
+const items = [
+  { label: &quot;Permission 1&quot;, code: &quot;permission1&quot;, value: &quot;1&quot; },
+  { label: &quot;Permission 2&quot;, code: &quot;permission2&quot;, value: &quot;2&quot; },
+  { label: &quot;Permission 3&quot;, code: &quot;permission3&quot;, value: &quot;3&quot; }
+];
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;FSGrid :items=&quot;items&quot; /&gt;
+&lt;/template&gt;</code></pre>
               
-              <div class="snippet-warning">No static snippet: the `render` function could not be resolved statically.</div>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Variations</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>&lt;template&gt;
+  &lt;FSCol
+    gap=&quot;10px&quot;
+  &gt;
+    &lt;FSRow
+      gap=&quot;10px&quot;
+      :wrap=&quot;false&quot;
+    &gt;
+      &lt;FSGrid
+        :items=&quot;items&quot;
+      &gt;
+        &lt;template
+          #header=&quot;{ item }&quot;
+        &gt;
+          {{ item.label }}
+        &lt;/template&gt;
+        &lt;template
+          #item-end=&quot;{ item }&quot;
+        &gt;
+          {{ item.value }}
+        &lt;/template&gt;
+        &lt;template
+          #header.permission1=&quot;{ item }&quot;
+        &gt;
+          &lt;FSIcon&gt;
+            mdi-check-circle
+          &lt;/FSIcon&gt;
+        &lt;/template&gt;
+        &lt;template
+          #item-end.permission1=&quot;{ item }&quot;
+        &gt;
+          &lt;FSIcon&gt;
+            mdi-check-circle
+          &lt;/FSIcon&gt;
+        &lt;/template&gt;
+      &lt;/FSGrid&gt;
+    &lt;/FSRow&gt;
+  &lt;/FSCol&gt;
+&lt;/template&gt;
+
+&lt;script lang=&quot;ts&quot;&gt;
+import { defineComponent } from &quot;vue&quot;;
+
+export default defineComponent({
+  name: &quot;GridVariations&quot;,
+  setup() {
+    const items = [{
+      label: &quot;Permission 1&quot;,
+      code: &quot;permission1&quot;,
+      value: &quot;1&quot;
+    }, {
+      label: &quot;Permission 2&quot;,
+      code: &quot;permission2&quot;,
+      value: &quot;2&quot;
+    }, {
+      label: &quot;Permission 3&quot;,
+      code: &quot;permission3&quot;,
+      value: &quot;3&quot;
+    }, {
+      label: &quot;Permission 4&quot;,
+      code: &quot;permission4&quot;,
+      value: &quot;4&quot;
+    }, {
+      label: &quot;Permission 5&quot;,
+      code: &quot;permission5&quot;,
+      value: &quot;5&quot;
+    }];
+
+    return {
+      items
+    };
+  }
+});
+&lt;/script&gt;
+</code></pre>
+              
             </div>
         </div>
     
@@ -18609,7 +19388,7 @@ export type FSGroupTileUIExposed = {
   no-error
   has-info
   no-story-error
-  has-story-warning
+  no-story-warning
   
   no-doc-error"
   role="listitem"
@@ -18620,7 +19399,7 @@ export type FSGroupTileUIExposed = {
       <div class="badges">
         <label for="c-100-shared-components-iconcard-props" class="badge ok as-toggle">API description</label>
         <label for="c-100-shared-components-iconcard-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-100-shared-components-iconcard-stories" class="badge ok as-toggle">1 story · 1 incomplete</label>
+        <label for="c-100-shared-components-iconcard-stories" class="badge ok as-toggle">2 stories</label>
         
         
       </div>
@@ -18707,13 +19486,68 @@ export type FSIconCardExposed = {
           
             <div class="note ok">
               <div class="row">
-                <span class="ex-name">Variations</span>
-                <span class="badge info">incomplete example</span>
+                <span class="ex-name">Default</span>
+                <span class="badge ok">story ok</span>
               </div>
               
               
+              <pre><code>&lt;script lang=&quot;ts&quot; setup&gt;
+import FSIconCard from &#39;@dative-gpi/foundation-shared-components/components/FSIconCard.vue&#39;;
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;FSIconCard icon=&quot;mdi-account&quot; /&gt;
+&lt;/template&gt;</code></pre>
               
-              <div class="snippet-warning">No static snippet: the `render` function could not be resolved statically.</div>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Variations</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>&lt;template&gt;
+  &lt;FSRow
+    gap=&quot;10px&quot;
+    width=&quot;100vw&quot;
+  &gt;
+    &lt;FSIconCard
+      v-for=&quot;value in values&quot;
+      :key=&quot;value.id&quot;
+      v-bind=&quot;value&quot;
+    /&gt;
+  &lt;/FSRow&gt;
+&lt;/template&gt;
+
+&lt;script lang=&quot;ts&quot;&gt;
+import { defineComponent } from &quot;vue&quot;;
+
+import { CardVariants } from &quot;@dative-gpi/foundation-shared-components/models&quot;;
+
+const values = [
+  { id: &quot;1&quot;, iconColor: &quot;#FF0000&quot;, iconVariant: &quot;base&quot; as const, backgroundColor: [&quot;#0000FF&quot;, &quot;#FFFFFF&quot;], backgroundVariant: CardVariants.Gradient },
+  { id: &quot;2&quot; },
+  { id: &quot;3&quot;, icon: &quot;mdi-account&quot;, backgroundColor: [&quot;#0000FF&quot;], backgroundVariant: CardVariants.Standard },
+  { id: &quot;4&quot;, icon: &quot;mdi-account&quot;, backgroundColor: [&quot;#0000FF&quot;, &quot;#FF0000&quot;], backgroundVariant: CardVariants.Gradient },
+  { id: &quot;5&quot;, icon: &quot;mdi-account&quot;, backgroundColor: [&quot;#0000FF&quot;], backgroundVariant: CardVariants.Full },
+  { id: &quot;6&quot;, icon: &quot;mdi-account&quot;, backgroundColor: &quot;#FFFF8F&quot;, backgroundVariant: CardVariants.Full },
+  { id: &quot;7&quot;, icon: &quot;mdi-account&quot;, backgroundColor: [&quot;#FFFF8F&quot;, &quot;#FF0000&quot;], backgroundVariant: CardVariants.Gradient },
+  { id: &quot;8&quot;, icon: &quot;mdi-account&quot;, backgroundColor: [&quot;#FFFF8F&quot;, &quot;#FF0000&quot;, &quot;#FFFF8F&quot;], backgroundVariant: CardVariants.Gradient },
+  { id: &quot;9&quot;, icon: &quot;mdi-account&quot;, backgroundColor: [&quot;#FF0000&quot;, &quot;#FFFF8F&quot;, &quot;#FF0000&quot;], backgroundVariant: CardVariants.Gradient }
+];
+
+export default defineComponent({
+  name: &quot;IconCardVariations&quot;,
+  setup() {
+    return {
+      values
+    };
+  }
+});
+&lt;/script&gt;
+</code></pre>
+              
             </div>
         </div>
     
@@ -18898,7 +19732,7 @@ export type FSIconFieldExposed = {
   no-error
   has-info
   no-story-error
-  has-story-warning
+  no-story-warning
   
   no-doc-error"
   role="listitem"
@@ -18909,7 +19743,7 @@ export type FSIconFieldExposed = {
       <div class="badges">
         <label for="c-102-shared-components-image-props" class="badge ok as-toggle">API description</label>
         <label for="c-102-shared-components-image-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-102-shared-components-image-stories" class="badge ok as-toggle">3 stories · 3 incomplete</label>
+        <label for="c-102-shared-components-image-stories" class="badge ok as-toggle">4 stories</label>
         
         
       </div>
@@ -18983,33 +19817,168 @@ export type FSImageExposed = {
           
             <div class="note ok">
               <div class="row">
-                <span class="ex-name">Source</span>
-                <span class="badge info">incomplete example</span>
+                <span class="ex-name">Default</span>
+                <span class="badge ok">story ok</span>
               </div>
               
               
+              <pre><code>&lt;script lang=&quot;ts&quot; setup&gt;
+import FSImage from &#39;@dative-gpi/foundation-shared-components/components/FSImage.vue&#39;;
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;FSImage
+    :aspectRatio=&quot;1&quot;
+    :cover=&quot;false&quot;
+    :height=&quot;80&quot;
+    source=&quot;https://products.dative-gpi.io/api/foundation/shared/v1/images/8da71ca6-3e31-47b2-93e6-a7a026ea062a/raw&quot;
+  /&gt;
+&lt;/template&gt;</code></pre>
               
-              <div class="snippet-warning">No static snippet: the `render` function could not be resolved statically.</div>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Source</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>&lt;template&gt;
+  &lt;FSCol
+    gap=&quot;10px&quot;
+  &gt;
+    &lt;FSCol&gt;
+      &lt;FSImage
+        source=&quot;https://products.dative-gpi.io/api/foundation/shared/v1/images/8da71ca6-3e31-47b2-93e6-a7a026ea062a/raw&quot;
+        :cover=&quot;false&quot;
+        :aspectRatio=&quot;1&quot;
+        :height=&quot;80&quot;
+      /&gt;
+      &lt;FSImage
+        source=&quot;https://products.dative-gpi.io/api/foundation/shared/v1/images/8da71ca6-3e31-47b2-93e6-a7a026ea062a/raw&quot;
+        height=&quot;80px&quot;
+        width=&quot;80px&quot;
+      /&gt;
+      &lt;FSImage
+        source=&quot;https://products.dative-gpi.io/api/foundation/shared/v1/images/8da71ca6-3e31-47b2-93e6-a7a026ea062a/raw&quot;
+        height=&quot;80px&quot;
+        width=&quot;100%&quot;
+      /&gt;
+      &lt;FSImage
+        source=&quot;https://products.dative-gpi.io/api/foundation/shared/v1/images/8da71ca6-3e31-47b2-93e6-a7a026ea062a/raw&quot;
+        :cover=&quot;false&quot;
+        height=&quot;80px&quot;
+        width=&quot;100%&quot;
+      /&gt;
+    &lt;/FSCol&gt;
+  &lt;/FSCol&gt;
+&lt;/template&gt;
+
+&lt;script lang=&quot;ts&quot;&gt;
+import { defineComponent } from &quot;vue&quot;;
+
+export default defineComponent({
+  name: &quot;ImageSource&quot;
+});
+&lt;/script&gt;
+</code></pre>
+              
             </div>
             <div class="note ok">
               <div class="row">
                 <span class="ex-name">Image Id</span>
-                <span class="badge info">incomplete example</span>
+                <span class="badge ok">story ok</span>
               </div>
               
               
+              <pre><code>&lt;template&gt;
+  &lt;FSCol
+    gap=&quot;10px&quot;
+  &gt;
+    &lt;FSCol&gt;
+      &lt;FSImage
+        imageId=&quot;1&quot;
+        :cover=&quot;false&quot;
+        :aspectRatio=&quot;1&quot;
+        :height=&quot;80&quot;
+      /&gt;
+      &lt;FSImage
+        imageId=&quot;1&quot;
+        height=&quot;80px&quot;
+        width=&quot;80px&quot;
+      /&gt;
+      &lt;FSImage
+        imageId=&quot;1&quot;
+        height=&quot;80px&quot;
+        width=&quot;100%&quot;
+      /&gt;
+      &lt;FSImage
+        imageId=&quot;1&quot;
+        :cover=&quot;false&quot;
+        height=&quot;80px&quot;
+        width=&quot;100%&quot;
+      /&gt;
+    &lt;/FSCol&gt;
+  &lt;/FSCol&gt;
+&lt;/template&gt;
+
+&lt;script lang=&quot;ts&quot;&gt;
+import { defineComponent } from &quot;vue&quot;;
+
+export default defineComponent({
+  name: &quot;ImageImageId&quot;
+});
+&lt;/script&gt;
+</code></pre>
               
-              <div class="snippet-warning">No static snippet: the `render` function could not be resolved statically.</div>
             </div>
             <div class="note ok">
               <div class="row">
                 <span class="ex-name">Image B 64</span>
-                <span class="badge info">incomplete example</span>
+                <span class="badge ok">story ok</span>
               </div>
               
               
+              <pre><code>&lt;template&gt;
+  &lt;FSCol
+    gap=&quot;10px&quot;
+  &gt;
+    &lt;FSCol&gt;
+      &lt;FSImage
+        imageB64=&quot;iVBORw0KGgoAAAANSUhEUgAAAAUAAAAFCAYAAACNbyblAAAAHElEQVQI12P4//8/w38GIAXDIBKE0DHxgljNBAAO9TXL0Y4OHwAAAABJRU5ErkJggg==&quot;
+        :cover=&quot;false&quot;
+        :aspectRatio=&quot;1&quot;
+        :height=&quot;80&quot;
+      /&gt;
+      &lt;FSImage
+        imageB64=&quot;iVBORw0KGgoAAAANSUhEUgAAAAUAAAAFCAYAAACNbyblAAAAHElEQVQI12P4//8/w38GIAXDIBKE0DHxgljNBAAO9TXL0Y4OHwAAAABJRU5ErkJggg==&quot;
+        height=&quot;80px&quot;
+        width=&quot;80px&quot;
+      /&gt;
+      &lt;FSImage
+        imageB64=&quot;iVBORw0KGgoAAAANSUhEUgAAAAUAAAAFCAYAAACNbyblAAAAHElEQVQI12P4//8/w38GIAXDIBKE0DHxgljNBAAO9TXL0Y4OHwAAAABJRU5ErkJggg==&quot;
+        height=&quot;80px&quot;
+        width=&quot;100%&quot;
+      /&gt;
+      &lt;FSImage
+        imageB64=&quot;iVBORw0KGgoAAAANSUhEUgAAAAUAAAAFCAYAAACNbyblAAAAHElEQVQI12P4//8/w38GIAXDIBKE0DHxgljNBAAO9TXL0Y4OHwAAAABJRU5ErkJggg==&quot;
+        :cover=&quot;false&quot;
+        height=&quot;80px&quot;
+        width=&quot;100%&quot;
+      /&gt;
+    &lt;/FSCol&gt;
+  &lt;/FSCol&gt;
+&lt;/template&gt;
+
+&lt;script lang=&quot;ts&quot;&gt;
+import { defineComponent } from &quot;vue&quot;;
+
+export default defineComponent({
+  name: &quot;ImageImageB64&quot;
+});
+&lt;/script&gt;
+</code></pre>
               
-              <div class="snippet-warning">No static snippet: the `render` function could not be resolved statically.</div>
             </div>
         </div>
     
@@ -19300,13 +20269,7 @@ import FSInformationsMenu from &#39;@dative-gpi/foundation-shared-components/com
               </div>
               
               
-              <pre><code>&lt;script lang=&quot;ts&quot; setup&gt;
-import FSCard from &#39;@dative-gpi/foundation-shared-components/components/FSCard.vue&#39;;
-import FSInformationsMenu from &#39;@dative-gpi/foundation-shared-components/components/FSInformationsMenu.vue&#39;;
-import FSText from &#39;@dative-gpi/foundation-shared-components/components/FSText.vue&#39;;
-&lt;/script&gt;
-
-&lt;template&gt;
+              <pre><code>&lt;template&gt;
   &lt;FSCard
     width=&quot;120&quot;
     padding=&quot;8&quot;
@@ -19314,15 +20277,26 @@ import FSText from &#39;@dative-gpi/foundation-shared-components/components/FSTe
     &lt;FSText
       :lineClamp=&quot;2&quot;
     &gt;
-      I am a card with a really helpful text content.
+      {{ $tr(&quot;ui.examples.i-am-a-card-with-a&quot;, &quot;I am a card with a really helpful text content.&quot;) }}
     &lt;/FSText&gt;
-    &lt;template #top-right&gt;
+    &lt;template
+      #top-right
+    &gt;
       &lt;FSInformationsMenu
         content=&quot;I am an helpful text content. Allowed through 4 lines.&quot;
       /&gt;
     &lt;/template&gt;
   &lt;/FSCard&gt;
-&lt;/template&gt;</code></pre>
+&lt;/template&gt;
+
+&lt;script lang=&quot;ts&quot;&gt;
+import { defineComponent } from &quot;vue&quot;;
+
+export default defineComponent({
+  name: &quot;InformationsMenuInCardInformationsMenu&quot;
+});
+&lt;/script&gt;
+</code></pre>
               
             </div>
         </div>
@@ -19347,7 +20321,7 @@ import FSText from &#39;@dative-gpi/foundation-shared-components/components/FSTe
       <div class="badges">
         <label for="c-105-shared-components-instantpicker-props" class="badge ok as-toggle">API description</label>
         <label for="c-105-shared-components-instantpicker-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-105-shared-components-instantpicker-stories" class="badge ok as-toggle">3 stories · 3 incomplete</label>
+        <label for="c-105-shared-components-instantpicker-stories" class="badge ok as-toggle">3 stories · 2 incomplete</label>
         
         
       </div>
@@ -19481,12 +20455,56 @@ export type FSInstantPickerExposed = {
             <div class="note ok">
               <div class="row">
                 <span class="ex-name">With Refresh</span>
-                <span class="badge info">incomplete example</span>
+                <span class="badge ok">story ok</span>
               </div>
               
               
+              <pre><code>&lt;template&gt;
+  &lt;FSCol
+    gap=&quot;20px&quot;
+  &gt;
+    &lt;FSInstantPicker
+      ref=&quot;pickerRef&quot;
+      v-model=&quot;modelValue&quot;
+      v-model:start-date=&quot;startDate&quot;
+      v-model:end-date=&quot;endDate&quot;
+    /&gt;
+    &lt;FSButton
+      @click=&quot;refresh&quot;
+      :label=&quot;$tr(&#39;ui.examples.refresh&#39;, &#39;Refresh&#39;)&quot;
+    /&gt;
+  &lt;/FSCol&gt;
+&lt;/template&gt;
+
+&lt;script lang=&quot;ts&quot;&gt;
+import { defineComponent, ref } from &quot;vue&quot;;
+
+import type FSInstantPicker from &quot;@dative-gpi/foundation-shared-components/components/FSInstantPicker.vue&quot;;
+
+export default defineComponent({
+  name: &quot;InstantPickerWithRefresh&quot;,
+  setup() {
+    const startDate = ref(&quot;now - 3d&quot;);
+    const endDate = ref(&quot;now&quot;);
+    const modelValue = ref(0);
+    const pickerRef = ref&lt;typeof FSInstantPicker | null&gt;(null);
+
+    const refresh = (): void =&gt; {
+      pickerRef.value?.refresh();
+    };
+
+    return {
+      endDate,
+      modelValue,
+      pickerRef,
+      refresh,
+      startDate
+    };
+  }
+});
+&lt;/script&gt;
+</code></pre>
               
-              <div class="snippet-warning">No static snippet: the `setup` function could not be read statically.</div>
             </div>
             <div class="note ok">
               <div class="row">
@@ -19509,7 +20527,7 @@ export type FSInstantPickerExposed = {
   no-error
   has-info
   no-story-error
-  has-story-warning
+  no-story-warning
   
   no-doc-error"
   role="listitem"
@@ -19520,7 +20538,7 @@ export type FSInstantPickerExposed = {
       <div class="badges">
         <label for="c-106-shared-components-link-props" class="badge ok as-toggle">API description</label>
         <label for="c-106-shared-components-link-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-106-shared-components-link-stories" class="badge ok as-toggle">1 story · 1 incomplete</label>
+        <label for="c-106-shared-components-link-stories" class="badge ok as-toggle">2 stories</label>
         
         
       </div>
@@ -19615,13 +20633,51 @@ export type FSLinkExposed = {
           
             <div class="note ok">
               <div class="row">
-                <span class="ex-name">Variations</span>
-                <span class="badge info">incomplete example</span>
+                <span class="ex-name">Default</span>
+                <span class="badge ok">story ok</span>
               </div>
               
               
+              <pre><code>&lt;script lang=&quot;ts&quot; setup&gt;
+import FSLink from &#39;@dative-gpi/foundation-shared-components/components/FSLink.vue&#39;;
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;FSLink href=&quot;https://dative-gpi.com&quot; label=&quot;Dative&quot; /&gt;
+&lt;/template&gt;</code></pre>
               
-              <div class="snippet-warning">No static snippet: the `render` function could not be resolved statically.</div>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Variations</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>&lt;template&gt;
+  &lt;FSCol
+    gap=&quot;30px&quot;
+  &gt;
+    &lt;FSLink
+      :to=&quot;{ name: &#39;Home&#39;, query: { search: &#39;Device&#39; } }&quot;
+      :label=&quot;$tr(&#39;ui.examples.using-routelocation-from-vue-router&#39;, &#39;Using RouteLocation from vue-router&#39;)&quot;
+    /&gt;
+    &lt;FSLink
+      href=&quot;https://www.google.fr&quot;
+      :label=&quot;$tr(&#39;ui.examples.using-google-url&#39;, &#39;Using Google URL&#39;)&quot;
+    /&gt;
+  &lt;/FSCol&gt;
+&lt;/template&gt;
+
+&lt;script lang=&quot;ts&quot;&gt;
+import { defineComponent } from &quot;vue&quot;;
+
+export default defineComponent({
+  name: &quot;LinkVariations&quot;
+});
+&lt;/script&gt;
+</code></pre>
+              
             </div>
         </div>
     
@@ -20241,7 +21297,7 @@ export type FSMagicFieldExposed = {
       <div class="badges">
         <label for="c-111-shared-components-map-props" class="badge ok as-toggle">API description</label>
         <label for="c-111-shared-components-map-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-111-shared-components-map-stories" class="badge ok as-toggle">5 stories · 5 incomplete</label>
+        <label for="c-111-shared-components-map-stories" class="badge ok as-toggle">5 stories · 1 incomplete</label>
         
         
       </div>
@@ -20386,42 +21442,414 @@ export type FSMapExposed = {
             <div class="note ok">
               <div class="row">
                 <span class="ex-name">Multi Location Map</span>
-                <span class="badge info">incomplete example</span>
+                <span class="badge ok">story ok</span>
               </div>
               
               
+              <pre><code>&lt;template&gt;
+  &lt;FSMap
+    v-model:overlayMode=&quot;overlayMode&quot;
+    v-model:currentLayer=&quot;currentLayer&quot;
+    v-model:selectedLocationId=&quot;selectedLocationId&quot;
+    :bounds=&quot;bounds&quot;
+  &gt;
+    &lt;FSMapMarkerClusterGroup
+      :expected-layers=&quot;locations.length&quot;
+      @update:bounds=&quot;bounds = $event&quot;
+    &gt;
+      &lt;FSMapMarker
+        v-for=&quot;location in locations&quot;
+        :key=&quot;location.id&quot;
+        variant=&quot;location&quot;
+        :icon=&quot;location.icon&quot;
+        :color=&quot;location.color || ColorEnum.Primary&quot;
+        :label=&quot;location.label&quot;
+        :latlng=&quot;{ lat: location.address.latitude, lng: location.address.longitude }&quot;
+      /&gt;
+    &lt;/FSMapMarkerClusterGroup&gt;
+    &lt;template
+      #overlay-body
+    &gt;
+      &lt;FSRow
+        padding=&quot;8px&quot;
+      &gt;
+        &lt;FSSpan&gt;
+          {{ $tr(&quot;ui.examples.custom-overlay-with-fade-out&quot;, &quot;Custom overlay with fade out&quot;) }}
+        &lt;/FSSpan&gt;
+      &lt;/FSRow&gt;
+      &lt;FSCol
+        height=&quot;hug&quot;
+        style=&quot;min-height: 0&quot;
+      &gt;
+        &lt;FSFadeOut
+          height=&quot;100%&quot;
+        &gt;
+          &lt;FSCol
+            gap=&quot;10px&quot;
+            padding=&quot;8px&quot;
+          &gt;
+            &lt;FSSpan
+              v-for=&quot;index in 18&quot;
+              :key=&quot;index&quot;
+            &gt;
+              {{ $tr(&quot;ui.examples.left-overlay&quot;, &quot;Left overlay&quot;) }}
+            &lt;/FSSpan&gt;
+          &lt;/FSCol&gt;
+        &lt;/FSFadeOut&gt;
+      &lt;/FSCol&gt;
+    &lt;/template&gt;
+  &lt;/FSMap&gt;
+&lt;/template&gt;
+
+&lt;script lang=&quot;ts&quot;&gt;
+import { defineComponent, ref } from &quot;vue&quot;;
+import type { LatLngBounds } from &quot;leaflet&quot;;
+
+import { ColorEnum, MapLayers, MapOverlayPositions } from &quot;@dative-gpi/foundation-shared-components/models&quot;;
+
+const locations = [
+  {
+    id: &quot;3fb7ebf0-3227-4767-bb96-001384efdd57&quot;,
+    label: &quot;Le Mans GERAL&quot;,
+    address: {
+      formattedAddress: &quot;Bd Marie et Alexandre Oyon, 72100 Le Mans, France&quot;,
+      locality: &quot;Le Mans&quot;,
+      country: &quot;France&quot;,
+      latitude: 47.9946047,
+      longitude: 0.1907672,
+      placeId: &quot;EjJCb3VsZXZhcmQgTWFyaWUgZXQgQWxleGFuZHJlIE95b24sIExlIE1hbnMsIEZyYW5jZSIuKiwKFAoSCZdY4sE2j-JHEfQHbY7RQXwpEhQKEgkxqvMU0ojiRxF_4H1qTF0CaQ&quot;,
+      placeLabel: &quot;Boulevard Marie et Alexandre Oyon, Le Mans, France&quot;
+    }
+  }, {
+    id: &quot;83963f32-6bd5-453d-b271-2b5a41672966&quot;,
+    label: &quot;Dative GPI&quot;,
+    icon: &quot;mdi-laptop&quot;,
+    color: ColorEnum.Error,
+    address: {
+      formattedAddress: &quot;100 rue de norvège, Colombier Saugnieu, France&quot;,
+      locality: &quot;Colombier Saugnieu&quot;,
+      country: &quot;France&quot;,
+      latitude: 45.71175,
+      longitude: 5.071489,
+      placeId: &quot;&quot;,
+      placeLabel: &quot;Dative, France&quot;
+    }
+  },
+  {
+    id: &quot;44e00e4b-ef50-4f88-9fb2-d94659ee5881&quot;,
+    label: &quot;Gerard Perrier Industrie&quot;,
+    icon: &quot;mdi-home&quot;,
+    color: ColorEnum.Primary,
+    address: {
+      formattedAddress: &quot;160 rue de norvège, Colombier Saugnieu, France&quot;,
+      locality: &quot;Colombier Saugnieu&quot;,
+      country: &quot;France&quot;,
+      latitude: 45.71129,
+      longitude: 5.071729,
+      placeId: &quot;&quot;,
+      placeLabel: &quot;GPI, France&quot;
+    }
+  },
+  {
+    id: &quot;4a3ced7a-d7e7-4004-b40a-ed57fa45615d&quot;,
+    label: &quot;Seirel Automatismes SAS&quot;,
+    icon: &quot;mdi-snowflake&quot;,
+    color: ColorEnum.Error,
+    address: {
+      formattedAddress: &quot;7 Rue Galilée, 69800 Saint-Priest, France&quot;,
+      locality: &quot;Saint-Priest&quot;,
+      country: &quot;France&quot;,
+      latitude: 45.682349,
+      longitude: 4.956942,
+      placeId: &quot;&quot;,
+      placeLabel: &quot;Seirel, France&quot;
+    }
+  },
+  {
+    id: &quot;0598187c-3c63-413c-bc82-86c279027955&quot;,
+    label: &quot;D.E.S. FRIUL DI MIEC&quot;,
+    address: {
+      formattedAddress: &quot;Via Ermes di Colloredo, 33040 Salt UD, Italie&quot;,
+      locality: &quot;Salt&quot;,
+      country: &quot;Italie&quot;,
+      latitude: 46.1158765,
+      longitude: 13.2881119,
+      placeId: &quot;EjBWaWEgRXJtZXMgZGkgQ29sbG9yZWRvLCBQb3ZvbGV0dG8sIFVkaW5lLCBJdGFsaWUiLiosChQKEgl_rhjEJEp6RxGWfpMrWhzPkBIUChIJn70qOztKekcRlT3jhsw1_cY&quot;,
+      placeLabel: &quot;Via Ermes di Colloredo, Povoletto, Udine, Italie&quot;
+    }
+  }
+];
+
+export default defineComponent({
+  name: &quot;MapMultiLocationMap&quot;,
+  setup() {
+    const currentLayer = ref(MapLayers.Imagery);
+    const overlayMode = ref(MapOverlayPositions.Half);
+    const selectedLocationId = ref&lt;string | null&gt;(null);
+    const bounds = ref&lt;LatLngBounds | null&gt;(null);
+
+    return {
+      ColorEnum,
+      bounds,
+      currentLayer,
+      locations,
+      overlayMode,
+      selectedLocationId
+    };
+  }
+});
+&lt;/script&gt;
+</code></pre>
               
-              <div class="snippet-warning">No static snippet: `setup` references `locations`, which the snippet cannot declare.</div>
             </div>
             <div class="note ok">
               <div class="row">
                 <span class="ex-name">Custom Pin Map</span>
-                <span class="badge info">incomplete example</span>
+                <span class="badge ok">story ok</span>
               </div>
               
               
+              <pre><code>&lt;template&gt;
+  &lt;FSMap
+    v-model:currentLayer=&quot;currentLayer&quot;
+    :bounds=&quot;bounds&quot;
+    :allowedLayers=&quot;allowedLayers&quot;
+    :grayscale=&quot;false&quot;
+    :enableScrollWheelZoom=&quot;true&quot;
+  &gt;
+    &lt;FSMapMarkerClusterGroup
+      :expected-layers=&quot;2&quot;
+      @update:bounds=&quot;bounds = $event&quot;
+    &gt;
+      &lt;FSMapMarker
+        :latlng=&quot;{ lat: 45.904565, lng: 6.423869 }&quot;
+        :selected=&quot;true&quot;
+        :label=&quot;$tr(&#39;ui.examples.centre-station&#39;, &#39;Centre station&#39;)&quot;
+        variant=&quot;pin&quot;
+        :to=&quot;{ name: &#39;About&#39; }&quot;
+      /&gt;
+      &lt;FSMapMarker
+        :latlng=&quot;{ lat: 45.915748, lng: 6.469506 }&quot;
+        :selected=&quot;false&quot;
+        :label=&quot;$tr(&#39;ui.examples.les-confins&#39;, &#39;Les confins&#39;)&quot;
+        variant=&quot;pin&quot;
+        :to=&quot;{ name: &#39;About&#39; }&quot;
+      /&gt;
+    &lt;/FSMapMarkerClusterGroup&gt;
+  &lt;/FSMap&gt;
+&lt;/template&gt;
+
+&lt;script lang=&quot;ts&quot;&gt;
+import { defineComponent, ref } from &quot;vue&quot;;
+import type { LatLngBounds } from &quot;leaflet&quot;;
+
+import { MapLayers } from &quot;@dative-gpi/foundation-shared-components/models&quot;;
+
+export default defineComponent({
+  name: &quot;MapCustomPinMap&quot;,
+  setup() {
+    const currentLayer = ref(MapLayers.Snow);
+    const allowedLayers = [MapLayers.Map, MapLayers.Imagery, MapLayers.Snow, MapLayers.OpenStreetMap];
+    const bounds = ref&lt;LatLngBounds | null&gt;(null);
+
+    return {
+      allowedLayers,
+      bounds,
+      currentLayer
+    };
+  }
+});
+&lt;/script&gt;
+</code></pre>
               
-              <div class="snippet-warning">No static snippet: the story template could not be resolved statically.</div>
             </div>
             <div class="note ok">
               <div class="row">
                 <span class="ex-name">Clickable Pin Map</span>
-                <span class="badge info">incomplete example</span>
+                <span class="badge ok">story ok</span>
               </div>
               
               
+              <pre><code>&lt;template&gt;
+  &lt;FSMap
+    v-model:currentLayer=&quot;currentLayer&quot;
+    :bounds=&quot;bounds&quot;
+    v-model:center=&quot;center&quot;
+    v-model:zoom=&quot;zoom&quot;
+    :enableScrollWheelZoom=&quot;true&quot;
+  &gt;
+    &lt;FSMapMarkerClusterGroup
+      :expected-layers=&quot;3&quot;
+      @update:bounds=&quot;bounds = $event&quot;
+    &gt;
+      &lt;FSMapMarker
+        :latlng=&quot;{ lat: 45.904565, lng: 6.423869 }&quot;
+        :selected=&quot;selectedIndex === 0&quot;
+        :label=&quot;$tr(&#39;ui.examples.centre-station&#39;, &#39;Centre station&#39;)&quot;
+        variant=&quot;pin&quot;
+        @click=&quot;zoomOn($event.latlng, 0)&quot;
+      /&gt;
+      &lt;FSMapMarker
+        :latlng=&quot;{ lat: 45.915748, lng: 6.469506 }&quot;
+        :selected=&quot;selectedIndex === 1&quot;
+        :color=&quot;ColorEnum.Success&quot;
+        :label=&quot;$tr(&#39;ui.examples.les-confins&#39;, &#39;Les confins&#39;)&quot;
+        variant=&quot;pin&quot;
+        @click=&quot;centerOn($event.latlng, 1)&quot;
+      /&gt;
+      &lt;FSMapMarker
+        :latlng=&quot;{ lat: 43.915748, lng: 6.469506 }&quot;
+        :selected=&quot;selectedIndex === 2&quot;
+        :color=&quot;ColorEnum.Primary&quot;
+        :label=&quot;$tr(&#39;ui.examples.le-sud&#39;, &#39;Le sud&#39;)&quot;
+        variant=&quot;pin&quot;
+        @click=&quot;zoomOn($event.latlng, 2)&quot;
+        @auxclick=&quot;centerOn($event.latlng, 2)&quot;
+      /&gt;
+    &lt;/FSMapMarkerClusterGroup&gt;
+  &lt;/FSMap&gt;
+&lt;/template&gt;
+
+&lt;script lang=&quot;ts&quot;&gt;
+import { defineComponent, ref } from &quot;vue&quot;;
+import type { LatLngBounds, LatLngLiteral } from &quot;leaflet&quot;;
+
+import { ColorEnum, MapLayers } from &quot;@dative-gpi/foundation-shared-components/models&quot;;
+
+export default defineComponent({
+  name: &quot;MapClickablePinMap&quot;,
+  setup() {
+    const currentLayer = ref(MapLayers.Map);
+    const bounds = ref&lt;LatLngBounds | null&gt;(null);
+    const center = ref&lt;number[] | null&gt;(null);
+    const zoom = ref(10);
+    const selectedIndex = ref&lt;number | null&gt;(null);
+
+    const centerOn = (latlng: LatLngLiteral, index: number): void =&gt; {
+      center.value = [latlng.lat, latlng.lng];
+      selectedIndex.value = index;
+    };
+
+    const zoomOn = (latlng: LatLngLiteral, index: number): void =&gt; {
+      zoom.value = 15;
+      centerOn(latlng, index);
+    };
+
+    return {
+      ColorEnum,
+      bounds,
+      center,
+      currentLayer,
+      selectedIndex,
+      zoom,
+      centerOn,
+      zoomOn
+    };
+  }
+});
+&lt;/script&gt;
+</code></pre>
               
-              <div class="snippet-warning">No static snippet: the `setup` function could not be read statically.</div>
             </div>
             <div class="note ok">
               <div class="row">
                 <span class="ex-name">Generate Pin Map</span>
-                <span class="badge info">incomplete example</span>
+                <span class="badge ok">story ok</span>
               </div>
               
               
+              <pre><code>&lt;template&gt;
+  &lt;FSMap
+    v-model:currentLayer=&quot;currentLayer&quot;
+    :bounds=&quot;bounds&quot;
+    :enableScrollWheelZoom=&quot;true&quot;
+  &gt;
+    &lt;template
+      #overlay-body
+    &gt;
+      &lt;FSButton
+        @click=&quot;addRandomPin&quot;
+      &gt;
+        {{ $tr(&quot;ui.examples.add-random-pin&quot;, &quot;Add Random Pin&quot;) }}
+      &lt;/FSButton&gt;
+      &lt;FSButton
+        @click=&quot;removePin(pins[0]?.id)&quot;
+      &gt;
+        {{ $tr(&quot;ui.examples.remove-first-pin&quot;, &quot;Remove First Pin&quot;) }}
+      &lt;/FSButton&gt;
+    &lt;/template&gt;
+    &lt;FSMapMarkerClusterGroup
+      :expected-layers=&quot;pins.length&quot;
+      @update:bounds=&quot;bounds = $event&quot;
+    &gt;
+      &lt;FSMapMarker
+        v-for=&quot;pin in pins&quot;
+        :key=&quot;pin.id&quot;
+        :latlng=&quot;{ lat: pin.latitude, lng: pin.longitude }&quot;
+        :label=&quot;pin.label&quot;
+        variant=&quot;pin&quot;
+        :color=&quot;ColorEnum.Error&quot;
+        @auxclick=&quot;removePin(pin.id)&quot;
+      /&gt;
+    &lt;/FSMapMarkerClusterGroup&gt;
+  &lt;/FSMap&gt;
+&lt;/template&gt;
+
+&lt;script lang=&quot;ts&quot;&gt;
+import { defineComponent, ref } from &quot;vue&quot;;
+import type { LatLngBounds } from &quot;leaflet&quot;;
+
+import { uuidv4 } from &quot;@dative-gpi/bones-ui&quot;;
+import { ColorEnum, MapLayers } from &quot;@dative-gpi/foundation-shared-components/models&quot;;
+
+interface Pin {
+  id: string;
+  label: string;
+  latitude: number;
+  longitude: number;
+}
+
+const origins = [
+  { latitude: 47.9946047, longitude: 0.1907672 },
+  { latitude: 45.71175, longitude: 5.071489 },
+  { latitude: 45.682349, longitude: 4.956942 },
+  { latitude: 46.1158765, longitude: 13.2881119 }
+];
+
+export default defineComponent({
+  name: &quot;MapGeneratePinMap&quot;,
+  setup() {
+    const currentLayer = ref(MapLayers.Map);
+    const bounds = ref&lt;LatLngBounds | null&gt;(null);
+    const pins = ref&lt;Pin[]&gt;([]);
+
+    const addRandomPin = (): void =&gt; {
+      const origin = origins[Math.floor(Math.random() * origins.length)];
+      pins.value.push({
+        id: uuidv4(),
+        label: `Pin ${pins.value.length + 1}`,
+        latitude: origin.latitude + Math.random() * 10 - 5,
+        longitude: origin.longitude + Math.random() * 10 - 5
+      });
+    };
+
+    const removePin = (id: string | undefined): void =&gt; {
+      pins.value = pins.value.filter((pin) =&gt; pin.id !== id);
+    };
+
+    return {
+      ColorEnum,
+      bounds,
+      currentLayer,
+      pins,
+      addRandomPin,
+      removePin
+    };
+  }
+});
+&lt;/script&gt;
+</code></pre>
               
-              <div class="snippet-warning">No static snippet: the `setup` function could not be read statically.</div>
             </div>
         </div>
     
@@ -21915,7 +23343,7 @@ export type FSNumberFieldExposed = {
   no-error
   has-info
   no-story-error
-  has-story-warning
+  no-story-warning
   
   no-doc-error"
   role="listitem"
@@ -21926,7 +23354,7 @@ export type FSNumberFieldExposed = {
       <div class="badges">
         <label for="c-121-shared-components-optiongroup-props" class="badge ok as-toggle">API description</label>
         <label for="c-121-shared-components-optiongroup-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-121-shared-components-optiongroup-stories" class="badge ok as-toggle">1 story · 1 incomplete</label>
+        <label for="c-121-shared-components-optiongroup-stories" class="badge ok as-toggle">2 stories</label>
         
         
       </div>
@@ -22062,37 +23490,177 @@ export type FSOptionGroupExposed = {
           
             <div class="note ok">
               <div class="row">
-                <span class="ex-name">Variations</span>
-                <span class="badge info">incomplete example</span>
+                <span class="ex-name">Default</span>
+                <span class="badge ok">story ok</span>
               </div>
               
               
+              <pre><code>&lt;script lang=&quot;ts&quot; setup&gt;
+import { ref } from &quot;vue&quot;;
+import FSOptionGroup from &#39;@dative-gpi/foundation-shared-components/components/FSOptionGroup.vue&#39;;
+
+const modelValue = ref(&quot;1&quot;);
+
+const values = [
+  { id: &quot;1&quot;, label: &quot;One&quot; },
+  { id: &quot;2&quot;, label: &quot;Two&quot; },
+  { id: &quot;3&quot;, label: &quot;Three&quot; }
+];
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;FSOptionGroup v-model=&quot;modelValue&quot; :values=&quot;values&quot; /&gt;
+&lt;/template&gt;</code></pre>
               
-              <div class="snippet-warning">No static snippet: `args: {
-  values1: [...Array(10).keys()].map(i =&gt; ({
-    id: i.toString(),
-    icon: `mdi-numeric-${i + 1}`,
-  })),
-  value1: [],
-  values2: [...Array(6).keys()].map(i =&gt; ({
-    id: i.toString(),
-    icon: `mdi-dice-${i + 1}-outline`,
-  })),
-  value2: null,
-  values3: [...Array(6).keys()].map(i =&gt; ({
-    id: i.toString(),
-    icon: `mdi-hexagon-slice-${i + 1}`,
-  })),
-  value3: [0],
-  value4: &quot;0&quot;,
-  values5: [
-    { id: 0, label: &quot;All notifications&quot; },
-    { id: 1, icon: &quot;mdi-alert-circle-outline&quot; },
-    { id: 2, icon: &quot;mdi-alert-outline&quot; },
-    { id: 3, icon: &quot;mdi-information-outline&quot; }
-  ],
-  value5: null
-}` could not be resolved statically.</div>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Variations</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>&lt;template&gt;
+  &lt;FSCol
+    gap=&quot;30px&quot;
+  &gt;
+    &lt;FSText&gt;
+      {{ $tr(&quot;ui.examples.props-only-wrap-single-selection-not&quot;, &quot;Props only, wrap, single selection, not required&quot;) }}
+    &lt;/FSText&gt;
+    &lt;FSOptionGroup
+      optionPadding=&quot;4px 16px&quot;
+      :required=&quot;false&quot;
+      :values=&quot;values1&quot;
+      v-model=&quot;value1&quot;
+    /&gt;
+    &lt;FSDivider /&gt;
+    &lt;FSText&gt;
+      {{ $tr(&quot;ui.examples.props-only-slide-single-selection-required&quot;, &quot;Props only, slide, single selection, required&quot;) }}
+    &lt;/FSText&gt;
+    &lt;FSOptionGroup
+      variant=&quot;slide&quot;
+      :activeColor=&quot;ColorEnum.Success&quot;
+      :values=&quot;values2&quot;
+      v-model=&quot;value2&quot;
+    /&gt;
+    &lt;FSDivider /&gt;
+    &lt;FSText&gt;
+      {{ $tr(&quot;ui.examples.props-item-template-slide-multiple-selection&quot;, &quot;Props &amp; item template, slide, multiple selection, required&quot;) }}
+    &lt;/FSText&gt;
+    &lt;FSOptionGroup
+      variant=&quot;slide&quot;
+      :activeColor=&quot;ColorEnum.Dark&quot;
+      :multiple=&quot;true&quot;
+      :values=&quot;values3&quot;
+      v-model=&quot;value3&quot;
+    &gt;
+      &lt;template
+        #item
+      &gt;
+        &lt;FSOptionItem
+          appendIcon=&quot;mdi-ski-water&quot;
+        /&gt;
+      &lt;/template&gt;
+    &lt;/FSOptionGroup&gt;
+    &lt;FSDivider /&gt;
+    &lt;FSText&gt;
+      {{ $tr(&quot;ui.examples.default-template-slide-single-selection-not&quot;, &quot;Default template, slide, single selection, not required&quot;) }}
+    &lt;/FSText&gt;
+    &lt;FSOptionGroup
+      padding=&quot;8px&quot;
+      gap=&quot;8px&quot;
+      :modelValue=&quot;value4&quot;
+    &gt;
+      &lt;FSOptionItem
+        v-for=&quot;signal in signals&quot;
+        :key=&quot;signal.id&quot;
+        :icon=&quot;signal.icon&quot;
+        :color=&quot;signalColor(signal.id)&quot;
+        @click=&quot;toggleSignal(signal.id)&quot;
+      /&gt;
+    &lt;/FSOptionGroup&gt;
+    &lt;FSDivider /&gt;
+    &lt;FSText&gt;
+      {{ $tr(&quot;ui.examples.props-only-full-width&quot;, &quot;Props only, full width&quot;) }}
+    &lt;/FSText&gt;
+    &lt;FSOptionGroup
+      variant=&quot;fullwidth&quot;
+      :required=&quot;false&quot;
+      :values=&quot;values5&quot;
+      v-model=&quot;value5&quot;
+    /&gt;
+  &lt;/FSCol&gt;
+&lt;/template&gt;
+
+&lt;script lang=&quot;ts&quot;&gt;
+import { defineComponent, ref } from &quot;vue&quot;;
+
+import { ColorEnum } from &quot;@dative-gpi/foundation-shared-components/models&quot;;
+
+const values1 = [...Array(10).keys()].map((i) =&gt; ({
+  id: i.toString(),
+  icon: `mdi-numeric-${i + 1}`
+}));
+const values2 = [...Array(6).keys()].map((i) =&gt; ({
+  id: i.toString(),
+  icon: `mdi-dice-${i + 1}-outline`
+}));
+const values3 = [...Array(6).keys()].map((i) =&gt; ({
+  id: i.toString(),
+  icon: `mdi-hexagon-slice-${i + 1}`
+}));
+const signals = [
+  { id: &quot;0&quot;, icon: &quot;mdi-wifi-strength-off-outline&quot; },
+  { id: &quot;1&quot;, icon: &quot;mdi-wifi-strength-outline&quot; },
+  { id: &quot;2&quot;, icon: &quot;mdi-wifi-strength-1&quot; },
+  { id: &quot;3&quot;, icon: &quot;mdi-wifi-strength-2&quot; },
+  { id: &quot;4&quot;, icon: &quot;mdi-wifi-strength-3&quot; },
+  { id: &quot;5&quot;, icon: &quot;mdi-wifi-strength-4&quot; }
+];
+const values5 = [
+  { id: 0, label: &quot;All notifications&quot; },
+  { id: 1, icon: &quot;mdi-alert-circle-outline&quot; },
+  { id: 2, icon: &quot;mdi-alert-outline&quot; },
+  { id: 3, icon: &quot;mdi-information-outline&quot; }
+];
+
+export default defineComponent({
+  name: &quot;OptionGroupVariations&quot;,
+  setup() {
+    const value1 = ref&lt;string | null&gt;(null);
+    const value2 = ref&lt;string | null&gt;(null);
+    const value3 = ref&lt;string[]&gt;([&quot;0&quot;]);
+    const value4 = ref&lt;string | null&gt;(&quot;0&quot;);
+    const value5 = ref&lt;number | null&gt;(null);
+
+    const signalColor = (id: string): ColorEnum =&gt; {
+      return value4.value === id ? ColorEnum.Success : ColorEnum.Error;
+    };
+
+    const toggleSignal = (id: string): void =&gt; {
+      value4.value = value4.value === id ? null : id;
+    };
+
+    return {
+      ColorEnum,
+      signals,
+      value1,
+      value2,
+      value3,
+      value4,
+      value5,
+      values1,
+      values2,
+      values3,
+      values5,
+      signalColor,
+      toggleSignal
+    };
+  }
+});
+&lt;/script&gt;
+</code></pre>
+              
             </div>
         </div>
     
@@ -22293,7 +23861,7 @@ import FSOptionsMenu from &#39;@dative-gpi/foundation-shared-components/componen
   no-error
   has-info
   no-story-error
-  has-story-warning
+  no-story-warning
   
   no-doc-error"
   role="listitem"
@@ -22304,7 +23872,7 @@ import FSOptionsMenu from &#39;@dative-gpi/foundation-shared-components/componen
       <div class="badges">
         <label for="c-123-shared-components-pagination-props" class="badge ok as-toggle">API description</label>
         <label for="c-123-shared-components-pagination-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-123-shared-components-pagination-stories" class="badge ok as-toggle">1 story · 1 incomplete</label>
+        <label for="c-123-shared-components-pagination-stories" class="badge ok as-toggle">2 stories</label>
         
         
       </div>
@@ -22383,13 +23951,76 @@ export type FSPaginationExposed = {
           
             <div class="note ok">
               <div class="row">
-                <span class="ex-name">Variations</span>
-                <span class="badge info">incomplete example</span>
+                <span class="ex-name">Default</span>
+                <span class="badge ok">story ok</span>
               </div>
               
               
+              <pre><code>&lt;script lang=&quot;ts&quot; setup&gt;
+import FSPagination from &#39;@dative-gpi/foundation-shared-components/components/FSPagination.vue&#39;;
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;FSPagination :modelValue=&quot;1&quot; :pages=&quot;10&quot; width=&quot;300px&quot; /&gt;
+&lt;/template&gt;</code></pre>
               
-              <div class="snippet-warning">No static snippet: the story template could not be resolved statically.</div>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Variations</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>&lt;template&gt;
+  &lt;FSCol
+    gap=&quot;30px&quot;
+  &gt;
+    &lt;FSCol
+      width=&quot;100%&quot;
+      align=&quot;center-left&quot;
+    &gt;
+      &lt;FSPagination
+        v-model=&quot;modelValue&quot;
+        :pages=&quot;10&quot;
+        width=&quot;100%&quot;
+      /&gt;
+      &lt;FSRow
+        width=&quot;100%&quot;
+        align=&quot;top-center&quot;
+        :wrap=&quot;false&quot;
+      &gt;
+        &lt;FSButton
+          :label=&quot;$tr(&#39;ui.examples.previous&#39;, &#39;Previous&#39;)&quot;
+          :disabled=&quot;modelValue === 0&quot;
+          @click=&quot;modelValue--&quot;
+        /&gt;
+        &lt;FSButton
+          :label=&quot;$tr(&#39;ui.examples.next&#39;, &#39;Next&#39;)&quot;
+          :disabled=&quot;modelValue &gt;= 10 - 1&quot;
+          @click=&quot;modelValue++&quot;
+        /&gt;
+      &lt;/FSRow&gt;
+    &lt;/FSCol&gt;
+  &lt;/FSCol&gt;
+&lt;/template&gt;
+
+&lt;script lang=&quot;ts&quot;&gt;
+import { defineComponent, ref } from &quot;vue&quot;;
+
+export default defineComponent({
+  name: &quot;PaginationVariations&quot;,
+  setup() {
+    const modelValue = ref(4);
+
+    return {
+      modelValue
+    };
+  }
+});
+&lt;/script&gt;
+</code></pre>
+              
             </div>
         </div>
     
@@ -23738,7 +25369,7 @@ export type FSRadioGroupExposed = {
       <div class="badges">
         <label for="c-133-shared-components-rangepicker-props" class="badge ok as-toggle">API description</label>
         <label for="c-133-shared-components-rangepicker-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-133-shared-components-rangepicker-stories" class="badge ok as-toggle">3 stories · 3 incomplete</label>
+        <label for="c-133-shared-components-rangepicker-stories" class="badge ok as-toggle">3 stories · 2 incomplete</label>
         
         
       </div>
@@ -23874,12 +25505,56 @@ export type FSRangePickerExposed = {
             <div class="note ok">
               <div class="row">
                 <span class="ex-name">With Refresh</span>
-                <span class="badge info">incomplete example</span>
+                <span class="badge ok">story ok</span>
               </div>
               
               
+              <pre><code>&lt;template&gt;
+  &lt;FSCol
+    gap=&quot;20px&quot;
+  &gt;
+    &lt;FSRangePicker
+      ref=&quot;pickerRef&quot;
+      v-model=&quot;modelValue&quot;
+      v-model:start-date=&quot;startDate&quot;
+      v-model:end-date=&quot;endDate&quot;
+    /&gt;
+    &lt;FSButton
+      @click=&quot;refresh&quot;
+      :label=&quot;$tr(&#39;ui.examples.refresh&#39;, &#39;Refresh&#39;)&quot;
+    /&gt;
+  &lt;/FSCol&gt;
+&lt;/template&gt;
+
+&lt;script lang=&quot;ts&quot;&gt;
+import { defineComponent, ref } from &quot;vue&quot;;
+
+import type FSRangePicker from &quot;@dative-gpi/foundation-shared-components/components/FSRangePicker.vue&quot;;
+
+export default defineComponent({
+  name: &quot;RangePickerWithRefresh&quot;,
+  setup() {
+    const startDate = ref(&quot;now - 3d&quot;);
+    const endDate = ref(&quot;now&quot;);
+    const modelValue = ref&lt;[number, number]&gt;([0, 0]);
+    const pickerRef = ref&lt;typeof FSRangePicker | null&gt;(null);
+
+    const refresh = (): void =&gt; {
+      pickerRef.value?.refresh();
+    };
+
+    return {
+      endDate,
+      modelValue,
+      pickerRef,
+      refresh,
+      startDate
+    };
+  }
+});
+&lt;/script&gt;
+</code></pre>
               
-              <div class="snippet-warning">No static snippet: the `setup` function could not be read statically.</div>
             </div>
             <div class="note ok">
               <div class="row">
@@ -26196,7 +27871,7 @@ export type FSServiceAccountOrganisationTileUIExposed = {
   no-error
   has-info
   no-story-error
-  has-story-warning
+  no-story-warning
   
   no-doc-error"
   role="listitem"
@@ -26207,7 +27882,7 @@ export type FSServiceAccountOrganisationTileUIExposed = {
       <div class="badges">
         <label for="c-148-shared-components-calendar-props" class="badge ok as-toggle">API description</label>
         <label for="c-148-shared-components-calendar-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-148-shared-components-calendar-stories" class="badge ok as-toggle">1 story · 1 incomplete</label>
+        <label for="c-148-shared-components-calendar-stories" class="badge ok as-toggle">2 stories</label>
         
         
       </div>
@@ -26290,13 +27965,117 @@ export type FSSimpleCalendarHeaderExposed = {
           
             <div class="note ok">
               <div class="row">
-                <span class="ex-name">Default</span>
-                <span class="badge info">incomplete example</span>
+                <span class="ex-name">Playground</span>
+                <span class="badge ok">story ok</span>
               </div>
               
               
+              <pre><code>&lt;script lang=&quot;ts&quot; setup&gt;
+import { ref } from &quot;vue&quot;;
+import FSSimpleCalendarHeader from &#39;@dative-gpi/foundation-shared-components/components/calendar/FSSimpleCalendarHeader.vue&#39;;
+
+const month = ref(12);
+
+const year = ref(2026);
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;FSSimpleCalendarHeader
+    v-model:month=&quot;month&quot;
+    width=&quot;500px&quot;
+    v-model:year=&quot;year&quot;
+  /&gt;
+&lt;/template&gt;</code></pre>
               
-              <div class="snippet-warning">No static snippet: the `render` function could not be resolved statically.</div>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Default</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>&lt;template&gt;
+  &lt;FSCol
+    gap=&quot;20px&quot;
+  &gt;
+    &lt;FSSimpleCalendarHeader
+      v-model:month=&quot;month&quot;
+      v-model:year=&quot;year&quot;
+      width=&quot;500px&quot;
+    /&gt;
+    &lt;FSSimpleCalendar
+      v-model:month=&quot;month&quot;
+      v-model:year=&quot;year&quot;
+    &gt;
+      &lt;template
+        #day=&quot;{ date, isToday, isPast, isFutur, isNextMonth, isPreviousMonth, isCurrentMonth }&quot;
+      &gt;
+        &lt;FSCard
+          height=&quot;100px&quot;
+          width=&quot;100%&quot;
+          :disabled=&quot;isPast&quot;
+          padding=&quot;8px&quot;
+          :variant=&quot;!isCurrentMonth ? &#39;full&#39; : &#39;standard&#39;&quot;
+          :color=&quot;isDisabled(date) ? ColorEnum.Error : ColorEnum.Light&quot;
+          @click=&quot;toggleDate(date)&quot;
+        &gt;
+          &lt;FSCard
+            v-if=&quot;isToday&quot;
+            :color=&quot;ColorEnum.Primary&quot;
+            padding=&quot;0 4px&quot;
+            variant=&quot;full&quot;
+          &gt;
+            {{ date.getDate() }}
+          &lt;/FSCard&gt;
+          &lt;template
+            v-else
+          &gt;
+            {{ date.getDate() }}
+          &lt;/template&gt;
+        &lt;/FSCard&gt;
+      &lt;/template&gt;
+    &lt;/FSSimpleCalendar&gt;
+    {{ disabledDates }}
+  &lt;/FSCol&gt;
+&lt;/template&gt;
+
+&lt;script lang=&quot;ts&quot;&gt;
+import { defineComponent, ref } from &quot;vue&quot;;
+
+import { ColorEnum } from &quot;@dative-gpi/foundation-shared-components/models&quot;;
+import { isSameDay } from &quot;date-fns&quot;;
+
+export default defineComponent({
+  name: &quot;CalendarDefault&quot;,
+  setup() {
+    const disabledDates = ref&lt;Date[]&gt;([]);
+    const isDisabled = (date: Date) =&gt; {
+      return disabledDates.value.some((d) =&gt; isSameDay(d, date));
+    }
+    const toggleDate = (date: Date) =&gt; {
+      if (isDisabled(date)) {
+        disabledDates.value = disabledDates.value.filter((d) =&gt; !isSameDay(d, date));
+      } else {
+        disabledDates.value = [...disabledDates.value, date];
+      }
+    }
+    const month = ref(new Date().getMonth() + 1);
+    const year = ref(new Date().getFullYear());
+
+    return {
+      ColorEnum,
+      disabledDates,
+      isDisabled,
+      month,
+      toggleDate,
+      year
+    };
+  }
+});
+&lt;/script&gt;
+</code></pre>
+              
             </div>
         </div>
     
@@ -27740,7 +29519,7 @@ import FSSlideGroup from &#39;@dative-gpi/foundation-shared-components/component
       <div class="badges">
         <label for="c-158-shared-components-slider-props" class="badge ok as-toggle">API description</label>
         <label for="c-158-shared-components-slider-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-158-shared-components-slider-stories" class="badge ok as-toggle">2 stories · 2 incomplete</label>
+        <label for="c-158-shared-components-slider-stories" class="badge ok as-toggle">2 stories · 1 incomplete</label>
         
         
       </div>
@@ -27841,12 +29620,71 @@ export type FSSliderExposed = {
             <div class="note ok">
               <div class="row">
                 <span class="ex-name">Variations</span>
-                <span class="badge info">incomplete example</span>
+                <span class="badge ok">story ok</span>
               </div>
               
               
+              <pre><code>&lt;template&gt;
+  &lt;FSCol&gt;
+    &lt;FSSlider
+      :label=&quot;$tr(&#39;ui.examples.slider-dark-color&#39;, &#39;Slider - dark color&#39;)&quot;
+      v-model=&quot;value1&quot;
+    /&gt;
+    &lt;FSDivider /&gt;
+    &lt;FSSlider
+      :color=&quot;ColorEnum.Primary&quot;
+      :label=&quot;$tr(&#39;ui.examples.slider-min-0-max-10-step&#39;, &#39;Slider - min: 0 - max: 10 - step: 1 - primary color&#39;)&quot;
+      :min=&quot;0&quot;
+      :max=&quot;10&quot;
+      :step=&quot;1&quot;
+      v-model=&quot;value2&quot;
+    /&gt;
+    &lt;FSDivider /&gt;
+    &lt;FSSlider
+      :color=&quot;ColorEnum.Warning&quot;
+      :label=&quot;$tr(&#39;ui.examples.required-slider-min-0-max-10&#39;, &#39;Required slider - min: 0 - max: 10 - step: 1 - ticks - warning color&#39;)&quot;
+      :description=&quot;$tr(&#39;ui.examples.description-for-this-field&#39;, &#39;Description for this field&#39;)&quot;
+      :required=&quot;true&quot;
+      showTicks=&quot;always&quot;
+      :min=&quot;0&quot;
+      :max=&quot;25&quot;
+      :step=&quot;1&quot;
+      v-model=&quot;value3&quot;
+    /&gt;
+    &lt;FSDivider /&gt;
+    &lt;FSSlider
+      :label=&quot;$tr(&#39;ui.examples.disabled&#39;, &#39;Disabled&#39;)&quot;
+      :disabled=&quot;true&quot;
+      v-model=&quot;value4&quot;
+    /&gt;
+  &lt;/FSCol&gt;
+&lt;/template&gt;
+
+&lt;script lang=&quot;ts&quot;&gt;
+import { defineComponent, ref } from &quot;vue&quot;;
+
+import { ColorEnum } from &quot;@dative-gpi/foundation-shared-components/models&quot;;
+
+export default defineComponent({
+  name: &quot;SliderVariations&quot;,
+  setup() {
+    const value1 = ref(0);
+    const value2 = ref(5);
+    const value3 = ref(15);
+    const value4 = ref(50);
+
+    return {
+      ColorEnum,
+      value1,
+      value2,
+      value3,
+      value4
+    };
+  }
+});
+&lt;/script&gt;
+</code></pre>
               
-              <div class="snippet-warning">No static snippet: the `render` function could not be resolved statically.</div>
             </div>
             <div class="note ok">
               <div class="row">
@@ -27889,7 +29727,7 @@ const modelValue = ref(5);
       <div class="badges">
         <label for="c-159-shared-components-snackbar-props" class="badge ok as-toggle">API description</label>
         <label for="c-159-shared-components-snackbar-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-159-shared-components-snackbar-stories" class="badge ok as-toggle">5 stories · 2 incomplete</label>
+        <label for="c-159-shared-components-snackbar-stories" class="badge ok as-toggle">5 stories · 1 incomplete</label>
         
         
       </div>
@@ -28020,72 +29858,90 @@ export type FSSnackbarExposed = {
               </div>
               
               
-              <pre><code>&lt;script lang=&quot;ts&quot; setup&gt;
-import { ref } from &quot;vue&quot;;
-import FSButton from &#39;@dative-gpi/foundation-shared-components/components/FSButton.vue&#39;;
-import FSCol from &#39;@dative-gpi/foundation-shared-components/components/FSCol.vue&#39;;
-import FSSnackbar from &#39;@dative-gpi/foundation-shared-components/components/FSSnackbar.vue&#39;;
-
-const snackbar1 = ref(false);
-const snackbar2 = ref(false);
-const snackbar3 = ref(false);
-const snackbar4 = ref(false);
-&lt;/script&gt;
-
-&lt;template&gt;
-  &lt;FSCol gap=&quot;16px&quot;&gt;
+              <pre><code>&lt;template&gt;
+  &lt;FSCol
+    gap=&quot;16px&quot;
+  &gt;
     &lt;FSButton
-      label=&quot;Success&quot;
-      color=&quot;success&quot;
+      :label=&quot;$tr(&#39;ui.examples.success&#39;, &#39;Success&#39;)&quot;
+      :color=&quot;ColorEnum.Success&quot;
       @click=&quot;snackbar1 = true&quot;
     /&gt;
     &lt;FSButton
-      label=&quot;Error&quot;
-      color=&quot;error&quot;
+      :label=&quot;$tr(&#39;ui.examples.error&#39;, &#39;Error&#39;)&quot;
+      :color=&quot;ColorEnum.Error&quot;
       @click=&quot;snackbar2 = true&quot;
     /&gt;
     &lt;FSButton
-      label=&quot;Warning&quot;
-      color=&quot;warning&quot;
+      :label=&quot;$tr(&#39;ui.examples.warning&#39;, &#39;Warning&#39;)&quot;
+      :color=&quot;ColorEnum.Warning&quot;
       @click=&quot;snackbar3 = true&quot;
     /&gt;
     &lt;FSButton
-      label=&quot;Standard variant&quot;
-      color=&quot;primary&quot;
+      :label=&quot;$tr(&#39;ui.examples.standard-variant&#39;, &#39;Standard variant&#39;)&quot;
+      :color=&quot;ColorEnum.Primary&quot;
       @click=&quot;snackbar4 = true&quot;
     /&gt;
-
     &lt;FSSnackbar
       v-model=&quot;snackbar1&quot;
-      closeButton :timeout=&quot;5000&quot;
-      text=&quot;Operation completed successfully!&quot;
+      :closeButton=&quot;true&quot;
+      :timeout=&quot;5000&quot;
+      :text=&quot;$tr(&#39;ui.examples.operation-completed-successfully&#39;, &#39;Operation completed successfully!&#39;)&quot;
       icon=&quot;mdi-check-circle&quot;
-      color=&quot;success&quot;
+      :color=&quot;ColorEnum.Success&quot;
     /&gt;
     &lt;FSSnackbar
       v-model=&quot;snackbar2&quot;
-      closeButton :timeout=&quot;5000&quot;
-      text=&quot;An error occurred. Please try again.&quot;
+      :closeButton=&quot;true&quot;
+      :timeout=&quot;5000&quot;
+      :text=&quot;$tr(&#39;ui.examples.an-error-occurred-please-try-again&#39;, &#39;An error occurred. Please try again.&#39;)&quot;
       icon=&quot;mdi-alert-circle&quot;
-      color=&quot;error&quot;
+      :color=&quot;ColorEnum.Error&quot;
     /&gt;
     &lt;FSSnackbar
       v-model=&quot;snackbar3&quot;
-      closeButton :timeout=&quot;5000&quot;
-      text=&quot;Warning: This action cannot be undone.&quot;
+      :closeButton=&quot;true&quot;
+      :timeout=&quot;5000&quot;
+      :text=&quot;$tr(&#39;ui.examples.warning-this-action-cannot-be-undone&#39;, &#39;Warning: This action cannot be undone.&#39;)&quot;
       icon=&quot;mdi-alert&quot;
-      color=&quot;warning&quot;
+      :color=&quot;ColorEnum.Warning&quot;
     /&gt;
     &lt;FSSnackbar
       v-model=&quot;snackbar4&quot;
-      closeButton :timeout=&quot;5000&quot;
-      text=&quot;This is an informational message.&quot;
+      :closeButton=&quot;true&quot;
+      :timeout=&quot;5000&quot;
+      :text=&quot;$tr(&#39;ui.examples.this-is-an-informational-message&#39;, &#39;This is an informational message.&#39;)&quot;
       icon=&quot;mdi-information&quot;
-      color=&quot;primary&quot;
+      :color=&quot;ColorEnum.Primary&quot;
       variant=&quot;standard&quot;
     /&gt;
   &lt;/FSCol&gt;
-&lt;/template&gt;</code></pre>
+&lt;/template&gt;
+
+&lt;script lang=&quot;ts&quot;&gt;
+import { defineComponent, ref } from &quot;vue&quot;;
+
+import { ColorEnum } from &quot;@dative-gpi/foundation-shared-components/models&quot;;
+
+export default defineComponent({
+  name: &quot;SnackbarVariations&quot;,
+  setup() {
+    const snackbar1 = ref(false);
+    const snackbar2 = ref(false);
+    const snackbar3 = ref(false);
+    const snackbar4 = ref(false);
+
+    return {
+      ColorEnum,
+      snackbar1,
+      snackbar2,
+      snackbar3,
+      snackbar4
+    };
+  }
+});
+&lt;/script&gt;
+</code></pre>
               
             </div>
             <div class="note ok">
@@ -28095,62 +29951,153 @@ const snackbar4 = ref(false);
               </div>
               
               
-              <pre><code>&lt;script lang=&quot;ts&quot; setup&gt;
-import { ref } from &quot;vue&quot;;
-import FSButton from &#39;@dative-gpi/foundation-shared-components/components/FSButton.vue&#39;;
-import FSCol from &#39;@dative-gpi/foundation-shared-components/components/FSCol.vue&#39;;
-import FSSnackbar from &#39;@dative-gpi/foundation-shared-components/components/FSSnackbar.vue&#39;;
-
-const snackbarTop = ref(false);
-const snackbarBottom = ref(false);
-const snackbarTopRight = ref(false);
-const snackbarBottomLeft = ref(false);
-&lt;/script&gt;
-
-&lt;template&gt;
-  &lt;FSCol gap=&quot;16px&quot;&gt;
-    &lt;FSButton label=&quot;Top&quot; @click=&quot;snackbarTop = true&quot; /&gt;
-    &lt;FSButton label=&quot;Bottom&quot; @click=&quot;snackbarBottom = true&quot; /&gt;
-    &lt;FSButton label=&quot;Top Right&quot; @click=&quot;snackbarTopRight = true&quot; /&gt;
-    &lt;FSButton label=&quot;Bottom Left&quot; @click=&quot;snackbarBottomLeft = true&quot; /&gt;
-
+              <pre><code>&lt;template&gt;
+  &lt;FSCol
+    gap=&quot;16px&quot;
+  &gt;
+    &lt;FSButton
+      :label=&quot;$tr(&#39;ui.examples.top&#39;, &#39;Top&#39;)&quot;
+      @click=&quot;snackbarTop = true&quot;
+    /&gt;
+    &lt;FSButton
+      :label=&quot;$tr(&#39;ui.examples.bottom&#39;, &#39;Bottom&#39;)&quot;
+      @click=&quot;snackbarBottom = true&quot;
+    /&gt;
+    &lt;FSButton
+      :label=&quot;$tr(&#39;ui.examples.top-right&#39;, &#39;Top Right&#39;)&quot;
+      @click=&quot;snackbarTopRight = true&quot;
+    /&gt;
+    &lt;FSButton
+      :label=&quot;$tr(&#39;ui.examples.bottom-left&#39;, &#39;Bottom Left&#39;)&quot;
+      @click=&quot;snackbarBottomLeft = true&quot;
+    /&gt;
     &lt;FSSnackbar
       v-model=&quot;snackbarTop&quot;
-      closeButton :timeout=&quot;3000&quot;
-      text=&quot;Message at top&quot;
+      :closeButton=&quot;true&quot;
+      :timeout=&quot;3000&quot;
+      :text=&quot;$tr(&#39;ui.examples.message-at-top&#39;, &#39;Message at top&#39;)&quot;
       location=&quot;top&quot;
     /&gt;
     &lt;FSSnackbar
       v-model=&quot;snackbarBottom&quot;
-      closeButton :timeout=&quot;3000&quot;
-      text=&quot;Message at bottom&quot;
+      :closeButton=&quot;true&quot;
+      :timeout=&quot;3000&quot;
+      :text=&quot;$tr(&#39;ui.examples.message-at-bottom&#39;, &#39;Message at bottom&#39;)&quot;
       location=&quot;bottom&quot;
     /&gt;
     &lt;FSSnackbar
       v-model=&quot;snackbarTopRight&quot;
-      closeButton :timeout=&quot;3000&quot;
-      text=&quot;Message at top right&quot;
+      :closeButton=&quot;true&quot;
+      :timeout=&quot;3000&quot;
+      :text=&quot;$tr(&#39;ui.examples.message-at-top-right&#39;, &#39;Message at top right&#39;)&quot;
       location=&quot;top right&quot;
     /&gt;
     &lt;FSSnackbar
       v-model=&quot;snackbarBottomLeft&quot;
-      closeButton :timeout=&quot;3000&quot;
-      text=&quot;Message at bottom left&quot;
+      :closeButton=&quot;true&quot;
+      :timeout=&quot;3000&quot;
+      :text=&quot;$tr(&#39;ui.examples.message-at-bottom-left&#39;, &#39;Message at bottom left&#39;)&quot;
       location=&quot;bottom left&quot;
     /&gt;
   &lt;/FSCol&gt;
-&lt;/template&gt;</code></pre>
+&lt;/template&gt;
+
+&lt;script lang=&quot;ts&quot;&gt;
+import { defineComponent, ref } from &quot;vue&quot;;
+
+export default defineComponent({
+  name: &quot;SnackbarPositions&quot;,
+  setup() {
+    const snackbarTop = ref(false);
+    const snackbarBottom = ref(false);
+    const snackbarTopRight = ref(false);
+    const snackbarBottomLeft = ref(false);
+
+    return {
+      snackbarBottom,
+      snackbarBottomLeft,
+      snackbarTop,
+      snackbarTopRight
+    };
+  }
+});
+&lt;/script&gt;
+</code></pre>
               
             </div>
             <div class="note ok">
               <div class="row">
                 <span class="ex-name">With Custom Actions</span>
-                <span class="badge info">incomplete example</span>
+                <span class="badge ok">story ok</span>
               </div>
               
               
+              <pre><code>&lt;template&gt;
+  &lt;FSCol
+    gap=&quot;16px&quot;
+  &gt;
+    &lt;FSButton
+      :label=&quot;$tr(&#39;ui.examples.show-with-action&#39;, &#39;Show with action&#39;)&quot;
+      @click=&quot;show&quot;
+    /&gt;
+    &lt;FSText
+      v-if=&quot;undone&quot;
+    &gt;
+      {{ $tr(&quot;ui.examples.deletion-undone&quot;, &quot;Deletion undone&quot;) }}
+    &lt;/FSText&gt;
+    &lt;FSSnackbar
+      v-model=&quot;snackbar&quot;
+      :text=&quot;$tr(&#39;ui.examples.item-deleted&#39;, &#39;Item deleted&#39;)&quot;
+      icon=&quot;mdi-delete&quot;
+      :color=&quot;ColorEnum.Error&quot;
+      :timeout=&quot;10000&quot;
+    &gt;
+      &lt;template
+        #actions
+      &gt;
+        &lt;FSButton
+          :label=&quot;$tr(&#39;ui.examples.undo&#39;, &#39;UNDO&#39;)&quot;
+          variant=&quot;standard&quot;
+          @click=&quot;handleUndo&quot;
+        /&gt;
+      &lt;/template&gt;
+    &lt;/FSSnackbar&gt;
+  &lt;/FSCol&gt;
+&lt;/template&gt;
+
+&lt;script lang=&quot;ts&quot;&gt;
+import { defineComponent, ref } from &quot;vue&quot;;
+
+import { ColorEnum } from &quot;@dative-gpi/foundation-shared-components/models&quot;;
+
+export default defineComponent({
+  name: &quot;SnackbarWithCustomActions&quot;,
+  setup() {
+    const snackbar = ref(false);
+    const undone = ref(false);
+
+    const show = (): void =&gt; {
+      undone.value = false;
+      snackbar.value = true;
+    };
+
+    const handleUndo = (): void =&gt; {
+      undone.value = true;
+      snackbar.value = false;
+    };
+
+    return {
+      ColorEnum,
+      snackbar,
+      undone,
+      handleUndo,
+      show
+    };
+  }
+});
+&lt;/script&gt;
+</code></pre>
               
-              <div class="snippet-warning">No static snippet: `setup` references `alert`, which the snippet cannot declare.</div>
             </div>
             <div class="note ok">
               <div class="row">
@@ -28159,28 +30106,40 @@ const snackbarBottomLeft = ref(false);
               </div>
               
               
-              <pre><code>&lt;script lang=&quot;ts&quot; setup&gt;
-import { ref } from &quot;vue&quot;;
-import FSButton from &#39;@dative-gpi/foundation-shared-components/components/FSButton.vue&#39;;
-import FSCol from &#39;@dative-gpi/foundation-shared-components/components/FSCol.vue&#39;;
-import FSSnackbar from &#39;@dative-gpi/foundation-shared-components/components/FSSnackbar.vue&#39;;
-
-const snackbar = ref(false);
-&lt;/script&gt;
-
-&lt;template&gt;
-  &lt;FSCol gap=&quot;16px&quot;&gt;
+              <pre><code>&lt;template&gt;
+  &lt;FSCol
+    gap=&quot;16px&quot;
+  &gt;
     &lt;FSButton
-      label=&quot;Show multi-line&quot;
+      :label=&quot;$tr(&#39;ui.examples.show-multi-line&#39;, &#39;Show multi-line&#39;)&quot;
       @click=&quot;snackbar = true&quot;
     /&gt;
-
     &lt;FSSnackbar
       v-model=&quot;snackbar&quot;
-      closeButton icon=&quot;mdi-information&quot; multiLine text=&quot;This is a longer message that might need multiple lines to display all the information properly. This is a longer message that might need multiple lines to display all the information properly.&quot; :timeout=&quot;7000&quot;
+      :text=&quot;$tr(&#39;ui.examples.this-is-a-longer-message-that&#39;, &#39;This is a longer message that might need multiple lines to display all the information properly. This is a longer message that might need multiple lines to display all the information properly.&#39;)&quot;
+      icon=&quot;mdi-information&quot;
+      :multiLine=&quot;true&quot;
+      :closeButton=&quot;true&quot;
+      :timeout=&quot;7000&quot;
     /&gt;
   &lt;/FSCol&gt;
-&lt;/template&gt;</code></pre>
+&lt;/template&gt;
+
+&lt;script lang=&quot;ts&quot;&gt;
+import { defineComponent, ref } from &quot;vue&quot;;
+
+export default defineComponent({
+  name: &quot;SnackbarMultiLine&quot;,
+  setup() {
+    const snackbar = ref(false);
+
+    return {
+      snackbar
+    };
+  }
+});
+&lt;/script&gt;
+</code></pre>
               
             </div>
         </div>
@@ -28495,7 +30454,7 @@ export type FSStatusExposed = {
       <div class="badges">
         <label for="c-162-shared-components-statusrichcard-props" class="badge ok as-toggle">API description</label>
         <label for="c-162-shared-components-statusrichcard-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-162-shared-components-statusrichcard-stories" class="badge ok as-toggle">5 stories · 5 incomplete</label>
+        <label for="c-162-shared-components-statusrichcard-stories" class="badge ok as-toggle">5 stories · 3 incomplete</label>
         
         
       </div>
@@ -28605,22 +30564,123 @@ export type FSStatusRichCardExposed = {
             <div class="note ok">
               <div class="row">
                 <span class="ex-name">Footer</span>
-                <span class="badge info">incomplete example</span>
+                <span class="badge ok">story ok</span>
               </div>
               
               
+              <pre><code>&lt;template&gt;
+  &lt;FSStatusRichCard
+    :modelStatus=&quot;modelStatus&quot;
+    :statusGroup=&quot;statusGroup&quot;
+    :title=&quot;undefined&quot;
+    :titleClamp=&quot;1&quot;
+    color=&quot;#50CC50&quot;
+    :fillBackground=&quot;true&quot;
+  &gt;
+    &lt;template
+      #footer=&quot;{ color }&quot;
+    &gt;
+      &lt;FSChip
+        :color=&quot;color&quot;
+        :label=&quot;$tr(&#39;ui.examples.target-69-c&#39;, &#39;Target: 69°C&#39;)&quot;
+      /&gt;
+    &lt;/template&gt;
+  &lt;/FSStatusRichCard&gt;
+&lt;/template&gt;
+
+&lt;script lang=&quot;ts&quot;&gt;
+import { defineComponent } from &quot;vue&quot;;
+
+export default defineComponent({
+  name: &quot;StatusRichCardFooter&quot;,
+  setup() {
+    const modelStatus = {
+          id: &#39;1&#39;,
+          label: &#39;Status label&#39;,
+          index: 1,
+          showDefault: false
+        };
+    const statusGroup = {
+          label: &#39;&#39;,
+          value: &#39;70&#39;,
+          unit: &#39;°C&#39;,
+          icon: &#39;mdi-thermometer&#39;,
+          color: &#39;#E01515&#39;,
+          sourceTimestamp: 1726547886000,
+          enqueuedTimestamp: 1726547952000,
+          processedTimestamp: 1726547958156,
+        };
+
+    return {
+      modelStatus,
+      statusGroup
+    };
+  }
+});
+&lt;/script&gt;
+</code></pre>
               
-              <div class="snippet-warning">No static snippet: the `render` function could not be resolved statically.</div>
             </div>
             <div class="note ok">
               <div class="row">
                 <span class="ex-name">Corner</span>
-                <span class="badge info">incomplete example</span>
+                <span class="badge ok">story ok</span>
               </div>
               
               
+              <pre><code>&lt;template&gt;
+  &lt;FSStatusRichCard
+    :modelStatus=&quot;modelStatus&quot;
+    :statusGroup=&quot;statusGroup&quot;
+    :title=&quot;undefined&quot;
+    :titleClamp=&quot;2&quot;
+    :color=&quot;undefined&quot;
+    :fillBackground=&quot;true&quot;
+  &gt;
+    &lt;template
+      #corner=&quot;{ color }&quot;
+    &gt;
+      &lt;FSIcon
+        :color=&quot;color&quot;
+      &gt;
+        mdi-information-outline
+      &lt;/FSIcon&gt;
+    &lt;/template&gt;
+  &lt;/FSStatusRichCard&gt;
+&lt;/template&gt;
+
+&lt;script lang=&quot;ts&quot;&gt;
+import { defineComponent } from &quot;vue&quot;;
+
+export default defineComponent({
+  name: &quot;StatusRichCardCorner&quot;,
+  setup() {
+    const modelStatus = {
+          id: &#39;1&#39;,
+          label: &#39;Status label&#39;,
+          index: 1,
+          showDefault: false
+        };
+    const statusGroup = {
+          label: &#39;Too hot&#39;,
+          value: &#39;&#39;,
+          unit: &#39;&#39;,
+          icon: &#39;mdi-thermometer&#39;,
+          color: &#39;#E01515&#39;,
+          sourceTimestamp: 1726547886000,
+          enqueuedTimestamp: 1726547952000,
+          processedTimestamp: 1726547958156,
+        };
+
+    return {
+      modelStatus,
+      statusGroup
+    };
+  }
+});
+&lt;/script&gt;
+</code></pre>
               
-              <div class="snippet-warning">No static snippet: the `render` function could not be resolved statically.</div>
             </div>
             <div class="note ok">
               <div class="row">
@@ -29461,7 +31521,7 @@ export type FSSwitchExposed = {
       <div class="badges">
         <label for="c-168-shared-components-tabs-props" class="badge ok as-toggle">API description</label>
         <label for="c-168-shared-components-tabs-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-168-shared-components-tabs-stories" class="badge ok as-toggle">3 stories · 3 incomplete</label>
+        <label for="c-168-shared-components-tabs-stories" class="badge ok as-toggle">4 stories · 1 incomplete</label>
         
         
       </div>
@@ -29563,33 +31623,719 @@ export type FSTabsExposed = {
           
             <div class="note ok">
               <div class="row">
-                <span class="ex-name">Scrolls</span>
+                <span class="ex-name">Default</span>
                 <span class="badge info">incomplete example</span>
               </div>
               
               
               
-              <div class="snippet-warning">No static snippet: the `render` function could not be resolved statically.</div>
+              <div class="snippet-warning">No static snippet: the story template could not be resolved statically.</div>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Scrolls</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>&lt;template&gt;
+  &lt;FSCol
+    gap=&quot;30px&quot;
+  &gt;
+    &lt;FSText&gt;
+      {{ $tr(&quot;ui.examples.tabs-in-fadeout&quot;, &quot;Tabs in FadeOut&quot;) }}
+    &lt;/FSText&gt;
+    &lt;FSFadeOut
+      height=&quot;200px&quot;
+    &gt;
+      &lt;FSCol&gt;
+        &lt;FSTabs
+          v-model:tab=&quot;tab1&quot;
+          :color=&quot;ColorEnum.Success&quot;
+        &gt;
+          &lt;FSTab
+            :value=&quot;0&quot;
+            prependIcon=&quot;mdi-numeric-1-circle-outline&quot;
+            appendIcon=&quot;mdi-dice-1-outline&quot;
+            tag=&quot;1&quot;
+          /&gt;
+          &lt;FSTab
+            :value=&quot;1&quot;
+            :label=&quot;$tr(&#39;ui.examples.tab-2&#39;, &#39;Tab 2&#39;)&quot;
+            appendIcon=&quot;mdi-dice-2-outline&quot;
+            tag=&quot;2&quot;
+          /&gt;
+        &lt;/FSTabs&gt;
+        &lt;FSWindow
+          :modelValue=&quot;tab1&quot;
+          width=&quot;100%&quot;
+        &gt;
+          &lt;FSCol
+            :value=&quot;0&quot;
+          &gt;
+            &lt;FSText
+              v-for=&quot;index in 50&quot;
+              :key=&quot;index&quot;
+            &gt;
+              Line {{ index }}
+            &lt;/FSText&gt;
+          &lt;/FSCol&gt;
+          &lt;FSCol
+            :value=&quot;1&quot;
+          &gt;
+            &lt;FSText
+              v-for=&quot;index in 5&quot;
+              :key=&quot;index&quot;
+            &gt;
+              Line {{ index }}
+            &lt;/FSText&gt;
+          &lt;/FSCol&gt;
+        &lt;/FSWindow&gt;
+      &lt;/FSCol&gt;
+    &lt;/FSFadeOut&gt;
+    &lt;FSDivider /&gt;
+    &lt;FSText&gt;
+      {{ $tr(&quot;ui.examples.fade-outs-in-tabs&quot;, &quot;Fade outs in tabs&quot;) }}
+    &lt;/FSText&gt;
+    &lt;FSTabs
+      v-model:tab=&quot;tab2&quot;
+      :color=&quot;ColorEnum.Success&quot;
+    &gt;
+      &lt;FSTab
+        :value=&quot;0&quot;
+        prependIcon=&quot;mdi-numeric-1-circle-outline&quot;
+        appendIcon=&quot;mdi-dice-1-outline&quot;
+        tag=&quot;1&quot;
+      /&gt;
+      &lt;FSTab
+        :value=&quot;1&quot;
+        :label=&quot;$tr(&#39;ui.examples.tab-2&#39;, &#39;Tab 2&#39;)&quot;
+        appendIcon=&quot;mdi-dice-2-outline&quot;
+        tag=&quot;2&quot;
+      /&gt;
+    &lt;/FSTabs&gt;
+    &lt;FSWindow
+      :modelValue=&quot;tab2&quot;
+      width=&quot;100%&quot;
+    &gt;
+      &lt;FSFadeOut
+        :value=&quot;0&quot;
+        height=&quot;200px&quot;
+      &gt;
+        &lt;FSCol&gt;
+          &lt;FSText
+            v-for=&quot;index in 50&quot;
+            :key=&quot;index&quot;
+          &gt;
+            Line {{ index }}
+          &lt;/FSText&gt;
+        &lt;/FSCol&gt;
+      &lt;/FSFadeOut&gt;
+      &lt;FSFadeOut
+        :value=&quot;1&quot;
+        height=&quot;400px&quot;
+      &gt;
+        &lt;FSFadeOut
+          height=&quot;200px&quot;
+          style=&quot;min-height: 200px&quot;
+          :scrollOutside=&quot;false&quot;
+        &gt;
+          &lt;FSCol&gt;
+            &lt;FSText
+              v-for=&quot;index in 80&quot;
+              :key=&quot;index&quot;
+            &gt;
+              Inside {{ index }}
+            &lt;/FSText&gt;
+          &lt;/FSCol&gt;
+        &lt;/FSFadeOut&gt;
+        &lt;FSCol&gt;
+          &lt;FSText
+            v-for=&quot;index in 80&quot;
+            :key=&quot;index&quot;
+          &gt;
+            Outside {{ index }}
+          &lt;/FSText&gt;
+        &lt;/FSCol&gt;
+      &lt;/FSFadeOut&gt;
+    &lt;/FSWindow&gt;
+    &lt;FSDivider /&gt;
+    &lt;FSText&gt;
+      {{ $tr(&quot;ui.examples.slide-groups-in-tabs&quot;, &quot;Slide groups in tabs&quot;) }}
+    &lt;/FSText&gt;
+    &lt;FSTabs
+      v-model:tab=&quot;tab1&quot;
+      :color=&quot;ColorEnum.Success&quot;
+    &gt;
+      &lt;FSTab
+        :value=&quot;0&quot;
+        prependIcon=&quot;mdi-numeric-1-circle-outline&quot;
+        appendIcon=&quot;mdi-dice-1-outline&quot;
+        tag=&quot;1&quot;
+      /&gt;
+      &lt;FSTab
+        :value=&quot;1&quot;
+        :label=&quot;$tr(&#39;ui.examples.tab-2&#39;, &#39;Tab 2&#39;)&quot;
+        appendIcon=&quot;mdi-dice-2-outline&quot;
+        tag=&quot;2&quot;
+      /&gt;
+    &lt;/FSTabs&gt;
+    &lt;FSWindow
+      v-model=&quot;tab1&quot;
+      width=&quot;100%&quot;
+    &gt;
+      &lt;FSCol
+        :value=&quot;0&quot;
+      &gt;
+        &lt;FSSlideGroup
+          :value=&quot;0&quot;
+        &gt;
+          &lt;FSButton
+            :label=&quot;$tr(&#39;ui.examples.button-1&#39;, &#39;Button 1&#39;)&quot;
+          /&gt;
+          &lt;FSButton
+            :label=&quot;$tr(&#39;ui.examples.button-2&#39;, &#39;Button 2&#39;)&quot;
+          /&gt;
+          &lt;FSButton
+            :label=&quot;$tr(&#39;ui.examples.button-3&#39;, &#39;Button 3&#39;)&quot;
+          /&gt;
+          &lt;FSButton
+            :label=&quot;$tr(&#39;ui.examples.button-4&#39;, &#39;Button 4&#39;)&quot;
+          /&gt;
+          &lt;FSButton
+            :label=&quot;$tr(&#39;ui.examples.button-5&#39;, &#39;Button 5&#39;)&quot;
+          /&gt;
+          &lt;FSButton
+            :label=&quot;$tr(&#39;ui.examples.button-7&#39;, &#39;Button 7&#39;)&quot;
+          /&gt;
+          &lt;FSButton
+            :label=&quot;$tr(&#39;ui.examples.button-8&#39;, &#39;Button 8&#39;)&quot;
+          /&gt;
+          &lt;FSButton
+            :label=&quot;$tr(&#39;ui.examples.button-9&#39;, &#39;Button 9&#39;)&quot;
+          /&gt;
+          &lt;FSButton
+            :label=&quot;$tr(&#39;ui.examples.button-10&#39;, &#39;Button 10&#39;)&quot;
+          /&gt;
+          &lt;FSButton
+            :label=&quot;$tr(&#39;ui.examples.button-11&#39;, &#39;Button 11&#39;)&quot;
+          /&gt;
+          &lt;FSButton
+            :label=&quot;$tr(&#39;ui.examples.button-12&#39;, &#39;Button 12&#39;)&quot;
+          /&gt;
+          &lt;FSButton
+            :label=&quot;$tr(&#39;ui.examples.button-13&#39;, &#39;Button 13&#39;)&quot;
+          /&gt;
+          &lt;FSButton
+            :label=&quot;$tr(&#39;ui.examples.button-14&#39;, &#39;Button 14&#39;)&quot;
+          /&gt;
+        &lt;/FSSlideGroup&gt;
+      &lt;/FSCol&gt;
+      &lt;FSSlideGroup
+        :value=&quot;1&quot;
+      &gt;
+        &lt;FSButton
+          :label=&quot;$tr(&#39;ui.examples.button-1&#39;, &#39;Button 1&#39;)&quot;
+        /&gt;
+        &lt;FSButton
+          :label=&quot;$tr(&#39;ui.examples.button-2&#39;, &#39;Button 2&#39;)&quot;
+        /&gt;
+        &lt;FSButton
+          :label=&quot;$tr(&#39;ui.examples.button-3&#39;, &#39;Button 3&#39;)&quot;
+        /&gt;
+        &lt;FSButton
+          :label=&quot;$tr(&#39;ui.examples.button-4&#39;, &#39;Button 4&#39;)&quot;
+        /&gt;
+        &lt;FSButton
+          :label=&quot;$tr(&#39;ui.examples.button-5&#39;, &#39;Button 5&#39;)&quot;
+        /&gt;
+        &lt;FSButton
+          :label=&quot;$tr(&#39;ui.examples.button-7&#39;, &#39;Button 7&#39;)&quot;
+        /&gt;
+        &lt;FSButton
+          :label=&quot;$tr(&#39;ui.examples.button-8&#39;, &#39;Button 8&#39;)&quot;
+        /&gt;
+        &lt;FSButton
+          :label=&quot;$tr(&#39;ui.examples.button-9&#39;, &#39;Button 9&#39;)&quot;
+        /&gt;
+        &lt;FSButton
+          :label=&quot;$tr(&#39;ui.examples.button-10&#39;, &#39;Button 10&#39;)&quot;
+        /&gt;
+        &lt;FSButton
+          :label=&quot;$tr(&#39;ui.examples.button-11&#39;, &#39;Button 11&#39;)&quot;
+        /&gt;
+        &lt;FSButton
+          :label=&quot;$tr(&#39;ui.examples.button-12&#39;, &#39;Button 12&#39;)&quot;
+        /&gt;
+        &lt;FSButton
+          :label=&quot;$tr(&#39;ui.examples.button-13&#39;, &#39;Button 13&#39;)&quot;
+        /&gt;
+        &lt;FSButton
+          :label=&quot;$tr(&#39;ui.examples.button-14&#39;, &#39;Button 14&#39;)&quot;
+        /&gt;
+        &lt;FSButton
+          :label=&quot;$tr(&#39;ui.examples.button-15&#39;, &#39;Button 15&#39;)&quot;
+        /&gt;
+        &lt;FSButton
+          :label=&quot;$tr(&#39;ui.examples.button-16&#39;, &#39;Button 16&#39;)&quot;
+        /&gt;
+        &lt;FSButton
+          :label=&quot;$tr(&#39;ui.examples.button-17&#39;, &#39;Button 17&#39;)&quot;
+        /&gt;
+        &lt;FSButton
+          :label=&quot;$tr(&#39;ui.examples.button-18&#39;, &#39;Button 18&#39;)&quot;
+        /&gt;
+        &lt;FSButton
+          :label=&quot;$tr(&#39;ui.examples.button-19&#39;, &#39;Button 19&#39;)&quot;
+        /&gt;
+      &lt;/FSSlideGroup&gt;
+    &lt;/FSWindow&gt;
+  &lt;/FSCol&gt;
+&lt;/template&gt;
+
+&lt;script lang=&quot;ts&quot;&gt;
+import { defineComponent, ref } from &quot;vue&quot;;
+
+import { ColorEnum } from &quot;@dative-gpi/foundation-shared-components/models&quot;;
+
+export default defineComponent({
+  name: &quot;TabsScrolls&quot;,
+  setup() {
+    const tab1 = ref(0);
+    const tab2 = ref(0);
+
+    return {
+      ColorEnum,
+      tab1,
+      tab2
+    };
+  }
+});
+&lt;/script&gt;
+</code></pre>
+              
             </div>
             <div class="note ok">
               <div class="row">
                 <span class="ex-name">Variations</span>
-                <span class="badge info">incomplete example</span>
+                <span class="badge ok">story ok</span>
               </div>
               
               
+              <pre><code>&lt;template&gt;
+  &lt;FSCol
+    gap=&quot;30px&quot;
+  &gt;
+    &lt;FSText&gt;
+      {{ $tr(&quot;ui.examples.primary-color-labels-only&quot;, &quot;Primary color, labels only&quot;) }}
+    &lt;/FSText&gt;
+    &lt;FSTabs
+      v-model:tab=&quot;tab2&quot;
+    &gt;
+      &lt;FSTab
+        :label=&quot;$tr(&#39;ui.examples.tab-1&#39;, &#39;Tab 1&#39;)&quot;
+        :value=&quot;0&quot;
+      /&gt;
+      &lt;FSTab
+        :label=&quot;$tr(&#39;ui.examples.tab-2&#39;, &#39;Tab 2&#39;)&quot;
+        :value=&quot;1&quot;
+      /&gt;
+      &lt;FSTab
+        :label=&quot;$tr(&#39;ui.examples.tab-3&#39;, &#39;Tab 3&#39;)&quot;
+        :value=&quot;2&quot;
+      /&gt;
+      &lt;FSTab
+        :label=&quot;$tr(&#39;ui.examples.tab-4&#39;, &#39;Tab 4&#39;)&quot;
+        :value=&quot;3&quot;
+      /&gt;
+      &lt;FSTab
+        :label=&quot;$tr(&#39;ui.examples.tab-5&#39;, &#39;Tab 5&#39;)&quot;
+        :value=&quot;4&quot;
+      /&gt;
+    &lt;/FSTabs&gt;
+    &lt;FSWindow
+      v-model=&quot;tab2&quot;
+    &gt;
+      &lt;FSCol
+        v-for=&quot;arg in 5&quot;
+        :key=&quot;arg&quot;
+      &gt;
+        &lt;FSCol&gt;
+          &lt;FSText
+            font=&quot;text-h1&quot;
+          &gt;
+            Tab {{ arg }}
+          &lt;/FSText&gt;
+          &lt;FSText
+            font=&quot;text-body&quot;
+          &gt;
+            {{ $tr(&quot;ui.examples.lorem-ipsum-dolor-sit-amet-consectetur&quot;, &quot;Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam&quot;) }}
+          &lt;/FSText&gt;
+        &lt;/FSCol&gt;
+      &lt;/FSCol&gt;
+    &lt;/FSWindow&gt;
+    &lt;FSDivider /&gt;
+    &lt;FSText&gt;
+      {{ $tr(&quot;ui.examples.warning-color-labels-tags&quot;, &quot;Warning color, labels &amp; tags&quot;) }}
+    &lt;/FSText&gt;
+    &lt;FSTabs
+      v-model:tab=&quot;tab3&quot;
+      :color=&quot;ColorEnum.Warning&quot;
+    &gt;
+      &lt;FSTab
+        :label=&quot;$tr(&#39;ui.examples.tab-1&#39;, &#39;Tab 1&#39;)&quot;
+        :value=&quot;1&quot;
+        tag=&quot;1&quot;
+      /&gt;
+      &lt;FSTab
+        :label=&quot;$tr(&#39;ui.examples.tab-2&#39;, &#39;Tab 2&#39;)&quot;
+        :value=&quot;2&quot;
+        tag=&quot;2&quot;
+      /&gt;
+      &lt;FSTab
+        :label=&quot;$tr(&#39;ui.examples.tab-3&#39;, &#39;Tab 3&#39;)&quot;
+        :value=&quot;3&quot;
+        tag=&quot;3&quot;
+      /&gt;
+      &lt;FSTab
+        :label=&quot;$tr(&#39;ui.examples.tab-4&#39;, &#39;Tab 4&#39;)&quot;
+        :value=&quot;4&quot;
+        tag=&quot;4&quot;
+      /&gt;
+      &lt;FSTab
+        :label=&quot;$tr(&#39;ui.examples.tab-5&#39;, &#39;Tab 5&#39;)&quot;
+        :value=&quot;5&quot;
+        tag=&quot;5&quot;
+      /&gt;
+    &lt;/FSTabs&gt;
+    &lt;FSWindow
+      v-model=&quot;tab3&quot;
+    &gt;
+      &lt;FSText
+        v-for=&quot;arg in 5&quot;
+        :key=&quot;arg&quot;
+        :value=&quot;arg&quot;
+      &gt;
+        Tab {{ arg }}
+      &lt;/FSText&gt;
+    &lt;/FSWindow&gt;
+    &lt;FSDivider /&gt;
+    &lt;FSText&gt;
+      {{ $tr(&quot;ui.examples.error-color-prepend-icons-large-labels&quot;, &quot;Error color, prepend icons &amp; large labels&quot;) }}
+    &lt;/FSText&gt;
+    &lt;FSTabs
+      v-model:tab=&quot;tab4&quot;
+      :color=&quot;ColorEnum.Error&quot;
+    &gt;
+      &lt;FSTab
+        :label=&quot;$tr(&#39;ui.examples.tab-with-a-really-really-long&#39;, &#39;Tab with a really really long name (and an icon) 1&#39;)&quot;
+        :value=&quot;0&quot;
+        prependIcon=&quot;mdi-numeric-1-circle-outline&quot;
+      /&gt;
+      &lt;FSTab
+        :label=&quot;$tr(&#39;ui.examples.tab-with-a-really-really-long&#39;, &#39;Tab with a really really long name (and an icon) 2&#39;)&quot;
+        :value=&quot;1&quot;
+        prependIcon=&quot;mdi-numeric-2-circle-outline&quot;
+      /&gt;
+      &lt;FSTab
+        :label=&quot;$tr(&#39;ui.examples.tab-with-a-really-really-long&#39;, &#39;Tab with a really really long name (and an icon) 3&#39;)&quot;
+        :value=&quot;2&quot;
+        prependIcon=&quot;mdi-numeric-3-circle-outline&quot;
+      /&gt;
+      &lt;FSTab
+        :label=&quot;$tr(&#39;ui.examples.tab-with-a-really-really-long&#39;, &#39;Tab with a really really long name (and an icon) 4&#39;)&quot;
+        :value=&quot;3&quot;
+        prependIcon=&quot;mdi-numeric-4-circle-outline&quot;
+      /&gt;
+      &lt;FSTab
+        :label=&quot;$tr(&#39;ui.examples.tab-with-a-really-really-long&#39;, &#39;Tab with a really really long name (and an icon) 5&#39;)&quot;
+        :value=&quot;4&quot;
+        prependIcon=&quot;mdi-numeric-5-circle-outline&quot;
+      /&gt;
+    &lt;/FSTabs&gt;
+    &lt;FSWindow
+      v-model=&quot;tab4&quot;
+    &gt;
+      &lt;FSText
+        v-for=&quot;index in 5&quot;
+        :key=&quot;index&quot;
+      &gt;
+        Tab {{ index }}
+      &lt;/FSText&gt;
+    &lt;/FSWindow&gt;
+    &lt;FSDivider /&gt;
+    &lt;FSText&gt;
+      {{ $tr(&quot;ui.examples.success-color-prepend-icons-labels-tags&quot;, &quot;Success color, prepend icons, labels, tags, append icons&quot;) }}
+    &lt;/FSText&gt;
+    &lt;FSTabs
+      v-model:tab=&quot;tab5&quot;
+      :color=&quot;ColorEnum.Success&quot;
+    &gt;
+      &lt;FSTab
+        :value=&quot;0&quot;
+        prependIcon=&quot;mdi-numeric-1-circle-outline&quot;
+        appendIcon=&quot;mdi-dice-1-outline&quot;
+        tag=&quot;1&quot;
+      /&gt;
+      &lt;FSTab
+        :value=&quot;1&quot;
+        :label=&quot;$tr(&#39;ui.examples.tab-2&#39;, &#39;Tab 2&#39;)&quot;
+        appendIcon=&quot;mdi-dice-2-outline&quot;
+        tag=&quot;2&quot;
+      /&gt;
+      &lt;FSTab
+        :value=&quot;2&quot;
+        :label=&quot;$tr(&#39;ui.examples.tab-3&#39;, &#39;Tab 3&#39;)&quot;
+        prependIcon=&quot;mdi-numeric-3-circle-outline&quot;
+        tag=&quot;3&quot;
+      /&gt;
+      &lt;FSTab
+        :value=&quot;3&quot;
+        :label=&quot;$tr(&#39;ui.examples.tab-4&#39;, &#39;Tab 4&#39;)&quot;
+        prependIcon=&quot;mdi-numeric-4-circle-outline&quot;
+        appendIcon=&quot;mdi-dice-4-outline&quot;
+      /&gt;
+      &lt;FSTab
+        :value=&quot;4&quot;
+        :label=&quot;$tr(&#39;ui.examples.tab-5&#39;, &#39;Tab 5&#39;)&quot;
+        prependIcon=&quot;mdi-numeric-5-circle-outline&quot;
+        appendIcon=&quot;mdi-dice-5-outline&quot;
+        tag=&quot;5&quot;
+      /&gt;
+    &lt;/FSTabs&gt;
+    &lt;FSWindow
+      v-model=&quot;tab5&quot;
+    &gt;
+      &lt;FSText
+        v-for=&quot;index in 5&quot;
+        :key=&quot;index&quot;
+      &gt;
+        Tab {{ index }}
+      &lt;/FSText&gt;
+    &lt;/FSWindow&gt;
+    &lt;FSDivider /&gt;
+    &lt;FSText&gt;
+      {{ $tr(&quot;ui.examples.buttons-after-tabs&quot;, &quot;Buttons after tabs&quot;) }}
+    &lt;/FSText&gt;
+    &lt;FSTabs
+      v-model:tab=&quot;tab6&quot;
+    &gt;
+      &lt;FSTab
+        :value=&quot;0&quot;
+        :label=&quot;$tr(&#39;ui.examples.tab-1&#39;, &#39;Tab 1&#39;)&quot;
+      /&gt;
+      &lt;FSTab
+        :value=&quot;1&quot;
+        :label=&quot;$tr(&#39;ui.examples.tab-2&#39;, &#39;Tab 2&#39;)&quot;
+      /&gt;
+      &lt;FSTab
+        :value=&quot;2&quot;
+        :label=&quot;$tr(&#39;ui.examples.tab-3&#39;, &#39;Tab 3&#39;)&quot;
+      /&gt;
+      &lt;FSTab
+        :value=&quot;3&quot;
+        :label=&quot;$tr(&#39;ui.examples.tab-4-this-one-has-a&#39;, &#39;Tab 4, this one has a really long name. Like it is really long you know.&#39;)&quot;
+      /&gt;
+      &lt;FSTab
+        :value=&quot;4&quot;
+        :label=&quot;$tr(&#39;ui.examples.tab-5-actually-this-one-is&#39;, &#39;Tab 5. Actually, this one is too, come to think of it&#39;)&quot;
+      /&gt;
+      &lt;FSRow
+        padding=&quot;0 8px&quot;
+        :wrap=&quot;false&quot;
+      &gt;
+        &lt;FSButton
+          :label=&quot;$tr(&#39;ui.examples.button-1&#39;, &#39;Button 1&#39;)&quot;
+        /&gt;
+        &lt;FSButton
+          :label=&quot;$tr(&#39;ui.examples.button-2&#39;, &#39;Button 2&#39;)&quot;
+        /&gt;
+        &lt;FSButton
+          :label=&quot;$tr(&#39;ui.examples.button-3&#39;, &#39;Button 3&#39;)&quot;
+        /&gt;
+      &lt;/FSRow&gt;
+    &lt;/FSTabs&gt;
+    &lt;FSWindow
+      v-model=&quot;tab6&quot;
+    &gt;
+      &lt;FSText
+        v-for=&quot;index in 5&quot;
+        :key=&quot;index&quot;
+      &gt;
+        Tab {{ index }}
+      &lt;/FSText&gt;
+    &lt;/FSWindow&gt;
+    &lt;FSDivider /&gt;
+    &lt;FSText&gt;
+      {{ $tr(&quot;ui.examples.buttons-outside-tabs&quot;, &quot;Buttons outside tabs&quot;) }}
+    &lt;/FSText&gt;
+    &lt;FSRow
+      padding=&quot;0 8px&quot;
+      :wrap=&quot;false&quot;
+    &gt;
+      &lt;FSTabs
+        v-model:tab=&quot;tab7&quot;
+      &gt;
+        &lt;FSTab
+          :value=&quot;0&quot;
+          :label=&quot;$tr(&#39;ui.examples.tab-1&#39;, &#39;Tab 1&#39;)&quot;
+        /&gt;
+        &lt;FSTab
+          :value=&quot;1&quot;
+          :label=&quot;$tr(&#39;ui.examples.tab-2&#39;, &#39;Tab 2&#39;)&quot;
+        /&gt;
+        &lt;FSTab
+          :value=&quot;2&quot;
+          :label=&quot;$tr(&#39;ui.examples.tab-3&#39;, &#39;Tab 3&#39;)&quot;
+        /&gt;
+        &lt;FSTab
+          :value=&quot;3&quot;
+          :label=&quot;$tr(&#39;ui.examples.tab-4-this-one-has-a&#39;, &#39;Tab 4, this one has a really long name. Like it is really long you know.&#39;)&quot;
+        /&gt;
+        &lt;FSTab
+          :value=&quot;4&quot;
+          :label=&quot;$tr(&#39;ui.examples.tab-5-actually-this-one-is&#39;, &#39;Tab 5. Actually, this one is too, come to think of it&#39;)&quot;
+        /&gt;
+      &lt;/FSTabs&gt;
+      &lt;FSButton
+        :label=&quot;$tr(&#39;ui.examples.button-1&#39;, &#39;Button 1&#39;)&quot;
+      /&gt;
+      &lt;FSButton
+        :label=&quot;$tr(&#39;ui.examples.button-2&#39;, &#39;Button 2&#39;)&quot;
+      /&gt;
+      &lt;FSButton
+        :label=&quot;$tr(&#39;ui.examples.button-3&#39;, &#39;Button 3&#39;)&quot;
+      /&gt;
+    &lt;/FSRow&gt;
+    &lt;FSWindow
+      v-model=&quot;tab7&quot;
+    &gt;
+      &lt;FSText
+        v-for=&quot;index in 5&quot;
+        :key=&quot;index&quot;
+      &gt;
+        Tab {{ index }}
+      &lt;/FSText&gt;
+    &lt;/FSWindow&gt;
+  &lt;/FSCol&gt;
+&lt;/template&gt;
+
+&lt;script lang=&quot;ts&quot;&gt;
+import { defineComponent, ref } from &quot;vue&quot;;
+
+import { ColorEnum } from &quot;@dative-gpi/foundation-shared-components/models&quot;;
+
+export default defineComponent({
+  name: &quot;TabsVariations&quot;,
+  setup() {
+    const tab2 = ref(0);
+    const tab3 = ref(2);
+    const tab4 = ref(3);
+    const tab5 = ref(0);
+    const tab6 = ref(0);
+    const tab7 = ref(0);
+
+    return {
+      ColorEnum,
+      tab2,
+      tab3,
+      tab4,
+      tab5,
+      tab6,
+      tab7
+    };
+  }
+});
+&lt;/script&gt;
+</code></pre>
               
-              <div class="snippet-warning">No static snippet: the `render` function could not be resolved statically.</div>
             </div>
             <div class="note ok">
               <div class="row">
                 <span class="ex-name">Errors</span>
-                <span class="badge info">incomplete example</span>
+                <span class="badge ok">story ok</span>
               </div>
               
               
+              <pre><code>&lt;template&gt;
+  &lt;FSCol
+    gap=&quot;30px&quot;
+  &gt;
+    &lt;FSText&gt;
+      {{ $tr(&quot;ui.examples.tabs-with-error-on-window&quot;, &quot;Tabs with error on window&quot;) }}
+    &lt;/FSText&gt;
+    &lt;FSButton
+      @click=&quot;tab1 = 2&quot;
+    &gt;
+      {{ $tr(&quot;ui.examples.go-to-error-page&quot;, &quot;Go to error page&quot;) }}
+    &lt;/FSButton&gt;
+    &lt;FSTabs
+      v-model:tab=&quot;tab1&quot;
+    &gt;
+      &lt;FSTab
+        :value=&quot;0&quot;
+        :label=&quot;$tr(&#39;ui.examples.tab-1&#39;, &#39;Tab 1&#39;)&quot;
+        tag=&quot;1&quot;
+      /&gt;
+      &lt;FSTab
+        :value=&quot;1&quot;
+        :label=&quot;$tr(&#39;ui.examples.tab-2&#39;, &#39;Tab 2&#39;)&quot;
+        tag=&quot;2&quot;
+      /&gt;
+    &lt;/FSTabs&gt;
+    &lt;FSWindow
+      v-model=&quot;tab1&quot;
+      width=&quot;100%&quot;
+    &gt;
+      &lt;FSText
+        :value=&quot;0&quot;
+      &gt;
+        {{ $tr(&quot;ui.examples.this-tab-is-allowed&quot;, &quot;This tab is allowed&quot;) }}
+      &lt;/FSText&gt;
+      &lt;FSText
+        :value=&quot;1&quot;
+      &gt;
+        {{ $tr(&quot;ui.examples.this-tab-is-allowed-too&quot;, &quot;This tab is allowed too&quot;) }}
+      &lt;/FSText&gt;
+    &lt;/FSWindow&gt;
+    &lt;FSDivider /&gt;
+    &lt;FSText&gt;
+      {{ $tr(&quot;ui.examples.window-has-no-child-and-thus&quot;, &quot;Window has no child, and thus do not show the error message&quot;) }}
+    &lt;/FSText&gt;
+    &lt;FSTabs&gt;
+      &lt;FSTab
+        :value=&quot;0&quot;
+        :label=&quot;$tr(&#39;ui.examples.tab-1&#39;, &#39;Tab 1&#39;)&quot;
+        tag=&quot;1&quot;
+      /&gt;
+      &lt;FSTab
+        :value=&quot;1&quot;
+        :label=&quot;$tr(&#39;ui.examples.tab-2&#39;, &#39;Tab 2&#39;)&quot;
+        tag=&quot;2&quot;
+      /&gt;
+    &lt;/FSTabs&gt;
+    &lt;FSWindow
+      width=&quot;100%&quot;
+    /&gt;
+  &lt;/FSCol&gt;
+&lt;/template&gt;
+
+&lt;script lang=&quot;ts&quot;&gt;
+import { defineComponent, ref } from &quot;vue&quot;;
+
+export default defineComponent({
+  name: &quot;TabsErrors&quot;,
+  setup() {
+    const tab1 = ref(0);
+
+    return {
+      tab1
+    };
+  }
+});
+&lt;/script&gt;
+</code></pre>
               
-              <div class="snippet-warning">No static snippet: the `render` function could not be resolved statically.</div>
             </div>
         </div>
     
@@ -29745,7 +32491,7 @@ export type FSTabsExposed = {
       <div class="badges">
         <label for="c-170-shared-components-tag-props" class="badge ok as-toggle">API description</label>
         <label for="c-170-shared-components-tag-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-170-shared-components-tag-stories" class="badge ok as-toggle">1 story</label>
+        <label for="c-170-shared-components-tag-stories" class="badge ok as-toggle">2 stories</label>
         
         
       </div>
@@ -29845,56 +32591,150 @@ export type FSTagExposed = {
           
             <div class="note ok">
               <div class="row">
-                <span class="ex-name">Variations</span>
+                <span class="ex-name">Default</span>
                 <span class="badge ok">story ok</span>
               </div>
               
               
               <pre><code>&lt;script lang=&quot;ts&quot; setup&gt;
-import FSIcon from &#39;@dative-gpi/foundation-shared-components/components/FSIcon.vue&#39;;
-import FSSpan from &#39;@dative-gpi/foundation-shared-components/components/FSSpan.vue&#39;;
 import FSTag from &#39;@dative-gpi/foundation-shared-components/components/FSTag.vue&#39;;
-import FSText from &#39;@dative-gpi/foundation-shared-components/components/FSText.vue&#39;;
 &lt;/script&gt;
 
 &lt;template&gt;
-  &lt;div style=&quot;display: flex; flex-direction: column; gap: 10px;&quot;&gt;
-    &lt;FSText&gt; With slots (default &amp; button) &lt;/FSText&gt;
-    &lt;div style=&quot;display: flex; gap: 10px; flex-wrap: wrap;&quot;&gt;
-      &lt;FSTag color=&quot;primary&quot;&gt;
-        &lt;FSSpan&gt; Primary, full, removable &lt;/FSSpan&gt;
+  &lt;FSTag color=&quot;primary&quot; label=&quot;Tag&quot; /&gt;
+&lt;/template&gt;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Variations</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>&lt;template&gt;
+  &lt;FSCol
+    gap=&quot;10px&quot;
+  &gt;
+    &lt;FSText&gt;
+      {{ $tr(&quot;ui.examples.with-slots-default-button&quot;, &quot;With slots (default &amp; button)&quot;) }}
+    &lt;/FSText&gt;
+    &lt;FSRow
+      gap=&quot;10px&quot;
+    &gt;
+      &lt;FSTag
+        :color=&quot;ColorEnum.Primary&quot;
+      &gt;
+        &lt;FSSpan&gt;
+          {{ $tr(&quot;ui.examples.primary-full-removable&quot;, &quot;Primary, full, removable&quot;) }}
+        &lt;/FSSpan&gt;
       &lt;/FSTag&gt;
-      &lt;FSTag color=&quot;success&quot; variant=&quot;standard&quot; :showRemove=&quot;false&quot;&gt;
-        &lt;FSSpan&gt; Success, standard, unremovable &lt;/FSSpan&gt;
+      &lt;FSTag
+        :color=&quot;ColorEnum.Success&quot;
+        variant=&quot;standard&quot;
+        :showRemove=&quot;false&quot;
+      &gt;
+        &lt;FSSpan&gt;
+          {{ $tr(&quot;ui.examples.success-standard-unremovable&quot;, &quot;Success, standard, unremovable&quot;) }}
+        &lt;/FSSpan&gt;
       &lt;/FSTag&gt;
-      &lt;FSTag color=&quot;warning&quot;&gt;
-        &lt;FSSpan&gt; Warning, full, removable &lt;/FSSpan&gt;
-        &lt;template #button&gt;
-          &lt;FSIcon style=&quot;cursor: pointer;&quot;&gt; mdi-emoticon-cool-outline &lt;/FSIcon&gt;
+      &lt;FSTag
+        :color=&quot;ColorEnum.Warning&quot;
+      &gt;
+        &lt;FSSpan&gt;
+          {{ $tr(&quot;ui.examples.warning-full-removable&quot;, &quot;Warning, full, removable&quot;) }}
+        &lt;/FSSpan&gt;
+        &lt;template
+          #button
+        &gt;
+          &lt;FSIcon&gt;
+            mdi-emoticon-cool-outline
+          &lt;/FSIcon&gt;
         &lt;/template&gt;
       &lt;/FSTag&gt;
-      &lt;FSTag color=&quot;error&quot; variant=&quot;standard&quot; :showRemove=&quot;false&quot;&gt;
-        &lt;FSSpan&gt; Error, standard, unremovable &lt;/FSSpan&gt;
+      &lt;FSTag
+        :color=&quot;ColorEnum.Error&quot;
+        variant=&quot;standard&quot;
+        :showRemove=&quot;false&quot;
+      &gt;
+        &lt;FSSpan&gt;
+          {{ $tr(&quot;ui.examples.error-standard-unremovable&quot;, &quot;Error, standard, unremovable&quot;) }}
+        &lt;/FSSpan&gt;
       &lt;/FSTag&gt;
-      &lt;FSTag color=&quot;light&quot; :showRemove=&quot;false&quot;&gt;
-        &lt;FSSpan&gt; Light, full, unremovable &lt;/FSSpan&gt;
+      &lt;FSTag
+        :color=&quot;ColorEnum.Light&quot;
+        :showRemove=&quot;false&quot;
+      &gt;
+        &lt;FSSpan&gt;
+          {{ $tr(&quot;ui.examples.light-full-unremovable&quot;, &quot;Light, full, unremovable&quot;) }}
+        &lt;/FSSpan&gt;
       &lt;/FSTag&gt;
-      &lt;FSTag color=&quot;dark&quot; variant=&quot;standard&quot;&gt;
-        &lt;FSSpan&gt; Dark, standard, removable &lt;/FSSpan&gt;
+      &lt;FSTag
+        :color=&quot;ColorEnum.Dark&quot;
+        variant=&quot;standard&quot;
+      &gt;
+        &lt;FSSpan&gt;
+          {{ $tr(&quot;ui.examples.dark-standard-removable&quot;, &quot;Dark, standard, removable&quot;) }}
+        &lt;/FSSpan&gt;
       &lt;/FSTag&gt;
-    &lt;/div&gt;
-    &lt;div style=&quot;width: 100%; border-bottom: 2px dotted lightgrey&quot; /&gt;
-    &lt;FSText&gt; With props &lt;/FSText&gt;
-    &lt;div style=&quot;display: flex; gap: 10px;&quot;&gt;
-      &lt;FSTag color=&quot;primary&quot; variant=&quot;standard&quot; :showRemove=&quot;false&quot; label=&quot;Primary, standard, unremovable&quot; /&gt;
-      &lt;FSTag color=&quot;success&quot; label=&quot;Success, full, removable&quot;     /&gt;
-      &lt;FSTag color=&quot;warning&quot; variant=&quot;standard&quot; :showRemove=&quot;false&quot; label=&quot;Warning, standard, unremovable&quot; /&gt;
-      &lt;FSTag color=&quot;error&quot; label=&quot;Error, full, removable&quot;       /&gt;
-      &lt;FSTag color=&quot;light&quot; variant=&quot;standard&quot; label=&quot;Light, standard, removable&quot; /&gt;
-      &lt;FSTag color=&quot;dark&quot; :showRemove=&quot;false&quot; label=&quot;Dark, standard, unremovable&quot; /&gt;
-    &lt;/div&gt;
-  &lt;/div&gt;
-&lt;/template&gt;</code></pre>
+    &lt;/FSRow&gt;
+    &lt;FSDivider /&gt;
+    &lt;FSText&gt;
+      {{ $tr(&quot;ui.examples.with-props&quot;, &quot;With props&quot;) }}
+    &lt;/FSText&gt;
+    &lt;FSRow
+      gap=&quot;10px&quot;
+      :wrap=&quot;false&quot;
+    &gt;
+      &lt;FSTag
+        :color=&quot;ColorEnum.Primary&quot;
+        variant=&quot;standard&quot;
+        :showRemove=&quot;false&quot;
+        :label=&quot;$tr(&#39;ui.examples.primary-standard-unremovable&#39;, &#39;Primary, standard, unremovable&#39;)&quot;
+      /&gt;
+      &lt;FSTag
+        :color=&quot;ColorEnum.Success&quot;
+        :label=&quot;$tr(&#39;ui.examples.success-full-removable&#39;, &#39;Success, full, removable&#39;)&quot;
+      /&gt;
+      &lt;FSTag
+        :color=&quot;ColorEnum.Warning&quot;
+        variant=&quot;standard&quot;
+        :showRemove=&quot;false&quot;
+        :label=&quot;$tr(&#39;ui.examples.warning-standard-unremovable&#39;, &#39;Warning, standard, unremovable&#39;)&quot;
+      /&gt;
+      &lt;FSTag
+        :color=&quot;ColorEnum.Error&quot;
+        :label=&quot;$tr(&#39;ui.examples.error-full-removable&#39;, &#39;Error, full, removable&#39;)&quot;
+      /&gt;
+      &lt;FSTag
+        :color=&quot;ColorEnum.Light&quot;
+        variant=&quot;standard&quot;
+        :label=&quot;$tr(&#39;ui.examples.light-standard-removable&#39;, &#39;Light, standard, removable&#39;)&quot;
+      /&gt;
+      &lt;FSTag
+        :color=&quot;ColorEnum.Dark&quot;
+        :showRemove=&quot;false&quot;
+        :label=&quot;$tr(&#39;ui.examples.dark-standard-unremovable&#39;, &#39;Dark, standard, unremovable&#39;)&quot;
+      /&gt;
+    &lt;/FSRow&gt;
+  &lt;/FSCol&gt;
+&lt;/template&gt;
+
+&lt;script lang=&quot;ts&quot;&gt;
+import { defineComponent } from &quot;vue&quot;;
+
+import { ColorEnum } from &quot;@dative-gpi/foundation-shared-components/models&quot;;
+
+export default defineComponent({
+  name: &quot;TagVariations&quot;,
+  setup() {
+    return {
+      ColorEnum
+    };
+  }
+});
+&lt;/script&gt;
+</code></pre>
               
             </div>
         </div>
@@ -32263,7 +35103,7 @@ export type FSTimeFieldExposed = {
       <div class="badges">
         <label for="c-187-shared-components-timeline-props" class="badge ok as-toggle">API description</label>
         <label for="c-187-shared-components-timeline-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-187-shared-components-timeline-stories" class="badge ok as-toggle">1 story</label>
+        <label for="c-187-shared-components-timeline-stories" class="badge ok as-toggle">2 stories</label>
         
         <label for="c-187-shared-components-timeline-subcomponents" class="badge ok as-toggle">1 subcomponent</label>
       </div>
@@ -32324,7 +35164,7 @@ export type FSTimelineSlots = {
           
             <div class="note ok">
               <div class="row">
-                <span class="ex-name">Default</span>
+                <span class="ex-name">Playground</span>
                 <span class="badge ok">story ok</span>
               </div>
               
@@ -32335,17 +35175,44 @@ import FSTimelineItem from &#39;@dative-gpi/foundation-shared-components/compone
 &lt;/script&gt;
 
 &lt;template&gt;
-  &lt;FSTimeline 
+  &lt;FSTimeline
   &gt;
-      &lt;FSTimelineItem&gt;
-        Hello world
-      &lt;/FSTimelineItem&gt;
-
-      &lt;FSTimelineItem&gt;
-        Hello world 2
-      &lt;/FSTimelineItem&gt;
+    &lt;FSTimelineItem&gt;
+      First event
+    &lt;/FSTimelineItem&gt;
+    &lt;FSTimelineItem&gt;
+      Second event
+    &lt;/FSTimelineItem&gt;
   &lt;/FSTimeline&gt;
 &lt;/template&gt;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Default</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>&lt;template&gt;
+  &lt;FSTimeline&gt;
+    &lt;FSTimelineItem&gt;
+      {{ $tr(&quot;ui.examples.hello-world&quot;, &quot;Hello world&quot;) }}
+    &lt;/FSTimelineItem&gt;
+    &lt;FSTimelineItem&gt;
+      {{ $tr(&quot;ui.examples.hello-world-2&quot;, &quot;Hello world 2&quot;) }}
+    &lt;/FSTimelineItem&gt;
+  &lt;/FSTimeline&gt;
+&lt;/template&gt;
+
+&lt;script lang=&quot;ts&quot;&gt;
+import { defineComponent } from &quot;vue&quot;;
+
+export default defineComponent({
+  name: &quot;TimelineDefault&quot;
+});
+&lt;/script&gt;
+</code></pre>
               
             </div>
         </div>
@@ -32675,7 +35542,7 @@ export type FSTimeStepFieldExposed = {
   no-error
   has-info
   no-story-error
-  has-story-warning
+  no-story-warning
   
   no-doc-error"
   role="listitem"
@@ -32686,7 +35553,7 @@ export type FSTimeStepFieldExposed = {
       <div class="badges">
         <label for="c-190-shared-components-toggleset-props" class="badge ok as-toggle">API description</label>
         <label for="c-190-shared-components-toggleset-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-190-shared-components-toggleset-stories" class="badge ok as-toggle">1 story · 1 incomplete</label>
+        <label for="c-190-shared-components-toggleset-stories" class="badge ok as-toggle">2 stories</label>
         
         
       </div>
@@ -32825,43 +35692,190 @@ export type FSToggleSetExposed = {
           
             <div class="note ok">
               <div class="row">
-                <span class="ex-name">Variations</span>
-                <span class="badge info">incomplete example</span>
+                <span class="ex-name">Default</span>
+                <span class="badge ok">story ok</span>
               </div>
               
               
+              <pre><code>&lt;script lang=&quot;ts&quot; setup&gt;
+import { ref } from &quot;vue&quot;;
+import FSToggleSet from &#39;@dative-gpi/foundation-shared-components/components/FSToggleSet.vue&#39;;
+
+const modelValue = ref(&quot;1&quot;);
+
+const values = [
+  { id: &quot;1&quot;, label: &quot;One&quot; },
+  { id: &quot;2&quot;, label: &quot;Two&quot; },
+  { id: &quot;3&quot;, label: &quot;Three&quot; }
+];
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;FSToggleSet v-model=&quot;modelValue&quot; :values=&quot;values&quot; /&gt;
+&lt;/template&gt;</code></pre>
               
-              <div class="snippet-warning">No static snippet: `args: {
-  values1: [...Array(10).keys()].map(i =&gt; ({
-    id: i.toString(),
-    label: `Choice number ${i + 1}`
-  })),
-  value1: [],
-  values2: [{
-    id: &quot;1&quot;,
-    prependIcon: &quot;mdi-home-thermometer-outline&quot;,
-    label: &quot;Keep at room temperature&quot;
-  }, {
-    id: &quot;2&quot;,
-    prependIcon: &quot;mdi-pool-thermometer&quot;,
-    label: &quot;Keep just nice for skinny dipping&quot;
-  }, {
-    id: &quot;3&quot;,
-    prependIcon: &quot;mdi-snowflake-thermometer&quot;,
-    label: &quot;Keep cool&quot;
-  }, {
-    id: &quot;4&quot;,
-    prependIcon: &quot;mdi-sun-thermometer-outline&quot;,
-    label: &quot;Keep at full power of the sun&quot;
-  }],
-  value2: null,
-  values3: [...Array(10).keys()].map(i =&gt; ({
-    id: i.toString(),
-    label: `Skier ${i + 1}`
-  })),
-  value3: [],
-  value4: &quot;0&quot;
-}` could not be resolved statically.</div>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Variations</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>&lt;template&gt;
+  &lt;FSCol
+    gap=&quot;30px&quot;
+  &gt;
+    &lt;FSText&gt;
+      {{ $tr(&quot;ui.examples.props-only-wrap-single-selection-not&quot;, &quot;Props only, wrap, single selection, not required&quot;) }}
+    &lt;/FSText&gt;
+    &lt;FSToggleSet
+      variant=&quot;wrap&quot;
+      buttonVariant=&quot;standard&quot;
+      activeVariant=&quot;standard&quot;
+      :buttonColor=&quot;ColorEnum.Light&quot;
+      :activeColor=&quot;ColorEnum.Primary&quot;
+      :multiple=&quot;false&quot;
+      :required=&quot;false&quot;
+      :values=&quot;values1&quot;
+      v-model=&quot;value1&quot;
+    /&gt;
+    &lt;FSDivider /&gt;
+    &lt;FSText&gt;
+      {{ $tr(&quot;ui.examples.props-only-slide-single-selection-required&quot;, &quot;Props only, slide, single selection, required&quot;) }}
+    &lt;/FSText&gt;
+    &lt;FSToggleSet
+      variant=&quot;slide&quot;
+      buttonVariant=&quot;standard&quot;
+      activeVariant=&quot;full&quot;
+      :buttonColor=&quot;ColorEnum.Warning&quot;
+      :activeColor=&quot;ColorEnum.Success&quot;
+      :multiple=&quot;false&quot;
+      :required=&quot;true&quot;
+      :values=&quot;values2&quot;
+      v-model=&quot;value2&quot;
+    /&gt;
+    &lt;FSDivider /&gt;
+    &lt;FSText&gt;
+      {{ $tr(&quot;ui.examples.props-item-template-slide-multiple-selection&quot;, &quot;Props &amp; item template, slide, multiple selection, required&quot;) }}
+    &lt;/FSText&gt;
+    &lt;FSToggleSet
+      variant=&quot;slide&quot;
+      buttonVariant=&quot;standard&quot;
+      activeVariant=&quot;full&quot;
+      :buttonColor=&quot;ColorEnum.Dark&quot;
+      :activeColor=&quot;ColorEnum.Light&quot;
+      :multiple=&quot;true&quot;
+      :required=&quot;true&quot;
+      :values=&quot;values3&quot;
+      v-model=&quot;value3&quot;
+    &gt;
+      &lt;template
+        #item=&quot;props&quot;
+      &gt;
+        &lt;FSButton
+          appendIcon=&quot;mdi-ski-water&quot;
+          :variant=&quot;props.getVariant(props.item)&quot;
+          :color=&quot;props.getColor(props.item)&quot;
+          :class=&quot;props.getClass(props.item)&quot;
+          :label=&quot;props.item.label&quot;
+          @click=&quot;props.toggle(props.item)&quot;
+        /&gt;
+      &lt;/template&gt;
+    &lt;/FSToggleSet&gt;
+    &lt;FSDivider /&gt;
+    &lt;FSText&gt;
+      {{ $tr(&quot;ui.examples.default-template-slide-single-selection-not&quot;, &quot;Default template, slide, single selection, not required&quot;) }}
+    &lt;/FSText&gt;
+    &lt;FSToggleSet
+      gap=&quot;24px&quot;
+      :modelValue=&quot;value4&quot;
+    &gt;
+      &lt;FSButton
+        v-for=&quot;signal in signals&quot;
+        :key=&quot;signal.id&quot;
+        variant=&quot;icon&quot;
+        :icon=&quot;signal.icon&quot;
+        :color=&quot;signalColor(signal.id)&quot;
+        @click=&quot;toggleSignal(signal.id)&quot;
+      /&gt;
+    &lt;/FSToggleSet&gt;
+  &lt;/FSCol&gt;
+&lt;/template&gt;
+
+&lt;script lang=&quot;ts&quot;&gt;
+import { defineComponent, ref } from &quot;vue&quot;;
+
+import { ColorEnum } from &quot;@dative-gpi/foundation-shared-components/models&quot;;
+
+const values1 = [...Array(10).keys()].map((i) =&gt; ({
+  id: i.toString(),
+  label: `Choice number ${i + 1}`
+}));
+const values2 = [{
+  id: &quot;1&quot;,
+  prependIcon: &quot;mdi-home-thermometer-outline&quot;,
+  label: &quot;Keep at room temperature&quot;
+}, {
+  id: &quot;2&quot;,
+  prependIcon: &quot;mdi-pool-thermometer&quot;,
+  label: &quot;Keep just nice for skinny dipping&quot;
+}, {
+  id: &quot;3&quot;,
+  prependIcon: &quot;mdi-snowflake-thermometer&quot;,
+  label: &quot;Keep cool&quot;
+}, {
+  id: &quot;4&quot;,
+  prependIcon: &quot;mdi-sun-thermometer-outline&quot;,
+  label: &quot;Keep at full power of the sun&quot;
+}];
+const values3 = [...Array(10).keys()].map((i) =&gt; ({
+  id: i.toString(),
+  label: `Skier ${i + 1}`
+}));
+const signals = [
+  { id: &quot;0&quot;, icon: &quot;mdi-wifi-strength-off-outline&quot; },
+  { id: &quot;1&quot;, icon: &quot;mdi-wifi-strength-outline&quot; },
+  { id: &quot;2&quot;, icon: &quot;mdi-wifi-strength-1&quot; },
+  { id: &quot;3&quot;, icon: &quot;mdi-wifi-strength-2&quot; },
+  { id: &quot;4&quot;, icon: &quot;mdi-wifi-strength-3&quot; },
+  { id: &quot;5&quot;, icon: &quot;mdi-wifi-strength-4&quot; }
+];
+
+export default defineComponent({
+  name: &quot;ToggleSetVariations&quot;,
+  setup() {
+    const value1 = ref&lt;string | null&gt;(null);
+    const value2 = ref&lt;string | null&gt;(null);
+    const value3 = ref&lt;string[]&gt;([]);
+    const value4 = ref&lt;string | null&gt;(&quot;0&quot;);
+
+    const signalColor = (id: string): ColorEnum =&gt; {
+      return value4.value === id ? ColorEnum.Primary : ColorEnum.Light;
+    };
+
+    const toggleSignal = (id: string): void =&gt; {
+      value4.value = value4.value === id ? null : id;
+    };
+
+    return {
+      ColorEnum,
+      signals,
+      value1,
+      value2,
+      value3,
+      value4,
+      values1,
+      values2,
+      values3,
+      signalColor,
+      toggleSignal
+    };
+  }
+});
+&lt;/script&gt;
+</code></pre>
+              
             </div>
         </div>
     
@@ -33353,7 +36367,7 @@ export type FSTranslateTextAreaExposed = {
   no-error
   has-info
   no-story-error
-  has-story-warning
+  no-story-warning
   
   no-doc-error"
   role="listitem"
@@ -33364,7 +36378,7 @@ export type FSTranslateTextAreaExposed = {
       <div class="badges">
         <label for="c-194-shared-components-treeview-props" class="badge ok as-toggle">API description</label>
         <label for="c-194-shared-components-treeview-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-194-shared-components-treeview-stories" class="badge ok as-toggle">1 story · 1 incomplete</label>
+        <label for="c-194-shared-components-treeview-stories" class="badge ok as-toggle">2 stories</label>
         
         
       </div>
@@ -33444,13 +36458,105 @@ export type FSTreeViewExposed = {
           
             <div class="note ok">
               <div class="row">
-                <span class="ex-name">Variations</span>
-                <span class="badge info">incomplete example</span>
+                <span class="ex-name">Default</span>
+                <span class="badge ok">story ok</span>
               </div>
               
               
+              <pre><code>&lt;script lang=&quot;ts&quot; setup&gt;
+import FSTreeView from &#39;@dative-gpi/foundation-shared-components/components/FSTreeView.vue&#39;;
+
+const items = [
+  { id: 0, label: &quot;Group 1&quot;, icon: &quot;mdi-account&quot; },
+  { id: 1, label: &quot;Group 2&quot; },
+  { id: 2, label: &quot;Child of group 1&quot;, parentId: 0 }
+];
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;FSTreeView :items=&quot;items&quot; /&gt;
+&lt;/template&gt;</code></pre>
               
-              <div class="snippet-warning">No static snippet: the `render` function could not be resolved statically.</div>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Variations</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>&lt;template&gt;
+  &lt;FSCol&gt;
+    &lt;FSTreeView
+      width=&quot;100%&quot;
+      :items=&quot;items&quot;
+    &gt;
+      &lt;template
+        #prepend=&quot;{ item }&quot;
+      &gt;
+        &lt;FSIcon
+          :icon=&quot;item.icon&quot;
+        /&gt;
+      &lt;/template&gt;
+    &lt;/FSTreeView&gt;
+    &lt;FSDivider /&gt;
+    &lt;FSTreeView
+      :items=&quot;items&quot;
+    /&gt;
+    &lt;FSDivider /&gt;
+    &lt;FSTreeView
+      :items=&quot;items&quot;
+    /&gt;
+    &lt;FSDivider /&gt;
+    &lt;FSTreeView
+      :items=&quot;items&quot;
+    /&gt;
+  &lt;/FSCol&gt;
+&lt;/template&gt;
+
+&lt;script lang=&quot;ts&quot;&gt;
+import { defineComponent } from &quot;vue&quot;;
+
+export default defineComponent({
+  name: &quot;TreeViewVariations&quot;,
+  setup() {
+    const items = [{
+      id: 0,
+      label: &quot;Group 1&quot;,
+      icon: &quot;mdi-account&quot;
+    }, {
+      id: 1,
+      label: &quot;Group 2&quot;
+    }, {
+      id: 2,
+      label: &quot;Group 3&quot;
+    }, {
+      id: 3,
+      label: &quot;Group 4&quot;,
+      icon: &quot;mdi-folder&quot;,
+      parentId: 0
+    }, {
+      id: 4,
+      label: &quot;Group 5&quot;,
+      parentId: 0
+    }, {
+      id: 5,
+      label: &quot;Group 6&quot;,
+      parentId: 3
+    }];
+    const value1 = null;
+    const value2 = [&quot;0&quot;, &quot;1&quot;, &quot;2&quot;];
+
+    return {
+      items,
+      value1,
+      value2
+    };
+  }
+});
+&lt;/script&gt;
+</code></pre>
+              
             </div>
         </div>
     
@@ -34292,7 +37398,7 @@ export type FSUserTileUIExposed = {
   no-error
   has-info
   no-story-error
-  has-story-warning
+  no-story-warning
   
   no-doc-error"
   role="listitem"
@@ -34303,7 +37409,7 @@ export type FSUserTileUIExposed = {
       <div class="badges">
         <label for="c-201-shared-components-widgetstandardoptions-props" class="badge ok as-toggle">API description</label>
         <label for="c-201-shared-components-widgetstandardoptions-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-201-shared-components-widgetstandardoptions-stories" class="badge ok as-toggle">2 stories · 2 incomplete</label>
+        <label for="c-201-shared-components-widgetstandardoptions-stories" class="badge ok as-toggle">3 stories</label>
         
         
       </div>
@@ -34386,23 +37492,181 @@ export type FSWidgetStandardOptionsExposed = {
           
             <div class="note ok">
               <div class="row">
-                <span class="ex-name">Default</span>
-                <span class="badge info">incomplete example</span>
+                <span class="ex-name">Playground</span>
+                <span class="badge ok">story ok</span>
               </div>
               
               
+              <pre><code>&lt;script lang=&quot;ts&quot; setup&gt;
+import { ref } from &quot;vue&quot;;
+import FSWidgetStandardOptions from &#39;@dative-gpi/foundation-shared-components/components/FSWidgetStandardOptions.vue&#39;;
+
+const hideBorders = ref(false);
+
+const widgetHeight = ref(200);
+
+const widgetWidth = ref(300);
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;FSWidgetStandardOptions
+    v-model:hideBorders=&quot;hideBorders&quot;
+    v-model:widgetHeight=&quot;widgetHeight&quot;
+    v-model:widgetWidth=&quot;widgetWidth&quot;
+  /&gt;
+&lt;/template&gt;</code></pre>
               
-              <div class="snippet-warning">No static snippet: the story template could not be resolved statically.</div>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Default</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>&lt;template&gt;
+  &lt;FSCard
+    padding=&quot;20px&quot;
+    :color=&quot;ColorEnum.Background&quot;
+  &gt;
+    &lt;FSCol
+      gap=&quot;20px&quot;
+    &gt;
+      &lt;FSText
+        font=&quot;text-h3&quot;
+      &gt;
+        {{ $tr(&quot;ui.examples.widget-configuration-options&quot;, &quot;Widget configuration options&quot;) }}
+      &lt;/FSText&gt;
+      &lt;FSWidgetStandardOptions
+        v-model:widgetWidth=&quot;widgetWidth&quot;
+        v-model:widgetHeight=&quot;widgetHeight&quot;
+        v-model:hideBorders=&quot;hideBorders&quot;
+      /&gt;
+      &lt;FSCard
+        padding=&quot;10px&quot;
+      &gt;
+        &lt;FSCol&gt;
+          &lt;FSText
+            font=&quot;text-button&quot;
+          &gt;
+            {{ $tr(&quot;ui.examples.current-values&quot;, &quot;Current values&quot;) }}
+          &lt;/FSText&gt;
+          &lt;FSText&gt;
+            {{ $tr(&quot;ui.examples.width-px&quot;, &quot;Width: {0}px&quot;, widgetWidth) }}
+          &lt;/FSText&gt;
+          &lt;FSText&gt;
+            {{ $tr(&quot;ui.examples.height-px&quot;, &quot;Height: {0}px&quot;, widgetHeight) }}
+          &lt;/FSText&gt;
+          &lt;FSText&gt;
+            {{ $tr(&quot;ui.examples.hide-borders&quot;, &quot;Hide borders: {0}&quot;, hideBorders.toString()) }}
+          &lt;/FSText&gt;
+        &lt;/FSCol&gt;
+      &lt;/FSCard&gt;
+    &lt;/FSCol&gt;
+  &lt;/FSCard&gt;
+&lt;/template&gt;
+
+&lt;script lang=&quot;ts&quot;&gt;
+import { defineComponent, ref } from &quot;vue&quot;;
+
+import { ColorEnum } from &quot;@dative-gpi/foundation-shared-components/models&quot;;
+
+export default defineComponent({
+  name: &quot;WidgetStandardOptionsDefault&quot;,
+  setup() {
+    const widgetWidth = ref(300);
+    const widgetHeight = ref(200);
+    const hideBorders = ref(false);
+
+    return {
+      ColorEnum,
+      hideBorders,
+      widgetHeight,
+      widgetWidth
+    };
+  }
+});
+&lt;/script&gt;
+</code></pre>
+              
             </div>
             <div class="note ok">
               <div class="row">
                 <span class="ex-name">Interactive</span>
-                <span class="badge info">incomplete example</span>
+                <span class="badge ok">story ok</span>
               </div>
               
               
+              <pre><code>&lt;template&gt;
+  &lt;FSRow
+    gap=&quot;20px&quot;
+    :wrap=&quot;false&quot;
+  &gt;
+    &lt;FSCol
+      gap=&quot;12px&quot;
+    &gt;
+      &lt;FSText
+        font=&quot;text-h3&quot;
+      &gt;
+        {{ $tr(&quot;ui.examples.widget-options&quot;, &quot;Widget options&quot;) }}
+      &lt;/FSText&gt;
+      &lt;FSWidgetStandardOptions
+        v-model:widgetWidth=&quot;widgetWidth&quot;
+        v-model:widgetHeight=&quot;widgetHeight&quot;
+        v-model:hideBorders=&quot;hideBorders&quot;
+      /&gt;
+    &lt;/FSCol&gt;
+    &lt;FSCol
+      gap=&quot;12px&quot;
+    &gt;
+      &lt;FSText
+        font=&quot;text-h3&quot;
+      &gt;
+        {{ $tr(&quot;ui.examples.widget-preview&quot;, &quot;Widget preview&quot;) }}
+      &lt;/FSText&gt;
+      &lt;FSCard
+        :width=&quot;`${widgetWidth}px`&quot;
+        :height=&quot;`${widgetHeight}px`&quot;
+        maxWidth=&quot;100%&quot;
+        :border=&quot;!hideBorders&quot;
+        :color=&quot;ColorEnum.Primary&quot;
+        variant=&quot;standard&quot;
+      &gt;
+        &lt;FSCol
+          align=&quot;center-center&quot;
+        &gt;
+          &lt;FSText&gt;
+            {{ $tr(&quot;ui.examples.widget-size&quot;, &quot;{0} x {1}&quot;, widgetWidth, widgetHeight) }}
+          &lt;/FSText&gt;
+        &lt;/FSCol&gt;
+      &lt;/FSCard&gt;
+    &lt;/FSCol&gt;
+  &lt;/FSRow&gt;
+&lt;/template&gt;
+
+&lt;script lang=&quot;ts&quot;&gt;
+import { defineComponent, ref } from &quot;vue&quot;;
+
+import { ColorEnum } from &quot;@dative-gpi/foundation-shared-components/models&quot;;
+
+export default defineComponent({
+  name: &quot;WidgetStandardOptionsInteractive&quot;,
+  setup() {
+    const widgetWidth = ref(400);
+    const widgetHeight = ref(300);
+    const hideBorders = ref(false);
+
+    return {
+      ColorEnum,
+      hideBorders,
+      widgetHeight,
+      widgetWidth
+    };
+  }
+});
+&lt;/script&gt;
+</code></pre>
               
-              <div class="snippet-warning">No static snippet: the story template could not be resolved statically.</div>
             </div>
         </div>
     

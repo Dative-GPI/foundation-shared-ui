@@ -5,10 +5,36 @@
       "name": "FSTreeView",
       "path": "./src/stories/shared/TreeView.stories.ts",
       "stories": {
+        "shared-components-treeview--default": {
+          "id": "shared-components-treeview--default",
+          "name": "Default",
+          "snippet": "<script lang=\"ts\" setup>\nimport FSTreeView from '@dative-gpi/foundation-shared-components/components/FSTreeView.vue';\n\nconst items = [\n  { id: 0, label: \"Group 1\", icon: \"mdi-account\" },\n  { id: 1, label: \"Group 2\" },\n  { id: 2, label: \"Child of group 1\", parentId: 0 }\n];\n</script>\n\n<template>\n  <FSTreeView :items=\"items\" />\n</template>",
+          "template": [
+            "<script lang=\"ts\" setup>\nimport FSTreeView from '@dative-gpi/foundation-shared-components/components/FSTreeView.vue';\n\nconst items = ",
+            {
+              "kind": "value",
+              "in": "script",
+              "arg": "items",
+              "text": "[\n  { id: 0, label: \"Group 1\", icon: \"mdi-account\" },\n  { id: 1, label: \"Group 2\" },\n  { id: 2, label: \"Child of group 1\", parentId: 0 }\n]"
+            },
+            ";\n</script>\n\n<template>\n  <FSTreeView :items=\"items\"",
+            {
+              "kind": "props",
+              "except": [
+                "items"
+              ],
+              "separator": " ",
+              "spread": true,
+              "text": "",
+              "space": " "
+            },
+            " />\n</template>"
+          ]
+        },
         "shared-components-treeview--variations": {
           "id": "shared-components-treeview--variations",
           "name": "Variations",
-          "warning": "No static snippet: the `render` function could not be resolved statically."
+          "snippet": "<template>\n  <FSCol>\n    <FSTreeView\n      width=\"100%\"\n      :items=\"items\"\n    >\n      <template\n        #prepend=\"{ item }\"\n      >\n        <FSIcon\n          :icon=\"item.icon\"\n        />\n      </template>\n    </FSTreeView>\n    <FSDivider />\n    <FSTreeView\n      :items=\"items\"\n    />\n    <FSDivider />\n    <FSTreeView\n      :items=\"items\"\n    />\n    <FSDivider />\n    <FSTreeView\n      :items=\"items\"\n    />\n  </FSCol>\n</template>\n\n<script lang=\"ts\">\nimport { defineComponent } from \"vue\";\n\nexport default defineComponent({\n  name: \"TreeViewVariations\",\n  setup() {\n    const items = [{\n      id: 0,\n      label: \"Group 1\",\n      icon: \"mdi-account\"\n    }, {\n      id: 1,\n      label: \"Group 2\"\n    }, {\n      id: 2,\n      label: \"Group 3\"\n    }, {\n      id: 3,\n      label: \"Group 4\",\n      icon: \"mdi-folder\",\n      parentId: 0\n    }, {\n      id: 4,\n      label: \"Group 5\",\n      parentId: 0\n    }, {\n      id: 5,\n      label: \"Group 6\",\n      parentId: 3\n    }];\n    const value1 = null;\n    const value2 = [\"0\", \"1\", \"2\"];\n\n    return {\n      items,\n      value1,\n      value2\n    };\n  }\n});\n</script>\n"
         }
       }
     }

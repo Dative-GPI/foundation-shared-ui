@@ -5,29 +5,60 @@
       "name": "FSChipGroup",
       "path": "./src/stories/shared/ChipGroup.stories.ts",
       "stories": {
+        "shared-components-chipgroup--default": {
+          "id": "shared-components-chipgroup--default",
+          "name": "Default",
+          "snippet": "<script lang=\"ts\" setup>\nimport FSChipGroup from '@dative-gpi/foundation-shared-components/components/FSChipGroup.vue';\n\nconst items = [\"Primary\", \"Success\", \"Warning\", \"Error\"];\n</script>\n\n<template>\n  <FSChipGroup :items=\"items\" />\n</template>",
+          "template": [
+            "<script lang=\"ts\" setup>\nimport FSChipGroup from '@dative-gpi/foundation-shared-components/components/FSChipGroup.vue';\n\nconst items = ",
+            {
+              "kind": "value",
+              "in": "script",
+              "arg": "items",
+              "text": "[\"Primary\", \"Success\", \"Warning\", \"Error\"]"
+            },
+            ";\n</script>\n\n<template>\n  <FSChipGroup :items=\"items\"",
+            {
+              "kind": "props",
+              "except": [
+                "items",
+                "item.chip",
+                "default"
+              ],
+              "separator": " ",
+              "spread": true,
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "slots",
+              "slots": [
+                "item.chip",
+                "default"
+              ],
+              "indent": "    ",
+              "spread": true,
+              "tag": "FSChipGroup",
+              "closing": " />",
+              "text": " />"
+            },
+            "\n</template>"
+          ]
+        },
         "shared-components-chipgroup--slide": {
           "id": "shared-components-chipgroup--slide",
           "name": "Slide",
-          "snippet": "<script lang=\"ts\" setup>\nimport FSChipGroup from '@dative-gpi/foundation-shared-components/components/FSChipGroup.vue';\nimport FSText from '@dative-gpi/foundation-shared-components/components/FSText.vue';\n</script>\n\n<template>\n  <div style=\"display: flex; flex-direction: column; gap: 10px; width: 400px;\">\n    <FSText font=\"text-h3\"> Slide </FSText>\n    <FSChipGroup\n      :items=\"['Primary', 'Success', 'Warning', 'Error', 'Light', 'Dark']\"\n      variant=\"slide\"\n    />\n  </div>\n</template>",
-          "template": [
-            "<script lang=\"ts\" setup>\nimport FSChipGroup from '@dative-gpi/foundation-shared-components/components/FSChipGroup.vue';\nimport FSText from '@dative-gpi/foundation-shared-components/components/FSText.vue';\n</script>\n\n<template>\n  <div style=\"display: flex; flex-direction: column; gap: 10px; width: 400px;\">\n    <FSText font=\"text-h3\"> Slide </FSText>\n    <FSChipGroup\n      :items=\"['Primary', 'Success', 'Warning', 'Error', 'Light', 'Dark']\"\n      variant=\"slide\"\n    />\n  </div>\n</template>"
-          ]
+          "snippet": "<template>\n  <FSCol\n    gap=\"10px\"\n    width=\"400px\"\n  >\n    <FSText\n      font=\"text-h3\"\n    >\n      {{ $tr(\"ui.examples.slide\", \"Slide\") }}\n    </FSText>\n    <FSChipGroup\n      :items=\"['Primary', 'Success', 'Warning', 'Error', 'Light', 'Dark']\"\n      variant=\"slide\"\n    />\n  </FSCol>\n</template>\n\n<script lang=\"ts\">\nimport { defineComponent } from \"vue\";\n\nexport default defineComponent({\n  name: \"ChipGroupSlide\"\n});\n</script>\n"
         },
         "shared-components-chipgroup--wrap": {
           "id": "shared-components-chipgroup--wrap",
           "name": "Wrap",
-          "snippet": "<script lang=\"ts\" setup>\nimport FSChipGroup from '@dative-gpi/foundation-shared-components/components/FSChipGroup.vue';\nimport FSText from '@dative-gpi/foundation-shared-components/components/FSText.vue';\n</script>\n\n<template>\n  <div style=\"display: flex; flex-direction: column; gap: 10px; width: 400px;\">\n    <FSText font=\"text-h3\"> Wrap </FSText>\n    <FSChipGroup\n      :items=\"['Primary', 'Success', 'Warning', 'Error', 'Light', 'Dark']\"\n    />\n  </div>\n</template>",
-          "template": [
-            "<script lang=\"ts\" setup>\nimport FSChipGroup from '@dative-gpi/foundation-shared-components/components/FSChipGroup.vue';\nimport FSText from '@dative-gpi/foundation-shared-components/components/FSText.vue';\n</script>\n\n<template>\n  <div style=\"display: flex; flex-direction: column; gap: 10px; width: 400px;\">\n    <FSText font=\"text-h3\"> Wrap </FSText>\n    <FSChipGroup\n      :items=\"['Primary', 'Success', 'Warning', 'Error', 'Light', 'Dark']\"\n    />\n  </div>\n</template>"
-          ]
+          "snippet": "<template>\n  <FSCol\n    gap=\"10px\"\n    width=\"400px\"\n  >\n    <FSText\n      font=\"text-h3\"\n    >\n      {{ $tr(\"ui.examples.wrap\", \"Wrap\") }}\n    </FSText>\n    <FSChipGroup\n      :items=\"['Primary', 'Success', 'Warning', 'Error', 'Light', 'Dark']\"\n    />\n  </FSCol>\n</template>\n\n<script lang=\"ts\">\nimport { defineComponent } from \"vue\";\n\nexport default defineComponent({\n  name: \"ChipGroupWrap\"\n});\n</script>\n"
         },
         "shared-components-chipgroup--menu": {
           "id": "shared-components-chipgroup--menu",
           "name": "Menu",
-          "snippet": "<script lang=\"ts\" setup>\nimport FSChipGroup from '@dative-gpi/foundation-shared-components/components/FSChipGroup.vue';\nimport FSSubgroupingChip from '@dative-gpi/foundation-shared-components/components/FSSubgroupingChip.vue';\nimport FSText from '@dative-gpi/foundation-shared-components/components/FSText.vue';\n</script>\n\n<template>\n  <div style=\"display: flex; flex-direction: column; gap: 20px;\">\n    <FSText font=\"text-h3\"> With labels (maxItems=1) </FSText>\n    <FSChipGroup\n      variant=\"menu\"\n      :items=\"['Bâtiment', 'Usage énergétique', 'Remontées mécaniques', 'Parking']\"\n      :maxItems=\"1\"\n    />\n    <div style=\"width: 100%; border-bottom: 2px dotted lightgrey\" />\n    <FSText font=\"text-h3\"> With labels (single, maxItems=1) </FSText>\n    <FSChipGroup\n      variant=\"menu\"\n      :items=\"['Bâtiment']\"\n      :maxItems=\"1\"\n    />\n    <div style=\"width: 100%; border-bottom: 2px dotted lightgrey\" />\n    <FSText font=\"text-h3\"> With labels (maxItems=2) </FSText>\n    <FSChipGroup\n      variant=\"menu\"\n      :items=\"['Bâtiment', 'Usage énergétique', 'Remontées mécaniques', 'Parking']\"\n      :maxItems=\"2\"\n    />\n    <div style=\"width: 100%; border-bottom: 2px dotted lightgrey\" />\n    <FSText font=\"text-h3\"> With slot item.chip (maxItems=1) </FSText>\n    <FSChipGroup\n      variant=\"menu\"\n      :items=\"[\n        { groupingIcon: 'mdi-flash', groupingLabel: 'Usage énergétique', groupingColor: '#FF9800', icon: 'mdi-office-building', label: 'Bâtiment' },\n        { groupingIcon: 'mdi-office-building', groupingLabel: 'Bâtiment', groupingColor: '#2196F3', icon: 'mdi-flash', label: 'Usage énergétique' },\n        { groupingIcon: 'mdi-snowflake', groupingLabel: 'Station de ski', groupingColor: '#4CAF50', icon: 'mdi-gondola', label: 'Remontées mécaniques' },\n        { groupingIcon: 'mdi-car', groupingLabel: 'Transport', groupingColor: '#9C27B0', icon: 'mdi-parking', label: 'Parking' }\n      ]\"\n      :maxItems=\"1\"\n    >\n      <template #item.chip=\"{ item }\">\n        <FSSubgroupingChip\n          :groupingLabel=\"item.groupingLabel\"\n          :groupingIcon=\"item.groupingIcon\"\n          :groupingColor=\"item.groupingColor\"\n          :label=\"item.label\"\n          :icon=\"item.icon\"\n        />\n      </template>\n    </FSChipGroup>\n    <div style=\"width: 100%; border-bottom: 2px dotted lightgrey\" />\n    <FSText font=\"text-h3\"> Without maxItems (all visible) </FSText>\n    <FSChipGroup\n      variant=\"menu\"\n      :items=\"['Bâtiment', 'Usage énergétique', 'Remontées mécaniques', 'Parking']\"\n    />\n  </div>\n</template>",
-          "template": [
-            "<script lang=\"ts\" setup>\nimport FSChipGroup from '@dative-gpi/foundation-shared-components/components/FSChipGroup.vue';\nimport FSSubgroupingChip from '@dative-gpi/foundation-shared-components/components/FSSubgroupingChip.vue';\nimport FSText from '@dative-gpi/foundation-shared-components/components/FSText.vue';\n</script>\n\n<template>\n  <div style=\"display: flex; flex-direction: column; gap: 20px;\">\n    <FSText font=\"text-h3\"> With labels (maxItems=1) </FSText>\n    <FSChipGroup\n      variant=\"menu\"\n      :items=\"['Bâtiment', 'Usage énergétique', 'Remontées mécaniques', 'Parking']\"\n      :maxItems=\"1\"\n    />\n    <div style=\"width: 100%; border-bottom: 2px dotted lightgrey\" />\n    <FSText font=\"text-h3\"> With labels (single, maxItems=1) </FSText>\n    <FSChipGroup\n      variant=\"menu\"\n      :items=\"['Bâtiment']\"\n      :maxItems=\"1\"\n    />\n    <div style=\"width: 100%; border-bottom: 2px dotted lightgrey\" />\n    <FSText font=\"text-h3\"> With labels (maxItems=2) </FSText>\n    <FSChipGroup\n      variant=\"menu\"\n      :items=\"['Bâtiment', 'Usage énergétique', 'Remontées mécaniques', 'Parking']\"\n      :maxItems=\"2\"\n    />\n    <div style=\"width: 100%; border-bottom: 2px dotted lightgrey\" />\n    <FSText font=\"text-h3\"> With slot item.chip (maxItems=1) </FSText>\n    <FSChipGroup\n      variant=\"menu\"\n      :items=\"[\n        { groupingIcon: 'mdi-flash', groupingLabel: 'Usage énergétique', groupingColor: '#FF9800', icon: 'mdi-office-building', label: 'Bâtiment' },\n        { groupingIcon: 'mdi-office-building', groupingLabel: 'Bâtiment', groupingColor: '#2196F3', icon: 'mdi-flash', label: 'Usage énergétique' },\n        { groupingIcon: 'mdi-snowflake', groupingLabel: 'Station de ski', groupingColor: '#4CAF50', icon: 'mdi-gondola', label: 'Remontées mécaniques' },\n        { groupingIcon: 'mdi-car', groupingLabel: 'Transport', groupingColor: '#9C27B0', icon: 'mdi-parking', label: 'Parking' }\n      ]\"\n      :maxItems=\"1\"\n    >\n      <template #item.chip=\"{ item }\">\n        <FSSubgroupingChip\n          :groupingLabel=\"item.groupingLabel\"\n          :groupingIcon=\"item.groupingIcon\"\n          :groupingColor=\"item.groupingColor\"\n          :label=\"item.label\"\n          :icon=\"item.icon\"\n        />\n      </template>\n    </FSChipGroup>\n    <div style=\"width: 100%; border-bottom: 2px dotted lightgrey\" />\n    <FSText font=\"text-h3\"> Without maxItems (all visible) </FSText>\n    <FSChipGroup\n      variant=\"menu\"\n      :items=\"['Bâtiment', 'Usage énergétique', 'Remontées mécaniques', 'Parking']\"\n    />\n  </div>\n</template>"
-          ]
+          "snippet": "<template>\n  <FSCol\n    gap=\"20px\"\n  >\n    <FSText\n      font=\"text-h3\"\n    >\n      {{ $tr(\"ui.examples.with-labels-maxitems-1\", \"With labels (maxItems=1)\") }}\n    </FSText>\n    <FSChipGroup\n      variant=\"menu\"\n      :items=\"['Bâtiment', 'Usage énergétique', 'Remontées mécaniques', 'Parking']\"\n      :maxItems=\"1\"\n    />\n    <FSDivider />\n    <FSText\n      font=\"text-h3\"\n    >\n      {{ $tr(\"ui.examples.with-labels-single-maxitems-1\", \"With labels (single, maxItems=1)\") }}\n    </FSText>\n    <FSChipGroup\n      variant=\"menu\"\n      :items=\"['Bâtiment']\"\n      :maxItems=\"1\"\n    />\n    <FSDivider />\n    <FSText\n      font=\"text-h3\"\n    >\n      {{ $tr(\"ui.examples.with-labels-maxitems-2\", \"With labels (maxItems=2)\") }}\n    </FSText>\n    <FSChipGroup\n      variant=\"menu\"\n      :items=\"['Bâtiment', 'Usage énergétique', 'Remontées mécaniques', 'Parking']\"\n      :maxItems=\"2\"\n    />\n    <FSDivider />\n    <FSText\n      font=\"text-h3\"\n    >\n      {{ $tr(\"ui.examples.with-slot-item-chip-maxitems-1\", \"With slot item.chip (maxItems=1)\") }}\n    </FSText>\n    <FSChipGroup\n      variant=\"menu\"\n      :items=\"[\n          { groupingIcon: 'mdi-flash', groupingLabel: 'Usage énergétique', groupingColor: '#FF9800', icon: 'mdi-office-building', label: 'Bâtiment' },\n          { groupingIcon: 'mdi-office-building', groupingLabel: 'Bâtiment', groupingColor: '#2196F3', icon: 'mdi-flash', label: 'Usage énergétique' },\n          { groupingIcon: 'mdi-snowflake', groupingLabel: 'Station de ski', groupingColor: '#4CAF50', icon: 'mdi-gondola', label: 'Remontées mécaniques' },\n          { groupingIcon: 'mdi-car', groupingLabel: 'Transport', groupingColor: '#9C27B0', icon: 'mdi-parking', label: 'Parking' }\n        ]\"\n      :maxItems=\"1\"\n    >\n      <template\n        #item.chip=\"{ item }\"\n      >\n        <FSSubgroupingChip\n          :groupingLabel=\"item.groupingLabel\"\n          :groupingIcon=\"item.groupingIcon\"\n          :groupingColor=\"item.groupingColor\"\n          :label=\"item.label\"\n          :icon=\"item.icon\"\n        />\n      </template>\n    </FSChipGroup>\n    <FSDivider />\n    <FSText\n      font=\"text-h3\"\n    >\n      {{ $tr(\"ui.examples.without-maxitems-all-visible\", \"Without maxItems (all visible)\") }}\n    </FSText>\n    <FSChipGroup\n      variant=\"menu\"\n      :items=\"['Bâtiment', 'Usage énergétique', 'Remontées mécaniques', 'Parking']\"\n    />\n  </FSCol>\n</template>\n\n<script lang=\"ts\">\nimport { defineComponent } from \"vue\";\n\nexport default defineComponent({\n  name: \"ChipGroupMenu\"\n});\n</script>\n"
         }
       }
     }

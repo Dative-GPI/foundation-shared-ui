@@ -5,15 +5,22 @@
       "name": "FSColor",
       "path": "./src/stories/shared/Color.stories.ts",
       "stories": {
-        "shared-components-color--variations": {
-          "id": "shared-components-color--variations",
-          "name": "Variations",
-          "snippet": "<script lang=\"ts\" setup>\nimport FSColor from '@dative-gpi/foundation-shared-components/components/FSColor.vue';\nimport FSRow from '@dative-gpi/foundation-shared-components/components/FSRow.vue';\nimport FSSpan from '@dative-gpi/foundation-shared-components/components/FSSpan.vue';\n</script>\n\n<template>\n  <div style=\"display: flex; flex-direction: column; gap: 10px;\">\n      <div style=\"display: flex; gap: 10px;\">\n          <FSColor>\n              <FSRow padding=\"8px 16px\">\n                  <FSSpan> Primary color </FSSpan>\n              </FSRow>\n          </FSColor>\n      </div>\n  </div>\n</template>",
+        "shared-components-color--default": {
+          "id": "shared-components-color--default",
+          "name": "Default",
+          "snippet": "<script lang=\"ts\" setup>\nimport FSColor from '@dative-gpi/foundation-shared-components/components/FSColor.vue';\nimport FSSpan from '@dative-gpi/foundation-shared-components/components/FSSpan.vue';\n</script>\n\n<template>\n  <FSColor\n    color=\"primary\"\n  >\n    <FSSpan>\n      Colored content\n    </FSSpan>\n  </FSColor>\n</template>",
           "template": [
-            "<script lang=\"ts\" setup>\nimport FSColor from '@dative-gpi/foundation-shared-components/components/FSColor.vue';\nimport FSRow from '@dative-gpi/foundation-shared-components/components/FSRow.vue';\nimport FSSpan from '@dative-gpi/foundation-shared-components/components/FSSpan.vue';\n</script>\n\n<template>\n  <div style=\"display: flex; flex-direction: column; gap: 10px;\">\n      <div style=\"display: flex; gap: 10px;\">\n          <FSColor",
+            "<script lang=\"ts\" setup>\nimport FSColor from '@dative-gpi/foundation-shared-components/components/FSColor.vue';\nimport FSSpan from '@dative-gpi/foundation-shared-components/components/FSSpan.vue';\n</script>\n\n<template>\n  <FSColor",
+            {
+              "kind": "attr",
+              "arg": "color",
+              "text": "\n    color=\"primary\"",
+              "space": "\n    "
+            },
             {
               "kind": "props",
               "except": [
+                "color",
                 "default"
               ],
               "separator": " ",
@@ -21,8 +28,13 @@
               "text": "",
               "space": " "
             },
-            ">\n              <FSRow padding=\"8px 16px\">\n                  <FSSpan> Primary color </FSSpan>\n              </FSRow>\n          </FSColor>\n      </div>\n  </div>\n</template>"
+            "\n  >\n    <FSSpan>\n      Colored content\n    </FSSpan>\n  </FSColor>\n</template>"
           ]
+        },
+        "shared-components-color--variations": {
+          "id": "shared-components-color--variations",
+          "name": "Variations",
+          "snippet": "<template>\n  <FSCol\n    gap=\"10px\"\n  >\n    <FSRow\n      gap=\"10px\"\n      :wrap=\"false\"\n    >\n      <FSColor>\n        <FSRow\n          padding=\"8px 16px\"\n        >\n          <FSSpan>\n            {{ $tr(\"ui.examples.primary-color\", \"Primary color\") }}\n          </FSSpan>\n        </FSRow>\n      </FSColor>\n    </FSRow>\n  </FSCol>\n</template>\n\n<script lang=\"ts\">\nimport { defineComponent } from \"vue\";\n\nexport default defineComponent({\n  name: \"ColorVariations\"\n});\n</script>\n"
         }
       }
     }

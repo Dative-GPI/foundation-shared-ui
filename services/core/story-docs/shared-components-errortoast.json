@@ -5,10 +5,49 @@
       "name": "FSErrorToast",
       "path": "./src/stories/shared/ErrorToast.stories.ts",
       "stories": {
+        "shared-components-errortoast--default": {
+          "id": "shared-components-errortoast--default",
+          "name": "Default",
+          "snippet": "<script lang=\"ts\" setup>\nimport FSErrorToast from '@dative-gpi/foundation-shared-components/components/FSErrorToast.vue';\n</script>\n\n<template>\n  <FSErrorToast errorCode=\"errors.missingorganisation\" />\n</template>",
+          "template": [
+            "<script lang=\"ts\" setup>\nimport FSErrorToast from '@dative-gpi/foundation-shared-components/components/FSErrorToast.vue';\n</script>\n\n<template>\n  <FSErrorToast",
+            {
+              "kind": "attr",
+              "arg": "errorCode",
+              "text": " errorCode=\"errors.missingorganisation\"",
+              "space": " "
+            },
+            {
+              "kind": "props",
+              "except": [
+                "errorCode",
+                "body",
+                "footer"
+              ],
+              "separator": " ",
+              "spread": true,
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "slots",
+              "slots": [
+                "body",
+                "footer"
+              ],
+              "indent": "    ",
+              "spread": true,
+              "tag": "FSErrorToast",
+              "closing": " />",
+              "text": " />"
+            },
+            "\n</template>"
+          ]
+        },
         "shared-components-errortoast--variations": {
           "id": "shared-components-errortoast--variations",
           "name": "Variations",
-          "warning": "No static snippet: the `render` function could not be resolved statically."
+          "snippet": "<template>\n  <FSRow\n    gap=\"10px\"\n    align=\"bottom-center\"\n  >\n    <FSErrorToast\n      errorCode=\"errors.missingorganisation\"\n      variant=\"standard\"\n    >\n      <template\n        #footer\n      >\n        <FSRow\n          align=\"center-center\"\n        >\n          <FSButton\n            :color=\"ColorEnum.Error\"\n            :label=\"$tr('ui.examples.delete', 'Delete')\"\n            variant=\"full\"\n          />\n        </FSRow>\n      </template>\n    </FSErrorToast>\n    <FSErrorToast\n      errorCode=\"errors.noadminprivilege\"\n    />\n    <FSErrorToast\n      errorCode=\"errors.alreadyregistereduser\"\n    />\n  </FSRow>\n</template>\n\n<script lang=\"ts\">\nimport { defineComponent } from \"vue\";\n\nimport { ColorEnum } from \"@dative-gpi/foundation-shared-components/models\";\n\nexport default defineComponent({\n  name: \"ErrorToastVariations\",\n  setup() {\n    return {\n      ColorEnum\n    };\n  }\n});\n</script>\n"
         }
       }
     }

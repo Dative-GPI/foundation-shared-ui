@@ -5,13 +5,27 @@
       "name": "FSCarousel",
       "path": "./src/stories/shared/Carousel.stories.ts",
       "stories": {
+        "shared-components-carousel--default": {
+          "id": "shared-components-carousel--default",
+          "name": "Default",
+          "snippet": "<script lang=\"ts\" setup>\nimport FSCarousel from '@dative-gpi/foundation-shared-components/components/carousels/FSCarousel.vue';\nimport FSCarouselItem from '@dative-gpi/foundation-shared-components/components/carousels/FSCarouselItem.vue';\n</script>\n\n<template>\n  <FSCarousel\n  >\n    <FSCarouselItem>\n      First slide\n    </FSCarouselItem>\n    <FSCarouselItem>\n      Second slide\n    </FSCarouselItem>\n  </FSCarousel>\n</template>",
+          "template": [
+            "<script lang=\"ts\" setup>\nimport FSCarousel from '@dative-gpi/foundation-shared-components/components/carousels/FSCarousel.vue';\nimport FSCarouselItem from '@dative-gpi/foundation-shared-components/components/carousels/FSCarouselItem.vue';\n</script>\n\n<template>\n  <FSCarousel",
+            {
+              "kind": "props",
+              "except": [],
+              "separator": " ",
+              "spread": true,
+              "text": "",
+              "space": " "
+            },
+            "\n  >\n    <FSCarouselItem>\n      First slide\n    </FSCarouselItem>\n    <FSCarouselItem>\n      Second slide\n    </FSCarouselItem>\n  </FSCarousel>\n</template>"
+          ]
+        },
         "shared-components-carousel--variations": {
           "id": "shared-components-carousel--variations",
           "name": "Variations",
-          "snippet": "<script lang=\"ts\" setup>\nimport FSButton from '@dative-gpi/foundation-shared-components/components/FSButton.vue';\nimport FSCarousel from '@dative-gpi/foundation-shared-components/components/carousels/FSCarousel.vue';\nimport FSCarouselItem from '@dative-gpi/foundation-shared-components/components/carousels/FSCarouselItem.vue';\n</script>\n\n<template>\n  <div style=\"display: flex; flex-direction: column; gap: 10px; align: center;\">\n    <FSCarousel  direction=\"vertical\" :continuous=\"false\" :interval=\"1000\" :cycle=\"false\" :showArrows=\"'hover'\" >\n        <FSCarouselItem>\n            <FSButton> Primary color </FSButton> \n        </FSCarouselItem>\n\n        <FSCarouselItem>\n            <FSButton> Secondary color </FSButton>\n        </FSCarouselItem>\n\n        <FSCarouselItem>\n            <FSButton> Tertiary color </FSButton>\n        </FSCarouselItem>\n    </FSCarousel>\n  </div>\n</template>",
-          "template": [
-            "<script lang=\"ts\" setup>\nimport FSButton from '@dative-gpi/foundation-shared-components/components/FSButton.vue';\nimport FSCarousel from '@dative-gpi/foundation-shared-components/components/carousels/FSCarousel.vue';\nimport FSCarouselItem from '@dative-gpi/foundation-shared-components/components/carousels/FSCarouselItem.vue';\n</script>\n\n<template>\n  <div style=\"display: flex; flex-direction: column; gap: 10px; align: center;\">\n    <FSCarousel  direction=\"vertical\" :continuous=\"false\" :interval=\"1000\" :cycle=\"false\" :showArrows=\"'hover'\" >\n        <FSCarouselItem>\n            <FSButton> Primary color </FSButton> \n        </FSCarouselItem>\n\n        <FSCarouselItem>\n            <FSButton> Secondary color </FSButton>\n        </FSCarouselItem>\n\n        <FSCarouselItem>\n            <FSButton> Tertiary color </FSButton>\n        </FSCarouselItem>\n    </FSCarousel>\n  </div>\n</template>"
-          ]
+          "snippet": "<template>\n  <FSCol\n    gap=\"10px\"\n  >\n    <FSCarousel\n      direction=\"vertical\"\n      :continuous=\"false\"\n      :interval=\"1000\"\n      :cycle=\"false\"\n      showArrows=\"hover\"\n    >\n      <FSCarouselItem>\n        <FSButton>\n          {{ $tr(\"ui.examples.primary-color\", \"Primary color\") }}\n        </FSButton>\n      </FSCarouselItem>\n      <FSCarouselItem>\n        <FSButton>\n          {{ $tr(\"ui.examples.secondary-color\", \"Secondary color\") }}\n        </FSButton>\n      </FSCarouselItem>\n      <FSCarouselItem>\n        <FSButton>\n          {{ $tr(\"ui.examples.tertiary-color\", \"Tertiary color\") }}\n        </FSButton>\n      </FSCarouselItem>\n    </FSCarousel>\n  </FSCol>\n</template>\n\n<script lang=\"ts\">\nimport { defineComponent } from \"vue\";\n\nexport default defineComponent({\n  name: \"CarouselVariations\"\n});\n</script>\n"
         }
       }
     }

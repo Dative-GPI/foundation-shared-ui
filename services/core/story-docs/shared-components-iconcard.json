@@ -5,10 +5,35 @@
       "name": "FSIconCard",
       "path": "./src/stories/shared/IconCard.stories.ts",
       "stories": {
+        "shared-components-iconcard--default": {
+          "id": "shared-components-iconcard--default",
+          "name": "Default",
+          "snippet": "<script lang=\"ts\" setup>\nimport FSIconCard from '@dative-gpi/foundation-shared-components/components/FSIconCard.vue';\n</script>\n\n<template>\n  <FSIconCard icon=\"mdi-account\" />\n</template>",
+          "template": [
+            "<script lang=\"ts\" setup>\nimport FSIconCard from '@dative-gpi/foundation-shared-components/components/FSIconCard.vue';\n</script>\n\n<template>\n  <FSIconCard",
+            {
+              "kind": "attr",
+              "arg": "icon",
+              "text": " icon=\"mdi-account\"",
+              "space": " "
+            },
+            {
+              "kind": "props",
+              "except": [
+                "icon"
+              ],
+              "separator": " ",
+              "spread": true,
+              "text": "",
+              "space": " "
+            },
+            " />\n</template>"
+          ]
+        },
         "shared-components-iconcard--variations": {
           "id": "shared-components-iconcard--variations",
           "name": "Variations",
-          "warning": "No static snippet: the `render` function could not be resolved statically."
+          "snippet": "<template>\n  <FSRow\n    gap=\"10px\"\n    width=\"100vw\"\n  >\n    <FSIconCard\n      v-for=\"value in values\"\n      :key=\"value.id\"\n      v-bind=\"value\"\n    />\n  </FSRow>\n</template>\n\n<script lang=\"ts\">\nimport { defineComponent } from \"vue\";\n\nimport { CardVariants } from \"@dative-gpi/foundation-shared-components/models\";\n\nconst values = [\n  { id: \"1\", iconColor: \"#FF0000\", iconVariant: \"base\" as const, backgroundColor: [\"#0000FF\", \"#FFFFFF\"], backgroundVariant: CardVariants.Gradient },\n  { id: \"2\" },\n  { id: \"3\", icon: \"mdi-account\", backgroundColor: [\"#0000FF\"], backgroundVariant: CardVariants.Standard },\n  { id: \"4\", icon: \"mdi-account\", backgroundColor: [\"#0000FF\", \"#FF0000\"], backgroundVariant: CardVariants.Gradient },\n  { id: \"5\", icon: \"mdi-account\", backgroundColor: [\"#0000FF\"], backgroundVariant: CardVariants.Full },\n  { id: \"6\", icon: \"mdi-account\", backgroundColor: \"#FFFF8F\", backgroundVariant: CardVariants.Full },\n  { id: \"7\", icon: \"mdi-account\", backgroundColor: [\"#FFFF8F\", \"#FF0000\"], backgroundVariant: CardVariants.Gradient },\n  { id: \"8\", icon: \"mdi-account\", backgroundColor: [\"#FFFF8F\", \"#FF0000\", \"#FFFF8F\"], backgroundVariant: CardVariants.Gradient },\n  { id: \"9\", icon: \"mdi-account\", backgroundColor: [\"#FF0000\", \"#FFFF8F\", \"#FF0000\"], backgroundVariant: CardVariants.Gradient }\n];\n\nexport default defineComponent({\n  name: \"IconCardVariations\",\n  setup() {\n    return {\n      values\n    };\n  }\n});\n</script>\n"
         }
       }
     }

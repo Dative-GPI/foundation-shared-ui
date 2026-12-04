@@ -5,10 +5,58 @@
       "name": "FSOptionGroup",
       "path": "./src/stories/shared/OptionGroup.stories.ts",
       "stories": {
+        "shared-components-optiongroup--default": {
+          "id": "shared-components-optiongroup--default",
+          "name": "Default",
+          "snippet": "<script lang=\"ts\" setup>\nimport { ref } from \"vue\";\nimport FSOptionGroup from '@dative-gpi/foundation-shared-components/components/FSOptionGroup.vue';\n\nconst modelValue = ref(\"1\");\n\nconst values = [\n  { id: \"1\", label: \"One\" },\n  { id: \"2\", label: \"Two\" },\n  { id: \"3\", label: \"Three\" }\n];\n</script>\n\n<template>\n  <FSOptionGroup v-model=\"modelValue\" :values=\"values\" />\n</template>",
+          "template": [
+            "<script lang=\"ts\" setup>\nimport { ref } from \"vue\";\nimport FSOptionGroup from '@dative-gpi/foundation-shared-components/components/FSOptionGroup.vue';\n\nconst modelValue = ref(",
+            {
+              "kind": "value",
+              "in": "script",
+              "arg": "modelValue",
+              "text": "\"1\""
+            },
+            ");\n\nconst values = ",
+            {
+              "kind": "value",
+              "in": "script",
+              "arg": "values",
+              "text": "[\n  { id: \"1\", label: \"One\" },\n  { id: \"2\", label: \"Two\" },\n  { id: \"3\", label: \"Three\" }\n]"
+            },
+            ";\n</script>\n\n<template>\n  <FSOptionGroup v-model=\"modelValue\" :values=\"values\"",
+            {
+              "kind": "props",
+              "except": [
+                "values",
+                "modelValue",
+                "item",
+                "default"
+              ],
+              "separator": " ",
+              "spread": true,
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "slots",
+              "slots": [
+                "item",
+                "default"
+              ],
+              "indent": "    ",
+              "spread": true,
+              "tag": "FSOptionGroup",
+              "closing": " />",
+              "text": " />"
+            },
+            "\n</template>"
+          ]
+        },
         "shared-components-optiongroup--variations": {
           "id": "shared-components-optiongroup--variations",
           "name": "Variations",
-          "warning": "No static snippet: `args: {\n  values1: [...Array(10).keys()].map(i => ({\n    id: i.toString(),\n    icon: `mdi-numeric-${i + 1}`,\n  })),\n  value1: [],\n  values2: [...Array(6).keys()].map(i => ({\n    id: i.toString(),\n    icon: `mdi-dice-${i + 1}-outline`,\n  })),\n  value2: null,\n  values3: [...Array(6).keys()].map(i => ({\n    id: i.toString(),\n    icon: `mdi-hexagon-slice-${i + 1}`,\n  })),\n  value3: [0],\n  value4: \"0\",\n  values5: [\n    { id: 0, label: \"All notifications\" },\n    { id: 1, icon: \"mdi-alert-circle-outline\" },\n    { id: 2, icon: \"mdi-alert-outline\" },\n    { id: 3, icon: \"mdi-information-outline\" }\n  ],\n  value5: null\n}` could not be resolved statically."
+          "snippet": "<template>\n  <FSCol\n    gap=\"30px\"\n  >\n    <FSText>\n      {{ $tr(\"ui.examples.props-only-wrap-single-selection-not\", \"Props only, wrap, single selection, not required\") }}\n    </FSText>\n    <FSOptionGroup\n      optionPadding=\"4px 16px\"\n      :required=\"false\"\n      :values=\"values1\"\n      v-model=\"value1\"\n    />\n    <FSDivider />\n    <FSText>\n      {{ $tr(\"ui.examples.props-only-slide-single-selection-required\", \"Props only, slide, single selection, required\") }}\n    </FSText>\n    <FSOptionGroup\n      variant=\"slide\"\n      :activeColor=\"ColorEnum.Success\"\n      :values=\"values2\"\n      v-model=\"value2\"\n    />\n    <FSDivider />\n    <FSText>\n      {{ $tr(\"ui.examples.props-item-template-slide-multiple-selection\", \"Props & item template, slide, multiple selection, required\") }}\n    </FSText>\n    <FSOptionGroup\n      variant=\"slide\"\n      :activeColor=\"ColorEnum.Dark\"\n      :multiple=\"true\"\n      :values=\"values3\"\n      v-model=\"value3\"\n    >\n      <template\n        #item\n      >\n        <FSOptionItem\n          appendIcon=\"mdi-ski-water\"\n        />\n      </template>\n    </FSOptionGroup>\n    <FSDivider />\n    <FSText>\n      {{ $tr(\"ui.examples.default-template-slide-single-selection-not\", \"Default template, slide, single selection, not required\") }}\n    </FSText>\n    <FSOptionGroup\n      padding=\"8px\"\n      gap=\"8px\"\n      :modelValue=\"value4\"\n    >\n      <FSOptionItem\n        v-for=\"signal in signals\"\n        :key=\"signal.id\"\n        :icon=\"signal.icon\"\n        :color=\"signalColor(signal.id)\"\n        @click=\"toggleSignal(signal.id)\"\n      />\n    </FSOptionGroup>\n    <FSDivider />\n    <FSText>\n      {{ $tr(\"ui.examples.props-only-full-width\", \"Props only, full width\") }}\n    </FSText>\n    <FSOptionGroup\n      variant=\"fullwidth\"\n      :required=\"false\"\n      :values=\"values5\"\n      v-model=\"value5\"\n    />\n  </FSCol>\n</template>\n\n<script lang=\"ts\">\nimport { defineComponent, ref } from \"vue\";\n\nimport { ColorEnum } from \"@dative-gpi/foundation-shared-components/models\";\n\nconst values1 = [...Array(10).keys()].map((i) => ({\n  id: i.toString(),\n  icon: `mdi-numeric-${i + 1}`\n}));\nconst values2 = [...Array(6).keys()].map((i) => ({\n  id: i.toString(),\n  icon: `mdi-dice-${i + 1}-outline`\n}));\nconst values3 = [...Array(6).keys()].map((i) => ({\n  id: i.toString(),\n  icon: `mdi-hexagon-slice-${i + 1}`\n}));\nconst signals = [\n  { id: \"0\", icon: \"mdi-wifi-strength-off-outline\" },\n  { id: \"1\", icon: \"mdi-wifi-strength-outline\" },\n  { id: \"2\", icon: \"mdi-wifi-strength-1\" },\n  { id: \"3\", icon: \"mdi-wifi-strength-2\" },\n  { id: \"4\", icon: \"mdi-wifi-strength-3\" },\n  { id: \"5\", icon: \"mdi-wifi-strength-4\" }\n];\nconst values5 = [\n  { id: 0, label: \"All notifications\" },\n  { id: 1, icon: \"mdi-alert-circle-outline\" },\n  { id: 2, icon: \"mdi-alert-outline\" },\n  { id: 3, icon: \"mdi-information-outline\" }\n];\n\nexport default defineComponent({\n  name: \"OptionGroupVariations\",\n  setup() {\n    const value1 = ref<string | null>(null);\n    const value2 = ref<string | null>(null);\n    const value3 = ref<string[]>([\"0\"]);\n    const value4 = ref<string | null>(\"0\");\n    const value5 = ref<number | null>(null);\n\n    const signalColor = (id: string): ColorEnum => {\n      return value4.value === id ? ColorEnum.Success : ColorEnum.Error;\n    };\n\n    const toggleSignal = (id: string): void => {\n      value4.value = value4.value === id ? null : id;\n    };\n\n    return {\n      ColorEnum,\n      signals,\n      value1,\n      value2,\n      value3,\n      value4,\n      value5,\n      values1,\n      values2,\n      values3,\n      values5,\n      signalColor,\n      toggleSignal\n    };\n  }\n});\n</script>\n"
         }
       }
     }

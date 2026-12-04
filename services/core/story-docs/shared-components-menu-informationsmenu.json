@@ -36,30 +36,7 @@
         "shared-components-menu-informationsmenu--in-card-informations-menu": {
           "id": "shared-components-menu-informationsmenu--in-card-informations-menu",
           "name": "In Card Informations Menu",
-          "snippet": "<script lang=\"ts\" setup>\nimport FSCard from '@dative-gpi/foundation-shared-components/components/FSCard.vue';\nimport FSInformationsMenu from '@dative-gpi/foundation-shared-components/components/FSInformationsMenu.vue';\nimport FSText from '@dative-gpi/foundation-shared-components/components/FSText.vue';\n</script>\n\n<template>\n  <FSCard\n    width=\"120\"\n    padding=\"8\"\n  >\n    <FSText\n      :lineClamp=\"2\"\n    >\n      I am a card with a really helpful text content.\n    </FSText>\n    <template #top-right>\n      <FSInformationsMenu\n        content=\"I am an helpful text content. Allowed through 4 lines.\"\n      />\n    </template>\n  </FSCard>\n</template>",
-          "template": [
-            "<script lang=\"ts\" setup>\nimport FSCard from '@dative-gpi/foundation-shared-components/components/FSCard.vue';\nimport FSInformationsMenu from '@dative-gpi/foundation-shared-components/components/FSInformationsMenu.vue';\nimport FSText from '@dative-gpi/foundation-shared-components/components/FSText.vue';\n</script>\n\n<template>\n  <FSCard\n    width=\"120\"\n    padding=\"8\"\n  >\n    <FSText\n      :lineClamp=\"2\"\n    >\n      I am a card with a really helpful text content.\n    </FSText>\n    <template #top-right>\n      <FSInformationsMenu",
-            {
-              "kind": "attr",
-              "arg": "content",
-              "text": "\n        content=\"I am an helpful text content. Allowed through 4 lines.\"",
-              "space": "\n        "
-            },
-            {
-              "kind": "props",
-              "except": [
-                "content",
-                "activator",
-                "menuContent",
-                "cardContent"
-              ],
-              "separator": " ",
-              "spread": true,
-              "text": "",
-              "space": " "
-            },
-            "\n      />\n    </template>\n  </FSCard>\n</template>"
-          ]
+          "snippet": "<template>\n  <FSCard\n    width=\"120\"\n    padding=\"8\"\n  >\n    <FSText\n      :lineClamp=\"2\"\n    >\n      {{ $tr(\"ui.examples.i-am-a-card-with-a\", \"I am a card with a really helpful text content.\") }}\n    </FSText>\n    <template\n      #top-right\n    >\n      <FSInformationsMenu\n        content=\"I am an helpful text content. Allowed through 4 lines.\"\n      />\n    </template>\n  </FSCard>\n</template>\n\n<script lang=\"ts\">\nimport { defineComponent } from \"vue\";\n\nexport default defineComponent({\n  name: \"InformationsMenuInCardInformationsMenu\"\n});\n</script>\n"
         }
       }
     }

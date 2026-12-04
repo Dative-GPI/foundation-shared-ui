@@ -13,12 +13,12 @@
         "shared-components-statusrichcard--footer": {
           "id": "shared-components-statusrichcard--footer",
           "name": "Footer",
-          "warning": "No static snippet: the `render` function could not be resolved statically."
+          "snippet": "<template>\n  <FSStatusRichCard\n    :modelStatus=\"modelStatus\"\n    :statusGroup=\"statusGroup\"\n    :title=\"undefined\"\n    :titleClamp=\"1\"\n    color=\"#50CC50\"\n    :fillBackground=\"true\"\n  >\n    <template\n      #footer=\"{ color }\"\n    >\n      <FSChip\n        :color=\"color\"\n        :label=\"$tr('ui.examples.target-69-c', 'Target: 69°C')\"\n      />\n    </template>\n  </FSStatusRichCard>\n</template>\n\n<script lang=\"ts\">\nimport { defineComponent } from \"vue\";\n\nexport default defineComponent({\n  name: \"StatusRichCardFooter\",\n  setup() {\n    const modelStatus = {\n          id: '1',\n          label: 'Status label',\n          index: 1,\n          showDefault: false\n        };\n    const statusGroup = {\n          label: '',\n          value: '70',\n          unit: '°C',\n          icon: 'mdi-thermometer',\n          color: '#E01515',\n          sourceTimestamp: 1726547886000,\n          enqueuedTimestamp: 1726547952000,\n          processedTimestamp: 1726547958156,\n        };\n\n    return {\n      modelStatus,\n      statusGroup\n    };\n  }\n});\n</script>\n"
         },
         "shared-components-statusrichcard--corner": {
           "id": "shared-components-statusrichcard--corner",
           "name": "Corner",
-          "warning": "No static snippet: the `render` function could not be resolved statically."
+          "snippet": "<template>\n  <FSStatusRichCard\n    :modelStatus=\"modelStatus\"\n    :statusGroup=\"statusGroup\"\n    :title=\"undefined\"\n    :titleClamp=\"2\"\n    :color=\"undefined\"\n    :fillBackground=\"true\"\n  >\n    <template\n      #corner=\"{ color }\"\n    >\n      <FSIcon\n        :color=\"color\"\n      >\n        mdi-information-outline\n      </FSIcon>\n    </template>\n  </FSStatusRichCard>\n</template>\n\n<script lang=\"ts\">\nimport { defineComponent } from \"vue\";\n\nexport default defineComponent({\n  name: \"StatusRichCardCorner\",\n  setup() {\n    const modelStatus = {\n          id: '1',\n          label: 'Status label',\n          index: 1,\n          showDefault: false\n        };\n    const statusGroup = {\n          label: 'Too hot',\n          value: '',\n          unit: '',\n          icon: 'mdi-thermometer',\n          color: '#E01515',\n          sourceTimestamp: 1726547886000,\n          enqueuedTimestamp: 1726547952000,\n          processedTimestamp: 1726547958156,\n        };\n\n    return {\n      modelStatus,\n      statusGroup\n    };\n  }\n});\n</script>\n"
         },
         "shared-components-statusrichcard--clickable": {
           "id": "shared-components-statusrichcard--clickable",

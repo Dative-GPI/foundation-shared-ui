@@ -5,20 +5,66 @@
       "name": "FSImage",
       "path": "./src/stories/shared/Image.stories.ts",
       "stories": {
+        "shared-components-image--default": {
+          "id": "shared-components-image--default",
+          "name": "Default",
+          "snippet": "<script lang=\"ts\" setup>\nimport FSImage from '@dative-gpi/foundation-shared-components/components/FSImage.vue';\n</script>\n\n<template>\n  <FSImage\n    :aspectRatio=\"1\"\n    :cover=\"false\"\n    :height=\"80\"\n    source=\"https://products.dative-gpi.io/api/foundation/shared/v1/images/8da71ca6-3e31-47b2-93e6-a7a026ea062a/raw\"\n  />\n</template>",
+          "template": [
+            "<script lang=\"ts\" setup>\nimport FSImage from '@dative-gpi/foundation-shared-components/components/FSImage.vue';\n</script>\n\n<template>\n  <FSImage",
+            {
+              "kind": "attr",
+              "arg": "aspectRatio",
+              "text": "\n    :aspectRatio=\"1\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "cover",
+              "text": "\n    :cover=\"false\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "height",
+              "text": "\n    :height=\"80\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "source",
+              "text": "\n    source=\"https://products.dative-gpi.io/api/foundation/shared/v1/images/8da71ca6-3e31-47b2-93e6-a7a026ea062a/raw\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "props",
+              "except": [
+                "source",
+                "cover",
+                "aspectRatio",
+                "height"
+              ],
+              "separator": "\n    ",
+              "spread": true,
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n</template>"
+          ]
+        },
         "shared-components-image--source": {
           "id": "shared-components-image--source",
           "name": "Source",
-          "warning": "No static snippet: the `render` function could not be resolved statically."
+          "snippet": "<template>\n  <FSCol\n    gap=\"10px\"\n  >\n    <FSCol>\n      <FSImage\n        source=\"https://products.dative-gpi.io/api/foundation/shared/v1/images/8da71ca6-3e31-47b2-93e6-a7a026ea062a/raw\"\n        :cover=\"false\"\n        :aspectRatio=\"1\"\n        :height=\"80\"\n      />\n      <FSImage\n        source=\"https://products.dative-gpi.io/api/foundation/shared/v1/images/8da71ca6-3e31-47b2-93e6-a7a026ea062a/raw\"\n        height=\"80px\"\n        width=\"80px\"\n      />\n      <FSImage\n        source=\"https://products.dative-gpi.io/api/foundation/shared/v1/images/8da71ca6-3e31-47b2-93e6-a7a026ea062a/raw\"\n        height=\"80px\"\n        width=\"100%\"\n      />\n      <FSImage\n        source=\"https://products.dative-gpi.io/api/foundation/shared/v1/images/8da71ca6-3e31-47b2-93e6-a7a026ea062a/raw\"\n        :cover=\"false\"\n        height=\"80px\"\n        width=\"100%\"\n      />\n    </FSCol>\n  </FSCol>\n</template>\n\n<script lang=\"ts\">\nimport { defineComponent } from \"vue\";\n\nexport default defineComponent({\n  name: \"ImageSource\"\n});\n</script>\n"
         },
         "shared-components-image--image-id": {
           "id": "shared-components-image--image-id",
           "name": "Image Id",
-          "warning": "No static snippet: the `render` function could not be resolved statically."
+          "snippet": "<template>\n  <FSCol\n    gap=\"10px\"\n  >\n    <FSCol>\n      <FSImage\n        imageId=\"1\"\n        :cover=\"false\"\n        :aspectRatio=\"1\"\n        :height=\"80\"\n      />\n      <FSImage\n        imageId=\"1\"\n        height=\"80px\"\n        width=\"80px\"\n      />\n      <FSImage\n        imageId=\"1\"\n        height=\"80px\"\n        width=\"100%\"\n      />\n      <FSImage\n        imageId=\"1\"\n        :cover=\"false\"\n        height=\"80px\"\n        width=\"100%\"\n      />\n    </FSCol>\n  </FSCol>\n</template>\n\n<script lang=\"ts\">\nimport { defineComponent } from \"vue\";\n\nexport default defineComponent({\n  name: \"ImageImageId\"\n});\n</script>\n"
         },
         "shared-components-image--image-b-64": {
           "id": "shared-components-image--image-b-64",
           "name": "Image B 64",
-          "warning": "No static snippet: the `render` function could not be resolved statically."
+          "snippet": "<template>\n  <FSCol\n    gap=\"10px\"\n  >\n    <FSCol>\n      <FSImage\n        imageB64=\"iVBORw0KGgoAAAANSUhEUgAAAAUAAAAFCAYAAACNbyblAAAAHElEQVQI12P4//8/w38GIAXDIBKE0DHxgljNBAAO9TXL0Y4OHwAAAABJRU5ErkJggg==\"\n        :cover=\"false\"\n        :aspectRatio=\"1\"\n        :height=\"80\"\n      />\n      <FSImage\n        imageB64=\"iVBORw0KGgoAAAANSUhEUgAAAAUAAAAFCAYAAACNbyblAAAAHElEQVQI12P4//8/w38GIAXDIBKE0DHxgljNBAAO9TXL0Y4OHwAAAABJRU5ErkJggg==\"\n        height=\"80px\"\n        width=\"80px\"\n      />\n      <FSImage\n        imageB64=\"iVBORw0KGgoAAAANSUhEUgAAAAUAAAAFCAYAAACNbyblAAAAHElEQVQI12P4//8/w38GIAXDIBKE0DHxgljNBAAO9TXL0Y4OHwAAAABJRU5ErkJggg==\"\n        height=\"80px\"\n        width=\"100%\"\n      />\n      <FSImage\n        imageB64=\"iVBORw0KGgoAAAANSUhEUgAAAAUAAAAFCAYAAACNbyblAAAAHElEQVQI12P4//8/w38GIAXDIBKE0DHxgljNBAAO9TXL0Y4OHwAAAABJRU5ErkJggg==\"\n        :cover=\"false\"\n        height=\"80px\"\n        width=\"100%\"\n      />\n    </FSCol>\n  </FSCol>\n</template>\n\n<script lang=\"ts\">\nimport { defineComponent } from \"vue\";\n\nexport default defineComponent({\n  name: \"ImageImageB64\"\n});\n</script>\n"
         }
       }
     }

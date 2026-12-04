@@ -5,12 +5,12 @@
       "name": "FSTimeline",
       "path": "./src/stories/shared/Timeline.stories.ts",
       "stories": {
-        "shared-components-timeline--default": {
-          "id": "shared-components-timeline--default",
-          "name": "Default",
-          "snippet": "<script lang=\"ts\" setup>\nimport FSTimeline from '@dative-gpi/foundation-shared-components/components/timelines/FSTimeline.vue';\nimport FSTimelineItem from '@dative-gpi/foundation-shared-components/components/timelines/FSTimelineItem.vue';\n</script>\n\n<template>\n  <FSTimeline \n  >\n      <FSTimelineItem>\n        Hello world\n      </FSTimelineItem>\n\n      <FSTimelineItem>\n        Hello world 2\n      </FSTimelineItem>\n  </FSTimeline>\n</template>",
+        "shared-components-timeline--playground": {
+          "id": "shared-components-timeline--playground",
+          "name": "Playground",
+          "snippet": "<script lang=\"ts\" setup>\nimport FSTimeline from '@dative-gpi/foundation-shared-components/components/timelines/FSTimeline.vue';\nimport FSTimelineItem from '@dative-gpi/foundation-shared-components/components/timelines/FSTimelineItem.vue';\n</script>\n\n<template>\n  <FSTimeline\n  >\n    <FSTimelineItem>\n      First event\n    </FSTimelineItem>\n    <FSTimelineItem>\n      Second event\n    </FSTimelineItem>\n  </FSTimeline>\n</template>",
           "template": [
-            "<script lang=\"ts\" setup>\nimport FSTimeline from '@dative-gpi/foundation-shared-components/components/timelines/FSTimeline.vue';\nimport FSTimelineItem from '@dative-gpi/foundation-shared-components/components/timelines/FSTimelineItem.vue';\n</script>\n\n<template>\n  <FSTimeline ",
+            "<script lang=\"ts\" setup>\nimport FSTimeline from '@dative-gpi/foundation-shared-components/components/timelines/FSTimeline.vue';\nimport FSTimelineItem from '@dative-gpi/foundation-shared-components/components/timelines/FSTimelineItem.vue';\n</script>\n\n<template>\n  <FSTimeline",
             {
               "kind": "props",
               "except": [
@@ -21,8 +21,13 @@
               "text": "",
               "space": " "
             },
-            "\n  >\n      <FSTimelineItem>\n        Hello world\n      </FSTimelineItem>\n\n      <FSTimelineItem>\n        Hello world 2\n      </FSTimelineItem>\n  </FSTimeline>\n</template>"
+            "\n  >\n    <FSTimelineItem>\n      First event\n    </FSTimelineItem>\n    <FSTimelineItem>\n      Second event\n    </FSTimelineItem>\n  </FSTimeline>\n</template>"
           ]
+        },
+        "shared-components-timeline--default": {
+          "id": "shared-components-timeline--default",
+          "name": "Default",
+          "snippet": "<template>\n  <FSTimeline>\n    <FSTimelineItem>\n      {{ $tr(\"ui.examples.hello-world\", \"Hello world\") }}\n    </FSTimelineItem>\n    <FSTimelineItem>\n      {{ $tr(\"ui.examples.hello-world-2\", \"Hello world 2\") }}\n    </FSTimelineItem>\n  </FSTimeline>\n</template>\n\n<script lang=\"ts\">\nimport { defineComponent } from \"vue\";\n\nexport default defineComponent({\n  name: \"TimelineDefault\"\n});\n</script>\n"
         }
       }
     }

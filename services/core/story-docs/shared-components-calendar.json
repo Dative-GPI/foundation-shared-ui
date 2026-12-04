@@ -5,10 +5,52 @@
       "name": "FSSimpleCalendarHeader",
       "path": "./src/stories/shared/Calendar.stories.ts",
       "stories": {
+        "shared-components-calendar--playground": {
+          "id": "shared-components-calendar--playground",
+          "name": "Playground",
+          "snippet": "<script lang=\"ts\" setup>\nimport { ref } from \"vue\";\nimport FSSimpleCalendarHeader from '@dative-gpi/foundation-shared-components/components/calendar/FSSimpleCalendarHeader.vue';\n\nconst month = ref(12);\n\nconst year = ref(2026);\n</script>\n\n<template>\n  <FSSimpleCalendarHeader\n    v-model:month=\"month\"\n    width=\"500px\"\n    v-model:year=\"year\"\n  />\n</template>",
+          "template": [
+            "<script lang=\"ts\" setup>\nimport { ref } from \"vue\";\nimport FSSimpleCalendarHeader from '@dative-gpi/foundation-shared-components/components/calendar/FSSimpleCalendarHeader.vue';\n\nconst month = ref(",
+            {
+              "kind": "value",
+              "in": "script",
+              "arg": "month",
+              "text": "12"
+            },
+            ");\n\nconst year = ref(",
+            {
+              "kind": "value",
+              "in": "script",
+              "arg": "year",
+              "text": "2026"
+            },
+            ");\n</script>\n\n<template>\n  <FSSimpleCalendarHeader\n    v-model:month=\"month\"",
+            {
+              "kind": "attr",
+              "arg": "width",
+              "text": "\n    width=\"500px\"",
+              "space": "\n    "
+            },
+            "\n    v-model:year=\"year\"",
+            {
+              "kind": "props",
+              "except": [
+                "width",
+                "month",
+                "year"
+              ],
+              "separator": "\n    ",
+              "spread": true,
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n</template>"
+          ]
+        },
         "shared-components-calendar--default": {
           "id": "shared-components-calendar--default",
           "name": "Default",
-          "warning": "No static snippet: the `render` function could not be resolved statically."
+          "snippet": "<template>\n  <FSCol\n    gap=\"20px\"\n  >\n    <FSSimpleCalendarHeader\n      v-model:month=\"month\"\n      v-model:year=\"year\"\n      width=\"500px\"\n    />\n    <FSSimpleCalendar\n      v-model:month=\"month\"\n      v-model:year=\"year\"\n    >\n      <template\n        #day=\"{ date, isToday, isPast, isFutur, isNextMonth, isPreviousMonth, isCurrentMonth }\"\n      >\n        <FSCard\n          height=\"100px\"\n          width=\"100%\"\n          :disabled=\"isPast\"\n          padding=\"8px\"\n          :variant=\"!isCurrentMonth ? 'full' : 'standard'\"\n          :color=\"isDisabled(date) ? ColorEnum.Error : ColorEnum.Light\"\n          @click=\"toggleDate(date)\"\n        >\n          <FSCard\n            v-if=\"isToday\"\n            :color=\"ColorEnum.Primary\"\n            padding=\"0 4px\"\n            variant=\"full\"\n          >\n            {{ date.getDate() }}\n          </FSCard>\n          <template\n            v-else\n          >\n            {{ date.getDate() }}\n          </template>\n        </FSCard>\n      </template>\n    </FSSimpleCalendar>\n    {{ disabledDates }}\n  </FSCol>\n</template>\n\n<script lang=\"ts\">\nimport { defineComponent, ref } from \"vue\";\n\nimport { ColorEnum } from \"@dative-gpi/foundation-shared-components/models\";\nimport { isSameDay } from \"date-fns\";\n\nexport default defineComponent({\n  name: \"CalendarDefault\",\n  setup() {\n    const disabledDates = ref<Date[]>([]);\n    const isDisabled = (date: Date) => {\n      return disabledDates.value.some((d) => isSameDay(d, date));\n    }\n    const toggleDate = (date: Date) => {\n      if (isDisabled(date)) {\n        disabledDates.value = disabledDates.value.filter((d) => !isSameDay(d, date));\n      } else {\n        disabledDates.value = [...disabledDates.value, date];\n      }\n    }\n    const month = ref(new Date().getMonth() + 1);\n    const year = ref(new Date().getFullYear());\n\n    return {\n      ColorEnum,\n      disabledDates,\n      isDisabled,\n      month,\n      toggleDate,\n      year\n    };\n  }\n});\n</script>\n"
         }
       }
     }

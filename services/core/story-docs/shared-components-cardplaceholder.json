@@ -5,13 +5,55 @@
       "name": "FSCardPlaceholder",
       "path": "./src/stories/shared/CardPlaceholder.stories.ts",
       "stories": {
+        "shared-components-cardplaceholder--default": {
+          "id": "shared-components-cardplaceholder--default",
+          "name": "Default",
+          "snippet": "<script lang=\"ts\" setup>\nimport FSCardPlaceholder from '@dative-gpi/foundation-shared-components/components/FSCardPlaceholder.vue';\n</script>\n\n<template>\n  <FSCardPlaceholder\n    icon=\"mdi-plus-circle-outline\"\n    label=\"Click here to start\"\n  />\n</template>",
+          "template": [
+            "<script lang=\"ts\" setup>\nimport FSCardPlaceholder from '@dative-gpi/foundation-shared-components/components/FSCardPlaceholder.vue';\n</script>\n\n<template>\n  <FSCardPlaceholder",
+            {
+              "kind": "attr",
+              "arg": "icon",
+              "text": "\n    icon=\"mdi-plus-circle-outline\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n    label=\"Click here to start\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "props",
+              "except": [
+                "icon",
+                "label",
+                "default"
+              ],
+              "separator": "\n    ",
+              "spread": true,
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  ",
+            {
+              "kind": "slots",
+              "slots": [
+                "default"
+              ],
+              "indent": "    ",
+              "spread": true,
+              "tag": "FSCardPlaceholder",
+              "closing": "/>",
+              "text": "/>"
+            },
+            "\n</template>"
+          ]
+        },
         "shared-components-cardplaceholder--variations": {
           "id": "shared-components-cardplaceholder--variations",
           "name": "Variations",
-          "snippet": "<script lang=\"ts\" setup>\nimport FSCardPlaceholder from '@dative-gpi/foundation-shared-components/components/FSCardPlaceholder.vue';\n</script>\n\n<template>\n  <div style=\"display: flex; flex-direction: column; gap: 10px;\">\n      <FSCardPlaceholder\n          icon=\"mdi-plus-circle-outline\"\n          label=\"Click here to start\"\n          @click=\"console.log('clicked')\"\n      />\n  </div>\n</template>",
-          "template": [
-            "<script lang=\"ts\" setup>\nimport FSCardPlaceholder from '@dative-gpi/foundation-shared-components/components/FSCardPlaceholder.vue';\n</script>\n\n<template>\n  <div style=\"display: flex; flex-direction: column; gap: 10px;\">\n      <FSCardPlaceholder\n          icon=\"mdi-plus-circle-outline\"\n          label=\"Click here to start\"\n          @click=\"console.log('clicked')\"\n      />\n  </div>\n</template>"
-          ]
+          "snippet": "<template>\n  <FSCol\n    gap=\"10px\"\n  >\n    <FSCardPlaceholder\n      icon=\"mdi-plus-circle-outline\"\n      :label=\"$tr('ui.examples.click-here-to-start', 'Click here to start')\"\n      @click=\"onClick\"\n    />\n    <FSText>\n      {{ $tr(\"ui.examples.clicked-times\", \"Clicked {0} times\", clicks) }}\n    </FSText>\n  </FSCol>\n</template>\n\n<script lang=\"ts\">\nimport { defineComponent, ref } from \"vue\";\n\nexport default defineComponent({\n  name: \"CardPlaceholderVariations\",\n  setup() {\n    const clicks = ref(0);\n\n    const onClick = (): void => {\n      clicks.value++;\n    };\n\n    return {\n      clicks,\n      onClick\n    };\n  }\n});\n</script>\n"
         }
       }
     }

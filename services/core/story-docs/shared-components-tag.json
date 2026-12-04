@@ -5,13 +5,56 @@
       "name": "FSTag",
       "path": "./src/stories/shared/Tag.stories.ts",
       "stories": {
+        "shared-components-tag--default": {
+          "id": "shared-components-tag--default",
+          "name": "Default",
+          "snippet": "<script lang=\"ts\" setup>\nimport FSTag from '@dative-gpi/foundation-shared-components/components/FSTag.vue';\n</script>\n\n<template>\n  <FSTag color=\"primary\" label=\"Tag\" />\n</template>",
+          "template": [
+            "<script lang=\"ts\" setup>\nimport FSTag from '@dative-gpi/foundation-shared-components/components/FSTag.vue';\n</script>\n\n<template>\n  <FSTag",
+            {
+              "kind": "attr",
+              "arg": "color",
+              "text": " color=\"primary\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": " label=\"Tag\"",
+              "space": " "
+            },
+            {
+              "kind": "props",
+              "except": [
+                "label",
+                "color",
+                "default",
+                "button"
+              ],
+              "separator": " ",
+              "spread": true,
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "slots",
+              "slots": [
+                "default",
+                "button"
+              ],
+              "indent": "    ",
+              "spread": true,
+              "tag": "FSTag",
+              "closing": " />",
+              "text": " />"
+            },
+            "\n</template>"
+          ]
+        },
         "shared-components-tag--variations": {
           "id": "shared-components-tag--variations",
           "name": "Variations",
-          "snippet": "<script lang=\"ts\" setup>\nimport FSIcon from '@dative-gpi/foundation-shared-components/components/FSIcon.vue';\nimport FSSpan from '@dative-gpi/foundation-shared-components/components/FSSpan.vue';\nimport FSTag from '@dative-gpi/foundation-shared-components/components/FSTag.vue';\nimport FSText from '@dative-gpi/foundation-shared-components/components/FSText.vue';\n</script>\n\n<template>\n  <div style=\"display: flex; flex-direction: column; gap: 10px;\">\n    <FSText> With slots (default & button) </FSText>\n    <div style=\"display: flex; gap: 10px; flex-wrap: wrap;\">\n      <FSTag color=\"primary\">\n        <FSSpan> Primary, full, removable </FSSpan>\n      </FSTag>\n      <FSTag color=\"success\" variant=\"standard\" :showRemove=\"false\">\n        <FSSpan> Success, standard, unremovable </FSSpan>\n      </FSTag>\n      <FSTag color=\"warning\">\n        <FSSpan> Warning, full, removable </FSSpan>\n        <template #button>\n          <FSIcon style=\"cursor: pointer;\"> mdi-emoticon-cool-outline </FSIcon>\n        </template>\n      </FSTag>\n      <FSTag color=\"error\" variant=\"standard\" :showRemove=\"false\">\n        <FSSpan> Error, standard, unremovable </FSSpan>\n      </FSTag>\n      <FSTag color=\"light\" :showRemove=\"false\">\n        <FSSpan> Light, full, unremovable </FSSpan>\n      </FSTag>\n      <FSTag color=\"dark\" variant=\"standard\">\n        <FSSpan> Dark, standard, removable </FSSpan>\n      </FSTag>\n    </div>\n    <div style=\"width: 100%; border-bottom: 2px dotted lightgrey\" />\n    <FSText> With props </FSText>\n    <div style=\"display: flex; gap: 10px;\">\n      <FSTag color=\"primary\" variant=\"standard\" :showRemove=\"false\" label=\"Primary, standard, unremovable\" />\n      <FSTag color=\"success\" label=\"Success, full, removable\"     />\n      <FSTag color=\"warning\" variant=\"standard\" :showRemove=\"false\" label=\"Warning, standard, unremovable\" />\n      <FSTag color=\"error\" label=\"Error, full, removable\"       />\n      <FSTag color=\"light\" variant=\"standard\" label=\"Light, standard, removable\" />\n      <FSTag color=\"dark\" :showRemove=\"false\" label=\"Dark, standard, unremovable\" />\n    </div>\n  </div>\n</template>",
-          "template": [
-            "<script lang=\"ts\" setup>\nimport FSIcon from '@dative-gpi/foundation-shared-components/components/FSIcon.vue';\nimport FSSpan from '@dative-gpi/foundation-shared-components/components/FSSpan.vue';\nimport FSTag from '@dative-gpi/foundation-shared-components/components/FSTag.vue';\nimport FSText from '@dative-gpi/foundation-shared-components/components/FSText.vue';\n</script>\n\n<template>\n  <div style=\"display: flex; flex-direction: column; gap: 10px;\">\n    <FSText> With slots (default & button) </FSText>\n    <div style=\"display: flex; gap: 10px; flex-wrap: wrap;\">\n      <FSTag color=\"primary\">\n        <FSSpan> Primary, full, removable </FSSpan>\n      </FSTag>\n      <FSTag color=\"success\" variant=\"standard\" :showRemove=\"false\">\n        <FSSpan> Success, standard, unremovable </FSSpan>\n      </FSTag>\n      <FSTag color=\"warning\">\n        <FSSpan> Warning, full, removable </FSSpan>\n        <template #button>\n          <FSIcon style=\"cursor: pointer;\"> mdi-emoticon-cool-outline </FSIcon>\n        </template>\n      </FSTag>\n      <FSTag color=\"error\" variant=\"standard\" :showRemove=\"false\">\n        <FSSpan> Error, standard, unremovable </FSSpan>\n      </FSTag>\n      <FSTag color=\"light\" :showRemove=\"false\">\n        <FSSpan> Light, full, unremovable </FSSpan>\n      </FSTag>\n      <FSTag color=\"dark\" variant=\"standard\">\n        <FSSpan> Dark, standard, removable </FSSpan>\n      </FSTag>\n    </div>\n    <div style=\"width: 100%; border-bottom: 2px dotted lightgrey\" />\n    <FSText> With props </FSText>\n    <div style=\"display: flex; gap: 10px;\">\n      <FSTag color=\"primary\" variant=\"standard\" :showRemove=\"false\" label=\"Primary, standard, unremovable\" />\n      <FSTag color=\"success\" label=\"Success, full, removable\"     />\n      <FSTag color=\"warning\" variant=\"standard\" :showRemove=\"false\" label=\"Warning, standard, unremovable\" />\n      <FSTag color=\"error\" label=\"Error, full, removable\"       />\n      <FSTag color=\"light\" variant=\"standard\" label=\"Light, standard, removable\" />\n      <FSTag color=\"dark\" :showRemove=\"false\" label=\"Dark, standard, unremovable\" />\n    </div>\n  </div>\n</template>"
-          ]
+          "snippet": "<template>\n  <FSCol\n    gap=\"10px\"\n  >\n    <FSText>\n      {{ $tr(\"ui.examples.with-slots-default-button\", \"With slots (default & button)\") }}\n    </FSText>\n    <FSRow\n      gap=\"10px\"\n    >\n      <FSTag\n        :color=\"ColorEnum.Primary\"\n      >\n        <FSSpan>\n          {{ $tr(\"ui.examples.primary-full-removable\", \"Primary, full, removable\") }}\n        </FSSpan>\n      </FSTag>\n      <FSTag\n        :color=\"ColorEnum.Success\"\n        variant=\"standard\"\n        :showRemove=\"false\"\n      >\n        <FSSpan>\n          {{ $tr(\"ui.examples.success-standard-unremovable\", \"Success, standard, unremovable\") }}\n        </FSSpan>\n      </FSTag>\n      <FSTag\n        :color=\"ColorEnum.Warning\"\n      >\n        <FSSpan>\n          {{ $tr(\"ui.examples.warning-full-removable\", \"Warning, full, removable\") }}\n        </FSSpan>\n        <template\n          #button\n        >\n          <FSIcon>\n            mdi-emoticon-cool-outline\n          </FSIcon>\n        </template>\n      </FSTag>\n      <FSTag\n        :color=\"ColorEnum.Error\"\n        variant=\"standard\"\n        :showRemove=\"false\"\n      >\n        <FSSpan>\n          {{ $tr(\"ui.examples.error-standard-unremovable\", \"Error, standard, unremovable\") }}\n        </FSSpan>\n      </FSTag>\n      <FSTag\n        :color=\"ColorEnum.Light\"\n        :showRemove=\"false\"\n      >\n        <FSSpan>\n          {{ $tr(\"ui.examples.light-full-unremovable\", \"Light, full, unremovable\") }}\n        </FSSpan>\n      </FSTag>\n      <FSTag\n        :color=\"ColorEnum.Dark\"\n        variant=\"standard\"\n      >\n        <FSSpan>\n          {{ $tr(\"ui.examples.dark-standard-removable\", \"Dark, standard, removable\") }}\n        </FSSpan>\n      </FSTag>\n    </FSRow>\n    <FSDivider />\n    <FSText>\n      {{ $tr(\"ui.examples.with-props\", \"With props\") }}\n    </FSText>\n    <FSRow\n      gap=\"10px\"\n      :wrap=\"false\"\n    >\n      <FSTag\n        :color=\"ColorEnum.Primary\"\n        variant=\"standard\"\n        :showRemove=\"false\"\n        :label=\"$tr('ui.examples.primary-standard-unremovable', 'Primary, standard, unremovable')\"\n      />\n      <FSTag\n        :color=\"ColorEnum.Success\"\n        :label=\"$tr('ui.examples.success-full-removable', 'Success, full, removable')\"\n      />\n      <FSTag\n        :color=\"ColorEnum.Warning\"\n        variant=\"standard\"\n        :showRemove=\"false\"\n        :label=\"$tr('ui.examples.warning-standard-unremovable', 'Warning, standard, unremovable')\"\n      />\n      <FSTag\n        :color=\"ColorEnum.Error\"\n        :label=\"$tr('ui.examples.error-full-removable', 'Error, full, removable')\"\n      />\n      <FSTag\n        :color=\"ColorEnum.Light\"\n        variant=\"standard\"\n        :label=\"$tr('ui.examples.light-standard-removable', 'Light, standard, removable')\"\n      />\n      <FSTag\n        :color=\"ColorEnum.Dark\"\n        :showRemove=\"false\"\n        :label=\"$tr('ui.examples.dark-standard-unremovable', 'Dark, standard, unremovable')\"\n      />\n    </FSRow>\n  </FSCol>\n</template>\n\n<script lang=\"ts\">\nimport { defineComponent } from \"vue\";\n\nimport { ColorEnum } from \"@dative-gpi/foundation-shared-components/models\";\n\nexport default defineComponent({\n  name: \"TagVariations\",\n  setup() {\n    return {\n      ColorEnum\n    };\n  }\n});\n</script>\n"
         }
       }
     }

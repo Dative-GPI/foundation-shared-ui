@@ -13,7 +13,7 @@
         "shared-components-instantpicker--with-refresh": {
           "id": "shared-components-instantpicker--with-refresh",
           "name": "With Refresh",
-          "warning": "No static snippet: the `setup` function could not be read statically."
+          "snippet": "<template>\n  <FSCol\n    gap=\"20px\"\n  >\n    <FSInstantPicker\n      ref=\"pickerRef\"\n      v-model=\"modelValue\"\n      v-model:start-date=\"startDate\"\n      v-model:end-date=\"endDate\"\n    />\n    <FSButton\n      @click=\"refresh\"\n      :label=\"$tr('ui.examples.refresh', 'Refresh')\"\n    />\n  </FSCol>\n</template>\n\n<script lang=\"ts\">\nimport { defineComponent, ref } from \"vue\";\n\nimport type FSInstantPicker from \"@dative-gpi/foundation-shared-components/components/FSInstantPicker.vue\";\n\nexport default defineComponent({\n  name: \"InstantPickerWithRefresh\",\n  setup() {\n    const startDate = ref(\"now - 3d\");\n    const endDate = ref(\"now\");\n    const modelValue = ref(0);\n    const pickerRef = ref<typeof FSInstantPicker | null>(null);\n\n    const refresh = (): void => {\n      pickerRef.value?.refresh();\n    };\n\n    return {\n      endDate,\n      modelValue,\n      pickerRef,\n      refresh,\n      startDate\n    };\n  }\n});\n</script>\n"
         },
         "shared-components-instantpicker--stops-playing-when-unmounted": {
           "id": "shared-components-instantpicker--stops-playing-when-unmounted",
