@@ -1,0 +1,49 @@
+import{aa as C,ag as W,ah as i,aj as t,an as s,b as d,ao as p,ap as m,am as I}from"./iframe-D8phHAxG.js";import{F as b}from"./FSCard-D6zrEzCn.js";import{F as T}from"./FSCol-BbYZQNrG.js";import{F as w}from"./FSIcon-CZJwt2jm.js";import{F}from"./FSText-BQXKAHto.js";import"./preload-helper-Dp1pzeXC.js";import"./FSRow-DNEYkt72.js";import"./css-6AmbDtvG.js";import"./useBreakpoints-8x5inhSQ.js";import"./FSRouterLink-BSVYE6Pe.js";import"./useColors-DVdtQ7FF.js";import"./VProgressCircular-BFtFwPSB.js";import"./color-B7y0ijVh.js";import"./intersectionObserver-BzXSzSP9.js";import"./size-uXDBcgdp.js";import"./VIcon-CVN2DWbN.js";import"./useSlots-BbVg3zx4.js";const y=C({name:"FSWidgetTemplateCardUI",components:{FSCard:b,FSCol:T,FSIcon:w,FSText:F},props:{icon:{type:String,required:!1,default:"mdi-chart-bar"},label:{type:String,required:!0}},setup(e){return{props:e}}});function U(e,_,N,$,k,D){return s(),i(b,{height:"100px",width:"100%"},{default:t(()=>[d(T,{align:"center-center"},{default:t(()=>[e.icon?(s(),i(w,{key:0,size:"32px"},{default:t(()=>[p(m(e.props.icon),1)]),_:1})):I("",!0),d(F,{font:"text-overline"},{default:t(()=>[p(m(e.props.label),1)]),_:1})]),_:1})]),_:1})}const o=W(y,[["render",U]]),X={title:"Shared/Components/WidgetTemplateCard",component:o,tags:["autodocs"],argTypes:{icon:{control:"text",description:"The icon to display in the widget card"},label:{control:"text",description:"The text label to display in the widget card"}},args:{icon:"mdi-chart-bar",label:"Widget Template"}},r={args:{icon:"mdi-chart-bar",label:"Statistics"},render:e=>({components:{FSWidgetTemplateCardUI:o},setup(){return{args:e}},template:`<div style="width: 300px; height: 200px">
+      <FSWidgetTemplateCardUI v-bind="args" />
+    </div>`})},a={args:{icon:void 0,label:"No Icon Widget"},render:e=>({components:{FSWidgetTemplateCardUI:o},setup(){return{args:e}},template:`<div style="width: 300px; height: 200px">
+      <FSWidgetTemplateCardUI v-bind="args" />
+    </div>`})},n={args:{icon:"mdi-information",label:"This is a widget with a very long description text to show how it handles overflow"},render:e=>({components:{FSWidgetTemplateCardUI:o},setup(){return{args:e}},template:`<div style="width: 300px; height: 200px">
+      <FSWidgetTemplateCardUI v-bind="args" />
+    </div>`})},Y=["Default","WithoutIcon","LongText"];var c,l,g;r.parameters={...r.parameters,docs:{...(c=r.parameters)==null?void 0:c.docs,source:{originalSource:`{
+  args: {
+    icon: 'mdi-chart-bar',
+    label: 'Statistics',
+  },
+  render: (args) => ({
+    components: { FSWidgetTemplateCardUI },
+    setup() {
+      return { args };
+    },
+    template: \`<div style="width: 300px; height: 200px">
+      <FSWidgetTemplateCardUI v-bind="args" />
+    </div>\`,
+  })
+}`,...(g=(l=r.parameters)==null?void 0:l.docs)==null?void 0:g.source}}};var h,u,x;a.parameters={...a.parameters,docs:{...(h=a.parameters)==null?void 0:h.docs,source:{originalSource:`{
+  args: {
+    icon: undefined,
+    label: 'No Icon Widget',
+  },
+  render: (args) => ({
+    components: { FSWidgetTemplateCardUI },
+    setup() {
+      return { args };
+    },
+    template: \`<div style="width: 300px; height: 200px">
+      <FSWidgetTemplateCardUI v-bind="args" />
+    </div>\`,
+  })
+}`,...(x=(u=a.parameters)==null?void 0:u.docs)==null?void 0:x.source}}};var f,v,S;n.parameters={...n.parameters,docs:{...(f=n.parameters)==null?void 0:f.docs,source:{originalSource:`{
+  args: {
+    icon: 'mdi-information',
+    label: 'This is a widget with a very long description text to show how it handles overflow',
+  },
+  render: (args) => ({
+    components: { FSWidgetTemplateCardUI },
+    setup() {
+      return { args };
+    },
+    template: \`<div style="width: 300px; height: 200px">
+      <FSWidgetTemplateCardUI v-bind="args" />
+    </div>\`,
+  })
+}`,...(S=(v=n.parameters)==null?void 0:v.docs)==null?void 0:S.source}}};export{r as Default,n as LongText,a as WithoutIcon,Y as __namedExportsOrder,X as default};

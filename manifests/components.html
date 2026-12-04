@@ -620,7 +620,7 @@
 <header>
   <div class="wrap">
     <h1>Manifest Debugger</h1>
-    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">5/206 API errors</a><a class="filter-pill info" data-k="infos" href="#filter-infos">206/206 infos</a><a class="filter-pill" data-k="no-api" href="#filter-no-api">3/206 without API description</a><span class="filter-pill ok" aria-disabled="true">390 stories ok</span><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">300/390 incomplete snippets</a><a class="filter-pill ok" data-k="docs" href="#filter-docs">1 doc ok</a></div>
+    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">5/206 API errors</a><a class="filter-pill info" data-k="infos" href="#filter-infos">206/206 infos</a><a class="filter-pill" data-k="no-api" href="#filter-no-api">3/206 without API description</a><span class="filter-pill ok" aria-disabled="true">390 stories ok</span><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">297/390 incomplete snippets</a><a class="filter-pill ok" data-k="docs" href="#filter-docs">1 doc ok</a></div>
   </div>
 </header>
 <main>
@@ -10154,7 +10154,7 @@ export type FSBreadcrumbsProps = {
       <div class="badges">
         <label for="c-57-shared-components-button-props" class="badge ok as-toggle">API description</label>
         <label for="c-57-shared-components-button-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-57-shared-components-button-stories" class="badge ok as-toggle">11 stories · 4 incomplete</label>
+        <label for="c-57-shared-components-button-stories" class="badge ok as-toggle">11 stories · 1 incomplete</label>
         
         
       </div>
@@ -10297,97 +10297,143 @@ import FSButton from &#39;@dative-gpi/foundation-shared-components/components/FS
               </div>
               
               
-              <pre><code>&lt;script lang=&quot;ts&quot; setup&gt;
-import FSButton from &#39;@dative-gpi/foundation-shared-components/components/FSButton.vue&#39;;
-import FSIcon from &#39;@dative-gpi/foundation-shared-components/components/FSIcon.vue&#39;;
-import FSSpan from &#39;@dative-gpi/foundation-shared-components/components/FSSpan.vue&#39;;
-&lt;/script&gt;
-
-&lt;template&gt;
-  &lt;div style=&quot;display: flex; flex-direction: column; gap: 10px;&quot;&gt;
-    &lt;div style=&quot;display: flex; gap: 10px;&quot;&gt;
-      &lt;FSButton color=&quot;primary&quot;&gt;
-        &lt;template #prepend&gt;
-          &lt;FSIcon size=&quot;l&quot;&gt; mdi-plus-circle-outline &lt;/FSIcon&gt;
-        &lt;/template&gt;
-        &lt;FSSpan&gt; Create &lt;/FSSpan&gt;
-      &lt;/FSButton&gt;
-      &lt;FSButton color=&quot;warning&quot;&gt;
-        &lt;FSSpan&gt; Enable &lt;/FSSpan&gt;
-      &lt;/FSButton&gt;
-      &lt;FSButton color=&quot;error&quot;&gt;
-        &lt;FSSpan&gt; Remove &lt;/FSSpan&gt;
-        &lt;template #append&gt;
-          &lt;FSIcon size=&quot;l&quot;&gt; mdi-minus-circle-outline &lt;/FSIcon&gt;
-        &lt;/template&gt;
-      &lt;/FSButton&gt;
-      &lt;FSButton color=&quot;success&quot;&gt;
-        &lt;template #prepend&gt;
-          &lt;FSIcon size=&quot;l&quot;&gt; mdi-pencil &lt;/FSIcon&gt;
-        &lt;/template&gt;
-      &lt;/FSButton&gt;
-      &lt;FSButton :disabled=&quot;true&quot;&gt;
-        &lt;FSSpan&gt; Disabled &lt;/FSSpan&gt;
-      &lt;/FSButton&gt;
-    &lt;/div&gt;
-    &lt;div style=&quot;display: flex; gap: 10px;&quot;&gt;
+              <pre><code>&lt;template&gt;
+  &lt;FSCol&gt;
+    &lt;FSRow&gt;
       &lt;FSButton
-        color=&quot;primary&quot;
-        variant=&quot;full&quot;
+        :color=&quot;ColorEnum.Primary&quot;
+      &gt;
+        &lt;template
+          #prepend
+        &gt;
+          &lt;FSIcon
+            size=&quot;l&quot;
+          &gt;
+            mdi-plus-circle-outline
+          &lt;/FSIcon&gt;
+        &lt;/template&gt;
+        &lt;FSSpan&gt;
+          {{ $tr(&quot;ui.common.create&quot;, &quot;Create&quot;) }}
+        &lt;/FSSpan&gt;
+      &lt;/FSButton&gt;
+      &lt;FSButton
+        :color=&quot;ColorEnum.Warning&quot;
+      &gt;
+        &lt;FSSpan&gt;
+          {{ $tr(&quot;ui.common.enable&quot;, &quot;Enable&quot;) }}
+        &lt;/FSSpan&gt;
+      &lt;/FSButton&gt;
+      &lt;FSButton
+        :color=&quot;ColorEnum.Error&quot;
+      &gt;
+        &lt;FSSpan&gt;
+          {{ $tr(&quot;ui.common.remove&quot;, &quot;Remove&quot;) }}
+        &lt;/FSSpan&gt;
+        &lt;template
+          #append
+        &gt;
+          &lt;FSIcon
+            size=&quot;l&quot;
+          &gt;
+            mdi-minus-circle-outline
+          &lt;/FSIcon&gt;
+        &lt;/template&gt;
+      &lt;/FSButton&gt;
+      &lt;FSButton
+        :color=&quot;ColorEnum.Success&quot;
+      &gt;
+        &lt;template
+          #prepend
+        &gt;
+          &lt;FSIcon
+            size=&quot;l&quot;
+          &gt;
+            mdi-pencil
+          &lt;/FSIcon&gt;
+        &lt;/template&gt;
+      &lt;/FSButton&gt;
+      &lt;FSButton
+        :disabled=&quot;true&quot;
+      &gt;
+        &lt;FSSpan&gt;
+          {{ $tr(&quot;ui.common.disabled&quot;, &quot;Disabled&quot;) }}
+        &lt;/FSSpan&gt;
+      &lt;/FSButton&gt;
+    &lt;/FSRow&gt;
+    &lt;FSRow&gt;
+      &lt;FSButton
         prependIcon=&quot;mdi-plus-circle-outline&quot;
-        label=&quot;Create&quot;
+        variant=&quot;full&quot;
+        :label=&quot;$tr(&#39;ui.common.create&#39;, &#39;Create&#39;)&quot;
+        :color=&quot;ColorEnum.Primary&quot;
       /&gt;
       &lt;FSButton
-        color=&quot;warning&quot;
         variant=&quot;full&quot;
-        label=&quot;Enable&quot;
+        :label=&quot;$tr(&#39;ui.common.enable&#39;, &#39;Enable&#39;)&quot;
+        :color=&quot;ColorEnum.Warning&quot;
       /&gt;
       &lt;FSButton
-        color=&quot;error&quot;
-        variant=&quot;full&quot;
         appendIcon=&quot;mdi-minus-circle-outline&quot;
-        label=&quot;Remove&quot;
+        variant=&quot;full&quot;
+        :label=&quot;$tr(&#39;ui.common.remove&#39;, &#39;Remove&#39;)&quot;
+        :color=&quot;ColorEnum.Error&quot;
       /&gt;
       &lt;FSButton
-        color=&quot;success&quot;
-        variant=&quot;full&quot;
         prependIcon=&quot;mdi-pencil&quot;
+        variant=&quot;full&quot;
+        :color=&quot;ColorEnum.Success&quot;
       /&gt;
       &lt;FSButton
         variant=&quot;full&quot;
-        label=&quot;Disabled&quot;
+        :label=&quot;$tr(&#39;ui.common.disabled&#39;, &#39;Disabled&#39;)&quot;
         :disabled=&quot;true&quot;
       /&gt;
-    &lt;/div&gt;
-    &lt;div style=&quot;display: flex; gap: 10px;&quot;&gt;
+    &lt;/FSRow&gt;
+    &lt;FSRow&gt;
       &lt;FSButton
-        color=&quot;primary&quot;
-        variant=&quot;icon&quot;
         icon=&quot;mdi-plus-circle-outline&quot;
+        variant=&quot;icon&quot;
+        :color=&quot;ColorEnum.Primary&quot;
       /&gt;
       &lt;FSButton
-        color=&quot;warning&quot;
-        variant=&quot;icon&quot;
         icon=&quot;mdi-eye-off-outline&quot;
+        variant=&quot;icon&quot;
+        :color=&quot;ColorEnum.Warning&quot;
       /&gt;
       &lt;FSButton
-        color=&quot;error&quot;
-        variant=&quot;icon&quot;
         icon=&quot;mdi-minus-circle-outline&quot;
+        variant=&quot;icon&quot;
+        :color=&quot;ColorEnum.Error&quot;
       /&gt;
       &lt;FSButton
-        color=&quot;success&quot;
-        variant=&quot;icon&quot;
         icon=&quot;mdi-pencil&quot;
+        variant=&quot;icon&quot;
+        :color=&quot;ColorEnum.Success&quot;
       /&gt;
       &lt;FSButton
-        variant=&quot;icon&quot;
         icon=&quot;mdi-cancel&quot;
+        variant=&quot;icon&quot;
         :disabled=&quot;true&quot;
       /&gt;
-    &lt;/div&gt;
-  &lt;/div&gt;
-&lt;/template&gt;</code></pre>
+    &lt;/FSRow&gt;
+  &lt;/FSCol&gt;
+&lt;/template&gt;
+
+&lt;script lang=&quot;ts&quot;&gt;
+import { defineComponent } from &quot;vue&quot;;
+
+import { ColorEnum } from &quot;@dative-gpi/foundation-shared-components/models&quot;;
+
+export default defineComponent({
+  name: &quot;ButtonVariations&quot;,
+  setup() {
+    return {
+      ColorEnum
+    };
+  }
+});
+&lt;/script&gt;
+</code></pre>
               
             </div>
             <div class="note ok">
@@ -10397,30 +10443,47 @@ import FSSpan from &#39;@dative-gpi/foundation-shared-components/components/FSSp
               </div>
               
               
-              <pre><code>&lt;script lang=&quot;ts&quot; setup&gt;
-import FSButton from &#39;@dative-gpi/foundation-shared-components/components/FSButton.vue&#39;;
-&lt;/script&gt;
+              <pre><code>&lt;template&gt;
+  &lt;FSCol&gt;
+    &lt;FSRow&gt;
+      &lt;FSButton
+        v-for=&quot;color in colors&quot;
+        icon=&quot;mdi-pencil&quot;
+        :key=&quot;color&quot;
+        :label=&quot;color&quot;
+        :color=&quot;color&quot;
+      /&gt;
+    &lt;/FSRow&gt;
+    &lt;FSRow&gt;
+      &lt;FSButton
+        v-for=&quot;color in colors&quot;
+        icon=&quot;mdi-pencil&quot;
+        variant=&quot;full&quot;
+        :key=&quot;color&quot;
+        :label=&quot;color&quot;
+        :color=&quot;color&quot;
+      /&gt;
+    &lt;/FSRow&gt;
+  &lt;/FSCol&gt;
+&lt;/template&gt;
 
-&lt;template&gt;
-  &lt;div style=&quot;display: flex; flex-direction: column; gap: 10px;&quot;&gt;
-    &lt;div style=&quot;display: flex; gap: 10px;&quot;&gt;
-      &lt;FSButton color=&quot;light&quot; label=&quot;Light&quot; icon=&quot;mdi-pencil&quot; /&gt;
-      &lt;FSButton color=&quot;dark&quot; label=&quot;Dark&quot; icon=&quot;mdi-pencil&quot; /&gt;
-      &lt;FSButton color=&quot;primary&quot; label=&quot;Primary&quot; icon=&quot;mdi-pencil&quot; /&gt;
-      &lt;FSButton color=&quot;warning&quot; label=&quot;Warning&quot; icon=&quot;mdi-pencil&quot; /&gt;
-      &lt;FSButton color=&quot;error&quot; label=&quot;Error&quot; icon=&quot;mdi-pencil&quot; /&gt;
-      &lt;FSButton color=&quot;success&quot; label=&quot;Success&quot; icon=&quot;mdi-pencil&quot; /&gt;
-    &lt;/div&gt;
-    &lt;div style=&quot;display: flex; gap: 10px;&quot;&gt;
-      &lt;FSButton variant=&quot;full&quot; color=&quot;light&quot; label=&quot;Light&quot; icon=&quot;mdi-pencil&quot; /&gt;
-      &lt;FSButton variant=&quot;full&quot; color=&quot;dark&quot; label=&quot;Dark&quot; icon=&quot;mdi-pencil&quot; /&gt;
-      &lt;FSButton variant=&quot;full&quot; color=&quot;primary&quot; label=&quot;Primary&quot; icon=&quot;mdi-pencil&quot; /&gt;
-      &lt;FSButton variant=&quot;full&quot; color=&quot;warning&quot; label=&quot;Warning&quot; icon=&quot;mdi-pencil&quot; /&gt;
-      &lt;FSButton variant=&quot;full&quot; color=&quot;error&quot; label=&quot;Error&quot; icon=&quot;mdi-pencil&quot; /&gt;
-      &lt;FSButton variant=&quot;full&quot; color=&quot;success&quot; label=&quot;Success&quot; icon=&quot;mdi-pencil&quot; /&gt;
-    &lt;/div&gt;
-  &lt;/div&gt;
-&lt;/template&gt;</code></pre>
+&lt;script lang=&quot;ts&quot;&gt;
+import { defineComponent } from &quot;vue&quot;;
+
+import { ColorEnum } from &quot;@dative-gpi/foundation-shared-components/models&quot;;
+
+export default defineComponent({
+  name: &quot;ButtonColors&quot;,
+  setup() {
+    const colors = [ColorEnum.Light, ColorEnum.Dark, ColorEnum.Primary, ColorEnum.Warning, ColorEnum.Error, ColorEnum.Success];
+
+    return {
+      colors
+    };
+  }
+});
+&lt;/script&gt;
+</code></pre>
               
             </div>
             <div class="note ok">
@@ -10430,27 +10493,51 @@ import FSButton from &#39;@dative-gpi/foundation-shared-components/components/FS
               </div>
               
               
-              <pre><code>&lt;script lang=&quot;ts&quot; setup&gt;
-import FSCard from &#39;@dative-gpi/foundation-shared-components/components/FSCard.vue&#39;;
-import FSIcon from &#39;@dative-gpi/foundation-shared-components/components/FSIcon.vue&#39;;
-import FSRow from &#39;@dative-gpi/foundation-shared-components/components/FSRow.vue&#39;;
-import FSText from &#39;@dative-gpi/foundation-shared-components/components/FSText.vue&#39;;
-&lt;/script&gt;
-
-&lt;template&gt;
-  &lt;FSCard&gt;
-    &lt;template #default=&quot;{ contentVariant }&quot;&gt;
-      &lt;FSRow align=&quot;center-center&quot;&gt;
-        &lt;FSIcon color=&quot;success&quot; :variant=&quot;contentVariant&quot;&gt;
+              <pre><code>&lt;template&gt;
+  &lt;FSCard
+    padding=&quot;12px&quot;
+    :variant=&quot;CardVariants.Standard&quot;
+    :color=&quot;ColorEnum.Primary&quot;
+  &gt;
+    &lt;template
+      #default=&quot;{ contentVariant }&quot;
+    &gt;
+      &lt;FSRow
+        align=&quot;center-center&quot;
+      &gt;
+        &lt;FSIcon
+          :color=&quot;ColorEnum.Success&quot;
+          :variant=&quot;contentVariant&quot;
+        &gt;
           mdi-plus-circle-outline
         &lt;/FSIcon&gt;
-        &lt;FSText color=&quot;warning&quot; :variant=&quot;contentVariant&quot;&gt;
-          Create
+        &lt;FSText
+          :color=&quot;ColorEnum.Warning&quot;
+          :variant=&quot;contentVariant&quot;
+        &gt;
+          {{ $tr(&quot;ui.common.create&quot;, &quot;Create&quot;) }}
         &lt;/FSText&gt;
       &lt;/FSRow&gt;
     &lt;/template&gt;
   &lt;/FSCard&gt;
-&lt;/template&gt;</code></pre>
+&lt;/template&gt;
+
+&lt;script lang=&quot;ts&quot;&gt;
+import { defineComponent } from &quot;vue&quot;;
+
+import { CardVariants, ColorEnum } from &quot;@dative-gpi/foundation-shared-components/models&quot;;
+
+export default defineComponent({
+  name: &quot;ButtonContentVariant&quot;,
+  setup() {
+    return {
+      CardVariants,
+      ColorEnum
+    };
+  }
+});
+&lt;/script&gt;
+</code></pre>
               
             </div>
             <div class="note ok">
@@ -10460,154 +10547,163 @@ import FSText from &#39;@dative-gpi/foundation-shared-components/components/FSTe
               </div>
               
               
-              <pre><code>&lt;script lang=&quot;ts&quot; setup&gt;
-import FSButtonAdd from &#39;@dative-gpi/foundation-shared-components/components/buttons/FSButtonAdd.vue&#39;;
-import FSButtonAddIcon from &#39;@dative-gpi/foundation-shared-components/components/buttons/FSButtonAddIcon.vue&#39;;
-import FSButtonAddLabel from &#39;@dative-gpi/foundation-shared-components/components/buttons/FSButtonAddLabel.vue&#39;;
-import FSButtonAddMini from &#39;@dative-gpi/foundation-shared-components/components/buttons/FSButtonAddMini.vue&#39;;
-import FSButtonCancel from &#39;@dative-gpi/foundation-shared-components/components/buttons/FSButtonCancel.vue&#39;;
-import FSButtonCancelIcon from &#39;@dative-gpi/foundation-shared-components/components/buttons/FSButtonCancelIcon.vue&#39;;
-import FSButtonCancelLabel from &#39;@dative-gpi/foundation-shared-components/components/buttons/FSButtonCancelLabel.vue&#39;;
-import FSButtonCancelMini from &#39;@dative-gpi/foundation-shared-components/components/buttons/FSButtonCancelMini.vue&#39;;
-import FSButtonDuplicate from &#39;@dative-gpi/foundation-shared-components/components/buttons/FSButtonDuplicate.vue&#39;;
-import FSButtonDuplicateIcon from &#39;@dative-gpi/foundation-shared-components/components/buttons/FSButtonDuplicateIcon.vue&#39;;
-import FSButtonDuplicateLabel from &#39;@dative-gpi/foundation-shared-components/components/buttons/FSButtonDuplicateLabel.vue&#39;;
-import FSButtonDuplicateMini from &#39;@dative-gpi/foundation-shared-components/components/buttons/FSButtonDuplicateMini.vue&#39;;
-import FSButtonEdit from &#39;@dative-gpi/foundation-shared-components/components/buttons/FSButtonEdit.vue&#39;;
-import FSButtonEditIcon from &#39;@dative-gpi/foundation-shared-components/components/buttons/FSButtonEditIcon.vue&#39;;
-import FSButtonEditLabel from &#39;@dative-gpi/foundation-shared-components/components/buttons/FSButtonEditLabel.vue&#39;;
-import FSButtonEditMini from &#39;@dative-gpi/foundation-shared-components/components/buttons/FSButtonEditMini.vue&#39;;
-import FSButtonNext from &#39;@dative-gpi/foundation-shared-components/components/buttons/FSButtonNext.vue&#39;;
-import FSButtonNextIcon from &#39;@dative-gpi/foundation-shared-components/components/buttons/FSButtonNextIcon.vue&#39;;
-import FSButtonNextLabel from &#39;@dative-gpi/foundation-shared-components/components/buttons/FSButtonNextLabel.vue&#39;;
-import FSButtonNextMini from &#39;@dative-gpi/foundation-shared-components/components/buttons/FSButtonNextMini.vue&#39;;
-import FSButtonPrevious from &#39;@dative-gpi/foundation-shared-components/components/buttons/FSButtonPrevious.vue&#39;;
-import FSButtonPreviousIcon from &#39;@dative-gpi/foundation-shared-components/components/buttons/FSButtonPreviousIcon.vue&#39;;
-import FSButtonPreviousLabel from &#39;@dative-gpi/foundation-shared-components/components/buttons/FSButtonPreviousLabel.vue&#39;;
-import FSButtonPreviousMini from &#39;@dative-gpi/foundation-shared-components/components/buttons/FSButtonPreviousMini.vue&#39;;
-import FSButtonRedo from &#39;@dative-gpi/foundation-shared-components/components/buttons/FSButtonRedo.vue&#39;;
-import FSButtonRedoIcon from &#39;@dative-gpi/foundation-shared-components/components/buttons/FSButtonRedoIcon.vue&#39;;
-import FSButtonRedoLabel from &#39;@dative-gpi/foundation-shared-components/components/buttons/FSButtonRedoLabel.vue&#39;;
-import FSButtonRedoMini from &#39;@dative-gpi/foundation-shared-components/components/buttons/FSButtonRedoMini.vue&#39;;
-import FSButtonRemove from &#39;@dative-gpi/foundation-shared-components/components/buttons/FSButtonRemove.vue&#39;;
-import FSButtonRemoveIcon from &#39;@dative-gpi/foundation-shared-components/components/buttons/FSButtonRemoveIcon.vue&#39;;
-import FSButtonRemoveLabel from &#39;@dative-gpi/foundation-shared-components/components/buttons/FSButtonRemoveLabel.vue&#39;;
-import FSButtonRemoveMini from &#39;@dative-gpi/foundation-shared-components/components/buttons/FSButtonRemoveMini.vue&#39;;
-import FSButtonSave from &#39;@dative-gpi/foundation-shared-components/components/buttons/FSButtonSave.vue&#39;;
-import FSButtonSaveIcon from &#39;@dative-gpi/foundation-shared-components/components/buttons/FSButtonSaveIcon.vue&#39;;
-import FSButtonSaveLabel from &#39;@dative-gpi/foundation-shared-components/components/buttons/FSButtonSaveLabel.vue&#39;;
-import FSButtonSaveMini from &#39;@dative-gpi/foundation-shared-components/components/buttons/FSButtonSaveMini.vue&#39;;
-import FSButtonSearch from &#39;@dative-gpi/foundation-shared-components/components/buttons/FSButtonSearch.vue&#39;;
-import FSButtonSearchIcon from &#39;@dative-gpi/foundation-shared-components/components/buttons/FSButtonSearchIcon.vue&#39;;
-import FSButtonSearchLabel from &#39;@dative-gpi/foundation-shared-components/components/buttons/FSButtonSearchLabel.vue&#39;;
-import FSButtonSearchMini from &#39;@dative-gpi/foundation-shared-components/components/buttons/FSButtonSearchMini.vue&#39;;
-import FSButtonUndo from &#39;@dative-gpi/foundation-shared-components/components/buttons/FSButtonUndo.vue&#39;;
-import FSButtonUndoIcon from &#39;@dative-gpi/foundation-shared-components/components/buttons/FSButtonUndoIcon.vue&#39;;
-import FSButtonUndoLabel from &#39;@dative-gpi/foundation-shared-components/components/buttons/FSButtonUndoLabel.vue&#39;;
-import FSButtonUndoMini from &#39;@dative-gpi/foundation-shared-components/components/buttons/FSButtonUndoMini.vue&#39;;
-import FSButtonUpdate from &#39;@dative-gpi/foundation-shared-components/components/buttons/FSButtonUpdate.vue&#39;;
-import FSButtonUpdateIcon from &#39;@dative-gpi/foundation-shared-components/components/buttons/FSButtonUpdateIcon.vue&#39;;
-import FSButtonUpdateLabel from &#39;@dative-gpi/foundation-shared-components/components/buttons/FSButtonUpdateLabel.vue&#39;;
-import FSButtonUpdateMini from &#39;@dative-gpi/foundation-shared-components/components/buttons/FSButtonUpdateMini.vue&#39;;
-import FSButtonValidate from &#39;@dative-gpi/foundation-shared-components/components/buttons/FSButtonValidate.vue&#39;;
-import FSButtonValidateIcon from &#39;@dative-gpi/foundation-shared-components/components/buttons/FSButtonValidateIcon.vue&#39;;
-import FSButtonValidateLabel from &#39;@dative-gpi/foundation-shared-components/components/buttons/FSButtonValidateLabel.vue&#39;;
-import FSButtonValidateMini from &#39;@dative-gpi/foundation-shared-components/components/buttons/FSButtonValidateMini.vue&#39;;
-&lt;/script&gt;
-
-&lt;template&gt;
-  &lt;div style=&quot;display: flex; flex-direction: column; gap: 10px;&quot;&gt;
-    &lt;div style=&quot;display: flex; gap: 10px;&quot;&gt;
+              <pre><code>&lt;template&gt;
+  &lt;FSCol&gt;
+    &lt;FSRow&gt;
       &lt;FSButtonAdd /&gt;
       &lt;FSButtonAddLabel /&gt;
       &lt;FSButtonAddMini /&gt;
       &lt;FSButtonAddIcon /&gt;
-    &lt;/div&gt;
-    &lt;div style=&quot;display: flex; gap: 10px;&quot;&gt;
+    &lt;/FSRow&gt;
+    &lt;FSRow&gt;
       &lt;FSButtonCancel /&gt;
       &lt;FSButtonCancelLabel /&gt;
       &lt;FSButtonCancelMini /&gt;
       &lt;FSButtonCancelIcon /&gt;
-    &lt;/div&gt;
-    &lt;div style=&quot;display: flex; gap: 10px;&quot;&gt;
+    &lt;/FSRow&gt;
+    &lt;FSRow&gt;
       &lt;FSButtonDuplicate /&gt;
       &lt;FSButtonDuplicateLabel /&gt;
       &lt;FSButtonDuplicateMini /&gt;
       &lt;FSButtonDuplicateIcon /&gt;
-    &lt;/div&gt;
-    &lt;div style=&quot;display: flex; gap: 10px;&quot;&gt;
+    &lt;/FSRow&gt;
+    &lt;FSRow&gt;
       &lt;FSButtonEdit /&gt;
       &lt;FSButtonEditLabel /&gt;
       &lt;FSButtonEditMini /&gt;
       &lt;FSButtonEditIcon /&gt;
-    &lt;/div&gt;
-    &lt;div style=&quot;display: flex; gap: 10px;&quot;&gt;
+    &lt;/FSRow&gt;
+    &lt;FSRow&gt;
       &lt;FSButtonNext /&gt;
       &lt;FSButtonNextLabel /&gt;
       &lt;FSButtonNextMini /&gt;
       &lt;FSButtonNextIcon /&gt;
-    &lt;/div&gt;
-    &lt;div style=&quot;display: flex; gap: 10px;&quot;&gt;
+    &lt;/FSRow&gt;
+    &lt;FSRow&gt;
       &lt;FSButtonPrevious /&gt;
       &lt;FSButtonPreviousLabel /&gt;
       &lt;FSButtonPreviousMini /&gt;
       &lt;FSButtonPreviousIcon /&gt;
-    &lt;/div&gt;
-    &lt;div style=&quot;display: flex; gap: 10px;&quot;&gt;
+    &lt;/FSRow&gt;
+    &lt;FSRow&gt;
       &lt;FSButtonRedo /&gt;
       &lt;FSButtonRedoLabel /&gt;
       &lt;FSButtonRedoMini /&gt;
       &lt;FSButtonRedoIcon /&gt;
-    &lt;/div&gt;
-    &lt;div style=&quot;display: flex; gap: 10px;&quot;&gt;
+    &lt;/FSRow&gt;
+    &lt;FSRow&gt;
       &lt;FSButtonRemove /&gt;
       &lt;FSButtonRemoveLabel /&gt;
       &lt;FSButtonRemoveMini /&gt;
       &lt;FSButtonRemoveIcon /&gt;
-    &lt;/div&gt;
-    &lt;div style=&quot;display: flex; gap: 10px;&quot;&gt;
+    &lt;/FSRow&gt;
+    &lt;FSRow&gt;
       &lt;FSButtonSave /&gt;
       &lt;FSButtonSaveLabel /&gt;
       &lt;FSButtonSaveMini /&gt;
       &lt;FSButtonSaveIcon /&gt;
-    &lt;/div&gt;
-    &lt;div style=&quot;display: flex; gap: 10px;&quot;&gt;
+    &lt;/FSRow&gt;
+    &lt;FSRow&gt;
       &lt;FSButtonSearch /&gt;
       &lt;FSButtonSearchLabel /&gt;
       &lt;FSButtonSearchMini /&gt;
       &lt;FSButtonSearchIcon /&gt;
-    &lt;/div&gt;
-    &lt;div style=&quot;display: flex; gap: 10px;&quot;&gt;
+    &lt;/FSRow&gt;
+    &lt;FSRow&gt;
       &lt;FSButtonUndo /&gt;
       &lt;FSButtonUndoLabel /&gt;
       &lt;FSButtonUndoMini /&gt;
       &lt;FSButtonUndoIcon /&gt;
-    &lt;/div&gt;
-    &lt;div style=&quot;display: flex; gap: 10px;&quot;&gt;
+    &lt;/FSRow&gt;
+    &lt;FSRow&gt;
       &lt;FSButtonUpdate /&gt;
       &lt;FSButtonUpdateLabel /&gt;
       &lt;FSButtonUpdateMini /&gt;
       &lt;FSButtonUpdateIcon /&gt;
-    &lt;/div&gt;
-    &lt;div style=&quot;display: flex; gap: 10px;&quot;&gt;
+    &lt;/FSRow&gt;
+    &lt;FSRow&gt;
       &lt;FSButtonValidate /&gt;
       &lt;FSButtonValidateLabel /&gt;
       &lt;FSButtonValidateMini /&gt;
       &lt;FSButtonValidateIcon /&gt;
-    &lt;/div&gt;
-  &lt;/div&gt;
-&lt;/template&gt;</code></pre>
+    &lt;/FSRow&gt;
+  &lt;/FSCol&gt;
+&lt;/template&gt;
+
+&lt;script lang=&quot;ts&quot;&gt;
+import { defineComponent } from &quot;vue&quot;;
+
+export default defineComponent({
+  name: &quot;ButtonPredefined&quot;
+});
+&lt;/script&gt;
+</code></pre>
               
             </div>
             <div class="note ok">
               <div class="row">
                 <span class="ex-name">File</span>
-                <span class="badge info">incomplete example</span>
+                <span class="badge ok">story ok</span>
               </div>
               
               
+              <pre><code>&lt;template&gt;
+  &lt;FSCol&gt;
+    &lt;FSRow
+      align=&quot;center-left&quot;
+    &gt;
+      &lt;FSButtonFile
+        :readFile=&quot;false&quot;
+        @update:modelValue=&quot;onUpload&quot;
+      /&gt;
+      &lt;FSText&gt;
+        {{ $tr(&quot;ui.button-file.uploaded-file&quot;, &quot;Uploaded file: {0}&quot;, fileName) }}
+      &lt;/FSText&gt;
+    &lt;/FSRow&gt;
+    &lt;FSRow&gt;
+      &lt;FSButtonFileLabel
+        :readFile=&quot;false&quot;
+        @update:modelValue=&quot;onUpload&quot;
+      /&gt;
+      &lt;FSButtonFileMini
+        :readFile=&quot;false&quot;
+        @update:modelValue=&quot;onUpload&quot;
+      /&gt;
+      &lt;FSButtonFileIcon
+        :readFile=&quot;false&quot;
+        @update:modelValue=&quot;onUpload&quot;
+      /&gt;
+    &lt;/FSRow&gt;
+  &lt;/FSCol&gt;
+&lt;/template&gt;
+
+&lt;script lang=&quot;ts&quot;&gt;
+import { computed, defineComponent, ref } from &quot;vue&quot;;
+
+import { useTranslations } from &quot;@dative-gpi/bones-ui/composables&quot;;
+
+export default defineComponent({
+  name: &quot;ButtonFile&quot;,
+  setup() {
+    const { $tr } = useTranslations();
+
+    const file = ref&lt;File | null&gt;(null);
+
+    const fileName = computed((): string =&gt; file.value?.name ?? $tr(&quot;ui.common.none&quot;, &quot;None&quot;));
+
+    const onUpload = (value: File): void =&gt; {
+      file.value = value;
+    };
+
+    return {
+      fileName,
+      onUpload
+    };
+  }
+});
+&lt;/script&gt;
+</code></pre>
               
-              <div class="snippet-warning">No static snippet: the `render` function could not be resolved statically.</div>
             </div>
             <div class="note ok">
               <div class="row">
@@ -10616,57 +10712,158 @@ import FSButtonValidateMini from &#39;@dative-gpi/foundation-shared-components/c
               </div>
               
               
-              <pre><code>&lt;script lang=&quot;ts&quot; setup&gt;
-import FSButton from &#39;@dative-gpi/foundation-shared-components/components/FSButton.vue&#39;;
-&lt;/script&gt;
-
-&lt;template&gt;
-  &lt;div style=&quot;display: flex; flex-direction: column; gap: 10px;&quot;&gt;
+              <pre><code>&lt;template&gt;
+  &lt;FSCol&gt;
     &lt;FSButton
-      label=&quot;Using RouteLocation from vue-router&quot;
+      :label=&quot;$tr(&#39;ui.button-links.route&#39;, &#39;Using a route&#39;)&quot;
       :to=&quot;{ name: &#39;Home&#39;, params: { deviceId: &#39;1&#39; }, query: { search: &#39;Device&#39; } }&quot;
     /&gt;
     &lt;FSButton
       href=&quot;https://www.google.fr&quot;
-      label=&quot;Using Google URL&quot;
+      :label=&quot;$tr(&#39;ui.button-links.url&#39;, &#39;Using an URL&#39;)&quot;
     /&gt;
     &lt;FSButton
       href=&quot;https://www.google.fr&quot;
       icon=&quot;mdi-google&quot;
       variant=&quot;icon&quot;
     /&gt;
-  &lt;/div&gt;
-&lt;/template&gt;</code></pre>
+  &lt;/FSCol&gt;
+&lt;/template&gt;
+
+&lt;script lang=&quot;ts&quot;&gt;
+import { defineComponent } from &quot;vue&quot;;
+
+export default defineComponent({
+  name: &quot;ButtonLinks&quot;
+});
+&lt;/script&gt;
+</code></pre>
               
             </div>
             <div class="note ok">
               <div class="row">
                 <span class="ex-name">Submit</span>
-                <span class="badge info">incomplete example</span>
+                <span class="badge ok">story ok</span>
               </div>
               
               
+              <pre><code>&lt;template&gt;
+  &lt;FSForm
+    variant=&quot;submit&quot;
+    v-model=&quot;valid&quot;
+  &gt;
+    &lt;FSCol&gt;
+      &lt;FSText&gt;
+        {{ $tr(&quot;ui.button-submit-form.validity&quot;, &quot;Form validity: {0}&quot;, validity) }}
+      &lt;/FSText&gt;
+      &lt;FSTextField
+        :hideHeader=&quot;false&quot;
+        :rules=&quot;[TextRules.required()]&quot;
+        v-model=&quot;text&quot;
+      /&gt;
+      &lt;FSCheckbox
+        :label=&quot;$tr(&#39;ui.button-submit-form.check&#39;, &#39;Please check this checkbox&#39;)&quot;
+        :description=&quot;$tr(&#39;ui.button-submit-form.check-description&#39;, &#39;This checkbox is mandatory&#39;)&quot;
+        :rules=&quot;[ToggleRules.required()]&quot;
+        v-model=&quot;checked&quot;
+      /&gt;
+      &lt;FSTagField
+        :label=&quot;$tr(&#39;ui.common.tags&#39;, &#39;Tags&#39;)&quot;
+        v-model=&quot;tags&quot;
+      /&gt;
+      &lt;FSRow&gt;
+        &lt;FSButton
+          type=&quot;submit&quot;
+          :label=&quot;$tr(&#39;ui.button-submit-form.submit&#39;, &#39;Submit form&#39;)&quot;
+        /&gt;
+        &lt;FSButton
+          :label=&quot;$tr(&#39;ui.button-submit-form.clear&#39;, &#39;Clear form&#39;)&quot;
+          @click=&quot;onClear&quot;
+        /&gt;
+      &lt;/FSRow&gt;
+    &lt;/FSCol&gt;
+  &lt;/FSForm&gt;
+&lt;/template&gt;
+
+&lt;script lang=&quot;ts&quot;&gt;
+import { computed, defineComponent, ref } from &quot;vue&quot;;
+
+import { TextRules, ToggleRules } from &quot;@dative-gpi/foundation-shared-components/models&quot;;
+
+export default defineComponent({
+  name: &quot;ButtonSubmitForm&quot;,
+  setup() {
+    const valid = ref(false);
+    const text = ref(&quot;&quot;);
+    const checked = ref(false);
+    const tags = ref&lt;string[]&gt;([]);
+
+    const validity = computed((): string =&gt; valid.value.toString());
+
+    const onClear = (): void =&gt; {
+      text.value = &quot;&quot;;
+      checked.value = false;
+      tags.value = [];
+    };
+
+    return {
+      ToggleRules,
+      TextRules,
+      checked,
+      validity,
+      valid,
+      text,
+      tags,
+      onClear
+    };
+  }
+});
+&lt;/script&gt;
+</code></pre>
               
-              <div class="snippet-warning">No static snippet: `args: {
-  valid: false,
-  text1: &quot;&quot;,
-  text2: &quot;{\&quot;root\&quot;:{\&quot;children\&quot;:[{\&quot;children\&quot;:[{\&quot;detail\&quot;:0,\&quot;format\&quot;:0,\&quot;mode\&quot;:\&quot;normal\&quot;,\&quot;style\&quot;:\&quot;\&quot;,\&quot;text\&quot;:\&quot;Hello there\&quot;,\&quot;type\&quot;:\&quot;text\&quot;,\&quot;version\&quot;:1}],\&quot;direction\&quot;:\&quot;ltr\&quot;,\&quot;format\&quot;:\&quot;\&quot;,\&quot;indent\&quot;:0,\&quot;type\&quot;:\&quot;paragraph\&quot;,\&quot;version\&quot;:1}],\&quot;direction\&quot;:\&quot;ltr\&quot;,\&quot;format\&quot;:\&quot;\&quot;,\&quot;indent\&quot;:0,\&quot;type\&quot;:\&quot;root\&quot;,\&quot;version\&quot;:1}}&quot;,
-  check1: false,
-  tags1: [],
-  textdefault: null,
-  textRules: TextRules,
-  toggleRules: ToggleRules
-}` could not be resolved statically.</div>
             </div>
             <div class="note ok">
               <div class="row">
                 <span class="ex-name">Checkbox</span>
-                <span class="badge info">incomplete example</span>
+                <span class="badge ok">story ok</span>
               </div>
               
               
+              <pre><code>&lt;template&gt;
+  &lt;FSCol&gt;
+    &lt;FSButtonCheckbox
+      :label=&quot;$tr(&#39;ui.button-checkbox.default&#39;, &#39;Checkbox&#39;)&quot;
+      v-model=&quot;checked&quot;
+    /&gt;
+    &lt;FSButtonCheckbox
+      :label=&quot;$tr(&#39;ui.button-checkbox.colored&#39;, &#39;Checkbox colored&#39;)&quot;
+      :color=&quot;ColorEnum.Success&quot;
+      v-model=&quot;coloredChecked&quot;
+    /&gt;
+  &lt;/FSCol&gt;
+&lt;/template&gt;
+
+&lt;script lang=&quot;ts&quot;&gt;
+import { defineComponent, ref } from &quot;vue&quot;;
+
+import { ColorEnum } from &quot;@dative-gpi/foundation-shared-components/models&quot;;
+
+export default defineComponent({
+  name: &quot;ButtonCheckbox&quot;,
+  setup() {
+    const checked = ref(false);
+    const coloredChecked = ref(false);
+
+    return {
+      ColorEnum,
+      coloredChecked,
+      checked
+    };
+  }
+});
+&lt;/script&gt;
+</code></pre>
               
-              <div class="snippet-warning">No static snippet: the `render` function could not be resolved statically.</div>
             </div>
             <div class="note ok">
               <div class="row">
@@ -10675,29 +10872,43 @@ import FSButton from &#39;@dative-gpi/foundation-shared-components/components/FS
               </div>
               
               
-              <pre><code>&lt;script lang=&quot;ts&quot; setup&gt;
-import FSButton from &#39;@dative-gpi/foundation-shared-components/components/FSButton.vue&#39;;
-&lt;/script&gt;
-
-&lt;template&gt;
-  &lt;div style=&quot;display: flex; flex-direction: row; gap: 10px; width: 200px&quot;&gt;
+              <pre><code>&lt;template&gt;
+  &lt;FSCol
+    width=&quot;200px&quot;
+  &gt;
     &lt;FSButton
-      color=&quot;primary&quot;
       variant=&quot;full&quot;
       width=&quot;100%&quot;
-      label=&quot;Custom button Tatatata dlsqkqsdklqslsq jln&quot;
+      :label=&quot;$tr(&#39;ui.button-custom-size.long-label&#39;, &#39;A button with a long label that wraps&#39;)&quot;
+      :color=&quot;ColorEnum.Primary&quot;
     /&gt;
     &lt;FSButton
-      color=&quot;error&quot;
       icon=&quot;mdi-delete&quot;
       direction=&quot;column&quot;
       height=&quot;200px&quot;
       width=&quot;100%&quot;
       variant=&quot;full&quot;
-      label=&quot;Custom button&quot;
+      :label=&quot;$tr(&#39;ui.common.remove&#39;, &#39;Remove&#39;)&quot;
+      :color=&quot;ColorEnum.Error&quot;
     /&gt;
-  &lt;/div&gt;
-&lt;/template&gt;</code></pre>
+  &lt;/FSCol&gt;
+&lt;/template&gt;
+
+&lt;script lang=&quot;ts&quot;&gt;
+import { defineComponent } from &quot;vue&quot;;
+
+import { ColorEnum } from &quot;@dative-gpi/foundation-shared-components/models&quot;;
+
+export default defineComponent({
+  name: &quot;ButtonCustomSize&quot;,
+  setup() {
+    return {
+      ColorEnum
+    };
+  }
+});
+&lt;/script&gt;
+</code></pre>
               
             </div>
             <div class="note ok">
@@ -15677,13 +15888,95 @@ const label = ref(&quot;&quot;);
               </div>
               
               
-              <pre><code>&lt;script lang=&quot;ts&quot; setup&gt;
-import DialogFormRef from &#39;./DialogFormRef.vue&#39;;
-&lt;/script&gt;
+              <pre><code>&lt;template&gt;
+  &lt;FSButton
+      color=&quot;primary&quot;
+      label=&quot;Manual validation dialog&quot;
+      @click=&quot;() =&gt; value = true&quot;
+  /&gt;
+  &lt;FSDialogForm
+    ref=&quot;dialogRef&quot;
+    width=&quot;500px&quot;
+    title=&quot;Manual validation dialog&quot;
+    v-model=&quot;value&quot;
+    @update:isValidForm=&quot;isValidForm = $event&quot;
+  &gt;
+    &lt;template #body&gt;
+      &lt;FSTranslateField
+        label=&quot;Label 5&quot;
+        :required=&quot;true&quot;
+        :rules=&quot;[v =&gt; !!v || &#39;Label is required&#39;]&quot;
+        v-model=&quot;label&quot;
+      /&gt;
+      &lt;FSButton
+        label=&quot;ValidateForm&quot;
+        @click=&quot;validate()&quot;
+      /&gt;
+      &lt;FSButton
+        label=&quot;ResetFormValidation&quot;
+        @click=&quot;resetValidation()&quot;
+      /&gt;
+      &lt;FSText&gt;
+        The current validity of the form is: {{ isValidForm == true }}
+      &lt;/FSText&gt;
+      &lt;FSText&gt;
+        The dialogRef is null : {{ dialogRef == null }}
+      &lt;/FSText&gt;
 
-&lt;template&gt;
-  &lt;DialogFormRef /&gt;
-&lt;/template&gt;</code></pre>
+      &lt;/template&gt;
+  &lt;/FSDialogForm&gt;   
+&lt;/template&gt;
+
+&lt;script lang=&quot;ts&quot;&gt;
+import { defineComponent, ref } from &quot;vue&quot;;
+
+import FSTranslateField from &quot;@dative-gpi/foundation-shared-components/components/fields/FSTranslateField.vue&quot;;
+import FSDialogForm from &quot;@dative-gpi/foundation-shared-components/components/FSDialogForm.vue&quot;;
+import FSButton from &quot;@dative-gpi/foundation-shared-components/components/FSButton.vue&quot;;
+import FSText from &quot;@dative-gpi/foundation-shared-components/components/FSText.vue&quot;;
+
+export default defineComponent({
+  name: &quot;DialogFormRef&quot;,
+  components: {
+    FSDialogForm,
+    FSTranslateField,
+    FSButton,
+    FSText
+  },
+  setup() {
+    const dialogRef = ref&lt;typeof FSDialogForm | null&gt;(null);
+    const isValidForm = ref(null);
+    const value = ref(false);
+    const label = ref(&quot;&quot;);
+
+    const validate = async () =&gt; {
+      if(dialogRef.value){
+        let form = await dialogRef.value.validateForm();
+        if(!form.valid) {
+          return;
+        }
+        // Do something if form has been successfully validated
+        console.log(&quot;validated&quot;);
+      }
+    };
+
+    const resetValidation = () =&gt; {
+      if(dialogRef.value){
+        dialogRef.value.resetFormValidation();
+      }
+    };
+    
+    return {
+      resetValidation,
+      isValidForm,
+      dialogRef,
+      validate,
+      value,
+      label,
+    };
+  }
+});
+&lt;/script&gt;</code></pre>
               
             </div>
             <div class="note ok">
