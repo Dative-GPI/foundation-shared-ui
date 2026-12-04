@@ -38,9 +38,9 @@ export const Variations: Story = {
       ]
     }
   },
-  render: (args, { argTypes }) => ({
+  render: (args) => ({
     components: { FSRadioGroup, FSText },
-    props: Object.keys(argTypes),
+    props: Object.keys(args),
     setup() {
       return { ...args };
     },

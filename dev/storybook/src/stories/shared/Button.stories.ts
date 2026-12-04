@@ -350,9 +350,9 @@ export const File: Story = {
       value4: null
     }
   },
-  render: (args, { argTypes }) => ({
+  render: (args) => ({
     components: { FSButtonFile, FSButtonFileLabel, FSButtonFileMini, FSButtonFileIcon },
-    props: Object.keys(argTypes),
+    props: Object.keys(args),
     setup() {
       return { ...args };
     },
@@ -440,9 +440,9 @@ export const Submit: Story = {
       toggleRules: ToggleRules
     }
   },
-  render: (args, { argTypes }) => ({
+  render: (args) => ({
     components: { FSButton, FSForm, FSTextField, FSRichTextField, FSText, FSCheckbox, FSTagField },
-    props: Object.keys(argTypes),
+    props: Object.keys(args),
     setup() {
       return { ...args };
     },
@@ -502,9 +502,9 @@ export const Checkbox: Story = {
       value2: false
     }
   },
-  render: (args, { argTypes }) => ({
+  render: (args) => ({
     components: { FSButtonCheckbox },
-    props: Object.keys(argTypes),
+    props: Object.keys(args),
     setup() {
       return { ...args };
     },

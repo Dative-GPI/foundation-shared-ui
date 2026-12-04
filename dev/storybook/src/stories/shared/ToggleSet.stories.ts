@@ -50,9 +50,9 @@ export const Variations: Story = {
       value4: "0"
     }
   },
-  render: (args, { argTypes }) => ({
+  render: (args) => ({
     components: { FSToggleSet, FSButton, FSText },
-    props: Object.keys(argTypes),
+    props: Object.keys(args),
     setup() {
       return { ...args };
     },

@@ -29,9 +29,9 @@ export const Variations: Story = {
       tab2: 0
     }
   },
-  render: (args, { argTypes }) => ({
+  render: (args) => ({
     components: { FSTabs, FSTab, FSText, FSWindow, FSCol, FSFadeOut, FSSlideGroup, FSButton, FSIconField },
-    props: Object.keys(argTypes),
+    props: Object.keys(args),
     setup() {
       return { ...args };
     },

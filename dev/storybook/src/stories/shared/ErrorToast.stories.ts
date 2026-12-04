@@ -22,9 +22,9 @@ export const Variations: Story = {
       code3: "errors.alreadyregistereduser"
     }
   },
-  render: (args, { argTypes }) => ({
+  render: (args) => ({
     components: { FSErrorToast, FSRow, FSButton },
-    props: Object.keys(argTypes),
+    props: Object.keys(args),
     setup() {
       return { ...args };
     },

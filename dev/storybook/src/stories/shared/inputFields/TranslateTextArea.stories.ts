@@ -30,9 +30,9 @@ export const Variations: Story = {
       translations3: []
     }
   },
-  render: (args, { argTypes }) => ({
+  render: (args) => ({
     components: { FSTranslateTextArea, FSCol },
-    props: Object.keys(argTypes),
+    props: Object.keys(args),
     setup() {
       return { ...args };
     },
@@ -76,9 +76,9 @@ export const Rules: Story = {
       rules: TextRules
     }
   },
-  render: (args, { argTypes }) => ({
+  render: (args) => ({
     components: { FSForm, FSTranslateTextArea, FSCol, FSRow },
-    props: Object.keys(argTypes),
+    props: Object.keys(args),
     setup() {
       return { ...args };
     },

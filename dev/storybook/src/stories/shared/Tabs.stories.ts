@@ -30,9 +30,9 @@ export const Scrolls: Story = {
       tab3: 0
     }
   },
-  render: (args, { argTypes }) => ({
+  render: (args) => ({
     components: { FSTabs, FSTab, FSText, FSWindow, FSCol, FSRow, FSFadeOut, FSSlideGroup, FSButton },
-    props: Object.keys(argTypes),
+    props: Object.keys(args),
     setup() {
       return args;
     },
@@ -150,9 +150,9 @@ export const Variations: Story = {
       tab7: 0
     }
   },
-  render: (args, { argTypes }) => ({
+  render: (args) => ({
     components: { FSTabs, FSTab, FSText, FSWindow, FSCol, FSRow, FSFadeOut, FSSlideGroup, FSButton },
-    props: Object.keys(argTypes),
+    props: Object.keys(args),
     setup() {
       return args;
     },
@@ -269,9 +269,9 @@ export const Errors: Story = {
       tab1: 0
     }
   },
-  render: (args, { argTypes }) => ({
+  render: (args) => ({
   components: { FSTabs, FSTab, FSText, FSWindow, FSButton },
-  props: Object.keys(argTypes),
+  props: Object.keys(args),
   setup() {
     return args;
   },

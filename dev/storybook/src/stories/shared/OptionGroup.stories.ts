@@ -45,9 +45,9 @@ export const Variations: Story = {
       value5: null
     }
   },
-  render: (args, { argTypes }) => ({
+  render: (args) => ({
     components: { FSOptionGroup, FSOptionItem, FSText },
-    props: Object.keys(argTypes),
+    props: Object.keys(args),
     setup() {
       return { ...args };
     },

@@ -23,9 +23,9 @@ export const Variations: Story = {
       value4: 50
     }
   },
-  render: (args, { argTypes }) => ({
+  render: (args) => ({
     components: { FSSlider, FSCol },
-    props: Object.keys(argTypes),
+    props: Object.keys(args),
     setup() {
       return { ...args };
     },

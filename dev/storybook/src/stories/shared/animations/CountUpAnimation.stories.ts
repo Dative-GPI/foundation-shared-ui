@@ -86,7 +86,7 @@ export const Default: Story = {
     pad: 2,
     startOnVisible: false,
   },
-  render: (args, { argTypes }) => ({
+  render: (args) => ({
     components: { CountUpDemo, FSCol },
     setup() {
       return { args };

@@ -33,9 +33,9 @@ export const Variations: Story = {
       value5: "2"
     }
   },
-  render: (args, { argTypes }) => ({
+  render: (args) => ({
     components: { FSSelectField, FSCol },
-    props: Object.keys(argTypes),
+    props: Object.keys(args),
     setup() {
       return { ...args };
     },
@@ -94,9 +94,9 @@ export const Rules: Story = {
       rules: SelectRules
     }
   },
-  render: (args, { argTypes }) => ({
+  render: (args) => ({
     components: { FSForm, FSSelectField, FSCol, FSRow },
-    props: Object.keys(argTypes),
+    props: Object.keys(args),
     setup() {
       return { ...args };
     },
