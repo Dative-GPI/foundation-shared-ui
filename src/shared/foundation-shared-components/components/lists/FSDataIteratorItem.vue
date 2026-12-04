@@ -65,7 +65,7 @@ import { type FSDataTableColumn } from "@dative-gpi/foundation-shared-components
 import FSRow from "../FSRow.vue";
 import FSCol from "../FSCol.vue";
 import FSText from "../FSText.vue";
-import FSTile from '../tiles/FSTile.vue';
+import FSTile from "../tiles/FSTile.vue";
 
 export default defineComponent({
   name: "FSDataIteratorItem",

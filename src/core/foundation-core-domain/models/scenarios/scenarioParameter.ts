@@ -1,5 +1,5 @@
 
-import { TranslationScenarioParameter, type TranslationScenarioParameterDTO } from './translationScenarioParameter';
+import { TranslationScenarioParameter, type TranslationScenarioParameterDTO } from "./translationScenarioParameter";
 
 export class ScenarioParameter {
   id: string;

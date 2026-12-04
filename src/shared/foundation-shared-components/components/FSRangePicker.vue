@@ -82,20 +82,20 @@
 <script lang="ts">
 import { computed, defineComponent, onUnmounted, ref, watch, type PropType } from "vue";
 
-import { useBreakpoints, useColors } from '@dative-gpi/foundation-shared-components/composables';
+import { useBreakpoints, useColors } from "@dative-gpi/foundation-shared-components/composables";
 import { useDateFormat, useDateExpression } from "@dative-gpi/foundation-shared-services/composables";
 
 import { ColorEnum } from "@dative-gpi/foundation-shared-components/models";
-import { computeTicks, TimePrecision } from '@dative-gpi/foundation-shared-components/utils';
+import { computeTicks, TimePrecision } from "@dative-gpi/foundation-shared-components/utils";
 
-import FSCol from '@dative-gpi/foundation-shared-components/components/FSCol.vue';
-import FSRow from '@dative-gpi/foundation-shared-components/components/FSRow.vue';
-import FSSpan from '@dative-gpi/foundation-shared-components/components/FSSpan.vue';
-import FSText from '@dative-gpi/foundation-shared-components/components/FSText.vue';
-import FSPlayButtons from '@dative-gpi/foundation-shared-components/components/FSPlayButtons.vue';
-import FSRangeSlider from '@dative-gpi/foundation-shared-components/components/FSRangeSlider.vue';
-import FSBaseField from '@dative-gpi/foundation-shared-components/components/fields/FSBaseField.vue';
-import FSTermField from '@dative-gpi/foundation-shared-components/components/fields/FSTermField.vue';
+import FSCol from "@dative-gpi/foundation-shared-components/components/FSCol.vue";
+import FSRow from "@dative-gpi/foundation-shared-components/components/FSRow.vue";
+import FSSpan from "@dative-gpi/foundation-shared-components/components/FSSpan.vue";
+import FSText from "@dative-gpi/foundation-shared-components/components/FSText.vue";
+import FSPlayButtons from "@dative-gpi/foundation-shared-components/components/FSPlayButtons.vue";
+import FSRangeSlider from "@dative-gpi/foundation-shared-components/components/FSRangeSlider.vue";
+import FSBaseField from "@dative-gpi/foundation-shared-components/components/fields/FSBaseField.vue";
+import FSTermField from "@dative-gpi/foundation-shared-components/components/fields/FSTermField.vue";
 
 export default defineComponent({
   name: "FSRangePicker",
@@ -115,9 +115,9 @@ export default defineComponent({
       required: false,
     },
     mode: {
-      type: String as () => 'single' | 'range',
+      type: String as () => "single" | "range",
       required: false,
-      default: 'single'
+      default: "single"
     },
     modelValue: {
       type: Object as () => [number, number],
@@ -172,7 +172,7 @@ export default defineComponent({
       default: null
     }
   },
-  emits: ['update:modelValue', 'update:startDate', 'update:endDate'],
+  emits: ["update:modelValue", "update:startDate", "update:endDate"],
   setup(props, { emit, expose }) {
     const { epochToShortTimeOnlyFormat, epochToShortDateFormat, epochToDayMonthShortOnly, epochToISO, epochToMonthShortTimeFormat } = useDateFormat();
     const { convert : convertTermToEpoch } = useDateExpression();
@@ -217,17 +217,17 @@ export default defineComponent({
 
     const onClickBackward = () => {
       const modelValueDuration = props.modelValue[1] - props.modelValue[0];
-      emit('update:modelValue', [startTimestamp.value, startTimestamp.value + modelValueDuration]);
+      emit("update:modelValue", [startTimestamp.value, startTimestamp.value + modelValueDuration]);
     };
 
     const onClickForward = () => {
       const modelValueDuration = props.modelValue[1] - props.modelValue[0];
-      emit('update:modelValue', [endTimestamp.value - modelValueDuration, endTimestamp.value]);
+      emit("update:modelValue", [endTimestamp.value - modelValueDuration, endTimestamp.value]);
     };
 
     watch([() => props.startDate, () => props.endDate, () => props.modelValue], () => {
       if((props.modelValue[0] < startTimestamp.value || props.modelValue[1] > endTimestamp.value)) {
-        emit('update:modelValue', [startTimestamp.value, endTimestamp.value]);
+        emit("update:modelValue", [startTimestamp.value, endTimestamp.value]);
       }
     }, { immediate: true });
 
@@ -243,7 +243,7 @@ export default defineComponent({
 
       playingInterval.value = setInterval(() => {
         if(props.modelValue[0] + props.stepTime <= endTimestamp.value && props.modelValue[1] + props.stepTime <= endTimestamp.value) {
-          emit('update:modelValue', [props.modelValue[0] + props.stepTime, props.modelValue[1] + props.stepTime]);
+          emit("update:modelValue", [props.modelValue[0] + props.stepTime, props.modelValue[1] + props.stepTime]);
         } else {
           playing.value = false;
         }

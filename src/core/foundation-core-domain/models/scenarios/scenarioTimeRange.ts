@@ -6,7 +6,7 @@ export class ScenarioTimeRange extends TimeRange {
   
   constructor(params: ScenarioTimeRangeDTO) {
     super(params);
-    this.timeZoneId = params.timeZoneId ?? '';
+    this.timeZoneId = params.timeZoneId ?? "";
   }
 }
 

@@ -3,13 +3,13 @@
 </template>
 
 <script lang="ts">
-import { inject, provide, ref, type Ref, onUnmounted } from 'vue';
+import { inject, provide, ref, type Ref, onUnmounted } from "vue";
 
-import { type Map, FeatureGroup } from 'leaflet';
-import { MAP } from './keys';
+import { type Map, FeatureGroup } from "leaflet";
+import { MAP } from "./keys";
 
 export default {
-  name: 'FSMapFeatureGroup',
+  name: "FSMapFeatureGroup",
   props: {
     expectedLayers: {
       type: Number,
@@ -23,16 +23,16 @@ export default {
     let added = false;
     
     if(!map) {
-      throw new Error('FSMapFeatureGroup must be used inside a FSMap component');
+      throw new Error("FSMapFeatureGroup must be used inside a FSMap component");
     }
 
     if(!map.value) {
-      throw new Error('FSMapFeatureGroup must be used inside a FSMap component with a map');
+      throw new Error("FSMapFeatureGroup must be used inside a FSMap component with a map");
     }
 
     const featureGroup = ref<FeatureGroup>(new FeatureGroup());
 
-    provide('featureGroup', featureGroup);
+    provide("featureGroup", featureGroup);
 
     featureGroup.value.on("layeradd", () => {
       if(!map.value) {

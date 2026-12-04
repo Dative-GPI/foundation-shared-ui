@@ -181,10 +181,10 @@ export default defineComponent({
           value: m.id,
           text: m.label
         })).concat({
-          value: '',
-          text: '--'
+          value: "",
+          text: "--"
         }),
-        methodFilter: (value: string, items: ModelInfos[]) => (items.length == 0 && value == '') || (items.length  > 0 && items.some(ml => ml.id == value))
+        methodFilter: (value: string, items: ModelInfos[]) => (items.length == 0 && value == "") || (items.length  > 0 && items.some(ml => ml.id == value))
       },
       chartType: {
         fixedFilters: getEnumEntries(ChartType).map(e => ({

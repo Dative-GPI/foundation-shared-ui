@@ -313,8 +313,8 @@ export default defineComponent({
       },
       acknowledged: {
         fixedFilters: [
-          { value: true, text: $tr('entity.alert.acknowledged', 'Acknowledged') },
-          { value: false, text: $tr('ui.alert.not-acknowledged', 'Not acknowledged') }
+          { value: true, text: $tr("entity.alert.acknowledged", "Acknowledged") },
+          { value: false, text: $tr("ui.alert.not-acknowledged", "Not acknowledged") }
         ],
         methodFilter: (value: boolean, item: boolean) => value === item
       },

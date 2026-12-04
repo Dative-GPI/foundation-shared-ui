@@ -1,5 +1,5 @@
-import type { SubgroupingDeviceOrganisationInfosDTO } from './subgroupingDeviceOrganisationInfos';
-import { SubgroupingDeviceOrganisationInfos } from './subgroupingDeviceOrganisationInfos';
+import type { SubgroupingDeviceOrganisationInfosDTO } from "./subgroupingDeviceOrganisationInfos";
+import { SubgroupingDeviceOrganisationInfos } from "./subgroupingDeviceOrganisationInfos";
 
 export class SubgroupingDeviceOrganisationDetails extends SubgroupingDeviceOrganisationInfos {
   constructor(params: SubgroupingDeviceOrganisationDetailsDTO) {

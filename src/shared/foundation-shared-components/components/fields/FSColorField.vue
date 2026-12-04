@@ -198,7 +198,7 @@ export default defineComponent({
 
     const reset = (): void => {
       if (props.modelValue) {
-        innerColor.value = getColors(props.modelValue)['base'];
+        innerColor.value = getColors(props.modelValue)["base"];
         innerOpacity.value = getHexFromPercentage(props.opacityValue);
         fullColor.value = innerColor.value + innerOpacity.value;
       }

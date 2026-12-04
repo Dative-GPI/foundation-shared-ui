@@ -242,7 +242,7 @@ import FSSubgroupingChip from "@dative-gpi/foundation-shared-components/componen
 import FSIconCheck from "@dative-gpi/foundation-shared-components/components/FSIconCheck.vue";
 import FSTagGroup from "@dative-gpi/foundation-shared-components/components/FSTagGroup.vue";
 import FSImage from "@dative-gpi/foundation-shared-components/components/FSImage.vue";
-import FSSpan from '@dative-gpi/foundation-shared-components/components/FSSpan.vue';
+import FSSpan from "@dative-gpi/foundation-shared-components/components/FSSpan.vue";
 import FSChip from "@dative-gpi/foundation-shared-components/components/FSChip.vue";
 import FSIcon from "@dative-gpi/foundation-shared-components/components/FSIcon.vue";
 import FSSubgroupingsChipGroup from "../subgroupings/FSSubgroupingsChipGroup.vue";
@@ -327,7 +327,7 @@ export default defineComponent({
 
       const uniqueSubgroupings = _.uniqBy(
         entities.value.flatMap(device => device.subgroupings),
-        'id'
+        "id"
       );
 
       filters.push(...uniqueSubgroupings.map(subgrouping => ({
@@ -341,7 +341,7 @@ export default defineComponent({
     const subgroupingMap = computed(() => {
       return _.chain(entities.value)
         .flatMap(device => device.subgroupings)
-        .keyBy('id')
+        .keyBy("id")
         .value();
     });
 

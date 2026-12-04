@@ -125,12 +125,12 @@ export default defineComponent({
     height: {
       type: [String, Number] as PropType<string | number | null>,
       required: false,
-      default: '400px'
+      default: "400px"
     },
     width: {
       type: [Array, String, Number] as PropType<string[] | number[] | string | number | null>,
       required: false,
-      default: '100%'
+      default: "100%"
     },
     disabled: {
       type: Boolean,
@@ -188,7 +188,7 @@ export default defineComponent({
       default: 16
     }
   },
-  emits: ['update:overlayMode', 'update:currentLayer', "click:latlng", "update:zoom", "update:center"],
+  emits: ["update:overlayMode", "update:currentLayer", "click:latlng", "update:zoom", "update:center"],
   setup(props, { emit }) {
     const { layers } = useMapLayers();
     const { isExtraSmall } = useBreakpoints();
@@ -201,7 +201,7 @@ export default defineComponent({
     const overlayHeight = ref<number>();
     const overlayWidth = ref<number>();
 
-    provide('map', map);
+    provide("map", map);
 
     const mapResizeObserver = new ResizeObserver(() => {
       if(!map.value) {
@@ -228,7 +228,7 @@ export default defineComponent({
       "--fs-map-location-pin-color": getColors(ColorEnum.Primary).base,
       "--fs-map-mylocation-pin-color": getColors(ColorEnum.Primary).base,
       "--fs-map-mylocation-pin-color-alpha": getColors(ColorEnum.Primary).base + "50",
-      "--fs-map-container-grayscale": props.grayscale ? '0.9' : '0',
+      "--fs-map-container-grayscale": props.grayscale ? "0.9" : "0",
       "--fs-map-control-buttons-margin-bottom": `${bottomOffset.value}px`,
     }));
 
@@ -322,29 +322,29 @@ export default defineComponent({
 
       map.value = markRaw(createMap(leafletContainer.value, mapOptions));
       
-      map.value.on('click', (e: L.LeafletMouseEvent) => {
-        emit('click:latlng', e.latlng);
+      map.value.on("click", (e: L.LeafletMouseEvent) => {
+        emit("click:latlng", e.latlng);
       });
 
-      map.value.on('zoomend', () => {
+      map.value.on("zoomend", () => {
         if(!map.value) {
           return;
         }
-        emit('update:zoom', map.value.getZoom());
+        emit("update:zoom", map.value.getZoom());
       });
 
-      map.value.on('moveend', () => {
+      map.value.on("moveend", () => {
         if(!map.value) {
           return;
         }
         const center = map.value.getCenter();
-        emit('update:center', [center.lat, center.lng]);
+        emit("update:center", [center.lat, center.lng]);
       });
 
       map.value.attributionControl.remove();
-      control.attribution({ position: 'bottomleft' }).addTo(map.value);
+      control.attribution({ position: "bottomleft" }).addTo(map.value);
 
-      map.value.on('locationfound', (e: L.LocationEvent) => {
+      map.value.on("locationfound", (e: L.LocationEvent) => {
         if(!e.latlng) {
           return;
         }

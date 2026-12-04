@@ -50,7 +50,7 @@ export default defineComponent({
       default: true
     }
   },
-  emits: ['update:modelValue'],
+  emits: ["update:modelValue"],
   inheritAttrs: false,
   setup(props) {
     const { get, getting, entity } = useLocation();

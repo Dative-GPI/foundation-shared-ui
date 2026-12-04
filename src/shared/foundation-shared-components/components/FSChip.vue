@@ -61,7 +61,7 @@ import { type CardVariant, CardVariants, type ColorBase, ColorEnum } from "@dati
 import FSIcon from "./FSIcon.vue";
 import FSSpan from "./FSSpan.vue";
 import FSRow from "./FSRow.vue";
-import FSCard from './FSCard.vue';
+import FSCard from "./FSCard.vue";
 
 export default defineComponent({
   name: "FSChip",
@@ -109,7 +109,7 @@ export default defineComponent({
     }
   },
   inheritsAttrs: false,
-  emits: ['click'],
+  emits: ["click"],
   setup() {
 
     return {

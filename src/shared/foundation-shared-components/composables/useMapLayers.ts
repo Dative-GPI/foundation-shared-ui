@@ -1,6 +1,6 @@
 import { ref, onMounted } from "vue";
 import { useTranslations as useTranslationsProvider } from "@dative-gpi/bones-ui/composables";
-import { MapLayers } from '@dative-gpi/foundation-shared-components/models';
+import { MapLayers } from "@dative-gpi/foundation-shared-components/models";
 
 export const useMapLayers = () => {
   const { $tr } = useTranslationsProvider();
@@ -10,7 +10,7 @@ export const useMapLayers = () => {
 
   onMounted(async () => {
     try {
-      const leaflet = await import('leaflet');
+      const leaflet = await import("leaflet");
       const tileLayer = leaflet.tileLayer;
 
       layers.value = [
@@ -21,9 +21,9 @@ export const useMapLayers = () => {
           layers: [
             tileLayer(`https://{s}.google.com/vt/lyrs=m&x={x}&y={y}&z={z}&key=${apiKey}`, {
               maxZoom: 22,
-              subdomains: ['mt0', 'mt1', 'mt2', 'mt3'],
-              attribution: '© Google Map Data',
-              className: 'fs-map-tile-base-layer'
+              subdomains: ["mt0", "mt1", "mt2", "mt3"],
+              attribution: "© Google Map Data",
+              className: "fs-map-tile-base-layer"
             })
           ]
         },
@@ -34,9 +34,9 @@ export const useMapLayers = () => {
           layers: [
             tileLayer(`https://{s}.google.com/vt/lyrs=s,h&x={x}&y={y}&z={z}&key=${apiKey}`, {
               maxZoom: 22,
-              subdomains: ['mt0', 'mt1', 'mt2', 'mt3'],
-              attribution: '© Google Map Data',
-              className: 'fs-map-tile-base-layer'
+              subdomains: ["mt0", "mt1", "mt2", "mt3"],
+              attribution: "© Google Map Data",
+              className: "fs-map-tile-base-layer"
             })
           ]
         },
@@ -47,14 +47,14 @@ export const useMapLayers = () => {
           layers: [
             tileLayer(`https://{s}.google.com/vt/lyrs=m&x={x}&y={y}&z={z}&key=${apiKey}`, {
               maxZoom: 22,
-              subdomains: ['mt0', 'mt1', 'mt2', 'mt3'],
-              attribution: '© Google Map Data',
-              className: 'fs-map-tile-base-layer fs-map-tile-grayscale-layer'
+              subdomains: ["mt0", "mt1", "mt2", "mt3"],
+              attribution: "© Google Map Data",
+              className: "fs-map-tile-base-layer fs-map-tile-grayscale-layer"
             }),
-            tileLayer(`https://tiles.opensnowmap.org/pistes/{z}/{x}/{y}.png`, {
+            tileLayer("https://tiles.opensnowmap.org/pistes/{z}/{x}/{y}.png", {
               maxZoom: 18,
-              attribution: 'Map data: &copy; OpenStreetMap contributors & ODbL, CC-BY-SA',
-              className: 'fs-map-tile-base-layer'
+              attribution: "Map data: &copy; OpenStreetMap contributors & ODbL, CC-BY-SA",
+              className: "fs-map-tile-base-layer"
             })
           ]
         },
@@ -63,10 +63,10 @@ export const useMapLayers = () => {
           label: $tr("ui.map-layer.open-street-map", "OpenStreetMap"),
           image: new URL("../assets/images/map/open-street-map.png", import.meta.url).href,
           layers: [
-            tileLayer(`https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png`, {
+            tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
               maxZoom: 19,
               attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
-              className: 'fs-map-tile-base-layer'
+              className: "fs-map-tile-base-layer"
             })
           ]
         }

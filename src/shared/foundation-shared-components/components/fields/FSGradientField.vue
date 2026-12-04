@@ -111,7 +111,7 @@ export default defineComponent({
 
     const allGradients = computed<Record<string, string[]>>(() => {
       return {
-        'custom': [
+        "custom": [
           ...props.modelValue
         ],
         ...presetGradients

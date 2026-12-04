@@ -149,7 +149,7 @@ export default defineComponent({
 
     const groupingMap = computed(() => {
       return _.chain(subgroupings.value)
-        .keyBy('groupingId')
+        .keyBy("groupingId")
         .mapValues(s => ({
           label: s.groupingLabel,
           color: s.groupingColor,

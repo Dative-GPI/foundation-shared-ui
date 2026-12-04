@@ -85,7 +85,7 @@ export default defineComponent({
       default: true
     }
   },
-  emits: ['update:modelValue'],
+  emits: ["update:modelValue"],
   setup(props, { emit }) {
     const actualPlotPer = ref(PlotPer.None);
     const actualGroupingId = ref<string | null>(null)
@@ -113,7 +113,7 @@ export default defineComponent({
     }, { immediate: true });
 
     watch([actualPlotPer, actualGroupingId], () => {
-      emit('update:modelValue', {
+      emit("update:modelValue", {
         plotPer: actualPlotPer.value,
         groupingId: actualGroupingId.value
       });

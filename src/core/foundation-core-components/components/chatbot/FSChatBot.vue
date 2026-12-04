@@ -61,13 +61,13 @@ import { computed, defineComponent, onMounted, ref } from "vue";
 
 import { useCurrentChatBudget } from "@dative-gpi/foundation-core-services/composables";
 
-import { ColorEnum } from '@dative-gpi/foundation-shared-components/models';
+import { ColorEnum } from "@dative-gpi/foundation-shared-components/models";
 
-import FSDialog from '@dative-gpi/foundation-shared-components/components/FSDialog.vue';
-import FSButton from '@dative-gpi/foundation-shared-components/components/FSButton.vue';
+import FSDialog from "@dative-gpi/foundation-shared-components/components/FSDialog.vue";
+import FSButton from "@dative-gpi/foundation-shared-components/components/FSButton.vue";
 import FSChatBotUI from "@dative-gpi/foundation-shared-components/components/chatbot/FSChatBotUI.vue";
 import FSChatbotUsageMenu from "@dative-gpi/foundation-shared-components/components/chatbot/FSChatbotUsageMenu.vue";
-import FSDialogChatBotUsageLimitBody from './FSDialogChatBotUsageLimitBody.vue';
+import FSDialogChatBotUsageLimitBody from "./FSDialogChatBotUsageLimitBody.vue";
 
 export default defineComponent({
   name: "FSChatBot",

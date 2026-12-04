@@ -38,8 +38,8 @@ import { defineComponent, type PropType } from "vue";
 
 import { type ColorBase, ColorEnum } from "@dative-gpi/foundation-shared-components/models";
 
-import FSRow from '@dative-gpi/foundation-shared-components/components/FSRow.vue';
-import FSBaseField from '@dative-gpi/foundation-shared-components/components/fields/FSBaseField.vue';
+import FSRow from "@dative-gpi/foundation-shared-components/components/FSRow.vue";
+import FSBaseField from "@dative-gpi/foundation-shared-components/components/fields/FSBaseField.vue";
 
 export default defineComponent({
   name: "FSRangeSlider",

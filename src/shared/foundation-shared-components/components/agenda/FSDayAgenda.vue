@@ -115,21 +115,21 @@
 </template>
 
 <script lang="ts">
-import { defineComponent, type PropType, computed, type StyleValue } from 'vue';
+import { defineComponent, type PropType, computed, type StyleValue } from "vue";
 
 import { useColors } from "@dative-gpi/foundation-shared-components/composables";
 import { ColorEnum, type FSAgendaEvent } from "@dative-gpi/foundation-shared-components/models";
 
-import FSCol from '../FSCol.vue';
-import FSRow from '../FSRow.vue';
-import FSAgendaHoursCol from './FSAgendaHoursCol.vue';
-import FSAgendaVerticalEvent from './FSAgendaVerticalEvent.vue';
-import FSIcon from '../FSIcon.vue';
-import FSSpan from '../FSSpan.vue';
-import FSLoader from '../FSLoader.vue';
+import FSCol from "../FSCol.vue";
+import FSRow from "../FSRow.vue";
+import FSAgendaHoursCol from "./FSAgendaHoursCol.vue";
+import FSAgendaVerticalEvent from "./FSAgendaVerticalEvent.vue";
+import FSIcon from "../FSIcon.vue";
+import FSSpan from "../FSSpan.vue";
+import FSLoader from "../FSLoader.vue";
 
 export default defineComponent({
-  name: 'FSDayAgenda',
+  name: "FSDayAgenda",
   components: {
     FSAgendaHoursCol,
     FSAgendaVerticalEvent,
@@ -169,7 +169,7 @@ export default defineComponent({
       required: true
     },
   },
-  emits: ['click:eventId'],
+  emits: ["click:eventId"],
   setup(props) {
     const { getColors } = useColors();
 
@@ -185,7 +185,7 @@ export default defineComponent({
 
     const style = computed((): StyleValue => {
       return {
-        '--fs-day-agenda-hour-line-color': lightColors.light,
+        "--fs-day-agenda-hour-line-color": lightColors.light,
       };
     });
 

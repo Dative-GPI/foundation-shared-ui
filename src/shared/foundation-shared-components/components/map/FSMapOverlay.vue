@@ -70,7 +70,7 @@ import { defineComponent, type PropType, onUnmounted, onMounted, ref } from "vue
 
 import { useBreakpoints } from "../../composables";
 
-import { MapOverlayPositions } from '@dative-gpi/foundation-shared-components/models';
+import { MapOverlayPositions } from "@dative-gpi/foundation-shared-components/models";
 
 import FSCard from "../FSCard.vue";
 import FSIcon from "../FSIcon.vue";

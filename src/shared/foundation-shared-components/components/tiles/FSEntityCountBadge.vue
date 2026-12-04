@@ -30,7 +30,7 @@
 <script lang="ts">
 import { computed, defineComponent, type PropType } from "vue";
 
-import { capNumberToString } from '@dative-gpi/foundation-shared-components/utils';
+import { capNumberToString } from "@dative-gpi/foundation-shared-components/utils";
 
 import { type ColorBase, ColorEnum } from "@dative-gpi/foundation-shared-components/models";
 

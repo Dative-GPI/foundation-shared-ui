@@ -38,7 +38,7 @@ export default defineComponent({
       default: null
     },
   },
-  emits: ['update:modelValue'],
+  emits: ["update:modelValue"],
   setup(props) {
 
     const aggregationTypeItems = computed(()=>{

@@ -49,14 +49,14 @@ import { computed, defineComponent, ref, watch, type PropType } from "vue";
 
 import type { Address } from "@dative-gpi/foundation-shared-domain";
 import { useAddress } from "@dative-gpi/foundation-shared-components/composables";
-import { MapLayers, NumberRules } from '@dative-gpi/foundation-shared-components/models';
+import { MapLayers, NumberRules } from "@dative-gpi/foundation-shared-components/models";
 
-import FSAutoCompleteAddress from '@dative-gpi/foundation-shared-components/components/autocompletes/FSAutoCompleteAddress.vue';
+import FSAutoCompleteAddress from "@dative-gpi/foundation-shared-components/components/autocompletes/FSAutoCompleteAddress.vue";
 import FSNumberField from "@dative-gpi/foundation-shared-components/components/fields/FSNumberField.vue"
-import FSMapMarker from '@dative-gpi/foundation-shared-components/components/map/FSMapMarker.vue';
+import FSMapMarker from "@dative-gpi/foundation-shared-components/components/map/FSMapMarker.vue";
 import FSMap from "@dative-gpi/foundation-shared-components/components/map/FSMap.vue";
-import FSRow from '@dative-gpi/foundation-shared-components/components/FSRow.vue';
-import FSCol from '@dative-gpi/foundation-shared-components/components/FSCol.vue';
+import FSRow from "@dative-gpi/foundation-shared-components/components/FSRow.vue";
+import FSCol from "@dative-gpi/foundation-shared-components/components/FSCol.vue";
 
 
 export function debounceAsync<T, U extends any[]>(
@@ -128,14 +128,14 @@ export default defineComponent({
     const reverseSearchDebounced = debounceAsync(reverseSearch, 500);
     
     const onNewLatLng = async (lat: number|string, lng: number|string, debounced: boolean) => {
-      if(typeof lat === 'string') {
+      if(typeof lat === "string") {
         lat = parseFloat(lat);
         if(isNaN(lat)) {
           return;
         }
       }
 
-      if(typeof lng === 'string') {
+      if(typeof lng === "string") {
         lng = parseFloat(lng);
         if(isNaN(lng)) {
           return;

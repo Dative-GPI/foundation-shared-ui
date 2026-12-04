@@ -120,13 +120,13 @@ export default defineComponent({
       if (props.minDuration != null) {
         const minHours = Math.floor(props.minDuration / MS_PER_HOUR);
         const minMinutes = Math.floor((props.minDuration % MS_PER_HOUR) / MS_PER_MINUTE);
-        const label = minHours > 0 ? `${minHours}h${minMinutes.toString().padStart(2, '0')}` : `${minMinutes}min`;
+        const label = minHours > 0 ? `${minHours}h${minMinutes.toString().padStart(2, "0")}` : `${minMinutes}min`;
         rules.push((v: any) => (v != null && v >= props.minDuration!) || `Min. ${label}`);
       }
       if (props.maxDuration != null) {
         const maxHours = Math.floor(props.maxDuration / MS_PER_HOUR);
         const maxMinutes = Math.floor((props.maxDuration % MS_PER_HOUR) / MS_PER_MINUTE);
-        const label = maxHours > 0 ? `${maxHours}h${maxMinutes.toString().padStart(2, '0')}` : `${maxMinutes}min`;
+        const label = maxHours > 0 ? `${maxHours}h${maxMinutes.toString().padStart(2, "0")}` : `${maxMinutes}min`;
         rules.push((v: any) => (v != null && v <= props.maxDuration!) || `Max. ${label}`);
       }
       return rules;

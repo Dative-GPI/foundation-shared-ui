@@ -257,7 +257,7 @@ export default defineComponent({
       const content = (await readFile(payload)) as string;
       fileSelected.value.fileName = payload.name;
       fileSelected.value.fileContent = content;
-      const newModelValue = content.substring(content.indexOf(',') + 1);
+      const newModelValue = content.substring(content.indexOf(",") + 1);
       if (props.source) {
         emit("update:modelValue", newModelValue);
         emit("update:source", null);

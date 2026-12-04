@@ -153,7 +153,7 @@ export default defineComponent({
     const removeDialog = ref(false);
 
     const updateComment = (comment: string) => {      
-      emit('edit',{commentId : props.id, comment : comment})
+      emit("edit",{commentId : props.id, comment : comment})
       showEditComment.value = false;
     };
 

@@ -77,21 +77,21 @@
 </template>
 
 <script lang="ts">
-import { defineComponent, onMounted, computed } from 'vue';
+import { defineComponent, onMounted, computed } from "vue";
 
-import { useDateFormat } from '@dative-gpi/foundation-shared-services/composables';
-import { useCurrentChatBudget } from '@dative-gpi/foundation-core-services/composables';
+import { useDateFormat } from "@dative-gpi/foundation-shared-services/composables";
+import { useCurrentChatBudget } from "@dative-gpi/foundation-core-services/composables";
 
-import { CardVariants, ColorEnum } from '@dative-gpi/foundation-shared-components/models';
+import { CardVariants, ColorEnum } from "@dative-gpi/foundation-shared-components/models";
 
-import FSCol from '@dative-gpi/foundation-shared-components/components/FSCol.vue';
-import FSRow from '@dative-gpi/foundation-shared-components/components/FSRow.vue';
-import FSText from '@dative-gpi/foundation-shared-components/components/FSText.vue';
-import FSSpan from '@dative-gpi/foundation-shared-components/components/FSSpan.vue';
-import FSCard from '@dative-gpi/foundation-shared-components/components/FSCard.vue';
-import FSIcon from '@dative-gpi/foundation-shared-components/components/FSIcon.vue';
-import FSButton from '@dative-gpi/foundation-shared-components/components/FSButton.vue';
-import FSProgressBar from '@dative-gpi/foundation-shared-components/components/FSProgressBar.vue';
+import FSCol from "@dative-gpi/foundation-shared-components/components/FSCol.vue";
+import FSRow from "@dative-gpi/foundation-shared-components/components/FSRow.vue";
+import FSText from "@dative-gpi/foundation-shared-components/components/FSText.vue";
+import FSSpan from "@dative-gpi/foundation-shared-components/components/FSSpan.vue";
+import FSCard from "@dative-gpi/foundation-shared-components/components/FSCard.vue";
+import FSIcon from "@dative-gpi/foundation-shared-components/components/FSIcon.vue";
+import FSButton from "@dative-gpi/foundation-shared-components/components/FSButton.vue";
+import FSProgressBar from "@dative-gpi/foundation-shared-components/components/FSProgressBar.vue";
 
 export default defineComponent({
   name: "FSDialogChatBotUsageLimitBody",
@@ -107,7 +107,7 @@ export default defineComponent({
   },
   props: {
   },
-  emits: ['click:cancel', 'click:ask-for-authorization'],
+  emits: ["click:cancel", "click:ask-for-authorization"],
   setup() {
     const { fetch: fetchChatBudget, entity: chatBudget } = useCurrentChatBudget();
     const { epochToShortDateFormat } = useDateFormat();

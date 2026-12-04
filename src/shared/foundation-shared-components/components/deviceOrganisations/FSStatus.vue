@@ -34,7 +34,7 @@ import { ColorEnum, type FSDeviceStatusGroup, type FSModelStatus } from "@dative
 
 import FSStatusCard from "./FSStatusCard.vue";
 import FSColorIcon from "../FSColorIcon.vue";
-import FSMenu from '../FSMenu.vue';
+import FSMenu from "../FSMenu.vue";
 
 export default defineComponent({
   name: "FSStatus",

@@ -53,7 +53,7 @@ export default defineComponent({
     appendInnerIcon: {
       type: String as PropType<string | undefined>,
       required: false,
-      default: 'mdi-close'
+      default: "mdi-close"
     }
   },
   emits: ["update:modelValue", "close"],
@@ -69,10 +69,10 @@ export default defineComponent({
         (document.activeElement  as HTMLElement)?.blur();
       }
       if (props.clearOnClose) {
-        emit('update:modelValue', null);
+        emit("update:modelValue", null);
       }
 
-      emit('close');
+      emit("close");
     };
 
     return {

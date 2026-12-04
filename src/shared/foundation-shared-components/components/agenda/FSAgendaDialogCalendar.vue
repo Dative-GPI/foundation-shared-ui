@@ -25,16 +25,16 @@
 </template>
 
 <script lang="ts">
-import { defineComponent, ref, watch } from 'vue';
+import { defineComponent, ref, watch } from "vue";
 
-import FSCalendar from '../FSCalendar.vue';
-import FSButton from '../FSButton.vue';
-import FSCard from '../FSCard.vue';
-import FSCol from '../FSCol.vue';
-import FSDialog from '../FSDialog.vue';
+import FSCalendar from "../FSCalendar.vue";
+import FSButton from "../FSButton.vue";
+import FSCard from "../FSCard.vue";
+import FSCol from "../FSCol.vue";
+import FSDialog from "../FSDialog.vue";
 
 export default defineComponent({
-  name: 'FSAgendaDialogCalendar',
+  name: "FSAgendaDialogCalendar",
   components: {
     FSCalendar,
     FSButton,
@@ -52,13 +52,13 @@ export default defineComponent({
       required: true,
     },
   },
-  emits: ['update:modelValue', 'update:dialog'],
+  emits: ["update:modelValue", "update:dialog"],
   setup(props, { emit }) {
     const calendarValue = ref<number>(props.modelValue);
 
     const onSubmit = () => {
-      emit('update:modelValue', calendarValue.value);
-      emit('update:dialog', false);
+      emit("update:modelValue", calendarValue.value);
+      emit("update:dialog", false);
     };
 
     watch(() => props.modelValue, (newValue) => {

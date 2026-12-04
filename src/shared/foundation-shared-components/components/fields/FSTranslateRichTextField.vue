@@ -79,22 +79,22 @@
 </template>
 
 <script lang="ts">
-import { defineComponent, type PropType, ref, watch } from 'vue';
+import { defineComponent, type PropType, ref, watch } from "vue";
 
 import { useAppLanguages } from "@dative-gpi/foundation-shared-services/composables";
 
-import { emptyLexicalState } from '../../utils';
+import { emptyLexicalState } from "../../utils";
 
-import FSButtonCancelLabel from '../buttons/FSButtonCancelLabel.vue';
-import FSRichTextField from './FSRichTextField.vue';
-import FSButton from '../FSButton.vue';
-import FSIcon from '../FSIcon.vue';
-import FSSpan from '../FSSpan.vue';
-import FSCol from '../FSCol.vue';
-import FSRow from '../FSRow.vue';
+import FSButtonCancelLabel from "../buttons/FSButtonCancelLabel.vue";
+import FSRichTextField from "./FSRichTextField.vue";
+import FSButton from "../FSButton.vue";
+import FSIcon from "../FSIcon.vue";
+import FSSpan from "../FSSpan.vue";
+import FSCol from "../FSCol.vue";
+import FSRow from "../FSRow.vue";
 
 export default defineComponent({
-  name: 'FSTranslateRichTextField',
+  name: "FSTranslateRichTextField",
   components: {
     FSButtonCancelLabel,
     FSRichTextField,
@@ -132,7 +132,7 @@ export default defineComponent({
       default: "label"
     }
   },
-  emits: ['update:translationsExpanded', 'update:modelValue', 'update:translations'],
+  emits: ["update:translationsExpanded", "update:modelValue", "update:translations"],
   setup(props, { emit }) {
     const { languages } = useAppLanguages();
 
@@ -176,16 +176,16 @@ export default defineComponent({
       if (!props.disabled) {
         emit("update:translations", innerTranslations.value);
       }
-      emit('update:translationsExpanded', false);
+      emit("update:translationsExpanded", false);
     };
 
     const onCancelTranslations  = (): void => {
-      emit('update:translationsExpanded', false);
+      emit("update:translationsExpanded", false);
     };
 
     watch(() => props.translations, (newTranslations) => {
       innerTranslations.value = newTranslations.map((translation) => {
-        if(translation[props.property] == null || typeof translation[props.property] === 'string'){
+        if(translation[props.property] == null || typeof translation[props.property] === "string"){
           return translation;
         }
         return {

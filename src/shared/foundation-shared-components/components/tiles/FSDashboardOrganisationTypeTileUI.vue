@@ -21,7 +21,7 @@ import { computed, defineComponent, type PropType } from "vue";
 import { type ColorBase, ColorEnum } from "@dative-gpi/foundation-shared-components/models";
 
 import FSSimpleTileUI from "./FSSimpleTileUI.vue";
-import FSChip from '@dative-gpi/foundation-shared-components/components/FSChip.vue';
+import FSChip from "@dative-gpi/foundation-shared-components/components/FSChip.vue";
 
 export default defineComponent({
   name: "FSDashboardOrganisationTypeTileUI",

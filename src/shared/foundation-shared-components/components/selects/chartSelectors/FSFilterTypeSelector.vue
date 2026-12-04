@@ -35,7 +35,7 @@ export default defineComponent({
       required: false
     }
   },
-  emits: ['update:modelValue'],
+  emits: ["update:modelValue"],
   setup() {
 
     const filterTypeItems = computed(()=>{

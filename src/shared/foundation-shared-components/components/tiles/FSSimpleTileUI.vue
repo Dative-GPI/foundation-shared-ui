@@ -144,7 +144,7 @@ export default defineComponent({
       default: false
     }
   },
-  emits: ['update:modelValue'],
+  emits: ["update:modelValue"],
   setup(props) {
     const { isMobileSized } = useBreakpoints();
 

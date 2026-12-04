@@ -89,7 +89,7 @@ export default defineComponent({
     const error = ref<string | null>(null);
 
     const orderedComments = computed(()  => {
-      return _.orderBy(comments.value, ['timestamp'], ['desc']);
+      return _.orderBy(comments.value, ["timestamp"], ["desc"]);
     });
 
     onMounted(() => {

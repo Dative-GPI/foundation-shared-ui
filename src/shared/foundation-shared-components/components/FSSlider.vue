@@ -38,12 +38,12 @@
 <script lang="ts">
 import { computed, defineComponent, type PropType, type StyleValue } from "vue";
 
-import { useColors } from '@dative-gpi/foundation-shared-components/composables';
+import { useColors } from "@dative-gpi/foundation-shared-components/composables";
 
 import { type ColorBase, ColorEnum } from "@dative-gpi/foundation-shared-components/models";
 
-import FSRow from '@dative-gpi/foundation-shared-components/components/FSRow.vue';
-import FSBaseField from '@dative-gpi/foundation-shared-components/components/fields/FSBaseField.vue';
+import FSRow from "@dative-gpi/foundation-shared-components/components/FSRow.vue";
+import FSBaseField from "@dative-gpi/foundation-shared-components/components/fields/FSBaseField.vue";
 
 export default defineComponent({
   name: "FSSlider",

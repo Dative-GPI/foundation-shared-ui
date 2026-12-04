@@ -2,7 +2,7 @@
 import _ from "lodash";
 
 import { Address, type Place } from "@dative-gpi/foundation-shared-domain/models";
-import { useAppLanguageCode } from '@dative-gpi/foundation-shared-services/composables';
+import { useAppLanguageCode } from "@dative-gpi/foundation-shared-services/composables";
 
 export const useAddress = () => {
   const enabled = true;

@@ -1,4 +1,4 @@
-import type { WidgetTemplateType } from '@dative-gpi/foundation-shared-domain/enums/widgetTemplates';
+import type { WidgetTemplateType } from "@dative-gpi/foundation-shared-domain/enums/widgetTemplates";
 import type { WidgetInfosDTO } from "./widgetInfos";
 import { WidgetInfos } from "./widgetInfos";
 

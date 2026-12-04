@@ -106,14 +106,14 @@ export default defineComponent({
       const hours = Math.floor(time.value / (60 * 60 * 1000));
       const minutes = Math.floor(time.value / (60 * 1000) % 60);
       const daysCron = value.map((day) => day + 1).join(",");
-      emit("update:modelValue", [`${minutes}`, `${hours}`, `*`, `*`, `${daysCron}`]);
+      emit("update:modelValue", [`${minutes}`, `${hours}`, "*", "*", `${daysCron}`]);
     };
 
     const onUpdateHours = (value: number): void => {
       const hours = Math.floor(value / (60 * 60 * 1000));
       const minutes = Math.floor(value / (60 * 1000) % 60);
       const daysCron = days.value.map((day) => day + 1).join(",");
-      emit("update:modelValue", [`${minutes}`, `${hours}`, `*`, `*`, `${daysCron}`]);
+      emit("update:modelValue", [`${minutes}`, `${hours}`, "*", "*", `${daysCron}`]);
     };
 
     return {

@@ -21,10 +21,10 @@ import { defineComponent } from "vue";
 
 import { useTranslations as useTranslationsProvider } from "@dative-gpi/bones-ui/composables";
 
-import { MapLayers } from '@dative-gpi/foundation-shared-components/models';
+import { MapLayers } from "@dative-gpi/foundation-shared-components/models";
 
 import FSSelectField from "../fields/FSSelectField.vue";
-import FSIcon from '@dative-gpi/foundation-shared-components/components/FSIcon.vue';
+import FSIcon from "@dative-gpi/foundation-shared-components/components/FSIcon.vue";
 
 export default defineComponent({
   name: "FSSelectMapLayer",
@@ -45,22 +45,22 @@ export default defineComponent({
     const items = [
       {
         id: MapLayers.Map,
-        icon: 'mdi-map',
+        icon: "mdi-map",
         label: $tr("ui.map-layer.map", "Map")
       },
       {
         id: MapLayers.OpenStreetMap,
-        icon: 'mdi-map-plus',
+        icon: "mdi-map-plus",
         label: $tr("ui.map-layer.open-street-map", "Open Street Map")
       },
       {
         id: MapLayers.Imagery,
-        icon: 'mdi-satellite',
+        icon: "mdi-satellite",
         label: $tr("ui.map-layer.imagery", "Imagery")
       },
       {
         id: MapLayers.Snow,
-        icon: 'mdi-snowflake',
+        icon: "mdi-snowflake",
         label: $tr("ui.map-layer.snow", "Snow ski map")
       }
     ]

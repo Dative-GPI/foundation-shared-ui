@@ -61,12 +61,12 @@
 <script lang="ts">
 import { computed, defineComponent, type PropType, type StyleValue } from "vue";
 
-import { useColors } from '@dative-gpi/foundation-shared-components/composables';
+import { useColors } from "@dative-gpi/foundation-shared-components/composables";
 
 import { type ColorBase, ColorEnum } from "@dative-gpi/foundation-shared-components/models";
 
-import FSRow from '@dative-gpi/foundation-shared-components/components/FSRow.vue';
-import FSText from '@dative-gpi/foundation-shared-components/components/FSText.vue';
+import FSRow from "@dative-gpi/foundation-shared-components/components/FSRow.vue";
+import FSText from "@dative-gpi/foundation-shared-components/components/FSText.vue";
 
 export default defineComponent({
   name: "FSProgressBar",

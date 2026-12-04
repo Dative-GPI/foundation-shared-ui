@@ -95,7 +95,7 @@ export default defineComponent({
       if (!period) {
         return;
       }
-      emit('update:modelValue', period.item.default);
+      emit("update:modelValue", period.item.default);
     });
 
     watch(() => props.modelValue, () => {

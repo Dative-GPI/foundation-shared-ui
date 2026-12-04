@@ -90,8 +90,8 @@ export default defineComponent({
 
     const onSubmit = () => {
       if (innertext.value) {
-        emit('submit', innertext.value);
-        innertext.value = '';
+        emit("submit", innertext.value);
+        innertext.value = "";
       }
     };
     

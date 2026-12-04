@@ -103,8 +103,8 @@ export default defineComponent({
       if (slots[`header.${code}`]) {
         return slots[`header.${code}`];
       }
-      else if (slots[`header`]) {
-        return slots[`header`];
+      else if (slots["header"]) {
+        return slots["header"];
       }
       return null;
     };
@@ -113,8 +113,8 @@ export default defineComponent({
       if (slots[`item.${code}`]) {
         return slots[`item.${code}`];
       }
-      else if (slots[`item`]) {
-        return slots[`item`];
+      else if (slots["item"]) {
+        return slots["item"];
       }
       return null;
     };
@@ -123,8 +123,8 @@ export default defineComponent({
       if (slots[`item-end.${code}`]) {
         return slots[`item-end.${code}`];
       }
-      else if (slots[`item-end`]) {
-        return slots[`item-end`];
+      else if (slots["item-end"]) {
+        return slots["item-end"];
       }
       return null;
     };

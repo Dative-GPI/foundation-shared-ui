@@ -184,8 +184,8 @@ export default defineComponent({
     }
 
     const onEntityTypeChanged = (entityType: EntityType) => {
-      emit('update:entityType', entityType); 
-      emit('update:modelValue', []);
+      emit("update:entityType", entityType); 
+      emit("update:modelValue", []);
       emit("update", {
         entityType,
         modelValue: []
@@ -193,7 +193,7 @@ export default defineComponent({
     }
 
     const onModelValueChanged = (modelValue: string[]) => {
-      emit('update:modelValue', modelValue);
+      emit("update:modelValue", modelValue);
       emit("update", {
         entityType: props.entityType,
         modelValue

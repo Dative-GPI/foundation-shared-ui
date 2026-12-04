@@ -139,11 +139,11 @@ import { type RouteLocation } from "vue-router";
 import { type ColorBase, ColorEnum } from "@dative-gpi/foundation-shared-components/models";
 import { useColors } from "@dative-gpi/foundation-shared-components/composables";
 
-import FSRouterLink from './FSRouterLink.vue';
+import FSRouterLink from "./FSRouterLink.vue";
 import FSText from "./FSText.vue";
 import FSSpan from "./FSSpan.vue";
 import FSIcon from "./FSIcon.vue";
-import FSCard from './FSCard.vue';
+import FSCard from "./FSCard.vue";
 import FSCol from "./FSCol.vue";
 import FSRow from "./FSRow.vue";
 

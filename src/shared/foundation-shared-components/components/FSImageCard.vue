@@ -51,12 +51,12 @@ export default defineComponent({
     height: {
       type: [Array, String, Number] as PropType<string[] | number[] | string | number | null>,
       required: false,
-      default: '110px'
+      default: "110px"
     },
     width: {
       type: [Array, String, Number] as PropType<string[] | number[] | string | number | null>,
       required: false,
-      default: '200px'
+      default: "200px"
     }
   },
   setup(props) {

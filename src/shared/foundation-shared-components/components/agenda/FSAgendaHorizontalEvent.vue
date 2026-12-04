@@ -54,23 +54,23 @@
 </template>
 
 <script lang="ts">
-import { defineComponent, computed, type StyleValue, type PropType } from 'vue';
+import { defineComponent, computed, type StyleValue, type PropType } from "vue";
 
 import { useDateFormat } from "@dative-gpi/foundation-shared-services/composables";
 
-import FSCard from '../FSCard.vue';
+import FSCard from "../FSCard.vue";
 
 
 export default defineComponent({
-  name: 'FSAgendaHorizontalEvent',
+  name: "FSAgendaHorizontalEvent",
   components: {
     FSCard
   },
-  emits: ['click'],
+  emits: ["click"],
   props: {
     variant: {
-      type: String as PropType<'past' | 'current' | 'future'>,
-      default: 'future'
+      type: String as PropType<"past" | "current" | "future">,
+      default: "future"
     },
     label: {
       type: String,
@@ -142,7 +142,7 @@ export default defineComponent({
     const width = computed(() => {
       let start = props.start - dayDurationOffset.value;
       let end = props.end - dayDurationOffset.value;
-      if(props.variant === 'current' && dayEnd.value > props.now) {
+      if(props.variant === "current" && dayEnd.value > props.now) {
         end = props.now;
       } else if (!endToday.value) {
         end = dayEnd.value - dayDurationOffset.value;
@@ -157,8 +157,8 @@ export default defineComponent({
 
     const style = computed((): StyleValue => {
       return {
-        '--fs-agenda-event-left': `${leftPosition.value}%`,
-        '--fs-agenda-event-border-width': startToday.value ? '3px' : '0px',
+        "--fs-agenda-event-left": `${leftPosition.value}%`,
+        "--fs-agenda-event-border-width": startToday.value ? "3px" : "0px",
       };
     });
 

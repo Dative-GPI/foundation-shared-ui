@@ -109,7 +109,7 @@ export default defineComponent({
     height: {
       type: [Array, String, Number] as PropType<string[] | number[] | string | number | null>,
       required: false,
-      default: () => 'hug'
+      default: () => "hug"
     },
     label: {
       type: String as PropType<string>,

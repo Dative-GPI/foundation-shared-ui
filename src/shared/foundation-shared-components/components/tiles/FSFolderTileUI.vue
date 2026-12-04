@@ -33,7 +33,7 @@ import { computed, defineComponent, type PropType } from "vue";
 
 import { type ColorBase, ColorEnum } from "@dative-gpi/foundation-shared-components/models";
 
-import FSEntityCountBadge from './FSEntityCountBadge.vue';
+import FSEntityCountBadge from "./FSEntityCountBadge.vue";
 import FSSimpleTileUI from "./FSSimpleTileUI.vue";
 import FSCol from "../FSCol.vue";
 

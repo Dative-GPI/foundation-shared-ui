@@ -204,8 +204,8 @@ import FSButton from "../FSButton.vue";
 import FSText from "../FSText.vue";
 import FSCol from "../FSCol.vue";
 import FSRow from "../FSRow.vue";
-import FSIcon from '../FSIcon.vue';
-import FSCard from '../FSCard.vue';
+import FSIcon from "../FSIcon.vue";
+import FSCard from "../FSCard.vue";
 
 export default defineComponent({
   name: "FSChatBotUI",
@@ -284,7 +284,7 @@ export default defineComponent({
       if (event.repeat || props.thinking || props.disableSubmit || !props.modelValue) {
         return;
       }
-      emit('submit', props.modelValue);
+      emit("submit", props.modelValue);
     };
 
     watch([() => props.events.length, () => props.thinking], () => {

@@ -82,15 +82,15 @@ import { defineComponent, ref, type PropType } from "vue";
 
 import { useColors } from "@dative-gpi/foundation-shared-components/composables";
 
-import { CardVariants, ColorEnum, type ColorBase } from '@dative-gpi/foundation-shared-components/models';
+import { CardVariants, ColorEnum, type ColorBase } from "@dative-gpi/foundation-shared-components/models";
 
-import FSRow from '@dative-gpi/foundation-shared-components/components/FSRow.vue';
-import FSCol from '@dative-gpi/foundation-shared-components/components/FSCol.vue';
-import FSIcon from '@dative-gpi/foundation-shared-components/components/FSIcon.vue';
-import FSMenu from '@dative-gpi/foundation-shared-components/components/FSMenu.vue';
-import FSCard from '@dative-gpi/foundation-shared-components/components/FSCard.vue';
-import FSText from '@dative-gpi/foundation-shared-components/components/FSText.vue';
-import FSButton from '@dative-gpi/foundation-shared-components/components/FSButton.vue';
+import FSRow from "@dative-gpi/foundation-shared-components/components/FSRow.vue";
+import FSCol from "@dative-gpi/foundation-shared-components/components/FSCol.vue";
+import FSIcon from "@dative-gpi/foundation-shared-components/components/FSIcon.vue";
+import FSMenu from "@dative-gpi/foundation-shared-components/components/FSMenu.vue";
+import FSCard from "@dative-gpi/foundation-shared-components/components/FSCard.vue";
+import FSText from "@dative-gpi/foundation-shared-components/components/FSText.vue";
+import FSButton from "@dative-gpi/foundation-shared-components/components/FSButton.vue";
 
 export default defineComponent({
   name: "FSOptionsMenu",

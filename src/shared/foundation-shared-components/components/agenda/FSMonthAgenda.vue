@@ -129,22 +129,22 @@
 </template>
 
 <script lang="ts">
-import { defineComponent, computed, type PropType, type StyleValue } from 'vue';
+import { defineComponent, computed, type PropType, type StyleValue } from "vue";
 
 import { useColors } from "@dative-gpi/foundation-shared-components/composables";
 import { ColorEnum, type FSAgendaEvent } from "@dative-gpi/foundation-shared-components/models";
 
-import FSAgendaHorizontalEvent from './FSAgendaHorizontalEvent.vue';
-import FSAgendaHoursRow from './FSAgendaHoursRow.vue';
-import FSCol from '../FSCol.vue';
-import FSRow from '../FSRow.vue';
-import FSLoader from '../FSLoader.vue';
-import FSIcon from '../FSIcon.vue';
-import FSSpan from '../FSSpan.vue';
-import FSCard from '../FSCard.vue';
+import FSAgendaHorizontalEvent from "./FSAgendaHorizontalEvent.vue";
+import FSAgendaHoursRow from "./FSAgendaHoursRow.vue";
+import FSCol from "../FSCol.vue";
+import FSRow from "../FSRow.vue";
+import FSLoader from "../FSLoader.vue";
+import FSIcon from "../FSIcon.vue";
+import FSSpan from "../FSSpan.vue";
+import FSCard from "../FSCard.vue";
 
 export default defineComponent({
-  name: 'FSMonthAgenda',
+  name: "FSMonthAgenda",
   components: {
     FSAgendaHorizontalEvent,
     FSAgendaHoursRow,
@@ -185,7 +185,7 @@ export default defineComponent({
       default: () => []
     }
   },
-  emits: ['update:start', 'update:end', 'click:eventId'],
+  emits: ["update:start", "update:end", "click:eventId"],
   setup(props) {
     const { getColors } = useColors();
 
@@ -216,20 +216,20 @@ export default defineComponent({
 
     const style = computed((): StyleValue => {
       return {
-        '--fs-agenda-row-day-border-bottom-color': lightColors.base,
+        "--fs-agenda-row-day-border-bottom-color": lightColors.base,
       };
     });
 
     const getDayLabelStyle = (isNowDay: boolean = false) => {
       if (isNowDay) {
         return {
-          '--fs-agenda-label-day-border-bottom-color': primaryColors.base,
-          '--fs-agenda-label-day-border-right-color': lightColors.base,
+          "--fs-agenda-label-day-border-bottom-color": primaryColors.base,
+          "--fs-agenda-label-day-border-right-color": lightColors.base,
         };
       }
       return {
-        '--fs-agenda-label-day-border-bottom-color': lightColors.base,
-        '--fs-agenda-label-day-border-right-color': lightColors.base,
+        "--fs-agenda-label-day-border-bottom-color": lightColors.base,
+        "--fs-agenda-label-day-border-right-color": lightColors.base,
       };
     };
 

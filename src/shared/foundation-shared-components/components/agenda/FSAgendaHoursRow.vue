@@ -59,19 +59,19 @@
 </template>
 
 <script lang="ts">
-import { defineComponent, computed, type StyleValue } from 'vue';
+import { defineComponent, computed, type StyleValue } from "vue";
 
 import { useBreakpoints, useColors } from "@dative-gpi/foundation-shared-components/composables";
 import { ColorEnum } from "@dative-gpi/foundation-shared-components/models";
 
-import FSText from '../FSText.vue';
-import FSRow from '../FSRow.vue';
-import FSCard from '../FSCard.vue';
-import FSSpan from '../FSSpan.vue';
-import FSCol from '../FSCol.vue';
+import FSText from "../FSText.vue";
+import FSRow from "../FSRow.vue";
+import FSCard from "../FSCard.vue";
+import FSSpan from "../FSSpan.vue";
+import FSCol from "../FSCol.vue";
 
 export default defineComponent({
-  name: 'FSAgendaHoursRow',
+  name: "FSAgendaHoursRow",
   components: {
     FSCard,
     FSCol,
@@ -137,15 +137,15 @@ export default defineComponent({
     const getMarkerStyle = (isNowHour: boolean): StyleValue => {
       if(isNowHour) {
         return {
-          '--fs-agenda-hours-row-marker-color': primaryColors.base,
+          "--fs-agenda-hours-row-marker-color": primaryColors.base,
         }
       }
       return {
-        '--fs-agenda-hours-row-marker-color': lightColors.base,
+        "--fs-agenda-hours-row-marker-color": lightColors.base,
       }
     };
 
-    const to2Digits = (value: number) => value.toString().padStart(2, '0');
+    const to2Digits = (value: number) => value.toString().padStart(2, "0");
 
     return {
       hours,

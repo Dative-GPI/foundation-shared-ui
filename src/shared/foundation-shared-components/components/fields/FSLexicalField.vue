@@ -247,7 +247,7 @@ import FSIcon from "../FSIcon.vue";
 import FSCard from "../FSCard.vue";
 import FSText from "../FSText.vue";
 import FSSpan from "../FSSpan.vue";
-import FSMenu from '../FSMenu.vue';
+import FSMenu from "../FSMenu.vue";
 import FSCol from "../FSCol.vue";
 import FSRow from "../FSRow.vue";
 
@@ -346,19 +346,19 @@ export default defineComponent({
     const config = {
       namespace: "MyEditor",
       theme: {
-        paragraph: 'text-body',
+        paragraph: "text-body",
         heading: {
-          h1: 'text-h1',
-          h2: 'text-h2',
-          h3: 'text-h3'
+          h1: "text-h1",
+          h2: "text-h2",
+          h3: "text-h3"
         },
-        link: 'editor-link',
+        link: "editor-link",
         text: {
-          bold: 'editor-text-bold',
-          italic: 'editor-text-italic',
-          underline: 'editor-text-underline',
-          strikethrough: 'editor-text-strikethrough',
-          underlineStrikethrough: 'editor-text-underline-strikethrough'
+          bold: "editor-text-bold",
+          italic: "editor-text-italic",
+          underline: "editor-text-underline",
+          strikethrough: "editor-text-strikethrough",
+          underlineStrikethrough: "editor-text-underline-strikethrough"
         }
       },
       nodes: [

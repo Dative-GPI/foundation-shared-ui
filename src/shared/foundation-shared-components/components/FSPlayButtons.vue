@@ -45,11 +45,11 @@
 <script lang="ts">
 import { defineComponent } from "vue";
 
-import { ColorEnum } from '@dative-gpi/foundation-shared-components/models';
+import { ColorEnum } from "@dative-gpi/foundation-shared-components/models";
 
-import FSIcon from '@dative-gpi/foundation-shared-components/components/FSIcon.vue';
-import FSCard from '@dative-gpi/foundation-shared-components/components/FSCard.vue';
-import FSRow from '@dative-gpi/foundation-shared-components/components/FSRow.vue';
+import FSIcon from "@dative-gpi/foundation-shared-components/components/FSIcon.vue";
+import FSCard from "@dative-gpi/foundation-shared-components/components/FSCard.vue";
+import FSRow from "@dative-gpi/foundation-shared-components/components/FSRow.vue";
 
 export default defineComponent({
   name: "FSPlayButtons",
@@ -64,7 +64,7 @@ export default defineComponent({
       required: true,
     }
   },
-  emits: ['update:modelValue', 'click:backward', 'click:forward'],
+  emits: ["update:modelValue", "click:backward", "click:forward"],
   setup() {
     return {
       ColorEnum

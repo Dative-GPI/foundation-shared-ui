@@ -174,7 +174,7 @@
 </template>
 
 <script lang="ts">
-import { defineComponent, computed, type PropType, type StyleValue } from 'vue';
+import { defineComponent, computed, type PropType, type StyleValue } from "vue";
 
 import { useTranslations as useTranslationsProvider } from "@dative-gpi/bones-ui";
 import { useDateFormat } from "@dative-gpi/foundation-shared-services/composables";
@@ -182,18 +182,18 @@ import { useDateFormat } from "@dative-gpi/foundation-shared-services/composable
 import { useColors } from "@dative-gpi/foundation-shared-components/composables";
 import { ColorEnum, type FSAgendaEvent } from "@dative-gpi/foundation-shared-components/models";
 
-import FSAgendaHorizontalEvent from './FSAgendaHorizontalEvent.vue';
-import FSAgendaHoursRow from './FSAgendaHoursRow.vue';
-import FSCard from '../FSCard.vue';
-import FSCol from '../FSCol.vue';
-import FSRow from '../FSRow.vue';
-import FSLoader from '../FSLoader.vue';
-import FSSpan from '../FSSpan.vue';
-import FSIcon from '../FSIcon.vue';
-import FSText from '../FSText.vue';
+import FSAgendaHorizontalEvent from "./FSAgendaHorizontalEvent.vue";
+import FSAgendaHoursRow from "./FSAgendaHoursRow.vue";
+import FSCard from "../FSCard.vue";
+import FSCol from "../FSCol.vue";
+import FSRow from "../FSRow.vue";
+import FSLoader from "../FSLoader.vue";
+import FSSpan from "../FSSpan.vue";
+import FSIcon from "../FSIcon.vue";
+import FSText from "../FSText.vue";
 
 export default defineComponent({
-  name: 'FSWeekAgenda',
+  name: "FSWeekAgenda",
   components: {
     FSAgendaHorizontalEvent,
     FSAgendaHoursRow,
@@ -235,7 +235,7 @@ export default defineComponent({
       default: () => []
     }
   },
-  emits: ['click:eventId'],
+  emits: ["click:eventId"],
   setup(props) {
     const { $tr } = useTranslationsProvider();
     const { getColors } = useColors();
@@ -250,13 +250,13 @@ export default defineComponent({
 
     const weekDays = computed(() => {
       const daysOfWeek = [
-        $tr('ui.common.sunday-short', 'SUN'),
-        $tr('ui.common.monday-short', 'MON'),
-        $tr('ui.common.tuesday-short', 'TUE'),
-        $tr('ui.common.wednesday-short', 'WED'),
-        $tr('ui.common.thursday-short', 'THU'),
-        $tr('ui.common.friday-short', 'FRI'),
-        $tr('ui.common.saturday-short', 'SAT')
+        $tr("ui.common.sunday-short", "SUN"),
+        $tr("ui.common.monday-short", "MON"),
+        $tr("ui.common.tuesday-short", "TUE"),
+        $tr("ui.common.wednesday-short", "WED"),
+        $tr("ui.common.thursday-short", "THU"),
+        $tr("ui.common.friday-short", "FRI"),
+        $tr("ui.common.saturday-short", "SAT")
       ];
       const weekDaysArray = [];
       const nowDate = new Date(props.now);
@@ -281,24 +281,24 @@ export default defineComponent({
 
     const style = computed((): StyleValue => {
       return {
-        '--fs-agenda-row-day-border-bottom-color': lightColors.base,
+        "--fs-agenda-row-day-border-bottom-color": lightColors.base,
       };
     });
 
     const to2Digits = (value: number | string) => {
-      return value.toString().padStart(2, '0');
+      return value.toString().padStart(2, "0");
     };
 
     const getDayLabelStyle = (isNowDay: boolean = false) => {
       if (isNowDay) {
         return {
-          '--fs-agenda-label-day-border-bottom-color': primaryColors.base,
-          '--fs-agenda-label-day-border-right-color': lightColors.base,
+          "--fs-agenda-label-day-border-bottom-color": primaryColors.base,
+          "--fs-agenda-label-day-border-right-color": lightColors.base,
         };
       }
       return {
-        '--fs-agenda-label-day-border-bottom-color': lightColors.base,
-        '--fs-agenda-label-day-border-right-color': lightColors.base,
+        "--fs-agenda-label-day-border-bottom-color": lightColors.base,
+        "--fs-agenda-label-day-border-right-color": lightColors.base,
       };
     };
 

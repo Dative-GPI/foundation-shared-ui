@@ -73,8 +73,8 @@ import FSTile from "./FSTile.vue";
 import FSSpan from "../FSSpan.vue";
 import FSRow from "../FSRow.vue";
 import FSCol from "../FSCol.vue";
-import FSIconCard from '../FSIconCard.vue';
-import FSChip from '../FSChip.vue';
+import FSIconCard from "../FSIconCard.vue";
+import FSChip from "../FSChip.vue";
 
 
 export default defineComponent({

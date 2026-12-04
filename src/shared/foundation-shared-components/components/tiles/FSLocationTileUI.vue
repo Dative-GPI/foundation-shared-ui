@@ -55,11 +55,11 @@
 <script lang="ts">
 import { defineComponent, type PropType } from "vue";
 
-import { capNumberToString } from '@dative-gpi/foundation-shared-components/utils';
+import { capNumberToString } from "@dative-gpi/foundation-shared-components/utils";
 import { type ColorBase, ColorEnum } from "@dative-gpi/foundation-shared-components/models";
 
-import FSEntityCountBadge from './FSEntityCountBadge.vue';
-import FSSimpleTileUI from './FSSimpleTileUI.vue';
+import FSEntityCountBadge from "./FSEntityCountBadge.vue";
+import FSSimpleTileUI from "./FSSimpleTileUI.vue";
 import FSIcon from "../FSIcon.vue";
 import FSColor from "../FSColor.vue";
 import FSSpan from "../FSSpan.vue";

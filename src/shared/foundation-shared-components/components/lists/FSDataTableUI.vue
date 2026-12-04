@@ -754,7 +754,7 @@ import FSToggleSet from "../FSToggleSet.vue";
 import FSDraggable from "./FSDraggable.vue";
 import FSCheckbox from "../FSCheckbox.vue";
 import FSDivider from "../FSDivider.vue";
-import FSButton from '../FSButton.vue';
+import FSButton from "../FSButton.vue";
 import FSCard from "../FSCard.vue";
 import FSChip from "../FSChip.vue";
 import FSIcon from "../FSIcon.vue";
@@ -1378,10 +1378,10 @@ export default defineComponent({
         return;
       }
       if (innerSortBy.value?.key !== header.value) {
-        innerSortBy.value = { key: header.value, order: 'asc' };
+        innerSortBy.value = { key: header.value, order: "asc" };
       }
-      else if (innerSortBy.value.order === 'asc') {
-        innerSortBy.value.order = 'desc' ;
+      else if (innerSortBy.value.order === "asc") {
+        innerSortBy.value.order = "desc" ;
       }
       else {
         innerSortBy.value = null;
@@ -1481,7 +1481,7 @@ export default defineComponent({
                 target.classList.add("fs-dropzone-include");
                 const tbodyElement = (event.target as HTMLElement)?.closest(elementContainerSelector) as HTMLElement ?? null;
                 if (tbodyElement !== null) {
-                  resetRowIndex(+dragged!.getAttribute('data-initial-index')!, Array.from(tbodyElement.children).indexOf(dragged), dragged, tbodyElement);
+                  resetRowIndex(+dragged!.getAttribute("data-initial-index")!, Array.from(tbodyElement.children).indexOf(dragged), dragged, tbodyElement);
                 }
               }
             }
@@ -1540,7 +1540,7 @@ export default defineComponent({
 
       if (draggedElement != null) {
         const target = (event.target as HTMLElement)?.closest(elementSelector);
-        const draggedData = JSON.parse(event.dataTransfer?.getData("text/plain") ?? draggedElement.dataset.item ?? '{}');
+        const draggedData = JSON.parse(event.dataTransfer?.getData("text/plain") ?? draggedElement.dataset.item ?? "{}");
         const itemsData = draggedData.item ?? draggedData.raw;
         const rowData = row.item ?? row.raw;
 

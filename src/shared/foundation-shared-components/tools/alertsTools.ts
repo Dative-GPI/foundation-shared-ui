@@ -21,19 +21,19 @@ export const AlertTools = {
   statusLabel(value: AlertStatus): string {
     switch (value) {
       case AlertStatus.Pending:
-        return $tr('ui.alert-status.pending', 'Pending');
+        return $tr("ui.alert-status.pending", "Pending");
       case AlertStatus.Untriggered:
-        return $tr('ui.alert-status.untriggered', 'Untriggered');
+        return $tr("ui.alert-status.untriggered", "Untriggered");
       case AlertStatus.Unresolved:
-        return $tr('ui.alert-status.unresolved', 'Unresolved');
+        return $tr("ui.alert-status.unresolved", "Unresolved");
       case AlertStatus.Resolved:
-        return $tr('ui.alert-status.resolved', 'Resolved');
+        return $tr("ui.alert-status.resolved", "Resolved");
       case AlertStatus.Expired:
-        return $tr('ui.alert-status.expired', 'Expired');
+        return $tr("ui.alert-status.expired", "Expired");
       case AlertStatus.Triggered:
-        return $tr('ui.alert-status.triggered', 'Triggered');
+        return $tr("ui.alert-status.triggered", "Triggered");
       case AlertStatus.Abandoned:
-        return $tr('ui.alert-status.abandoned', 'Abandoned');
+        return $tr("ui.alert-status.abandoned", "Abandoned");
       default: return "";
     }
   },
@@ -74,9 +74,9 @@ export const AlertTools = {
   },
   criticityLabel(value: Criticity): string {
     switch (value) {
-      case Criticity.Information: return $tr('ui.common.information', 'Information');
-      case Criticity.Warning: return $tr('ui.common.warning', 'Warning');
-      case Criticity.Error: return $tr('ui.common.error', 'Error');
+      case Criticity.Information: return $tr("ui.common.information", "Information");
+      case Criticity.Warning: return $tr("ui.common.warning", "Warning");
+      case Criticity.Error: return $tr("ui.common.error", "Error");
       default: return $tr("ui.common.none", "None");
     }
   },
@@ -123,8 +123,8 @@ export const prettyDuration = (n: number | undefined) => {
   const seconds = Math.floor(n - day * 24 * 60 * 60 - hours * 60 * 60 - minutes * 60);
 
   return day > 0 ?
-    `${getTimeBestString(day * 24 * 60 * 60)} ${hours > 0 ? getTimeBestString(hours * 60 * 60) : ''} ${minutes > 0 ? getTimeBestString(minutes * 60) : ''} ${getTimeBestString(seconds)}`
+    `${getTimeBestString(day * 24 * 60 * 60)} ${hours > 0 ? getTimeBestString(hours * 60 * 60) : ""} ${minutes > 0 ? getTimeBestString(minutes * 60) : ""} ${getTimeBestString(seconds)}`
     : hours > 0
-      ? `${getTimeBestString(hours * 60 * 60)} ${minutes > 0 ? getTimeBestString(minutes * 60) : ''} ${getTimeBestString(seconds)}`
-      : `${minutes > 0 ? getTimeBestString(minutes * 60) : ''} ${getTimeBestString(seconds)}`;
+      ? `${getTimeBestString(hours * 60 * 60)} ${minutes > 0 ? getTimeBestString(minutes * 60) : ""} ${getTimeBestString(seconds)}`
+      : `${minutes > 0 ? getTimeBestString(minutes * 60) : ""} ${getTimeBestString(seconds)}`;
 };

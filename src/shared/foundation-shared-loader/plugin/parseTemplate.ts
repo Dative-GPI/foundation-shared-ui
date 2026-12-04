@@ -1,4 +1,4 @@
-import { camelize, capitalize } from 'vue'
+import { camelize, capitalize } from "vue"
 
 export function parseTemplate (source: string) {
   const components = createSet(source.matchAll(/(?:var|const) (\w+) = _resolveComponent\("([\w-.]+)"\);?/gm))

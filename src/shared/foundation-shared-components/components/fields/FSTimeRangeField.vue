@@ -148,11 +148,11 @@ export default defineComponent({
     const dateTypeItems = [
       {
         id: DateType.Local,
-        label: $tr('ui.common.local', 'Local')
+        label: $tr("ui.common.local", "Local")
       },
       {
         id: DateType.UTC,
-        label: $tr('ui.common.utc', 'UTC')
+        label: $tr("ui.common.utc", "UTC")
       }
     ];
 

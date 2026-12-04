@@ -34,7 +34,7 @@ export default defineComponent({
     }
     
   },
-  emits: ['update:modelValue'],
+  emits: ["update:modelValue"],
   setup() {
     
     const displayAsItems = computed(()=>{
