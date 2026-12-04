@@ -22,7 +22,7 @@ Bibliothèque front (Vue 3 + Vuetify 3) des produits DATIVE, publiée sur npm so
 | `dev/storybook` | Catalogue, mocks d'API (`src/mocks`, `src/plugins/axiosmock.ts`) | tout |
 | `tests` | Tests Jest des fonctions pures | tout |
 
-Les dépendances entre paquets ne remontent jamais : shared n'importe rien de core ni d'admin, un domaine n'importe aucun service, **un service n'importe jamais rien d'un paquet de composants** (ni composant, ni modèle, ni utilitaire). Ce qui est partagé entre services et composants vit dans le domaine. Violations existantes, à corriger et non à copier : `useMagicFieldProvider.ts`, `useDataTables.ts`, `useDashboardExplorerElements.ts`, `useDeviceExplorerElements.ts` (dans `core-services`).
+Les dépendances entre paquets ne remontent jamais : shared n'importe rien de core ni d'admin, un domaine n'importe aucun service, **un service n'importe jamais rien d'un paquet de composants** (ni composant, ni modèle, ni utilitaire). Ce qui est partagé entre services et composants vit dans le domaine. Les dernières violations (dans `core-services`) sont corrigées par #755.
 
 ## Commandes
 
