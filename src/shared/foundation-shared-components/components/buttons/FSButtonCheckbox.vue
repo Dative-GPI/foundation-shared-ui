@@ -1,8 +1,8 @@
 <template>
   <FSButton
-    :disabled="$props.disabled"
+    :disabled="props.disabled"
     :prependIcon="prependIcon"
-    :load="$props.load"
+    :load="props.load"
     :variant="variant"
     @click.stop="onClick"
     v-bind="$attrs"
@@ -63,6 +63,7 @@ export default defineComponent({
     };
 
     return {
+      props,
       prependIcon,
       variant,
       onClick

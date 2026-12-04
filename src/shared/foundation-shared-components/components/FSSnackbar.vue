@@ -1,11 +1,11 @@
 <template>
   <v-snackbar
     class="fs-snackbar"
-    :modelValue="$props.modelValue"
+    :modelValue="props.modelValue"
     @update:modelValue="$emit('update:modelValue', $event)"
-    :multi-line="$props.multiLine"
-    :location="$props.location"
-    :timeout="$props.timeout"
+    :multi-line="props.multiLine"
+    :location="props.location"
+    :timeout="props.timeout"
     :style="style"
   >
     <slot>
@@ -15,27 +15,27 @@
         gap="12px"
       >
         <FSIcon
-          v-if="$props.icon"
+          v-if="props.icon"
         >
-          {{ $props.icon }}
+          {{ props.icon }}
         </FSIcon>
         <FSSpan
-          v-if="$props.text"
-          :ellipsis="!$props.multiLine"
+          v-if="props.text"
+          :ellipsis="!props.multiLine"
         >
-          {{ $props.text }}
+          {{ props.text }}
         </FSSpan>
       </FSRow>
     </slot>
     <template
-      v-if="$slots.actions || $props.closeButton"
+      v-if="$slots.actions || props.closeButton"
       #actions
     >
       <slot
         name="actions"
       >
         <FSButton
-          v-if="$props.closeButton"
+          v-if="props.closeButton"
           icon="mdi-close"
           variant="icon"
           @click="$emit('update:modelValue', false)"
@@ -139,6 +139,7 @@ export default defineComponent({
     });
 
     return {
+      props,
       style
     };
   }

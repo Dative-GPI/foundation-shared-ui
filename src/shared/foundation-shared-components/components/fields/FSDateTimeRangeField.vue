@@ -1,17 +1,17 @@
 <template>
   <FSTextField
     class="fs-date-field"
-    :label="$props.label"
-    :description="$props.description"
-    :color="$props.color"
-    :hideHeader="$props.hideHeader"
-    :required="$props.required"
-    :disabled="$props.disabled"
+    :label="props.label"
+    :description="props.description"
+    :color="props.color"
+    :hideHeader="props.hideHeader"
+    :required="props.required"
+    :disabled="props.disabled"
     :readonly="true"
-    :rules="$props.rules"
+    :rules="props.rules"
     :messages="messages"
     :validateOn="validateOn"
-    :validationValue="$props.modelValue"
+    :validationValue="props.modelValue"
     :modelValue="toShortTimeFormat"
     @click="onClick"
     @update:modelValue="onClear"
@@ -26,7 +26,7 @@
         <FSButton
           variant="icon"
           icon="mdi-calendar"
-          :disabled="$props.disabled"
+          :disabled="props.disabled"
           :color="ColorEnum.Dark"
         />
       </slot>
@@ -42,11 +42,11 @@
     </template>
   </FSTextField>
   <FSDateTimeRangeDialog
-    :title="$props.label"
-    :submitButtonColor="$props.color"
+    :title="props.label"
+    :submitButtonColor="props.color"
     :dialog="dialog"
-    :modelValue="$props.modelValue"
-    :color="$props.color"
+    :modelValue="props.modelValue"
+    :color="props.color"
     @cancel="dialog = false"
     @update:modelValue="onSubmit($event)"
   />
@@ -144,6 +144,7 @@ export default defineComponent({
     };
 
     return {
+      props,
       toShortTimeFormat,
       validateOn,
       ColorEnum,

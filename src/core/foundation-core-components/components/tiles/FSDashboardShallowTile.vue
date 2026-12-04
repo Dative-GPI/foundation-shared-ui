@@ -1,8 +1,8 @@
 <template>
   <FSLoadTile
     v-if="getting"
-    :selectable="$props.selectable"
-    :modelValue="$props.modelValue"
+    :selectable="props.selectable"
+    :modelValue="props.modelValue"
     @update:modelValue="$emit('update:modelValue', $event)"
   />
   <FSDashboardShallowTileUI
@@ -11,16 +11,16 @@
     :code="entity.code"
     :label="entity.label"
     :imageId="entity.imageId"
-    :selectable="$props.selectable"
+    :selectable="props.selectable"
     :bottomColor="entity.colors"
-    :modelValue="$props.modelValue"
+    :modelValue="props.modelValue"
     @update:modelValue="$emit('update:modelValue', $event)"
     v-bind="$attrs"
   />
 </template>
 
 <script lang="ts">
-import { defineComponent, onMounted, watch } from "vue";
+import { defineComponent, watch } from "vue";
 
 import { useDashboardShallow } from "@dative-gpi/foundation-core-services/composables";
 
@@ -53,15 +53,12 @@ export default defineComponent({
   setup(props) {
     const { get, getting, entity } = useDashboardShallow();
 
-    onMounted(() => {
-      get(props.dashboardShallowId);
-    });
-
     watch(() => props.dashboardShallowId, () => {
       get(props.dashboardShallowId);
-    });
+    }, { immediate: true });
 
     return {
+      props,
       getting,
       entity
     };

@@ -1,10 +1,10 @@
 <template>
   <FSChip
-    :height="$props.height"
-    :width="$props.width"
-    :variant="$props.variant"
+    :height="props.height"
+    :width="props.width"
+    :variant="props.variant"
     :color="chipColor"
-    :disableHoverStyle="$props.disableHoverStyle"
+    :disableHoverStyle="props.disableHoverStyle"
   >
     <FSRow
       align="center-center"
@@ -18,16 +18,16 @@
         :wrap="false"
       >
         <FSIcon
-          :color="$props.iconColor"
-          :size="$props.iconSize"
+          :color="props.iconColor"
+          :size="props.iconSize"
         >
-          {{ $props.icon }}
+          {{ props.icon }}
         </FSIcon>
         <FSText
           font="text-overline"
           :color="textColor"
         >
-          {{ $props.label }}
+          {{ props.label }}
         </FSText>
       </FSRow>
     </FSRow>
@@ -106,6 +106,7 @@ export default defineComponent({
     const textColor = getColors(ColorEnum.Dark).dark;
 
     return {
+      props,
       chipColor,
       textColor,
       ColorEnum

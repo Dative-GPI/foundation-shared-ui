@@ -7,7 +7,7 @@
     :style="style"
   >
     <FSLoader
-      v-if="$props.loading"
+      v-if="props.loading"
       width="100%"
       height="100%"
     />
@@ -18,7 +18,7 @@
       :wrap="false"
     >
       <FSAgendaHoursCol
-        :displayNow="$props.nowIsInSelectedRange"
+        :displayNow="props.nowIsInSelectedRange"
         :modelValue="nowHour"
       />
       <FSCol
@@ -46,9 +46,9 @@
             <FSAgendaVerticalEvent
               v-for="event in dayEvents"
               :key="event.id"
-              :variant="event.end < now ? 'past' : event.start > now ? 'future' : 'current'"
-              :now="now"
-              :dayStart="$props.start"
+              :variant="event.end < props.now ? 'past' : event.start > props.now ? 'future' : 'current'"
+              :now="props.now"
+              :dayStart="props.start"
               :label="event.label"
               :start="event.start"
               :end="event.end"
@@ -115,21 +115,21 @@
 </template>
 
 <script lang="ts">
-import { defineComponent, type PropType, computed, type StyleValue } from 'vue';
+import { defineComponent, type PropType, computed, type StyleValue } from "vue";
 
 import { useColors } from "@dative-gpi/foundation-shared-components/composables";
 import { ColorEnum, type FSAgendaEvent } from "@dative-gpi/foundation-shared-components/models";
 
-import FSCol from '../FSCol.vue';
-import FSRow from '../FSRow.vue';
-import FSAgendaHoursCol from './FSAgendaHoursCol.vue';
-import FSAgendaVerticalEvent from './FSAgendaVerticalEvent.vue';
-import FSIcon from '../FSIcon.vue';
-import FSSpan from '../FSSpan.vue';
-import FSLoader from '../FSLoader.vue';
+import FSCol from "../FSCol.vue";
+import FSRow from "../FSRow.vue";
+import FSAgendaHoursCol from "./FSAgendaHoursCol.vue";
+import FSAgendaVerticalEvent from "./FSAgendaVerticalEvent.vue";
+import FSIcon from "../FSIcon.vue";
+import FSSpan from "../FSSpan.vue";
+import FSLoader from "../FSLoader.vue";
 
 export default defineComponent({
-  name: 'FSDayAgenda',
+  name: "FSDayAgenda",
   components: {
     FSAgendaHoursCol,
     FSAgendaVerticalEvent,
@@ -169,7 +169,7 @@ export default defineComponent({
       required: true
     },
   },
-  emits: ['click:eventId'],
+  emits: ["click:eventId"],
   setup(props) {
     const { getColors } = useColors();
 
@@ -185,11 +185,12 @@ export default defineComponent({
 
     const style = computed((): StyleValue => {
       return {
-        '--fs-day-agenda-hour-line-color': lightColors.light,
+        "--fs-day-agenda-hour-line-color": lightColors.light,
       };
     });
 
     return {
+      props,
       dayEvents,
       nowHour,
       style

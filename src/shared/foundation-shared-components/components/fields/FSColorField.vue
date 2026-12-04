@@ -1,12 +1,12 @@
 <template>
   <FSBaseField
     class="fs-color-field"
-    :description="$props.description"
-    :hideHeader="$props.hideHeader"
-    :disabled="$props.disabled"
-    :required="$props.required"
-    :label="$props.label"
-    :width="$props.width"
+    :description="props.description"
+    :hideHeader="props.hideHeader"
+    :disabled="props.disabled"
+    :required="props.required"
+    :label="props.label"
+    :width="props.width"
     :style="style"
     :modelValue="innerColor"
     v-bind="$attrs"
@@ -15,7 +15,7 @@
       :id="activatorId"
       padding="8px"
       width="100%"
-      :class="{ 'fs-color-field-disabled': $props.disabled }"
+      :class="{ 'fs-color-field-disabled': props.disabled }"
     >
       <FSRow
         align="center-center"
@@ -38,7 +38,7 @@
     min-width="300px"
     :activator="`#${activatorId}`"
     :closeOnContentClick="false"
-    :modelValue="menu && !$props.disabled"
+    :modelValue="menu && !props.disabled"
     @update:modelValue="menu = $event"
   >
     <FSCard
@@ -49,10 +49,10 @@
         width="fill"
       >
         <v-color-picker
-          v-if="!$props.onlyBaseColors"
+          v-if="!props.onlyBaseColors"
           class="fs-color-field-picker"
           mode="hexa"
-          :modes="allowOpacity ? ['hexa', 'rgba'] : ['hex', 'rgb']"
+          :modes="props.allowOpacity ? ['hexa', 'rgba'] : ['hex', 'rgb']"
           :elevation="0"
           :modelValue="fullColor"
           @update:modelValue="onSubmit"
@@ -198,7 +198,7 @@ export default defineComponent({
 
     const reset = (): void => {
       if (props.modelValue) {
-        innerColor.value = getColors(props.modelValue)['base'];
+        innerColor.value = getColors(props.modelValue)["base"];
         innerOpacity.value = getHexFromPercentage(props.opacityValue);
         fullColor.value = innerColor.value + innerOpacity.value;
       }
@@ -214,6 +214,7 @@ export default defineComponent({
     }, { immediate: true });
 
     return {
+      props,
       getPercentageFromHex,
       getBasePaletteColors,
       innerOpacity,

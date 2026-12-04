@@ -5,18 +5,18 @@
     >
       <FSTextField
         class="fs-date-field"
-        :label="$props.label"
-        :description="$props.description"
-        :color="$props.color"
-        :hideHeader="$props.hideHeader"
-        :required="$props.required"
-        :disabled="$props.disabled"
+        :label="props.label"
+        :description="props.description"
+        :color="props.color"
+        :hideHeader="props.hideHeader"
+        :required="props.required"
+        :disabled="props.disabled"
         :readonly="true"
-        :rules="$props.rules"
+        :rules="props.rules"
         :messages="messages"
         :validateOn="validateOn"
-        :validationValue="$props.modelValue"
-        :modelValue="epochToLongDateFormat($props.modelValue)"
+        :validationValue="props.modelValue"
+        :modelValue="epochToLongDateFormat(props.modelValue)"
         @update:modelValue="onClear"
         @click="openMobileOverlay"
       >
@@ -29,7 +29,7 @@
             <FSButton
               variant="icon"
               icon="mdi-calendar"
-              :disabled="$props.disabled"
+              :disabled="props.disabled"
               :color="ColorEnum.Dark"
               @click="openMobileOverlay"
             />
@@ -55,12 +55,12 @@
             width="hug"
           >
             <FSCalendar
-              :color="$props.color"
+              :color="props.color"
               v-model="innerDate"
             />
             <FSButton
               width="100%"
-              :color="$props.color"
+              :color="props.color"
               :label="$tr('ui.common.validate', 'Validate')"
               @click="onSubmit"
             />
@@ -74,28 +74,28 @@
       <FSMenu
         min-width="300px"
         :closeOnContentClick="false"
-        :modelValue="menu && !$props.disabled"
+        :modelValue="menu && !props.disabled"
         @update:modelValue="menu = $event"
       >
         <template
-          #activator="{ props }"
+          #activator="{ props: activatorProps }"
         >
           <FSTextField
             class="fs-date-field"
-            :label="$props.label"
-            :description="$props.description"
-            :color="$props.color"
-            :hideHeader="$props.hideHeader"
-            :required="$props.required"
-            :disabled="$props.disabled"
+            :label="props.label"
+            :description="props.description"
+            :color="props.color"
+            :hideHeader="props.hideHeader"
+            :required="props.required"
+            :disabled="props.disabled"
             :readonly="true"
-            :rules="$props.rules"
+            :rules="props.rules"
             :messages="messages"
             :validateOn="validateOn"
-            :validationValue="$props.modelValue"
-            :modelValue="epochToLongDateFormat($props.modelValue)"
+            :validationValue="props.modelValue"
+            :modelValue="epochToLongDateFormat(props.modelValue)"
             @update:modelValue="onClear"
-            v-bind="props"
+            v-bind="activatorProps"
           >
             <template
               #prepend-inner
@@ -106,7 +106,7 @@
                 <FSButton
                   variant="icon"
                   icon="mdi-calendar"
-                  :disabled="$props.disabled"
+                  :disabled="props.disabled"
                   :color="ColorEnum.Dark"
                 />
               </slot>
@@ -131,12 +131,12 @@
             width="hug"
           >
             <FSCalendar
-              :color="$props.color"
+              :color="props.color"
               v-model="innerDate"
             />
             <FSButton
               width="100%"
-              :color="$props.color"
+              :color="props.color"
               :label="$tr('ui.common.validate', 'Validate')"
               @click="onSubmit"
             />
@@ -160,7 +160,7 @@ import FSTextField from "./FSTextField.vue";
 import FSCalendar from "../FSCalendar.vue";
 import FSButton from "../FSButton.vue";
 import FSCard from "../FSCard.vue";
-import FSMenu from '../FSMenu.vue';
+import FSMenu from "../FSMenu.vue";
 import FSCol from "../FSCol.vue";
 
 export default defineComponent({
@@ -254,6 +254,7 @@ export default defineComponent({
     });
 
     return {
+      props,
       isExtraSmall,
       validateOn,
       ColorEnum,

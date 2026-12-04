@@ -5,14 +5,14 @@
     :wrap="false"
   >
     <FSConnectivity
-      v-if="$props.deviceConnectivity && $props.deviceConnectivity.status != ConnectivityStatus.None"
-      :deviceConnectivity="$props.deviceConnectivity"
+      v-if="props.deviceConnectivity && props.deviceConnectivity.status != ConnectivityStatus.None"
+      :deviceConnectivity="props.deviceConnectivity"
     />
     <FSWorstAlert
-      v-if="$props.deviceWorstAlert"
-      :deviceWorstAlert="$props.deviceWorstAlert"
-      :deviceAlerts="$props.deviceAlerts"
-      :alertTo="$props.alertTo"
+      v-if="props.deviceWorstAlert"
+      :deviceWorstAlert="props.deviceWorstAlert"
+      :deviceAlerts="props.deviceAlerts"
+      :alertTo="props.alertTo"
     />
     <FSStatus
       v-for="status in statuses"
@@ -100,6 +100,7 @@ export default defineComponent({
     });
 
     return {
+      props,
       ConnectivityStatus,
       statuses
     };

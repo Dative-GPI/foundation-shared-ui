@@ -1,6 +1,6 @@
 import _ from "lodash";
 import type { WidgetCategory } from "@dative-gpi/foundation-shared-domain/enums";
-import type { WidgetTemplateType } from '@dative-gpi/foundation-shared-domain/enums/widgetTemplates';
+import type { WidgetTemplateType } from "@dative-gpi/foundation-shared-domain/enums/widgetTemplates";
 
 const clean = <T>(meta: T): T => {
   const newMeta = _.cloneDeepWith(meta, (value) => {

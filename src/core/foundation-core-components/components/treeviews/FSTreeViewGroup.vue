@@ -1,10 +1,10 @@
 <template>
   <FSTreeViewField
-    :label="$props.label ?? $tr('ui.common.group', 'Group')"
-    :multiple="$props.multiple"
+    :label="props.label ?? $tr('ui.common.group', 'Group')"
+    :multiple="props.multiple"
     :loading="fetchingGroups"
     :items="groups"
-    :modelValue="$props.modelValue"
+    :modelValue="props.modelValue"
     @update:modelValue="onUpdate"
     v-bind="$attrs"
   >
@@ -86,6 +86,7 @@ export default defineComponent({
     );
 
     return {
+      props,
       fetchingGroups,
       groups,
       onUpdate

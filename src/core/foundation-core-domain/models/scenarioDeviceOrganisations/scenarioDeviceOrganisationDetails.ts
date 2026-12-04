@@ -3,7 +3,7 @@ import type { ApplicationScope } from "@dative-gpi/foundation-shared-domain/enum
 import { ScenarioDeviceOrganisationInfos } from "./scenarioDeviceOrganisationInfos";
 import type { ScenarioDeviceOrganisationInfosDTO } from "./scenarioDeviceOrganisationInfos";
 import type { CreateScenarioParameterOverrideDTO } from "../scenarios/scenarioParameterOverride";
-import type { CreateScenarioTimeRangeDTO } from '../scenarios/scenarioTimeRange';
+import type { CreateScenarioTimeRangeDTO } from "../scenarios/scenarioTimeRange";
 
 
 export class ScenarioDeviceOrganisationDetails extends ScenarioDeviceOrganisationInfos {

@@ -1,10 +1,10 @@
 <template>
   <FSCol
-    :maxWidth="$props.maxWidth"
+    :maxWidth="props.maxWidth"
     :style="style"
   >
     <slot
-      v-if="!$props.hideHeader"
+      v-if="!props.hideHeader"
       name="label"
     >
       <FSRow
@@ -20,10 +20,10 @@
             class="fs-base-field-label"
             font="text-overline"
           >
-            {{ $props.label }}
+            {{ props.label }}
           </FSSpan>
           <FSSpan
-            v-if="$props.label && $props.required"
+            v-if="props.label && props.required"
             class="fs-base-field-label"
             font="text-overline"
             :ellipsis="false"
@@ -37,12 +37,12 @@
           :width="widths.messages"
         >
           <FSSpan
-            v-if="$props.messages && $props.messages.length > 0"
+            v-if="props.messages && props.messages.length > 0"
             class="fs-base-field-messages"
             font="text-overline"
             :style="style"
           >
-            {{ $props.messages.join(", ") }}
+            {{ props.messages.join(", ") }}
           </FSSpan>
         </FSRow>
       </FSRow>
@@ -52,12 +52,12 @@
       name="description"
     >
       <FSSpan
-        v-if="$props.description"
+        v-if="props.description"
         class="fs-base-field-description"
         font="text-overline"
         :lineClamp="2"
       >
-        {{ $props.description }}
+        {{ props.description }}
       </FSSpan>
     </slot>
   </FSCol>
@@ -153,6 +153,7 @@ export default defineComponent({
     }));
 
     return {
+      props,
       widths,
       style,
       slots

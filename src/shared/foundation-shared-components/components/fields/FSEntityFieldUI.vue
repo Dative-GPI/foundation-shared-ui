@@ -1,11 +1,11 @@
 <template>
   <FSBaseField
-    :description="$props.description"
-    :hideHeader="$props.hideHeader"
-    :required="$props.required"
-    :disabled="$props.disabled"
-    :label="$props.label"
-    :messages="messages"
+    :description="props.description"
+    :hideHeader="props.hideHeader"
+    :required="props.required"
+    :disabled="props.disabled"
+    :label="props.label"
+    :messages="props.messages"
   >
     <FSCol
       gap="12px"
@@ -14,11 +14,11 @@
         :wrap="false"
       >
         <FSSelectField
-          :disabled="$props.disabled"
+          :disabled="props.disabled"
           :items="actualEntityTypes"
           :hideHeader="true"
           :clearable="false"
-          :modelValue="$props.entityType"
+          :modelValue="props.entityType"
           @update:modelValue="$emit('update:entityType', $event)"
         />
         <template
@@ -27,7 +27,7 @@
           <FSButton
             icon="mdi-pencil"
             :label="$tr('ui.common.edit', 'Edit')"
-            :disabled="$props.disabled"
+            :disabled="props.disabled"
             @click="$emit('click:select')"
           />
         </template>
@@ -37,13 +37,13 @@
           <FSButton
             icon="mdi-plus-circle-multiple-outline"
             :label="$tr('ui.common.select', 'Select')"
-            :disabled="$props.disabled"
+            :disabled="props.disabled"
             @click="$emit('click:select')"
           />
         </template>
       </FSRow>
       <FSRow
-        v-if="$props.showCount"
+        v-if="props.showCount"
       >
         <template
           v-if="itemsCount > 0"
@@ -63,7 +63,7 @@
               <FSSpan
                 font="text-overline"
               >
-                {{ $tr('entity-field.selected', '{0} selected(s)', itemsCount) }}
+                {{ $tr('entity-field.selected', '{0} selected(s)', props.itemsCount) }}
               </FSSpan>
             </FSRow>
           </FSColor>
@@ -95,8 +95,8 @@
       </FSRow>
 
       <FSFadeOut
-        v-if="$props.showEntities && itemsCount > 0"
-        :maxHeight="$props.listMaxHeight"
+        v-if="props.showEntities && itemsCount > 0"
+        :maxHeight="props.listMaxHeight"
         width="100%"
       >
         <slot
@@ -277,6 +277,7 @@ export default defineComponent({
     });
 
     return {
+      props,
       ColorEnum,
       entityIcon,
       actualEntityTypes

@@ -1,7 +1,7 @@
 <template>
   <FSRadioGroup
     :values="availableConfigurations"
-    :disabled="$props.disabled"
+    :disabled="props.disabled"
     v-model="selectedConfiguration"
   >
     <template
@@ -17,7 +17,7 @@
           {{ $tr("ui.common.day", "Day") }}
         </FSSpan>
         <FSSelectField
-          :disabled="$props.disabled"
+          :disabled="props.disabled"
           :items="dayNumbers"
           :hideHeader="true"
           :clearable="false"
@@ -30,7 +30,7 @@
           {{ $tr("periodic-monthly-field.every-month-at", "every month at") }}
         </FSSpan>
         <FSClock
-          :disabled="$props.disabled"
+          :disabled="props.disabled"
           :color="ColorEnum.Light"
           :hideHeader="true"
           :slider="false"
@@ -48,7 +48,7 @@
           {{ $tr("ui.common.every", "Every") }}
         </FSSpan>
         <FSSelectField
-          :disabled="$props.disabled"
+          :disabled="props.disabled"
           :items="dayWeekNumbers"
           :hideHeader="true"
           :clearable="false"
@@ -56,7 +56,7 @@
           @update:modelValue="onUpdateDayWeekNumber($event)"
         />
         <FSSelectDays
-          :disabled="$props.disabled"
+          :disabled="props.disabled"
           :useAllDays="false"
           :hideHeader="true"
           :modelValue="dayWeek"
@@ -68,7 +68,7 @@
           {{ $tr("ui.common.at", "at") }}
         </FSSpan>
         <FSClock
-          :disabled="$props.disabled"
+          :disabled="props.disabled"
           :color="ColorEnum.Light"
           :hideHeader="true"
           :slider="false"
@@ -165,29 +165,29 @@ export default defineComponent({
     const onUpdateDayNumber = (value: number): void => {
       const hours = Math.floor(value / (60 * 60 * 1000));
       const minutes = Math.floor(value / (60 * 1000) % 60);
-      emit("update:modelValue", [`${minutes}`, `${hours}`, `${value}`, `*`, `*`]);
+      emit("update:modelValue", [`${minutes}`, `${hours}`, `${value}`, "*", "*"]);
     };
 
     const onUpdateDayWeekNumber = (value: number): void => {
       const hours = Math.floor(value / (60 * 60 * 1000));
       const minutes = Math.floor(value / (60 * 1000) % 60);
-      emit("update:modelValue", [`${minutes}`, `${hours}`, `${(value - 1) * 7 + 1}-${value * 7}`, `*`, `${dayWeek.value + 1}`]);
+      emit("update:modelValue", [`${minutes}`, `${hours}`, `${(value - 1) * 7 + 1}-${value * 7}`, "*", `${dayWeek.value + 1}`]);
     };
 
     const onUpdateDayWeek = (value: number): void => {
       const hours = Math.floor(value / (60 * 60 * 1000));
       const minutes = Math.floor(value / (60 * 1000) % 60);
-      emit("update:modelValue", [`${minutes}`, `${hours}`, `${(dayWeekNumber.value - 1) * 7 + 1}-${dayWeekNumber.value * 7}`, `*`, `${value + 1}`]);
+      emit("update:modelValue", [`${minutes}`, `${hours}`, `${(dayWeekNumber.value - 1) * 7 + 1}-${dayWeekNumber.value * 7}`, "*", `${value + 1}`]);
     };
 
     const onUpdateHours = (value: number): void => {
       const hours = Math.floor(value / (60 * 60 * 1000));
       const minutes = Math.floor(value / (60 * 1000) % 60);
       if (selectedConfiguration.value === "customDayNumber") {
-        emit("update:modelValue", [`${minutes}`, `${hours}`, `${dayNumber.value}`, `*`, `*`]);
+        emit("update:modelValue", [`${minutes}`, `${hours}`, `${dayNumber.value}`, "*", "*"]);
       }
       else {
-        emit("update:modelValue", [`${minutes}`, `${hours}`, `${(dayWeekNumber.value - 1) * 7 + 1}-${dayWeekNumber.value * 7}`, `*`, `${dayWeek.value + 1}`]);
+        emit("update:modelValue", [`${minutes}`, `${hours}`, `${(dayWeekNumber.value - 1) * 7 + 1}-${dayWeekNumber.value * 7}`, "*", `${dayWeek.value + 1}`]);
       }
     };
 
@@ -195,14 +195,15 @@ export default defineComponent({
       const hours = Math.floor(time.value / (60 * 60 * 1000));
       const minutes = Math.floor(time.value / (60 * 1000) % 60);
       if(value === "customDayNumber") {
-        emit("update:modelValue", [`${minutes}`, `${hours}`, `${dayNumber.value}`, `*`, `*`]);
+        emit("update:modelValue", [`${minutes}`, `${hours}`, `${dayNumber.value}`, "*", "*"]);
       }
       else {
-        emit("update:modelValue", [`${minutes}`, `${hours}`, `${(dayWeekNumber.value - 1) * 7 + 1}-${dayWeekNumber.value * 7}`, `*`, `${dayWeek.value + 1}`]);
+        emit("update:modelValue", [`${minutes}`, `${hours}`, `${(dayWeekNumber.value - 1) * 7 + 1}-${dayWeekNumber.value * 7}`, "*", `${dayWeek.value + 1}`]);
       }
     });
 
     return {
+      props,
       availableConfigurations,
       selectedConfiguration,
       dayWeekNumbers,

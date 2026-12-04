@@ -19,7 +19,7 @@
           font="text-overline"
           :lineClamp="4"
         >
-          {{ $props.label }}
+          {{ props.label }}
         </FSSpan>
         <FSRow
           align="center-left"
@@ -29,10 +29,10 @@
             :color="ColorEnum.Primary"
             :size="['18px', '16px']"
           >
-            {{ chartIcon(type) }}
+            {{ chartIcon(props.type) }}
           </FSIcon>
           <FSChip
-            v-if="$props.scope === ApplicationScope.OrganisationType"
+            v-if="props.scope === ApplicationScope.OrganisationType"
             :color="ColorEnum.Light"
             :label="$tr('ui.chart-origin.organisation-type', 'Shared')"
           />
@@ -43,15 +43,15 @@
         width="hug"
       >
         <FSImage
-          v-if="$props.imageId"
-          :imageId="$props.imageId"
+          v-if="props.imageId"
+          :imageId="props.imageId"
           :height="['84px', '72px']"
           :width="['84px', '72px']"  
         />
         <FSIconCard
-          v-else-if="$props.icon"
+          v-else-if="props.icon"
           :size="['84px', '72px']"
-          :icon="$props.icon"
+          :icon="props.icon"
         />
       </FSCol>
     </FSRow>
@@ -73,8 +73,8 @@ import FSTile from "./FSTile.vue";
 import FSSpan from "../FSSpan.vue";
 import FSRow from "../FSRow.vue";
 import FSCol from "../FSCol.vue";
-import FSIconCard from '../FSIconCard.vue';
-import FSChip from '../FSChip.vue';
+import FSIconCard from "../FSIconCard.vue";
+import FSChip from "../FSChip.vue";
 
 
 export default defineComponent({
@@ -116,8 +116,9 @@ export default defineComponent({
       default: ApplicationScope.None
     },
   },
-  setup() {
+  setup(props) {
     return {
+      props,
       ColorEnum,
       ApplicationScope,
       chartIcon

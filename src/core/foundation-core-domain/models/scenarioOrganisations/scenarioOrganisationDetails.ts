@@ -12,7 +12,7 @@ import {
   type ScenarioTranslationDTO
 } from "../scenarios";
 import type { CreateChartTimeStepDTO } from "../charts/chartTimeStep";
-import { ScenarioTimeRange, type CreateScenarioTimeRangeDTO, type ScenarioTimeRangeDTO } from '../scenarios/scenarioTimeRange';
+import { ScenarioTimeRange, type CreateScenarioTimeRangeDTO, type ScenarioTimeRangeDTO } from "../scenarios/scenarioTimeRange";
 
 export class ScenarioOrganisationDetails extends ScenarioOrganisationInfos {
   groupByIds: string[];

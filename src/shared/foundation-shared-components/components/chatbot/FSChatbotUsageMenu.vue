@@ -38,7 +38,7 @@
             <FSText
               font="text-overline"
             >
-              {{ epochToMonthYearOnlyFormat($props.periodStart ?? Date.now()) }}
+              {{ epochToMonthYearOnlyFormat(props.periodStart ?? Date.now()) }}
             </FSText>
           </FSRow>
         </FSRow>
@@ -48,15 +48,15 @@
           :endColor="ColorEnum.Primary"
         />
         <FSText
-          v-if="$props.usageAmount !== undefined && $props.totalAuthorizedAmount"
+          v-if="props.usageAmount !== undefined && props.totalAuthorizedAmount"
           font="text-body"
         >
-          {{ $tr('ui.chatbot.usage-amount', "{0}€ used out of {1}€ this month", $props.usageAmount, $props.totalAuthorizedAmount) }}
+          {{ $tr('ui.chatbot.usage-amount', "{0}€ used out of {1}€ this month", props.usageAmount, props.totalAuthorizedAmount) }}
         </FSText>
         <FSButton
           width="100%"
           :label="$tr('ui.chatbot.ask-for-authorization', 'Ask for more credits')"
-          @click="$emit('click:ask-for-authorization')"
+          @click="$emit('click:askForAuthorization')"
         />
       </FSCol>
     </FSCard>
@@ -108,7 +108,7 @@ export default defineComponent({
       default: null
     }
   },
-  emits: ["click:ask-for-authorization"],
+  emits: ["click:askForAuthorization"],
   setup(props) {
     const { epochToMonthYearOnlyFormat } = useDateFormat();
 
@@ -117,6 +117,7 @@ export default defineComponent({
     const usageRate = computed(() => props.totalAuthorizedAmount ? props.usageAmount / props.totalAuthorizedAmount : 0);
 
     return {
+      props,
       menu,
       usageRate,
       ColorEnum,

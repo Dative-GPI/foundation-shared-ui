@@ -1,6 +1,6 @@
 <template>
   <FSCol
-    v-if="$props.allowAlertComment"
+    v-if="props.allowAlertComment"
     padding="24px"
     gap="48px"
     align="center-center"
@@ -89,7 +89,7 @@ export default defineComponent({
     const error = ref<string | null>(null);
 
     const orderedComments = computed(()  => {
-      return _.orderBy(comments.value, ['timestamp'], ['desc']);
+      return _.orderBy(comments.value, ["timestamp"], ["desc"]);
     });
 
     onMounted(() => {
@@ -126,6 +126,7 @@ export default defineComponent({
     }, { immediate: true });
 
     return {
+      props,
       creatingComment,
       orderedComments,
       currentUser,

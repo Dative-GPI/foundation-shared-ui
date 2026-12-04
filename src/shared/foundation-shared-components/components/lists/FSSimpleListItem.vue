@@ -1,12 +1,12 @@
 <template>
   <FSTile
-    v-bind="$props.tileProps"
-    :width="$props.width"
+    v-bind="props.tileProps"
+    :width="props.width"
     height="fit-content"
   >
     <slot
       name="item"
-      :item="{ label, icon, imageId, id }"
+      :item="{ label: props.label, icon: props.icon, imageId: props.imageId, id: props.id }"
     >
       <FSRow
         align="center-left"
@@ -18,25 +18,25 @@
         />
         <slot
           name="itemContent"
-          :item="{ label, icon, imageId, id }"
+          :item="{ label: props.label, icon: props.icon, imageId: props.imageId, id: props.id }"
         >
           <!-- TODO : add draggable option -->
           <FSImage
-            v-if="$props.imageId"
+            v-if="props.imageId"
             width="24px"
             height="24px"
-            :imageId="$props.imageId"
+            :imageId="props.imageId"
             :thumbnail="true"
           />
           <FSIcon
             size="24px"
-            v-else-if="$props.icon"
-            :icon="$props.icon"
+            v-else-if="props.icon"
+            :icon="props.icon"
           />
           <FSSpan
             font="text-overline"
           >
-            {{ $props.label }}
+            {{ props.label }}
           </FSSpan>
         </slot>
         <FSRow
@@ -46,11 +46,11 @@
         >
           <FSButtonEditIcon
             v-if="showEdit"
-            @click="$emit('click:edit', $props.id)"
+            @click="$emit('click:edit', props.id)"
           />
           <FSButtonRemoveIcon
             v-if="showRemove"
-            @click="$emit('click:remove', $props.id)"
+            @click="$emit('click:remove', props.id)"
           />
         </FSRow>
       </FSRow>
@@ -126,6 +126,11 @@ export default defineComponent({
       required: false
     }
   },
-  emits: ["click:edit", "click:remove"]
+  emits: ["click:edit", "click:remove"],
+  setup(props) {
+    return {
+      props
+    };
+  }
 });
 </script>

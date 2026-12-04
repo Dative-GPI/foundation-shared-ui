@@ -1,2 +1,2 @@
-export * from './groupingInfos';
-export * from './groupingDetails';
+export * from "./groupingInfos";
+export * from "./groupingDetails";

@@ -1,18 +1,18 @@
 <template>
   <FSAgendaHorizontalEvent
-    v-if="$props.variant === 'current'"
-    :key="$props.id"
+    v-if="props.variant === 'current'"
+    :key="props.id"
     variant="future"
-    :now="$props.now"
-    :dayStart="$props.dayStart"
-    :label="$props.label"
-    :start="$props.start"
-    :end="$props.end"
-    :icon="$props.icon"
-    :iconBis="$props.iconBis"
-    :id="$props.id"
-    :color="$props.color"
-    @click="$emit('click', $props.id)"
+    :now="props.now"
+    :dayStart="props.dayStart"
+    :label="props.label"
+    :start="props.start"
+    :end="props.end"
+    :icon="props.icon"
+    :iconBis="props.iconBis"
+    :id="props.id"
+    :color="props.color"
+    @click="$emit('click', props.id)"
   >
     <template
       #default="{ label, icon, timeStart, timeEnd, iconBis, variant, width }"
@@ -30,47 +30,47 @@
     </template>
   </FSAgendaHorizontalEvent>
   <FSCard
-    v-if="$props.variant !== 'current' || $props.dayStart < $props.now"
-    :class="`fs-agenda-event fs-agenda-event-${$props.variant}`"
-    :variant="$props.variant === 'current' ? 'full' : 'standard'"
+    v-if="props.variant !== 'current' || props.dayStart < props.now"
+    :class="`fs-agenda-event fs-agenda-event-${props.variant}`"
+    :variant="props.variant === 'current' ? 'full' : 'standard'"
     :style="style"
-    :color="$props.color"
+    :color="props.color"
     :width="`${width}%`"
     height="calc(100% - 4px)"
     :border="false"
-    @click="$emit('click', $props.id)"
+    @click="$emit('click', props.id)"
   >
     <slot
       name="default"
-      :label="label"
-      :icon="icon"
-      :iconBis="endToday ? iconBis : null"
-      :timeStart="epochToShortTimeOnlyFormat($props.start)"
-      :timeEnd="epochToShortTimeOnlyFormat($props.end)"
-      :variant="$props.variant"
+      :label="props.label"
+      :icon="props.icon"
+      :iconBis="endToday ? props.iconBis : null"
+      :timeStart="epochToShortTimeOnlyFormat(props.start)"
+      :timeEnd="epochToShortTimeOnlyFormat(props.end)"
+      :variant="props.variant"
       :width="width"
     />
   </FSCard>
 </template>
 
 <script lang="ts">
-import { defineComponent, computed, type StyleValue, type PropType } from 'vue';
+import { defineComponent, computed, type StyleValue, type PropType } from "vue";
 
 import { useDateFormat } from "@dative-gpi/foundation-shared-services/composables";
 
-import FSCard from '../FSCard.vue';
+import FSCard from "../FSCard.vue";
 
 
 export default defineComponent({
-  name: 'FSAgendaHorizontalEvent',
+  name: "FSAgendaHorizontalEvent",
   components: {
     FSCard
   },
-  emits: ['click'],
+  emits: ["click"],
   props: {
     variant: {
-      type: String as PropType<'past' | 'current' | 'future'>,
-      default: 'future'
+      type: String as PropType<"past" | "current" | "future">,
+      default: "future"
     },
     label: {
       type: String,
@@ -142,7 +142,7 @@ export default defineComponent({
     const width = computed(() => {
       let start = props.start - dayDurationOffset.value;
       let end = props.end - dayDurationOffset.value;
-      if(props.variant === 'current' && dayEnd.value > props.now) {
+      if(props.variant === "current" && dayEnd.value > props.now) {
         end = props.now;
       } else if (!endToday.value) {
         end = dayEnd.value - dayDurationOffset.value;
@@ -157,12 +157,13 @@ export default defineComponent({
 
     const style = computed((): StyleValue => {
       return {
-        '--fs-agenda-event-left': `${leftPosition.value}%`,
-        '--fs-agenda-event-border-width': startToday.value ? '3px' : '0px',
+        "--fs-agenda-event-left": `${leftPosition.value}%`,
+        "--fs-agenda-event-border-width": startToday.value ? "3px" : "0px",
       };
     });
 
     return {
+      props,
       style,
       width,
       endToday,

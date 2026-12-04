@@ -2,25 +2,25 @@
   <FSSwitch
     :maxWidth="null"
     :label="$tr('ui.widget.use-entity-preset', 'Use an entity preset from dashboard')"
-    :modelValue="$props.useEntityPreset"
+    :modelValue="props.useEntityPreset"
     @update:modelValue="$emit('update:useEntityPreset', $event); $emit('update', { useEntityPreset: $event })"
   />
   <FSSelectDashboardEntityPreset
-    v-if="$props.useEntityPreset"
+    v-if="props.useEntityPreset"
     :maxWidth="null"
     :label="$tr('ui.common.entity-preset', 'Entity preset')"
-    :items="$props.settings.entityPresets"
-    :modelValue="$props.entityPresetCode"
+    :items="props.settings.entityPresets"
+    :modelValue="props.entityPresetCode"
     @update:modelValue="$emit('update:entityPresetCode', $event); $emit('update', { entityPresetCode: $event })"
   />
   <FSSelectEntitiesField
     v-else
     :maxWidth="null"
     :label="$tr('ui.widget.entities-settings', 'Entities settings')"
-    :entityType="$props.entityType"
-    :entitiesIds="$props.entitiesIds"
-    :singleEntity="$props.singleEntity"
-    :allowedEntityTypes="$props.allowedEntityTypes"
+    :entityType="props.entityType"
+    :entitiesIds="props.entitiesIds"
+    :singleEntity="props.singleEntity"
+    :allowedEntityTypes="props.allowedEntityTypes"
     @update:entityType="$emit('update:entityType', $event)"
     @update:entitiesIds="$emit('update:entitiesIds', $event)"
     @update="$emit('update', $event)"
@@ -84,5 +84,10 @@ export default defineComponent({
     "update:entityType",
     "update:entitiesIds"
   ],
+  setup(props) {
+    return {
+      props
+    };
+  }
 });
 </script>

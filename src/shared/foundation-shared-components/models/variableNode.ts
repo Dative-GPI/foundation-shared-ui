@@ -55,7 +55,7 @@ export class VariableNode extends DecoratorNode<Element> {
         const observer = new MutationObserver(() => {
           content.textContent = this.getValue(_editor._rootElement!);
         });
-        observer.observe(_editor._rootElement, { attributes: true, attributeFilter: ['data-variable-values'] });
+        observer.observe(_editor._rootElement, { attributes: true, attributeFilter: ["data-variable-values"] });
       } else {
         content.textContent = this.__defaultValue;
       }

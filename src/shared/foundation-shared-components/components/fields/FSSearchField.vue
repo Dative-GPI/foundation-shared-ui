@@ -2,7 +2,7 @@
   <FSTextField
     class="fs-search-field"
     :placeholder="placeholder"
-    :modelValue="$props.modelValue"
+    :modelValue="props.modelValue"
     prependInnerIcon="mdi-magnify"
     minWidth="200px"
     @update:modelValue="$emit('update:modelValue', $event)"
@@ -49,10 +49,11 @@ export default defineComponent({
     const { $tr } = useTranslationsProvider();
 
     const placeholder = computed(() => {
-      return props.placeholder ?? $tr('search-field.placeholder', 'Search...');
+      return props.placeholder ?? $tr("search-field.placeholder", "Search...");
     });
 
     return {
+      props,
       placeholder,
     };
   }

@@ -1,9 +1,9 @@
 <template>
   <FSDialog
-    :subtitle="$props.subtitle"
-    :title="$props.title"
-    :width="$props.width"
-    :modelValue="$props.modelValue"
+    :subtitle="props.subtitle"
+    :title="props.title"
+    :width="props.width"
+    :modelValue="props.modelValue"
     @update:modelValue="onClose"
     v-bind="$attrs"
   >
@@ -13,8 +13,8 @@
       <FSDialogFormBody 
         ref="bodyRef"
         v-bind="$attrs"
-        :subtitle="$props.subtitle"
-        :validation="$props.validation"
+        :subtitle="props.subtitle"
+        :validation="props.validation"
         @click:cancelButton="$emit('update:modelValue', false)"
         @click:submitButton="$emit('click:submitButton')"
         @click:validateButton="onValidate"
@@ -104,6 +104,7 @@ export default defineComponent({
     };
 
     return {
+      props,
       resetFormValidation,
       validateForm,
       isValidForm,

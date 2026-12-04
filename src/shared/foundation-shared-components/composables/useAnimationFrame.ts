@@ -1,4 +1,4 @@
-import { onBeforeUnmount, ref, readonly } from 'vue';
+import { onBeforeUnmount, ref, readonly } from "vue";
 
 export const useAnimationFrame = (callback: () => void) => {
   let animationId: number | null = null;

@@ -2,13 +2,13 @@
   <FSDataTable
     defaultMode="iterator"
     :loading="fetchingDeviceOrganisations"
-    :singleSelect="$props.singleSelect"
+    :singleSelect="props.singleSelect"
     :headersOptions="headersOptions"
-    :selectable="$props.selectable"
-    :tableCode="$props.tableCode"
+    :selectable="props.selectable"
+    :tableCode="props.tableCode"
     :items="deviceOrganisations"
-    :itemTo="$props.itemTo"
-    :modelValue="$props.modelValue"
+    :itemTo="props.itemTo"
+    :modelValue="props.modelValue"
     @update:modelValue="$emit('update:modelValue', $event)"
     v-bind="$attrs"
   >
@@ -79,7 +79,7 @@
         v-if="item.worstAlert"
         :deviceWorstAlert="item.worstAlert"
         :deviceAlerts="item.alerts"
-        :alertTo="$props.alertTo"
+        :alertTo="props.alertTo"
       />
       <div
         v-else
@@ -92,7 +92,7 @@
         v-if="item.worstAlert"
         :deviceWorstAlert="item.worstAlert"
         :deviceAlerts="item.alerts"
-        :alertTo="$props.alertTo"
+        :alertTo="props.alertTo"
       />
       <div
         v-else
@@ -200,14 +200,14 @@
     >
       <FSDeviceOrganisationTileUI
         :key="index"
-        :to="$props.itemTo && $props.itemTo(item)"
-        :selectable="$props.selectable"
+        :to="props.itemTo && props.itemTo(item)"
+        :selectable="props.selectable"
         :deviceConnectivity="item.connectivity"
         :deviceStatuses="item.status.statuses"
         :deviceWorstAlert="item.worstAlert"
-        :singleSelect="$props.singleSelect"
+        :singleSelect="props.singleSelect"
         :deviceAlerts="item.alerts"
-        :alertTo="$props.alertTo"
+        :alertTo="props.alertTo"
         :modelValue="isSelected(item.id)"
         @update:modelValue="toggleSelect(item)"
         v-bind="item"
@@ -242,7 +242,7 @@ import FSSubgroupingChip from "@dative-gpi/foundation-shared-components/componen
 import FSIconCheck from "@dative-gpi/foundation-shared-components/components/FSIconCheck.vue";
 import FSTagGroup from "@dative-gpi/foundation-shared-components/components/FSTagGroup.vue";
 import FSImage from "@dative-gpi/foundation-shared-components/components/FSImage.vue";
-import FSSpan from '@dative-gpi/foundation-shared-components/components/FSSpan.vue';
+import FSSpan from "@dative-gpi/foundation-shared-components/components/FSSpan.vue";
 import FSChip from "@dative-gpi/foundation-shared-components/components/FSChip.vue";
 import FSIcon from "@dative-gpi/foundation-shared-components/components/FSIcon.vue";
 import FSSubgroupingsChipGroup from "../subgroupings/FSSubgroupingsChipGroup.vue";
@@ -314,7 +314,7 @@ export default defineComponent({
 
     const deviceOrganisations = computed((): DeviceOrganisationInfos[] => {
       if (props.connectedOnly) {
-        return entities.value.filter(d => d.connectivity != null && d.connectivity.status != ConnectivityStatus.None);
+        return entities.value.filter(d => d.connectivity != null && d.connectivity.status !== ConnectivityStatus.None);
       }
       return entities.value;
     });
@@ -327,7 +327,7 @@ export default defineComponent({
 
       const uniqueSubgroupings = _.uniqBy(
         entities.value.flatMap(device => device.subgroupings),
-        'id'
+        "id"
       );
 
       filters.push(...uniqueSubgroupings.map(subgrouping => ({
@@ -341,7 +341,7 @@ export default defineComponent({
     const subgroupingMap = computed(() => {
       return _.chain(entities.value)
         .flatMap(device => device.subgroupings)
-        .keyBy('id')
+        .keyBy("id")
         .value();
     });
 
@@ -381,7 +381,7 @@ export default defineComponent({
             case ConnectivityStatus.None:
               return !item.status;
             default:
-              return item.status == value;
+              return item.status === value;
           }
         },
         sort: (a: DeviceConnectivityDetails, b: DeviceConnectivityDetails) => alphanumericSort(a?.status, b?.status)
@@ -446,9 +446,9 @@ export default defineComponent({
           }))): undefined,
           methodFilterRaw: (value: any, item: DeviceOrganisationInfos) => {
             if (cp.useOnlyAllowedValues) {
-              return (!Object.keys(cp.allowedValues).includes(item.meta[cp.code])) && !value || item.meta[cp.code] == value
+              return (!Object.keys(cp.allowedValues).includes(item.meta[cp.code])) && !value || (item.meta[cp.code] ?? null) === value
             }
-            return item.meta[cp.code] == value
+            return (item.meta[cp.code] ?? null) === value
           },
           sort: (a: string, b: string) => alphanumericSort(a, b)
         }
@@ -472,6 +472,7 @@ export default defineComponent({
     }, { immediate: true });
 
     return {
+      props,
       fetchingDeviceOrganisations,
       fecthingCustomProperties,
       deviceOrganisations,

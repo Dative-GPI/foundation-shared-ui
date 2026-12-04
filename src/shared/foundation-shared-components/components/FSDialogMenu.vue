@@ -1,13 +1,13 @@
 <template>
   <v-dialog
-    :modelValue="$props.modelValue"
+    :modelValue="props.modelValue"
     @update:modelValue="$emit('update:modelValue', $event)"
     v-bind="$attrs"
   >
     <FSCard
-      :padding="$props.padding"
-      :gap="$props.gap"
-      :color="$props.color"
+      :padding="props.padding"
+      :gap="props.gap"
+      :color="props.color"
       :class="classes"
     >
       <FSCol>
@@ -88,6 +88,7 @@ export default defineComponent({
     });
 
     return {
+      props,
       isExtraSmall,
       ColorEnum,
       classes

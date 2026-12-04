@@ -13,13 +13,13 @@
         height="50px"
       >
         <FSSlideGroup
-          v-if="$props.modelValue && $props.modelValue.length > 0"
+          v-if="props.modelValue && props.modelValue.length > 0"
         >
           <FSSimpleEntitiesList
-            :entity-type="$props.entityType"
+            :entity-type="props.entityType"
             :filters="simpleListFilters"
             :showEdit="false"
-            :showRemove="showRemove"
+            :showRemove="props.showRemove"
             @click:remove="onRemove"
             direction="row"
           />
@@ -39,11 +39,11 @@
         {{ $tr("ui.common.entities-list", "Entities list") }}
       </FSText>
       <FSBaseEntitiesList
-        :singleSelect="$props.singleSelect"
-        :entity-type="$props.entityType"
+        :singleSelect="props.singleSelect"
+        :entity-type="props.entityType"
         :tableCode="tableCode"
         :selectable="true"
-        :modelValue="$props.modelValue"
+        :modelValue="props.modelValue"
         @update:modelValue="$emit('update:modelValue', $event)"
         v-bind="baseTableAttrs"
       >
@@ -241,6 +241,7 @@ export default defineComponent({
     }
 
     return {
+      props,
       simpleListFilters,
       baseTableAttrs,
       tableCode,

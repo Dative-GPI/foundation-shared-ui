@@ -1,10 +1,10 @@
 <template>
   <template
-    v-if="$props.loading"
+    v-if="props.loading"
   >
     <FSCol>
       <FSLoader
-        v-if="$props.loading"
+        v-if="props.loading"
         width="100%"
         :height="['40px', '36px']"
       />
@@ -14,8 +14,8 @@
     v-else
   >
     <v-treeview
-      :itemTitle="$props.itemTitle"
-      :itemValue="$props.itemValue"
+      :itemTitle="props.itemTitle"
+      :itemValue="props.itemValue"
       :items="treeItems"
     >
       <template
@@ -84,7 +84,7 @@ export default defineComponent({
           if (props.exclude.includes(item[props.itemValue])) {
             return false;
           }
-          return item[props.itemParent] == parentId;
+          return (item[props.itemParent] ?? null) === parentId;
         });
       });
       const process = ((item: any): any => {
@@ -100,6 +100,7 @@ export default defineComponent({
     });
 
     return {
+      props,
       treeItems
     };
   }

@@ -1,11 +1,11 @@
 <template>
   <FSRouterLink
     :style="style"
-    :to="$props.to"
-    :href="$props.href"
+    :to="props.to"
+    :href="props.href"
     :type="actualWrapperType"
     :passive="actualClickable ? false : true"
-    :class="['fs-card-wrapper', $props.class]"
+    :class="['fs-card-wrapper', props.class]"
     v-on="wrapperListeners"
   >
     <div
@@ -16,7 +16,7 @@
         v-bind="{ contentVariant }"
       />
       <v-progress-circular
-        v-if="$props.load"
+        v-if="props.load"
         class="fs-card-load__spinner"
         width="2"
         size="24"
@@ -24,7 +24,7 @@
         :color="loadColor"
       />
       <FSRow
-        v-if="$slots['top-right'] && !$props.load"
+        v-if="$slots['top-right'] && !props.load"
         class="fs-card-top-right"
       >
         <slot
@@ -337,6 +337,7 @@ export default defineComponent({
     };
 
     return {
+      props,
       actualWrapperType,
       actualClickable,
       contentVariant,

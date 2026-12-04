@@ -2,7 +2,7 @@
   <div>
     <FSButton
       
-      :prependIcon="$props.icon"
+      :prependIcon="props.icon"
       :color="ColorEnum.Light"
       @click="onClick"
       v-bind="$attrs"
@@ -12,7 +12,7 @@
         v-show="false"
         type="file"
         ref="input"
-        :accept="$props.accept"
+        :accept="props.accept"
         @input="onInput"
       />
     </form>
@@ -86,6 +86,7 @@ export default defineComponent({
     };
 
     return {
+      props,
       ColorEnum,
       input,
       onClick,

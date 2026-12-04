@@ -1,18 +1,18 @@
 <template>
   <FSBaseField
-    :description="$props.description"
-    :hideHeader="$props.hideHeader"
-    :required="$props.required"
-    :disabled="$props.disabled"
-    :label="$props.label"
+    :description="props.description"
+    :hideHeader="props.hideHeader"
+    :required="props.required"
+    :disabled="props.disabled"
+    :label="props.label"
     :messages="messages"
   >
     <FSRow>
       <FSNumberField
-        :validationValue="$props.modelValue"
-        :disabled="$props.disabled"
+        :validationValue="props.modelValue"
+        :disabled="props.disabled"
         :validateOn="validateOn"
-        :rules="$props.rules"
+        :rules="props.rules"
         :hideHeader="true"
         :messages="messages"
         :modelValue="innerTime"
@@ -31,7 +31,7 @@
       </FSNumberField>
       <FSSelectField
         class="fs-time-field-select"
-        :disabled="$props.disabled"
+        :disabled="props.disabled"
         :hideHeader="true"
         :clearable="false"
         :items="timeScale"
@@ -196,6 +196,7 @@ export default defineComponent({
     }, { immediate: true });
 
     return {
+      props,
       selectedUnit,
       numberSlots,
       selectSlots,

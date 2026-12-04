@@ -2,8 +2,8 @@
   <FSCol
     class="fs-tile"
     :style="style"
-    :width="$props.width"
-    :height="$props.height"
+    :width="props.width"
+    :height="props.height"
   >
     <FSCard
       class="fs-tile"
@@ -13,8 +13,8 @@
       width="100%"
       height="100%"
       topRightPadding="1px"
-      :to="$props.to"
-      :href="$props.href"
+      :to="props.to"
+      :href="props.href"
       v-on="selectionState.listeners"
       v-bind="$attrs"
     >
@@ -28,19 +28,19 @@
           :border="false"
         >
           <FSCheckbox
-            :modelValue="$props.modelValue"
-            @update:modelValue="() => $emit('update:modelValue', !$props.modelValue)"
+            :modelValue="props.modelValue"
+            @update:modelValue="() => $emit('update:modelValue', !props.modelValue)"
           />
         </FSCard>
       </template>
     </FSCard>
     <div
-      v-if="$props.leftColor"
+      v-if="props.leftColor"
       class="fs-tile-left"
       :style="style"
     />
     <div
-      v-if="$props.bottomColor"
+      v-if="props.bottomColor"
       class="fs-tile-bottom"
       :style="style"
     />
@@ -155,6 +155,7 @@ export default defineComponent({
     });
 
     return {
+      props,
       selectionState,
       ColorEnum,
       style

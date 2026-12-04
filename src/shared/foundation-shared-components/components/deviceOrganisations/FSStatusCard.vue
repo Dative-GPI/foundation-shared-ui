@@ -8,24 +8,24 @@
       gap="12px"
     >
       <FSChip
-        :prependIcon="$props.statusGroup.icon"
-        :color="$props.statusGroup.color"
-        :label="$props.modelStatus.label"
+        :prependIcon="props.statusGroup.icon"
+        :color="props.statusGroup.color"
+        :label="props.modelStatus.label"
       />
       <FSCol
-        v-if="$props.statusGroup.value"
+        v-if="props.statusGroup.value"
         align="center-center"
         gap="0px"
       >
         <FSText
-          v-if="$props.statusGroup.value && $props.modelStatus.groupById && $props.statusGroup.groupByValue"
+          v-if="props.statusGroup.value && props.modelStatus.groupById && props.statusGroup.groupByValue"
         >
-          {{ $props.modelStatus.groupByLabel }} {{ $props.statusGroup.groupByValue }}
+          {{ props.modelStatus.groupByLabel }} {{ props.statusGroup.groupByValue }}
         </FSText>
         <FSText
-          v-if="$props.statusGroup.value"
+          v-if="props.statusGroup.value"
           font="text-button"
-          :color="$props.statusGroup.color"
+          :color="props.statusGroup.color"
         >
           {{ statusValue }}
         </FSText>
@@ -96,6 +96,7 @@ export default defineComponent({
     });
 
     return {
+      props,
       deviceTimestamp,
       statusValue
     };

@@ -2,7 +2,7 @@
   <FSDialogSubmit
     :title="$tr('ui.common.select-entities', 'Select entities')"
     width="1130px"
-    :model-value="$props.modelValue"
+    :model-value="props.modelValue"
     @update:modelValue="$emit('update:modelValue', $event)"
     @click:submit-button="onSubmit"
   >
@@ -10,10 +10,10 @@
       #body
     >
       <FSSelectEntitiesList
-        :singleSelect="$props.singleSelect"
-        :entityType="$props.entityType"
+        :singleSelect="props.singleSelect"
+        :entityType="props.entityType"
         :modelValue="actualSelecteds"
-        :filters="$props.filters"
+        :filters="props.filters"
         @update:modelValue="actualSelecteds = $event"
       >
         <template
@@ -85,6 +85,7 @@ export default defineComponent({
     }, { immediate: true });
 
     return {
+      props,
       onSubmit,
       actualSelecteds
     }

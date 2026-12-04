@@ -1,6 +1,6 @@
-import type { Plugin } from 'vite'
+import type { Plugin } from "vite"
 
-import { importPlugin } from './importPlugin'
+import { importPlugin } from "./importPlugin"
 
 function FoundationSharedAutoImport ({ 
   skipShared = false, 

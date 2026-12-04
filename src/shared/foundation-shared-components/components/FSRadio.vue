@@ -5,9 +5,9 @@
     <v-radio
       hide-details
       :ripple="false"
-      :rules="$props.rules"
+      :rules="props.rules"
       :validateOn="validateOn"
-      :modelValue="$props.selected"
+      :modelValue="props.selected"
       @click.prevent.stop
       v-bind="$attrs"
     >
@@ -30,14 +30,14 @@
           </FSIcon>
           <slot
             name="label"
-            v-bind="{ item: $props.item, font }"
+            v-bind="{ item: props.item, font }"
           >
             <FSSpan
-              v-if="$props.label"
+              v-if="props.label"
               :style="style"
               :font="font"
             >
-              {{ $props.label }}
+              {{ props.label }}
             </FSSpan>
           </slot>
         </FSRow>
@@ -47,13 +47,13 @@
       name="description"
     >
       <FSSpan
-        v-if="$props.description"
+        v-if="props.description"
         class="fs-radio-description"
         font="text-overline"
         :lineClamp="2"
         :style="style"
       >
-        {{ $props.description }}
+        {{ props.description }}
       </FSSpan>
     </slot>
   </FSCol>
@@ -172,6 +172,7 @@ export default defineComponent({
     };
 
     return {
+      props,
       validateOn,
       messages,
       style,

@@ -2,10 +2,10 @@
   <FSCard
     borderStyle="dashed"
     padding="24px"
-    :height="$props.height"
+    :height="props.height"
     :variant="CardVariants.Standard"
     :color="ColorEnum.Light"
-    :width="$props.width"
+    :width="props.width"
     :border="true"
     v-bind="$attrs"
   >
@@ -17,18 +17,18 @@
           align="center-center"
         >
           <FSIcon
-            v-if="$props.icon"
+            v-if="props.icon"
             :color="ColorEnum.Light"
             variant="dark"
           >
-            {{ $props.icon }}
+            {{ props.icon }}
           </FSIcon>
           <FSText
-            v-if="$props.label"
+            v-if="props.label"
             :color="ColorEnum.Light"
             variant="dark"
           >
-            {{ $props.label }}
+            {{ props.label }}
           </FSText>
         </FSRow>
       </slot>
@@ -76,8 +76,9 @@ export default defineComponent({
       default: null
     }
   },
-  setup() {
+  setup(props) {
     return {
+      props,
       ColorEnum,
       CardVariants
     };

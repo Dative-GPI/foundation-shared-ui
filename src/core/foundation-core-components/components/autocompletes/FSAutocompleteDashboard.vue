@@ -1,12 +1,12 @@
 <template>
   <FSAutocompleteField
-    :label="$props.label ?? $tr('ui.common.dashboard', 'Dashboard')"
-    :toggleSet="!$props.toggleSetDisabled && toggleSet"
-    :multiple="$props.multiple"
+    :label="props.label ?? $tr('ui.common.dashboard', 'Dashboard')"
+    :toggleSet="!props.toggleSetDisabled && toggleSet"
+    :multiple="props.multiple"
     :placeholder="placeholder"
     :items="dashboards"
     :loading="loading"
-    :modelValue="$props.modelValue"
+    :modelValue="props.modelValue"
     @update:modelValue="onUpdate"
     v-bind="$attrs"
   >
@@ -28,23 +28,23 @@
       />
     </template>
     <template
-      #toggle-set-item="props"
+      #toggle-set-item="toggleSetItemProps"
     >
       <FSButton
-        :prependIcon="props.item.icon"
-        :variant="props.getVariant(props.item)"
-        :color="props.getColor(props.item)"
-        :class="props.getClass(props.item)"
-        :label="props.item.label"
-        @click="props.toggle(props.item)"
+        :prependIcon="toggleSetItemProps.item.icon"
+        :variant="toggleSetItemProps.getVariant(toggleSetItemProps.item)"
+        :color="toggleSetItemProps.getColor(toggleSetItemProps.item)"
+        :class="toggleSetItemProps.getClass(toggleSetItemProps.item)"
+        :label="toggleSetItemProps.item.label"
+        @click="toggleSetItemProps.toggle(toggleSetItemProps.item)"
       >
         <template
-          v-if="props.item.type"
+          v-if="toggleSetItemProps.item.type"
           #append
         >
           <FSChip
-            :color="dashboardTypeColor(props.item.type)"
-            :label="dashboardTypeLabel(props.item.type)"
+            :color="dashboardTypeColor(toggleSetItemProps.item.type)"
+            :label="dashboardTypeLabel(toggleSetItemProps.item.type)"
           />
         </template>
       </FSButton>
@@ -202,6 +202,7 @@ export default defineComponent({
     );
 
     return {
+      props,
       placeholder,
       dashboards,
       toggleSet,

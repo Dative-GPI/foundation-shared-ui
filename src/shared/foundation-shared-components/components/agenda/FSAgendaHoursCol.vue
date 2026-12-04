@@ -49,19 +49,19 @@
 </template>
 
 <script lang="ts">
-import { defineComponent, computed } from 'vue';
+import { defineComponent, computed } from "vue";
 
 import { useColors } from "@dative-gpi/foundation-shared-components/composables";
 import { ColorEnum } from "@dative-gpi/foundation-shared-components/models";
 
-import FSText from '../FSText.vue';
-import FSRow from '../FSRow.vue';
-import FSCard from '../FSCard.vue';
-import FSSpan from '../FSSpan.vue';
-import FSCol from '../FSCol.vue';
+import FSText from "../FSText.vue";
+import FSRow from "../FSRow.vue";
+import FSCard from "../FSCard.vue";
+import FSSpan from "../FSSpan.vue";
+import FSCol from "../FSCol.vue";
 
 export default defineComponent({
-  name: 'FSAgendaHoursCol',
+  name: "FSAgendaHoursCol",
   components: {
     FSCard,
     FSCol,
@@ -90,7 +90,7 @@ export default defineComponent({
       return Array.from({ length: 24 }, (_, i) => i);
     });
 
-    const to2Digits = (value: number) => value.toString().padStart(2, '0');
+    const to2Digits = (value: number) => value.toString().padStart(2, "0");
 
     return {
       fontColor,
