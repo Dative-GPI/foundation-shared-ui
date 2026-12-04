@@ -25,6 +25,8 @@ from typing import List, Optional, Tuple
 
 LOG_DIR = ".verify-logs"
 ERROR_RE = re.compile(r"error|erreur|✕|FAIL|failed|ERR!|violation", re.I)
+ANSI_RE = re.compile(r"\x1b\[[0-9;]*m")
+VITEST_RE = re.compile(r"^\s*(?:×|FAIL\b)|AssertionError|Unhandled (?:Rejection|Error)|^\w*Error: |originated in|sans mock|^\s*(?:Test Files|Tests|Errors)\s")
 
 
 def git(*args: str) -> str:
@@ -93,10 +95,12 @@ def run(step: Step) -> Tuple[bool, float, str]:
 
 def error_excerpt(log_path: str, limit: int = 25) -> str:
     with open(log_path, encoding="utf-8", errors="replace") as handle:
-        lines = [line.rstrip() for line in handle if ERROR_RE.search(line)]
-    if not lines:
-        with open(log_path, encoding="utf-8", errors="replace") as handle:
-            lines = [line.rstrip() for line in handle][-limit:]
+        lines = [ANSI_RE.sub("", line.rstrip()) for line in handle]
+    if any(line.strip().startswith("Test Files") for line in lines):
+        # Sortie Vitest : les tests en échec, les erreurs non gérées et le résumé, pas les avertissements Vue.
+        lines = [line for line in lines if VITEST_RE.search(line)]
+    else:
+        lines = [line for line in lines if ERROR_RE.search(line)] or lines[-limit:]
     shown = lines[:limit]
     more = f"\n    … {len(lines) - limit} ligne(s) de plus dans {log_path}" if len(lines) > limit else ""
     return "\n".join(f"    {line}" for line in shown) + more

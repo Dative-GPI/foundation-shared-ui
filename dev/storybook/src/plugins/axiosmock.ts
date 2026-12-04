@@ -135,16 +135,18 @@ export function mockApp() {
     // Toute image : les stories passent des ids variés (GUID, 2, 3…) et n'affichent que le blurhash.
     mock.onGet(/^\/api\/foundation\/shared\/v1\/images\/[^/?]+(\?.+)?$/).reply(200, IMAGES[0]);
 
-    // Mise à jour d'une table (FSDataTable) : on renvoie la table mockée, avec les réglages envoyés.
-    mock.onPost(/^\/api\/foundation\/core\/v1\/organisations\/dative\/user-organisation-tables\/([^/?]+)$/).reply((config) => {
-        const code = decodeURIComponent(config.url!.split("/").pop()!);
-        const table = USERORGANISATIONTABLES.find((candidate) => candidate.code === code);
-        if (!table) {
-            console.warn(`[axiosmock] Table sans mock : ${code}`);
-            return [404];
-        }
+    // Réglages d'une table (FSDataTable) sans mock dédié : une table vierge, comme pour un
+    // utilisateur qui n'a encore rien enregistré. La mise à jour renvoie la table avec les réglages envoyés.
+    const TABLE_URL = /^\/api\/foundation\/core\/v1\/organisations\/dative\/user-organisation-tables\/([^/?]+)(\?.+)?$/;
+    const tableOf = (url: string) => {
+        const code = decodeURIComponent(url.match(TABLE_URL)![1]);
+        return USERORGANISATIONTABLES.find((candidate) => candidate.code === code)
+            ?? { id: code, code, mode: null, rowsPerPage: 10, sortByKey: null, sortByOrder: null, columns: [] };
+    };
+    mock.onGet(TABLE_URL).reply((config) => [200, tableOf(config.url!)]);
+    mock.onPost(TABLE_URL).reply((config) => {
         const { mode, rowsPerPage, sortByKey, sortByOrder } = JSON.parse(config.data);
-        return [200, { ...table, mode, rowsPerPage, sortByKey, sortByOrder }];
+        return [200, { ...tableOf(config.url!), mode, rowsPerPage, sortByKey, sortByOrder }];
     });
 
     // Dernier recours : une requête sans mock répond 404, et on la nomme pour savoir quoi ajouter ici.
