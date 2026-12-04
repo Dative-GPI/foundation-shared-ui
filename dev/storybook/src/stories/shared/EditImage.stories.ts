@@ -41,9 +41,9 @@ export const Default: Story = {
     required: false,
     "onUpdate:modelValue": action("onUpdate:modelValue")
   },
-  render: (args, { argTypes }) => ({
+  render: (args) => ({
     components: { FSEditImage, FSButton },
-    props: Object.keys(argTypes),
+    props: Object.keys(args),
     setup() {
       return { args };
     },

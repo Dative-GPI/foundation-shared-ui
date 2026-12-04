@@ -27,9 +27,9 @@ export const Variations: Story = {
       value4: null
     }
   },
-  render: (args, { argTypes }) => ({
+  render: (args) => ({
     components: { FSIconField, FSCol },
-    props: Object.keys(argTypes),
+    props: Object.keys(args),
     setup() {
       return { ...args };
     },
@@ -75,9 +75,9 @@ export const Rules: Story = {
       rules: IconRules
     }
   },
-  render: (args, { argTypes }) => ({
+  render: (args) => ({
     components: { FSForm, FSIconField, FSCol, FSRow },
-    props: Object.keys(argTypes),
+    props: Object.keys(args),
     setup() {
       return { ...args };
     },

@@ -28,9 +28,9 @@ export const Variations: Story = {
       value4: ["thou", "shalt", "not", "edit"]
     }
   },
-  render: (args, { argTypes }) => ({
+  render: (args) => ({
     components: { FSTagField, FSCol },
-    props: Object.keys(argTypes),
+    props: Object.keys(args),
     setup() {
       return { ...args };
     },
@@ -77,9 +77,9 @@ export const Rules: Story = {
       rules: TagRules
     }
   },
-  render: (args, { argTypes }) => ({
+  render: (args) => ({
     components: { FSForm, FSTagField, FSCol, FSRow },
-    props: Object.keys(argTypes),
+    props: Object.keys(args),
     setup() {
       return { ...args };
     },

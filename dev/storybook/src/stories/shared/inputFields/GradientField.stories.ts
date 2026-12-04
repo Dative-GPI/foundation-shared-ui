@@ -24,9 +24,9 @@ export const Variations: Story = {
       value4: ["#FF0000", "#8FA0F0", "#8FA000"],
     }
   },
-  render: (args, { argTypes }) => ({
+  render: (args) => ({
     components: { FSGradientField, FSCol },
-    props: Object.keys(argTypes),
+    props: Object.keys(args),
     setup() {
       return { ...args };
     },

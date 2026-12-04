@@ -152,9 +152,9 @@ export const Rows: Story = {
 export const Cols: Story = {
   args: {
   },
-  render: (args, { argTypes }) => ({
+  render: (args) => ({
     components: { FSCol },
-    props: Object.keys(argTypes),
+    props: Object.keys(args),
     setup() {
       return { ...args };
     },
@@ -302,9 +302,9 @@ export const Cols: Story = {
 export const Compositions: Story = {
   args: {
   },
-  render: (args, { argTypes }) => ({
+  render: (args) => ({
   components: { FSRow, FSCol },
-  props: Object.keys(argTypes),
+  props: Object.keys(args),
   setup() {
     return { ...args };
   },

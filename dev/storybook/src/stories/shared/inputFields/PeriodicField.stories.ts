@@ -21,9 +21,9 @@ export const Variations: Story = {
   args: {
     modelValue: "0 7 * * 1"
   },
-  render: (args, { argTypes }) => ({
+  render: (args) => ({
     components: { FSPeriodicField, FSCol, FSDivider },
-    props: Object.keys(argTypes),
+    props: Object.keys(args),
     setup() {
       return { args };
     },

@@ -37,9 +37,9 @@ export const Default: Story = {
     titleClamp: 2,
     fillBackground: false
   },
-  render: (args, { argTypes }) => ({
+  render: (args) => ({
     components: { FSStatusRichCard, FSChip, FSIcon },
-    props: Object.keys(argTypes),
+    props: Object.keys(args),
     setup() {
       return { args };
     },
@@ -73,9 +73,9 @@ export const Footer: Story = {
     color: "#50CC50",
     fillBackground: true
   },
-  render: (args, { argTypes }) => ({
+  render: (args) => ({
     components: { FSStatusRichCard, FSChip, FSIcon },
-    props: Object.keys(argTypes),
+    props: Object.keys(args),
     setup() {
       return { args };
     },
@@ -118,9 +118,9 @@ export const Corner: Story = {
     color: undefined,
     fillBackground: true
   },
-  render: (args, { argTypes }) => ({
+  render: (args) => ({
     components: { FSStatusRichCard, FSChip, FSIcon },
-    props: Object.keys(argTypes),
+    props: Object.keys(args),
     setup() {
       return { args };
     },
@@ -157,9 +157,9 @@ export const Clickable: Story = {
     color: undefined,
     fillBackground: true
   },
-  render: (args, { argTypes }) => ({
+  render: (args) => ({
     components: { FSStatusRichCard, FSChip, FSIcon },
-    props: Object.keys(argTypes),
+    props: Object.keys(args),
     setup() {
       return { args };
     },
@@ -196,9 +196,9 @@ export const OtherClickable: Story = {
     color: undefined,
     fillBackground: true
   },
-  render: (args, { argTypes }) => ({
+  render: (args) => ({
     components: { FSStatusRichCard, FSChip, FSIcon },
-    props: Object.keys(argTypes),
+    props: Object.keys(args),
     setup() {
       return { args };
     },

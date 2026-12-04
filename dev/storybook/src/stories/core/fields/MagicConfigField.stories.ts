@@ -44,9 +44,9 @@ export const Variations: Story = {
       translations8: []
     }
   },
-  render: (args, { argTypes }) => ({
+  render: (args) => ({
     components: { FSMagicConfigField, FSCol },
-    props: Object.keys(argTypes),
+    props: Object.keys(args),
     setup() {
       return { ...args };
     },

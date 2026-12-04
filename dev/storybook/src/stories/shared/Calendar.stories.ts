@@ -20,9 +20,9 @@ type Story = StoryObj<typeof meta>;
 export const Default: Story = {
   args: {
   },
-  render: (args, { argTypes }) => ({
+  render: (args) => ({
     components: { FSCol, FSSimpleCalendarHeader, FSSimpleCalendar, FSCard },
-    props: Object.keys(argTypes),
+    props: Object.keys(args),
     setup() {
       const disabledDates = ref<Date[]>([]);
 
