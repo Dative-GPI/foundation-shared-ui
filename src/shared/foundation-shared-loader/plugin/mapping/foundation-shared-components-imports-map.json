@@ -1,226 +1,862 @@
 {
     "components": {
-        "FSTab": {
-            "from": "@dative-gpi/foundation-shared-components/components/FSTab.vue"
-        },
-        "FSFileButton": {
-            "from": "@dative-gpi/foundation-shared-components/components/FSFileButton.vue"
-        },
-        "FSSlideGroup": {
-            "from": "@dative-gpi/foundation-shared-components/components/FSSlideGroup.vue"
-        },
-        "FSDialogRemove": {
-            "from": "@dative-gpi/foundation-shared-components/components/FSDialogRemove.vue"
-        },
-        "FSCard": {
-            "from": "@dative-gpi/foundation-shared-components/components/FSCard.vue"
-        },
-        "FSBreadcrumbs": {
-            "from": "@dative-gpi/foundation-shared-components/components/FSBreadcrumbs.vue"
-        },
-        "FSClock": {
-            "from": "@dative-gpi/foundation-shared-components/components/FSClock.vue"
-        },
-        "FSSpan": {
-            "from": "@dative-gpi/foundation-shared-components/components/FSSpan.vue"
-        },
-        "FSText": {
-            "from": "@dative-gpi/foundation-shared-components/components/FSText.vue"
-        },
-        "FSDialogSubmit": {
-            "from": "@dative-gpi/foundation-shared-components/components/FSDialogSubmit.vue"
-        },
-        "FSCol": {
-            "from": "@dative-gpi/foundation-shared-components/components/FSCol.vue"
-        },
-        "FSSlider": {
-            "from": "@dative-gpi/foundation-shared-components/components/FSSlider.vue"
-        },
-        "FSBadge": {
-            "from": "@dative-gpi/foundation-shared-components/components/FSBadge.vue"
-        },
-        "FSWrapGroup": {
-            "from": "@dative-gpi/foundation-shared-components/components/FSWrapGroup.vue"
-        },
-        "FSFadeOut": {
-            "from": "@dative-gpi/foundation-shared-components/components/FSFadeOut.vue"
-        },
-        "FSLabel": {
-            "from": "@dative-gpi/foundation-shared-components/components/FSLabel.vue"
-        },
-        "FSRow": {
-            "from": "@dative-gpi/foundation-shared-components/components/FSRow.vue"
-        },
-        "FSDivider": {
-            "from": "@dative-gpi/foundation-shared-components/components/FSDivider.vue"
-        },
-        "FSForm": {
-            "from": "@dative-gpi/foundation-shared-components/components/FSForm.vue"
-        },
-        "FSCalendarTwin": {
-            "from": "@dative-gpi/foundation-shared-components/components/FSCalendarTwin.vue"
-        },
-        "FSTooltip": {
-            "from": "@dative-gpi/foundation-shared-components/components/FSTooltip.vue"
-        },
-        "FSTagGroup": {
-            "from": "@dative-gpi/foundation-shared-components/components/FSTagGroup.vue"
-        },
-        "FSRadioGroup": {
-            "from": "@dative-gpi/foundation-shared-components/components/FSRadioGroup.vue"
-        },
-        "FSDialog": {
-            "from": "@dative-gpi/foundation-shared-components/components/FSDialog.vue"
-        },
-        "FSTag": {
-            "from": "@dative-gpi/foundation-shared-components/components/FSTag.vue"
-        },
-        "FSColor": {
-            "from": "@dative-gpi/foundation-shared-components/components/FSColor.vue"
-        },
-        "FSPagination": {
-            "from": "@dative-gpi/foundation-shared-components/components/FSPagination.vue"
-        },
-        "FSToggleSet": {
-            "from": "@dative-gpi/foundation-shared-components/components/FSToggleSet.vue"
-        },
-        "FSWindow": {
-            "from": "@dative-gpi/foundation-shared-components/components/FSWindow.vue"
-        },
-        "FSImage": {
-            "from": "@dative-gpi/foundation-shared-components/components/FSImage.vue"
-        },
-        "FSIcon": {
-            "from": "@dative-gpi/foundation-shared-components/components/FSIcon.vue"
-        },
-        "FSChip": {
-            "from": "@dative-gpi/foundation-shared-components/components/FSChip.vue"
-        },
-        "FSTabs": {
-            "from": "@dative-gpi/foundation-shared-components/components/FSTabs.vue"
-        },
-        "FSLink": {
-            "from": "@dative-gpi/foundation-shared-components/components/FSLink.vue"
-        },
-        "FSPermissions": {
-            "from": "@dative-gpi/foundation-shared-components/components/FSPermissions.vue"
-        },
-        "FSRadio": {
-            "from": "@dative-gpi/foundation-shared-components/components/FSRadio.vue"
-        },
-        "FSButton": {
-            "from": "@dative-gpi/foundation-shared-components/components/FSButton.vue"
-        },
-        "FSCalendar": {
-            "from": "@dative-gpi/foundation-shared-components/components/FSCalendar.vue"
-        },
-        "FSCarousel": {
-            "from": "@dative-gpi/foundation-shared-components/components/FSCarousel.vue"
-        },
-        "FSCheckbox": {
-            "from": "@dative-gpi/foundation-shared-components/components/FSCheckbox.vue"
-        },
-        "FSColorIcon": {
-            "from": "@dative-gpi/foundation-shared-components/components/FSColorIcon.vue"
+        "FSClickable": {
+            "from": "@dative-gpi/foundation-shared-components/components/FSClickable.vue"
         },
         "FSSwitch": {
             "from": "@dative-gpi/foundation-shared-components/components/FSSwitch.vue"
         },
-        "FSStatus": {
-            "from": "@dative-gpi/foundation-shared-components/components/deviceOrganisations/FSStatus.vue"
+        "FSInformationsMenu": {
+            "from": "@dative-gpi/foundation-shared-components/components/FSInformationsMenu.vue"
         },
-        "FSConnectivity": {
-            "from": "@dative-gpi/foundation-shared-components/components/deviceOrganisations/FSConnectivity.vue"
+        "FSProgressCircle": {
+            "from": "@dative-gpi/foundation-shared-components/components/FSProgressCircle.vue"
         },
-        "FSWorstAlert": {
-            "from": "@dative-gpi/foundation-shared-components/components/deviceOrganisations/FSWorstAlert.vue"
+        "FSBadge": {
+            "from": "@dative-gpi/foundation-shared-components/components/FSBadge.vue"
         },
-        "FSStatusesRow": {
-            "from": "@dative-gpi/foundation-shared-components/components/deviceOrganisations/FSStatusesRow.vue"
+        "FSCalendar": {
+            "from": "@dative-gpi/foundation-shared-components/components/FSCalendar.vue"
         },
-        "FSStatusesCarousel": {
-            "from": "@dative-gpi/foundation-shared-components/components/deviceOrganisations/FSStatusesCarousel.vue"
+        "FSErrorToast": {
+            "from": "@dative-gpi/foundation-shared-components/components/FSErrorToast.vue"
         },
-        "FSDeviceOrganisationTileUI": {
-            "from": "@dative-gpi/foundation-shared-components/components/tiles/FSDeviceOrganisationTileUI.vue"
+        "FSGrid": {
+            "from": "@dative-gpi/foundation-shared-components/components/FSGrid.vue"
         },
-        "FSTile": {
-            "from": "@dative-gpi/foundation-shared-components/components/tiles/FSTile.vue"
+        "FSCard": {
+            "from": "@dative-gpi/foundation-shared-components/components/FSCard.vue"
         },
-        "FSLoadTile": {
-            "from": "@dative-gpi/foundation-shared-components/components/tiles/FSLoadTile.vue"
+        "FSTagGroup": {
+            "from": "@dative-gpi/foundation-shared-components/components/FSTagGroup.vue"
         },
-        "FSGroupTileUI": {
-            "from": "@dative-gpi/foundation-shared-components/components/tiles/FSGroupTileUI.vue"
+        "FSAccordionPanel": {
+            "from": "@dative-gpi/foundation-shared-components/components/FSAccordionPanel.vue"
         },
-        "FSFilterButton": {
-            "from": "@dative-gpi/foundation-shared-components/components/lists/FSFilterButton.vue"
+        "FSProgressBar": {
+            "from": "@dative-gpi/foundation-shared-components/components/FSProgressBar.vue"
         },
-        "FSDataTableUI": {
-            "from": "@dative-gpi/foundation-shared-components/components/lists/FSDataTableUI.vue"
+        "FSSpan": {
+            "from": "@dative-gpi/foundation-shared-components/components/FSSpan.vue"
+        },
+        "FSDialogMenu": {
+            "from": "@dative-gpi/foundation-shared-components/components/FSDialogMenu.vue"
+        },
+        "FSIcon": {
+            "from": "@dative-gpi/foundation-shared-components/components/FSIcon.vue"
+        },
+        "FSDialogRemove": {
+            "from": "@dative-gpi/foundation-shared-components/components/FSDialogRemove.vue"
+        },
+        "FSRadio": {
+            "from": "@dative-gpi/foundation-shared-components/components/FSRadio.vue"
+        },
+        "FSInstantPicker": {
+            "from": "@dative-gpi/foundation-shared-components/components/FSInstantPicker.vue"
+        },
+        "FSLabel": {
+            "from": "@dative-gpi/foundation-shared-components/components/FSLabel.vue"
+        },
+        "FSDialogMultiForm": {
+            "from": "@dative-gpi/foundation-shared-components/components/FSDialogMultiForm.vue"
+        },
+        "FSSlideGroup": {
+            "from": "@dative-gpi/foundation-shared-components/components/FSSlideGroup.vue"
+        },
+        "FSOptionItem": {
+            "from": "@dative-gpi/foundation-shared-components/components/FSOptionItem.vue"
+        },
+        "FSRow": {
+            "from": "@dative-gpi/foundation-shared-components/components/FSRow.vue"
+        },
+        "FSCol": {
+            "from": "@dative-gpi/foundation-shared-components/components/FSCol.vue"
+        },
+        "FSRangeSlider": {
+            "from": "@dative-gpi/foundation-shared-components/components/FSRangeSlider.vue"
+        },
+        "FSToggleSet": {
+            "from": "@dative-gpi/foundation-shared-components/components/FSToggleSet.vue"
+        },
+        "FSLink": {
+            "from": "@dative-gpi/foundation-shared-components/components/FSLink.vue"
+        },
+        "FSPagination": {
+            "from": "@dative-gpi/foundation-shared-components/components/FSPagination.vue"
+        },
+        "FSImageCard": {
+            "from": "@dative-gpi/foundation-shared-components/components/FSImageCard.vue"
+        },
+        "FSChipGroup": {
+            "from": "@dative-gpi/foundation-shared-components/components/FSChipGroup.vue"
+        },
+        "FSChip": {
+            "from": "@dative-gpi/foundation-shared-components/components/FSChip.vue"
+        },
+        "FSTooltip": {
+            "from": "@dative-gpi/foundation-shared-components/components/FSTooltip.vue"
+        },
+        "FSTab": {
+            "from": "@dative-gpi/foundation-shared-components/components/FSTab.vue"
+        },
+        "FSMarkdown": {
+            "from": "@dative-gpi/foundation-shared-components/components/FSMarkdown.vue"
+        },
+        "FSRadioGroup": {
+            "from": "@dative-gpi/foundation-shared-components/components/FSRadioGroup.vue"
+        },
+        "FSDialogSubmit": {
+            "from": "@dative-gpi/foundation-shared-components/components/FSDialogSubmit.vue"
+        },
+        "FSDivider": {
+            "from": "@dative-gpi/foundation-shared-components/components/FSDivider.vue"
+        },
+        "FSColorIcon": {
+            "from": "@dative-gpi/foundation-shared-components/components/FSColorIcon.vue"
+        },
+        "FSRouterLink": {
+            "from": "@dative-gpi/foundation-shared-components/components/FSRouterLink.vue"
+        },
+        "FSColor": {
+            "from": "@dative-gpi/foundation-shared-components/components/FSColor.vue"
+        },
+        "FSCardPlaceholder": {
+            "from": "@dative-gpi/foundation-shared-components/components/FSCardPlaceholder.vue"
+        },
+        "FSRangePicker": {
+            "from": "@dative-gpi/foundation-shared-components/components/FSRangePicker.vue"
+        },
+        "FSDialog": {
+            "from": "@dative-gpi/foundation-shared-components/components/FSDialog.vue"
+        },
+        "FSDialogContent": {
+            "from": "@dative-gpi/foundation-shared-components/components/FSDialogContent.vue"
+        },
+        "FSMenu": {
+            "from": "@dative-gpi/foundation-shared-components/components/FSMenu.vue"
+        },
+        "FSIconCard": {
+            "from": "@dative-gpi/foundation-shared-components/components/FSIconCard.vue"
+        },
+        "FSSlider": {
+            "from": "@dative-gpi/foundation-shared-components/components/FSSlider.vue"
+        },
+        "FSDialogFormBody": {
+            "from": "@dative-gpi/foundation-shared-components/components/FSDialogFormBody.vue"
+        },
+        "FSOptionsMenu": {
+            "from": "@dative-gpi/foundation-shared-components/components/FSOptionsMenu.vue"
+        },
+        "FSDialogMultiFormBody": {
+            "from": "@dative-gpi/foundation-shared-components/components/FSDialogMultiFormBody.vue"
+        },
+        "FSLoader": {
+            "from": "@dative-gpi/foundation-shared-components/components/FSLoader.vue"
+        },
+        "FSBreadcrumbs": {
+            "from": "@dative-gpi/foundation-shared-components/components/FSBreadcrumbs.vue"
+        },
+        "FSImage": {
+            "from": "@dative-gpi/foundation-shared-components/components/FSImage.vue"
+        },
+        "FSOptionGroup": {
+            "from": "@dative-gpi/foundation-shared-components/components/FSOptionGroup.vue"
+        },
+        "FSWindow": {
+            "from": "@dative-gpi/foundation-shared-components/components/FSWindow.vue"
+        },
+        "FSWrapGroup": {
+            "from": "@dative-gpi/foundation-shared-components/components/FSWrapGroup.vue"
+        },
+        "FSTag": {
+            "from": "@dative-gpi/foundation-shared-components/components/FSTag.vue"
+        },
+        "FSTreeView": {
+            "from": "@dative-gpi/foundation-shared-components/components/FSTreeView.vue"
+        },
+        "FSWidgetStandardOptions": {
+            "from": "@dative-gpi/foundation-shared-components/components/FSWidgetStandardOptions.vue"
+        },
+        "FSAccordion": {
+            "from": "@dative-gpi/foundation-shared-components/components/FSAccordion.vue"
+        },
+        "FSEditImage": {
+            "from": "@dative-gpi/foundation-shared-components/components/FSEditImage.vue"
+        },
+        "FSCheckbox": {
+            "from": "@dative-gpi/foundation-shared-components/components/FSCheckbox.vue"
+        },
+        "FSSubgroupingChip": {
+            "from": "@dative-gpi/foundation-shared-components/components/FSSubgroupingChip.vue"
+        },
+        "FSCalendarTwin": {
+            "from": "@dative-gpi/foundation-shared-components/components/FSCalendarTwin.vue"
+        },
+        "FSClock": {
+            "from": "@dative-gpi/foundation-shared-components/components/FSClock.vue"
+        },
+        "FSText": {
+            "from": "@dative-gpi/foundation-shared-components/components/FSText.vue"
+        },
+        "FSTabs": {
+            "from": "@dative-gpi/foundation-shared-components/components/FSTabs.vue"
+        },
+        "FSPermissions": {
+            "from": "@dative-gpi/foundation-shared-components/components/FSPermissions.vue"
+        },
+        "FSPlayButtons": {
+            "from": "@dative-gpi/foundation-shared-components/components/FSPlayButtons.vue"
+        },
+        "FSEditImageUI": {
+            "from": "@dative-gpi/foundation-shared-components/components/FSEditImageUI.vue"
+        },
+        "FSButton": {
+            "from": "@dative-gpi/foundation-shared-components/components/FSButton.vue"
+        },
+        "FSImageUI": {
+            "from": "@dative-gpi/foundation-shared-components/components/FSImageUI.vue"
+        },
+        "FSDialogForm": {
+            "from": "@dative-gpi/foundation-shared-components/components/FSDialogForm.vue"
+        },
+        "FSGridMosaic": {
+            "from": "@dative-gpi/foundation-shared-components/components/FSGridMosaic.vue"
+        },
+        "FSForm": {
+            "from": "@dative-gpi/foundation-shared-components/components/FSForm.vue"
+        },
+        "FSFadeOut": {
+            "from": "@dative-gpi/foundation-shared-components/components/FSFadeOut.vue"
+        },
+        "FSWidgetTemplateCardUI": {
+            "from": "@dative-gpi/foundation-shared-components/components/FSWidgetTemplateCardUI.vue"
+        },
+        "FSGroupingChip": {
+            "from": "@dative-gpi/foundation-shared-components/components/FSGroupingChip.vue"
+        },
+        "FSSnackbar": {
+            "from": "@dative-gpi/foundation-shared-components/components/FSSnackbar.vue"
+        },
+        "FSIconCheck": {
+            "from": "@dative-gpi/foundation-shared-components/components/FSIconCheck.vue"
+        },
+        "FSIconFlag": {
+            "from": "@dative-gpi/foundation-shared-components/components/FSIconFlag.vue"
+        },
+        "FSAgendaHoursCol": {
+            "from": "@dative-gpi/foundation-shared-components/components/agenda/FSAgendaHoursCol.vue"
+        },
+        "FSMonthAgenda": {
+            "from": "@dative-gpi/foundation-shared-components/components/agenda/FSMonthAgenda.vue"
+        },
+        "FSAgendaHoursRow": {
+            "from": "@dative-gpi/foundation-shared-components/components/agenda/FSAgendaHoursRow.vue"
+        },
+        "FSDayAgenda": {
+            "from": "@dative-gpi/foundation-shared-components/components/agenda/FSDayAgenda.vue"
+        },
+        "FSAgendaDialogCalendar": {
+            "from": "@dative-gpi/foundation-shared-components/components/agenda/FSAgendaDialogCalendar.vue"
+        },
+        "FSWeekAgenda": {
+            "from": "@dative-gpi/foundation-shared-components/components/agenda/FSWeekAgenda.vue"
+        },
+        "FSAgenda": {
+            "from": "@dative-gpi/foundation-shared-components/components/agenda/FSAgenda.vue"
+        },
+        "FSAgendaVerticalTimeLineMarker": {
+            "from": "@dative-gpi/foundation-shared-components/components/agenda/FSAgendaVerticalTimeLineMarker.vue"
+        },
+        "FSAgendaHeader": {
+            "from": "@dative-gpi/foundation-shared-components/components/agenda/FSAgendaHeader.vue"
+        },
+        "FSSelectAgendaMode": {
+            "from": "@dative-gpi/foundation-shared-components/components/agenda/FSSelectAgendaMode.vue"
+        },
+        "FSAgendaVerticalEvent": {
+            "from": "@dative-gpi/foundation-shared-components/components/agenda/FSAgendaVerticalEvent.vue"
+        },
+        "FSAgendaHorizontalEvent": {
+            "from": "@dative-gpi/foundation-shared-components/components/agenda/FSAgendaHorizontalEvent.vue"
+        },
+        "FSAgendaHorizontalTimeLineMarker": {
+            "from": "@dative-gpi/foundation-shared-components/components/agenda/FSAgendaHorizontalTimeLineMarker.vue"
+        },
+        "FSToggleSetPosition": {
+            "from": "@dative-gpi/foundation-shared-components/components/toggleSets/FSToggleSetPosition.vue"
+        },
+        "FSAutocompleteTimeZone": {
+            "from": "@dative-gpi/foundation-shared-components/components/autocompletes/FSAutocompleteTimeZone.vue"
+        },
+        "FSAutoCompleteAddress": {
+            "from": "@dative-gpi/foundation-shared-components/components/autocompletes/FSAutoCompleteAddress.vue"
+        },
+        "FSAutocompleteLanguage": {
+            "from": "@dative-gpi/foundation-shared-components/components/autocompletes/FSAutocompleteLanguage.vue"
+        },
+        "FSSimpleList": {
+            "from": "@dative-gpi/foundation-shared-components/components/lists/FSSimpleList.vue"
         },
         "FSHeaderButton": {
             "from": "@dative-gpi/foundation-shared-components/components/lists/FSHeaderButton.vue"
         },
-        "FSDataIteratorItem": {
-            "from": "@dative-gpi/foundation-shared-components/components/lists/FSDataIteratorItem.vue"
+        "FSDataTableUI": {
+            "from": "@dative-gpi/foundation-shared-components/components/lists/FSDataTableUI.vue"
         },
         "FSLoadDataTable": {
             "from": "@dative-gpi/foundation-shared-components/components/lists/FSLoadDataTable.vue"
         },
+        "FSTileList": {
+            "from": "@dative-gpi/foundation-shared-components/components/lists/FSTileList.vue"
+        },
+        "FSDataIteratorItem": {
+            "from": "@dative-gpi/foundation-shared-components/components/lists/FSDataIteratorItem.vue"
+        },
         "FSHiddenButton": {
             "from": "@dative-gpi/foundation-shared-components/components/lists/FSHiddenButton.vue"
         },
-        "FSDateField": {
-            "from": "@dative-gpi/foundation-shared-components/components/fields/FSDateField.vue"
+        "FSSimpleListItem": {
+            "from": "@dative-gpi/foundation-shared-components/components/lists/FSSimpleListItem.vue"
         },
-        "FSDateTimeRangeField": {
-            "from": "@dative-gpi/foundation-shared-components/components/fields/FSDateTimeRangeField.vue"
+        "FSFilterButton": {
+            "from": "@dative-gpi/foundation-shared-components/components/lists/FSFilterButton.vue"
         },
-        "FSTextArea": {
-            "from": "@dative-gpi/foundation-shared-components/components/fields/FSTextArea.vue"
+        "FSDraggable": {
+            "from": "@dative-gpi/foundation-shared-components/components/lists/FSDraggable.vue"
         },
-        "FSNumberField": {
-            "from": "@dative-gpi/foundation-shared-components/components/fields/FSNumberField.vue"
+        "FSDashboardShallowTileUI": {
+            "from": "@dative-gpi/foundation-shared-components/components/tiles/FSDashboardShallowTileUI.vue"
         },
-        "FSSelectField": {
-            "from": "@dative-gpi/foundation-shared-components/components/fields/FSSelectField.vue"
+        "FSSimpleTileUI": {
+            "from": "@dative-gpi/foundation-shared-components/components/tiles/FSSimpleTileUI.vue"
         },
-        "FSColorField": {
-            "from": "@dative-gpi/foundation-shared-components/components/fields/FSColorField.vue"
+        "FSPlaylistTileUI": {
+            "from": "@dative-gpi/foundation-shared-components/components/tiles/FSPlaylistTileUI.vue"
         },
-        "FSIconField": {
-            "from": "@dative-gpi/foundation-shared-components/components/fields/FSIconField.vue"
+        "FSDashboardOrganisationTypeTileUI": {
+            "from": "@dative-gpi/foundation-shared-components/components/tiles/FSDashboardOrganisationTypeTileUI.vue"
+        },
+        "FSTile": {
+            "from": "@dative-gpi/foundation-shared-components/components/tiles/FSTile.vue"
+        },
+        "FSCommentTileUI": {
+            "from": "@dative-gpi/foundation-shared-components/components/tiles/FSCommentTileUI.vue"
+        },
+        "FSFolderTileUI": {
+            "from": "@dative-gpi/foundation-shared-components/components/tiles/FSFolderTileUI.vue"
+        },
+        "FSServiceAccountOrganisationTileUI": {
+            "from": "@dative-gpi/foundation-shared-components/components/tiles/FSServiceAccountOrganisationTileUI.vue"
+        },
+        "FSGroupingTileUI": {
+            "from": "@dative-gpi/foundation-shared-components/components/tiles/FSGroupingTileUI.vue"
+        },
+        "FSChartTileUI": {
+            "from": "@dative-gpi/foundation-shared-components/components/tiles/FSChartTileUI.vue"
+        },
+        "FSEntityCountBadge": {
+            "from": "@dative-gpi/foundation-shared-components/components/tiles/FSEntityCountBadge.vue"
+        },
+        "FSModelTileUI": {
+            "from": "@dative-gpi/foundation-shared-components/components/tiles/FSModelTileUI.vue"
+        },
+        "FSLoadTile": {
+            "from": "@dative-gpi/foundation-shared-components/components/tiles/FSLoadTile.vue"
+        },
+        "FSDeviceOrganisationTileUI": {
+            "from": "@dative-gpi/foundation-shared-components/components/tiles/FSDeviceOrganisationTileUI.vue"
+        },
+        "FSLocationTileUI": {
+            "from": "@dative-gpi/foundation-shared-components/components/tiles/FSLocationTileUI.vue"
+        },
+        "FSUserOrganisationTileUI": {
+            "from": "@dative-gpi/foundation-shared-components/components/tiles/FSUserOrganisationTileUI.vue"
+        },
+        "FSGroupTileUI": {
+            "from": "@dative-gpi/foundation-shared-components/components/tiles/FSGroupTileUI.vue"
+        },
+        "FSSubgroupingTileUI": {
+            "from": "@dative-gpi/foundation-shared-components/components/tiles/FSSubgroupingTileUI.vue"
+        },
+        "FSAlertTileUI": {
+            "from": "@dative-gpi/foundation-shared-components/components/tiles/FSAlertTileUI.vue"
+        },
+        "FSUserTileUI": {
+            "from": "@dative-gpi/foundation-shared-components/components/tiles/FSUserTileUI.vue"
+        },
+        "FSDashboardOrganisationTileUI": {
+            "from": "@dative-gpi/foundation-shared-components/components/tiles/FSDashboardOrganisationTileUI.vue"
+        },
+        "FSMapPolygon": {
+            "from": "@dative-gpi/foundation-shared-components/components/map/FSMapPolygon.vue"
+        },
+        "FSMap": {
+            "from": "@dative-gpi/foundation-shared-components/components/map/FSMap.vue"
+        },
+        "FSMapFeatureGroup": {
+            "from": "@dative-gpi/foundation-shared-components/components/map/FSMapFeatureGroup.vue"
+        },
+        "FSMapMarkerClusterGroup": {
+            "from": "@dative-gpi/foundation-shared-components/components/map/FSMapMarkerClusterGroup.vue"
+        },
+        "FSMapMarker": {
+            "from": "@dative-gpi/foundation-shared-components/components/map/FSMapMarker.vue"
+        },
+        "FSMapOverlay": {
+            "from": "@dative-gpi/foundation-shared-components/components/map/FSMapOverlay.vue"
+        },
+        "FSMapLayerButton": {
+            "from": "@dative-gpi/foundation-shared-components/components/map/FSMapLayerButton.vue"
+        },
+        "FSMapTileLayer": {
+            "from": "@dative-gpi/foundation-shared-components/components/map/FSMapTileLayer.vue"
+        },
+        "FSConnectivityCard": {
+            "from": "@dative-gpi/foundation-shared-components/components/deviceOrganisations/FSConnectivityCard.vue"
+        },
+        "FSStatus": {
+            "from": "@dative-gpi/foundation-shared-components/components/deviceOrganisations/FSStatus.vue"
+        },
+        "FSStatusesCarousel": {
+            "from": "@dative-gpi/foundation-shared-components/components/deviceOrganisations/FSStatusesCarousel.vue"
+        },
+        "FSWorstAlert": {
+            "from": "@dative-gpi/foundation-shared-components/components/deviceOrganisations/FSWorstAlert.vue"
+        },
+        "FSWorstAlertCard": {
+            "from": "@dative-gpi/foundation-shared-components/components/deviceOrganisations/FSWorstAlertCard.vue"
+        },
+        "FSStatusRichCard": {
+            "from": "@dative-gpi/foundation-shared-components/components/deviceOrganisations/FSStatusRichCard.vue"
+        },
+        "FSConnectivity": {
+            "from": "@dative-gpi/foundation-shared-components/components/deviceOrganisations/FSConnectivity.vue"
+        },
+        "FSStatusCard": {
+            "from": "@dative-gpi/foundation-shared-components/components/deviceOrganisations/FSStatusCard.vue"
+        },
+        "FSStatusesRow": {
+            "from": "@dative-gpi/foundation-shared-components/components/deviceOrganisations/FSStatusesRow.vue"
+        },
+        "FSPoliciesValidationField": {
+            "from": "@dative-gpi/foundation-shared-components/components/fields/FSPoliciesValidationField.vue"
+        },
+        "FSGradientField": {
+            "from": "@dative-gpi/foundation-shared-components/components/fields/FSGradientField.vue"
+        },
+        "FSClosableSearchField": {
+            "from": "@dative-gpi/foundation-shared-components/components/fields/FSClosableSearchField.vue"
+        },
+        "FSTranslateRichTextField": {
+            "from": "@dative-gpi/foundation-shared-components/components/fields/FSTranslateRichTextField.vue"
         },
         "FSDateRangeField": {
             "from": "@dative-gpi/foundation-shared-components/components/fields/FSDateRangeField.vue"
         },
-        "FSAutocompleteField": {
-            "from": "@dative-gpi/foundation-shared-components/components/fields/FSAutocompleteField.vue"
+        "FSTextArea": {
+            "from": "@dative-gpi/foundation-shared-components/components/fields/FSTextArea.vue"
         },
-        "FSTextField": {
-            "from": "@dative-gpi/foundation-shared-components/components/fields/FSTextField.vue"
+        "FSSelectField": {
+            "from": "@dative-gpi/foundation-shared-components/components/fields/FSSelectField.vue"
         },
-        "FSTimeField": {
-            "from": "@dative-gpi/foundation-shared-components/components/fields/FSTimeField.vue"
+        "FSBaseField": {
+            "from": "@dative-gpi/foundation-shared-components/components/fields/FSBaseField.vue"
         },
-        "FSTimeSlotField": {
-            "from": "@dative-gpi/foundation-shared-components/components/fields/FSTimeSlotField.vue"
+        "FSDateField": {
+            "from": "@dative-gpi/foundation-shared-components/components/fields/FSDateField.vue"
         },
-        "FSTagField": {
-            "from": "@dative-gpi/foundation-shared-components/components/fields/FSTagField.vue"
+        "FSIconField": {
+            "from": "@dative-gpi/foundation-shared-components/components/fields/FSIconField.vue"
         },
         "FSPasswordField": {
             "from": "@dative-gpi/foundation-shared-components/components/fields/FSPasswordField.vue"
         },
-        "FSDateTimeField": {
-            "from": "@dative-gpi/foundation-shared-components/components/fields/FSDateTimeField.vue"
+        "FSEntityFieldUI": {
+            "from": "@dative-gpi/foundation-shared-components/components/fields/FSEntityFieldUI.vue"
+        },
+        "FSTimeStepField": {
+            "from": "@dative-gpi/foundation-shared-components/components/fields/FSTimeStepField.vue"
+        },
+        "FSMarkdownField": {
+            "from": "@dative-gpi/foundation-shared-components/components/fields/FSMarkdownField.vue"
         },
         "FSSearchField": {
             "from": "@dative-gpi/foundation-shared-components/components/fields/FSSearchField.vue"
         },
+        "FSAutocompleteTag": {
+            "from": "@dative-gpi/foundation-shared-components/components/fields/FSAutocompleteTag.vue"
+        },
+        "FSMapAddressField": {
+            "from": "@dative-gpi/foundation-shared-components/components/fields/FSMapAddressField.vue"
+        },
+        "FSTreeViewField": {
+            "from": "@dative-gpi/foundation-shared-components/components/fields/FSTreeViewField.vue"
+        },
+        "FSCommentField": {
+            "from": "@dative-gpi/foundation-shared-components/components/fields/FSCommentField.vue"
+        },
+        "FSDurationField": {
+            "from": "@dative-gpi/foundation-shared-components/components/fields/FSDurationField.vue"
+        },
+        "FSTagField": {
+            "from": "@dative-gpi/foundation-shared-components/components/fields/FSTagField.vue"
+        },
+        "FSTranslateTextArea": {
+            "from": "@dative-gpi/foundation-shared-components/components/fields/FSTranslateTextArea.vue"
+        },
+        "FSAutocompleteField": {
+            "from": "@dative-gpi/foundation-shared-components/components/fields/FSAutocompleteField.vue"
+        },
+        "FSColorField": {
+            "from": "@dative-gpi/foundation-shared-components/components/fields/FSColorField.vue"
+        },
+        "FSDateTimeField": {
+            "from": "@dative-gpi/foundation-shared-components/components/fields/FSDateTimeField.vue"
+        },
+        "FSTranslateField": {
+            "from": "@dative-gpi/foundation-shared-components/components/fields/FSTranslateField.vue"
+        },
+        "FSTimeField": {
+            "from": "@dative-gpi/foundation-shared-components/components/fields/FSTimeField.vue"
+        },
+        "FSLexicalField": {
+            "from": "@dative-gpi/foundation-shared-components/components/fields/FSLexicalField.vue"
+        },
+        "FSNumberField": {
+            "from": "@dative-gpi/foundation-shared-components/components/fields/FSNumberField.vue"
+        },
+        "FSTimeRangeField": {
+            "from": "@dative-gpi/foundation-shared-components/components/fields/FSTimeRangeField.vue"
+        },
+        "FSTextField": {
+            "from": "@dative-gpi/foundation-shared-components/components/fields/FSTextField.vue"
+        },
+        "FSDateTimeRangeField": {
+            "from": "@dative-gpi/foundation-shared-components/components/fields/FSDateTimeRangeField.vue"
+        },
         "FSRichTextField": {
             "from": "@dative-gpi/foundation-shared-components/components/fields/FSRichTextField.vue"
+        },
+        "FSTermField": {
+            "from": "@dative-gpi/foundation-shared-components/components/fields/FSTermField.vue"
+        },
+        "FSDateTimeRangeDialog": {
+            "from": "@dative-gpi/foundation-shared-components/components/fields/FSDateTimeRangeDialog.vue"
+        },
+        "FSPeriodicMonthlyField": {
+            "from": "@dative-gpi/foundation-shared-components/components/fields/periodicField/FSPeriodicMonthlyField.vue"
+        },
+        "FSPeriodicYearlyField": {
+            "from": "@dative-gpi/foundation-shared-components/components/fields/periodicField/FSPeriodicYearlyField.vue"
+        },
+        "FSPeriodicDailyField": {
+            "from": "@dative-gpi/foundation-shared-components/components/fields/periodicField/FSPeriodicDailyField.vue"
+        },
+        "FSPeriodicField": {
+            "from": "@dative-gpi/foundation-shared-components/components/fields/periodicField/FSPeriodicField.vue"
+        },
+        "FSPeriodicWeeklyField": {
+            "from": "@dative-gpi/foundation-shared-components/components/fields/periodicField/FSPeriodicWeeklyField.vue"
+        },
+        "FSBaseView": {
+            "from": "@dative-gpi/foundation-shared-components/components/views/FSBaseView.vue"
+        },
+        "FSEntityView": {
+            "from": "@dative-gpi/foundation-shared-components/components/views/FSEntityView.vue"
+        },
+        "FSSimpleView": {
+            "from": "@dative-gpi/foundation-shared-components/components/views/FSSimpleView.vue"
+        },
+        "FSBaseDefaultDesktopView": {
+            "from": "@dative-gpi/foundation-shared-components/components/views/desktop/FSBaseDefaultDesktopView.vue"
+        },
+        "FSBaseDesktopView": {
+            "from": "@dative-gpi/foundation-shared-components/components/views/desktop/FSBaseDesktopView.vue"
+        },
+        "FSBaseEntityDesktopView": {
+            "from": "@dative-gpi/foundation-shared-components/components/views/desktop/FSBaseEntityDesktopView.vue"
+        },
+        "FSBaseEntityMobileView": {
+            "from": "@dative-gpi/foundation-shared-components/components/views/mobile/FSBaseEntityMobileView.vue"
+        },
+        "FSBaseMobileView": {
+            "from": "@dative-gpi/foundation-shared-components/components/views/mobile/FSBaseMobileView.vue"
+        },
+        "FSBaseDefaultMobileView": {
+            "from": "@dative-gpi/foundation-shared-components/components/views/mobile/FSBaseDefaultMobileView.vue"
+        },
+        "FSTimeline": {
+            "from": "@dative-gpi/foundation-shared-components/components/timelines/FSTimeline.vue"
+        },
+        "FSTimelineItem": {
+            "from": "@dative-gpi/foundation-shared-components/components/timelines/FSTimelineItem.vue"
+        },
+        "FSButtonUpdateMini": {
+            "from": "@dative-gpi/foundation-shared-components/components/buttons/FSButtonUpdateMini.vue"
+        },
+        "FSButtonDuplicateMini": {
+            "from": "@dative-gpi/foundation-shared-components/components/buttons/FSButtonDuplicateMini.vue"
+        },
+        "FSButtonCheckbox": {
+            "from": "@dative-gpi/foundation-shared-components/components/buttons/FSButtonCheckbox.vue"
+        },
+        "FSButtonCopyIcon": {
+            "from": "@dative-gpi/foundation-shared-components/components/buttons/FSButtonCopyIcon.vue"
+        },
+        "FSButtonUpdateLabel": {
+            "from": "@dative-gpi/foundation-shared-components/components/buttons/FSButtonUpdateLabel.vue"
+        },
+        "FSButtonPreviousMini": {
+            "from": "@dative-gpi/foundation-shared-components/components/buttons/FSButtonPreviousMini.vue"
+        },
+        "FSButtonAddMini": {
+            "from": "@dative-gpi/foundation-shared-components/components/buttons/FSButtonAddMini.vue"
+        },
+        "FSButtonRemoveIcon": {
+            "from": "@dative-gpi/foundation-shared-components/components/buttons/FSButtonRemoveIcon.vue"
+        },
+        "FSButtonUpdateIcon": {
+            "from": "@dative-gpi/foundation-shared-components/components/buttons/FSButtonUpdateIcon.vue"
+        },
+        "FSButtonCopyMini": {
+            "from": "@dative-gpi/foundation-shared-components/components/buttons/FSButtonCopyMini.vue"
+        },
+        "FSButtonSearchMini": {
+            "from": "@dative-gpi/foundation-shared-components/components/buttons/FSButtonSearchMini.vue"
+        },
+        "FSButtonCopy": {
+            "from": "@dative-gpi/foundation-shared-components/components/buttons/FSButtonCopy.vue"
+        },
+        "FSButtonUndo": {
+            "from": "@dative-gpi/foundation-shared-components/components/buttons/FSButtonUndo.vue"
+        },
+        "FSButtonRedoLabel": {
+            "from": "@dative-gpi/foundation-shared-components/components/buttons/FSButtonRedoLabel.vue"
+        },
+        "FSButtonDuplicate": {
+            "from": "@dative-gpi/foundation-shared-components/components/buttons/FSButtonDuplicate.vue"
+        },
+        "FSButtonSaveIcon": {
+            "from": "@dative-gpi/foundation-shared-components/components/buttons/FSButtonSaveIcon.vue"
+        },
+        "FSButtonEdit": {
+            "from": "@dative-gpi/foundation-shared-components/components/buttons/FSButtonEdit.vue"
+        },
+        "FSButtonCancel": {
+            "from": "@dative-gpi/foundation-shared-components/components/buttons/FSButtonCancel.vue"
+        },
+        "FSButtonRedoMini": {
+            "from": "@dative-gpi/foundation-shared-components/components/buttons/FSButtonRedoMini.vue"
+        },
+        "FSButtonAddIcon": {
+            "from": "@dative-gpi/foundation-shared-components/components/buttons/FSButtonAddIcon.vue"
+        },
+        "FSButtonNextLabel": {
+            "from": "@dative-gpi/foundation-shared-components/components/buttons/FSButtonNextLabel.vue"
+        },
+        "FSButtonRedo": {
+            "from": "@dative-gpi/foundation-shared-components/components/buttons/FSButtonRedo.vue"
+        },
+        "FSButtonPreviousIcon": {
+            "from": "@dative-gpi/foundation-shared-components/components/buttons/FSButtonPreviousIcon.vue"
+        },
+        "FSButtonAddLabel": {
+            "from": "@dative-gpi/foundation-shared-components/components/buttons/FSButtonAddLabel.vue"
+        },
+        "FSButtonDuplicateIcon": {
+            "from": "@dative-gpi/foundation-shared-components/components/buttons/FSButtonDuplicateIcon.vue"
+        },
+        "FSButtonSearchIcon": {
+            "from": "@dative-gpi/foundation-shared-components/components/buttons/FSButtonSearchIcon.vue"
+        },
+        "FSButtonFile": {
+            "from": "@dative-gpi/foundation-shared-components/components/buttons/FSButtonFile.vue"
+        },
+        "FSButtonValidateIcon": {
+            "from": "@dative-gpi/foundation-shared-components/components/buttons/FSButtonValidateIcon.vue"
+        },
+        "FSButtonRedoIcon": {
+            "from": "@dative-gpi/foundation-shared-components/components/buttons/FSButtonRedoIcon.vue"
+        },
+        "FSButtonNextMini": {
+            "from": "@dative-gpi/foundation-shared-components/components/buttons/FSButtonNextMini.vue"
+        },
+        "FSButtonUpdate": {
+            "from": "@dative-gpi/foundation-shared-components/components/buttons/FSButtonUpdate.vue"
+        },
+        "FSButtonSearchLabel": {
+            "from": "@dative-gpi/foundation-shared-components/components/buttons/FSButtonSearchLabel.vue"
+        },
+        "FSButtonUndoLabel": {
+            "from": "@dative-gpi/foundation-shared-components/components/buttons/FSButtonUndoLabel.vue"
+        },
+        "FSButtonFileLabel": {
+            "from": "@dative-gpi/foundation-shared-components/components/buttons/FSButtonFileLabel.vue"
+        },
+        "FSButtonDuplicateLabel": {
+            "from": "@dative-gpi/foundation-shared-components/components/buttons/FSButtonDuplicateLabel.vue"
+        },
+        "FSButtonRemove": {
+            "from": "@dative-gpi/foundation-shared-components/components/buttons/FSButtonRemove.vue"
+        },
+        "FSButtonNextIcon": {
+            "from": "@dative-gpi/foundation-shared-components/components/buttons/FSButtonNextIcon.vue"
+        },
+        "FSButtonCancelMini": {
+            "from": "@dative-gpi/foundation-shared-components/components/buttons/FSButtonCancelMini.vue"
+        },
+        "FSButtonFileIcon": {
+            "from": "@dative-gpi/foundation-shared-components/components/buttons/FSButtonFileIcon.vue"
+        },
+        "FSButtonCopyLabel": {
+            "from": "@dative-gpi/foundation-shared-components/components/buttons/FSButtonCopyLabel.vue"
+        },
+        "FSButtonSaveLabel": {
+            "from": "@dative-gpi/foundation-shared-components/components/buttons/FSButtonSaveLabel.vue"
+        },
+        "FSButtonPreviousLabel": {
+            "from": "@dative-gpi/foundation-shared-components/components/buttons/FSButtonPreviousLabel.vue"
+        },
+        "FSButtonUndoIcon": {
+            "from": "@dative-gpi/foundation-shared-components/components/buttons/FSButtonUndoIcon.vue"
+        },
+        "FSButtonPrevious": {
+            "from": "@dative-gpi/foundation-shared-components/components/buttons/FSButtonPrevious.vue"
+        },
+        "FSButtonCancelLabel": {
+            "from": "@dative-gpi/foundation-shared-components/components/buttons/FSButtonCancelLabel.vue"
+        },
+        "FSButtonSearch": {
+            "from": "@dative-gpi/foundation-shared-components/components/buttons/FSButtonSearch.vue"
+        },
+        "FSButtonEditLabel": {
+            "from": "@dative-gpi/foundation-shared-components/components/buttons/FSButtonEditLabel.vue"
+        },
+        "FSButtonUndoMini": {
+            "from": "@dative-gpi/foundation-shared-components/components/buttons/FSButtonUndoMini.vue"
+        },
+        "FSButtonSave": {
+            "from": "@dative-gpi/foundation-shared-components/components/buttons/FSButtonSave.vue"
+        },
+        "FSButtonEditMini": {
+            "from": "@dative-gpi/foundation-shared-components/components/buttons/FSButtonEditMini.vue"
+        },
+        "FSButtonEditIcon": {
+            "from": "@dative-gpi/foundation-shared-components/components/buttons/FSButtonEditIcon.vue"
+        },
+        "FSButtonRemoveMini": {
+            "from": "@dative-gpi/foundation-shared-components/components/buttons/FSButtonRemoveMini.vue"
+        },
+        "FSButtonFileMini": {
+            "from": "@dative-gpi/foundation-shared-components/components/buttons/FSButtonFileMini.vue"
+        },
+        "FSButtonValidateLabel": {
+            "from": "@dative-gpi/foundation-shared-components/components/buttons/FSButtonValidateLabel.vue"
+        },
+        "FSButtonSaveMini": {
+            "from": "@dative-gpi/foundation-shared-components/components/buttons/FSButtonSaveMini.vue"
+        },
+        "FSButtonAdd": {
+            "from": "@dative-gpi/foundation-shared-components/components/buttons/FSButtonAdd.vue"
+        },
+        "FSButtonDragIcon": {
+            "from": "@dative-gpi/foundation-shared-components/components/buttons/FSButtonDragIcon.vue"
+        },
+        "FSButtonValidate": {
+            "from": "@dative-gpi/foundation-shared-components/components/buttons/FSButtonValidate.vue"
+        },
+        "FSButtonValidateMini": {
+            "from": "@dative-gpi/foundation-shared-components/components/buttons/FSButtonValidateMini.vue"
+        },
+        "FSButtonNext": {
+            "from": "@dative-gpi/foundation-shared-components/components/buttons/FSButtonNext.vue"
+        },
+        "FSButtonCancelIcon": {
+            "from": "@dative-gpi/foundation-shared-components/components/buttons/FSButtonCancelIcon.vue"
+        },
+        "FSButtonRemoveLabel": {
+            "from": "@dative-gpi/foundation-shared-components/components/buttons/FSButtonRemoveLabel.vue"
+        },
+        "FSCarousel": {
+            "from": "@dative-gpi/foundation-shared-components/components/carousels/FSCarousel.vue"
+        },
+        "FSCarouselItem": {
+            "from": "@dative-gpi/foundation-shared-components/components/carousels/FSCarouselItem.vue"
+        },
+        "FSSimpleCalendar": {
+            "from": "@dative-gpi/foundation-shared-components/components/calendar/FSSimpleCalendar.vue"
+        },
+        "FSSimpleMonthSelector": {
+            "from": "@dative-gpi/foundation-shared-components/components/calendar/FSSimpleMonthSelector.vue"
+        },
+        "FSSimpleCalendarHeader": {
+            "from": "@dative-gpi/foundation-shared-components/components/calendar/FSSimpleCalendarHeader.vue"
+        },
+        "FSSelectDateSetting": {
+            "from": "@dative-gpi/foundation-shared-components/components/selects/FSSelectDateSetting.vue"
+        },
+        "FSSelectDashboardVariableType": {
+            "from": "@dative-gpi/foundation-shared-components/components/selects/FSSelectDashboardVariableType.vue"
+        },
+        "FSSelectListMode": {
+            "from": "@dative-gpi/foundation-shared-components/components/selects/FSSelectListMode.vue"
+        },
+        "FSSelectMapLayer": {
+            "from": "@dative-gpi/foundation-shared-components/components/selects/FSSelectMapLayer.vue"
+        },
+        "FSSelectAutoRefresh": {
+            "from": "@dative-gpi/foundation-shared-components/components/selects/FSSelectAutoRefresh.vue"
+        },
+        "FSSelectMonths": {
+            "from": "@dative-gpi/foundation-shared-components/components/selects/FSSelectMonths.vue"
+        },
+        "FSSelectDays": {
+            "from": "@dative-gpi/foundation-shared-components/components/selects/FSSelectDays.vue"
+        },
+        "FSDisplayAsSelector": {
+            "from": "@dative-gpi/foundation-shared-components/components/selects/chartSelectors/FSDisplayAsSelector.vue"
+        },
+        "FSFilterTypeSelector": {
+            "from": "@dative-gpi/foundation-shared-components/components/selects/chartSelectors/FSFilterTypeSelector.vue"
+        },
+        "FSAxisTypeSelector": {
+            "from": "@dative-gpi/foundation-shared-components/components/selects/chartSelectors/FSAxisTypeSelector.vue"
+        },
+        "FSSelectEntityType": {
+            "from": "@dative-gpi/foundation-shared-components/components/selects/chartSelectors/FSSelectEntityType.vue"
+        },
+        "FSSerieTypeSelector": {
+            "from": "@dative-gpi/foundation-shared-components/components/selects/chartSelectors/FSSerieTypeSelector.vue"
+        },
+        "FSOperationOnSelector": {
+            "from": "@dative-gpi/foundation-shared-components/components/selects/chartSelectors/FSOperationOnSelector.vue"
+        },
+        "FSAggregationSelector": {
+            "from": "@dative-gpi/foundation-shared-components/components/selects/chartSelectors/FSAggregationSelector.vue"
+        },
+        "FSHeatmapRuleSelector": {
+            "from": "@dative-gpi/foundation-shared-components/components/selects/chartSelectors/FSHeatmapRuleSelector.vue"
+        },
+        "FSPlanningTypeSelector": {
+            "from": "@dative-gpi/foundation-shared-components/components/selects/chartSelectors/FSPlanningTypeSelector.vue"
+        },
+        "FSChatbotUsageMenu": {
+            "from": "@dative-gpi/foundation-shared-components/components/chatbot/FSChatbotUsageMenu.vue"
+        },
+        "FSChatbotBotMessage": {
+            "from": "@dative-gpi/foundation-shared-components/components/chatbot/FSChatbotBotMessage.vue"
+        },
+        "FSChatbotToolMessage": {
+            "from": "@dative-gpi/foundation-shared-components/components/chatbot/FSChatbotToolMessage.vue"
+        },
+        "FSChatBotUI": {
+            "from": "@dative-gpi/foundation-shared-components/components/chatbot/FSChatBotUI.vue"
+        },
+        "FSChatbotUserMessage": {
+            "from": "@dative-gpi/foundation-shared-components/components/chatbot/FSChatbotUserMessage.vue"
+        },
+        "FSChatbotSuggestions": {
+            "from": "@dative-gpi/foundation-shared-components/components/chatbot/FSChatbotSuggestions.vue"
         }
     },
     "directives": []

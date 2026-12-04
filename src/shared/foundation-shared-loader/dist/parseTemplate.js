@@ -1,13 +1,12 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.parseTemplate = void 0;
+exports.parseTemplate = parseTemplate;
 const vue_1 = require("vue");
 function parseTemplate(source) {
     const components = createSet(source.matchAll(/(?:var|const) (\w+) = _resolveComponent\("([\w-.]+)"\);?/gm));
     const directives = createSet(source.matchAll(/(?:var|const) (\w+) = _resolveDirective\("([\w-.]+)"\);?/gm));
     return { components, directives };
 }
-exports.parseTemplate = parseTemplate;
 function createSet(matches) {
     return new Set(Array.from(matches, i => ({
         symbol: i[1],
