@@ -29,7 +29,8 @@
 <script lang="ts">
 import { computed, defineComponent, onUnmounted, type PropType, watch } from "vue";
 
-import { useUserOrganisationTable, useUpdateUserOrganisationTable, useDataTables } from "@dative-gpi/foundation-core-services/composables";
+import { useUserOrganisationTable, useUpdateUserOrganisationTable } from "@dative-gpi/foundation-core-services/composables";
+import { useDataTables } from "@dative-gpi/foundation-core-components/composables";
 import { useDebounce, useTables } from "@dative-gpi/foundation-shared-components/composables";
 import { type FSDataTableColumn } from "@dative-gpi/foundation-shared-components/models";
 
