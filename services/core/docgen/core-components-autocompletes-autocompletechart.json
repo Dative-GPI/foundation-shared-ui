@@ -109,20 +109,22 @@
             "declarations": []
           },
           {
-            "name": "toggleSetDisabled",
+            "name": "chartOrganisationTypeFilters",
             "global": false,
-            "default": "false",
+            "default": "null",
             "description": "",
             "tags": [],
             "required": false,
-            "type": "boolean | undefined",
+            "type": "ChartOrganisationTypeFilters | undefined",
             "schema": {
               "kind": "enum",
-              "type": "boolean | undefined",
+              "type": "ChartOrganisationTypeFilters | undefined",
               "schema": [
                 "undefined",
-                "false",
-                "true"
+                {
+                  "kind": "object",
+                  "type": "ChartOrganisationTypeFilters"
+                }
               ]
             },
             "declarations": []
@@ -149,27 +151,6 @@
             "declarations": []
           },
           {
-            "name": "chartOrganisationTypeFilters",
-            "global": false,
-            "default": "null",
-            "description": "",
-            "tags": [],
-            "required": false,
-            "type": "ChartOrganisationTypeFilters | undefined",
-            "schema": {
-              "kind": "enum",
-              "type": "ChartOrganisationTypeFilters | undefined",
-              "schema": [
-                "undefined",
-                {
-                  "kind": "object",
-                  "type": "ChartOrganisationTypeFilters"
-                }
-              ]
-            },
-            "declarations": []
-          },
-          {
             "name": "ignoreChartOrganisationTypes",
             "global": false,
             "default": "false",
@@ -190,6 +171,25 @@
           },
           {
             "name": "ignoreChartOrganisations",
+            "global": false,
+            "default": "false",
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "boolean | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "boolean | undefined",
+              "schema": [
+                "undefined",
+                "false",
+                "true"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "toggleSetDisabled",
             "global": false,
             "default": "false",
             "description": "",
@@ -684,19 +684,21 @@
             "category": "props"
           }
         },
-        "toggleSetDisabled": {
-          "name": "toggleSetDisabled",
+        "chartOrganisationTypeFilters": {
+          "name": "chartOrganisationTypeFilters",
           "description": "",
           "type": {
-            "name": "boolean",
+            "name": "object",
+            "value": {},
             "required": false
           },
           "table": {
             "type": {
-              "summary": "boolean"
+              "summary": "ChartOrganisationTypeFilters",
+              "detail": "ChartOrganisationTypeFilters {\n  modelsIds?: string[] | null\n  plotPers?: PlotPer[] | null\n  search?: string | null\n  draft?: boolean | null\n  deprecatedChartId?: string | null\n  deviceOrganisationsIds?: string[] | null\n  dataDefinitionsIds?: string[] | null\n}"
             },
             "defaultValue": {
-              "summary": "false"
+              "summary": "null"
             },
             "category": "props"
           }
@@ -713,25 +715,6 @@
             "type": {
               "summary": "ChartOrganisationFilters",
               "detail": "ChartOrganisationFilters {\n  modelsIds?: string[] | null\n  plotPers?: PlotPer[] | null\n  search?: string | null\n  draft?: boolean | null\n  deprecatedChartId?: string | null\n  deviceOrganisationsIds?: string[] | null\n  dataDefinitionsIds?: string[] | null\n}"
-            },
-            "defaultValue": {
-              "summary": "null"
-            },
-            "category": "props"
-          }
-        },
-        "chartOrganisationTypeFilters": {
-          "name": "chartOrganisationTypeFilters",
-          "description": "",
-          "type": {
-            "name": "object",
-            "value": {},
-            "required": false
-          },
-          "table": {
-            "type": {
-              "summary": "ChartOrganisationTypeFilters",
-              "detail": "ChartOrganisationTypeFilters {\n  modelsIds?: string[] | null\n  plotPers?: PlotPer[] | null\n  search?: string | null\n  draft?: boolean | null\n  deprecatedChartId?: string | null\n  deviceOrganisationsIds?: string[] | null\n  dataDefinitionsIds?: string[] | null\n}"
             },
             "defaultValue": {
               "summary": "null"
@@ -758,6 +741,23 @@
         },
         "ignoreChartOrganisations": {
           "name": "ignoreChartOrganisations",
+          "description": "",
+          "type": {
+            "name": "boolean",
+            "required": false
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "props"
+          }
+        },
+        "toggleSetDisabled": {
+          "name": "toggleSetDisabled",
           "description": "",
           "type": {
             "name": "boolean",
@@ -927,7 +927,7 @@
           }
         }
       },
-      "apiDescription": "## Models\n\nTwo-way bindings. Bind each one with the `v-model` syntax shown next to it — do not pass the prop and listen to its `update:` event separately.\n\n```\nexport type FSAutocompleteChartModels = {\n  /** @default ChartOrigin.None */\n  type?: ChartOrigin | ChartOrigin[]; // v-model:type=\"...\"\n  /** @default null */\n  modelValue?: string | string[] | null; // v-model=\"...\"\n}\n```\n\n## Props\n\n```\nexport type FSAutocompleteChartProps = {\n  /** @default null */\n  label?: string | null;\n  /** @default false */\n  multiple?: boolean;\n  /** @default false */\n  toggleSetDisabled?: boolean;\n  /** @default null */\n  chartOrganisationFilters?: ChartOrganisationFilters;\n  /** @default null */\n  chartOrganisationTypeFilters?: ChartOrganisationTypeFilters;\n  /** @default false */\n  ignoreChartOrganisationTypes?: boolean;\n  /** @default false */\n  ignoreChartOrganisations?: boolean;\n}\n```\n\n## Events\n\n```\nexport type FSAutocompleteChartEvents = {\n  update: any[];\n  \"update:modelValue\": any[];\n  \"update:type\": any[];\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSAutocompleteChartExposed = {\n  placeholder: string | null;\n  toggleSet: boolean;\n  loading: boolean;\n  charts: { id: string; icon: string; label: string; type: ChartOrigin; }[];\n  chartOriginColor: (type: ChartOrigin) => string;\n  chartOriginLabel: (type: ChartOrigin) => string;\n}\n```",
+      "apiDescription": "## Models\n\nTwo-way bindings. Bind each one with the `v-model` syntax shown next to it — do not pass the prop and listen to its `update:` event separately.\n\n```\nexport type FSAutocompleteChartModels = {\n  /** @default ChartOrigin.None */\n  type?: ChartOrigin | ChartOrigin[]; // v-model:type=\"...\"\n  /** @default null */\n  modelValue?: string | string[] | null; // v-model=\"...\"\n}\n```\n\n## Props\n\n```\nexport type FSAutocompleteChartProps = {\n  /** @default null */\n  label?: string | null;\n  /** @default false */\n  multiple?: boolean;\n  /** @default null */\n  chartOrganisationTypeFilters?: ChartOrganisationTypeFilters;\n  /** @default null */\n  chartOrganisationFilters?: ChartOrganisationFilters;\n  /** @default false */\n  ignoreChartOrganisationTypes?: boolean;\n  /** @default false */\n  ignoreChartOrganisations?: boolean;\n  /** @default false */\n  toggleSetDisabled?: boolean;\n}\n```\n\n## Events\n\n```\nexport type FSAutocompleteChartEvents = {\n  update: any[];\n  \"update:modelValue\": any[];\n  \"update:type\": any[];\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSAutocompleteChartExposed = {\n  placeholder: string | null;\n  toggleSet: boolean;\n  loading: boolean;\n  charts: { id: string; icon: string; label: string; type: ChartOrigin; }[];\n  chartOriginColor: (type: ChartOrigin) => string;\n  chartOriginLabel: (type: ChartOrigin) => string;\n}\n```",
       "renderer": "vue3"
     }
   }

@@ -33,6 +33,48 @@
             "declarations": []
           },
           {
+            "name": "chartOrganisationTypeFilters",
+            "global": false,
+            "default": "null",
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "ChartOrganisationTypeFilters | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "ChartOrganisationTypeFilters | undefined",
+              "schema": [
+                "undefined",
+                {
+                  "kind": "object",
+                  "type": "ChartOrganisationTypeFilters"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "chartOrganisationFilters",
+            "global": false,
+            "default": "null",
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "ChartOrganisationFilters | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "ChartOrganisationFilters | undefined",
+              "schema": [
+                "undefined",
+                {
+                  "kind": "object",
+                  "type": "ChartOrganisationFilters"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
             "name": "selectable",
             "global": false,
             "default": "true",
@@ -85,48 +127,6 @@
                 "undefined",
                 "null",
                 "string"
-              ]
-            },
-            "declarations": []
-          },
-          {
-            "name": "chartOrganisationFilters",
-            "global": false,
-            "default": "null",
-            "description": "",
-            "tags": [],
-            "required": false,
-            "type": "ChartOrganisationFilters | undefined",
-            "schema": {
-              "kind": "enum",
-              "type": "ChartOrganisationFilters | undefined",
-              "schema": [
-                "undefined",
-                {
-                  "kind": "object",
-                  "type": "ChartOrganisationFilters"
-                }
-              ]
-            },
-            "declarations": []
-          },
-          {
-            "name": "chartOrganisationTypeFilters",
-            "global": false,
-            "default": "null",
-            "description": "",
-            "tags": [],
-            "required": false,
-            "type": "ChartOrganisationTypeFilters | undefined",
-            "schema": {
-              "kind": "enum",
-              "type": "ChartOrganisationTypeFilters | undefined",
-              "schema": [
-                "undefined",
-                {
-                  "kind": "object",
-                  "type": "ChartOrganisationTypeFilters"
-                }
               ]
             },
             "declarations": []
@@ -582,6 +582,44 @@
             "category": "props"
           }
         },
+        "chartOrganisationTypeFilters": {
+          "name": "chartOrganisationTypeFilters",
+          "description": "",
+          "type": {
+            "name": "object",
+            "value": {},
+            "required": false
+          },
+          "table": {
+            "type": {
+              "summary": "ChartOrganisationTypeFilters",
+              "detail": "ChartOrganisationTypeFilters {\n  modelsIds?: string[] | null\n  plotPers?: PlotPer[] | null\n  search?: string | null\n  draft?: boolean | null\n  deprecatedChartId?: string | null\n  deviceOrganisationsIds?: string[] | null\n  dataDefinitionsIds?: string[] | null\n}"
+            },
+            "defaultValue": {
+              "summary": "null"
+            },
+            "category": "props"
+          }
+        },
+        "chartOrganisationFilters": {
+          "name": "chartOrganisationFilters",
+          "description": "",
+          "type": {
+            "name": "object",
+            "value": {},
+            "required": false
+          },
+          "table": {
+            "type": {
+              "summary": "ChartOrganisationFilters",
+              "detail": "ChartOrganisationFilters {\n  modelsIds?: string[] | null\n  plotPers?: PlotPer[] | null\n  search?: string | null\n  draft?: boolean | null\n  deprecatedChartId?: string | null\n  deviceOrganisationsIds?: string[] | null\n  dataDefinitionsIds?: string[] | null\n}"
+            },
+            "defaultValue": {
+              "summary": "null"
+            },
+            "category": "props"
+          }
+        },
         "selectable": {
           "name": "selectable",
           "description": "",
@@ -637,44 +675,6 @@
           "table": {
             "type": {
               "summary": "string | null"
-            },
-            "defaultValue": {
-              "summary": "null"
-            },
-            "category": "props"
-          }
-        },
-        "chartOrganisationFilters": {
-          "name": "chartOrganisationFilters",
-          "description": "",
-          "type": {
-            "name": "object",
-            "value": {},
-            "required": false
-          },
-          "table": {
-            "type": {
-              "summary": "ChartOrganisationFilters",
-              "detail": "ChartOrganisationFilters {\n  modelsIds?: string[] | null\n  plotPers?: PlotPer[] | null\n  search?: string | null\n  draft?: boolean | null\n  deprecatedChartId?: string | null\n  deviceOrganisationsIds?: string[] | null\n  dataDefinitionsIds?: string[] | null\n}"
-            },
-            "defaultValue": {
-              "summary": "null"
-            },
-            "category": "props"
-          }
-        },
-        "chartOrganisationTypeFilters": {
-          "name": "chartOrganisationTypeFilters",
-          "description": "",
-          "type": {
-            "name": "object",
-            "value": {},
-            "required": false
-          },
-          "table": {
-            "type": {
-              "summary": "ChartOrganisationTypeFilters",
-              "detail": "ChartOrganisationTypeFilters {\n  modelsIds?: string[] | null\n  plotPers?: PlotPer[] | null\n  search?: string | null\n  draft?: boolean | null\n  deprecatedChartId?: string | null\n  deviceOrganisationsIds?: string[] | null\n  dataDefinitionsIds?: string[] | null\n}"
             },
             "defaultValue": {
               "summary": "null"
@@ -938,7 +938,7 @@
           }
         }
       },
-      "apiDescription": "## Models\n\nTwo-way bindings. Bind each one with the `v-model` syntax shown next to it — do not pass the prop and listen to its `update:` event separately.\n\n```\nexport type FSBaseChartsListModels = {\n  /** @default [] */\n  modelValue?: string[]; // v-model=\"...\"\n}\n```\n\n## Props\n\n```\nexport type FSBaseChartsListProps = {\n  /** @default true */\n  selectable?: boolean;\n  /** @default false */\n  singleSelect?: boolean;\n  /** @default null */\n  tableCode?: string | null;\n  /** @default null */\n  chartOrganisationFilters?: ChartOrganisationFilters;\n  /** @default null */\n  chartOrganisationTypeFilters?: ChartOrganisationTypeFilters;\n}\n```\n\n## Events\n\n```\nexport type FSBaseChartsListEvents = {\n  update: any[];\n  \"update:modelValue\": any[];\n  \"update:scope\": any[];\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSBaseChartsListExposed = {\n  fetchingChartOrganisationTypes: boolean;\n  fetchingChartOrganisations: boolean;\n  chartOrganisationTypes: ChartOrganisationTypeInfos[];\n  chartOrganisations: ChartOrganisationInfos[];\n  headersOptions: { models: { fixedFilters: { value: string; text: string; }[]; methodFilter: (value: string, items: ModelInfos[]) => boolean; }; chartType: { fixedFilters: { value: any; text: string; }[]; methodFilter: (value: ChartType, item: ChartType) => boolean; }; scope: { fixedFilters: { value: any; text: string; }[]; methodFilter: (value: ChartOrigin, item: ChartOrigin) => boolean; }; };\n  ColorEnum: typeof ColorEnum;\n  charts: { id: string; imageId: string | null; chartId: string; chartCategoryId: string | null; chartCategoryLabel: string | null; scope: ApplicationScope; label: string; title: string; code: string; icon: string; tags: string[]; multiple: boolean; chartType: ChartType; models: ModelInfos[]; }[];\n  applicationScopeLabel: (type: ApplicationScope) => string;\n  chartTypeLabel: (value: ChartType) => string;\n  isSelected: (value: string) => boolean;\n  chartIcon: (value: ChartType) => string;\n  onSelect: (values: string[] | null) => void;\n  update: (value: string) => void;\n}\n```",
+      "apiDescription": "## Models\n\nTwo-way bindings. Bind each one with the `v-model` syntax shown next to it — do not pass the prop and listen to its `update:` event separately.\n\n```\nexport type FSBaseChartsListModels = {\n  /** @default [] */\n  modelValue?: string[]; // v-model=\"...\"\n}\n```\n\n## Props\n\n```\nexport type FSBaseChartsListProps = {\n  /** @default null */\n  chartOrganisationTypeFilters?: ChartOrganisationTypeFilters;\n  /** @default null */\n  chartOrganisationFilters?: ChartOrganisationFilters;\n  /** @default true */\n  selectable?: boolean;\n  /** @default false */\n  singleSelect?: boolean;\n  /** @default null */\n  tableCode?: string | null;\n}\n```\n\n## Events\n\n```\nexport type FSBaseChartsListEvents = {\n  update: any[];\n  \"update:modelValue\": any[];\n  \"update:scope\": any[];\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSBaseChartsListExposed = {\n  fetchingChartOrganisationTypes: boolean;\n  fetchingChartOrganisations: boolean;\n  chartOrganisationTypes: ChartOrganisationTypeInfos[];\n  chartOrganisations: ChartOrganisationInfos[];\n  headersOptions: { models: { fixedFilters: { value: string; text: string; }[]; methodFilter: (value: string, items: ModelInfos[]) => boolean; }; chartType: { fixedFilters: { value: any; text: string; }[]; methodFilter: (value: ChartType, item: ChartType) => boolean; }; scope: { fixedFilters: { value: any; text: string; }[]; methodFilter: (value: ChartOrigin, item: ChartOrigin) => boolean; }; };\n  ColorEnum: typeof ColorEnum;\n  charts: { id: string; imageId: string | null; chartId: string; chartCategoryId: string | null; chartCategoryLabel: string | null; scope: ApplicationScope; label: string; title: string; code: string; icon: string; tags: string[]; multiple: boolean; chartType: ChartType; models: ModelInfos[]; }[];\n  applicationScopeLabel: (type: ApplicationScope) => string;\n  chartTypeLabel: (value: ChartType) => string;\n  isSelected: (value: string) => boolean;\n  chartIcon: (value: ChartType) => string;\n  onSelect: (values: string[] | null) => void;\n  update: (value: string) => void;\n}\n```",
       "renderer": "vue3",
       "subcomponents": {
         "FSDataTable": {
