@@ -40,9 +40,9 @@ import _ from "lodash";
 
 import { useDateFormat } from "@dative-gpi/foundation-shared-services/composables";
 
-import { type CustomPropertyInfos } from "../../../foundation-core-domain/models";
+import { type CustomPropertyInfos } from "@dative-gpi/foundation-core-domain/models";
 import { type PropertyEntity } from "@dative-gpi/foundation-shared-domain/enums";
-import { useCustomPropertyValues } from "../../../foundation-core-services/composables";
+import { useCustomPropertyValues } from "@dative-gpi/foundation-core-services/composables";
 
 import FSButton from "@dative-gpi/foundation-shared-components/components/FSButton.vue";
 import FSDialog from "@dative-gpi/foundation-shared-components/components/FSDialog.vue";
