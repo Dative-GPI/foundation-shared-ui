@@ -20,6 +20,7 @@ import { filterTypeLabel } from "@dative-gpi/foundation-shared-components/tools"
 import FSAutocompleteField from "@dative-gpi/foundation-shared-components/components/fields/FSAutocompleteField.vue";
 
 export default defineComponent({
+  name: "FSFilterTypeSelector",
   components: {
     FSAutocompleteField
   },

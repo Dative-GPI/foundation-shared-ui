@@ -81,7 +81,7 @@ import FSSlideGroup from "../../FSSlideGroup.vue";
 import FSFadeOut from "../../FSFadeOut.vue"
 
 export default defineComponent({
-  name: "FSBaseDefaultDesktopView",
+  name: "FSBaseDefaultMobileView",
   components: {
     FSCol,
     FSRow,

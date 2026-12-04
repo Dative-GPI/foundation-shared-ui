@@ -20,6 +20,7 @@ import FSAutocompleteField from "@dative-gpi/foundation-shared-components/compon
 
 
 export default defineComponent({
+  name: "FSOperationOnSelector",
   components: {
     FSAutocompleteField
   },

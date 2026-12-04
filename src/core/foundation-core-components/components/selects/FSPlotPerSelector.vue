@@ -34,6 +34,7 @@ import FSAutocompleteField from "@dative-gpi/foundation-shared-components/compon
 import FSAutocompleteGrouping from "@dative-gpi/foundation-core-components/components/autocompletes/FSAutocompleteGrouping.vue";
 
 export default defineComponent({
+  name: "FSPlotPerSelector",
   components: {
     FSAutocompleteField,
     FSAutocompleteGrouping

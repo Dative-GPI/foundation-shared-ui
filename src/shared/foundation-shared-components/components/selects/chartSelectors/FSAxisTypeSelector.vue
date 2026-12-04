@@ -20,6 +20,7 @@ import FSToggleSet from "@dative-gpi/foundation-shared-components/components/FST
 
 
 export default defineComponent({
+  name: "FSAxisTypeSelector",
   components: {
     FSToggleSet
   },

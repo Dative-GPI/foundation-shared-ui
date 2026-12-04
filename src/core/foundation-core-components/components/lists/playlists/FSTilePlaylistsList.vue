@@ -48,6 +48,7 @@ import FSTileList from "@dative-gpi/foundation-shared-components/components/list
 
 
 export default defineComponent({
+  name: "FSTilePlaylistsList",
   title: "FSTilePlaylistsList",
   components: {
     FSPlaylistTileUI,
@@ -74,6 +75,7 @@ export default defineComponent({
       default: false
     },
   },
+  emits: ["update:modelValue"],
   setup(props) {
     const { entities: playlists, getMany, fetching } = usePlaylists();
 

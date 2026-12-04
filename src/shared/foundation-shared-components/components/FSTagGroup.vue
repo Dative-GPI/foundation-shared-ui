@@ -73,6 +73,7 @@ export default defineComponent({
       required: false,
       default: true
     }
-  }
+  },
+  emits: ["remove"]
 });
 </script>
