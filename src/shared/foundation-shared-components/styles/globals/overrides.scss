@@ -36,11 +36,12 @@
 .v-input {
     padding: 0px !important;
 
-    &.fs-small-input {
+    // fs-small-input est posée sur le composant FS* (sa racine) ou directement sur un v-input.
+    &.fs-small-input, .fs-small-input & {
         flex: 0 0 auto;
     }
 
-    &:not(.v-checkbox):not(.v-slider):not(.fs-small-input) {
+    &:not(.v-checkbox):not(.v-slider):not(.fs-small-input):not(.fs-small-input .v-input) {
         min-width: var(--fs-base-field-min-width);
         width: 100%;
     }

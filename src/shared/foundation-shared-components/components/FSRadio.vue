@@ -1,6 +1,7 @@
 <template>
   <FSCol
     width="hug"
+    v-bind="rootAttrs($attrs)"
   >
     <v-radio
       hide-details
@@ -9,7 +10,7 @@
       :validateOn="validateOn"
       :modelValue="$props.selected"
       @click.prevent.stop
-      v-bind="$attrs"
+      v-bind="innerAttrs($attrs)"
     >
       <template
         #input
@@ -63,6 +64,7 @@
 import { computed, defineComponent, type PropType, type StyleValue } from "vue";
 
 import { useColors, useRules } from "@dative-gpi/foundation-shared-components/composables";
+import { innerAttrs, rootAttrs } from "@dative-gpi/foundation-shared-components/utils";
 import { type ColorBase, ColorEnum } from "@dative-gpi/foundation-shared-components/models";
 
 import FSIcon from "./FSIcon.vue";
@@ -72,6 +74,7 @@ import FSRow from "./FSRow.vue";
 
 export default defineComponent({
   name: "FSRadio",
+  inheritAttrs: false,
   components: {
     FSIcon,
     FSSpan,
@@ -172,6 +175,8 @@ export default defineComponent({
     };
 
     return {
+      innerAttrs,
+      rootAttrs,
       validateOn,
       messages,
       style,

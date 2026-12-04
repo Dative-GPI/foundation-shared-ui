@@ -1,5 +1,6 @@
 <template>
-  <FSCol>
+  <FSCol
+    v-bind="rootAttrs($attrs)">
     <FSTextField
       :label="$props.label"
       :description="$props.description"
@@ -12,7 +13,7 @@
       :validationValue="$props.modelValue"
       @keydown.enter="onAdd"
       v-model="innerValue"
-      v-bind="$attrs"
+      v-bind="innerAttrs($attrs)"
     >
       <template
         v-for="(_, name) in slots"
@@ -52,6 +53,7 @@
 import { computed, defineComponent, type PropType, ref, type StyleValue } from "vue";
 
 import { useColors, useRules, useSlots } from "@dative-gpi/foundation-shared-components/composables";
+import { innerAttrs, rootAttrs } from "@dative-gpi/foundation-shared-components/utils";
 import { type ColorBase, ColorEnum } from "@dative-gpi/foundation-shared-components/models";
 
 import FSTextField from "./FSTextField.vue";
@@ -61,6 +63,7 @@ import FSCol from "../FSCol.vue";
 
 export default defineComponent({
   name: "FSTagField",
+  inheritAttrs: false,
   components: {
     FSTextField,
     FSTagGroup,
@@ -168,6 +171,8 @@ export default defineComponent({
     }
 
     return {
+      innerAttrs,
+      rootAttrs,
       innerValue,
       validateOn,
       ColorEnum,

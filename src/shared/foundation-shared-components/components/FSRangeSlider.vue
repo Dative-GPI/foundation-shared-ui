@@ -4,6 +4,7 @@
     :description="$props.description"
     :required="$props.required"
     :disabled="$props.disabled"
+    v-bind="rootAttrs($attrs)"
   >
     <FSRow>
       <v-range-slider
@@ -17,7 +18,7 @@
         :tickSize="4"
         :modelValue="$props.modelValue ?? undefined"
         @update:modelValue="$emit('update:modelValue', $event)"
-        v-bind="$attrs"
+        v-bind="innerAttrs($attrs)"
       >
         <template
           v-for="(_, name) in $slots"
@@ -37,12 +38,14 @@
 import { defineComponent, type PropType } from "vue";
 
 import { type ColorBase, ColorEnum } from "@dative-gpi/foundation-shared-components/models";
+import { innerAttrs, rootAttrs } from "@dative-gpi/foundation-shared-components/utils";
 
 import FSRow from '@dative-gpi/foundation-shared-components/components/FSRow.vue';
 import FSBaseField from '@dative-gpi/foundation-shared-components/components/fields/FSBaseField.vue';
 
 export default defineComponent({
   name: "FSRangeSlider",
+  inheritAttrs: false,
   components: {
     FSBaseField,
     FSRow
@@ -79,6 +82,12 @@ export default defineComponent({
       default: false
     }
   },
-  emits: ["update:modelValue"]
+  emits: ["update:modelValue"],
+  setup() {
+    return {
+      innerAttrs,
+      rootAttrs
+    };
+  }
 });
 </script>

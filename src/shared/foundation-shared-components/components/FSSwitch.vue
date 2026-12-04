@@ -1,6 +1,7 @@
 <template>
   <FSCol
     padding="8px 0px"
+    v-bind="rootAttrs($attrs)"
   >
     <FSRow
       gap="16px"
@@ -18,7 +19,7 @@
         :disabled="$props.disabled"
         :modelValue="$props.modelValue"
         @update:modelValue="onToggle"
-        v-bind="$attrs"
+        v-bind="innerAttrs($attrs)"
       />
       <FSCol>
         <FSSpan
@@ -59,7 +60,7 @@
           :style="style"
           :modelValue="$props.modelValue"
           @update:modelValue="onToggle"
-          v-bind="$attrs"
+          v-bind="innerAttrs($attrs)"
         />
       </FSRow>
     </FSRow>
@@ -70,6 +71,7 @@
 import { computed, defineComponent, type PropType, type StyleValue } from "vue";
 
 import { type ColorBase, ColorEnum } from "@dative-gpi/foundation-shared-components/models";
+import { innerAttrs, rootAttrs } from "@dative-gpi/foundation-shared-components/utils";
 import { useColors, useRules } from "@dative-gpi/foundation-shared-components/composables";
 
 import FSSpan from "./FSSpan.vue";
@@ -78,6 +80,7 @@ import FSRow from "./FSRow.vue";
 
 export default defineComponent({
   name: "FSSwitch",
+  inheritAttrs: false,
   components: {
     FSSpan,
     FSCol,
@@ -176,6 +179,8 @@ export default defineComponent({
     }
 
     return {
+      innerAttrs,
+      rootAttrs,
       validateOn,
       messages,
       style,

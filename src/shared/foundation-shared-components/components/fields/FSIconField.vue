@@ -1,6 +1,7 @@
 <template>
   <FSCol
     :maxWidth="$props.maxWidth"
+    v-bind="rootAttrs($attrs)"
   >
     <FSTextField
       :label="$props.label"
@@ -14,7 +15,7 @@
       :validationValue="$props.modelValue"
       :maxWidth="null"
       v-model="innerValue"
-      v-bind="$attrs"
+      v-bind="innerAttrs($attrs)"
     >
       <template
         #append-inner
@@ -48,7 +49,7 @@
 import type { PropType, StyleValue } from "vue";
 import { computed, defineComponent, ref, watch } from "vue";
 
-import { Icons, sortByLevenshteinDistance } from "@dative-gpi/foundation-shared-components/utils";
+import { Icons, sortByLevenshteinDistance, innerAttrs, rootAttrs } from "@dative-gpi/foundation-shared-components/utils";
 import { useColors, useRules } from "@dative-gpi/foundation-shared-components/composables";
 import { type ColorBase, ColorEnum } from "@dative-gpi/foundation-shared-components/models";
 import type { FSToggle } from "@dative-gpi/foundation-shared-components/models";
@@ -60,6 +61,7 @@ import FSCol from "../FSCol.vue";
 
 export default defineComponent({
   name: "FSIconField",
+  inheritAttrs: false,
   components: {
     FSToggleSet,
     FSTextField,
@@ -207,6 +209,8 @@ export default defineComponent({
     });
 
     return {
+      innerAttrs,
+      rootAttrs,
       toggleSetRef,
       innerValue,
       validateOn,

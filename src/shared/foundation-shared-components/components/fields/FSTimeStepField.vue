@@ -6,6 +6,7 @@
     :disabled="$props.disabled"
     :label="$props.label"
     :messages="messages"
+    v-bind="rootAttrs($attrs)"
   >
     <FSRow>
       <FSNumberField
@@ -17,7 +18,7 @@
         :messages="messages"
         :modelValue="$props.modelValue && $props.modelValue.value || 0"
         @update:modelValue="$emit('update:modelValue', { value: $event, unit: $props.modelValue && $props.modelValue.unit || units[0].id })"
-        v-bind="$attrs"
+        v-bind="innerAttrs($attrs)"
       >
         <template
           v-for="(_, name) in numberSlots"
@@ -58,7 +59,7 @@ import { computed, defineComponent, type PropType } from "vue";
 import type { TimeUnit } from "@dative-gpi/foundation-shared-domain/enums";
 
 import { useRules, useSlots } from "@dative-gpi/foundation-shared-components/composables";
-import { timeSteps } from "@dative-gpi/foundation-shared-components/utils";
+import { timeSteps, innerAttrs, rootAttrs } from "@dative-gpi/foundation-shared-components/utils";
 
 import FSNumberField from "./FSNumberField.vue";
 import FSSelectField from "./FSSelectField.vue";
@@ -67,6 +68,7 @@ import FSRow from "../FSRow.vue";
 
 export default defineComponent({
   name: "FSTimeStepField",
+  inheritAttrs: false,
   components: {
     FSNumberField,
     FSSelectField,
@@ -146,6 +148,8 @@ export default defineComponent({
     const units = computed(() => props.allowedUnits && props.allowedUnits.length ? timeSteps.filter(t => props.allowedUnits.includes(t.id)) : timeSteps);
 
     return {
+      innerAttrs,
+      rootAttrs,
       numberSlots,
       selectSlots,
       validateOn,

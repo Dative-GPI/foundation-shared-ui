@@ -1,5 +1,6 @@
 <template>
-  <FSCol>
+  <FSCol
+    v-bind="rootAttrs($attrs)">
     <FSRow
       align="bottom-center"
       width="50%"
@@ -27,7 +28,7 @@
         :tableCode="$props.tableCode"
         :search="search"
         @update:modelValue="$emit('update:modelValue', $event)"
-        v-bind="$attrs"
+        v-bind="innerAttrs($attrs)"
       >
         <template
           v-for="(_, name) in $slots"
@@ -49,7 +50,7 @@
             :variant="isSelected(item.id) ? CardVariants.Standard : CardVariants.Background"
             :color="ColorEnum.Primary"
             @click="$emit('update:modelValue', [item.id])"
-            v-bind="$attrs"
+            v-bind="innerAttrs($attrs)"
           >
             <template
               #default="{ contentVariant }"
@@ -83,6 +84,7 @@ import { defineComponent, type PropType, ref, watch } from "vue";
 import _ from "lodash";
 
 import {CardVariants, ColorEnum} from "@dative-gpi/foundation-shared-components/models";
+import { innerAttrs, rootAttrs } from "@dative-gpi/foundation-shared-components/utils";
 
 import { useDataCategories } from "@dative-gpi/foundation-core-services/composables";
 import type { DataCategoryFilters } from "@dative-gpi/foundation-core-domain/models";
@@ -99,6 +101,7 @@ import FSButtonCheckbox from "@dative-gpi/foundation-shared-components/component
 
 export default defineComponent({
   name: "FSBaseDataCategoriesList",
+  inheritAttrs: false,
   components: {
     FSDataTable,
     FSCol,
@@ -145,6 +148,8 @@ export default defineComponent({
     }, { immediate: true });
 
     return {
+      innerAttrs,
+      rootAttrs,
       fetchingDataCategories,
       dataCategories,
       CardVariants,

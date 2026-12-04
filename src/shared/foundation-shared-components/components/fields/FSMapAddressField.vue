@@ -1,5 +1,6 @@
 <template>
-  <FSCol>
+  <FSCol
+    v-bind="rootAttrs($attrs)">
     <FSMap
       :lockZoomOnFlyTo="true"
       v-model:center="center"
@@ -8,7 +9,7 @@
       :zoom="5"
       v-model:currentLayer="mapLayer"
       @click:latlng="(latlng: any) => onNewLatLng(latlng.lat, latlng.lng, false)"
-      v-bind="$attrs"
+      v-bind="innerAttrs($attrs)"
     >
       <FSMapMarker
         v-if="actualLatitude && actualLongitude"
@@ -49,6 +50,7 @@ import { computed, defineComponent, ref, watch, type PropType } from "vue";
 
 import type { Address } from "@dative-gpi/foundation-shared-domain";
 import { useAddress } from "@dative-gpi/foundation-shared-components/composables";
+import { innerAttrs, rootAttrs } from "@dative-gpi/foundation-shared-components/utils";
 import { MapLayers, NumberRules } from '@dative-gpi/foundation-shared-components/models';
 
 import FSAutoCompleteAddress from '@dative-gpi/foundation-shared-components/components/autocompletes/FSAutoCompleteAddress.vue';
@@ -90,6 +92,7 @@ export function debounceAsync<T, U extends any[]>(
 
 export default defineComponent({
   name: "FSMapAddressField",
+  inheritAttrs: false,
   components: {
     FSAutoCompleteAddress,
     FSNumberField,
@@ -173,6 +176,8 @@ export default defineComponent({
     }, { immediate: true });
 
     return {
+      innerAttrs,
+      rootAttrs,
       center, 
       mapLayer,
       NumberRules,
