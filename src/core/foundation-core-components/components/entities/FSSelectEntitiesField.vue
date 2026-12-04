@@ -3,7 +3,7 @@
     v-bind="$attrs"
     :filters="$props.filters"
     :singleSelect="$props.singleEntity"
-    :entityType="$props.entityType"
+    :entityType="entityType"
     :modelValue="$props.entitiesIds"
     @update:entityType="onChangeEntityType"
     @update:modelValue="$emit('update:entitiesIds', $event)"

@@ -78,9 +78,9 @@
                 >
                   <FSCheckbox
                     v-if="$props.multiple"
-                    :class="listItemClass(item[$props.itemValue])"
+                    :class="listItemClass(item[itemValue])"
                     :disabled="$props.disabled"
-                    :modelValue="isSelected(item[$props.itemValue])"
+                    :modelValue="isSelected(item[itemValue])"
                     @update:modelValue="() => onCheckboxChange(item[itemValue])"
                   >
                     <template
@@ -93,16 +93,16 @@
                       <FSSpan
                         :font="font"
                       >
-                        {{ item[$props.itemTitle] }}
+                        {{ item[itemTitle] }}
                       </FSSpan>
                     </template>
                   </FSCheckbox>
                   <FSRadio
                     v-if="!$props.multiple"
-                    :selected="$props.modelValue === item[$props.itemValue]"
-                    :class="listItemClass(item[$props.itemValue])"
+                    :selected="$props.modelValue === item[itemValue]"
+                    :class="listItemClass(item[itemValue])"
                     :disabled="$props.disabled"
-                    :modelValue="item[$props.itemValue]"
+                    :modelValue="item[itemValue]"
                     @update:modelValue="onRadioChange"
                   >
                     <template
@@ -115,7 +115,7 @@
                       <FSSpan
                         :font="font"
                       >
-                        {{ item[$props.itemTitle] }}
+                        {{ item[itemTitle] }}
                       </FSSpan>
                     </template>
                   </FSRadio>
@@ -187,9 +187,9 @@
             >
               <FSCheckbox
                 v-if="$props.multiple"
-                :class="listItemClass(item[$props.itemValue])"
+                :class="listItemClass(item[itemValue])"
                 :disabled="$props.disabled"
-                :modelValue="isSelected(item[$props.itemValue])"
+                :modelValue="isSelected(item[itemValue])"
                 @update:modelValue="() => onCheckboxChange(item[itemValue])"
               >
                 <template
@@ -202,16 +202,16 @@
                   <FSSpan
                     :font="font"
                   >
-                    {{ item[$props.itemTitle] }}
+                    {{ item[itemTitle] }}
                   </FSSpan>
                 </template>
               </FSCheckbox>
               <FSRadio
                 v-if="!$props.multiple"
-                :selected="$props.modelValue === item[$props.itemValue]"
-                :class="listItemClass(item[$props.itemValue])"
+                :selected="$props.modelValue === item[itemValue]"
+                :class="listItemClass(item[itemValue])"
                 :disabled="$props.disabled"
-                :modelValue="item[$props.itemValue]"
+                :modelValue="item[itemValue]"
                 @update:modelValue="onRadioChange"
               >
                 <template
@@ -224,7 +224,7 @@
                   <FSSpan
                     :font="font"
                   >
-                    {{ item[$props.itemTitle] }}
+                    {{ item[itemTitle] }}
                   </FSSpan>
                 </template>
               </FSRadio>

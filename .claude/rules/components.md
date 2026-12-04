@@ -17,6 +17,7 @@ paths:
 
 ## Props, events et attributs
 - Dans le template, une prop se lit toujours `$props.x`, jamais `x` : explicite, et une valeur de même nom renvoyée par `setup()` ne peut pas la masquer.
+  Exception : `$props` est typé comme les props publiques, donc une prop optionnelle reste `T | undefined` même avec un `default`. Là où ce type ne passe pas (argument, index), lire `x` plutôt que d'ajouter `!` ou un cast.
 - Chaque prop déclare `type`, `required` et, si elle est optionnelle, `default` : `null` pour l'absence de valeur (jamais `undefined`), une fonction pour un objet ou un tableau.
 - Les props sont immuables : on émet une nouvelle valeur (`emit("update:modelValue", { ...props.modelValue, champ })`).
 - Nom d'un event : `update:x`, un verbe seul (`click`, `submit`, `remove`) ou `verbe:objet`, l'objet en camelCase (`click:submitButton`, comme `update:modelValue`).

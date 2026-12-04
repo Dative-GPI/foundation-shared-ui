@@ -19,8 +19,8 @@
     <FSTermField
       :maxWidth="null"
       :label="$tr('ui.widget.date-setting', 'Date setting')"
-      :startDate="$props.startDate"
-      :endDate="$props.endDate"
+      :startDate="startDate"
+      :endDate="endDate"
       @update:startDate="$emit('update:startDate', $event)"
       @update:endDate="$emit('update:endDate', $event)"
       @update="$emit('update', $event)"

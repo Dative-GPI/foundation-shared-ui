@@ -29,7 +29,7 @@
             :color="ColorEnum.Primary"
             :size="['18px', '16px']"
           >
-            {{ chartIcon($props.type) }}
+            {{ chartIcon(type) }}
           </FSIcon>
           <FSChip
             v-if="$props.scope === ApplicationScope.OrganisationType"

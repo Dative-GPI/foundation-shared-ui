@@ -63,7 +63,7 @@
               <FSSpan
                 font="text-overline"
               >
-                {{ $tr('entity-field.selected', '{0} selected(s)', $props.itemsCount) }}
+                {{ $tr('entity-field.selected', '{0} selected(s)', itemsCount) }}
               </FSSpan>
             </FSRow>
           </FSColor>

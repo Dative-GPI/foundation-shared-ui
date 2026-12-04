@@ -45,7 +45,7 @@
       <FSRow
         v-for="hour in 24"
         :key="hour-1"
-        :style="getMarkerStyle($props.displayNow && hour-1 === $props.modelValue)"
+        :style="getMarkerStyle(displayNow && hour-1 === modelValue)"
         width="100%"
         height="0"
         align="center-center"
