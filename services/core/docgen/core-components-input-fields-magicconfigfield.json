@@ -452,6 +452,14 @@
         "slots": [],
         "exposed": [
           {
+            "name": "props",
+            "type": "LooseRequired<Readonly<ExtractPropTypes<{ type: { type: PropType<MagicFieldType>; required: false; default: MagicFieldType; }; labelDefault: { type: PropType<string | null>; required: false; default: null; }; modelValue: { type: PropType<string | null>; required: false; default: null; }; translations: { type: PropType<{ languageCode: string; label: string; }[]>; required: false; default: () => never[]; }; disabled: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; \"onClick:remove\"?: ((...args: any[]) => any) | undefined; \"onUpdate:translations\"?: ((...args: any[]) => any) | undefined; \"onClick:add\"?: ((...args: any[]) => any) | undefined; \"onUpdate:labelDefault\"?: ((...args: any[]) => any) | undefined; }> & {}>",
+            "description": "",
+            "tags": [],
+            "schema": "LooseRequired<Readonly<ExtractPropTypes<{ type: { type: PropType<MagicFieldType>; required: false; default: MagicFieldType; }; labelDefault: { type: PropType<string | null>; required: false; default: null; }; modelValue: { type: PropType<string | null>; required: false; default: null; }; translations: { type: PropType<{ languageCode: string; label: string; }[]>; required: false; default: () => never[]; }; disabled: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; \"onClick:remove\"?: ((...args: any[]) => any) | undefined; \"onUpdate:translations\"?: ((...args: any[]) => any) | undefined; \"onClick:add\"?: ((...args: any[]) => any) | undefined; \"onUpdate:labelDefault\"?: ((...args: any[]) => any) | undefined; }> & {}>",
+            "declarations": []
+          },
+          {
             "name": "MagicFieldType",
             "type": "typeof MagicFieldType",
             "description": "",
@@ -736,6 +744,23 @@
             "disable": true
           }
         },
+        "props": {
+          "name": "props",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "LooseRequired<Readonly<ExtractPropTypes<{ type: { type: PropType<MagicFieldType>; required: false; default: MagicFieldType; }; labelDefault: { type: PropType<string | null>; required: false; default: null; }; modelValue: { type: PropType<string | null>; required: false; default: null; }; translations: { type: PropType<{ languageCode: string; label: string; }[]>; required: false; default: () => never[]; }; disabled: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; \"onClick:remove\"?: ((...args: any[]) => any) | undefined; \"onUpdate:translations\"?: ((...args: any[]) => any) | undefined; \"onClick:add\"?: ((...args: any[]) => any) | undefined; \"onUpdate:labelDefault\"?: ((...args: any[]) => any) | undefined; }> & {}>"
+          },
+          "table": {
+            "type": {
+              "summary": "LooseRequired<Readonly<ExtractPropTypes<{ type: { type: PropType<MagicFieldType>; required: false; default: MagicFieldType; }; labelDefault: { type: PropType<string | null>; required: false; default: null; }; modelValue: { type: PropType<string | null>; required: false; default: null; }; translations: { type: PropType<{ languageCode: string; label: string; }[]>; required: false; default: () => never[]; }; disabled: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any); \"onClick:remove\"?: ((...args: any[]) => any) | undefined; \"onUpdate:translations\"?: ((...args: any[]) => any) | undefined; \"onClick:add\"?: ((...args: any[]) => any) | undefined; \"onUpdate:labelDefault\"?: ((...args: any[]) => any) | undefined; }> & {}>"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
         "MagicFieldType": {
           "name": "MagicFieldType",
           "description": "",
@@ -822,7 +847,7 @@
           }
         }
       },
-      "apiDescription": "## Models\n\nTwo-way bindings. Bind each one with the `v-model` syntax shown next to it — do not pass the prop and listen to its `update:` event separately.\n\n```\nexport type FSMagicConfigFieldModels = {\n  /** @default null */\n  modelValue?: string | null; // v-model=\"...\"\n  /** @default [] */\n  translations?: { languageCode: string; label: string; }[]; // v-model:translations=\"...\"\n  /** @default null */\n  labelDefault?: string | null; // v-model:labelDefault=\"...\"\n}\n```\n\n## Props\n\n```\nexport type FSMagicConfigFieldProps = {\n  /** @default MagicFieldType.TextField */\n  type?: MagicFieldType;\n  /** @default false */\n  disabled?: boolean;\n}\n```\n\n## Events\n\n```\nexport type FSMagicConfigFieldEvents = {\n  \"update:labelDefault\": any[];\n  \"update:translations\": any[];\n  \"click:remove\": any[];\n  \"click:add\": any[];\n  \"update:modelValue\": any[];\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSMagicConfigFieldExposed = {\n  MagicFieldType: typeof MagicFieldType;\n  valueToInput: any;\n  rules: Function[];\n  inputToValue: (value: any) => void;\n  get: (code: MagicFieldType) => Component | null;\n}\n```",
+      "apiDescription": "## Models\n\nTwo-way bindings. Bind each one with the `v-model` syntax shown next to it — do not pass the prop and listen to its `update:` event separately.\n\n```\nexport type FSMagicConfigFieldModels = {\n  /** @default null */\n  modelValue?: string | null; // v-model=\"...\"\n  /** @default [] */\n  translations?: { languageCode: string; label: string; }[]; // v-model:translations=\"...\"\n  /** @default null */\n  labelDefault?: string | null; // v-model:labelDefault=\"...\"\n}\n```\n\n## Props\n\n```\nexport type FSMagicConfigFieldProps = {\n  /** @default MagicFieldType.TextField */\n  type?: MagicFieldType;\n  /** @default false */\n  disabled?: boolean;\n}\n```\n\n## Events\n\n```\nexport type FSMagicConfigFieldEvents = {\n  \"update:labelDefault\": any[];\n  \"update:translations\": any[];\n  \"click:remove\": any[];\n  \"click:add\": any[];\n  \"update:modelValue\": any[];\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSMagicConfigFieldExposed = {\n  props: LooseRequired<Readonly<ExtractPropTypes<{ type: { type: PropType<MagicFieldType>; required: false; default: MagicFieldType; }; labelDefault: { type: PropType<string | null>; required: false; default: null; }; modelValue: { type: PropType<string | null>; required: false; default: null; }; translations: { type: PropType<{ languageCode: string; label: string; }[]>; required: false; default: () => never[]; }; disabled: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; \"onClick:remove\"?: ((...args: any[]) => any) | undefined; \"onUpdate:translations\"?: ((...args: any[]) => any) | undefined; \"onClick:add\"?: ((...args: any[]) => any) | undefined; \"onUpdate:labelDefault\"?: ((...args: any[]) => any) | undefined; }> & {}>;\n  MagicFieldType: typeof MagicFieldType;\n  valueToInput: any;\n  rules: Function[];\n  inputToValue: (value: any) => void;\n  get: (code: MagicFieldType) => Component | null;\n}\n```",
       "renderer": "vue3"
     }
   }

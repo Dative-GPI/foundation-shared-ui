@@ -309,6 +309,14 @@
         "slots": [],
         "exposed": [
           {
+            "name": "props",
+            "type": "LooseRequired<Readonly<ExtractPropTypes<{ label: { type: StringConstructor; required: true; }; icon: { type: StringConstructor; required: true; }; modelValue: { type: PropType<Address | null>; required: false; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>",
+            "description": "",
+            "tags": [],
+            "schema": "LooseRequired<Readonly<ExtractPropTypes<{ label: { type: StringConstructor; required: true; }; icon: { type: StringConstructor; required: true; }; modelValue: { type: PropType<Address | null>; required: false; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>",
+            "declarations": []
+          },
+          {
             "name": "center",
             "type": "number[] | null",
             "description": "",
@@ -486,6 +494,23 @@
             "disable": true
           }
         },
+        "props": {
+          "name": "props",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "LooseRequired<Readonly<ExtractPropTypes<{ label: { type: StringConstructor; required: true; }; icon: { type: StringConstructor; required: true; }; modelValue: { type: PropType<Address | null>; required: false; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>"
+          },
+          "table": {
+            "type": {
+              "summary": "LooseRequired<Readonly<ExtractPropTypes<{ label: { type: StringConstructor; required: true; }; icon: { type: StringConstructor; required: true; }; modelValue: { type: PropType<Address | null>; required: false; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any); }> & {}>"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
         "center": {
           "name": "center",
           "description": "",
@@ -589,7 +614,7 @@
           }
         }
       },
-      "apiDescription": "## Models\n\nTwo-way bindings. Bind each one with the `v-model` syntax shown next to it — do not pass the prop and listen to its `update:` event separately.\n\n```\nexport type FSMapAddressFieldModels = {\n  modelValue?: Address | null; // v-model=\"...\"\n}\n```\n\n## Props\n\n```\nexport type FSMapAddressFieldProps = {\n  label: string;\n  icon: string;\n}\n```\n\n## Events\n\n```\nexport type FSMapAddressFieldEvents = {\n  \"update:modelValue\": any[];\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSMapAddressFieldExposed = {\n  center: number[] | null;\n  mapLayer: MapLayers;\n  NumberRules: { required: (message?: string | undefined) => (value: string) => string | true; min: (min: number, message?: string | undefined) => (value: string) => string | true; max: (max: number, message?: string | undefined) => (value: string) => string | true; integer: (message?: string | undefined) => (value: string) => string | true; };\n  actualLatitude: number | null;\n  actualLongitude: number | null;\n  onNewLatLng: (lat: string | number, lng: string | number, debounced: boolean) => Promise<void>;\n}\n```",
+      "apiDescription": "## Models\n\nTwo-way bindings. Bind each one with the `v-model` syntax shown next to it — do not pass the prop and listen to its `update:` event separately.\n\n```\nexport type FSMapAddressFieldModels = {\n  modelValue?: Address | null; // v-model=\"...\"\n}\n```\n\n## Props\n\n```\nexport type FSMapAddressFieldProps = {\n  label: string;\n  icon: string;\n}\n```\n\n## Events\n\n```\nexport type FSMapAddressFieldEvents = {\n  \"update:modelValue\": any[];\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSMapAddressFieldExposed = {\n  props: LooseRequired<Readonly<ExtractPropTypes<{ label: { type: StringConstructor; required: true; }; icon: { type: StringConstructor; required: true; }; modelValue: { type: PropType<Address | null>; required: false; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>;\n  center: number[] | null;\n  mapLayer: MapLayers;\n  NumberRules: { required: (message?: string | undefined) => (value: string) => string | true; min: (min: number, message?: string | undefined) => (value: string) => string | true; max: (max: number, message?: string | undefined) => (value: string) => string | true; integer: (message?: string | undefined) => (value: string) => string | true; };\n  actualLatitude: number | null;\n  actualLongitude: number | null;\n  onNewLatLng: (lat: string | number, lng: string | number, debounced: boolean) => Promise<void>;\n}\n```",
       "renderer": "vue3"
     }
   }

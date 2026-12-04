@@ -424,6 +424,14 @@
         "slots": [],
         "exposed": [
           {
+            "name": "props",
+            "type": "LooseRequired<Readonly<ExtractPropTypes<{ label: { type: PropType<string | null>; required: false; default: null; }; description: { type: PropType<string | null>; required: false; default: null; }; modelValue: { type: PropType<number | null>; required: false; default: null; }; hideHeader: { type: BooleanConstructor; required: false; default: boolean; }; required: { type: BooleanConstructor; required: false; default: boolean; }; rules: { type: PropType<any[]>; required: false; default: () => never[]; }; messages: { type: PropType<string[]>; required: false; default: null; }; disabled: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>",
+            "description": "",
+            "tags": [],
+            "schema": "LooseRequired<Readonly<ExtractPropTypes<{ label: { type: PropType<string | null>; required: false; default: null; }; description: { type: PropType<string | null>; required: false; default: null; }; modelValue: { type: PropType<number | null>; required: false; default: null; }; hideHeader: { type: BooleanConstructor; required: false; default: boolean; }; required: { type: BooleanConstructor; required: false; default: boolean; }; rules: { type: PropType<any[]>; required: false; default: () => never[]; }; messages: { type: PropType<string[]>; required: false; default: null; }; disabled: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>",
+            "declarations": []
+          },
+          {
             "name": "selectedUnit",
             "type": "{ id: number; readonly label: string; readonly plural: string; }",
             "description": "",
@@ -695,6 +703,23 @@
             "disable": true
           }
         },
+        "props": {
+          "name": "props",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "LooseRequired<Readonly<ExtractPropTypes<{ label: { type: PropType<string | null>; required: false; default: null; }; description: { type: PropType<string | null>; required: false; default: null; }; modelValue: { type: PropType<number | null>; required: false; default: null; }; hideHeader: { type: BooleanConstructor; required: false; default: boolean; }; required: { type: BooleanConstructor; required: false; default: boolean; }; rules: { type: PropType<any[]>; required: false; default: () => never[]; }; messages: { type: PropType<string[]>; required: false; default: null; }; disabled: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>"
+          },
+          "table": {
+            "type": {
+              "summary": "LooseRequired<Readonly<ExtractPropTypes<{ label: { type: PropType<string | null>; required: false; default: null; }; description: { type: PropType<string | null>; required: false; default: null; }; modelValue: { type: PropType<number | null>; required: false; default: null; }; hideHeader: { type: BooleanConstructor; required: false; default: boolean; }; required: { type: BooleanConstructor; required: false; default: boolean; }; rules: { type: PropType<any[]>; required: false; default: () => never[]; }; messages: { type: PropType<string[]>; required: false; default: null; }; disabled: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any); }> & {}>"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
         "selectedUnit": {
           "name": "selectedUnit",
           "description": "",
@@ -832,7 +857,7 @@
           }
         }
       },
-      "apiDescription": "## Models\n\nTwo-way bindings. Bind each one with the `v-model` syntax shown next to it — do not pass the prop and listen to its `update:` event separately.\n\n```\nexport type FSTimeFieldModels = {\n  /** @default null */\n  modelValue?: number | null; // v-model=\"...\"\n}\n```\n\n## Props\n\n```\nexport type FSTimeFieldProps = {\n  /** @default null */\n  label?: string | null;\n  /** @default false */\n  required?: boolean;\n  /** @default null */\n  description?: string | null;\n  /** @default false */\n  hideHeader?: boolean;\n  /** @default null */\n  messages?: string[];\n  /** @default false */\n  disabled?: boolean;\n  /** @default [] */\n  rules?: any[];\n}\n```\n\n## Events\n\n```\nexport type FSTimeFieldEvents = {\n  \"update:modelValue\": any[];\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSTimeFieldExposed = {\n  selectedUnit: { id: number; readonly label: string; readonly plural: string; };\n  numberSlots: any;\n  selectSlots: any;\n  validateOn: \"submit\" | \"input\";\n  innerTime: number;\n  timeScale: { id: number; readonly label: string; readonly plural: string; }[];\n  onSubmitTimeScale: (value: number) => void;\n  onSubmitValue: (value: number) => void;\n}\n```",
+      "apiDescription": "## Models\n\nTwo-way bindings. Bind each one with the `v-model` syntax shown next to it — do not pass the prop and listen to its `update:` event separately.\n\n```\nexport type FSTimeFieldModels = {\n  /** @default null */\n  modelValue?: number | null; // v-model=\"...\"\n}\n```\n\n## Props\n\n```\nexport type FSTimeFieldProps = {\n  /** @default null */\n  label?: string | null;\n  /** @default false */\n  required?: boolean;\n  /** @default null */\n  description?: string | null;\n  /** @default false */\n  hideHeader?: boolean;\n  /** @default null */\n  messages?: string[];\n  /** @default false */\n  disabled?: boolean;\n  /** @default [] */\n  rules?: any[];\n}\n```\n\n## Events\n\n```\nexport type FSTimeFieldEvents = {\n  \"update:modelValue\": any[];\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSTimeFieldExposed = {\n  props: LooseRequired<Readonly<ExtractPropTypes<{ label: { type: PropType<string | null>; required: false; default: null; }; description: { type: PropType<string | null>; required: false; default: null; }; modelValue: { type: PropType<number | null>; required: false; default: null; }; hideHeader: { type: BooleanConstructor; required: false; default: boolean; }; required: { type: BooleanConstructor; required: false; default: boolean; }; rules: { type: PropType<any[]>; required: false; default: () => never[]; }; messages: { type: PropType<string[]>; required: false; default: null; }; disabled: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>;\n  selectedUnit: { id: number; readonly label: string; readonly plural: string; };\n  numberSlots: any;\n  selectSlots: any;\n  validateOn: \"submit\" | \"input\";\n  innerTime: number;\n  timeScale: { id: number; readonly label: string; readonly plural: string; }[];\n  onSubmitTimeScale: (value: number) => void;\n  onSubmitValue: (value: number) => void;\n}\n```",
       "renderer": "vue3"
     }
   }

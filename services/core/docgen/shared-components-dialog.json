@@ -395,6 +395,14 @@
         ],
         "exposed": [
           {
+            "name": "props",
+            "type": "LooseRequired<Readonly<ExtractPropTypes<{ title: { type: PropType<string | null>; required: false; default: null; }; subtitle: { type: PropType<string | null>; required: false; default: null; }; width: { type: PropType<string | number | string[] | number[] | null>; required: false; default: string; }; cardClasses: { type: PropType<string | string[] | null>; required: false; default: null; }; modelValue: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ onClick?: ((...args: any[]) => any) | undefined; \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>",
+            "description": "",
+            "tags": [],
+            "schema": "LooseRequired<Readonly<ExtractPropTypes<{ title: { type: PropType<string | null>; required: false; default: null; }; subtitle: { type: PropType<string | null>; required: false; default: null; }; width: { type: PropType<string | number | string[] | number[] | null>; required: false; default: string; }; cardClasses: { type: PropType<string | string[] | null>; required: false; default: null; }; modelValue: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ onClick?: ((...args: any[]) => any) | undefined; \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>",
+            "declarations": []
+          },
+          {
             "name": "classes",
             "type": "string[]",
             "description": "",
@@ -620,6 +628,23 @@
             "category": "slots"
           }
         },
+        "props": {
+          "name": "props",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "LooseRequired<Readonly<ExtractPropTypes<{ title: { type: PropType<string | null>; required: false; default: null; }; subtitle: { type: PropType<string | null>; required: false; default: null; }; width: { type: PropType<string | number | string[] | number[] | null>; required: false; default: string; }; cardClasses: { type: PropType<string | string[] | null>; required: false; default: null; }; modelValue: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ onClick?: ((...args: any[]) => any) | undefined; \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>"
+          },
+          "table": {
+            "type": {
+              "summary": "LooseRequired<Readonly<ExtractPropTypes<{ title: { type: PropType<string | null>; required: false; default: null; }; subtitle: { type: PropType<string | null>; required: false; default: null; }; width: { type: PropType<string | number | string[] | number[] | null>; required: false; default: string; }; cardClasses: { type: PropType<string | string[] | null>; required: false; default: null; }; modelValue: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ onClick?: ((...args: any[]) => any); \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
         "classes": {
           "name": "classes",
           "description": "",
@@ -655,7 +680,7 @@
           }
         }
       },
-      "apiDescription": "## Models\n\nTwo-way bindings. Bind each one with the `v-model` syntax shown next to it — do not pass the prop and listen to its `update:` event separately.\n\n```\nexport type FSDialogModels = {\n  /** @default false */\n  modelValue?: boolean; // v-model=\"...\"\n}\n```\n\n## Props\n\n```\nexport type FSDialogProps = {\n  /** @default \"fit-content\" */\n  width?: string | number | string[] | number[] | null;\n  /** @default null */\n  title?: string | null;\n  /** @default null */\n  subtitle?: string | null;\n  /** @default null */\n  cardClasses?: string | string[] | null;\n}\n```\n\n## Events\n\n```\nexport type FSDialogEvents = {\n  \"update:modelValue\": any[];\n  click: any[];\n}\n```\n\n## Slots\n\nEach slot is typed with the props it passes to its content.\n\n```\nexport type FSDialogSlots = {\n  default: {};\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSDialogExposed = {\n  classes: string[];\n  dialogWidth: string | undefined;\n}\n```",
+      "apiDescription": "## Models\n\nTwo-way bindings. Bind each one with the `v-model` syntax shown next to it — do not pass the prop and listen to its `update:` event separately.\n\n```\nexport type FSDialogModels = {\n  /** @default false */\n  modelValue?: boolean; // v-model=\"...\"\n}\n```\n\n## Props\n\n```\nexport type FSDialogProps = {\n  /** @default \"fit-content\" */\n  width?: string | number | string[] | number[] | null;\n  /** @default null */\n  title?: string | null;\n  /** @default null */\n  subtitle?: string | null;\n  /** @default null */\n  cardClasses?: string | string[] | null;\n}\n```\n\n## Events\n\n```\nexport type FSDialogEvents = {\n  \"update:modelValue\": any[];\n  click: any[];\n}\n```\n\n## Slots\n\nEach slot is typed with the props it passes to its content.\n\n```\nexport type FSDialogSlots = {\n  default: {};\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSDialogExposed = {\n  props: LooseRequired<Readonly<ExtractPropTypes<{ title: { type: PropType<string | null>; required: false; default: null; }; subtitle: { type: PropType<string | null>; required: false; default: null; }; width: { type: PropType<string | number | string[] | number[] | null>; required: false; default: string; }; cardClasses: { type: PropType<string | string[] | null>; required: false; default: null; }; modelValue: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ onClick?: ((...args: any[]) => any) | undefined; \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>;\n  classes: string[];\n  dialogWidth: string | undefined;\n}\n```",
       "renderer": "vue3"
     }
   }

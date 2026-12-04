@@ -444,6 +444,14 @@
         ],
         "exposed": [
           {
+            "name": "props",
+            "type": "LooseRequired<Readonly<ExtractPropTypes<{ title: { type: StringConstructor; required: true; }; subtitle: { type: StringConstructor; required: true; }; placeholder: { type: StringConstructor; required: true; }; suggestions: { type: PropType<ChatbotSuggestion[]>; required: false; default: () => never[]; }; events: { type: PropType<ChatbotEvent[]>; required: false; default: () => never[]; }; modelValue: { type: StringConstructor; required: false; default: string; }; thinking: { type: BooleanConstructor; required: false; default: boolean; }; maxWidth: { type: StringConstructor; required: false; default: string; }; disableSubmit: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; onSubmit?: ((...args: any[]) => any) | undefined; onStop?: ((...args: any[]) => any) | undefined; }> & {}>",
+            "description": "",
+            "tags": [],
+            "schema": "LooseRequired<Readonly<ExtractPropTypes<{ title: { type: StringConstructor; required: true; }; subtitle: { type: StringConstructor; required: true; }; placeholder: { type: StringConstructor; required: true; }; suggestions: { type: PropType<ChatbotSuggestion[]>; required: false; default: () => never[]; }; events: { type: PropType<ChatbotEvent[]>; required: false; default: () => never[]; }; modelValue: { type: StringConstructor; required: false; default: string; }; thinking: { type: BooleanConstructor; required: false; default: boolean; }; maxWidth: { type: StringConstructor; required: false; default: string; }; disableSubmit: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; onSubmit?: ((...args: any[]) => any) | undefined; onStop?: ((...args: any[]) => any) | undefined; }> & {}>",
+            "declarations": []
+          },
+          {
             "name": "ChatbotEventType",
             "type": "typeof ChatbotEventType",
             "description": "",
@@ -720,6 +728,23 @@
             "category": "slots"
           }
         },
+        "props": {
+          "name": "props",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "LooseRequired<Readonly<ExtractPropTypes<{ title: { type: StringConstructor; required: true; }; subtitle: { type: StringConstructor; required: true; }; placeholder: { type: StringConstructor; required: true; }; suggestions: { type: PropType<ChatbotSuggestion[]>; required: false; default: () => never[]; }; events: { type: PropType<ChatbotEvent[]>; required: false; default: () => never[]; }; modelValue: { type: StringConstructor; required: false; default: string; }; thinking: { type: BooleanConstructor; required: false; default: boolean; }; maxWidth: { type: StringConstructor; required: false; default: string; }; disableSubmit: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; onSubmit?: ((...args: any[]) => any) | undefined; onStop?: ((...args: any[]) => any) | undefined; }> & {}>"
+          },
+          "table": {
+            "type": {
+              "summary": "LooseRequired<Readonly<ExtractPropTypes<{ title: { type: StringConstructor; required: true; }; subtitle: { type: StringConstructor; required: true; }; placeholder: { type: StringConstructor; required: true; }; suggestions: { type: PropType<ChatbotSuggestion[]>; required: false; default: () => never[]; }; events: { type: PropType<ChatbotEvent[]>; required: false; default: () => never[]; }; modelValue: { type: StringConstructor; required: false; default: string; }; thinking: { type: BooleanConstructor; required: false; default: boolean; }; maxWidth: { type: StringConstructor; required: false; default: string; }; disableSubmit: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any); onSubmit?: ((...args: any[]) => any) | undefined; onStop?: ((...args: any[]) => any) | undefined; }> & {}>"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
         "ChatbotEventType": {
           "name": "ChatbotEventType",
           "description": "",
@@ -806,7 +831,7 @@
           }
         }
       },
-      "apiDescription": "## Models\n\nTwo-way bindings. Bind each one with the `v-model` syntax shown next to it — do not pass the prop and listen to its `update:` event separately.\n\n```\nexport type FSChatBotUIModels = {\n  /** @default \"\" */\n  modelValue?: string; // v-model=\"...\"\n}\n```\n\n## Props\n\n```\nexport type FSChatBotUIProps = {\n  /** @default \"1016px\" */\n  maxWidth?: string;\n  /** @default [] */\n  suggestions?: ChatbotSuggestion[];\n  /** @default [] */\n  events?: ChatbotEvent[];\n  /** @default false */\n  thinking?: boolean;\n  /** @default false */\n  disableSubmit?: boolean;\n  placeholder: string;\n  title: string;\n  subtitle: string;\n}\n```\n\n## Events\n\n```\nexport type FSChatBotUIEvents = {\n  \"update:modelValue\": any[];\n  stop: any[];\n  submit: any[];\n}\n```\n\n## Slots\n\nEach slot is typed with the props it passes to its content.\n\n```\nexport type FSChatBotUISlots = {\n  \"append-inner\": {};\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSChatBotUIExposed = {\n  ChatbotEventType: typeof ChatbotEventType;\n  scrollContainer: ComponentPublicInstance | null;\n  CardVariants: typeof CardVariants;\n  ColorEnum: typeof ColorEnum;\n  onPressEnter: (event: KeyboardEvent) => void;\n}\n```",
+      "apiDescription": "## Models\n\nTwo-way bindings. Bind each one with the `v-model` syntax shown next to it — do not pass the prop and listen to its `update:` event separately.\n\n```\nexport type FSChatBotUIModels = {\n  /** @default \"\" */\n  modelValue?: string; // v-model=\"...\"\n}\n```\n\n## Props\n\n```\nexport type FSChatBotUIProps = {\n  /** @default \"1016px\" */\n  maxWidth?: string;\n  /** @default [] */\n  suggestions?: ChatbotSuggestion[];\n  /** @default [] */\n  events?: ChatbotEvent[];\n  /** @default false */\n  thinking?: boolean;\n  /** @default false */\n  disableSubmit?: boolean;\n  placeholder: string;\n  title: string;\n  subtitle: string;\n}\n```\n\n## Events\n\n```\nexport type FSChatBotUIEvents = {\n  \"update:modelValue\": any[];\n  stop: any[];\n  submit: any[];\n}\n```\n\n## Slots\n\nEach slot is typed with the props it passes to its content.\n\n```\nexport type FSChatBotUISlots = {\n  \"append-inner\": {};\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSChatBotUIExposed = {\n  props: LooseRequired<Readonly<ExtractPropTypes<{ title: { type: StringConstructor; required: true; }; subtitle: { type: StringConstructor; required: true; }; placeholder: { type: StringConstructor; required: true; }; suggestions: { type: PropType<ChatbotSuggestion[]>; required: false; default: () => never[]; }; events: { type: PropType<ChatbotEvent[]>; required: false; default: () => never[]; }; modelValue: { type: StringConstructor; required: false; default: string; }; thinking: { type: BooleanConstructor; required: false; default: boolean; }; maxWidth: { type: StringConstructor; required: false; default: string; }; disableSubmit: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; onSubmit?: ((...args: any[]) => any) | undefined; onStop?: ((...args: any[]) => any) | undefined; }> & {}>;\n  ChatbotEventType: typeof ChatbotEventType;\n  scrollContainer: ComponentPublicInstance | null;\n  CardVariants: typeof CardVariants;\n  ColorEnum: typeof ColorEnum;\n  onPressEnter: (event: KeyboardEvent) => void;\n}\n```",
       "renderer": "vue3"
     }
   }

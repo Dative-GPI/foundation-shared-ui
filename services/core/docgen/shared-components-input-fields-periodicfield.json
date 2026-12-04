@@ -297,6 +297,14 @@
         "slots": [],
         "exposed": [
           {
+            "name": "props",
+            "type": "LooseRequired<Readonly<ExtractPropTypes<{ modelValue: { type: PropType<string>; required: true; }; disabled: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>",
+            "description": "",
+            "tags": [],
+            "schema": "LooseRequired<Readonly<ExtractPropTypes<{ modelValue: { type: PropType<string>; required: true; }; disabled: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>",
+            "declarations": []
+          },
+          {
             "name": "availablePeriods",
             "type": "{ label: string; value: CronPeriod; item: { default: string; }; }[]",
             "description": "",
@@ -408,6 +416,23 @@
             "disable": true
           }
         },
+        "props": {
+          "name": "props",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "LooseRequired<Readonly<ExtractPropTypes<{ modelValue: { type: PropType<string>; required: true; }; disabled: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>"
+          },
+          "table": {
+            "type": {
+              "summary": "LooseRequired<Readonly<ExtractPropTypes<{ modelValue: { type: PropType<string>; required: true; }; disabled: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any); }> & {}>"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
         "availablePeriods": {
           "name": "availablePeriods",
           "description": "",
@@ -460,7 +485,7 @@
           }
         }
       },
-      "apiDescription": "## Models\n\nTwo-way bindings. Bind each one with the `v-model` syntax shown next to it — do not pass the prop and listen to its `update:` event separately.\n\n```\nexport type FSPeriodicFieldModels = {\n  modelValue: string; // v-model=\"...\"\n}\n```\n\n## Props\n\n```\nexport type FSPeriodicFieldProps = {\n  /** @default false */\n  disabled?: boolean;\n}\n```\n\n## Events\n\n```\nexport type FSPeriodicFieldEvents = {\n  \"update:modelValue\": any[];\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSPeriodicFieldExposed = {\n  availablePeriods: { label: string; value: CronPeriod; item: { default: string; }; }[];\n  selectedPeriod: CronPeriod;\n  CronPeriod: typeof CronPeriod;\n}\n```",
+      "apiDescription": "## Models\n\nTwo-way bindings. Bind each one with the `v-model` syntax shown next to it — do not pass the prop and listen to its `update:` event separately.\n\n```\nexport type FSPeriodicFieldModels = {\n  modelValue: string; // v-model=\"...\"\n}\n```\n\n## Props\n\n```\nexport type FSPeriodicFieldProps = {\n  /** @default false */\n  disabled?: boolean;\n}\n```\n\n## Events\n\n```\nexport type FSPeriodicFieldEvents = {\n  \"update:modelValue\": any[];\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSPeriodicFieldExposed = {\n  props: LooseRequired<Readonly<ExtractPropTypes<{ modelValue: { type: PropType<string>; required: true; }; disabled: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>;\n  availablePeriods: { label: string; value: CronPeriod; item: { default: string; }; }[];\n  selectedPeriod: CronPeriod;\n  CronPeriod: typeof CronPeriod;\n}\n```",
       "renderer": "vue3"
     }
   }

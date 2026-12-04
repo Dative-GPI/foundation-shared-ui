@@ -439,6 +439,14 @@
         "slots": [],
         "exposed": [
           {
+            "name": "props",
+            "type": "LooseRequired<Readonly<ExtractPropTypes<{ modelValue: { type: PropType<{ plotPer: PlotPer; groupingId: string | null; }>; required: false; default: () => { plotPer: PlotPer; groupingId: null; }; }; allowedPlotPers: { type: PropType<PlotPer[]>; required: false; default: null; }; plotPerSelectorProps: { type: PropType<Record<string, any>>; required: false; default: () => {}; }; groupingAutocompleteProps: { type: PropType<Record<string, any>>; required: false; default: () => {}; }; label: { type: StringConstructor; required: false; }; hideHeader: { type: BooleanConstructor; required: false; default: boolean; }; clearable: { type: BooleanConstructor; required: false; default: boolean; }; showSelector: { type: BooleanConstructor; required: false; default: boolean; }; showGroupingAutocomplete: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>",
+            "description": "",
+            "tags": [],
+            "schema": "LooseRequired<Readonly<ExtractPropTypes<{ modelValue: { type: PropType<{ plotPer: PlotPer; groupingId: string | null; }>; required: false; default: () => { plotPer: PlotPer; groupingId: null; }; }; allowedPlotPers: { type: PropType<PlotPer[]>; required: false; default: null; }; plotPerSelectorProps: { type: PropType<Record<string, any>>; required: false; default: () => {}; }; groupingAutocompleteProps: { type: PropType<Record<string, any>>; required: false; default: () => {}; }; label: { type: StringConstructor; required: false; }; hideHeader: { type: BooleanConstructor; required: false; default: boolean; }; clearable: { type: BooleanConstructor; required: false; default: boolean; }; showSelector: { type: BooleanConstructor; required: false; default: boolean; }; showGroupingAutocomplete: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>",
+            "declarations": []
+          },
+          {
             "name": "actualGroupingId",
             "type": "string | null",
             "description": "",
@@ -698,6 +706,23 @@
             "disable": true
           }
         },
+        "props": {
+          "name": "props",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "LooseRequired<Readonly<ExtractPropTypes<{ modelValue: { type: PropType<{ plotPer: PlotPer; groupingId: string | null; }>; required: false; default: () => { plotPer: PlotPer; groupingId: null; }; }; allowedPlotPers: { type: PropType<PlotPer[]>; required: false; default: null; }; plotPerSelectorProps: { type: PropType<Record<string, any>>; required: false; default: () => {}; }; groupingAutocompleteProps: { type: PropType<Record<string, any>>; required: false; default: () => {}; }; label: { type: StringConstructor; required: false; }; hideHeader: { type: BooleanConstructor; required: false; default: boolean; }; clearable: { type: BooleanConstructor; required: false; default: boolean; }; showSelector: { type: BooleanConstructor; required: false; default: boolean; }; showGroupingAutocomplete: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>"
+          },
+          "table": {
+            "type": {
+              "summary": "LooseRequired<Readonly<ExtractPropTypes<{ modelValue: { type: PropType<{ plotPer: PlotPer; groupingId: string | null; }>; required: false; default: () => { plotPer: PlotPer; groupingId: null; }; }; allowedPlotPers: { type: PropType<PlotPer[]>; required: false; default: null; }; plotPerSelectorProps: { type: PropType<Record<string, any>>; required: false; default: () => {}; }; groupingAutocompleteProps: { type: PropType<Record<string, any>>; required: false; default: () => {}; }; label: { type: StringConstructor; required: false; }; hideHeader: { type: BooleanConstructor; required: false; default: boolean; }; clearable: { type: BooleanConstructor; required: false; default: boolean; }; showSelector: { type: BooleanConstructor; required: false; default: boolean; }; showGroupingAutocomplete: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any); }> & {}>"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
         "actualGroupingId": {
           "name": "actualGroupingId",
           "description": "",
@@ -767,7 +792,7 @@
           }
         }
       },
-      "apiDescription": "## Models\n\nTwo-way bindings. Bind each one with the `v-model` syntax shown next to it — do not pass the prop and listen to its `update:` event separately.\n\n```\nexport type FSPlotPerSelectorModels = {\n  /** @default { plotPer: PlotPer.None, groupingId: null } */\n  modelValue?: { plotPer: PlotPer; groupingId: string | null; }; // v-model=\"...\"\n}\n```\n\n## Props\n\n```\nexport type FSPlotPerSelectorProps = {\n  /** @default false */\n  hideHeader?: boolean;\n  /** @default false */\n  clearable?: boolean;\n  /** @default true */\n  showSelector?: boolean;\n  /** @default null */\n  allowedPlotPers?: PlotPer[];\n  /** @default {} */\n  plotPerSelectorProps?: Record<string, any>;\n  /** @default {} */\n  groupingAutocompleteProps?: Record<string, any>;\n  /** @default true */\n  showGroupingAutocomplete?: boolean;\n  label?: string;\n}\n```\n\n## Events\n\n```\nexport type FSPlotPerSelectorEvents = {\n  \"update:modelValue\": any[];\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSPlotPerSelectorExposed = {\n  actualGroupingId: string | null;\n  actualPlotPer: PlotPer;\n  plotPerItems: { id: any; label: string; }[];\n  PlotPer: typeof PlotPer;\n}\n```",
+      "apiDescription": "## Models\n\nTwo-way bindings. Bind each one with the `v-model` syntax shown next to it — do not pass the prop and listen to its `update:` event separately.\n\n```\nexport type FSPlotPerSelectorModels = {\n  /** @default { plotPer: PlotPer.None, groupingId: null } */\n  modelValue?: { plotPer: PlotPer; groupingId: string | null; }; // v-model=\"...\"\n}\n```\n\n## Props\n\n```\nexport type FSPlotPerSelectorProps = {\n  /** @default false */\n  hideHeader?: boolean;\n  /** @default false */\n  clearable?: boolean;\n  /** @default true */\n  showSelector?: boolean;\n  /** @default null */\n  allowedPlotPers?: PlotPer[];\n  /** @default {} */\n  plotPerSelectorProps?: Record<string, any>;\n  /** @default {} */\n  groupingAutocompleteProps?: Record<string, any>;\n  /** @default true */\n  showGroupingAutocomplete?: boolean;\n  label?: string;\n}\n```\n\n## Events\n\n```\nexport type FSPlotPerSelectorEvents = {\n  \"update:modelValue\": any[];\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSPlotPerSelectorExposed = {\n  props: LooseRequired<Readonly<ExtractPropTypes<{ modelValue: { type: PropType<{ plotPer: PlotPer; groupingId: string | null; }>; required: false; default: () => { plotPer: PlotPer; groupingId: null; }; }; allowedPlotPers: { type: PropType<PlotPer[]>; required: false; default: null; }; plotPerSelectorProps: { type: PropType<Record<string, any>>; required: false; default: () => {}; }; groupingAutocompleteProps: { type: PropType<Record<string, any>>; required: false; default: () => {}; }; label: { type: StringConstructor; required: false; }; hideHeader: { type: BooleanConstructor; required: false; default: boolean; }; clearable: { type: BooleanConstructor; required: false; default: boolean; }; showSelector: { type: BooleanConstructor; required: false; default: boolean; }; showGroupingAutocomplete: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>;\n  actualGroupingId: string | null;\n  actualPlotPer: PlotPer;\n  plotPerItems: { id: any; label: string; }[];\n  PlotPer: typeof PlotPer;\n}\n```",
       "renderer": "vue3"
     }
   }

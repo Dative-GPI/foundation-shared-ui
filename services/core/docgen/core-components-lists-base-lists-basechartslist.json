@@ -410,6 +410,14 @@
         "slots": [],
         "exposed": [
           {
+            "name": "props",
+            "type": "LooseRequired<Readonly<ExtractPropTypes<{ tableCode: { type: PropType<string | null>; required: false; default: null; }; chartOrganisationFilters: { type: PropType<ChartOrganisationFilters>; required: false; default: null; }; chartOrganisationTypeFilters: { type: PropType<ChartOrganisationTypeFilters>; required: false; default: null; }; modelValue: { type: PropType<string[]>; default: () => never[]; required: false; }; selectable: { type: BooleanConstructor; required: false; default: boolean; }; singleSelect: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; onUpdate?: ((...args: any[]) => any) | undefined; \"onUpdate:scope\"?: ((...args: any[]) => any) | undefined; }> & {}>",
+            "description": "",
+            "tags": [],
+            "schema": "LooseRequired<Readonly<ExtractPropTypes<{ tableCode: { type: PropType<string | null>; required: false; default: null; }; chartOrganisationFilters: { type: PropType<ChartOrganisationFilters>; required: false; default: null; }; chartOrganisationTypeFilters: { type: PropType<ChartOrganisationTypeFilters>; required: false; default: null; }; modelValue: { type: PropType<string[]>; default: () => never[]; required: false; }; selectable: { type: BooleanConstructor; required: false; default: boolean; }; singleSelect: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; onUpdate?: ((...args: any[]) => any) | undefined; \"onUpdate:scope\"?: ((...args: any[]) => any) | undefined; }> & {}>",
+            "declarations": []
+          },
+          {
             "name": "fetchingChartOrganisationTypes",
             "type": "boolean",
             "description": "",
@@ -733,6 +741,23 @@
             "disable": true
           }
         },
+        "props": {
+          "name": "props",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "LooseRequired<Readonly<ExtractPropTypes<{ tableCode: { type: PropType<string | null>; required: false; default: null; }; chartOrganisationFilters: { type: PropType<ChartOrganisationFilters>; required: false; default: null; }; chartOrganisationTypeFilters: { type: PropType<ChartOrganisationTypeFilters>; required: false; default: null; }; modelValue: { type: PropType<string[]>; default: () => never[]; required: false; }; selectable: { type: BooleanConstructor; required: false; default: boolean; }; singleSelect: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; onUpdate?: ((...args: any[]) => any) | undefined; \"onUpdate:scope\"?: ((...args: any[]) => any) | undefined; }> & {}>"
+          },
+          "table": {
+            "type": {
+              "summary": "LooseRequired<Readonly<ExtractPropTypes<{ tableCode: { type: PropType<string | null>; required: false; default: null; }; chartOrganisationFilters: { type: PropType<ChartOrganisationFilters>; required: false; default: null; }; chartOrganisationTypeFilters: { type: PropType<ChartOrganisationTypeFilters>; required: false; default: null; }; modelValue: { type: PropType<string[]>; default: () => never[]; required: false; }; selectable: { type: BooleanConstructor; required: false; default: boolean; }; singleSelect: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any); onUpdate?: ((...args: any[]) => any) | undefined; \"onUpdate:scope\"?: ((...args: any[]) => any) | undefined; }> & {}>"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
         "fetchingChartOrganisationTypes": {
           "name": "fetchingChartOrganisationTypes",
           "description": "",
@@ -938,7 +963,7 @@
           }
         }
       },
-      "apiDescription": "## Models\n\nTwo-way bindings. Bind each one with the `v-model` syntax shown next to it — do not pass the prop and listen to its `update:` event separately.\n\n```\nexport type FSBaseChartsListModels = {\n  /** @default [] */\n  modelValue?: string[]; // v-model=\"...\"\n}\n```\n\n## Props\n\n```\nexport type FSBaseChartsListProps = {\n  /** @default null */\n  chartOrganisationTypeFilters?: ChartOrganisationTypeFilters;\n  /** @default null */\n  chartOrganisationFilters?: ChartOrganisationFilters;\n  /** @default true */\n  selectable?: boolean;\n  /** @default false */\n  singleSelect?: boolean;\n  /** @default null */\n  tableCode?: string | null;\n}\n```\n\n## Events\n\n```\nexport type FSBaseChartsListEvents = {\n  update: any[];\n  \"update:modelValue\": any[];\n  \"update:scope\": any[];\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSBaseChartsListExposed = {\n  fetchingChartOrganisationTypes: boolean;\n  fetchingChartOrganisations: boolean;\n  chartOrganisationTypes: ChartOrganisationTypeInfos[];\n  chartOrganisations: ChartOrganisationInfos[];\n  headersOptions: { models: { fixedFilters: { value: string; text: string; }[]; methodFilter: (value: string, items: ModelInfos[]) => boolean; }; chartType: { fixedFilters: { value: any; text: string; }[]; methodFilter: (value: ChartType, item: ChartType) => boolean; }; scope: { fixedFilters: { value: any; text: string; }[]; methodFilter: (value: ChartOrigin, item: ChartOrigin) => boolean; }; };\n  ColorEnum: typeof ColorEnum;\n  charts: { id: string; imageId: string | null; chartId: string; chartCategoryId: string | null; chartCategoryLabel: string | null; scope: ApplicationScope; label: string; title: string; code: string; icon: string; tags: string[]; multiple: boolean; chartType: ChartType; models: ModelInfos[]; }[];\n  applicationScopeLabel: (type: ApplicationScope) => string;\n  chartTypeLabel: (value: ChartType) => string;\n  isSelected: (value: string) => boolean;\n  chartIcon: (value: ChartType) => string;\n  onSelect: (values: string[] | null) => void;\n  update: (value: string) => void;\n}\n```",
+      "apiDescription": "## Models\n\nTwo-way bindings. Bind each one with the `v-model` syntax shown next to it — do not pass the prop and listen to its `update:` event separately.\n\n```\nexport type FSBaseChartsListModels = {\n  /** @default [] */\n  modelValue?: string[]; // v-model=\"...\"\n}\n```\n\n## Props\n\n```\nexport type FSBaseChartsListProps = {\n  /** @default null */\n  chartOrganisationTypeFilters?: ChartOrganisationTypeFilters;\n  /** @default null */\n  chartOrganisationFilters?: ChartOrganisationFilters;\n  /** @default true */\n  selectable?: boolean;\n  /** @default false */\n  singleSelect?: boolean;\n  /** @default null */\n  tableCode?: string | null;\n}\n```\n\n## Events\n\n```\nexport type FSBaseChartsListEvents = {\n  update: any[];\n  \"update:modelValue\": any[];\n  \"update:scope\": any[];\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSBaseChartsListExposed = {\n  props: LooseRequired<Readonly<ExtractPropTypes<{ tableCode: { type: PropType<string | null>; required: false; default: null; }; chartOrganisationFilters: { type: PropType<ChartOrganisationFilters>; required: false; default: null; }; chartOrganisationTypeFilters: { type: PropType<ChartOrganisationTypeFilters>; required: false; default: null; }; modelValue: { type: PropType<string[]>; default: () => never[]; required: false; }; selectable: { type: BooleanConstructor; required: false; default: boolean; }; singleSelect: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; onUpdate?: ((...args: any[]) => any) | undefined; \"onUpdate:scope\"?: ((...args: any[]) => any) | undefined; }> & {}>;\n  fetchingChartOrganisationTypes: boolean;\n  fetchingChartOrganisations: boolean;\n  chartOrganisationTypes: ChartOrganisationTypeInfos[];\n  chartOrganisations: ChartOrganisationInfos[];\n  headersOptions: { models: { fixedFilters: { value: string; text: string; }[]; methodFilter: (value: string, items: ModelInfos[]) => boolean; }; chartType: { fixedFilters: { value: any; text: string; }[]; methodFilter: (value: ChartType, item: ChartType) => boolean; }; scope: { fixedFilters: { value: any; text: string; }[]; methodFilter: (value: ChartOrigin, item: ChartOrigin) => boolean; }; };\n  ColorEnum: typeof ColorEnum;\n  charts: { id: string; imageId: string | null; chartId: string; chartCategoryId: string | null; chartCategoryLabel: string | null; scope: ApplicationScope; label: string; title: string; code: string; icon: string; tags: string[]; multiple: boolean; chartType: ChartType; models: ModelInfos[]; }[];\n  applicationScopeLabel: (type: ApplicationScope) => string;\n  chartTypeLabel: (value: ChartType) => string;\n  isSelected: (value: string) => boolean;\n  chartIcon: (value: ChartType) => string;\n  onSelect: (values: string[] | null) => void;\n  update: (value: string) => void;\n}\n```",
       "renderer": "vue3",
       "subcomponents": {
         "FSDataTable": {
@@ -1063,6 +1088,23 @@
                 "category": "props"
               }
             },
+            "props": {
+              "name": "props",
+              "description": "",
+              "type": {
+                "name": "other",
+                "value": "LooseRequired<Readonly<ExtractPropTypes<{ items: { type: PropType<any[]>; required: true; }; defaultMode: { type: PropType<\"table\" | \"iterator\">; required: false; default: string; }; tableCode: { type: PropType<string | null>; required: false; default: null; }; debounceTime: { type: NumberConstructor; required: false; default: number; }; extraHeaders: { type: PropType<FSDataTableColumn[]>; required: false; default: () => never[]; }; headersOptions: { type: PropType<{ [key: string]: Partial<FSDataTableColumn>; }>; required: false; default: () => {}; }; }>> & Readonly<{}> & {}>"
+              },
+              "table": {
+                "type": {
+                  "summary": "LooseRequired<Readonly<ExtractPropTypes<{ items: { type: PropType<any[]>; required: true; }; defaultMode: { type: PropType<\"table\" | \"iterator\">; required: false; default: string; }; tableCode: { type: PropType<string | null>; required: false; default: null; }; debounceTime: { type: NumberConstructor; required: false; default: number; }; extraHeaders: { type: PropType<FSDataTableColumn[]>; required: false; default: () => never[]; }; headersOptions: { type: PropType<{ [key: string]: Partial<FSDataTableColumn>; }>; required: false; default: () => {}; }; }>> & Readonly<{}> & {}>"
+                },
+                "category": "exposed"
+              },
+              "control": {
+                "disable": true
+              }
+            },
             "gettingUserOrganisationTable": {
               "name": "gettingUserOrganisationTable",
               "description": "",
@@ -1132,7 +1174,7 @@
               }
             }
           },
-          "apiDescription": "## Props\n\n```\nexport type FSDataTableProps = {\n  /** @default [] */\n  extraHeaders?: FSDataTableColumn[];\n  /** @default \"table\" */\n  defaultMode?: \"table\" | \"iterator\";\n  /** @default null */\n  tableCode?: string | null;\n  /** @default 1000 */\n  debounceTime?: number;\n  /** @default {} */\n  headersOptions?: { [key: string]: Partial<FSDataTableColumn>; };\n  items: any[];\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSDataTableExposed = {\n  gettingUserOrganisationTable: boolean;\n  computedTable: { mode: \"table\" | \"iterator\"; headers: any; sortBy?: { key: string | null; order: \"asc\" | \"desc\" | null; } | null | undefined; rowsPerPage?: -1 | 10 | 30 | undefined; showFilters?: boolean | undefined; filters?: { [key: string]: FSDataTableFilter[]; } | undefined; page?: number | undefined; };\n  initialized: boolean;\n  table: { headers: { [x: string]: any; text?: string | null | undefined; value?: string | null | undefined; index: number; hidden: boolean; width?: string | number | null | undefined; sortable?: boolean | null | undefined; sort?: ((a: any, b: any) => number) | null | undefined; sortRaw?: ((a: any, b: any) => number) | null | undefined; filterable?: boolean | null | undefined; fixedFilters?: { value: any; text: string; }[] | null | undefined; methodFilter?: ((value: any, property: any) => boolean) | null | undefined; methodFilterRaw?: ((value: any, item: any) => boolean) | null | undefined; filter?: ((value: any, search: string, item: any) => boolean) | null | undefined; innerValue?: ((value: any) => any) | null | undefined; slotName?: string | null | undefined; }[]; sortBy: { key: string | null; order: \"asc\" | \"desc\" | null; } | null; mode: \"table\" | \"iterator\" | null; rowsPerPage: -1 | 10 | 30; showFilters: boolean; filters: { [key: string]: FSDataTableFilter[]; }; page: number; } | null;\n}\n```",
+          "apiDescription": "## Props\n\n```\nexport type FSDataTableProps = {\n  /** @default [] */\n  extraHeaders?: FSDataTableColumn[];\n  /** @default \"table\" */\n  defaultMode?: \"table\" | \"iterator\";\n  /** @default null */\n  tableCode?: string | null;\n  /** @default 1000 */\n  debounceTime?: number;\n  /** @default {} */\n  headersOptions?: { [key: string]: Partial<FSDataTableColumn>; };\n  items: any[];\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSDataTableExposed = {\n  props: LooseRequired<Readonly<ExtractPropTypes<{ items: { type: PropType<any[]>; required: true; }; defaultMode: { type: PropType<\"table\" | \"iterator\">; required: false; default: string; }; tableCode: { type: PropType<string | null>; required: false; default: null; }; debounceTime: { type: NumberConstructor; required: false; default: number; }; extraHeaders: { type: PropType<FSDataTableColumn[]>; required: false; default: () => never[]; }; headersOptions: { type: PropType<{ [key: string]: Partial<FSDataTableColumn>; }>; required: false; default: () => {}; }; }>> & Readonly<{}> & {}>;\n  gettingUserOrganisationTable: boolean;\n  computedTable: { mode: \"table\" | \"iterator\"; headers: any; sortBy?: { key: string | null; order: \"asc\" | \"desc\" | null; } | null | undefined; rowsPerPage?: -1 | 10 | 30 | undefined; showFilters?: boolean | undefined; filters?: { [key: string]: FSDataTableFilter[]; } | undefined; page?: number | undefined; };\n  initialized: boolean;\n  table: { headers: { [x: string]: any; text?: string | null | undefined; value?: string | null | undefined; index: number; hidden: boolean; width?: string | number | null | undefined; sortable?: boolean | null | undefined; sort?: ((a: any, b: any) => number) | null | undefined; sortRaw?: ((a: any, b: any) => number) | null | undefined; filterable?: boolean | null | undefined; fixedFilters?: { value: any; text: string; }[] | null | undefined; methodFilter?: ((value: any, property: any) => boolean) | null | undefined; methodFilterRaw?: ((value: any, item: any) => boolean) | null | undefined; filter?: ((value: any, search: string, item: any) => boolean) | null | undefined; innerValue?: ((value: any) => any) | null | undefined; slotName?: string | null | undefined; }[]; sortBy: { key: string | null; order: \"asc\" | \"desc\" | null; } | null; mode: \"table\" | \"iterator\" | null; rowsPerPage: -1 | 10 | 30; showFilters: boolean; filters: { [key: string]: FSDataTableFilter[]; }; page: number; } | null;\n}\n```",
           "renderer": "vue3"
         }
       }

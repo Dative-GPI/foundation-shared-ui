@@ -382,6 +382,14 @@
         "slots": [],
         "exposed": [
           {
+            "name": "props",
+            "type": "LooseRequired<Readonly<ExtractPropTypes<{ imageId: { type: PropType<string | null>; required: false; default: null; }; width: { type: PropType<string | number | string[] | number[] | null>; required: false; default: () => number[]; }; firstName: { type: StringConstructor; required: true; }; lastName: { type: StringConstructor; required: true; }; email: { type: StringConstructor; required: true; }; phoneNumber: { type: StringConstructor; required: false; default: null; }; modelValue: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>",
+            "description": "",
+            "tags": [],
+            "schema": "LooseRequired<Readonly<ExtractPropTypes<{ imageId: { type: PropType<string | null>; required: false; default: null; }; width: { type: PropType<string | number | string[] | number[] | null>; required: false; default: () => number[]; }; firstName: { type: StringConstructor; required: true; }; lastName: { type: StringConstructor; required: true; }; email: { type: StringConstructor; required: true; }; phoneNumber: { type: StringConstructor; required: false; default: null; }; modelValue: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>",
+            "declarations": []
+          },
+          {
             "name": "imageSize",
             "type": "number",
             "description": "",
@@ -564,6 +572,23 @@
             "disable": true
           }
         },
+        "props": {
+          "name": "props",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "LooseRequired<Readonly<ExtractPropTypes<{ imageId: { type: PropType<string | null>; required: false; default: null; }; width: { type: PropType<string | number | string[] | number[] | null>; required: false; default: () => number[]; }; firstName: { type: StringConstructor; required: true; }; lastName: { type: StringConstructor; required: true; }; email: { type: StringConstructor; required: true; }; phoneNumber: { type: StringConstructor; required: false; default: null; }; modelValue: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>"
+          },
+          "table": {
+            "type": {
+              "summary": "LooseRequired<Readonly<ExtractPropTypes<{ imageId: { type: PropType<string | null>; required: false; default: null; }; width: { type: PropType<string | number | string[] | number[] | null>; required: false; default: () => number[]; }; firstName: { type: StringConstructor; required: true; }; lastName: { type: StringConstructor; required: true; }; email: { type: StringConstructor; required: true; }; phoneNumber: { type: StringConstructor; required: false; default: null; }; modelValue: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any); }> & {}>"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
         "imageSize": {
           "name": "imageSize",
           "description": "",
@@ -599,7 +624,7 @@
           }
         }
       },
-      "apiDescription": "## Models\n\nTwo-way bindings. Bind each one with the `v-model` syntax shown next to it — do not pass the prop and listen to its `update:` event separately.\n\n```\nexport type FSUserTileUIModels = {\n  /** @default false */\n  modelValue?: boolean; // v-model=\"...\"\n}\n```\n\n## Props\n\n```\nexport type FSUserTileUIProps = {\n  /** @default [352, 336] */\n  width?: string | number | string[] | number[] | null;\n  /** @default null */\n  imageId?: string | null;\n  /** @default null */\n  phoneNumber?: string;\n  firstName: string;\n  lastName: string;\n  email: string;\n}\n```\n\n## Events\n\n```\nexport type FSUserTileUIEvents = {\n  \"update:modelValue\": any[];\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSUserTileUIExposed = {\n  imageSize: number;\n  infoWidth: string;\n}\n```",
+      "apiDescription": "## Models\n\nTwo-way bindings. Bind each one with the `v-model` syntax shown next to it — do not pass the prop and listen to its `update:` event separately.\n\n```\nexport type FSUserTileUIModels = {\n  /** @default false */\n  modelValue?: boolean; // v-model=\"...\"\n}\n```\n\n## Props\n\n```\nexport type FSUserTileUIProps = {\n  /** @default [352, 336] */\n  width?: string | number | string[] | number[] | null;\n  /** @default null */\n  imageId?: string | null;\n  /** @default null */\n  phoneNumber?: string;\n  firstName: string;\n  lastName: string;\n  email: string;\n}\n```\n\n## Events\n\n```\nexport type FSUserTileUIEvents = {\n  \"update:modelValue\": any[];\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSUserTileUIExposed = {\n  props: LooseRequired<Readonly<ExtractPropTypes<{ imageId: { type: PropType<string | null>; required: false; default: null; }; width: { type: PropType<string | number | string[] | number[] | null>; required: false; default: () => number[]; }; firstName: { type: StringConstructor; required: true; }; lastName: { type: StringConstructor; required: true; }; email: { type: StringConstructor; required: true; }; phoneNumber: { type: StringConstructor; required: false; default: null; }; modelValue: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>;\n  imageSize: number;\n  infoWidth: string;\n}\n```",
       "renderer": "vue3"
     }
   }

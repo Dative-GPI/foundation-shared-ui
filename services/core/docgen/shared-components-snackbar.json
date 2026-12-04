@@ -475,7 +475,16 @@
             "tags": []
           }
         ],
-        "exposed": [],
+        "exposed": [
+          {
+            "name": "props",
+            "type": "LooseRequired<Readonly<ExtractPropTypes<{ modelValue: { type: BooleanConstructor; required: false; default: boolean; }; text: { type: PropType<string | null>; required: false; default: null; }; icon: { type: PropType<string | null>; required: false; default: null; }; color: { type: PropType<string>; required: false; default: ColorEnum; }; timeout: { type: NumberConstructor; required: false; default: number; }; location: { type: PropType<\"left\" | \"right\" | \"top\" | \"bottom\" | \"top left\" | \"top right\" | \"bottom left\" | \"bottom right\">; required: false; default: string; }; multiLine: { type: BooleanConstructor; required: false; default: boolean; }; closeButton: { type: BooleanConstructor; required: false; default: boolean; }; variant: { type: PropType<SnackbarVariant>; required: false; default: SnackbarVariants; }; borderRadius: { type: (StringConstructor | NumberConstructor)[]; required: false; default: string; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>",
+            "description": "",
+            "tags": [],
+            "schema": "LooseRequired<Readonly<ExtractPropTypes<{ modelValue: { type: BooleanConstructor; required: false; default: boolean; }; text: { type: PropType<string | null>; required: false; default: null; }; icon: { type: PropType<string | null>; required: false; default: null; }; color: { type: PropType<string>; required: false; default: ColorEnum; }; timeout: { type: NumberConstructor; required: false; default: number; }; location: { type: PropType<\"left\" | \"right\" | \"top\" | \"bottom\" | \"top left\" | \"top right\" | \"bottom left\" | \"bottom right\">; required: false; default: string; }; multiLine: { type: BooleanConstructor; required: false; default: boolean; }; closeButton: { type: BooleanConstructor; required: false; default: boolean; }; variant: { type: PropType<SnackbarVariant>; required: false; default: SnackbarVariants; }; borderRadius: { type: (StringConstructor | NumberConstructor)[]; required: false; default: string; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>",
+            "declarations": []
+          }
+        ],
         "sourceFiles": "../../src/shared/foundation-shared-components/components/FSSnackbar.vue"
       },
       "argTypes": {
@@ -739,9 +748,26 @@
             },
             "category": "slots"
           }
+        },
+        "props": {
+          "name": "props",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "LooseRequired<Readonly<ExtractPropTypes<{ modelValue: { type: BooleanConstructor; required: false; default: boolean; }; text: { type: PropType<string | null>; required: false; default: null; }; icon: { type: PropType<string | null>; required: false; default: null; }; color: { type: PropType<string>; required: false; default: ColorEnum; }; timeout: { type: NumberConstructor; required: false; default: number; }; location: { type: PropType<\"left\" | \"right\" | \"top\" | \"bottom\" | \"top left\" | \"top right\" | \"bottom left\" | \"bottom right\">; required: false; default: string; }; multiLine: { type: BooleanConstructor; required: false; default: boolean; }; closeButton: { type: BooleanConstructor; required: false; default: boolean; }; variant: { type: PropType<SnackbarVariant>; required: false; default: SnackbarVariants; }; borderRadius: { type: (StringConstructor | NumberConstructor)[]; required: false; default: string; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>"
+          },
+          "table": {
+            "type": {
+              "summary": "LooseRequired<Readonly<ExtractPropTypes<{ modelValue: { type: BooleanConstructor; required: false; default: boolean; }; text: { type: PropType<string | null>; required: false; default: null; }; icon: { type: PropType<string | null>; required: false; default: null; }; color: { type: PropType<string>; required: false; default: ColorEnum; }; timeout: { type: NumberConstructor; required: false; default: number; }; location: { type: PropType<\"left\" | \"right\" | \"top\" | \"bottom\" | \"top left\" | \"top right\" | \"bottom left\" | \"bottom right\">; required: false; default: string; }; multiLine: { type: BooleanConstructor; required: false; default: boolean; }; closeButton: { type: BooleanConstructor; required: false; default: boolean; }; variant: { type: PropType<SnackbarVariant>; required: false; default: SnackbarVariants; }; borderRadius: { type: (StringConstructor | NumberConstructor)[]; required: false; default: string; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any); }> & {}>"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
         }
       },
-      "apiDescription": "## Models\n\nTwo-way bindings. Bind each one with the `v-model` syntax shown next to it — do not pass the prop and listen to its `update:` event separately.\n\n```\nexport type FSSnackbarModels = {\n  /** @default false */\n  modelValue?: boolean; // v-model=\"...\"\n}\n```\n\n## Props\n\n```\nexport type FSSnackbarProps = {\n  /** @default SnackbarVariants.Full */\n  variant?: SnackbarVariant;\n  /** @default ColorEnum.Dark */\n  color?: string;\n  /** @default \"4px\" */\n  borderRadius?: string | number;\n  /** @default null */\n  icon?: string | null;\n  /** @default null */\n  text?: string | null;\n  /** @default \"bottom\" */\n  location?: \"left\" | \"right\" | \"top\" | \"bottom\" | \"top left\" | \"top right\" | \"bottom left\" | \"bottom right\";\n  /** @default 5000 */\n  timeout?: number;\n  /** @default false */\n  multiLine?: boolean;\n  /** @default false */\n  closeButton?: boolean;\n}\n```\n\n## Events\n\n```\nexport type FSSnackbarEvents = {\n  \"update:modelValue\": any[];\n}\n```\n\n## Slots\n\nEach slot is typed with the props it passes to its content.\n\n```\nexport type FSSnackbarSlots = {\n  default: {};\n  actions: {};\n}\n```",
+      "apiDescription": "## Models\n\nTwo-way bindings. Bind each one with the `v-model` syntax shown next to it — do not pass the prop and listen to its `update:` event separately.\n\n```\nexport type FSSnackbarModels = {\n  /** @default false */\n  modelValue?: boolean; // v-model=\"...\"\n}\n```\n\n## Props\n\n```\nexport type FSSnackbarProps = {\n  /** @default SnackbarVariants.Full */\n  variant?: SnackbarVariant;\n  /** @default ColorEnum.Dark */\n  color?: string;\n  /** @default \"4px\" */\n  borderRadius?: string | number;\n  /** @default null */\n  icon?: string | null;\n  /** @default null */\n  text?: string | null;\n  /** @default \"bottom\" */\n  location?: \"left\" | \"right\" | \"top\" | \"bottom\" | \"top left\" | \"top right\" | \"bottom left\" | \"bottom right\";\n  /** @default 5000 */\n  timeout?: number;\n  /** @default false */\n  multiLine?: boolean;\n  /** @default false */\n  closeButton?: boolean;\n}\n```\n\n## Events\n\n```\nexport type FSSnackbarEvents = {\n  \"update:modelValue\": any[];\n}\n```\n\n## Slots\n\nEach slot is typed with the props it passes to its content.\n\n```\nexport type FSSnackbarSlots = {\n  default: {};\n  actions: {};\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSSnackbarExposed = {\n  props: LooseRequired<Readonly<ExtractPropTypes<{ modelValue: { type: BooleanConstructor; required: false; default: boolean; }; text: { type: PropType<string | null>; required: false; default: null; }; icon: { type: PropType<string | null>; required: false; default: null; }; color: { type: PropType<string>; required: false; default: ColorEnum; }; timeout: { type: NumberConstructor; required: false; default: number; }; location: { type: PropType<\"left\" | \"right\" | \"top\" | \"bottom\" | \"top left\" | \"top right\" | \"bottom left\" | \"bottom right\">; required: false; default: string; }; multiLine: { type: BooleanConstructor; required: false; default: boolean; }; closeButton: { type: BooleanConstructor; required: false; default: boolean; }; variant: { type: PropType<SnackbarVariant>; required: false; default: SnackbarVariants; }; borderRadius: { type: (StringConstructor | NumberConstructor)[]; required: false; default: string; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>;\n}\n```",
       "renderer": "vue3"
     }
   }

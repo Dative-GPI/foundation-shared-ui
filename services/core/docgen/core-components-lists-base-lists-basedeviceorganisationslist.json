@@ -435,6 +435,14 @@
         ],
         "exposed": [
           {
+            "name": "props",
+            "type": "LooseRequired<Readonly<ExtractPropTypes<{ tableCode: { type: PropType<string | null>; required: false; default: null; }; deviceOrganisationFilters: { type: PropType<DeviceOrganisationFilters>; required: false; default: null; }; connectedOnly: { type: BooleanConstructor; required: false; default: boolean; }; itemTo: { type: PropType<(item: DeviceOrganisationInfos) => Partial<RouteLocation>>; required: false; }; alertTo: { type: FunctionConstructor; required: false; default: null; }; selectable: { type: BooleanConstructor; required: false; default: boolean; }; singleSelect: { type: BooleanConstructor; required: false; default: boolean; }; modelValue: { type: PropType<string[]>; default: () => never[]; required: false; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>",
+            "description": "",
+            "tags": [],
+            "schema": "LooseRequired<Readonly<ExtractPropTypes<{ tableCode: { type: PropType<string | null>; required: false; default: null; }; deviceOrganisationFilters: { type: PropType<DeviceOrganisationFilters>; required: false; default: null; }; connectedOnly: { type: BooleanConstructor; required: false; default: boolean; }; itemTo: { type: PropType<(item: DeviceOrganisationInfos) => Partial<RouteLocation>>; required: false; }; alertTo: { type: FunctionConstructor; required: false; default: null; }; selectable: { type: BooleanConstructor; required: false; default: boolean; }; singleSelect: { type: BooleanConstructor; required: false; default: boolean; }; modelValue: { type: PropType<string[]>; default: () => never[]; required: false; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>",
+            "declarations": []
+          },
+          {
             "name": "fetchingDeviceOrganisations",
             "type": "boolean",
             "description": "",
@@ -752,6 +760,23 @@
             "category": "slots"
           }
         },
+        "props": {
+          "name": "props",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "LooseRequired<Readonly<ExtractPropTypes<{ tableCode: { type: PropType<string | null>; required: false; default: null; }; deviceOrganisationFilters: { type: PropType<DeviceOrganisationFilters>; required: false; default: null; }; connectedOnly: { type: BooleanConstructor; required: false; default: boolean; }; itemTo: { type: PropType<(item: DeviceOrganisationInfos) => Partial<RouteLocation>>; required: false; }; alertTo: { type: FunctionConstructor; required: false; default: null; }; selectable: { type: BooleanConstructor; required: false; default: boolean; }; singleSelect: { type: BooleanConstructor; required: false; default: boolean; }; modelValue: { type: PropType<string[]>; default: () => never[]; required: false; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>"
+          },
+          "table": {
+            "type": {
+              "summary": "LooseRequired<Readonly<ExtractPropTypes<{ tableCode: { type: PropType<string | null>; required: false; default: null; }; deviceOrganisationFilters: { type: PropType<DeviceOrganisationFilters>; required: false; default: null; }; connectedOnly: { type: BooleanConstructor; required: false; default: boolean; }; itemTo: { type: PropType<(item: DeviceOrganisationInfos) => Partial<RouteLocation>>; required: false; }; alertTo: { type: FunctionConstructor; required: false; default: null; }; selectable: { type: BooleanConstructor; required: false; default: boolean; }; singleSelect: { type: BooleanConstructor; required: false; default: boolean; }; modelValue: { type: PropType<string[]>; default: () => never[]; required: false; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any); }> & {}>"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
         "fetchingDeviceOrganisations": {
           "name": "fetchingDeviceOrganisations",
           "description": "",
@@ -957,7 +982,7 @@
           }
         }
       },
-      "apiDescription": "## Models\n\nTwo-way bindings. Bind each one with the `v-model` syntax shown next to it — do not pass the prop and listen to its `update:` event separately.\n\n```\nexport type FSBaseDeviceOrganisationsListModels = {\n  /** @default [] */\n  modelValue?: string[]; // v-model=\"...\"\n}\n```\n\n## Props\n\n```\nexport type FSBaseDeviceOrganisationsListProps = {\n  /** @default true */\n  selectable?: boolean;\n  /** @default false */\n  singleSelect?: boolean;\n  /** @default null */\n  deviceOrganisationFilters?: DeviceOrganisationFilters;\n  /** @default null */\n  alertTo?: Function;\n  /** @default null */\n  tableCode?: string | null;\n  /** @default false */\n  connectedOnly?: boolean;\n  itemTo?: ((item: DeviceOrganisationInfos) => Partial<RouteLocation>);\n}\n```\n\n## Events\n\n```\nexport type FSBaseDeviceOrganisationsListEvents = {\n  \"update:modelValue\": any[];\n}\n```\n\n## Slots\n\nEach slot is typed with the props it passes to its content.\n\n```\nexport type FSBaseDeviceOrganisationsListSlots = {\n  actions: { item: unknown };\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSBaseDeviceOrganisationsListExposed = {\n  fetchingDeviceOrganisations: boolean;\n  fecthingCustomProperties: boolean;\n  deviceOrganisations: DeviceOrganisationInfos[];\n  connectivityColor: (status: ConnectivityStatus) => string | null;\n  connectivityIcon: (status: ConnectivityStatus) => string | null;\n  ConnectivityStatus: typeof ConnectivityStatus;\n  customProperties: CustomPropertyInfos[];\n  subgroupingMap: any;\n  headersOptions: Record<string, any>;\n  CardVariants: typeof CardVariants;\n  ColorEnum: typeof ColorEnum;\n  isSelected: (id: string) => boolean;\n}\n```",
+      "apiDescription": "## Models\n\nTwo-way bindings. Bind each one with the `v-model` syntax shown next to it — do not pass the prop and listen to its `update:` event separately.\n\n```\nexport type FSBaseDeviceOrganisationsListModels = {\n  /** @default [] */\n  modelValue?: string[]; // v-model=\"...\"\n}\n```\n\n## Props\n\n```\nexport type FSBaseDeviceOrganisationsListProps = {\n  /** @default true */\n  selectable?: boolean;\n  /** @default false */\n  singleSelect?: boolean;\n  /** @default null */\n  deviceOrganisationFilters?: DeviceOrganisationFilters;\n  /** @default null */\n  alertTo?: Function;\n  /** @default null */\n  tableCode?: string | null;\n  /** @default false */\n  connectedOnly?: boolean;\n  itemTo?: ((item: DeviceOrganisationInfos) => Partial<RouteLocation>);\n}\n```\n\n## Events\n\n```\nexport type FSBaseDeviceOrganisationsListEvents = {\n  \"update:modelValue\": any[];\n}\n```\n\n## Slots\n\nEach slot is typed with the props it passes to its content.\n\n```\nexport type FSBaseDeviceOrganisationsListSlots = {\n  actions: { item: unknown };\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSBaseDeviceOrganisationsListExposed = {\n  props: LooseRequired<Readonly<ExtractPropTypes<{ tableCode: { type: PropType<string | null>; required: false; default: null; }; deviceOrganisationFilters: { type: PropType<DeviceOrganisationFilters>; required: false; default: null; }; connectedOnly: { type: BooleanConstructor; required: false; default: boolean; }; itemTo: { type: PropType<(item: DeviceOrganisationInfos) => Partial<RouteLocation>>; required: false; }; alertTo: { type: FunctionConstructor; required: false; default: null; }; selectable: { type: BooleanConstructor; required: false; default: boolean; }; singleSelect: { type: BooleanConstructor; required: false; default: boolean; }; modelValue: { type: PropType<string[]>; default: () => never[]; required: false; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>;\n  fetchingDeviceOrganisations: boolean;\n  fecthingCustomProperties: boolean;\n  deviceOrganisations: DeviceOrganisationInfos[];\n  connectivityColor: (status: ConnectivityStatus) => string | null;\n  connectivityIcon: (status: ConnectivityStatus) => string | null;\n  ConnectivityStatus: typeof ConnectivityStatus;\n  customProperties: CustomPropertyInfos[];\n  subgroupingMap: any;\n  headersOptions: Record<string, any>;\n  CardVariants: typeof CardVariants;\n  ColorEnum: typeof ColorEnum;\n  isSelected: (id: string) => boolean;\n}\n```",
       "renderer": "vue3"
     }
   }

@@ -306,6 +306,14 @@
         "slots": [],
         "exposed": [
           {
+            "name": "props",
+            "type": "LooseRequired<Readonly<ExtractPropTypes<{ modelValue: { type: PropType<number | null>; required: false; default: null; }; disabled: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>",
+            "description": "",
+            "tags": [],
+            "schema": "LooseRequired<Readonly<ExtractPropTypes<{ modelValue: { type: PropType<number | null>; required: false; default: null; }; disabled: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>",
+            "declarations": []
+          },
+          {
             "name": "onUpdate",
             "type": "(value: string | null | undefined) => void",
             "description": "",
@@ -382,6 +390,23 @@
             "disable": true
           }
         },
+        "props": {
+          "name": "props",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "LooseRequired<Readonly<ExtractPropTypes<{ modelValue: { type: PropType<number | null>; required: false; default: null; }; disabled: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>"
+          },
+          "table": {
+            "type": {
+              "summary": "LooseRequired<Readonly<ExtractPropTypes<{ modelValue: { type: PropType<number | null>; required: false; default: null; }; disabled: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any); }> & {}>"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
         "onUpdate": {
           "name": "onUpdate",
           "description": "",
@@ -400,7 +425,7 @@
           }
         }
       },
-      "apiDescription": "## Models\n\nTwo-way bindings. Bind each one with the `v-model` syntax shown next to it — do not pass the prop and listen to its `update:` event separately.\n\n```\nexport type FSNumberFieldModels = {\n  /** @default null */\n  modelValue?: number | null; // v-model=\"...\"\n}\n```\n\n## Props\n\n```\nexport type FSNumberFieldProps = {\n  /** @default false */\n  disabled?: boolean;\n}\n```\n\n## Events\n\n```\nexport type FSNumberFieldEvents = {\n  \"update:modelValue\": any[];\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSNumberFieldExposed = {\n  onUpdate: (value: string | null | undefined) => void;\n}\n```",
+      "apiDescription": "## Models\n\nTwo-way bindings. Bind each one with the `v-model` syntax shown next to it — do not pass the prop and listen to its `update:` event separately.\n\n```\nexport type FSNumberFieldModels = {\n  /** @default null */\n  modelValue?: number | null; // v-model=\"...\"\n}\n```\n\n## Props\n\n```\nexport type FSNumberFieldProps = {\n  /** @default false */\n  disabled?: boolean;\n}\n```\n\n## Events\n\n```\nexport type FSNumberFieldEvents = {\n  \"update:modelValue\": any[];\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSNumberFieldExposed = {\n  props: LooseRequired<Readonly<ExtractPropTypes<{ modelValue: { type: PropType<number | null>; required: false; default: null; }; disabled: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>;\n  onUpdate: (value: string | null | undefined) => void;\n}\n```",
       "renderer": "vue3"
     }
   }

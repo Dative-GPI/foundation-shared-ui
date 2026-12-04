@@ -414,6 +414,14 @@
         ],
         "exposed": [
           {
+            "name": "props",
+            "type": "LooseRequired<Readonly<ExtractPropTypes<{ height: { type: PropType<string | number | string[] | number[] | null>; required: false; default: () => string[]; }; width: { type: PropType<string | number | string[] | number[] | null>; required: false; default: string; }; label: { type: PropType<string | null>; required: false; default: null; }; variant: { type: PropType<\"standard\" | \"full\">; required: false; default: string; }; color: { type: PropType<string>; required: false; default: ColorEnum; }; showRemove: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ onRemove?: ((...args: any[]) => any) | undefined; }> & {}>",
+            "description": "",
+            "tags": [],
+            "schema": "LooseRequired<Readonly<ExtractPropTypes<{ height: { type: PropType<string | number | string[] | number[] | null>; required: false; default: () => string[]; }; width: { type: PropType<string | number | string[] | number[] | null>; required: false; default: string; }; label: { type: PropType<string | null>; required: false; default: null; }; variant: { type: PropType<\"standard\" | \"full\">; required: false; default: string; }; color: { type: PropType<string>; required: false; default: ColorEnum; }; showRemove: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ onRemove?: ((...args: any[]) => any) | undefined; }> & {}>",
+            "declarations": []
+          },
+          {
             "name": "colors",
             "type": "ColorVariations",
             "description": "",
@@ -640,6 +648,23 @@
             "category": "slots"
           }
         },
+        "props": {
+          "name": "props",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "LooseRequired<Readonly<ExtractPropTypes<{ height: { type: PropType<string | number | string[] | number[] | null>; required: false; default: () => string[]; }; width: { type: PropType<string | number | string[] | number[] | null>; required: false; default: string; }; label: { type: PropType<string | null>; required: false; default: null; }; variant: { type: PropType<\"standard\" | \"full\">; required: false; default: string; }; color: { type: PropType<string>; required: false; default: ColorEnum; }; showRemove: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ onRemove?: ((...args: any[]) => any) | undefined; }> & {}>"
+          },
+          "table": {
+            "type": {
+              "summary": "LooseRequired<Readonly<ExtractPropTypes<{ height: { type: PropType<string | number | string[] | number[] | null>; required: false; default: () => string[]; }; width: { type: PropType<string | number | string[] | number[] | null>; required: false; default: string; }; label: { type: PropType<string | null>; required: false; default: null; }; variant: { type: PropType<\"standard\" | \"full\">; required: false; default: string; }; color: { type: PropType<string>; required: false; default: ColorEnum; }; showRemove: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ onRemove?: ((...args: any[]) => any); }> & {}>"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
         "colors": {
           "name": "colors",
           "description": "",
@@ -658,7 +683,7 @@
           }
         }
       },
-      "apiDescription": "## Props\n\n```\nexport type FSTagProps = {\n  /** @default null */\n  label?: string | null;\n  /** @default [\"28px\", \"24px\"] */\n  height?: string | number | string[] | number[] | null;\n  /** @default \"hug\" */\n  width?: string | number | string[] | number[] | null;\n  /** @default \"full\" */\n  variant?: \"standard\" | \"full\";\n  /** @default ColorEnum.Light */\n  color?: string;\n  /** @default true */\n  showRemove?: boolean;\n}\n```\n\n## Events\n\n```\nexport type FSTagEvents = {\n  remove: any[];\n}\n```\n\n## Slots\n\nEach slot is typed with the props it passes to its content.\n\n```\nexport type FSTagSlots = {\n  default: { color: unknown; colors: unknown };\n  button: { color: unknown; colors: unknown };\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSTagExposed = {\n  colors: ColorVariations;\n}\n```",
+      "apiDescription": "## Props\n\n```\nexport type FSTagProps = {\n  /** @default null */\n  label?: string | null;\n  /** @default [\"28px\", \"24px\"] */\n  height?: string | number | string[] | number[] | null;\n  /** @default \"hug\" */\n  width?: string | number | string[] | number[] | null;\n  /** @default \"full\" */\n  variant?: \"standard\" | \"full\";\n  /** @default ColorEnum.Light */\n  color?: string;\n  /** @default true */\n  showRemove?: boolean;\n}\n```\n\n## Events\n\n```\nexport type FSTagEvents = {\n  remove: any[];\n}\n```\n\n## Slots\n\nEach slot is typed with the props it passes to its content.\n\n```\nexport type FSTagSlots = {\n  default: { color: unknown; colors: unknown };\n  button: { color: unknown; colors: unknown };\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSTagExposed = {\n  props: LooseRequired<Readonly<ExtractPropTypes<{ height: { type: PropType<string | number | string[] | number[] | null>; required: false; default: () => string[]; }; width: { type: PropType<string | number | string[] | number[] | null>; required: false; default: string; }; label: { type: PropType<string | null>; required: false; default: null; }; variant: { type: PropType<\"standard\" | \"full\">; required: false; default: string; }; color: { type: PropType<string>; required: false; default: ColorEnum; }; showRemove: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ onRemove?: ((...args: any[]) => any) | undefined; }> & {}>;\n  colors: ColorVariations;\n}\n```",
       "renderer": "vue3"
     }
   }

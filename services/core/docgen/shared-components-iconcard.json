@@ -453,6 +453,14 @@
         "slots": [],
         "exposed": [
           {
+            "name": "props",
+            "type": "LooseRequired<Readonly<ExtractPropTypes<{ size: { type: PropType<string | number | string[] | number[] | null>; required: false; default: null; }; backgroundColor: { type: PropType<string | string[]>; required: false; default: ColorEnum; }; backgroundVariant: { type: PropType<\"background\" | \"standard\" | \"full\" | \"gradient\">; required: false; default: string; }; icon: { type: PropType<string>; required: false; default: string; }; iconColor: { type: PropType<string>; required: false; }; iconVariant: { type: PropType<ColorBaseVariations | null>; required: false; default: null; }; iconSize: { type: PropType<string | number | string[] | number[] | null>; required: false; default: null; }; border: { type: BooleanConstructor; required: false; default: boolean; }; borderColor: { type: PropType<string>; required: false; default: null; }; }>> & Readonly<{}> & {}>",
+            "description": "",
+            "tags": [],
+            "schema": "LooseRequired<Readonly<ExtractPropTypes<{ size: { type: PropType<string | number | string[] | number[] | null>; required: false; default: null; }; backgroundColor: { type: PropType<string | string[]>; required: false; default: ColorEnum; }; backgroundVariant: { type: PropType<\"background\" | \"standard\" | \"full\" | \"gradient\">; required: false; default: string; }; icon: { type: PropType<string>; required: false; default: string; }; iconColor: { type: PropType<string>; required: false; }; iconVariant: { type: PropType<ColorBaseVariations | null>; required: false; default: null; }; iconSize: { type: PropType<string | number | string[] | number[] | null>; required: false; default: null; }; border: { type: BooleanConstructor; required: false; default: boolean; }; borderColor: { type: PropType<string>; required: false; default: null; }; }>> & Readonly<{}> & {}>",
+            "declarations": []
+          },
+          {
             "name": "actualIconSize",
             "type": "string | number | string[] | number[]",
             "description": "",
@@ -754,6 +762,23 @@
             "category": "props"
           }
         },
+        "props": {
+          "name": "props",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "LooseRequired<Readonly<ExtractPropTypes<{ size: { type: PropType<string | number | string[] | number[] | null>; required: false; default: null; }; backgroundColor: { type: PropType<string | string[]>; required: false; default: ColorEnum; }; backgroundVariant: { type: PropType<\"background\" | \"standard\" | \"full\" | \"gradient\">; required: false; default: string; }; icon: { type: PropType<string>; required: false; default: string; }; iconColor: { type: PropType<string>; required: false; }; iconVariant: { type: PropType<ColorBaseVariations | null>; required: false; default: null; }; iconSize: { type: PropType<string | number | string[] | number[] | null>; required: false; default: null; }; border: { type: BooleanConstructor; required: false; default: boolean; }; borderColor: { type: PropType<string>; required: false; default: null; }; }>> & Readonly<{}> & {}>"
+          },
+          "table": {
+            "type": {
+              "summary": "LooseRequired<Readonly<ExtractPropTypes<{ size: { type: PropType<string | number | string[] | number[] | null>; required: false; default: null; }; backgroundColor: { type: PropType<string | string[]>; required: false; default: ColorEnum; }; backgroundVariant: { type: PropType<\"background\" | \"standard\" | \"full\" | \"gradient\">; required: false; default: string; }; icon: { type: PropType<string>; required: false; default: string; }; iconColor: { type: PropType<string>; required: false; }; iconVariant: { type: PropType<ColorBaseVariations | null>; required: false; default: null; }; iconSize: { type: PropType<string | number | string[] | number[] | null>; required: false; default: null; }; border: { type: BooleanConstructor; required: false; default: boolean; }; borderColor: { type: PropType<string>; required: false; default: null; }; }>> & Readonly<{}> & {}>"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
         "actualIconSize": {
           "name": "actualIconSize",
           "description": "",
@@ -789,7 +814,7 @@
           }
         }
       },
-      "apiDescription": "## Props\n\n```\nexport type FSIconCardProps = {\n  /** @default null */\n  size?: string | number | string[] | number[] | null;\n  /** @default true */\n  border?: boolean;\n  /** @default null */\n  borderColor?: string;\n  /** @default \"mdi-shape\" */\n  icon?: string;\n  /** @default null */\n  iconSize?: string | number | string[] | number[] | null;\n  /** @default ColorEnum.Background */\n  backgroundColor?: string | string[];\n  /** @default \"background\" */\n  backgroundVariant?: \"background\" | \"standard\" | \"full\" | \"gradient\";\n  /** @default null */\n  iconVariant?: ColorBaseVariations | null;\n  iconColor?: string;\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSIconCardExposed = {\n  actualIconSize: string | number | string[] | number[];\n  ColorEnum: typeof ColorEnum;\n}\n```",
+      "apiDescription": "## Props\n\n```\nexport type FSIconCardProps = {\n  /** @default null */\n  size?: string | number | string[] | number[] | null;\n  /** @default true */\n  border?: boolean;\n  /** @default null */\n  borderColor?: string;\n  /** @default \"mdi-shape\" */\n  icon?: string;\n  /** @default null */\n  iconSize?: string | number | string[] | number[] | null;\n  /** @default ColorEnum.Background */\n  backgroundColor?: string | string[];\n  /** @default \"background\" */\n  backgroundVariant?: \"background\" | \"standard\" | \"full\" | \"gradient\";\n  /** @default null */\n  iconVariant?: ColorBaseVariations | null;\n  iconColor?: string;\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSIconCardExposed = {\n  props: LooseRequired<Readonly<ExtractPropTypes<{ size: { type: PropType<string | number | string[] | number[] | null>; required: false; default: null; }; backgroundColor: { type: PropType<string | string[]>; required: false; default: ColorEnum; }; backgroundVariant: { type: PropType<\"background\" | \"standard\" | \"full\" | \"gradient\">; required: false; default: string; }; icon: { type: PropType<string>; required: false; default: string; }; iconColor: { type: PropType<string>; required: false; }; iconVariant: { type: PropType<ColorBaseVariations | null>; required: false; default: null; }; iconSize: { type: PropType<string | number | string[] | number[] | null>; required: false; default: null; }; border: { type: BooleanConstructor; required: false; default: boolean; }; borderColor: { type: PropType<string>; required: false; default: null; }; }>> & Readonly<{}> & {}>;\n  actualIconSize: string | number | string[] | number[];\n  ColorEnum: typeof ColorEnum;\n}\n```",
       "renderer": "vue3"
     }
   }

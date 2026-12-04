@@ -381,6 +381,14 @@
         "slots": [],
         "exposed": [
           {
+            "name": "props",
+            "type": "LooseRequired<Readonly<ExtractPropTypes<{ modelValue: { type: PropType<number | null>; required: false; default: null; }; color: { type: PropType<string>; required: false; default: ColorEnum; }; date: { type: PropType<number | null>; required: false; default: null; }; disabled: { type: BooleanConstructor; required: false; default: boolean; }; readonly: { type: BooleanConstructor; required: false; default: boolean; }; slider: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>",
+            "description": "",
+            "tags": [],
+            "schema": "LooseRequired<Readonly<ExtractPropTypes<{ modelValue: { type: PropType<number | null>; required: false; default: null; }; color: { type: PropType<string>; required: false; default: ColorEnum; }; date: { type: PropType<number | null>; required: false; default: null; }; disabled: { type: BooleanConstructor; required: false; default: boolean; }; readonly: { type: BooleanConstructor; required: false; default: boolean; }; slider: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>",
+            "declarations": []
+          },
+          {
             "name": "innerHours",
             "type": "number",
             "description": "",
@@ -574,6 +582,23 @@
             "disable": true
           }
         },
+        "props": {
+          "name": "props",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "LooseRequired<Readonly<ExtractPropTypes<{ modelValue: { type: PropType<number | null>; required: false; default: null; }; color: { type: PropType<string>; required: false; default: ColorEnum; }; date: { type: PropType<number | null>; required: false; default: null; }; disabled: { type: BooleanConstructor; required: false; default: boolean; }; readonly: { type: BooleanConstructor; required: false; default: boolean; }; slider: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>"
+          },
+          "table": {
+            "type": {
+              "summary": "LooseRequired<Readonly<ExtractPropTypes<{ modelValue: { type: PropType<number | null>; required: false; default: null; }; color: { type: PropType<string>; required: false; default: ColorEnum; }; date: { type: PropType<number | null>; required: false; default: null; }; disabled: { type: BooleanConstructor; required: false; default: boolean; }; readonly: { type: BooleanConstructor; required: false; default: boolean; }; slider: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any); }> & {}>"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
         "innerHours": {
           "name": "innerHours",
           "description": "",
@@ -660,7 +685,7 @@
           }
         }
       },
-      "apiDescription": "## Models\n\nTwo-way bindings. Bind each one with the `v-model` syntax shown next to it — do not pass the prop and listen to its `update:` event separately.\n\n```\nexport type FSClockModels = {\n  /** @default null */\n  modelValue?: number | null; // v-model=\"...\"\n}\n```\n\n## Props\n\n```\nexport type FSClockProps = {\n  /** @default false */\n  disabled?: boolean;\n  /** @default ColorEnum.Primary */\n  color?: string;\n  /** @default false */\n  readonly?: boolean;\n  /** @default null */\n  date?: number | null;\n  /** @default true */\n  slider?: boolean;\n}\n```\n\n## Events\n\n```\nexport type FSClockEvents = {\n  \"update:modelValue\": any[];\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSClockExposed = {\n  innerHours: number;\n  innerMinutes: number;\n  onChangeHours: (value: string) => void;\n  onChangeMinutes: (value: string) => void;\n  epochToLongDateFormat: (value: number | null | undefined) => string;\n}\n```",
+      "apiDescription": "## Models\n\nTwo-way bindings. Bind each one with the `v-model` syntax shown next to it — do not pass the prop and listen to its `update:` event separately.\n\n```\nexport type FSClockModels = {\n  /** @default null */\n  modelValue?: number | null; // v-model=\"...\"\n}\n```\n\n## Props\n\n```\nexport type FSClockProps = {\n  /** @default false */\n  disabled?: boolean;\n  /** @default ColorEnum.Primary */\n  color?: string;\n  /** @default false */\n  readonly?: boolean;\n  /** @default null */\n  date?: number | null;\n  /** @default true */\n  slider?: boolean;\n}\n```\n\n## Events\n\n```\nexport type FSClockEvents = {\n  \"update:modelValue\": any[];\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSClockExposed = {\n  props: LooseRequired<Readonly<ExtractPropTypes<{ modelValue: { type: PropType<number | null>; required: false; default: null; }; color: { type: PropType<string>; required: false; default: ColorEnum; }; date: { type: PropType<number | null>; required: false; default: null; }; disabled: { type: BooleanConstructor; required: false; default: boolean; }; readonly: { type: BooleanConstructor; required: false; default: boolean; }; slider: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>;\n  innerHours: number;\n  innerMinutes: number;\n  onChangeHours: (value: string) => void;\n  onChangeMinutes: (value: string) => void;\n  epochToLongDateFormat: (value: number | null | undefined) => string;\n}\n```",
       "renderer": "vue3"
     }
   }

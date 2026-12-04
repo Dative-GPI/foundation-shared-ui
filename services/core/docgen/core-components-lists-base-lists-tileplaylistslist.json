@@ -340,6 +340,14 @@
         "slots": [],
         "exposed": [
           {
+            "name": "props",
+            "type": "LooseRequired<Readonly<ExtractPropTypes<{ playlistFilters: { type: PropType<PlaylistFilters>; required: true; }; modelValue: { type: PropType<string[]>; required: false; default: () => never[]; }; selectable: { type: BooleanConstructor; required: false; default: boolean; }; singleSelect: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>",
+            "description": "",
+            "tags": [],
+            "schema": "LooseRequired<Readonly<ExtractPropTypes<{ playlistFilters: { type: PropType<PlaylistFilters>; required: true; }; modelValue: { type: PropType<string[]>; required: false; default: () => never[]; }; selectable: { type: BooleanConstructor; required: false; default: boolean; }; singleSelect: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>",
+            "declarations": []
+          },
+          {
             "name": "ListDirections",
             "type": "typeof ListDirections",
             "description": "",
@@ -476,6 +484,23 @@
             "disable": true
           }
         },
+        "props": {
+          "name": "props",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "LooseRequired<Readonly<ExtractPropTypes<{ playlistFilters: { type: PropType<PlaylistFilters>; required: true; }; modelValue: { type: PropType<string[]>; required: false; default: () => never[]; }; selectable: { type: BooleanConstructor; required: false; default: boolean; }; singleSelect: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>"
+          },
+          "table": {
+            "type": {
+              "summary": "LooseRequired<Readonly<ExtractPropTypes<{ playlistFilters: { type: PropType<PlaylistFilters>; required: true; }; modelValue: { type: PropType<string[]>; required: false; default: () => never[]; }; selectable: { type: BooleanConstructor; required: false; default: boolean; }; singleSelect: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any); }> & {}>"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
         "ListDirections": {
           "name": "ListDirections",
           "description": "",
@@ -545,7 +570,7 @@
           }
         }
       },
-      "apiDescription": "## Models\n\nTwo-way bindings. Bind each one with the `v-model` syntax shown next to it — do not pass the prop and listen to its `update:` event separately.\n\n```\nexport type FSTilePlaylistsListModels = {\n  /** @default [] */\n  modelValue?: string[]; // v-model=\"...\"\n}\n```\n\n## Props\n\n```\nexport type FSTilePlaylistsListProps = {\n  /** @default false */\n  selectable?: boolean;\n  /** @default false */\n  singleSelect?: boolean;\n  playlistFilters: PlaylistFilters;\n}\n```\n\n## Events\n\n```\nexport type FSTilePlaylistsListEvents = {\n  \"update:modelValue\": any[];\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSTilePlaylistsListExposed = {\n  ListDirections: typeof ListDirections;\n  playlists: PlaylistInfos[];\n  ColorEnum: typeof ColorEnum;\n  fetching: boolean;\n}\n```",
+      "apiDescription": "## Models\n\nTwo-way bindings. Bind each one with the `v-model` syntax shown next to it — do not pass the prop and listen to its `update:` event separately.\n\n```\nexport type FSTilePlaylistsListModels = {\n  /** @default [] */\n  modelValue?: string[]; // v-model=\"...\"\n}\n```\n\n## Props\n\n```\nexport type FSTilePlaylistsListProps = {\n  /** @default false */\n  selectable?: boolean;\n  /** @default false */\n  singleSelect?: boolean;\n  playlistFilters: PlaylistFilters;\n}\n```\n\n## Events\n\n```\nexport type FSTilePlaylistsListEvents = {\n  \"update:modelValue\": any[];\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSTilePlaylistsListExposed = {\n  props: LooseRequired<Readonly<ExtractPropTypes<{ playlistFilters: { type: PropType<PlaylistFilters>; required: true; }; modelValue: { type: PropType<string[]>; required: false; default: () => never[]; }; selectable: { type: BooleanConstructor; required: false; default: boolean; }; singleSelect: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>;\n  ListDirections: typeof ListDirections;\n  playlists: PlaylistInfos[];\n  ColorEnum: typeof ColorEnum;\n  fetching: boolean;\n}\n```",
       "renderer": "vue3"
     }
   }

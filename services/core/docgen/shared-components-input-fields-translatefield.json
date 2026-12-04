@@ -459,6 +459,14 @@
         ],
         "exposed": [
           {
+            "name": "props",
+            "type": "LooseRequired<Readonly<ExtractPropTypes<{ buttonPrependIcon: { type: PropType<string | null>; required: false; default: string; }; buttonLabel: { type: PropType<string | null>; required: false; default: null; }; buttonAppendIcon: { type: PropType<string | null>; required: false; default: null; }; buttonVariant: { type: PropType<\"standard\" | \"full\" | \"icon\">; required: false; default: string; }; modelValue: { type: PropType<string | null>; required: false; default: null; }; property: { type: PropType<string>; required: false; default: string; }; translations: { type: PropType<Translation[]>; required: false; default: () => never[]; }; buttonColor: { type: PropType<string>; required: false; default: ColorEnum; }; disabled: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; \"onUpdate:translations\"?: ((...args: any[]) => any) | undefined; }> & {}>",
+            "description": "",
+            "tags": [],
+            "schema": "LooseRequired<Readonly<ExtractPropTypes<{ buttonPrependIcon: { type: PropType<string | null>; required: false; default: string; }; buttonLabel: { type: PropType<string | null>; required: false; default: null; }; buttonAppendIcon: { type: PropType<string | null>; required: false; default: null; }; buttonVariant: { type: PropType<\"standard\" | \"full\" | \"icon\">; required: false; default: string; }; modelValue: { type: PropType<string | null>; required: false; default: null; }; property: { type: PropType<string>; required: false; default: string; }; translations: { type: PropType<Translation[]>; required: false; default: () => never[]; }; buttonColor: { type: PropType<string>; required: false; default: ColorEnum; }; disabled: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; \"onUpdate:translations\"?: ((...args: any[]) => any) | undefined; }> & {}>",
+            "declarations": []
+          },
+          {
             "name": "innerTranslations",
             "type": "{ [x: string]: string; languageCode: string; }[]",
             "description": "",
@@ -812,6 +820,23 @@
             "category": "slots"
           }
         },
+        "props": {
+          "name": "props",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "LooseRequired<Readonly<ExtractPropTypes<{ buttonPrependIcon: { type: PropType<string | null>; required: false; default: string; }; buttonLabel: { type: PropType<string | null>; required: false; default: null; }; buttonAppendIcon: { type: PropType<string | null>; required: false; default: null; }; buttonVariant: { type: PropType<\"standard\" | \"full\" | \"icon\">; required: false; default: string; }; modelValue: { type: PropType<string | null>; required: false; default: null; }; property: { type: PropType<string>; required: false; default: string; }; translations: { type: PropType<Translation[]>; required: false; default: () => never[]; }; buttonColor: { type: PropType<string>; required: false; default: ColorEnum; }; disabled: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; \"onUpdate:translations\"?: ((...args: any[]) => any) | undefined; }> & {}>"
+          },
+          "table": {
+            "type": {
+              "summary": "LooseRequired<Readonly<ExtractPropTypes<{ buttonPrependIcon: { type: PropType<string | null>; required: false; default: string; }; buttonLabel: { type: PropType<string | null>; required: false; default: null; }; buttonAppendIcon: { type: PropType<string | null>; required: false; default: null; }; buttonVariant: { type: PropType<\"standard\" | \"full\" | \"icon\">; required: false; default: string; }; modelValue: { type: PropType<string | null>; required: false; default: null; }; property: { type: PropType<string>; required: false; default: string; }; translations: { type: PropType<Translation[]>; required: false; default: () => never[]; }; buttonColor: { type: PropType<string>; required: false; default: ColorEnum; }; disabled: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any); \"onUpdate:translations\"?: ((...args: any[]) => any) | undefined; }> & {}>"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
         "innerTranslations": {
           "name": "innerTranslations",
           "description": "",
@@ -949,7 +974,7 @@
           }
         }
       },
-      "apiDescription": "## Models\n\nTwo-way bindings. Bind each one with the `v-model` syntax shown next to it — do not pass the prop and listen to its `update:` event separately.\n\n```\nexport type FSTranslateFieldModels = {\n  /** @default null */\n  modelValue?: string | null; // v-model=\"...\"\n  /** @default [] */\n  translations?: Translation[]; // v-model:translations=\"...\"\n}\n```\n\n## Props\n\n```\nexport type FSTranslateFieldProps = {\n  /** @default false */\n  disabled?: boolean;\n  /** @default \"standard\" */\n  buttonVariant?: \"standard\" | \"full\" | \"icon\";\n  /** @default ColorEnum.Primary */\n  buttonColor?: string;\n  /** @default \"mdi-translate\" */\n  buttonPrependIcon?: string | null;\n  /** @default null */\n  buttonLabel?: string | null;\n  /** @default null */\n  buttonAppendIcon?: string | null;\n  /** @default \"label\" */\n  property?: string;\n}\n```\n\n## Events\n\n```\nexport type FSTranslateFieldEvents = {\n  \"update:modelValue\": any[];\n  \"update:translations\": any[];\n}\n```\n\n## Slots\n\nEach slot is typed with the props it passes to its content.\n\n```\nexport type FSTranslateFieldSlots = {\n  append: {};\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSTranslateFieldExposed = {\n  innerTranslations: { [x: string]: string; languageCode: string; }[];\n  ColorEnum: typeof ColorEnum;\n  languages: { id: string; icon: string; code: string; label: string; }[] | undefined;\n  dialog: boolean;\n  slots: { [label: string]: Slot<any>; };\n  getTranslation: (languageCode: string) => string;\n  setTranslation: (languageCode: string, value: string) => void;\n  onSubmit: () => void;\n}\n```",
+      "apiDescription": "## Models\n\nTwo-way bindings. Bind each one with the `v-model` syntax shown next to it — do not pass the prop and listen to its `update:` event separately.\n\n```\nexport type FSTranslateFieldModels = {\n  /** @default null */\n  modelValue?: string | null; // v-model=\"...\"\n  /** @default [] */\n  translations?: Translation[]; // v-model:translations=\"...\"\n}\n```\n\n## Props\n\n```\nexport type FSTranslateFieldProps = {\n  /** @default false */\n  disabled?: boolean;\n  /** @default \"standard\" */\n  buttonVariant?: \"standard\" | \"full\" | \"icon\";\n  /** @default ColorEnum.Primary */\n  buttonColor?: string;\n  /** @default \"mdi-translate\" */\n  buttonPrependIcon?: string | null;\n  /** @default null */\n  buttonLabel?: string | null;\n  /** @default null */\n  buttonAppendIcon?: string | null;\n  /** @default \"label\" */\n  property?: string;\n}\n```\n\n## Events\n\n```\nexport type FSTranslateFieldEvents = {\n  \"update:modelValue\": any[];\n  \"update:translations\": any[];\n}\n```\n\n## Slots\n\nEach slot is typed with the props it passes to its content.\n\n```\nexport type FSTranslateFieldSlots = {\n  append: {};\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSTranslateFieldExposed = {\n  props: LooseRequired<Readonly<ExtractPropTypes<{ buttonPrependIcon: { type: PropType<string | null>; required: false; default: string; }; buttonLabel: { type: PropType<string | null>; required: false; default: null; }; buttonAppendIcon: { type: PropType<string | null>; required: false; default: null; }; buttonVariant: { type: PropType<\"standard\" | \"full\" | \"icon\">; required: false; default: string; }; modelValue: { type: PropType<string | null>; required: false; default: null; }; property: { type: PropType<string>; required: false; default: string; }; translations: { type: PropType<Translation[]>; required: false; default: () => never[]; }; buttonColor: { type: PropType<string>; required: false; default: ColorEnum; }; disabled: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; \"onUpdate:translations\"?: ((...args: any[]) => any) | undefined; }> & {}>;\n  innerTranslations: { [x: string]: string; languageCode: string; }[];\n  ColorEnum: typeof ColorEnum;\n  languages: { id: string; icon: string; code: string; label: string; }[] | undefined;\n  dialog: boolean;\n  slots: { [label: string]: Slot<any>; };\n  getTranslation: (languageCode: string) => string;\n  setTranslation: (languageCode: string, value: string) => void;\n  onSubmit: () => void;\n}\n```",
       "renderer": "vue3"
     }
   }

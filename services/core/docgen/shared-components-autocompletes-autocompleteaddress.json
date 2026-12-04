@@ -308,6 +308,14 @@
         "slots": [],
         "exposed": [
           {
+            "name": "props",
+            "type": "LooseRequired<Readonly<ExtractPropTypes<{ modelValue: { type: () => Address | null; required: false; default: null; }; label: { type: StringConstructor; required: false; default: null; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>",
+            "description": "",
+            "tags": [],
+            "schema": "LooseRequired<Readonly<ExtractPropTypes<{ modelValue: { type: () => Address | null; required: false; default: null; }; label: { type: StringConstructor; required: false; default: null; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>",
+            "declarations": []
+          },
+          {
             "name": "places",
             "type": "{ id: string; label: string; }[]",
             "description": "",
@@ -415,6 +423,23 @@
             "disable": true
           }
         },
+        "props": {
+          "name": "props",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "LooseRequired<Readonly<ExtractPropTypes<{ modelValue: { type: () => Address | null; required: false; default: null; }; label: { type: StringConstructor; required: false; default: null; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>"
+          },
+          "table": {
+            "type": {
+              "summary": "LooseRequired<Readonly<ExtractPropTypes<{ modelValue: { type: () => Address | null; required: false; default: null; }; label: { type: StringConstructor; required: false; default: null; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any); }> & {}>"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
         "places": {
           "name": "places",
           "description": "",
@@ -484,7 +509,7 @@
           }
         }
       },
-      "apiDescription": "## Models\n\nTwo-way bindings. Bind each one with the `v-model` syntax shown next to it — do not pass the prop and listen to its `update:` event separately.\n\n```\nexport type FSAutoCompleteAddressModels = {\n  /** @default null */\n  modelValue?: Address | null; // v-model=\"...\"\n}\n```\n\n## Props\n\n```\nexport type FSAutoCompleteAddressProps = {\n  /** @default null */\n  label?: string;\n}\n```\n\n## Events\n\n```\nexport type FSAutoCompleteAddressEvents = {\n  \"update:modelValue\": any[];\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSAutoCompleteAddressExposed = {\n  places: { id: string; label: string; }[];\n  items: { id: string; label: string; }[];\n  search: string;\n  onUpdate: (value: string | string[] | null) => void;\n}\n```",
+      "apiDescription": "## Models\n\nTwo-way bindings. Bind each one with the `v-model` syntax shown next to it — do not pass the prop and listen to its `update:` event separately.\n\n```\nexport type FSAutoCompleteAddressModels = {\n  /** @default null */\n  modelValue?: Address | null; // v-model=\"...\"\n}\n```\n\n## Props\n\n```\nexport type FSAutoCompleteAddressProps = {\n  /** @default null */\n  label?: string;\n}\n```\n\n## Events\n\n```\nexport type FSAutoCompleteAddressEvents = {\n  \"update:modelValue\": any[];\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSAutoCompleteAddressExposed = {\n  props: LooseRequired<Readonly<ExtractPropTypes<{ modelValue: { type: () => Address | null; required: false; default: null; }; label: { type: StringConstructor; required: false; default: null; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>;\n  places: { id: string; label: string; }[];\n  items: { id: string; label: string; }[];\n  search: string;\n  onUpdate: (value: string | string[] | null) => void;\n}\n```",
       "renderer": "vue3"
     }
   }

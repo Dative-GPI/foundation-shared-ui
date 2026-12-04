@@ -614,6 +614,14 @@
         "slots": [],
         "exposed": [
           {
+            "name": "props",
+            "type": "LooseRequired<Readonly<ExtractPropTypes<{ singleEntity: { type: BooleanConstructor; required: false; default: boolean; }; entityType: { type: PropType<EntityType>; required: false; default: EntityType; }; entitiesFilters: { type: PropType<string | null>; required: false; default: null; }; entitiesIds: { type: PropType<string[]>; required: false; default: () => never[]; }; filters: { type: PropType<GroupFilters | LocationFilters | ModelFilters | DeviceOrganisationFilters>; required: false; default: null; }; }>> & Readonly<{ onUpdate?: ((...args: any[]) => any) | undefined; \"onUpdate:entityType\"?: ((...args: any[]) => any) | undefined; \"onUpdate:entitiesIds\"?: ((...args: any[]) => any) | undefined; }> & {}>",
+            "description": "",
+            "tags": [],
+            "schema": "LooseRequired<Readonly<ExtractPropTypes<{ singleEntity: { type: BooleanConstructor; required: false; default: boolean; }; entityType: { type: PropType<EntityType>; required: false; default: EntityType; }; entitiesFilters: { type: PropType<string | null>; required: false; default: null; }; entitiesIds: { type: PropType<string[]>; required: false; default: () => never[]; }; filters: { type: PropType<GroupFilters | LocationFilters | ModelFilters | DeviceOrganisationFilters>; required: false; default: null; }; }>> & Readonly<{ onUpdate?: ((...args: any[]) => any) | undefined; \"onUpdate:entityType\"?: ((...args: any[]) => any) | undefined; \"onUpdate:entitiesIds\"?: ((...args: any[]) => any) | undefined; }> & {}>",
+            "declarations": []
+          },
+          {
             "name": "EntityType",
             "type": "typeof EntityType",
             "description": "",
@@ -973,6 +981,23 @@
             "disable": true
           }
         },
+        "props": {
+          "name": "props",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "LooseRequired<Readonly<ExtractPropTypes<{ singleEntity: { type: BooleanConstructor; required: false; default: boolean; }; entityType: { type: PropType<EntityType>; required: false; default: EntityType; }; entitiesFilters: { type: PropType<string | null>; required: false; default: null; }; entitiesIds: { type: PropType<string[]>; required: false; default: () => never[]; }; filters: { type: PropType<GroupFilters | LocationFilters | ModelFilters | DeviceOrganisationFilters>; required: false; default: null; }; }>> & Readonly<{ onUpdate?: ((...args: any[]) => any) | undefined; \"onUpdate:entityType\"?: ((...args: any[]) => any) | undefined; \"onUpdate:entitiesIds\"?: ((...args: any[]) => any) | undefined; }> & {}>"
+          },
+          "table": {
+            "type": {
+              "summary": "LooseRequired<Readonly<ExtractPropTypes<{ singleEntity: { type: BooleanConstructor; required: false; default: boolean; }; entityType: { type: PropType<EntityType>; required: false; default: EntityType; }; entitiesFilters: { type: PropType<string | null>; required: false; default: null; }; entitiesIds: { type: PropType<string[]>; required: false; default: () => never[]; }; filters: { type: PropType<GroupFilters | LocationFilters | ModelFilters | DeviceOrganisationFilters>; required: false; default: null; }; }>> & Readonly<{ onUpdate?: ((...args: any[]) => any); \"onUpdate:entityType\"?: ((...args: any[]) => any) | undefined; \"onUpdate:entitiesIds\"?: ((...args: any[]) => any) | undefined; }> & {}>"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
         "EntityType": {
           "name": "EntityType",
           "description": "",
@@ -1042,7 +1067,7 @@
           }
         }
       },
-      "apiDescription": "## Models\n\nTwo-way bindings. Bind each one with the `v-model` syntax shown next to it — do not pass the prop and listen to its `update:` event separately.\n\n```\nexport type FSSelectEntitiesFieldModels = {\n  /** @default EntityType.Device */\n  entityType?: EntityType; // v-model:entityType=\"...\"\n  /** @default [] */\n  entitiesIds?: string[]; // v-model:entitiesIds=\"...\"\n}\n```\n\n## Props\n\n```\nexport type FSSelectEntitiesFieldProps = {\n  /** @default null */\n  filters?: GroupFilters | LocationFilters | ModelFilters | DeviceOrganisationFilters;\n  /** @default false */\n  singleEntity?: boolean;\n  /** @default null */\n  entitiesFilters?: string | null;\n}\n```\n\n## Events\n\n```\nexport type FSSelectEntitiesFieldEvents = {\n  \"update:entitiesIds\": any[];\n  update: any[];\n  \"update:entityType\": any[];\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSSelectEntitiesFieldExposed = {\n  EntityType: typeof EntityType;\n  ColorEnum: typeof ColorEnum;\n  dialog: boolean;\n  onChangeEntityType: (value: EntityType) => void;\n}\n```",
+      "apiDescription": "## Models\n\nTwo-way bindings. Bind each one with the `v-model` syntax shown next to it — do not pass the prop and listen to its `update:` event separately.\n\n```\nexport type FSSelectEntitiesFieldModels = {\n  /** @default EntityType.Device */\n  entityType?: EntityType; // v-model:entityType=\"...\"\n  /** @default [] */\n  entitiesIds?: string[]; // v-model:entitiesIds=\"...\"\n}\n```\n\n## Props\n\n```\nexport type FSSelectEntitiesFieldProps = {\n  /** @default null */\n  filters?: GroupFilters | LocationFilters | ModelFilters | DeviceOrganisationFilters;\n  /** @default false */\n  singleEntity?: boolean;\n  /** @default null */\n  entitiesFilters?: string | null;\n}\n```\n\n## Events\n\n```\nexport type FSSelectEntitiesFieldEvents = {\n  \"update:entitiesIds\": any[];\n  update: any[];\n  \"update:entityType\": any[];\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSSelectEntitiesFieldExposed = {\n  props: LooseRequired<Readonly<ExtractPropTypes<{ singleEntity: { type: BooleanConstructor; required: false; default: boolean; }; entityType: { type: PropType<EntityType>; required: false; default: EntityType; }; entitiesFilters: { type: PropType<string | null>; required: false; default: null; }; entitiesIds: { type: PropType<string[]>; required: false; default: () => never[]; }; filters: { type: PropType<GroupFilters | LocationFilters | ModelFilters | DeviceOrganisationFilters>; required: false; default: null; }; }>> & Readonly<{ onUpdate?: ((...args: any[]) => any) | undefined; \"onUpdate:entityType\"?: ((...args: any[]) => any) | undefined; \"onUpdate:entitiesIds\"?: ((...args: any[]) => any) | undefined; }> & {}>;\n  EntityType: typeof EntityType;\n  ColorEnum: typeof ColorEnum;\n  dialog: boolean;\n  onChangeEntityType: (value: EntityType) => void;\n}\n```",
       "renderer": "vue3"
     }
   }

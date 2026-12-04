@@ -369,6 +369,14 @@
         "slots": [],
         "exposed": [
           {
+            "name": "props",
+            "type": "LooseRequired<Readonly<ExtractPropTypes<{ groupingFilters: { type: PropType<GroupingFilters>; required: false; default: null; }; modelValue: { type: PropType<string | string[] | null>; required: false; default: null; }; multiple: { type: BooleanConstructor; required: false; default: boolean; }; toggleSetDisabled: { type: BooleanConstructor; required: false; default: boolean; }; label: { type: PropType<string | null>; required: false; default: null; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>",
+            "description": "",
+            "tags": [],
+            "schema": "LooseRequired<Readonly<ExtractPropTypes<{ groupingFilters: { type: PropType<GroupingFilters>; required: false; default: null; }; modelValue: { type: PropType<string | string[] | null>; required: false; default: null; }; multiple: { type: BooleanConstructor; required: false; default: boolean; }; toggleSetDisabled: { type: BooleanConstructor; required: false; default: boolean; }; label: { type: PropType<string | null>; required: false; default: null; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>",
+            "declarations": []
+          },
+          {
             "name": "placeholder",
             "type": "string | null",
             "description": "",
@@ -570,6 +578,23 @@
             "disable": true
           }
         },
+        "props": {
+          "name": "props",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "LooseRequired<Readonly<ExtractPropTypes<{ groupingFilters: { type: PropType<GroupingFilters>; required: false; default: null; }; modelValue: { type: PropType<string | string[] | null>; required: false; default: null; }; multiple: { type: BooleanConstructor; required: false; default: boolean; }; toggleSetDisabled: { type: BooleanConstructor; required: false; default: boolean; }; label: { type: PropType<string | null>; required: false; default: null; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>"
+          },
+          "table": {
+            "type": {
+              "summary": "LooseRequired<Readonly<ExtractPropTypes<{ groupingFilters: { type: PropType<GroupingFilters>; required: false; default: null; }; modelValue: { type: PropType<string | string[] | null>; required: false; default: null; }; multiple: { type: BooleanConstructor; required: false; default: boolean; }; toggleSetDisabled: { type: BooleanConstructor; required: false; default: boolean; }; label: { type: PropType<string | null>; required: false; default: null; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any); }> & {}>"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
         "placeholder": {
           "name": "placeholder",
           "description": "",
@@ -656,7 +681,7 @@
           }
         }
       },
-      "apiDescription": "## Models\n\nTwo-way bindings. Bind each one with the `v-model` syntax shown next to it — do not pass the prop and listen to its `update:` event separately.\n\n```\nexport type FSAutocompleteGroupingModels = {\n  /** @default null */\n  modelValue?: string | string[] | null; // v-model=\"...\"\n}\n```\n\n## Props\n\n```\nexport type FSAutocompleteGroupingProps = {\n  /** @default null */\n  label?: string | null;\n  /** @default false */\n  multiple?: boolean;\n  /** @default false */\n  toggleSetDisabled?: boolean;\n  /** @default null */\n  groupingFilters?: GroupingFilters;\n}\n```\n\n## Events\n\n```\nexport type FSAutocompleteGroupingEvents = {\n  \"update:modelValue\": any[];\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSAutocompleteGroupingExposed = {\n  placeholder: string | null;\n  groupings: GroupingInfos[];\n  toggleSet: boolean;\n  loading: boolean;\n  onUpdate: (value: string | string[] | null) => void;\n}\n```",
+      "apiDescription": "## Models\n\nTwo-way bindings. Bind each one with the `v-model` syntax shown next to it — do not pass the prop and listen to its `update:` event separately.\n\n```\nexport type FSAutocompleteGroupingModels = {\n  /** @default null */\n  modelValue?: string | string[] | null; // v-model=\"...\"\n}\n```\n\n## Props\n\n```\nexport type FSAutocompleteGroupingProps = {\n  /** @default null */\n  label?: string | null;\n  /** @default false */\n  multiple?: boolean;\n  /** @default false */\n  toggleSetDisabled?: boolean;\n  /** @default null */\n  groupingFilters?: GroupingFilters;\n}\n```\n\n## Events\n\n```\nexport type FSAutocompleteGroupingEvents = {\n  \"update:modelValue\": any[];\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSAutocompleteGroupingExposed = {\n  props: LooseRequired<Readonly<ExtractPropTypes<{ groupingFilters: { type: PropType<GroupingFilters>; required: false; default: null; }; modelValue: { type: PropType<string | string[] | null>; required: false; default: null; }; multiple: { type: BooleanConstructor; required: false; default: boolean; }; toggleSetDisabled: { type: BooleanConstructor; required: false; default: boolean; }; label: { type: PropType<string | null>; required: false; default: null; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>;\n  placeholder: string | null;\n  groupings: GroupingInfos[];\n  toggleSet: boolean;\n  loading: boolean;\n  onUpdate: (value: string | string[] | null) => void;\n}\n```",
       "renderer": "vue3"
     }
   }

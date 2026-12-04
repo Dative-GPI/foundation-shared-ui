@@ -394,7 +394,16 @@
           }
         ],
         "slots": [],
-        "exposed": [],
+        "exposed": [
+          {
+            "name": "props",
+            "type": "LooseRequired<Readonly<ExtractPropTypes<{ settings: { type: PropType<DashboardSettings>; required: true; }; useDatePreset: { type: BooleanConstructor; required: true; }; datePresetCode: { type: StringConstructor; required: false; default: string; }; startDate: { type: StringConstructor; required: false; default: string; }; endDate: { type: StringConstructor; required: false; default: string; }; }>> & Readonly<{ onUpdate?: ((...args: any[]) => any) | undefined; \"onUpdate:startDate\"?: ((...args: any[]) => any) | undefined; \"onUpdate:endDate\"?: ((...args: any[]) => any) | undefined; \"onUpdate:useDatePreset\"?: ((...args: any[]) => any) | undefined; \"onUpdate:datePresetCode\"?: ((...args: any[]) => any) | undefined; }> & {}>",
+            "description": "",
+            "tags": [],
+            "schema": "LooseRequired<Readonly<ExtractPropTypes<{ settings: { type: PropType<DashboardSettings>; required: true; }; useDatePreset: { type: BooleanConstructor; required: true; }; datePresetCode: { type: StringConstructor; required: false; default: string; }; startDate: { type: StringConstructor; required: false; default: string; }; endDate: { type: StringConstructor; required: false; default: string; }; }>> & Readonly<{ onUpdate?: ((...args: any[]) => any) | undefined; \"onUpdate:startDate\"?: ((...args: any[]) => any) | undefined; \"onUpdate:endDate\"?: ((...args: any[]) => any) | undefined; \"onUpdate:useDatePreset\"?: ((...args: any[]) => any) | undefined; \"onUpdate:datePresetCode\"?: ((...args: any[]) => any) | undefined; }> & {}>",
+            "declarations": []
+          }
+        ],
         "sourceFiles": "../../src/core/foundation-core-components/components/widgetConfigurations/FSDateSelectPresetConfiguration.vue"
       },
       "argTypes": {
@@ -563,9 +572,26 @@
           "control": {
             "disable": true
           }
+        },
+        "props": {
+          "name": "props",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "LooseRequired<Readonly<ExtractPropTypes<{ settings: { type: PropType<DashboardSettings>; required: true; }; useDatePreset: { type: BooleanConstructor; required: true; }; datePresetCode: { type: StringConstructor; required: false; default: string; }; startDate: { type: StringConstructor; required: false; default: string; }; endDate: { type: StringConstructor; required: false; default: string; }; }>> & Readonly<{ onUpdate?: ((...args: any[]) => any) | undefined; \"onUpdate:startDate\"?: ((...args: any[]) => any) | undefined; \"onUpdate:endDate\"?: ((...args: any[]) => any) | undefined; \"onUpdate:useDatePreset\"?: ((...args: any[]) => any) | undefined; \"onUpdate:datePresetCode\"?: ((...args: any[]) => any) | undefined; }> & {}>"
+          },
+          "table": {
+            "type": {
+              "summary": "LooseRequired<Readonly<ExtractPropTypes<{ settings: { type: PropType<DashboardSettings>; required: true; }; useDatePreset: { type: BooleanConstructor; required: true; }; datePresetCode: { type: StringConstructor; required: false; default: string; }; startDate: { type: StringConstructor; required: false; default: string; }; endDate: { type: StringConstructor; required: false; default: string; }; }>> & Readonly<{ onUpdate?: ((...args: any[]) => any); \"onUpdate:startDate\"?: ((...args: any[]) => any) | undefined; \"onUpdate:endDate\"?: ((...args: any[]) => any) | undefined; \"onUpdate:useDatePreset\"?: ((...args: any[]) => any) | undefined; \"onUpdate:datePresetCode\"?: ((...args: any[]) => any) | undefined; }> & {}>"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
         }
       },
-      "apiDescription": "## Models\n\nTwo-way bindings. Bind each one with the `v-model` syntax shown next to it — do not pass the prop and listen to its `update:` event separately.\n\n```\nexport type FSDateSelectPresetConfigurationModels = {\n  /** @default \"now - 1d\" */\n  startDate?: string; // v-model:startDate=\"...\"\n  /** @default \"now\" */\n  endDate?: string; // v-model:endDate=\"...\"\n  /** @default \"\" */\n  datePresetCode?: string; // v-model:datePresetCode=\"...\"\n  useDatePreset: boolean; // v-model:useDatePreset=\"...\"\n}\n```\n\n## Props\n\n```\nexport type FSDateSelectPresetConfigurationProps = {\n  settings: DashboardSettings;\n}\n```\n\n## Events\n\n```\nexport type FSDateSelectPresetConfigurationEvents = {\n  \"update:useDatePreset\": any[];\n  update: any[];\n  \"update:datePresetCode\": any[];\n  \"update:startDate\": any[];\n  \"update:endDate\": any[];\n}\n```",
+      "apiDescription": "## Models\n\nTwo-way bindings. Bind each one with the `v-model` syntax shown next to it — do not pass the prop and listen to its `update:` event separately.\n\n```\nexport type FSDateSelectPresetConfigurationModels = {\n  /** @default \"now - 1d\" */\n  startDate?: string; // v-model:startDate=\"...\"\n  /** @default \"now\" */\n  endDate?: string; // v-model:endDate=\"...\"\n  /** @default \"\" */\n  datePresetCode?: string; // v-model:datePresetCode=\"...\"\n  useDatePreset: boolean; // v-model:useDatePreset=\"...\"\n}\n```\n\n## Props\n\n```\nexport type FSDateSelectPresetConfigurationProps = {\n  settings: DashboardSettings;\n}\n```\n\n## Events\n\n```\nexport type FSDateSelectPresetConfigurationEvents = {\n  \"update:useDatePreset\": any[];\n  update: any[];\n  \"update:datePresetCode\": any[];\n  \"update:startDate\": any[];\n  \"update:endDate\": any[];\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSDateSelectPresetConfigurationExposed = {\n  props: LooseRequired<Readonly<ExtractPropTypes<{ settings: { type: PropType<DashboardSettings>; required: true; }; useDatePreset: { type: BooleanConstructor; required: true; }; datePresetCode: { type: StringConstructor; required: false; default: string; }; startDate: { type: StringConstructor; required: false; default: string; }; endDate: { type: StringConstructor; required: false; default: string; }; }>> & Readonly<{ onUpdate?: ((...args: any[]) => any) | undefined; \"onUpdate:startDate\"?: ((...args: any[]) => any) | undefined; \"onUpdate:endDate\"?: ((...args: any[]) => any) | undefined; \"onUpdate:useDatePreset\"?: ((...args: any[]) => any) | undefined; \"onUpdate:datePresetCode\"?: ((...args: any[]) => any) | undefined; }> & {}>;\n}\n```",
       "renderer": "vue3"
     }
   }

@@ -324,6 +324,14 @@
         ],
         "exposed": [
           {
+            "name": "props",
+            "type": "LooseRequired<Readonly<ExtractPropTypes<{ tab: { type: PropType<any>; required: false; default: number; }; color: { type: PropType<string>; required: false; default: ColorEnum; }; recordNavigation: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ \"onUpdate:tab\"?: ((...args: any[]) => any) | undefined; }> & {}>",
+            "description": "",
+            "tags": [],
+            "schema": "LooseRequired<Readonly<ExtractPropTypes<{ tab: { type: PropType<any>; required: false; default: number; }; color: { type: PropType<string>; required: false; default: ColorEnum; }; recordNavigation: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ \"onUpdate:tab\"?: ((...args: any[]) => any) | undefined; }> & {}>",
+            "declarations": []
+          },
+          {
             "name": "onUpdateTab",
             "type": "(tab: unknown) => void",
             "description": "",
@@ -421,6 +429,23 @@
             "category": "slots"
           }
         },
+        "props": {
+          "name": "props",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "LooseRequired<Readonly<ExtractPropTypes<{ tab: { type: PropType<any>; required: false; default: number; }; color: { type: PropType<string>; required: false; default: ColorEnum; }; recordNavigation: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ \"onUpdate:tab\"?: ((...args: any[]) => any) | undefined; }> & {}>"
+          },
+          "table": {
+            "type": {
+              "summary": "LooseRequired<Readonly<ExtractPropTypes<{ tab: { type: PropType<any>; required: false; default: number; }; color: { type: PropType<string>; required: false; default: ColorEnum; }; recordNavigation: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ \"onUpdate:tab\"?: ((...args: any[]) => any); }> & {}>"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
         "onUpdateTab": {
           "name": "onUpdateTab",
           "description": "",
@@ -439,7 +464,7 @@
           }
         }
       },
-      "apiDescription": "## Models\n\nTwo-way bindings. Bind each one with the `v-model` syntax shown next to it — do not pass the prop and listen to its `update:` event separately.\n\n```\nexport type FSTabsModels = {\n  /** @default 0 */\n  tab?: any; // v-model:tab=\"...\"\n}\n```\n\n## Props\n\n```\nexport type FSTabsProps = {\n  /** @default ColorEnum.Primary */\n  color?: string;\n  /** @default false */\n  recordNavigation?: boolean;\n}\n```\n\n## Events\n\n```\nexport type FSTabsEvents = {\n  \"update:tab\": any[];\n}\n```\n\n## Slots\n\nEach slot is typed with the props it passes to its content.\n\n```\nexport type FSTabsSlots = {\n  default: {};\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSTabsExposed = {\n  onUpdateTab: (tab: unknown) => void;\n}\n```",
+      "apiDescription": "## Models\n\nTwo-way bindings. Bind each one with the `v-model` syntax shown next to it — do not pass the prop and listen to its `update:` event separately.\n\n```\nexport type FSTabsModels = {\n  /** @default 0 */\n  tab?: any; // v-model:tab=\"...\"\n}\n```\n\n## Props\n\n```\nexport type FSTabsProps = {\n  /** @default ColorEnum.Primary */\n  color?: string;\n  /** @default false */\n  recordNavigation?: boolean;\n}\n```\n\n## Events\n\n```\nexport type FSTabsEvents = {\n  \"update:tab\": any[];\n}\n```\n\n## Slots\n\nEach slot is typed with the props it passes to its content.\n\n```\nexport type FSTabsSlots = {\n  default: {};\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSTabsExposed = {\n  props: LooseRequired<Readonly<ExtractPropTypes<{ tab: { type: PropType<any>; required: false; default: number; }; color: { type: PropType<string>; required: false; default: ColorEnum; }; recordNavigation: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ \"onUpdate:tab\"?: ((...args: any[]) => any) | undefined; }> & {}>;\n  onUpdateTab: (tab: unknown) => void;\n}\n```",
       "renderer": "vue3"
     }
   }

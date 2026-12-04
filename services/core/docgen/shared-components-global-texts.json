@@ -385,6 +385,14 @@
         ],
         "exposed": [
           {
+            "name": "props",
+            "type": "LooseRequired<Readonly<ExtractPropTypes<{ label: { type: PropType<string | null>; required: false; default: null; }; font: { type: PropType<\"text-h1\" | \"text-h2\" | \"text-h3\" | \"text-body\" | \"text-button\" | \"text-overline\" | \"text-formula\">; required: false; default: string; }; lineClamp: { type: NumberConstructor; required: false; default: number; }; ellipsis: { type: BooleanConstructor; required: false; default: boolean; }; align: { type: PropType<\"left\" | \"center\" | \"right\">; required: false; default: string; }; wordBreak: { type: PropType<\"normal\" | \"break-all\" | \"keep-all\" | \"break-word\">; required: false; default: string; }; }>> & Readonly<{}> & {}>",
+            "description": "",
+            "tags": [],
+            "schema": "LooseRequired<Readonly<ExtractPropTypes<{ label: { type: PropType<string | null>; required: false; default: null; }; font: { type: PropType<\"text-h1\" | \"text-h2\" | \"text-h3\" | \"text-body\" | \"text-button\" | \"text-overline\" | \"text-formula\">; required: false; default: string; }; lineClamp: { type: NumberConstructor; required: false; default: number; }; ellipsis: { type: BooleanConstructor; required: false; default: boolean; }; align: { type: PropType<\"left\" | \"center\" | \"right\">; required: false; default: string; }; wordBreak: { type: PropType<\"normal\" | \"break-all\" | \"keep-all\" | \"break-word\">; required: false; default: string; }; }>> & Readonly<{}> & {}>",
+            "declarations": []
+          },
+          {
             "name": "classes",
             "type": "string[]",
             "description": "",
@@ -546,6 +554,23 @@
             "category": "slots"
           }
         },
+        "props": {
+          "name": "props",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "LooseRequired<Readonly<ExtractPropTypes<{ label: { type: PropType<string | null>; required: false; default: null; }; font: { type: PropType<\"text-h1\" | \"text-h2\" | \"text-h3\" | \"text-body\" | \"text-button\" | \"text-overline\" | \"text-formula\">; required: false; default: string; }; lineClamp: { type: NumberConstructor; required: false; default: number; }; ellipsis: { type: BooleanConstructor; required: false; default: boolean; }; align: { type: PropType<\"left\" | \"center\" | \"right\">; required: false; default: string; }; wordBreak: { type: PropType<\"normal\" | \"break-all\" | \"keep-all\" | \"break-word\">; required: false; default: string; }; }>> & Readonly<{}> & {}>"
+          },
+          "table": {
+            "type": {
+              "summary": "LooseRequired<Readonly<ExtractPropTypes<{ label: { type: PropType<string | null>; required: false; default: null; }; font: { type: PropType<\"text-h1\" | \"text-h2\" | \"text-h3\" | \"text-body\" | \"text-button\" | \"text-overline\" | \"text-formula\">; required: false; default: string; }; lineClamp: { type: NumberConstructor; required: false; default: number; }; ellipsis: { type: BooleanConstructor; required: false; default: boolean; }; align: { type: PropType<\"left\" | \"center\" | \"right\">; required: false; default: string; }; wordBreak: { type: PropType<\"normal\" | \"break-all\" | \"keep-all\" | \"break-word\">; required: false; default: string; }; }>> & Readonly<{}> & {}>"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
         "classes": {
           "name": "classes",
           "description": "",
@@ -564,7 +589,7 @@
           }
         }
       },
-      "apiDescription": "## Props\n\n```\nexport type FSSpanProps = {\n  /** @default null */\n  label?: string | null;\n  /** @default \"text-body\" */\n  font?: \"text-h1\" | \"text-h2\" | \"text-h3\" | \"text-body\" | \"text-button\" | \"text-overline\" | \"text-formula\";\n  /** @default 1 */\n  lineClamp?: number;\n  /** @default true */\n  ellipsis?: boolean;\n  /** @default \"left\" */\n  align?: \"left\" | \"center\" | \"right\";\n  /** @default \"normal\" */\n  wordBreak?: \"normal\" | \"break-all\" | \"keep-all\" | \"break-word\";\n}\n```\n\n## Slots\n\nEach slot is typed with the props it passes to its content.\n\n```\nexport type FSSpanSlots = {\n  default: {};\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSSpanExposed = {\n  classes: string[];\n}\n```",
+      "apiDescription": "## Props\n\n```\nexport type FSSpanProps = {\n  /** @default null */\n  label?: string | null;\n  /** @default \"text-body\" */\n  font?: \"text-h1\" | \"text-h2\" | \"text-h3\" | \"text-body\" | \"text-button\" | \"text-overline\" | \"text-formula\";\n  /** @default 1 */\n  lineClamp?: number;\n  /** @default true */\n  ellipsis?: boolean;\n  /** @default \"left\" */\n  align?: \"left\" | \"center\" | \"right\";\n  /** @default \"normal\" */\n  wordBreak?: \"normal\" | \"break-all\" | \"keep-all\" | \"break-word\";\n}\n```\n\n## Slots\n\nEach slot is typed with the props it passes to its content.\n\n```\nexport type FSSpanSlots = {\n  default: {};\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSSpanExposed = {\n  props: LooseRequired<Readonly<ExtractPropTypes<{ label: { type: PropType<string | null>; required: false; default: null; }; font: { type: PropType<\"text-h1\" | \"text-h2\" | \"text-h3\" | \"text-body\" | \"text-button\" | \"text-overline\" | \"text-formula\">; required: false; default: string; }; lineClamp: { type: NumberConstructor; required: false; default: number; }; ellipsis: { type: BooleanConstructor; required: false; default: boolean; }; align: { type: PropType<\"left\" | \"center\" | \"right\">; required: false; default: string; }; wordBreak: { type: PropType<\"normal\" | \"break-all\" | \"keep-all\" | \"break-word\">; required: false; default: string; }; }>> & Readonly<{}> & {}>;\n  classes: string[];\n}\n```",
       "renderer": "vue3"
     }
   }

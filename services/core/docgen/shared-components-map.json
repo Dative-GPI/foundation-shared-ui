@@ -36,7 +36,7 @@
           {
             "name": "height",
             "global": false,
-            "default": "'400px'",
+            "default": "\"400px\"",
             "description": "",
             "tags": [],
             "required": false,
@@ -56,7 +56,7 @@
           {
             "name": "width",
             "global": false,
-            "default": "'100%'",
+            "default": "\"100%\"",
             "description": "",
             "tags": [],
             "required": false,
@@ -615,6 +615,14 @@
         ],
         "exposed": [
           {
+            "name": "props",
+            "type": "LooseRequired<Readonly<ExtractPropTypes<{ height: { type: PropType<string | number | null>; required: false; default: string; }; width: { type: PropType<string | number | string[] | number[] | null>; required: false; default: string; }; disabled: { type: BooleanConstructor; required: false; default: boolean; }; grayscale: { type: BooleanConstructor; required: false; default: boolean; }; overlayMode: { type: PropType<MapOverlayPositions>; required: false; default: MapOverlayPositions; }; showMyLocation: { type: BooleanConstructor; required: false; default: boolean; }; showZoomButtons: { type: BooleanConstructor; required: false; default: boolean; }; enableScrollWheelZoom: { type: BooleanConstructor; required: false; default: boolean; }; center: { type: PropType<number[] | null>; required: false; default: null; }; bounds: { type: PropType<L.LatLngBounds | null>; required: false; default: null; }; currentLayer: { type: PropType<MapLayers>; required: false; default: MapLayers; }; allowedLayers: { type: PropType<MapLayers[]>; required: false; default: () => MapLayers[]; }; zoom: { type: NumberConstructor; required: false; default: number; }; }>> & Readonly<{ \"onUpdate:overlayMode\"?: ((...args: any[]) => any) | undefined; \"onUpdate:currentLayer\"?: ((...args: any[]) => any) | undefined; \"onClick:latlng\"?: ((...args: any[]) => any) | undefined; \"onUpdate:zoom\"?: ((...args: any[]) => any) | undefined; \"onUpdate:center\"?: ((...args: any[]) => any) | undefined; }> & {}>",
+            "description": "",
+            "tags": [],
+            "schema": "LooseRequired<Readonly<ExtractPropTypes<{ height: { type: PropType<string | number | null>; required: false; default: string; }; width: { type: PropType<string | number | string[] | number[] | null>; required: false; default: string; }; disabled: { type: BooleanConstructor; required: false; default: boolean; }; grayscale: { type: BooleanConstructor; required: false; default: boolean; }; overlayMode: { type: PropType<MapOverlayPositions>; required: false; default: MapOverlayPositions; }; showMyLocation: { type: BooleanConstructor; required: false; default: boolean; }; showZoomButtons: { type: BooleanConstructor; required: false; default: boolean; }; enableScrollWheelZoom: { type: BooleanConstructor; required: false; default: boolean; }; center: { type: PropType<number[] | null>; required: false; default: null; }; bounds: { type: PropType<L.LatLngBounds | null>; required: false; default: null; }; currentLayer: { type: PropType<MapLayers>; required: false; default: MapLayers; }; allowedLayers: { type: PropType<MapLayers[]>; required: false; default: () => MapLayers[]; }; zoom: { type: NumberConstructor; required: false; default: number; }; }>> & Readonly<{ \"onUpdate:overlayMode\"?: ((...args: any[]) => any) | undefined; \"onUpdate:currentLayer\"?: ((...args: any[]) => any) | undefined; \"onClick:latlng\"?: ((...args: any[]) => any) | undefined; \"onUpdate:zoom\"?: ((...args: any[]) => any) | undefined; \"onUpdate:center\"?: ((...args: any[]) => any) | undefined; }> & {}>",
+            "declarations": []
+          },
+          {
             "name": "ColorEnum",
             "type": "typeof ColorEnum",
             "description": "",
@@ -796,7 +804,7 @@
               "summary": "string | number | null"
             },
             "defaultValue": {
-              "summary": "'400px'"
+              "summary": "\"400px\""
             },
             "category": "props"
           }
@@ -838,7 +846,7 @@
               "summary": "string | number | string[] | number[] | null"
             },
             "defaultValue": {
-              "summary": "'100%'"
+              "summary": "\"100%\""
             },
             "category": "props"
           }
@@ -1164,6 +1172,23 @@
             "category": "slots"
           }
         },
+        "props": {
+          "name": "props",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "LooseRequired<Readonly<ExtractPropTypes<{ height: { type: PropType<string | number | null>; required: false; default: string; }; width: { type: PropType<string | number | string[] | number[] | null>; required: false; default: string; }; disabled: { type: BooleanConstructor; required: false; default: boolean; }; grayscale: { type: BooleanConstructor; required: false; default: boolean; }; overlayMode: { type: PropType<MapOverlayPositions>; required: false; default: MapOverlayPositions; }; showMyLocation: { type: BooleanConstructor; required: false; default: boolean; }; showZoomButtons: { type: BooleanConstructor; required: false; default: boolean; }; enableScrollWheelZoom: { type: BooleanConstructor; required: false; default: boolean; }; center: { type: PropType<number[] | null>; required: false; default: null; }; bounds: { type: PropType<L.LatLngBounds | null>; required: false; default: null; }; currentLayer: { type: PropType<MapLayers>; required: false; default: MapLayers; }; allowedLayers: { type: PropType<MapLayers[]>; required: false; default: () => MapLayers[]; }; zoom: { type: NumberConstructor; required: false; default: number; }; }>> & Readonly<{ \"onUpdate:overlayMode\"?: ((...args: any[]) => any) | undefined; \"onUpdate:currentLayer\"?: ((...args: any[]) => any) | undefined; \"onClick:latlng\"?: ((...args: any[]) => any) | undefined; \"onUpdate:zoom\"?: ((...args: any[]) => any) | undefined; \"onUpdate:center\"?: ((...args: any[]) => any) | undefined; }> & {}>"
+          },
+          "table": {
+            "type": {
+              "summary": "LooseRequired<Readonly<ExtractPropTypes<{ height: { type: PropType<string | number | null>; required: false; default: string; }; width: { type: PropType<string | number | string[] | number[] | null>; required: false; default: string; }; disabled: { type: BooleanConstructor; required: false; default: boolean; }; grayscale: { type: BooleanConstructor; required: false; default: boolean; }; overlayMode: { type: PropType<MapOverlayPositions>; required: false; default: MapOverlayPositions; }; showMyLocation: { type: BooleanConstructor; required: false; default: boolean; }; showZoomButtons: { type: BooleanConstructor; required: false; default: boolean; }; enableScrollWheelZoom: { type: BooleanConstructor; required: false; default: boolean; }; center: { type: PropType<number[] | null>; required: false; default: null; }; bounds: { type: PropType<L.LatLngBounds | null>; required: false; default: null; }; currentLayer: { type: PropType<MapLayers>; required: false; default: MapLayers; }; allowedLayers: { type: PropType<MapLayers[]>; required: false; default: () => MapLayers[]; }; zoom: { type: NumberConstructor; required: false; default: number; }; }>> & Readonly<{ \"onUpdate:overlayMode\"?: ((...args: any[]) => any); \"onUpdate:currentLayer\"?: ((...args: any[]) => any) | undefined; \"onClick:latlng\"?: ((...args: any[]) => any) | undefined; \"onUpdate:zoom\"?: ((...args: any[]) => any) | undefined; \"onUpdate:center\"?: ((...args: any[]) => any) | undefined; }> & {}>"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
         "ColorEnum": {
           "name": "ColorEnum",
           "description": "",
@@ -1318,7 +1343,7 @@
           }
         }
       },
-      "apiDescription": "## Models\n\nTwo-way bindings. Bind each one with the `v-model` syntax shown next to it — do not pass the prop and listen to its `update:` event separately.\n\n```\nexport type FSMapModels = {\n  /** @default null */\n  center?: number[] | null; // v-model:center=\"...\"\n  /** @default MapOverlayPositions.Collapse */\n  overlayMode?: MapOverlayPositions; // v-model:overlayMode=\"...\"\n  /** @default MapLayers.Map */\n  currentLayer?: MapLayers; // v-model:currentLayer=\"...\"\n  /** @default 16 */\n  zoom?: number; // v-model:zoom=\"...\"\n}\n```\n\n## Props\n\n```\nexport type FSMapProps = {\n  /** @default '400px' */\n  height?: string | number | null;\n  /** @default '100%' */\n  width?: string | number | string[] | number[] | null;\n  /** @default false */\n  disabled?: boolean;\n  /** @default false */\n  grayscale?: boolean;\n  /** @default true */\n  showMyLocation?: boolean;\n  /** @default true */\n  showZoomButtons?: boolean;\n  /** @default false */\n  enableScrollWheelZoom?: boolean;\n  /** @default null */\n  bounds?: L.LatLngBounds | null;\n  /** @default [MapLayers.Map, MapLayers.Imagery] */\n  allowedLayers?: MapLayers[];\n}\n```\n\n## Events\n\n```\nexport type FSMapEvents = {\n  \"update:currentLayer\": any[];\n  \"update:overlayMode\": any[];\n  \"click:latlng\": any[];\n  \"update:zoom\": any[];\n  \"update:center\": any[];\n}\n```\n\n## Slots\n\nEach slot is typed with the props it passes to its content.\n\n```\nexport type FSMapSlots = {\n  default: {};\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSMapExposed = {\n  ColorEnum: typeof ColorEnum;\n  leafletContainer: HTMLElement | undefined;\n  overlayHeight: number | undefined;\n  overlayWidth: number | undefined;\n  map: L.Map | null;\n  actualLayer: any;\n  layers: any[];\n  gpsPosition: L.LatLng | null;\n  overlaySlots: Record<string, unknown>;\n}\n```",
+      "apiDescription": "## Models\n\nTwo-way bindings. Bind each one with the `v-model` syntax shown next to it — do not pass the prop and listen to its `update:` event separately.\n\n```\nexport type FSMapModels = {\n  /** @default null */\n  center?: number[] | null; // v-model:center=\"...\"\n  /** @default MapOverlayPositions.Collapse */\n  overlayMode?: MapOverlayPositions; // v-model:overlayMode=\"...\"\n  /** @default MapLayers.Map */\n  currentLayer?: MapLayers; // v-model:currentLayer=\"...\"\n  /** @default 16 */\n  zoom?: number; // v-model:zoom=\"...\"\n}\n```\n\n## Props\n\n```\nexport type FSMapProps = {\n  /** @default \"400px\" */\n  height?: string | number | null;\n  /** @default \"100%\" */\n  width?: string | number | string[] | number[] | null;\n  /** @default false */\n  disabled?: boolean;\n  /** @default false */\n  grayscale?: boolean;\n  /** @default true */\n  showMyLocation?: boolean;\n  /** @default true */\n  showZoomButtons?: boolean;\n  /** @default false */\n  enableScrollWheelZoom?: boolean;\n  /** @default null */\n  bounds?: L.LatLngBounds | null;\n  /** @default [MapLayers.Map, MapLayers.Imagery] */\n  allowedLayers?: MapLayers[];\n}\n```\n\n## Events\n\n```\nexport type FSMapEvents = {\n  \"update:currentLayer\": any[];\n  \"update:overlayMode\": any[];\n  \"click:latlng\": any[];\n  \"update:zoom\": any[];\n  \"update:center\": any[];\n}\n```\n\n## Slots\n\nEach slot is typed with the props it passes to its content.\n\n```\nexport type FSMapSlots = {\n  default: {};\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSMapExposed = {\n  props: LooseRequired<Readonly<ExtractPropTypes<{ height: { type: PropType<string | number | null>; required: false; default: string; }; width: { type: PropType<string | number | string[] | number[] | null>; required: false; default: string; }; disabled: { type: BooleanConstructor; required: false; default: boolean; }; grayscale: { type: BooleanConstructor; required: false; default: boolean; }; overlayMode: { type: PropType<MapOverlayPositions>; required: false; default: MapOverlayPositions; }; showMyLocation: { type: BooleanConstructor; required: false; default: boolean; }; showZoomButtons: { type: BooleanConstructor; required: false; default: boolean; }; enableScrollWheelZoom: { type: BooleanConstructor; required: false; default: boolean; }; center: { type: PropType<number[] | null>; required: false; default: null; }; bounds: { type: PropType<L.LatLngBounds | null>; required: false; default: null; }; currentLayer: { type: PropType<MapLayers>; required: false; default: MapLayers; }; allowedLayers: { type: PropType<MapLayers[]>; required: false; default: () => MapLayers[]; }; zoom: { type: NumberConstructor; required: false; default: number; }; }>> & Readonly<{ \"onUpdate:overlayMode\"?: ((...args: any[]) => any) | undefined; \"onUpdate:currentLayer\"?: ((...args: any[]) => any) | undefined; \"onClick:latlng\"?: ((...args: any[]) => any) | undefined; \"onUpdate:zoom\"?: ((...args: any[]) => any) | undefined; \"onUpdate:center\"?: ((...args: any[]) => any) | undefined; }> & {}>;\n  ColorEnum: typeof ColorEnum;\n  leafletContainer: HTMLElement | undefined;\n  overlayHeight: number | undefined;\n  overlayWidth: number | undefined;\n  map: L.Map | null;\n  actualLayer: any;\n  layers: any[];\n  gpsPosition: L.LatLng | null;\n  overlaySlots: Record<string, unknown>;\n}\n```",
       "renderer": "vue3"
     }
   }

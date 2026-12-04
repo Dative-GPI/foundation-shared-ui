@@ -651,7 +651,16 @@
           }
         ],
         "slots": [],
-        "exposed": [],
+        "exposed": [
+          {
+            "name": "props",
+            "type": "LooseRequired<Readonly<ExtractPropTypes<{ settings: { type: PropType<DashboardSettings>; required: true; }; useEntityPreset: { type: BooleanConstructor; required: true; }; entityPresetCode: { type: StringConstructor; required: false; default: string; }; entityType: { type: PropType<EntityType>; required: false; default: EntityType; }; entitiesIds: { type: PropType<string[]>; required: false; default: () => never[]; }; singleEntity: { type: BooleanConstructor; required: false; default: boolean; }; allowedEntityTypes: { type: PropType<EntityType[]>; required: false; default: () => EntityType[]; }; }>> & Readonly<{ onUpdate?: ((...args: any[]) => any) | undefined; \"onUpdate:entityType\"?: ((...args: any[]) => any) | undefined; \"onUpdate:entitiesIds\"?: ((...args: any[]) => any) | undefined; \"onUpdate:useEntityPreset\"?: ((...args: any[]) => any) | undefined; \"onUpdate:entityPresetCode\"?: ((...args: any[]) => any) | undefined; }> & {}>",
+            "description": "",
+            "tags": [],
+            "schema": "LooseRequired<Readonly<ExtractPropTypes<{ settings: { type: PropType<DashboardSettings>; required: true; }; useEntityPreset: { type: BooleanConstructor; required: true; }; entityPresetCode: { type: StringConstructor; required: false; default: string; }; entityType: { type: PropType<EntityType>; required: false; default: EntityType; }; entitiesIds: { type: PropType<string[]>; required: false; default: () => never[]; }; singleEntity: { type: BooleanConstructor; required: false; default: boolean; }; allowedEntityTypes: { type: PropType<EntityType[]>; required: false; default: () => EntityType[]; }; }>> & Readonly<{ onUpdate?: ((...args: any[]) => any) | undefined; \"onUpdate:entityType\"?: ((...args: any[]) => any) | undefined; \"onUpdate:entitiesIds\"?: ((...args: any[]) => any) | undefined; \"onUpdate:useEntityPreset\"?: ((...args: any[]) => any) | undefined; \"onUpdate:entityPresetCode\"?: ((...args: any[]) => any) | undefined; }> & {}>",
+            "declarations": []
+          }
+        ],
         "sourceFiles": "../../src/core/foundation-core-components/components/widgetConfigurations/FSEntitySelectPresetConfiguration.vue"
       },
       "argTypes": {
@@ -994,9 +1003,26 @@
           "control": {
             "disable": true
           }
+        },
+        "props": {
+          "name": "props",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "LooseRequired<Readonly<ExtractPropTypes<{ settings: { type: PropType<DashboardSettings>; required: true; }; useEntityPreset: { type: BooleanConstructor; required: true; }; entityPresetCode: { type: StringConstructor; required: false; default: string; }; entityType: { type: PropType<EntityType>; required: false; default: EntityType; }; entitiesIds: { type: PropType<string[]>; required: false; default: () => never[]; }; singleEntity: { type: BooleanConstructor; required: false; default: boolean; }; allowedEntityTypes: { type: PropType<EntityType[]>; required: false; default: () => EntityType[]; }; }>> & Readonly<{ onUpdate?: ((...args: any[]) => any) | undefined; \"onUpdate:entityType\"?: ((...args: any[]) => any) | undefined; \"onUpdate:entitiesIds\"?: ((...args: any[]) => any) | undefined; \"onUpdate:useEntityPreset\"?: ((...args: any[]) => any) | undefined; \"onUpdate:entityPresetCode\"?: ((...args: any[]) => any) | undefined; }> & {}>"
+          },
+          "table": {
+            "type": {
+              "summary": "LooseRequired<Readonly<ExtractPropTypes<{ settings: { type: PropType<DashboardSettings>; required: true; }; useEntityPreset: { type: BooleanConstructor; required: true; }; entityPresetCode: { type: StringConstructor; required: false; default: string; }; entityType: { type: PropType<EntityType>; required: false; default: EntityType; }; entitiesIds: { type: PropType<string[]>; required: false; default: () => never[]; }; singleEntity: { type: BooleanConstructor; required: false; default: boolean; }; allowedEntityTypes: { type: PropType<EntityType[]>; required: false; default: () => EntityType[]; }; }>> & Readonly<{ onUpdate?: ((...args: any[]) => any); \"onUpdate:entityType\"?: ((...args: any[]) => any) | undefined; \"onUpdate:entitiesIds\"?: ((...args: any[]) => any) | undefined; \"onUpdate:useEntityPreset\"?: ((...args: any[]) => any) | undefined; \"onUpdate:entityPresetCode\"?: ((...args: any[]) => any) | undefined; }> & {}>"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
         }
       },
-      "apiDescription": "## Models\n\nTwo-way bindings. Bind each one with the `v-model` syntax shown next to it — do not pass the prop and listen to its `update:` event separately.\n\n```\nexport type FSEntitySelectPresetConfigurationModels = {\n  /** @default EntityType.None */\n  entityType?: EntityType; // v-model:entityType=\"...\"\n  /** @default [] */\n  entitiesIds?: string[]; // v-model:entitiesIds=\"...\"\n  /** @default \"\" */\n  entityPresetCode?: string; // v-model:entityPresetCode=\"...\"\n  useEntityPreset: boolean; // v-model:useEntityPreset=\"...\"\n}\n```\n\n## Props\n\n```\nexport type FSEntitySelectPresetConfigurationProps = {\n  /** @default [EntityType.Model, EntityType.Group, EntityType.Location, EntityType.Device, EntityType.Grouping, EntityType.Subgrouping] */\n  allowedEntityTypes?: EntityType[];\n  /** @default false */\n  singleEntity?: boolean;\n  settings: DashboardSettings;\n}\n```\n\n## Events\n\n```\nexport type FSEntitySelectPresetConfigurationEvents = {\n  \"update:useEntityPreset\": any[];\n  update: any[];\n  \"update:entityPresetCode\": any[];\n  \"update:entityType\": any[];\n  \"update:entitiesIds\": any[];\n}\n```",
+      "apiDescription": "## Models\n\nTwo-way bindings. Bind each one with the `v-model` syntax shown next to it — do not pass the prop and listen to its `update:` event separately.\n\n```\nexport type FSEntitySelectPresetConfigurationModels = {\n  /** @default EntityType.None */\n  entityType?: EntityType; // v-model:entityType=\"...\"\n  /** @default [] */\n  entitiesIds?: string[]; // v-model:entitiesIds=\"...\"\n  /** @default \"\" */\n  entityPresetCode?: string; // v-model:entityPresetCode=\"...\"\n  useEntityPreset: boolean; // v-model:useEntityPreset=\"...\"\n}\n```\n\n## Props\n\n```\nexport type FSEntitySelectPresetConfigurationProps = {\n  /** @default [EntityType.Model, EntityType.Group, EntityType.Location, EntityType.Device, EntityType.Grouping, EntityType.Subgrouping] */\n  allowedEntityTypes?: EntityType[];\n  /** @default false */\n  singleEntity?: boolean;\n  settings: DashboardSettings;\n}\n```\n\n## Events\n\n```\nexport type FSEntitySelectPresetConfigurationEvents = {\n  \"update:useEntityPreset\": any[];\n  update: any[];\n  \"update:entityPresetCode\": any[];\n  \"update:entityType\": any[];\n  \"update:entitiesIds\": any[];\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSEntitySelectPresetConfigurationExposed = {\n  props: LooseRequired<Readonly<ExtractPropTypes<{ settings: { type: PropType<DashboardSettings>; required: true; }; useEntityPreset: { type: BooleanConstructor; required: true; }; entityPresetCode: { type: StringConstructor; required: false; default: string; }; entityType: { type: PropType<EntityType>; required: false; default: EntityType; }; entitiesIds: { type: PropType<string[]>; required: false; default: () => never[]; }; singleEntity: { type: BooleanConstructor; required: false; default: boolean; }; allowedEntityTypes: { type: PropType<EntityType[]>; required: false; default: () => EntityType[]; }; }>> & Readonly<{ onUpdate?: ((...args: any[]) => any) | undefined; \"onUpdate:entityType\"?: ((...args: any[]) => any) | undefined; \"onUpdate:entitiesIds\"?: ((...args: any[]) => any) | undefined; \"onUpdate:useEntityPreset\"?: ((...args: any[]) => any) | undefined; \"onUpdate:entityPresetCode\"?: ((...args: any[]) => any) | undefined; }> & {}>;\n}\n```",
       "renderer": "vue3"
     }
   }

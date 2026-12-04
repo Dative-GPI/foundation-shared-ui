@@ -517,6 +517,14 @@
         ],
         "exposed": [
           {
+            "name": "props",
+            "type": "LooseRequired<Readonly<ExtractPropTypes<{ imageId: { type: PropType<string | null>; required: false; default: null; }; label: { type: PropType<string | null>; required: false; default: null; }; code: { type: PropType<string | null>; required: false; default: null; }; icon: { type: PropType<string | null>; required: false; default: null; }; iconBackgroundVariant: { type: PropType<\"background\" | \"standard\" | \"full\" | \"gradient\">; required: false; }; iconBackgroundColor: { type: PropType<string | string[]>; required: false; }; iconBorder: { type: PropType<boolean>; required: false; default: boolean; }; iconColor: { type: PropType<string>; required: false; }; activeColor: { type: PropType<string>; required: false; default: ColorEnum; }; bottomColor: { type: PropType<string | string[] | null>; required: false; default: ColorEnum; }; width: { type: PropType<string | number | string[] | number[] | null>; required: false; default: () => number[]; }; modelValue: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>",
+            "description": "",
+            "tags": [],
+            "schema": "LooseRequired<Readonly<ExtractPropTypes<{ imageId: { type: PropType<string | null>; required: false; default: null; }; label: { type: PropType<string | null>; required: false; default: null; }; code: { type: PropType<string | null>; required: false; default: null; }; icon: { type: PropType<string | null>; required: false; default: null; }; iconBackgroundVariant: { type: PropType<\"background\" | \"standard\" | \"full\" | \"gradient\">; required: false; }; iconBackgroundColor: { type: PropType<string | string[]>; required: false; }; iconBorder: { type: PropType<boolean>; required: false; default: boolean; }; iconColor: { type: PropType<string>; required: false; }; activeColor: { type: PropType<string>; required: false; default: ColorEnum; }; bottomColor: { type: PropType<string | string[] | null>; required: false; default: ColorEnum; }; width: { type: PropType<string | number | string[] | number[] | null>; required: false; default: () => number[]; }; modelValue: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>",
+            "declarations": []
+          },
+          {
             "name": "ColorEnum",
             "type": "typeof ColorEnum",
             "description": "",
@@ -875,6 +883,23 @@
             "category": "slots"
           }
         },
+        "props": {
+          "name": "props",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "LooseRequired<Readonly<ExtractPropTypes<{ imageId: { type: PropType<string | null>; required: false; default: null; }; label: { type: PropType<string | null>; required: false; default: null; }; code: { type: PropType<string | null>; required: false; default: null; }; icon: { type: PropType<string | null>; required: false; default: null; }; iconBackgroundVariant: { type: PropType<\"background\" | \"standard\" | \"full\" | \"gradient\">; required: false; }; iconBackgroundColor: { type: PropType<string | string[]>; required: false; }; iconBorder: { type: PropType<boolean>; required: false; default: boolean; }; iconColor: { type: PropType<string>; required: false; }; activeColor: { type: PropType<string>; required: false; default: ColorEnum; }; bottomColor: { type: PropType<string | string[] | null>; required: false; default: ColorEnum; }; width: { type: PropType<string | number | string[] | number[] | null>; required: false; default: () => number[]; }; modelValue: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>"
+          },
+          "table": {
+            "type": {
+              "summary": "LooseRequired<Readonly<ExtractPropTypes<{ imageId: { type: PropType<string | null>; required: false; default: null; }; label: { type: PropType<string | null>; required: false; default: null; }; code: { type: PropType<string | null>; required: false; default: null; }; icon: { type: PropType<string | null>; required: false; default: null; }; iconBackgroundVariant: { type: PropType<\"background\" | \"standard\" | \"full\" | \"gradient\">; required: false; }; iconBackgroundColor: { type: PropType<string | string[]>; required: false; }; iconBorder: { type: PropType<boolean>; required: false; default: boolean; }; iconColor: { type: PropType<string>; required: false; }; activeColor: { type: PropType<string>; required: false; default: ColorEnum; }; bottomColor: { type: PropType<string | string[] | null>; required: false; default: ColorEnum; }; width: { type: PropType<string | number | string[] | number[] | null>; required: false; default: () => number[]; }; modelValue: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any); }> & {}>"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
         "ColorEnum": {
           "name": "ColorEnum",
           "description": "",
@@ -927,7 +952,7 @@
           }
         }
       },
-      "apiDescription": "## Models\n\nTwo-way bindings. Bind each one with the `v-model` syntax shown next to it — do not pass the prop and listen to its `update:` event separately.\n\n```\nexport type FSSimpleTileUIModels = {\n  /** @default false */\n  modelValue?: boolean; // v-model=\"...\"\n}\n```\n\n## Props\n\n```\nexport type FSSimpleTileUIProps = {\n  /** @default null */\n  label?: string | null;\n  /** @default [352, 336] */\n  width?: string | number | string[] | number[] | null;\n  /** @default null */\n  icon?: string | null;\n  /** @default ColorEnum.Primary */\n  activeColor?: string;\n  /** @default null */\n  imageId?: string | null;\n  /** @default ColorEnum.Light */\n  bottomColor?: string | string[] | null;\n  /** @default null */\n  code?: string | null;\n  /** @default true */\n  iconBorder?: boolean;\n  iconColor?: string;\n  iconBackgroundVariant?: \"background\" | \"standard\" | \"full\" | \"gradient\";\n  iconBackgroundColor?: string | string[];\n}\n```\n\n## Events\n\n```\nexport type FSSimpleTileUIEvents = {\n  \"update:modelValue\": any[];\n}\n```\n\n## Slots\n\nEach slot is typed with the props it passes to its content.\n\n```\nexport type FSSimpleTileUISlots = {\n  \"append-info\": {};\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSSimpleTileUIExposed = {\n  ColorEnum: typeof ColorEnum;\n  imageSize: number;\n  infoWidth: string;\n}\n```",
+      "apiDescription": "## Models\n\nTwo-way bindings. Bind each one with the `v-model` syntax shown next to it — do not pass the prop and listen to its `update:` event separately.\n\n```\nexport type FSSimpleTileUIModels = {\n  /** @default false */\n  modelValue?: boolean; // v-model=\"...\"\n}\n```\n\n## Props\n\n```\nexport type FSSimpleTileUIProps = {\n  /** @default null */\n  label?: string | null;\n  /** @default [352, 336] */\n  width?: string | number | string[] | number[] | null;\n  /** @default null */\n  icon?: string | null;\n  /** @default ColorEnum.Primary */\n  activeColor?: string;\n  /** @default null */\n  imageId?: string | null;\n  /** @default ColorEnum.Light */\n  bottomColor?: string | string[] | null;\n  /** @default null */\n  code?: string | null;\n  /** @default true */\n  iconBorder?: boolean;\n  iconColor?: string;\n  iconBackgroundVariant?: \"background\" | \"standard\" | \"full\" | \"gradient\";\n  iconBackgroundColor?: string | string[];\n}\n```\n\n## Events\n\n```\nexport type FSSimpleTileUIEvents = {\n  \"update:modelValue\": any[];\n}\n```\n\n## Slots\n\nEach slot is typed with the props it passes to its content.\n\n```\nexport type FSSimpleTileUISlots = {\n  \"append-info\": {};\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSSimpleTileUIExposed = {\n  props: LooseRequired<Readonly<ExtractPropTypes<{ imageId: { type: PropType<string | null>; required: false; default: null; }; label: { type: PropType<string | null>; required: false; default: null; }; code: { type: PropType<string | null>; required: false; default: null; }; icon: { type: PropType<string | null>; required: false; default: null; }; iconBackgroundVariant: { type: PropType<\"background\" | \"standard\" | \"full\" | \"gradient\">; required: false; }; iconBackgroundColor: { type: PropType<string | string[]>; required: false; }; iconBorder: { type: PropType<boolean>; required: false; default: boolean; }; iconColor: { type: PropType<string>; required: false; }; activeColor: { type: PropType<string>; required: false; default: ColorEnum; }; bottomColor: { type: PropType<string | string[] | null>; required: false; default: ColorEnum; }; width: { type: PropType<string | number | string[] | number[] | null>; required: false; default: () => number[]; }; modelValue: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>;\n  ColorEnum: typeof ColorEnum;\n  imageSize: number;\n  infoWidth: string;\n}\n```",
       "renderer": "vue3"
     }
   }

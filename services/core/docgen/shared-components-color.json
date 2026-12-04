@@ -322,6 +322,14 @@
         ],
         "exposed": [
           {
+            "name": "props",
+            "type": "LooseRequired<Readonly<ExtractPropTypes<{ variant: { type: PropType<CardVariant>; required: false; default: CardVariants; }; color: { type: PropType<string>; required: false; default: ColorEnum; }; border: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{}> & {}>",
+            "description": "",
+            "tags": [],
+            "schema": "LooseRequired<Readonly<ExtractPropTypes<{ variant: { type: PropType<CardVariant>; required: false; default: CardVariants; }; color: { type: PropType<string>; required: false; default: ColorEnum; }; border: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{}> & {}>",
+            "declarations": []
+          },
+          {
             "name": "colors",
             "type": "ColorVariations",
             "description": "",
@@ -407,6 +415,23 @@
             "category": "slots"
           }
         },
+        "props": {
+          "name": "props",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "LooseRequired<Readonly<ExtractPropTypes<{ variant: { type: PropType<CardVariant>; required: false; default: CardVariants; }; color: { type: PropType<string>; required: false; default: ColorEnum; }; border: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{}> & {}>"
+          },
+          "table": {
+            "type": {
+              "summary": "LooseRequired<Readonly<ExtractPropTypes<{ variant: { type: PropType<CardVariant>; required: false; default: CardVariants; }; color: { type: PropType<string>; required: false; default: ColorEnum; }; border: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{}> & {}>"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
         "colors": {
           "name": "colors",
           "description": "",
@@ -425,7 +450,7 @@
           }
         }
       },
-      "apiDescription": "## Props\n\n```\nexport type FSColorProps = {\n  /** @default CardVariants.Standard */\n  variant?: CardVariant;\n  /** @default ColorEnum.Primary */\n  color?: string;\n  /** @default true */\n  border?: boolean;\n}\n```\n\n## Slots\n\nEach slot is typed with the props it passes to its content.\n\n```\nexport type FSColorSlots = {\n  default: { color: unknown; colors: unknown };\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSColorExposed = {\n  colors: ColorVariations;\n}\n```",
+      "apiDescription": "## Props\n\n```\nexport type FSColorProps = {\n  /** @default CardVariants.Standard */\n  variant?: CardVariant;\n  /** @default ColorEnum.Primary */\n  color?: string;\n  /** @default true */\n  border?: boolean;\n}\n```\n\n## Slots\n\nEach slot is typed with the props it passes to its content.\n\n```\nexport type FSColorSlots = {\n  default: { color: unknown; colors: unknown };\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSColorExposed = {\n  props: LooseRequired<Readonly<ExtractPropTypes<{ variant: { type: PropType<CardVariant>; required: false; default: CardVariants; }; color: { type: PropType<string>; required: false; default: ColorEnum; }; border: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{}> & {}>;\n  colors: ColorVariations;\n}\n```",
       "renderer": "vue3"
     }
   }

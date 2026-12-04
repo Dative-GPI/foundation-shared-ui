@@ -337,6 +337,14 @@
         "slots": [],
         "exposed": [
           {
+            "name": "props",
+            "type": "LooseRequired<Readonly<ExtractPropTypes<{ deviceOrganisationId: { type: StringConstructor; required: true; }; modelValue: { type: BooleanConstructor; required: false; default: boolean; }; selectable: { type: BooleanConstructor; required: false; default: boolean; }; alertTo: { type: FunctionConstructor; required: false; default: null; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>",
+            "description": "",
+            "tags": [],
+            "schema": "LooseRequired<Readonly<ExtractPropTypes<{ deviceOrganisationId: { type: StringConstructor; required: true; }; modelValue: { type: BooleanConstructor; required: false; default: boolean; }; selectable: { type: BooleanConstructor; required: false; default: boolean; }; alertTo: { type: FunctionConstructor; required: false; default: null; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>",
+            "declarations": []
+          },
+          {
             "name": "getting",
             "type": "boolean",
             "description": "",
@@ -456,6 +464,23 @@
             "disable": true
           }
         },
+        "props": {
+          "name": "props",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "LooseRequired<Readonly<ExtractPropTypes<{ deviceOrganisationId: { type: StringConstructor; required: true; }; modelValue: { type: BooleanConstructor; required: false; default: boolean; }; selectable: { type: BooleanConstructor; required: false; default: boolean; }; alertTo: { type: FunctionConstructor; required: false; default: null; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>"
+          },
+          "table": {
+            "type": {
+              "summary": "LooseRequired<Readonly<ExtractPropTypes<{ deviceOrganisationId: { type: StringConstructor; required: true; }; modelValue: { type: BooleanConstructor; required: false; default: boolean; }; selectable: { type: BooleanConstructor; required: false; default: boolean; }; alertTo: { type: FunctionConstructor; required: false; default: null; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any); }> & {}>"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
         "getting": {
           "name": "getting",
           "description": "",
@@ -491,7 +516,7 @@
           }
         }
       },
-      "apiDescription": "## Models\n\nTwo-way bindings. Bind each one with the `v-model` syntax shown next to it — do not pass the prop and listen to its `update:` event separately.\n\n```\nexport type FSDeviceOrganisationTileModels = {\n  /** @default false */\n  modelValue?: boolean; // v-model=\"...\"\n}\n```\n\n## Props\n\n```\nexport type FSDeviceOrganisationTileProps = {\n  /** @default true */\n  selectable?: boolean;\n  /** @default null */\n  alertTo?: Function;\n  deviceOrganisationId: string;\n}\n```\n\n## Events\n\n```\nexport type FSDeviceOrganisationTileEvents = {\n  \"update:modelValue\": any[];\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSDeviceOrganisationTileExposed = {\n  getting: boolean;\n  entity: DeviceOrganisationDetails | null;\n}\n```",
+      "apiDescription": "## Models\n\nTwo-way bindings. Bind each one with the `v-model` syntax shown next to it — do not pass the prop and listen to its `update:` event separately.\n\n```\nexport type FSDeviceOrganisationTileModels = {\n  /** @default false */\n  modelValue?: boolean; // v-model=\"...\"\n}\n```\n\n## Props\n\n```\nexport type FSDeviceOrganisationTileProps = {\n  /** @default true */\n  selectable?: boolean;\n  /** @default null */\n  alertTo?: Function;\n  deviceOrganisationId: string;\n}\n```\n\n## Events\n\n```\nexport type FSDeviceOrganisationTileEvents = {\n  \"update:modelValue\": any[];\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSDeviceOrganisationTileExposed = {\n  props: LooseRequired<Readonly<ExtractPropTypes<{ deviceOrganisationId: { type: StringConstructor; required: true; }; modelValue: { type: BooleanConstructor; required: false; default: boolean; }; selectable: { type: BooleanConstructor; required: false; default: boolean; }; alertTo: { type: FunctionConstructor; required: false; default: null; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>;\n  getting: boolean;\n  entity: DeviceOrganisationDetails | null;\n}\n```",
       "renderer": "vue3"
     }
   }

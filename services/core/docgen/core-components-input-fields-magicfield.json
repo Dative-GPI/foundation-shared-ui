@@ -407,6 +407,14 @@
         "slots": [],
         "exposed": [
           {
+            "name": "props",
+            "type": "LooseRequired<Readonly<ExtractPropTypes<{ type: { type: PropType<MagicFieldType>; required: false; default: MagicFieldType; }; modelValue: { type: PropType<string | null>; required: false; default: null; }; allowedValues: { type: PropType<{ value: string; label: string; }[]>; required: false; default: () => never[]; }; useOnlyAllowedValues: { type: BooleanConstructor; required: false; default: boolean; }; meta: { type: PropType<Record<string, any>>; required: false; default: () => {}; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>",
+            "description": "",
+            "tags": [],
+            "schema": "LooseRequired<Readonly<ExtractPropTypes<{ type: { type: PropType<MagicFieldType>; required: false; default: MagicFieldType; }; modelValue: { type: PropType<string | null>; required: false; default: null; }; allowedValues: { type: PropType<{ value: string; label: string; }[]>; required: false; default: () => never[]; }; useOnlyAllowedValues: { type: BooleanConstructor; required: false; default: boolean; }; meta: { type: PropType<Record<string, any>>; required: false; default: () => {}; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>",
+            "declarations": []
+          },
+          {
             "name": "MagicFieldType",
             "type": "typeof MagicFieldType",
             "description": "",
@@ -634,6 +642,23 @@
             "disable": true
           }
         },
+        "props": {
+          "name": "props",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "LooseRequired<Readonly<ExtractPropTypes<{ type: { type: PropType<MagicFieldType>; required: false; default: MagicFieldType; }; modelValue: { type: PropType<string | null>; required: false; default: null; }; allowedValues: { type: PropType<{ value: string; label: string; }[]>; required: false; default: () => never[]; }; useOnlyAllowedValues: { type: BooleanConstructor; required: false; default: boolean; }; meta: { type: PropType<Record<string, any>>; required: false; default: () => {}; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>"
+          },
+          "table": {
+            "type": {
+              "summary": "LooseRequired<Readonly<ExtractPropTypes<{ type: { type: PropType<MagicFieldType>; required: false; default: MagicFieldType; }; modelValue: { type: PropType<string | null>; required: false; default: null; }; allowedValues: { type: PropType<{ value: string; label: string; }[]>; required: false; default: () => never[]; }; useOnlyAllowedValues: { type: BooleanConstructor; required: false; default: boolean; }; meta: { type: PropType<Record<string, any>>; required: false; default: () => {}; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any); }> & {}>"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
         "MagicFieldType": {
           "name": "MagicFieldType",
           "description": "",
@@ -737,7 +762,7 @@
           }
         }
       },
-      "apiDescription": "## Models\n\nTwo-way bindings. Bind each one with the `v-model` syntax shown next to it — do not pass the prop and listen to its `update:` event separately.\n\n```\nexport type FSMagicFieldModels = {\n  /** @default null */\n  modelValue?: string | null; // v-model=\"...\"\n}\n```\n\n## Props\n\n```\nexport type FSMagicFieldProps = {\n  /** @default MagicFieldType.TextField */\n  type?: MagicFieldType;\n  /** @default {} */\n  meta?: Record<string, any>;\n  /** @default [] */\n  allowedValues?: { value: string; label: string; }[];\n  /** @default false */\n  useOnlyAllowedValues?: boolean;\n}\n```\n\n## Events\n\n```\nexport type FSMagicFieldEvents = {\n  \"update:modelValue\": any[];\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSMagicFieldExposed = {\n  MagicFieldType: typeof MagicFieldType;\n  valueToInput: any;\n  bindedProps: { showSelector: any; } | { showSelector?: undefined; };\n  items: { value: string; label: string | null; }[];\n  inputToValue: (value: any) => void;\n  get: (code: MagicFieldType) => Component | null;\n}\n```",
+      "apiDescription": "## Models\n\nTwo-way bindings. Bind each one with the `v-model` syntax shown next to it — do not pass the prop and listen to its `update:` event separately.\n\n```\nexport type FSMagicFieldModels = {\n  /** @default null */\n  modelValue?: string | null; // v-model=\"...\"\n}\n```\n\n## Props\n\n```\nexport type FSMagicFieldProps = {\n  /** @default MagicFieldType.TextField */\n  type?: MagicFieldType;\n  /** @default {} */\n  meta?: Record<string, any>;\n  /** @default [] */\n  allowedValues?: { value: string; label: string; }[];\n  /** @default false */\n  useOnlyAllowedValues?: boolean;\n}\n```\n\n## Events\n\n```\nexport type FSMagicFieldEvents = {\n  \"update:modelValue\": any[];\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSMagicFieldExposed = {\n  props: LooseRequired<Readonly<ExtractPropTypes<{ type: { type: PropType<MagicFieldType>; required: false; default: MagicFieldType; }; modelValue: { type: PropType<string | null>; required: false; default: null; }; allowedValues: { type: PropType<{ value: string; label: string; }[]>; required: false; default: () => never[]; }; useOnlyAllowedValues: { type: BooleanConstructor; required: false; default: boolean; }; meta: { type: PropType<Record<string, any>>; required: false; default: () => {}; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>;\n  MagicFieldType: typeof MagicFieldType;\n  valueToInput: any;\n  bindedProps: { showSelector: any; } | { showSelector?: undefined; };\n  items: { value: string; label: string | null; }[];\n  inputToValue: (value: any) => void;\n  get: (code: MagicFieldType) => Component | null;\n}\n```",
       "renderer": "vue3"
     }
   }

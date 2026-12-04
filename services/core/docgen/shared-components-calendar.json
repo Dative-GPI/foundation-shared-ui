@@ -310,6 +310,14 @@
         "slots": [],
         "exposed": [
           {
+            "name": "props",
+            "type": "LooseRequired<Readonly<ExtractPropTypes<{ year: { type: NumberConstructor; required: true; }; month: { type: NumberConstructor; required: true; }; }>> & Readonly<{ onUpdate?: ((...args: any[]) => any) | undefined; \"onUpdate:month\"?: ((...args: any[]) => any) | undefined; \"onUpdate:year\"?: ((...args: any[]) => any) | undefined; }> & {}>",
+            "description": "",
+            "tags": [],
+            "schema": "LooseRequired<Readonly<ExtractPropTypes<{ year: { type: NumberConstructor; required: true; }; month: { type: NumberConstructor; required: true; }; }>> & Readonly<{ onUpdate?: ((...args: any[]) => any) | undefined; \"onUpdate:month\"?: ((...args: any[]) => any) | undefined; \"onUpdate:year\"?: ((...args: any[]) => any) | undefined; }> & {}>",
+            "declarations": []
+          },
+          {
             "name": "onToday",
             "type": "() => void",
             "description": "",
@@ -403,6 +411,23 @@
             "disable": true
           }
         },
+        "props": {
+          "name": "props",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "LooseRequired<Readonly<ExtractPropTypes<{ year: { type: NumberConstructor; required: true; }; month: { type: NumberConstructor; required: true; }; }>> & Readonly<{ onUpdate?: ((...args: any[]) => any) | undefined; \"onUpdate:month\"?: ((...args: any[]) => any) | undefined; \"onUpdate:year\"?: ((...args: any[]) => any) | undefined; }> & {}>"
+          },
+          "table": {
+            "type": {
+              "summary": "LooseRequired<Readonly<ExtractPropTypes<{ year: { type: NumberConstructor; required: true; }; month: { type: NumberConstructor; required: true; }; }>> & Readonly<{ onUpdate?: ((...args: any[]) => any); \"onUpdate:month\"?: ((...args: any[]) => any) | undefined; \"onUpdate:year\"?: ((...args: any[]) => any) | undefined; }> & {}>"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
         "onToday": {
           "name": "onToday",
           "description": "",
@@ -421,7 +446,7 @@
           }
         }
       },
-      "apiDescription": "## Models\n\nTwo-way bindings. Bind each one with the `v-model` syntax shown next to it — do not pass the prop and listen to its `update:` event separately.\n\n```\nexport type FSSimpleCalendarHeaderModels = {\n  month: number; // v-model:month=\"...\"\n  year: number; // v-model:year=\"...\"\n}\n```\n\n## Events\n\n```\nexport type FSSimpleCalendarHeaderEvents = {\n  \"update:year\": any[];\n  \"update:month\": any[];\n  update: any[];\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSSimpleCalendarHeaderExposed = {\n  onToday: () => void;\n}\n```",
+      "apiDescription": "## Models\n\nTwo-way bindings. Bind each one with the `v-model` syntax shown next to it — do not pass the prop and listen to its `update:` event separately.\n\n```\nexport type FSSimpleCalendarHeaderModels = {\n  month: number; // v-model:month=\"...\"\n  year: number; // v-model:year=\"...\"\n}\n```\n\n## Events\n\n```\nexport type FSSimpleCalendarHeaderEvents = {\n  \"update:year\": any[];\n  \"update:month\": any[];\n  update: any[];\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSSimpleCalendarHeaderExposed = {\n  props: LooseRequired<Readonly<ExtractPropTypes<{ year: { type: NumberConstructor; required: true; }; month: { type: NumberConstructor; required: true; }; }>> & Readonly<{ onUpdate?: ((...args: any[]) => any) | undefined; \"onUpdate:month\"?: ((...args: any[]) => any) | undefined; \"onUpdate:year\"?: ((...args: any[]) => any) | undefined; }> & {}>;\n  onToday: () => void;\n}\n```",
       "renderer": "vue3"
     }
   }

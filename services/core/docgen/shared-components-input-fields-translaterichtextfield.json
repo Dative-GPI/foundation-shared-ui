@@ -390,6 +390,14 @@
         "slots": [],
         "exposed": [
           {
+            "name": "props",
+            "type": "LooseRequired<Readonly<ExtractPropTypes<{ translationsExpanded: { type: BooleanConstructor; default: boolean; }; disabled: { type: BooleanConstructor; default: boolean; }; modelValue: { type: PropType<string | { [key: string]: any; } | null>; required: false; default: null; }; translations: { type: PropType<{ [key: string]: string | object | null; languageCode: string; }[]>; required: false; default: () => never[]; }; property: { type: PropType<string>; required: false; default: string; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; \"onUpdate:translations\"?: ((...args: any[]) => any) | undefined; \"onUpdate:translationsExpanded\"?: ((...args: any[]) => any) | undefined; }> & {}>",
+            "description": "",
+            "tags": [],
+            "schema": "LooseRequired<Readonly<ExtractPropTypes<{ translationsExpanded: { type: BooleanConstructor; default: boolean; }; disabled: { type: BooleanConstructor; default: boolean; }; modelValue: { type: PropType<string | { [key: string]: any; } | null>; required: false; default: null; }; translations: { type: PropType<{ [key: string]: string | object | null; languageCode: string; }[]>; required: false; default: () => never[]; }; property: { type: PropType<string>; required: false; default: string; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; \"onUpdate:translations\"?: ((...args: any[]) => any) | undefined; \"onUpdate:translationsExpanded\"?: ((...args: any[]) => any) | undefined; }> & {}>",
+            "declarations": []
+          },
+          {
             "name": "languages",
             "type": "{ id: string; icon: string; code: string; label: string; }[] | undefined",
             "description": "",
@@ -608,6 +616,23 @@
             "disable": true
           }
         },
+        "props": {
+          "name": "props",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "LooseRequired<Readonly<ExtractPropTypes<{ translationsExpanded: { type: BooleanConstructor; default: boolean; }; disabled: { type: BooleanConstructor; default: boolean; }; modelValue: { type: PropType<string | { [key: string]: any; } | null>; required: false; default: null; }; translations: { type: PropType<{ [key: string]: string | object | null; languageCode: string; }[]>; required: false; default: () => never[]; }; property: { type: PropType<string>; required: false; default: string; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; \"onUpdate:translations\"?: ((...args: any[]) => any) | undefined; \"onUpdate:translationsExpanded\"?: ((...args: any[]) => any) | undefined; }> & {}>"
+          },
+          "table": {
+            "type": {
+              "summary": "LooseRequired<Readonly<ExtractPropTypes<{ translationsExpanded: { type: BooleanConstructor; default: boolean; }; disabled: { type: BooleanConstructor; default: boolean; }; modelValue: { type: PropType<string | { [key: string]: any; } | null>; required: false; default: null; }; translations: { type: PropType<{ [key: string]: string | object | null; languageCode: string; }[]>; required: false; default: () => never[]; }; property: { type: PropType<string>; required: false; default: string; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any); \"onUpdate:translations\"?: ((...args: any[]) => any) | undefined; \"onUpdate:translationsExpanded\"?: ((...args: any[]) => any) | undefined; }> & {}>"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
         "languages": {
           "name": "languages",
           "description": "",
@@ -694,7 +719,7 @@
           }
         }
       },
-      "apiDescription": "## Models\n\nTwo-way bindings. Bind each one with the `v-model` syntax shown next to it — do not pass the prop and listen to its `update:` event separately.\n\n```\nexport type FSTranslateRichTextFieldModels = {\n  /** @default null */\n  modelValue?: string | { [key: string]: any; } | null; // v-model=\"...\"\n  /** @default [] */\n  translations?: { [key: string]: string | object | null; languageCode: string; }[]; // v-model:translations=\"...\"\n  /** @default false */\n  translationsExpanded?: boolean; // v-model:translationsExpanded=\"...\"\n}\n```\n\n## Props\n\n```\nexport type FSTranslateRichTextFieldProps = {\n  /** @default false */\n  disabled?: boolean;\n  /** @default \"label\" */\n  property?: string;\n}\n```\n\n## Events\n\n```\nexport type FSTranslateRichTextFieldEvents = {\n  \"update:modelValue\": any[];\n  \"update:translationsExpanded\": any[];\n  \"update:translations\": any[];\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSTranslateRichTextFieldExposed = {\n  languages: { id: string; icon: string; code: string; label: string; }[] | undefined;\n  onCancelTranslations: () => void;\n  onSubmitTranslations: () => void;\n  getTranslation: (languageCode: string) => string | object;\n  setTranslation: (languageCode: string, value: string | null) => void;\n}\n```",
+      "apiDescription": "## Models\n\nTwo-way bindings. Bind each one with the `v-model` syntax shown next to it — do not pass the prop and listen to its `update:` event separately.\n\n```\nexport type FSTranslateRichTextFieldModels = {\n  /** @default null */\n  modelValue?: string | { [key: string]: any; } | null; // v-model=\"...\"\n  /** @default [] */\n  translations?: { [key: string]: string | object | null; languageCode: string; }[]; // v-model:translations=\"...\"\n  /** @default false */\n  translationsExpanded?: boolean; // v-model:translationsExpanded=\"...\"\n}\n```\n\n## Props\n\n```\nexport type FSTranslateRichTextFieldProps = {\n  /** @default false */\n  disabled?: boolean;\n  /** @default \"label\" */\n  property?: string;\n}\n```\n\n## Events\n\n```\nexport type FSTranslateRichTextFieldEvents = {\n  \"update:modelValue\": any[];\n  \"update:translationsExpanded\": any[];\n  \"update:translations\": any[];\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSTranslateRichTextFieldExposed = {\n  props: LooseRequired<Readonly<ExtractPropTypes<{ translationsExpanded: { type: BooleanConstructor; default: boolean; }; disabled: { type: BooleanConstructor; default: boolean; }; modelValue: { type: PropType<string | { [key: string]: any; } | null>; required: false; default: null; }; translations: { type: PropType<{ [key: string]: string | object | null; languageCode: string; }[]>; required: false; default: () => never[]; }; property: { type: PropType<string>; required: false; default: string; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; \"onUpdate:translations\"?: ((...args: any[]) => any) | undefined; \"onUpdate:translationsExpanded\"?: ((...args: any[]) => any) | undefined; }> & {}>;\n  languages: { id: string; icon: string; code: string; label: string; }[] | undefined;\n  onCancelTranslations: () => void;\n  onSubmitTranslations: () => void;\n  getTranslation: (languageCode: string) => string | object;\n  setTranslation: (languageCode: string, value: string | null) => void;\n}\n```",
       "renderer": "vue3"
     }
   }

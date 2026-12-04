@@ -313,6 +313,14 @@
         "slots": [],
         "exposed": [
           {
+            "name": "props",
+            "type": "LooseRequired<Readonly<ExtractPropTypes<{ customProperties: { type: PropType<CustomPropertyInfos[]>; required: true; }; modelValue: { type: PropType<{ [key: string]: string; }>; required: true; }; disabled: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>",
+            "description": "",
+            "tags": [],
+            "schema": "LooseRequired<Readonly<ExtractPropTypes<{ customProperties: { type: PropType<CustomPropertyInfos[]>; required: true; }; modelValue: { type: PropType<{ [key: string]: string; }>; required: true; }; disabled: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>",
+            "declarations": []
+          },
+          {
             "name": "categories",
             "type": "{ [key: string]: CustomPropertyInfos[]; }",
             "description": "",
@@ -391,6 +399,23 @@
             "disable": true
           }
         },
+        "props": {
+          "name": "props",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "LooseRequired<Readonly<ExtractPropTypes<{ customProperties: { type: PropType<CustomPropertyInfos[]>; required: true; }; modelValue: { type: PropType<{ [key: string]: string; }>; required: true; }; disabled: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>"
+          },
+          "table": {
+            "type": {
+              "summary": "LooseRequired<Readonly<ExtractPropTypes<{ customProperties: { type: PropType<CustomPropertyInfos[]>; required: true; }; modelValue: { type: PropType<{ [key: string]: string; }>; required: true; }; disabled: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any); }> & {}>"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
         "categories": {
           "name": "categories",
           "description": "",
@@ -409,7 +434,7 @@
           }
         }
       },
-      "apiDescription": "## Models\n\nTwo-way bindings. Bind each one with the `v-model` syntax shown next to it — do not pass the prop and listen to its `update:` event separately.\n\n```\nexport type FSMetaFormContentModels = {\n  modelValue: { [key: string]: string; }; // v-model=\"...\"\n}\n```\n\n## Props\n\n```\nexport type FSMetaFormContentProps = {\n  /** @default false */\n  disabled?: boolean;\n  customProperties: CustomPropertyInfos[];\n}\n```\n\n## Events\n\n```\nexport type FSMetaFormContentEvents = {\n  \"update:modelValue\": any[];\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSMetaFormContentExposed = {\n  categories: { [key: string]: CustomPropertyInfos[]; };\n}\n```",
+      "apiDescription": "## Models\n\nTwo-way bindings. Bind each one with the `v-model` syntax shown next to it — do not pass the prop and listen to its `update:` event separately.\n\n```\nexport type FSMetaFormContentModels = {\n  modelValue: { [key: string]: string; }; // v-model=\"...\"\n}\n```\n\n## Props\n\n```\nexport type FSMetaFormContentProps = {\n  /** @default false */\n  disabled?: boolean;\n  customProperties: CustomPropertyInfos[];\n}\n```\n\n## Events\n\n```\nexport type FSMetaFormContentEvents = {\n  \"update:modelValue\": any[];\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSMetaFormContentExposed = {\n  props: LooseRequired<Readonly<ExtractPropTypes<{ customProperties: { type: PropType<CustomPropertyInfos[]>; required: true; }; modelValue: { type: PropType<{ [key: string]: string; }>; required: true; }; disabled: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>;\n  categories: { [key: string]: CustomPropertyInfos[]; };\n}\n```",
       "renderer": "vue3"
     }
   }

@@ -369,6 +369,14 @@
         "slots": [],
         "exposed": [
           {
+            "name": "props",
+            "type": "LooseRequired<Readonly<ExtractPropTypes<{ groupFilters: { type: PropType<GroupFilters>; required: false; default: null; }; exclude: { type: PropType<string | null>; required: false; default: null; }; modelValue: { type: PropType<string | string[] | null>; required: false; default: null; }; multiple: { type: BooleanConstructor; required: false; default: boolean; }; label: { type: PropType<string | null>; required: false; default: null; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>",
+            "description": "",
+            "tags": [],
+            "schema": "LooseRequired<Readonly<ExtractPropTypes<{ groupFilters: { type: PropType<GroupFilters>; required: false; default: null; }; exclude: { type: PropType<string | null>; required: false; default: null; }; modelValue: { type: PropType<string | string[] | null>; required: false; default: null; }; multiple: { type: BooleanConstructor; required: false; default: boolean; }; label: { type: PropType<string | null>; required: false; default: null; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>",
+            "declarations": []
+          },
+          {
             "name": "fetchingGroups",
             "type": "boolean",
             "description": "",
@@ -551,6 +559,23 @@
             "disable": true
           }
         },
+        "props": {
+          "name": "props",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "LooseRequired<Readonly<ExtractPropTypes<{ groupFilters: { type: PropType<GroupFilters>; required: false; default: null; }; exclude: { type: PropType<string | null>; required: false; default: null; }; modelValue: { type: PropType<string | string[] | null>; required: false; default: null; }; multiple: { type: BooleanConstructor; required: false; default: boolean; }; label: { type: PropType<string | null>; required: false; default: null; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>"
+          },
+          "table": {
+            "type": {
+              "summary": "LooseRequired<Readonly<ExtractPropTypes<{ groupFilters: { type: PropType<GroupFilters>; required: false; default: null; }; exclude: { type: PropType<string | null>; required: false; default: null; }; modelValue: { type: PropType<string | string[] | null>; required: false; default: null; }; multiple: { type: BooleanConstructor; required: false; default: boolean; }; label: { type: PropType<string | null>; required: false; default: null; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any); }> & {}>"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
         "fetchingGroups": {
           "name": "fetchingGroups",
           "description": "",
@@ -603,7 +628,7 @@
           }
         }
       },
-      "apiDescription": "## Models\n\nTwo-way bindings. Bind each one with the `v-model` syntax shown next to it — do not pass the prop and listen to its `update:` event separately.\n\n```\nexport type FSTreeViewGroupModels = {\n  /** @default null */\n  modelValue?: string | string[] | null; // v-model=\"...\"\n}\n```\n\n## Props\n\n```\nexport type FSTreeViewGroupProps = {\n  /** @default null */\n  label?: string | null;\n  /** @default false */\n  multiple?: boolean;\n  /** @default null */\n  groupFilters?: GroupFilters;\n  /** @default null */\n  exclude?: string | null;\n}\n```\n\n## Events\n\n```\nexport type FSTreeViewGroupEvents = {\n  \"update:modelValue\": any[];\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSTreeViewGroupExposed = {\n  fetchingGroups: boolean;\n  groups: GroupInfos[];\n  onUpdate: (value: string | string[] | null) => void;\n}\n```",
+      "apiDescription": "## Models\n\nTwo-way bindings. Bind each one with the `v-model` syntax shown next to it — do not pass the prop and listen to its `update:` event separately.\n\n```\nexport type FSTreeViewGroupModels = {\n  /** @default null */\n  modelValue?: string | string[] | null; // v-model=\"...\"\n}\n```\n\n## Props\n\n```\nexport type FSTreeViewGroupProps = {\n  /** @default null */\n  label?: string | null;\n  /** @default false */\n  multiple?: boolean;\n  /** @default null */\n  groupFilters?: GroupFilters;\n  /** @default null */\n  exclude?: string | null;\n}\n```\n\n## Events\n\n```\nexport type FSTreeViewGroupEvents = {\n  \"update:modelValue\": any[];\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSTreeViewGroupExposed = {\n  props: LooseRequired<Readonly<ExtractPropTypes<{ groupFilters: { type: PropType<GroupFilters>; required: false; default: null; }; exclude: { type: PropType<string | null>; required: false; default: null; }; modelValue: { type: PropType<string | string[] | null>; required: false; default: null; }; multiple: { type: BooleanConstructor; required: false; default: boolean; }; label: { type: PropType<string | null>; required: false; default: null; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>;\n  fetchingGroups: boolean;\n  groups: GroupInfos[];\n  onUpdate: (value: string | string[] | null) => void;\n}\n```",
       "renderer": "vue3"
     }
   }

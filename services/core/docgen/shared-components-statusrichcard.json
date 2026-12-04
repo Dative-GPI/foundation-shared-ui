@@ -498,6 +498,14 @@
         ],
         "exposed": [
           {
+            "name": "props",
+            "type": "LooseRequired<Readonly<ExtractPropTypes<{ height: { type: PropType<string | number | string[] | number[] | null>; required: false; default: string; }; width: { type: PropType<string | number | string[] | number[] | null>; required: false; default: string; }; padding: { type: PropType<string | number | string[] | number[] | null>; required: false; default: string; }; gap: { type: PropType<string | number | string[] | number[] | null>; required: false; default: string; }; title: { type: PropType<string | null>; required: false; default: null; }; titleClamp: { type: NumberConstructor; required: false; default: number; }; color: { type: PropType<string | null>; required: false; default: null; }; fillBackground: { type: BooleanConstructor; required: false; default: boolean; }; modelStatus: { type: PropType<FSModelStatus | undefined>; required: true; }; statusGroup: { type: PropType<FSDeviceStatusGroup | undefined>; required: true; }; }>> & Readonly<{}> & {}>",
+            "description": "",
+            "tags": [],
+            "schema": "LooseRequired<Readonly<ExtractPropTypes<{ height: { type: PropType<string | number | string[] | number[] | null>; required: false; default: string; }; width: { type: PropType<string | number | string[] | number[] | null>; required: false; default: string; }; padding: { type: PropType<string | number | string[] | number[] | null>; required: false; default: string; }; gap: { type: PropType<string | number | string[] | number[] | null>; required: false; default: string; }; title: { type: PropType<string | null>; required: false; default: null; }; titleClamp: { type: NumberConstructor; required: false; default: number; }; color: { type: PropType<string | null>; required: false; default: null; }; fillBackground: { type: BooleanConstructor; required: false; default: boolean; }; modelStatus: { type: PropType<FSModelStatus | undefined>; required: true; }; statusGroup: { type: PropType<FSDeviceStatusGroup | undefined>; required: true; }; }>> & Readonly<{}> & {}>",
+            "declarations": []
+          },
+          {
             "name": "value",
             "type": "string | null",
             "description": "",
@@ -849,6 +857,23 @@
             "category": "slots"
           }
         },
+        "props": {
+          "name": "props",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "LooseRequired<Readonly<ExtractPropTypes<{ height: { type: PropType<string | number | string[] | number[] | null>; required: false; default: string; }; width: { type: PropType<string | number | string[] | number[] | null>; required: false; default: string; }; padding: { type: PropType<string | number | string[] | number[] | null>; required: false; default: string; }; gap: { type: PropType<string | number | string[] | number[] | null>; required: false; default: string; }; title: { type: PropType<string | null>; required: false; default: null; }; titleClamp: { type: NumberConstructor; required: false; default: number; }; color: { type: PropType<string | null>; required: false; default: null; }; fillBackground: { type: BooleanConstructor; required: false; default: boolean; }; modelStatus: { type: PropType<FSModelStatus | undefined>; required: true; }; statusGroup: { type: PropType<FSDeviceStatusGroup | undefined>; required: true; }; }>> & Readonly<{}> & {}>"
+          },
+          "table": {
+            "type": {
+              "summary": "LooseRequired<Readonly<ExtractPropTypes<{ height: { type: PropType<string | number | string[] | number[] | null>; required: false; default: string; }; width: { type: PropType<string | number | string[] | number[] | null>; required: false; default: string; }; padding: { type: PropType<string | number | string[] | number[] | null>; required: false; default: string; }; gap: { type: PropType<string | number | string[] | number[] | null>; required: false; default: string; }; title: { type: PropType<string | null>; required: false; default: null; }; titleClamp: { type: NumberConstructor; required: false; default: number; }; color: { type: PropType<string | null>; required: false; default: null; }; fillBackground: { type: BooleanConstructor; required: false; default: boolean; }; modelStatus: { type: PropType<FSModelStatus>; required: true; }; statusGroup: { type: PropType<FSDeviceStatusGroup | undefined>; required: true; }; }>> & Readonly<{}> & {}>"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
         "value": {
           "name": "value",
           "description": "",
@@ -884,7 +909,7 @@
           }
         }
       },
-      "apiDescription": "## Props\n\n```\nexport type FSStatusRichCardProps = {\n  /** @default \"100px\" */\n  height?: string | number | string[] | number[] | null;\n  /** @default \"160px\" */\n  width?: string | number | string[] | number[] | null;\n  /** @default \"12px\" */\n  padding?: string | number | string[] | number[] | null;\n  /** @default \"8px\" */\n  gap?: string | number | string[] | number[] | null;\n  /** @default null */\n  color?: string | null;\n  /** @default null */\n  title?: string | null;\n  /** @default 2 */\n  titleClamp?: number;\n  /** @default false */\n  fillBackground?: boolean;\n  modelStatus: FSModelStatus;\n  statusGroup: FSDeviceStatusGroup;\n}\n```\n\n## Slots\n\nEach slot is typed with the props it passes to its content.\n\n```\nexport type FSStatusRichCardSlots = {\n  footer: { color: unknown };\n  corner: { color: unknown };\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSStatusRichCardExposed = {\n  value: string | null;\n  icon: string | null;\n}\n```",
+      "apiDescription": "## Props\n\n```\nexport type FSStatusRichCardProps = {\n  /** @default \"100px\" */\n  height?: string | number | string[] | number[] | null;\n  /** @default \"160px\" */\n  width?: string | number | string[] | number[] | null;\n  /** @default \"12px\" */\n  padding?: string | number | string[] | number[] | null;\n  /** @default \"8px\" */\n  gap?: string | number | string[] | number[] | null;\n  /** @default null */\n  color?: string | null;\n  /** @default null */\n  title?: string | null;\n  /** @default 2 */\n  titleClamp?: number;\n  /** @default false */\n  fillBackground?: boolean;\n  modelStatus: FSModelStatus;\n  statusGroup: FSDeviceStatusGroup;\n}\n```\n\n## Slots\n\nEach slot is typed with the props it passes to its content.\n\n```\nexport type FSStatusRichCardSlots = {\n  footer: { color: unknown };\n  corner: { color: unknown };\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSStatusRichCardExposed = {\n  props: LooseRequired<Readonly<ExtractPropTypes<{ height: { type: PropType<string | number | string[] | number[] | null>; required: false; default: string; }; width: { type: PropType<string | number | string[] | number[] | null>; required: false; default: string; }; padding: { type: PropType<string | number | string[] | number[] | null>; required: false; default: string; }; gap: { type: PropType<string | number | string[] | number[] | null>; required: false; default: string; }; title: { type: PropType<string | null>; required: false; default: null; }; titleClamp: { type: NumberConstructor; required: false; default: number; }; color: { type: PropType<string | null>; required: false; default: null; }; fillBackground: { type: BooleanConstructor; required: false; default: boolean; }; modelStatus: { type: PropType<FSModelStatus | undefined>; required: true; }; statusGroup: { type: PropType<FSDeviceStatusGroup | undefined>; required: true; }; }>> & Readonly<{}> & {}>;\n  value: string | null;\n  icon: string | null;\n}\n```",
       "renderer": "vue3"
     }
   }

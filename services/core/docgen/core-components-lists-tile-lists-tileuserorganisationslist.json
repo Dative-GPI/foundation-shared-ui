@@ -328,6 +328,14 @@
         "slots": [],
         "exposed": [
           {
+            "name": "props",
+            "type": "LooseRequired<Readonly<ExtractPropTypes<{ userOrganisationFilters: { type: PropType<UserOrganisationFilters>; required: false; default: () => {}; }; modelValue: { type: PropType<string[]>; required: false; }; selectable: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>",
+            "description": "",
+            "tags": [],
+            "schema": "LooseRequired<Readonly<ExtractPropTypes<{ userOrganisationFilters: { type: PropType<UserOrganisationFilters>; required: false; default: () => {}; }; modelValue: { type: PropType<string[]>; required: false; }; selectable: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>",
+            "declarations": []
+          },
+          {
             "name": "userOrganisations",
             "type": "UserOrganisationInfos[]",
             "description": "",
@@ -436,6 +444,23 @@
             "disable": true
           }
         },
+        "props": {
+          "name": "props",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "LooseRequired<Readonly<ExtractPropTypes<{ userOrganisationFilters: { type: PropType<UserOrganisationFilters>; required: false; default: () => {}; }; modelValue: { type: PropType<string[]>; required: false; }; selectable: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>"
+          },
+          "table": {
+            "type": {
+              "summary": "LooseRequired<Readonly<ExtractPropTypes<{ userOrganisationFilters: { type: PropType<UserOrganisationFilters>; required: false; default: () => {}; }; modelValue: { type: PropType<string[]>; required: false; }; selectable: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any); }> & {}>"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
         "userOrganisations": {
           "name": "userOrganisations",
           "description": "",
@@ -488,7 +513,7 @@
           }
         }
       },
-      "apiDescription": "## Models\n\nTwo-way bindings. Bind each one with the `v-model` syntax shown next to it — do not pass the prop and listen to its `update:` event separately.\n\n```\nexport type FSTileUserOrganisationsListModels = {\n  modelValue?: string[]; // v-model=\"...\"\n}\n```\n\n## Props\n\n```\nexport type FSTileUserOrganisationsListProps = {\n  /** @default {} */\n  userOrganisationFilters?: UserOrganisationFilters;\n  /** @default false */\n  selectable?: boolean;\n}\n```\n\n## Events\n\n```\nexport type FSTileUserOrganisationsListEvents = {\n  \"update:modelValue\": any[];\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSTileUserOrganisationsListExposed = {\n  userOrganisations: UserOrganisationInfos[];\n  fetching: boolean;\n  ListDirections: typeof ListDirections;\n}\n```",
+      "apiDescription": "## Models\n\nTwo-way bindings. Bind each one with the `v-model` syntax shown next to it — do not pass the prop and listen to its `update:` event separately.\n\n```\nexport type FSTileUserOrganisationsListModels = {\n  modelValue?: string[]; // v-model=\"...\"\n}\n```\n\n## Props\n\n```\nexport type FSTileUserOrganisationsListProps = {\n  /** @default {} */\n  userOrganisationFilters?: UserOrganisationFilters;\n  /** @default false */\n  selectable?: boolean;\n}\n```\n\n## Events\n\n```\nexport type FSTileUserOrganisationsListEvents = {\n  \"update:modelValue\": any[];\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSTileUserOrganisationsListExposed = {\n  props: LooseRequired<Readonly<ExtractPropTypes<{ userOrganisationFilters: { type: PropType<UserOrganisationFilters>; required: false; default: () => {}; }; modelValue: { type: PropType<string[]>; required: false; }; selectable: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>;\n  userOrganisations: UserOrganisationInfos[];\n  fetching: boolean;\n  ListDirections: typeof ListDirections;\n}\n```",
       "renderer": "vue3"
     }
   }

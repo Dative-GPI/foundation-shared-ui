@@ -1211,6 +1211,16 @@
         "$ref": "../services/core/story-docs/shared-components-progresscircle.json#/components/shared-components-progresscircle"
       }
     },
+    "tests-propsreactivity": {
+      "id": "tests-propsreactivity",
+      "name": "PropsReactivity",
+      "docgen": {
+        "$ref": "../services/core/docgen/tests-propsreactivity.json#/components/tests-propsreactivity"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/tests-propsreactivity.json#/components/tests-propsreactivity"
+      }
+    },
     "shared-components-rangepicker": {
       "id": "shared-components-rangepicker",
       "name": "FSRangePicker",

@@ -361,7 +361,16 @@
           }
         ],
         "slots": [],
-        "exposed": [],
+        "exposed": [
+          {
+            "name": "props",
+            "type": "LooseRequired<Readonly<ExtractPropTypes<{ title: { type: StringConstructor; required: false; }; subtitle: { type: StringConstructor; required: false; }; translations: { type: PropType<Translation[]>; required: false; }; showSubtitle: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ \"onUpdate:translations\"?: ((...args: any[]) => any) | undefined; \"onUpdate:title\"?: ((...args: any[]) => any) | undefined; \"onUpdate:subtitle\"?: ((...args: any[]) => any) | undefined; }> & {}>",
+            "description": "",
+            "tags": [],
+            "schema": "LooseRequired<Readonly<ExtractPropTypes<{ title: { type: StringConstructor; required: false; }; subtitle: { type: StringConstructor; required: false; }; translations: { type: PropType<Translation[]>; required: false; }; showSubtitle: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ \"onUpdate:translations\"?: ((...args: any[]) => any) | undefined; \"onUpdate:title\"?: ((...args: any[]) => any) | undefined; \"onUpdate:subtitle\"?: ((...args: any[]) => any) | undefined; }> & {}>",
+            "declarations": []
+          }
+        ],
         "sourceFiles": "../../src/core/foundation-core-components/components/widgetConfigurations/FSBaseTitleConfiguration.vue"
       },
       "argTypes": {
@@ -475,9 +484,26 @@
           "control": {
             "disable": true
           }
+        },
+        "props": {
+          "name": "props",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "LooseRequired<Readonly<ExtractPropTypes<{ title: { type: StringConstructor; required: false; }; subtitle: { type: StringConstructor; required: false; }; translations: { type: PropType<Translation[]>; required: false; }; showSubtitle: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ \"onUpdate:translations\"?: ((...args: any[]) => any) | undefined; \"onUpdate:title\"?: ((...args: any[]) => any) | undefined; \"onUpdate:subtitle\"?: ((...args: any[]) => any) | undefined; }> & {}>"
+          },
+          "table": {
+            "type": {
+              "summary": "LooseRequired<Readonly<ExtractPropTypes<{ title: { type: StringConstructor; required: false; }; subtitle: { type: StringConstructor; required: false; }; translations: { type: PropType<Translation[]>; required: false; }; showSubtitle: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ \"onUpdate:translations\"?: ((...args: any[]) => any); \"onUpdate:title\"?: ((...args: any[]) => any) | undefined; \"onUpdate:subtitle\"?: ((...args: any[]) => any) | undefined; }> & {}>"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
         }
       },
-      "apiDescription": "## Models\n\nTwo-way bindings. Bind each one with the `v-model` syntax shown next to it — do not pass the prop and listen to its `update:` event separately.\n\n```\nexport type FSBaseTitleConfigurationModels = {\n  title?: string; // v-model:title=\"...\"\n  subtitle?: string; // v-model:subtitle=\"...\"\n  translations?: Translation[]; // v-model:translations=\"...\"\n}\n```\n\n## Props\n\n```\nexport type FSBaseTitleConfigurationProps = {\n  /** @default true */\n  showSubtitle?: boolean;\n}\n```\n\n## Events\n\n```\nexport type FSBaseTitleConfigurationEvents = {\n  \"update:title\": any[];\n  \"update:translations\": any[];\n  \"update:subtitle\": any[];\n}\n```",
+      "apiDescription": "## Models\n\nTwo-way bindings. Bind each one with the `v-model` syntax shown next to it — do not pass the prop and listen to its `update:` event separately.\n\n```\nexport type FSBaseTitleConfigurationModels = {\n  title?: string; // v-model:title=\"...\"\n  subtitle?: string; // v-model:subtitle=\"...\"\n  translations?: Translation[]; // v-model:translations=\"...\"\n}\n```\n\n## Props\n\n```\nexport type FSBaseTitleConfigurationProps = {\n  /** @default true */\n  showSubtitle?: boolean;\n}\n```\n\n## Events\n\n```\nexport type FSBaseTitleConfigurationEvents = {\n  \"update:title\": any[];\n  \"update:translations\": any[];\n  \"update:subtitle\": any[];\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSBaseTitleConfigurationExposed = {\n  props: LooseRequired<Readonly<ExtractPropTypes<{ title: { type: StringConstructor; required: false; }; subtitle: { type: StringConstructor; required: false; }; translations: { type: PropType<Translation[]>; required: false; }; showSubtitle: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ \"onUpdate:translations\"?: ((...args: any[]) => any) | undefined; \"onUpdate:title\"?: ((...args: any[]) => any) | undefined; \"onUpdate:subtitle\"?: ((...args: any[]) => any) | undefined; }> & {}>;\n}\n```",
       "renderer": "vue3"
     }
   }

@@ -315,6 +315,14 @@
         "slots": [],
         "exposed": [
           {
+            "name": "props",
+            "type": "LooseRequired<Readonly<ExtractPropTypes<{ generalConditions: { type: BooleanConstructor; required: false; }; privacyPolicy: { type: BooleanConstructor; required: false; }; }>> & Readonly<{ \"onUpdate:generalConditions\"?: ((...args: any[]) => any) | undefined; \"onUpdate:privacyPolicy\"?: ((...args: any[]) => any) | undefined; }> & {}>",
+            "description": "",
+            "tags": [],
+            "schema": "LooseRequired<Readonly<ExtractPropTypes<{ generalConditions: { type: BooleanConstructor; required: false; }; privacyPolicy: { type: BooleanConstructor; required: false; }; }>> & Readonly<{ \"onUpdate:generalConditions\"?: ((...args: any[]) => any) | undefined; \"onUpdate:privacyPolicy\"?: ((...args: any[]) => any) | undefined; }> & {}>",
+            "declarations": []
+          },
+          {
             "name": "legalInformation",
             "type": "LegalInformationDetails | null",
             "description": "",
@@ -446,6 +454,23 @@
             "disable": true
           }
         },
+        "props": {
+          "name": "props",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "LooseRequired<Readonly<ExtractPropTypes<{ generalConditions: { type: BooleanConstructor; required: false; }; privacyPolicy: { type: BooleanConstructor; required: false; }; }>> & Readonly<{ \"onUpdate:generalConditions\"?: ((...args: any[]) => any) | undefined; \"onUpdate:privacyPolicy\"?: ((...args: any[]) => any) | undefined; }> & {}>"
+          },
+          "table": {
+            "type": {
+              "summary": "LooseRequired<Readonly<ExtractPropTypes<{ generalConditions: { type: BooleanConstructor; required: false; }; privacyPolicy: { type: BooleanConstructor; required: false; }; }>> & Readonly<{ \"onUpdate:generalConditions\"?: ((...args: any[]) => any); \"onUpdate:privacyPolicy\"?: ((...args: any[]) => any) | undefined; }> & {}>"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
         "legalInformation": {
           "name": "legalInformation",
           "description": "",
@@ -532,7 +557,7 @@
           }
         }
       },
-      "apiDescription": "## Models\n\nTwo-way bindings. Bind each one with the `v-model` syntax shown next to it — do not pass the prop and listen to its `update:` event separately.\n\n```\nexport type FSPoliciesValidationFieldModels = {\n  generalConditions?: boolean; // v-model:generalConditions=\"...\"\n  privacyPolicy?: boolean; // v-model:privacyPolicy=\"...\"\n}\n```\n\n## Events\n\n```\nexport type FSPoliciesValidationFieldEvents = {\n  \"update:generalConditions\": any[];\n  \"update:privacyPolicy\": any[];\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSPoliciesValidationFieldExposed = {\n  legalInformation: LegalInformationDetails | null;\n  ToggleRules: { required: (message?: string | undefined) => (value: boolean) => string | true; };\n  ColorEnum: typeof ColorEnum;\n  fetching: boolean;\n  downloadFile: (id: string) => void;\n}\n```",
+      "apiDescription": "## Models\n\nTwo-way bindings. Bind each one with the `v-model` syntax shown next to it — do not pass the prop and listen to its `update:` event separately.\n\n```\nexport type FSPoliciesValidationFieldModels = {\n  generalConditions?: boolean; // v-model:generalConditions=\"...\"\n  privacyPolicy?: boolean; // v-model:privacyPolicy=\"...\"\n}\n```\n\n## Events\n\n```\nexport type FSPoliciesValidationFieldEvents = {\n  \"update:generalConditions\": any[];\n  \"update:privacyPolicy\": any[];\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSPoliciesValidationFieldExposed = {\n  props: LooseRequired<Readonly<ExtractPropTypes<{ generalConditions: { type: BooleanConstructor; required: false; }; privacyPolicy: { type: BooleanConstructor; required: false; }; }>> & Readonly<{ \"onUpdate:generalConditions\"?: ((...args: any[]) => any) | undefined; \"onUpdate:privacyPolicy\"?: ((...args: any[]) => any) | undefined; }> & {}>;\n  legalInformation: LegalInformationDetails | null;\n  ToggleRules: { required: (message?: string | undefined) => (value: boolean) => string | true; };\n  ColorEnum: typeof ColorEnum;\n  fetching: boolean;\n  downloadFile: (id: string) => void;\n}\n```",
       "renderer": "vue3"
     }
   }

@@ -316,6 +316,14 @@
         ],
         "exposed": [
           {
+            "name": "props",
+            "type": "LooseRequired<Readonly<ExtractPropTypes<{ option: { type: PropType<EChartsOption>; required: true; }; height: { type: StringConstructor; default: string; }; legendPosition: { type: PropType<LegendPosition>; default: LegendPositions; }; }>> & Readonly<{}> & {}>",
+            "description": "",
+            "tags": [],
+            "schema": "LooseRequired<Readonly<ExtractPropTypes<{ option: { type: PropType<EChartsOption>; required: true; }; height: { type: StringConstructor; default: string; }; legendPosition: { type: PropType<LegendPosition>; default: LegendPositions; }; }>> & Readonly<{}> & {}>",
+            "declarations": []
+          },
+          {
             "name": "chartEl",
             "type": "HTMLDivElement | null",
             "description": "",
@@ -453,6 +461,23 @@
             "category": "slots"
           }
         },
+        "props": {
+          "name": "props",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "LooseRequired<Readonly<ExtractPropTypes<{ option: { type: PropType<EChartsOption>; required: true; }; height: { type: StringConstructor; default: string; }; legendPosition: { type: PropType<LegendPosition>; default: LegendPositions; }; }>> & Readonly<{}> & {}>"
+          },
+          "table": {
+            "type": {
+              "summary": "LooseRequired<Readonly<ExtractPropTypes<{ option: { type: PropType<EChartsOption>; required: true; }; height: { type: StringConstructor; default: string; }; legendPosition: { type: PropType<LegendPosition>; default: LegendPositions; }; }>> & Readonly<{}> & {}>"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
         "chartEl": {
           "name": "chartEl",
           "description": "",
@@ -522,7 +547,7 @@
           }
         }
       },
-      "apiDescription": "## Props\n\n```\nexport type FSChartProps = {\n  /** @default \"100%\" */\n  height?: string;\n  /** @default LegendPositions.Bottom */\n  legendPosition?: LegendPosition;\n  option: EChartsOption;\n}\n```\n\n## Slots\n\nEach slot is typed with the props it passes to its content.\n\n```\nexport type FSChartSlots = {\n  legend: {};\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSChartExposed = {\n  chartEl: HTMLDivElement | null;\n  legendWidth: \"hug\" | \"fill\";\n  legendHeight: \"hug\" | \"fill\";\n  flexDirection: \"row\" | \"column\" | \"row-reverse\" | \"column-reverse\";\n}\n```",
+      "apiDescription": "## Props\n\n```\nexport type FSChartProps = {\n  /** @default \"100%\" */\n  height?: string;\n  /** @default LegendPositions.Bottom */\n  legendPosition?: LegendPosition;\n  option: EChartsOption;\n}\n```\n\n## Slots\n\nEach slot is typed with the props it passes to its content.\n\n```\nexport type FSChartSlots = {\n  legend: {};\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSChartExposed = {\n  props: LooseRequired<Readonly<ExtractPropTypes<{ option: { type: PropType<EChartsOption>; required: true; }; height: { type: StringConstructor; default: string; }; legendPosition: { type: PropType<LegendPosition>; default: LegendPositions; }; }>> & Readonly<{}> & {}>;\n  chartEl: HTMLDivElement | null;\n  legendWidth: \"hug\" | \"fill\";\n  legendHeight: \"hug\" | \"fill\";\n  flexDirection: \"row\" | \"column\" | \"row-reverse\" | \"column-reverse\";\n}\n```",
       "renderer": "vue3"
     }
   }

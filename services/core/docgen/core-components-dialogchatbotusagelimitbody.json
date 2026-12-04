@@ -265,11 +265,11 @@
             "declarations": []
           },
           {
-            "name": "click:ask-for-authorization",
+            "name": "click:askForAuthorization",
             "description": "",
             "tags": [],
             "type": "any[]",
-            "signature": "(event: \"click:ask-for-authorization\", ...args: any[]): void",
+            "signature": "(event: \"click:askForAuthorization\", ...args: any[]): void",
             "schema": [
               "any"
             ],
@@ -355,8 +355,8 @@
             "disable": true
           }
         },
-        "click:ask-for-authorization": {
-          "name": "click:ask-for-authorization",
+        "click:askForAuthorization": {
+          "name": "click:askForAuthorization",
           "description": "",
           "type": {
             "name": "other",
@@ -458,7 +458,7 @@
           }
         }
       },
-      "apiDescription": "## Events\n\n```\nexport type FSDialogChatBotUsageLimitBodyEvents = {\n  \"click:cancel\": any[];\n  \"click:ask-for-authorization\": any[];\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSDialogChatBotUsageLimitBodyExposed = {\n  ColorEnum: typeof ColorEnum;\n  CardVariants: typeof CardVariants;\n  usageRate: number;\n  chatBudget: ChatBudgetInfos | null;\n  periodEndDate: string;\n}\n```",
+      "apiDescription": "## Events\n\n```\nexport type FSDialogChatBotUsageLimitBodyEvents = {\n  \"click:cancel\": any[];\n  \"click:askForAuthorization\": any[];\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSDialogChatBotUsageLimitBodyExposed = {\n  ColorEnum: typeof ColorEnum;\n  CardVariants: typeof CardVariants;\n  usageRate: number;\n  chatBudget: ChatBudgetInfos | null;\n  periodEndDate: string;\n}\n```",
       "renderer": "vue3"
     }
   }

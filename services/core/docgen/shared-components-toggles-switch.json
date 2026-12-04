@@ -432,6 +432,14 @@
         ],
         "exposed": [
           {
+            "name": "props",
+            "type": "LooseRequired<Readonly<ExtractPropTypes<{ label: { type: PropType<string | null>; required: false; default: null; }; description: { type: PropType<string | null>; required: false; default: null; }; modelValue: { type: PropType<boolean | null>; required: false; default: boolean; }; variant: { type: PropType<\"left\" | \"right\">; required: false; default: string; }; color: { type: PropType<string>; required: false; default: ColorEnum; }; rules: { type: PropType<any[]>; required: false; default: () => never[]; }; messages: { type: PropType<string[]>; required: false; default: null; }; disabled: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>",
+            "description": "",
+            "tags": [],
+            "schema": "LooseRequired<Readonly<ExtractPropTypes<{ label: { type: PropType<string | null>; required: false; default: null; }; description: { type: PropType<string | null>; required: false; default: null; }; modelValue: { type: PropType<boolean | null>; required: false; default: boolean; }; variant: { type: PropType<\"left\" | \"right\">; required: false; default: string; }; color: { type: PropType<string>; required: false; default: ColorEnum; }; rules: { type: PropType<any[]>; required: false; default: () => never[]; }; messages: { type: PropType<string[]>; required: false; default: null; }; disabled: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>",
+            "declarations": []
+          },
+          {
             "name": "validateOn",
             "type": "\"submit\" | \"input\"",
             "description": "",
@@ -668,6 +676,23 @@
             "disable": true
           }
         },
+        "props": {
+          "name": "props",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "LooseRequired<Readonly<ExtractPropTypes<{ label: { type: PropType<string | null>; required: false; default: null; }; description: { type: PropType<string | null>; required: false; default: null; }; modelValue: { type: PropType<boolean | null>; required: false; default: boolean; }; variant: { type: PropType<\"left\" | \"right\">; required: false; default: string; }; color: { type: PropType<string>; required: false; default: ColorEnum; }; rules: { type: PropType<any[]>; required: false; default: () => never[]; }; messages: { type: PropType<string[]>; required: false; default: null; }; disabled: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>"
+          },
+          "table": {
+            "type": {
+              "summary": "LooseRequired<Readonly<ExtractPropTypes<{ label: { type: PropType<string | null>; required: false; default: null; }; description: { type: PropType<string | null>; required: false; default: null; }; modelValue: { type: PropType<boolean | null>; required: false; default: boolean; }; variant: { type: PropType<\"left\" | \"right\">; required: false; default: string; }; color: { type: PropType<string>; required: false; default: ColorEnum; }; rules: { type: PropType<any[]>; required: false; default: () => never[]; }; messages: { type: PropType<string[]>; required: false; default: null; }; disabled: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any); }> & {}>"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
         "validateOn": {
           "name": "validateOn",
           "description": "",
@@ -720,7 +745,7 @@
           }
         }
       },
-      "apiDescription": "## Models\n\nTwo-way bindings. Bind each one with the `v-model` syntax shown next to it — do not pass the prop and listen to its `update:` event separately.\n\n```\nexport type FSSwitchModels = {\n  /** @default false */\n  modelValue?: boolean | null; // v-model=\"...\"\n}\n```\n\n## Props\n\n```\nexport type FSSwitchProps = {\n  /** @default null */\n  label?: string | null;\n  /** @default null */\n  description?: string | null;\n  /** @default null */\n  messages?: string[];\n  /** @default false */\n  disabled?: boolean;\n  /** @default \"left\" */\n  variant?: \"left\" | \"right\";\n  /** @default ColorEnum.Primary */\n  color?: string;\n  /** @default [] */\n  rules?: any[];\n}\n```\n\n## Events\n\n```\nexport type FSSwitchEvents = {\n  \"update:modelValue\": any[];\n}\n```\n\n## Slots\n\nEach slot is typed with the props it passes to its content.\n\n```\nexport type FSSwitchSlots = {\n  description: {};\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSSwitchExposed = {\n  validateOn: \"submit\" | \"input\";\n  font: \"text-body\" | \"text-button\";\n  onToggle: () => void;\n}\n```",
+      "apiDescription": "## Models\n\nTwo-way bindings. Bind each one with the `v-model` syntax shown next to it — do not pass the prop and listen to its `update:` event separately.\n\n```\nexport type FSSwitchModels = {\n  /** @default false */\n  modelValue?: boolean | null; // v-model=\"...\"\n}\n```\n\n## Props\n\n```\nexport type FSSwitchProps = {\n  /** @default null */\n  label?: string | null;\n  /** @default null */\n  description?: string | null;\n  /** @default null */\n  messages?: string[];\n  /** @default false */\n  disabled?: boolean;\n  /** @default \"left\" */\n  variant?: \"left\" | \"right\";\n  /** @default ColorEnum.Primary */\n  color?: string;\n  /** @default [] */\n  rules?: any[];\n}\n```\n\n## Events\n\n```\nexport type FSSwitchEvents = {\n  \"update:modelValue\": any[];\n}\n```\n\n## Slots\n\nEach slot is typed with the props it passes to its content.\n\n```\nexport type FSSwitchSlots = {\n  description: {};\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSSwitchExposed = {\n  props: LooseRequired<Readonly<ExtractPropTypes<{ label: { type: PropType<string | null>; required: false; default: null; }; description: { type: PropType<string | null>; required: false; default: null; }; modelValue: { type: PropType<boolean | null>; required: false; default: boolean; }; variant: { type: PropType<\"left\" | \"right\">; required: false; default: string; }; color: { type: PropType<string>; required: false; default: ColorEnum; }; rules: { type: PropType<any[]>; required: false; default: () => never[]; }; messages: { type: PropType<string[]>; required: false; default: null; }; disabled: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>;\n  validateOn: \"submit\" | \"input\";\n  font: \"text-body\" | \"text-button\";\n  onToggle: () => void;\n}\n```",
       "renderer": "vue3"
     }
   }

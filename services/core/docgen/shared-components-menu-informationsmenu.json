@@ -484,6 +484,14 @@
         ],
         "exposed": [
           {
+            "name": "props",
+            "type": "LooseRequired<Readonly<ExtractPropTypes<{ content: { type: PropType<string | null>; required: false; default: null; }; location: { type: StringConstructor; default: string; }; width: { type: PropType<string | number | string[] | number[] | null>; default: null; }; maxWidth: { type: PropType<string | number | string[] | number[] | null>; default: null; }; padding: { type: PropType<string | number | string[] | number[] | null>; default: string; }; iconSize: { type: StringConstructor; default: string; }; iconColor: { type: PropType<string>; default: ColorEnum; }; showCloseButton: { type: BooleanConstructor; default: boolean; }; lineClamp: { type: NumberConstructor; default: number; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>",
+            "description": "",
+            "tags": [],
+            "schema": "LooseRequired<Readonly<ExtractPropTypes<{ content: { type: PropType<string | null>; required: false; default: null; }; location: { type: StringConstructor; default: string; }; width: { type: PropType<string | number | string[] | number[] | null>; default: null; }; maxWidth: { type: PropType<string | number | string[] | number[] | null>; default: null; }; padding: { type: PropType<string | number | string[] | number[] | null>; default: string; }; iconSize: { type: StringConstructor; default: string; }; iconColor: { type: PropType<string>; default: ColorEnum; }; showCloseButton: { type: BooleanConstructor; default: boolean; }; lineClamp: { type: NumberConstructor; default: number; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>",
+            "declarations": []
+          },
+          {
             "name": "ColorEnum",
             "type": "typeof ColorEnum",
             "description": "",
@@ -822,6 +830,23 @@
             "category": "slots"
           }
         },
+        "props": {
+          "name": "props",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "LooseRequired<Readonly<ExtractPropTypes<{ content: { type: PropType<string | null>; required: false; default: null; }; location: { type: StringConstructor; default: string; }; width: { type: PropType<string | number | string[] | number[] | null>; default: null; }; maxWidth: { type: PropType<string | number | string[] | number[] | null>; default: null; }; padding: { type: PropType<string | number | string[] | number[] | null>; default: string; }; iconSize: { type: StringConstructor; default: string; }; iconColor: { type: PropType<string>; default: ColorEnum; }; showCloseButton: { type: BooleanConstructor; default: boolean; }; lineClamp: { type: NumberConstructor; default: number; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>"
+          },
+          "table": {
+            "type": {
+              "summary": "LooseRequired<Readonly<ExtractPropTypes<{ content: { type: PropType<string | null>; required: false; default: null; }; location: { type: StringConstructor; default: string; }; width: { type: PropType<string | number | string[] | number[] | null>; default: null; }; maxWidth: { type: PropType<string | number | string[] | number[] | null>; default: null; }; padding: { type: PropType<string | number | string[] | number[] | null>; default: string; }; iconSize: { type: StringConstructor; default: string; }; iconColor: { type: PropType<string>; default: ColorEnum; }; showCloseButton: { type: BooleanConstructor; default: boolean; }; lineClamp: { type: NumberConstructor; default: number; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any); }> & {}>"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
         "ColorEnum": {
           "name": "ColorEnum",
           "description": "",
@@ -874,7 +899,7 @@
           }
         }
       },
-      "apiDescription": "## Props\n\n```\nexport type FSInformationsMenuProps = {\n  /** @default 4 */\n  lineClamp?: number;\n  /** @default null */\n  width?: string | number | string[] | number[] | null;\n  /** @default null */\n  maxWidth?: string | number | string[] | number[] | null;\n  /** @default \"16px 8px\" */\n  padding?: string | number | string[] | number[] | null;\n  /** @default \"18px\" */\n  iconSize?: string;\n  /** @default \"top\" */\n  location?: string;\n  /** @default null */\n  content?: string | null;\n  /** @default ColorEnum.Primary */\n  iconColor?: string;\n  /** @default true */\n  showCloseButton?: boolean;\n}\n```\n\n## Events\n\n```\nexport type FSInformationsMenuEvents = {\n  \"update:modelValue\": any[];\n}\n```\n\n## Slots\n\nEach slot is typed with the props it passes to its content.\n\n```\nexport type FSInformationsMenuSlots = {\n  activator: {};\n  menuContent: {};\n  cardContent: {};\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSInformationsMenuExposed = {\n  ColorEnum: typeof ColorEnum;\n  modelValue: boolean;\n  lightColors: ColorVariations;\n}\n```",
+      "apiDescription": "## Props\n\n```\nexport type FSInformationsMenuProps = {\n  /** @default 4 */\n  lineClamp?: number;\n  /** @default null */\n  width?: string | number | string[] | number[] | null;\n  /** @default null */\n  maxWidth?: string | number | string[] | number[] | null;\n  /** @default \"16px 8px\" */\n  padding?: string | number | string[] | number[] | null;\n  /** @default \"18px\" */\n  iconSize?: string;\n  /** @default \"top\" */\n  location?: string;\n  /** @default null */\n  content?: string | null;\n  /** @default ColorEnum.Primary */\n  iconColor?: string;\n  /** @default true */\n  showCloseButton?: boolean;\n}\n```\n\n## Events\n\n```\nexport type FSInformationsMenuEvents = {\n  \"update:modelValue\": any[];\n}\n```\n\n## Slots\n\nEach slot is typed with the props it passes to its content.\n\n```\nexport type FSInformationsMenuSlots = {\n  activator: {};\n  menuContent: {};\n  cardContent: {};\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSInformationsMenuExposed = {\n  props: LooseRequired<Readonly<ExtractPropTypes<{ content: { type: PropType<string | null>; required: false; default: null; }; location: { type: StringConstructor; default: string; }; width: { type: PropType<string | number | string[] | number[] | null>; default: null; }; maxWidth: { type: PropType<string | number | string[] | number[] | null>; default: null; }; padding: { type: PropType<string | number | string[] | number[] | null>; default: string; }; iconSize: { type: StringConstructor; default: string; }; iconColor: { type: PropType<string>; default: ColorEnum; }; showCloseButton: { type: BooleanConstructor; default: boolean; }; lineClamp: { type: NumberConstructor; default: number; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>;\n  ColorEnum: typeof ColorEnum;\n  modelValue: boolean;\n  lightColors: ColorVariations;\n}\n```",
       "renderer": "vue3"
     }
   }

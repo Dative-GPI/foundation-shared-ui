@@ -349,6 +349,14 @@
         "slots": [],
         "exposed": [
           {
+            "name": "props",
+            "type": "LooseRequired<Readonly<ExtractPropTypes<{ tableCode: { type: PropType<string | null>; required: false; default: null; }; foldersFilters: { type: PropType<FolderFilters>; default: undefined; required: false; }; itemTo: { type: PropType<(item: DashboardInfos) => Partial<RouteLocation>>; required: false; }; modelValue: { type: PropType<string[]>; required: false; default: () => never[]; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>",
+            "description": "",
+            "tags": [],
+            "schema": "LooseRequired<Readonly<ExtractPropTypes<{ tableCode: { type: PropType<string | null>; required: false; default: null; }; foldersFilters: { type: PropType<FolderFilters>; default: undefined; required: false; }; itemTo: { type: PropType<(item: DashboardInfos) => Partial<RouteLocation>>; required: false; }; modelValue: { type: PropType<string[]>; required: false; default: () => never[]; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>",
+            "declarations": []
+          },
+          {
             "name": "fetchingFolders",
             "type": "boolean",
             "description": "",
@@ -497,6 +505,23 @@
             "disable": true
           }
         },
+        "props": {
+          "name": "props",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "LooseRequired<Readonly<ExtractPropTypes<{ tableCode: { type: PropType<string | null>; required: false; default: null; }; foldersFilters: { type: PropType<FolderFilters>; default: undefined; required: false; }; itemTo: { type: PropType<(item: DashboardInfos) => Partial<RouteLocation>>; required: false; }; modelValue: { type: PropType<string[]>; required: false; default: () => never[]; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>"
+          },
+          "table": {
+            "type": {
+              "summary": "LooseRequired<Readonly<ExtractPropTypes<{ tableCode: { type: PropType<string | null>; required: false; default: null; }; foldersFilters: { type: PropType<FolderFilters>; default: undefined; required: false; }; itemTo: { type: PropType<(item: DashboardInfos) => Partial<RouteLocation>>; required: false; }; modelValue: { type: PropType<string[]>; required: false; default: () => never[]; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any); }> & {}>"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
         "fetchingFolders": {
           "name": "fetchingFolders",
           "description": "",
@@ -566,7 +591,7 @@
           }
         }
       },
-      "apiDescription": "## Models\n\nTwo-way bindings. Bind each one with the `v-model` syntax shown next to it — do not pass the prop and listen to its `update:` event separately.\n\n```\nexport type FSBaseFoldersListModels = {\n  /** @default [] */\n  modelValue?: string[]; // v-model=\"...\"\n}\n```\n\n## Props\n\n```\nexport type FSBaseFoldersListProps = {\n  /** @default null */\n  tableCode?: string | null;\n  /** @default undefined */\n  foldersFilters?: FolderFilters;\n  itemTo?: ((item: DashboardInfos) => Partial<RouteLocation>);\n}\n```\n\n## Events\n\n```\nexport type FSBaseFoldersListEvents = {\n  \"update:modelValue\": any[];\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSBaseFoldersListExposed = {\n  fetchingFolders: boolean;\n  folders: FolderInfos[];\n  onSelect: (values: string[]) => void;\n  isSelected: (id: string) => boolean;\n}\n```",
+      "apiDescription": "## Models\n\nTwo-way bindings. Bind each one with the `v-model` syntax shown next to it — do not pass the prop and listen to its `update:` event separately.\n\n```\nexport type FSBaseFoldersListModels = {\n  /** @default [] */\n  modelValue?: string[]; // v-model=\"...\"\n}\n```\n\n## Props\n\n```\nexport type FSBaseFoldersListProps = {\n  /** @default null */\n  tableCode?: string | null;\n  /** @default undefined */\n  foldersFilters?: FolderFilters;\n  itemTo?: ((item: DashboardInfos) => Partial<RouteLocation>);\n}\n```\n\n## Events\n\n```\nexport type FSBaseFoldersListEvents = {\n  \"update:modelValue\": any[];\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSBaseFoldersListExposed = {\n  props: LooseRequired<Readonly<ExtractPropTypes<{ tableCode: { type: PropType<string | null>; required: false; default: null; }; foldersFilters: { type: PropType<FolderFilters>; default: undefined; required: false; }; itemTo: { type: PropType<(item: DashboardInfos) => Partial<RouteLocation>>; required: false; }; modelValue: { type: PropType<string[]>; required: false; default: () => never[]; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>;\n  fetchingFolders: boolean;\n  folders: FolderInfos[];\n  onSelect: (values: string[]) => void;\n  isSelected: (id: string) => boolean;\n}\n```",
       "renderer": "vue3",
       "subcomponents": {
         "FSDataTable": {
@@ -691,6 +716,23 @@
                 "category": "props"
               }
             },
+            "props": {
+              "name": "props",
+              "description": "",
+              "type": {
+                "name": "other",
+                "value": "LooseRequired<Readonly<ExtractPropTypes<{ items: { type: PropType<any[]>; required: true; }; defaultMode: { type: PropType<\"table\" | \"iterator\">; required: false; default: string; }; tableCode: { type: PropType<string | null>; required: false; default: null; }; debounceTime: { type: NumberConstructor; required: false; default: number; }; extraHeaders: { type: PropType<FSDataTableColumn[]>; required: false; default: () => never[]; }; headersOptions: { type: PropType<{ [key: string]: Partial<FSDataTableColumn>; }>; required: false; default: () => {}; }; }>> & Readonly<{}> & {}>"
+              },
+              "table": {
+                "type": {
+                  "summary": "LooseRequired<Readonly<ExtractPropTypes<{ items: { type: PropType<any[]>; required: true; }; defaultMode: { type: PropType<\"table\" | \"iterator\">; required: false; default: string; }; tableCode: { type: PropType<string | null>; required: false; default: null; }; debounceTime: { type: NumberConstructor; required: false; default: number; }; extraHeaders: { type: PropType<FSDataTableColumn[]>; required: false; default: () => never[]; }; headersOptions: { type: PropType<{ [key: string]: Partial<FSDataTableColumn>; }>; required: false; default: () => {}; }; }>> & Readonly<{}> & {}>"
+                },
+                "category": "exposed"
+              },
+              "control": {
+                "disable": true
+              }
+            },
             "gettingUserOrganisationTable": {
               "name": "gettingUserOrganisationTable",
               "description": "",
@@ -760,7 +802,7 @@
               }
             }
           },
-          "apiDescription": "## Props\n\n```\nexport type FSDataTableProps = {\n  /** @default [] */\n  extraHeaders?: FSDataTableColumn[];\n  /** @default \"table\" */\n  defaultMode?: \"table\" | \"iterator\";\n  /** @default null */\n  tableCode?: string | null;\n  /** @default 1000 */\n  debounceTime?: number;\n  /** @default {} */\n  headersOptions?: { [key: string]: Partial<FSDataTableColumn>; };\n  items: any[];\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSDataTableExposed = {\n  gettingUserOrganisationTable: boolean;\n  computedTable: { mode: \"table\" | \"iterator\"; headers: any; sortBy?: { key: string | null; order: \"asc\" | \"desc\" | null; } | null | undefined; rowsPerPage?: -1 | 10 | 30 | undefined; showFilters?: boolean | undefined; filters?: { [key: string]: FSDataTableFilter[]; } | undefined; page?: number | undefined; };\n  initialized: boolean;\n  table: { headers: { [x: string]: any; text?: string | null | undefined; value?: string | null | undefined; index: number; hidden: boolean; width?: string | number | null | undefined; sortable?: boolean | null | undefined; sort?: ((a: any, b: any) => number) | null | undefined; sortRaw?: ((a: any, b: any) => number) | null | undefined; filterable?: boolean | null | undefined; fixedFilters?: { value: any; text: string; }[] | null | undefined; methodFilter?: ((value: any, property: any) => boolean) | null | undefined; methodFilterRaw?: ((value: any, item: any) => boolean) | null | undefined; filter?: ((value: any, search: string, item: any) => boolean) | null | undefined; innerValue?: ((value: any) => any) | null | undefined; slotName?: string | null | undefined; }[]; sortBy: { key: string | null; order: \"asc\" | \"desc\" | null; } | null; mode: \"table\" | \"iterator\" | null; rowsPerPage: -1 | 10 | 30; showFilters: boolean; filters: { [key: string]: FSDataTableFilter[]; }; page: number; } | null;\n}\n```",
+          "apiDescription": "## Props\n\n```\nexport type FSDataTableProps = {\n  /** @default [] */\n  extraHeaders?: FSDataTableColumn[];\n  /** @default \"table\" */\n  defaultMode?: \"table\" | \"iterator\";\n  /** @default null */\n  tableCode?: string | null;\n  /** @default 1000 */\n  debounceTime?: number;\n  /** @default {} */\n  headersOptions?: { [key: string]: Partial<FSDataTableColumn>; };\n  items: any[];\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSDataTableExposed = {\n  props: LooseRequired<Readonly<ExtractPropTypes<{ items: { type: PropType<any[]>; required: true; }; defaultMode: { type: PropType<\"table\" | \"iterator\">; required: false; default: string; }; tableCode: { type: PropType<string | null>; required: false; default: null; }; debounceTime: { type: NumberConstructor; required: false; default: number; }; extraHeaders: { type: PropType<FSDataTableColumn[]>; required: false; default: () => never[]; }; headersOptions: { type: PropType<{ [key: string]: Partial<FSDataTableColumn>; }>; required: false; default: () => {}; }; }>> & Readonly<{}> & {}>;\n  gettingUserOrganisationTable: boolean;\n  computedTable: { mode: \"table\" | \"iterator\"; headers: any; sortBy?: { key: string | null; order: \"asc\" | \"desc\" | null; } | null | undefined; rowsPerPage?: -1 | 10 | 30 | undefined; showFilters?: boolean | undefined; filters?: { [key: string]: FSDataTableFilter[]; } | undefined; page?: number | undefined; };\n  initialized: boolean;\n  table: { headers: { [x: string]: any; text?: string | null | undefined; value?: string | null | undefined; index: number; hidden: boolean; width?: string | number | null | undefined; sortable?: boolean | null | undefined; sort?: ((a: any, b: any) => number) | null | undefined; sortRaw?: ((a: any, b: any) => number) | null | undefined; filterable?: boolean | null | undefined; fixedFilters?: { value: any; text: string; }[] | null | undefined; methodFilter?: ((value: any, property: any) => boolean) | null | undefined; methodFilterRaw?: ((value: any, item: any) => boolean) | null | undefined; filter?: ((value: any, search: string, item: any) => boolean) | null | undefined; innerValue?: ((value: any) => any) | null | undefined; slotName?: string | null | undefined; }[]; sortBy: { key: string | null; order: \"asc\" | \"desc\" | null; } | null; mode: \"table\" | \"iterator\" | null; rowsPerPage: -1 | 10 | 30; showFilters: boolean; filters: { [key: string]: FSDataTableFilter[]; }; page: number; } | null;\n}\n```",
           "renderer": "vue3"
         }
       }

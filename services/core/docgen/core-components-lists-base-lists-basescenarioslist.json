@@ -401,6 +401,14 @@
         "slots": [],
         "exposed": [
           {
+            "name": "props",
+            "type": "LooseRequired<Readonly<ExtractPropTypes<{ tableCode: { type: PropType<string | null>; required: false; default: null; }; modelValue: { type: PropType<string[]>; default: () => never[]; required: false; }; scenarioOrganisationFilters: { type: PropType<ScenarioOrganisationFilters>; required: false; default: null; }; scenarioOrganisationTypeFilters: { type: PropType<ScenarioOrganisationTypeFilters>; required: false; default: null; }; showAssociation: { type: BooleanConstructor; required: false; default: boolean; }; scope: { type: PropType<ApplicationScope>; required: false; default: ApplicationScope; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>",
+            "description": "",
+            "tags": [],
+            "schema": "LooseRequired<Readonly<ExtractPropTypes<{ tableCode: { type: PropType<string | null>; required: false; default: null; }; modelValue: { type: PropType<string[]>; default: () => never[]; required: false; }; scenarioOrganisationFilters: { type: PropType<ScenarioOrganisationFilters>; required: false; default: null; }; scenarioOrganisationTypeFilters: { type: PropType<ScenarioOrganisationTypeFilters>; required: false; default: null; }; showAssociation: { type: BooleanConstructor; required: false; default: boolean; }; scope: { type: PropType<ApplicationScope>; required: false; default: ApplicationScope; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>",
+            "declarations": []
+          },
+          {
             "name": "fetchingScenarioOrganisationTypes",
             "type": "boolean",
             "description": "",
@@ -693,6 +701,23 @@
             "disable": true
           }
         },
+        "props": {
+          "name": "props",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "LooseRequired<Readonly<ExtractPropTypes<{ tableCode: { type: PropType<string | null>; required: false; default: null; }; modelValue: { type: PropType<string[]>; default: () => never[]; required: false; }; scenarioOrganisationFilters: { type: PropType<ScenarioOrganisationFilters>; required: false; default: null; }; scenarioOrganisationTypeFilters: { type: PropType<ScenarioOrganisationTypeFilters>; required: false; default: null; }; showAssociation: { type: BooleanConstructor; required: false; default: boolean; }; scope: { type: PropType<ApplicationScope>; required: false; default: ApplicationScope; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>"
+          },
+          "table": {
+            "type": {
+              "summary": "LooseRequired<Readonly<ExtractPropTypes<{ tableCode: { type: PropType<string | null>; required: false; default: null; }; modelValue: { type: PropType<string[]>; default: () => never[]; required: false; }; scenarioOrganisationFilters: { type: PropType<ScenarioOrganisationFilters>; required: false; default: null; }; scenarioOrganisationTypeFilters: { type: PropType<ScenarioOrganisationTypeFilters>; required: false; default: null; }; showAssociation: { type: BooleanConstructor; required: false; default: boolean; }; scope: { type: PropType<ApplicationScope>; required: false; default: ApplicationScope; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any); }> & {}>"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
         "fetchingScenarioOrganisationTypes": {
           "name": "fetchingScenarioOrganisationTypes",
           "description": "",
@@ -881,7 +906,7 @@
           }
         }
       },
-      "apiDescription": "## Models\n\nTwo-way bindings. Bind each one with the `v-model` syntax shown next to it — do not pass the prop and listen to its `update:` event separately.\n\n```\nexport type FSBaseScenariosListModels = {\n  /** @default [] */\n  modelValue?: string[]; // v-model=\"...\"\n}\n```\n\n## Props\n\n```\nexport type FSBaseScenariosListProps = {\n  /** @default ApplicationScope.None */\n  scope?: ApplicationScope;\n  /** @default null */\n  tableCode?: string | null;\n  /** @default null */\n  scenarioOrganisationTypeFilters?: ScenarioOrganisationTypeFilters;\n  /** @default null */\n  scenarioOrganisationFilters?: ScenarioOrganisationFilters;\n  /** @default true */\n  showAssociation?: boolean;\n}\n```\n\n## Events\n\n```\nexport type FSBaseScenariosListEvents = {\n  \"update:modelValue\": any[];\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSBaseScenariosListExposed = {\n  fetchingScenarioOrganisationTypes: boolean;\n  fetchingScenarioOrganisations: boolean;\n  scenarioOrganisationTypes: ScenarioOrganisationTypeInfos[];\n  scenarioOrganisations: ScenarioOrganisationInfos[];\n  headerAssociation: { columnId: string; text: string; value: string; sortable: boolean; filterable: boolean; index: number; hidden: boolean; }[] | undefined;\n  ApplicationScope: typeof ApplicationScope;\n  headersOptions: { criticity: { fixedFilters: { value: any; text: string; }[]; methodFilter: (value: Criticity, item: Criticity) => boolean; }; };\n  AlertTools: { statusIcon(value: AlertStatus): string; statusLabel(value: AlertStatus): string; statusAlternativeColor(value: AlertStatus): string; statusAlternativeIcon(value: AlertStatus): string; criticityColor(value: Criticity): ColorEnum; criticityIcon(value: Criticity): string; criticityLabel(value: Criticity): string; statusColor(status: AlertStatus): ColorEnum; formatValue(value: string): string | number; };\n  ColorEnum: typeof ColorEnum;\n  scenarios: { id: string; modelId: string | null; dataCategoryId: string | null; dataCategoryLabel: string; scenarioId: string; scope: ApplicationScope; label: string; modelLabel: string; code: string; icon: string; tags: string[]; criticity: Criticity; parameters: ScenarioParameter[]; }[];\n  routerLink: (item: any) => Partial<RouteLocation>;\n}\n```",
+      "apiDescription": "## Models\n\nTwo-way bindings. Bind each one with the `v-model` syntax shown next to it — do not pass the prop and listen to its `update:` event separately.\n\n```\nexport type FSBaseScenariosListModels = {\n  /** @default [] */\n  modelValue?: string[]; // v-model=\"...\"\n}\n```\n\n## Props\n\n```\nexport type FSBaseScenariosListProps = {\n  /** @default ApplicationScope.None */\n  scope?: ApplicationScope;\n  /** @default null */\n  tableCode?: string | null;\n  /** @default null */\n  scenarioOrganisationTypeFilters?: ScenarioOrganisationTypeFilters;\n  /** @default null */\n  scenarioOrganisationFilters?: ScenarioOrganisationFilters;\n  /** @default true */\n  showAssociation?: boolean;\n}\n```\n\n## Events\n\n```\nexport type FSBaseScenariosListEvents = {\n  \"update:modelValue\": any[];\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSBaseScenariosListExposed = {\n  props: LooseRequired<Readonly<ExtractPropTypes<{ tableCode: { type: PropType<string | null>; required: false; default: null; }; modelValue: { type: PropType<string[]>; default: () => never[]; required: false; }; scenarioOrganisationFilters: { type: PropType<ScenarioOrganisationFilters>; required: false; default: null; }; scenarioOrganisationTypeFilters: { type: PropType<ScenarioOrganisationTypeFilters>; required: false; default: null; }; showAssociation: { type: BooleanConstructor; required: false; default: boolean; }; scope: { type: PropType<ApplicationScope>; required: false; default: ApplicationScope; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>;\n  fetchingScenarioOrganisationTypes: boolean;\n  fetchingScenarioOrganisations: boolean;\n  scenarioOrganisationTypes: ScenarioOrganisationTypeInfos[];\n  scenarioOrganisations: ScenarioOrganisationInfos[];\n  headerAssociation: { columnId: string; text: string; value: string; sortable: boolean; filterable: boolean; index: number; hidden: boolean; }[] | undefined;\n  ApplicationScope: typeof ApplicationScope;\n  headersOptions: { criticity: { fixedFilters: { value: any; text: string; }[]; methodFilter: (value: Criticity, item: Criticity) => boolean; }; };\n  AlertTools: { statusIcon(value: AlertStatus): string; statusLabel(value: AlertStatus): string; statusAlternativeColor(value: AlertStatus): string; statusAlternativeIcon(value: AlertStatus): string; criticityColor(value: Criticity): ColorEnum; criticityIcon(value: Criticity): string; criticityLabel(value: Criticity): string; statusColor(status: AlertStatus): ColorEnum; formatValue(value: string): string | number; };\n  ColorEnum: typeof ColorEnum;\n  scenarios: { id: string; modelId: string | null; dataCategoryId: string | null; dataCategoryLabel: string; scenarioId: string; scope: ApplicationScope; label: string; modelLabel: string; code: string; icon: string; tags: string[]; criticity: Criticity; parameters: ScenarioParameter[]; }[];\n  routerLink: (item: any) => Partial<RouteLocation>;\n}\n```",
       "renderer": "vue3",
       "subcomponents": {
         "FSDataTable": {
@@ -1006,6 +1031,23 @@
                 "category": "props"
               }
             },
+            "props": {
+              "name": "props",
+              "description": "",
+              "type": {
+                "name": "other",
+                "value": "LooseRequired<Readonly<ExtractPropTypes<{ items: { type: PropType<any[]>; required: true; }; defaultMode: { type: PropType<\"table\" | \"iterator\">; required: false; default: string; }; tableCode: { type: PropType<string | null>; required: false; default: null; }; debounceTime: { type: NumberConstructor; required: false; default: number; }; extraHeaders: { type: PropType<FSDataTableColumn[]>; required: false; default: () => never[]; }; headersOptions: { type: PropType<{ [key: string]: Partial<FSDataTableColumn>; }>; required: false; default: () => {}; }; }>> & Readonly<{}> & {}>"
+              },
+              "table": {
+                "type": {
+                  "summary": "LooseRequired<Readonly<ExtractPropTypes<{ items: { type: PropType<any[]>; required: true; }; defaultMode: { type: PropType<\"table\" | \"iterator\">; required: false; default: string; }; tableCode: { type: PropType<string | null>; required: false; default: null; }; debounceTime: { type: NumberConstructor; required: false; default: number; }; extraHeaders: { type: PropType<FSDataTableColumn[]>; required: false; default: () => never[]; }; headersOptions: { type: PropType<{ [key: string]: Partial<FSDataTableColumn>; }>; required: false; default: () => {}; }; }>> & Readonly<{}> & {}>"
+                },
+                "category": "exposed"
+              },
+              "control": {
+                "disable": true
+              }
+            },
             "gettingUserOrganisationTable": {
               "name": "gettingUserOrganisationTable",
               "description": "",
@@ -1075,7 +1117,7 @@
               }
             }
           },
-          "apiDescription": "## Props\n\n```\nexport type FSDataTableProps = {\n  /** @default [] */\n  extraHeaders?: FSDataTableColumn[];\n  /** @default \"table\" */\n  defaultMode?: \"table\" | \"iterator\";\n  /** @default null */\n  tableCode?: string | null;\n  /** @default 1000 */\n  debounceTime?: number;\n  /** @default {} */\n  headersOptions?: { [key: string]: Partial<FSDataTableColumn>; };\n  items: any[];\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSDataTableExposed = {\n  gettingUserOrganisationTable: boolean;\n  computedTable: { mode: \"table\" | \"iterator\"; headers: any; sortBy?: { key: string | null; order: \"asc\" | \"desc\" | null; } | null | undefined; rowsPerPage?: -1 | 10 | 30 | undefined; showFilters?: boolean | undefined; filters?: { [key: string]: FSDataTableFilter[]; } | undefined; page?: number | undefined; };\n  initialized: boolean;\n  table: { headers: { [x: string]: any; text?: string | null | undefined; value?: string | null | undefined; index: number; hidden: boolean; width?: string | number | null | undefined; sortable?: boolean | null | undefined; sort?: ((a: any, b: any) => number) | null | undefined; sortRaw?: ((a: any, b: any) => number) | null | undefined; filterable?: boolean | null | undefined; fixedFilters?: { value: any; text: string; }[] | null | undefined; methodFilter?: ((value: any, property: any) => boolean) | null | undefined; methodFilterRaw?: ((value: any, item: any) => boolean) | null | undefined; filter?: ((value: any, search: string, item: any) => boolean) | null | undefined; innerValue?: ((value: any) => any) | null | undefined; slotName?: string | null | undefined; }[]; sortBy: { key: string | null; order: \"asc\" | \"desc\" | null; } | null; mode: \"table\" | \"iterator\" | null; rowsPerPage: -1 | 10 | 30; showFilters: boolean; filters: { [key: string]: FSDataTableFilter[]; }; page: number; } | null;\n}\n```",
+          "apiDescription": "## Props\n\n```\nexport type FSDataTableProps = {\n  /** @default [] */\n  extraHeaders?: FSDataTableColumn[];\n  /** @default \"table\" */\n  defaultMode?: \"table\" | \"iterator\";\n  /** @default null */\n  tableCode?: string | null;\n  /** @default 1000 */\n  debounceTime?: number;\n  /** @default {} */\n  headersOptions?: { [key: string]: Partial<FSDataTableColumn>; };\n  items: any[];\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSDataTableExposed = {\n  props: LooseRequired<Readonly<ExtractPropTypes<{ items: { type: PropType<any[]>; required: true; }; defaultMode: { type: PropType<\"table\" | \"iterator\">; required: false; default: string; }; tableCode: { type: PropType<string | null>; required: false; default: null; }; debounceTime: { type: NumberConstructor; required: false; default: number; }; extraHeaders: { type: PropType<FSDataTableColumn[]>; required: false; default: () => never[]; }; headersOptions: { type: PropType<{ [key: string]: Partial<FSDataTableColumn>; }>; required: false; default: () => {}; }; }>> & Readonly<{}> & {}>;\n  gettingUserOrganisationTable: boolean;\n  computedTable: { mode: \"table\" | \"iterator\"; headers: any; sortBy?: { key: string | null; order: \"asc\" | \"desc\" | null; } | null | undefined; rowsPerPage?: -1 | 10 | 30 | undefined; showFilters?: boolean | undefined; filters?: { [key: string]: FSDataTableFilter[]; } | undefined; page?: number | undefined; };\n  initialized: boolean;\n  table: { headers: { [x: string]: any; text?: string | null | undefined; value?: string | null | undefined; index: number; hidden: boolean; width?: string | number | null | undefined; sortable?: boolean | null | undefined; sort?: ((a: any, b: any) => number) | null | undefined; sortRaw?: ((a: any, b: any) => number) | null | undefined; filterable?: boolean | null | undefined; fixedFilters?: { value: any; text: string; }[] | null | undefined; methodFilter?: ((value: any, property: any) => boolean) | null | undefined; methodFilterRaw?: ((value: any, item: any) => boolean) | null | undefined; filter?: ((value: any, search: string, item: any) => boolean) | null | undefined; innerValue?: ((value: any) => any) | null | undefined; slotName?: string | null | undefined; }[]; sortBy: { key: string | null; order: \"asc\" | \"desc\" | null; } | null; mode: \"table\" | \"iterator\" | null; rowsPerPage: -1 | 10 | 30; showFilters: boolean; filters: { [key: string]: FSDataTableFilter[]; }; page: number; } | null;\n}\n```",
           "renderer": "vue3"
         }
       }

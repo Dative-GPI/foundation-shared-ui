@@ -325,7 +325,16 @@
           }
         ],
         "slots": [],
-        "exposed": [],
+        "exposed": [
+          {
+            "name": "props",
+            "type": "LooseRequired<Readonly<ExtractPropTypes<{ widgetWidth: { type: NumberConstructor; required: true; }; widgetHeight: { type: NumberConstructor; required: true; }; hideBorders: { type: BooleanConstructor; required: true; }; }>> & Readonly<{ \"onUpdate:widgetWidth\"?: ((...args: any[]) => any) | undefined; \"onUpdate:widgetHeight\"?: ((...args: any[]) => any) | undefined; \"onUpdate:hideBorders\"?: ((...args: any[]) => any) | undefined; }> & {}>",
+            "description": "",
+            "tags": [],
+            "schema": "LooseRequired<Readonly<ExtractPropTypes<{ widgetWidth: { type: NumberConstructor; required: true; }; widgetHeight: { type: NumberConstructor; required: true; }; hideBorders: { type: BooleanConstructor; required: true; }; }>> & Readonly<{ \"onUpdate:widgetWidth\"?: ((...args: any[]) => any) | undefined; \"onUpdate:widgetHeight\"?: ((...args: any[]) => any) | undefined; \"onUpdate:hideBorders\"?: ((...args: any[]) => any) | undefined; }> & {}>",
+            "declarations": []
+          }
+        ],
         "sourceFiles": "../../src/shared/foundation-shared-components/components/FSWidgetStandardOptions.vue"
       },
       "argTypes": {
@@ -421,9 +430,26 @@
           "control": {
             "disable": true
           }
+        },
+        "props": {
+          "name": "props",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "LooseRequired<Readonly<ExtractPropTypes<{ widgetWidth: { type: NumberConstructor; required: true; }; widgetHeight: { type: NumberConstructor; required: true; }; hideBorders: { type: BooleanConstructor; required: true; }; }>> & Readonly<{ \"onUpdate:widgetWidth\"?: ((...args: any[]) => any) | undefined; \"onUpdate:widgetHeight\"?: ((...args: any[]) => any) | undefined; \"onUpdate:hideBorders\"?: ((...args: any[]) => any) | undefined; }> & {}>"
+          },
+          "table": {
+            "type": {
+              "summary": "LooseRequired<Readonly<ExtractPropTypes<{ widgetWidth: { type: NumberConstructor; required: true; }; widgetHeight: { type: NumberConstructor; required: true; }; hideBorders: { type: BooleanConstructor; required: true; }; }>> & Readonly<{ \"onUpdate:widgetWidth\"?: ((...args: any[]) => any); \"onUpdate:widgetHeight\"?: ((...args: any[]) => any) | undefined; \"onUpdate:hideBorders\"?: ((...args: any[]) => any) | undefined; }> & {}>"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
         }
       },
-      "apiDescription": "## Models\n\nTwo-way bindings. Bind each one with the `v-model` syntax shown next to it — do not pass the prop and listen to its `update:` event separately.\n\n```\nexport type FSWidgetStandardOptionsModels = {\n  widgetWidth: number; // v-model:widgetWidth=\"...\"\n  widgetHeight: number; // v-model:widgetHeight=\"...\"\n  hideBorders: boolean; // v-model:hideBorders=\"...\"\n}\n```\n\n## Events\n\n```\nexport type FSWidgetStandardOptionsEvents = {\n  \"update:widgetWidth\": any[];\n  \"update:widgetHeight\": any[];\n  \"update:hideBorders\": any[];\n}\n```",
+      "apiDescription": "## Models\n\nTwo-way bindings. Bind each one with the `v-model` syntax shown next to it — do not pass the prop and listen to its `update:` event separately.\n\n```\nexport type FSWidgetStandardOptionsModels = {\n  widgetWidth: number; // v-model:widgetWidth=\"...\"\n  widgetHeight: number; // v-model:widgetHeight=\"...\"\n  hideBorders: boolean; // v-model:hideBorders=\"...\"\n}\n```\n\n## Events\n\n```\nexport type FSWidgetStandardOptionsEvents = {\n  \"update:widgetWidth\": any[];\n  \"update:widgetHeight\": any[];\n  \"update:hideBorders\": any[];\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSWidgetStandardOptionsExposed = {\n  props: LooseRequired<Readonly<ExtractPropTypes<{ widgetWidth: { type: NumberConstructor; required: true; }; widgetHeight: { type: NumberConstructor; required: true; }; hideBorders: { type: BooleanConstructor; required: true; }; }>> & Readonly<{ \"onUpdate:widgetWidth\"?: ((...args: any[]) => any) | undefined; \"onUpdate:widgetHeight\"?: ((...args: any[]) => any) | undefined; \"onUpdate:hideBorders\"?: ((...args: any[]) => any) | undefined; }> & {}>;\n}\n```",
       "renderer": "vue3"
     }
   }

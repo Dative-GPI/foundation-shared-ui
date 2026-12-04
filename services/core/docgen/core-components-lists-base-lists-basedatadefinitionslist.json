@@ -329,6 +329,14 @@
         "slots": [],
         "exposed": [
           {
+            "name": "props",
+            "type": "LooseRequired<Readonly<ExtractPropTypes<{ tableCode: { type: PropType<string | null>; required: false; default: null; }; dataDefinitionFilters: { type: PropType<DataDefinitionFilters>; required: false; default: null; }; modelValue: { type: PropType<string[]>; default: () => never[]; required: false; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>",
+            "description": "",
+            "tags": [],
+            "schema": "LooseRequired<Readonly<ExtractPropTypes<{ tableCode: { type: PropType<string | null>; required: false; default: null; }; dataDefinitionFilters: { type: PropType<DataDefinitionFilters>; required: false; default: null; }; modelValue: { type: PropType<string[]>; default: () => never[]; required: false; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>",
+            "declarations": []
+          },
+          {
             "name": "fetchingDataDefinitions",
             "type": "boolean",
             "description": "",
@@ -473,6 +481,23 @@
             "disable": true
           }
         },
+        "props": {
+          "name": "props",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "LooseRequired<Readonly<ExtractPropTypes<{ tableCode: { type: PropType<string | null>; required: false; default: null; }; dataDefinitionFilters: { type: PropType<DataDefinitionFilters>; required: false; default: null; }; modelValue: { type: PropType<string[]>; default: () => never[]; required: false; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>"
+          },
+          "table": {
+            "type": {
+              "summary": "LooseRequired<Readonly<ExtractPropTypes<{ tableCode: { type: PropType<string | null>; required: false; default: null; }; dataDefinitionFilters: { type: PropType<DataDefinitionFilters>; required: false; default: null; }; modelValue: { type: PropType<string[]>; default: () => never[]; required: false; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any); }> & {}>"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
         "fetchingDataDefinitions": {
           "name": "fetchingDataDefinitions",
           "description": "",
@@ -559,7 +584,7 @@
           }
         }
       },
-      "apiDescription": "## Models\n\nTwo-way bindings. Bind each one with the `v-model` syntax shown next to it — do not pass the prop and listen to its `update:` event separately.\n\n```\nexport type FSBaseDataDefinitionsListModels = {\n  /** @default [] */\n  modelValue?: string[]; // v-model=\"...\"\n}\n```\n\n## Props\n\n```\nexport type FSBaseDataDefinitionsListProps = {\n  /** @default null */\n  dataDefinitionFilters?: DataDefinitionFilters;\n  /** @default null */\n  tableCode?: string | null;\n}\n```\n\n## Events\n\n```\nexport type FSBaseDataDefinitionsListEvents = {\n  \"update:modelValue\": any[];\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSBaseDataDefinitionsListExposed = {\n  fetchingDataDefinitions: boolean;\n  dataDefinitions: DataDefinitionInfos[];\n  CardVariants: typeof CardVariants;\n  ColorEnum: typeof ColorEnum;\n  isSelected: (id: string) => boolean;\n}\n```",
+      "apiDescription": "## Models\n\nTwo-way bindings. Bind each one with the `v-model` syntax shown next to it — do not pass the prop and listen to its `update:` event separately.\n\n```\nexport type FSBaseDataDefinitionsListModels = {\n  /** @default [] */\n  modelValue?: string[]; // v-model=\"...\"\n}\n```\n\n## Props\n\n```\nexport type FSBaseDataDefinitionsListProps = {\n  /** @default null */\n  dataDefinitionFilters?: DataDefinitionFilters;\n  /** @default null */\n  tableCode?: string | null;\n}\n```\n\n## Events\n\n```\nexport type FSBaseDataDefinitionsListEvents = {\n  \"update:modelValue\": any[];\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSBaseDataDefinitionsListExposed = {\n  props: LooseRequired<Readonly<ExtractPropTypes<{ tableCode: { type: PropType<string | null>; required: false; default: null; }; dataDefinitionFilters: { type: PropType<DataDefinitionFilters>; required: false; default: null; }; modelValue: { type: PropType<string[]>; default: () => never[]; required: false; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>;\n  fetchingDataDefinitions: boolean;\n  dataDefinitions: DataDefinitionInfos[];\n  CardVariants: typeof CardVariants;\n  ColorEnum: typeof ColorEnum;\n  isSelected: (id: string) => boolean;\n}\n```",
       "renderer": "vue3"
     }
   }

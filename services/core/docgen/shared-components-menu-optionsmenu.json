@@ -459,6 +459,14 @@
         ],
         "exposed": [
           {
+            "name": "props",
+            "type": "LooseRequired<Readonly<ExtractPropTypes<{ items: { type: PropType<{ label: string; icon?: string | undefined; onClick: () => void; closeOnContentClick?: boolean | undefined; }[]>; default: () => never[]; }; location: { type: StringConstructor; default: string; }; width: { type: PropType<string | number | string[] | number[] | null>; default: null; }; maxWidth: { type: PropType<string | number | string[] | number[] | null>; default: string; }; icon: { type: StringConstructor; default: string; }; iconSize: { type: StringConstructor; default: string; }; buttonColor: { type: PropType<string>; default: ColorEnum; }; buttonVariant: { type: PropType<\"standard\" | \"full\" | \"icon\">; required: false; default: string; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>",
+            "description": "",
+            "tags": [],
+            "schema": "LooseRequired<Readonly<ExtractPropTypes<{ items: { type: PropType<{ label: string; icon?: string | undefined; onClick: () => void; closeOnContentClick?: boolean | undefined; }[]>; default: () => never[]; }; location: { type: StringConstructor; default: string; }; width: { type: PropType<string | number | string[] | number[] | null>; default: null; }; maxWidth: { type: PropType<string | number | string[] | number[] | null>; default: string; }; icon: { type: StringConstructor; default: string; }; iconSize: { type: StringConstructor; default: string; }; buttonColor: { type: PropType<string>; default: ColorEnum; }; buttonVariant: { type: PropType<\"standard\" | \"full\" | \"icon\">; required: false; default: string; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>",
+            "declarations": []
+          },
+          {
             "name": "ColorEnum",
             "type": "typeof ColorEnum",
             "description": "",
@@ -772,6 +780,23 @@
             "category": "slots"
           }
         },
+        "props": {
+          "name": "props",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "LooseRequired<Readonly<ExtractPropTypes<{ items: { type: PropType<{ label: string; icon?: string | undefined; onClick: () => void; closeOnContentClick?: boolean | undefined; }[]>; default: () => never[]; }; location: { type: StringConstructor; default: string; }; width: { type: PropType<string | number | string[] | number[] | null>; default: null; }; maxWidth: { type: PropType<string | number | string[] | number[] | null>; default: string; }; icon: { type: StringConstructor; default: string; }; iconSize: { type: StringConstructor; default: string; }; buttonColor: { type: PropType<string>; default: ColorEnum; }; buttonVariant: { type: PropType<\"standard\" | \"full\" | \"icon\">; required: false; default: string; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>"
+          },
+          "table": {
+            "type": {
+              "summary": "LooseRequired<Readonly<ExtractPropTypes<{ items: { type: PropType<{ label: string; icon?: string; onClick: () => void; closeOnContentClick?: boolean | undefined; }[]>; default: () => never[]; }; location: { type: StringConstructor; default: string; }; width: { type: PropType<string | number | string[] | number[] | null>; default: null; }; maxWidth: { type: PropType<string | number | string[] | number[] | null>; default: string; }; icon: { type: StringConstructor; default: string; }; iconSize: { type: StringConstructor; default: string; }; buttonColor: { type: PropType<string>; default: ColorEnum; }; buttonVariant: { type: PropType<\"standard\" | \"full\" | \"icon\">; required: false; default: string; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
         "ColorEnum": {
           "name": "ColorEnum",
           "description": "",
@@ -858,7 +883,7 @@
           }
         }
       },
-      "apiDescription": "## Props\n\n```\nexport type FSOptionsMenuProps = {\n  /** @default null */\n  width?: string | number | string[] | number[] | null;\n  /** @default \"90dvw\" */\n  maxWidth?: string | number | string[] | number[] | null;\n  /** @default \"mdi-dots-horizontal\" */\n  icon?: string;\n  /** @default \"18px\" */\n  iconSize?: string;\n  /** @default \"icon\" */\n  buttonVariant?: \"standard\" | \"full\" | \"icon\";\n  /** @default ColorEnum.Light */\n  buttonColor?: string;\n  /** @default [] */\n  items?: { label: string; icon?: string; onClick: () => void; closeOnContentClick?: boolean | undefined; }[] | undefined;\n  /** @default \"bottom\" */\n  location?: string;\n}\n```\n\n## Events\n\n```\nexport type FSOptionsMenuEvents = {\n  \"update:modelValue\": any[];\n}\n```\n\n## Slots\n\nEach slot is typed with the props it passes to its content.\n\n```\nexport type FSOptionsMenuSlots = {\n  activator: {};\n  content: {};\n  item: { item: unknown; index: unknown };\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSOptionsMenuExposed = {\n  ColorEnum: typeof ColorEnum;\n  modelValue: boolean;\n  lightColors: ColorVariations;\n  CardVariants: typeof CardVariants;\n  onClickItem: (item: { onClick: () => void; closeOnContentClick?: boolean | undefined; }) => void;\n}\n```",
+      "apiDescription": "## Props\n\n```\nexport type FSOptionsMenuProps = {\n  /** @default null */\n  width?: string | number | string[] | number[] | null;\n  /** @default \"90dvw\" */\n  maxWidth?: string | number | string[] | number[] | null;\n  /** @default \"mdi-dots-horizontal\" */\n  icon?: string;\n  /** @default \"18px\" */\n  iconSize?: string;\n  /** @default \"icon\" */\n  buttonVariant?: \"standard\" | \"full\" | \"icon\";\n  /** @default ColorEnum.Light */\n  buttonColor?: string;\n  /** @default [] */\n  items?: { label: string; icon?: string; onClick: () => void; closeOnContentClick?: boolean | undefined; }[] | undefined;\n  /** @default \"bottom\" */\n  location?: string;\n}\n```\n\n## Events\n\n```\nexport type FSOptionsMenuEvents = {\n  \"update:modelValue\": any[];\n}\n```\n\n## Slots\n\nEach slot is typed with the props it passes to its content.\n\n```\nexport type FSOptionsMenuSlots = {\n  activator: {};\n  content: {};\n  item: { item: unknown; index: unknown };\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSOptionsMenuExposed = {\n  props: LooseRequired<Readonly<ExtractPropTypes<{ items: { type: PropType<{ label: string; icon?: string | undefined; onClick: () => void; closeOnContentClick?: boolean | undefined; }[]>; default: () => never[]; }; location: { type: StringConstructor; default: string; }; width: { type: PropType<string | number | string[] | number[] | null>; default: null; }; maxWidth: { type: PropType<string | number | string[] | number[] | null>; default: string; }; icon: { type: StringConstructor; default: string; }; iconSize: { type: StringConstructor; default: string; }; buttonColor: { type: PropType<string>; default: ColorEnum; }; buttonVariant: { type: PropType<\"standard\" | \"full\" | \"icon\">; required: false; default: string; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>;\n  ColorEnum: typeof ColorEnum;\n  modelValue: boolean;\n  lightColors: ColorVariations;\n  CardVariants: typeof CardVariants;\n  onClickItem: (item: { onClick: () => void; closeOnContentClick?: boolean | undefined; }) => void;\n}\n```",
       "renderer": "vue3"
     }
   }

@@ -330,6 +330,14 @@
         "slots": [],
         "exposed": [
           {
+            "name": "props",
+            "type": "LooseRequired<Readonly<ExtractPropTypes<{ groupingLabel: { type: PropType<string | null>; required: false; default: null; }; groupingIcon: { type: PropType<string | null>; required: false; default: null; }; groupingColor: { type: PropType<string>; required: false; default: ColorEnum; }; deviceOrganisationsCount: { type: NumberConstructor; required: false; default: null; }; }>> & Readonly<{}> & {}>",
+            "description": "",
+            "tags": [],
+            "schema": "LooseRequired<Readonly<ExtractPropTypes<{ groupingLabel: { type: PropType<string | null>; required: false; default: null; }; groupingIcon: { type: PropType<string | null>; required: false; default: null; }; groupingColor: { type: PropType<string>; required: false; default: ColorEnum; }; deviceOrganisationsCount: { type: NumberConstructor; required: false; default: null; }; }>> & Readonly<{}> & {}>",
+            "declarations": []
+          },
+          {
             "name": "ColorEnum",
             "type": "typeof ColorEnum",
             "description": "",
@@ -434,6 +442,23 @@
             "category": "props"
           }
         },
+        "props": {
+          "name": "props",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "LooseRequired<Readonly<ExtractPropTypes<{ groupingLabel: { type: PropType<string | null>; required: false; default: null; }; groupingIcon: { type: PropType<string | null>; required: false; default: null; }; groupingColor: { type: PropType<string>; required: false; default: ColorEnum; }; deviceOrganisationsCount: { type: NumberConstructor; required: false; default: null; }; }>> & Readonly<{}> & {}>"
+          },
+          "table": {
+            "type": {
+              "summary": "LooseRequired<Readonly<ExtractPropTypes<{ groupingLabel: { type: PropType<string | null>; required: false; default: null; }; groupingIcon: { type: PropType<string | null>; required: false; default: null; }; groupingColor: { type: PropType<string>; required: false; default: ColorEnum; }; deviceOrganisationsCount: { type: NumberConstructor; required: false; default: null; }; }>> & Readonly<{}> & {}>"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
         "ColorEnum": {
           "name": "ColorEnum",
           "description": "",
@@ -452,7 +477,7 @@
           }
         }
       },
-      "apiDescription": "## Props\n\n```\nexport type FSSubgroupingTileUIProps = {\n  /** @default null */\n  groupingLabel?: string | null;\n  /** @default null */\n  groupingIcon?: string | null;\n  /** @default ColorEnum.Dark */\n  groupingColor?: string;\n  /** @default null */\n  deviceOrganisationsCount?: number;\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSSubgroupingTileUIExposed = {\n  ColorEnum: typeof ColorEnum;\n}\n```",
+      "apiDescription": "## Props\n\n```\nexport type FSSubgroupingTileUIProps = {\n  /** @default null */\n  groupingLabel?: string | null;\n  /** @default null */\n  groupingIcon?: string | null;\n  /** @default ColorEnum.Dark */\n  groupingColor?: string;\n  /** @default null */\n  deviceOrganisationsCount?: number;\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSSubgroupingTileUIExposed = {\n  props: LooseRequired<Readonly<ExtractPropTypes<{ groupingLabel: { type: PropType<string | null>; required: false; default: null; }; groupingIcon: { type: PropType<string | null>; required: false; default: null; }; groupingColor: { type: PropType<string>; required: false; default: ColorEnum; }; deviceOrganisationsCount: { type: NumberConstructor; required: false; default: null; }; }>> & Readonly<{}> & {}>;\n  ColorEnum: typeof ColorEnum;\n}\n```",
       "renderer": "vue3"
     }
   }

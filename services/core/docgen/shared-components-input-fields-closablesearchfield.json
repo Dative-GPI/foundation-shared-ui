@@ -90,7 +90,7 @@
           {
             "name": "appendInnerIcon",
             "global": false,
-            "default": "'mdi-close'",
+            "default": "\"mdi-close\"",
             "description": "",
             "tags": [],
             "required": false,
@@ -373,6 +373,14 @@
         "slots": [],
         "exposed": [
           {
+            "name": "props",
+            "type": "LooseRequired<Readonly<ExtractPropTypes<{ closable: { type: PropType<boolean>; required: false; default: boolean; }; unfocusOnClose: { type: PropType<boolean>; required: false; default: boolean; }; clearOnClose: { type: PropType<boolean>; required: false; default: boolean; }; modelValue: { type: PropType<string | null>; required: false; default: null; }; appendInnerIcon: { type: PropType<string | undefined>; required: false; default: string; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; onClose?: ((...args: any[]) => any) | undefined; }> & {}>",
+            "description": "",
+            "tags": [],
+            "schema": "LooseRequired<Readonly<ExtractPropTypes<{ closable: { type: PropType<boolean>; required: false; default: boolean; }; unfocusOnClose: { type: PropType<boolean>; required: false; default: boolean; }; clearOnClose: { type: PropType<boolean>; required: false; default: boolean; }; modelValue: { type: PropType<string | null>; required: false; default: null; }; appendInnerIcon: { type: PropType<string | undefined>; required: false; default: string; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; onClose?: ((...args: any[]) => any) | undefined; }> & {}>",
+            "declarations": []
+          },
+          {
             "name": "onCloseClicked",
             "type": "($event: MouseEvent) => void",
             "description": "",
@@ -478,7 +486,7 @@
               "summary": "string"
             },
             "defaultValue": {
-              "summary": "'mdi-close'"
+              "summary": "\"mdi-close\""
             },
             "category": "props"
           }
@@ -517,6 +525,23 @@
             "disable": true
           }
         },
+        "props": {
+          "name": "props",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "LooseRequired<Readonly<ExtractPropTypes<{ closable: { type: PropType<boolean>; required: false; default: boolean; }; unfocusOnClose: { type: PropType<boolean>; required: false; default: boolean; }; clearOnClose: { type: PropType<boolean>; required: false; default: boolean; }; modelValue: { type: PropType<string | null>; required: false; default: null; }; appendInnerIcon: { type: PropType<string | undefined>; required: false; default: string; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; onClose?: ((...args: any[]) => any) | undefined; }> & {}>"
+          },
+          "table": {
+            "type": {
+              "summary": "LooseRequired<Readonly<ExtractPropTypes<{ closable: { type: PropType<boolean>; required: false; default: boolean; }; unfocusOnClose: { type: PropType<boolean>; required: false; default: boolean; }; clearOnClose: { type: PropType<boolean>; required: false; default: boolean; }; modelValue: { type: PropType<string | null>; required: false; default: null; }; appendInnerIcon: { type: PropType<string>; required: false; default: string; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; onClose?: ((...args: any[]) => any) | undefined; }> & {}>"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
         "onCloseClicked": {
           "name": "onCloseClicked",
           "description": "",
@@ -535,7 +560,7 @@
           }
         }
       },
-      "apiDescription": "## Models\n\nTwo-way bindings. Bind each one with the `v-model` syntax shown next to it — do not pass the prop and listen to its `update:` event separately.\n\n```\nexport type FSClosableSearchFieldModels = {\n  /** @default null */\n  modelValue?: string | null; // v-model=\"...\"\n}\n```\n\n## Props\n\n```\nexport type FSClosableSearchFieldProps = {\n  /** @default true */\n  closable?: boolean;\n  /** @default true */\n  unfocusOnClose?: boolean;\n  /** @default true */\n  clearOnClose?: boolean;\n  /** @default 'mdi-close' */\n  appendInnerIcon?: string;\n}\n```\n\n## Events\n\n```\nexport type FSClosableSearchFieldEvents = {\n  \"update:modelValue\": any[];\n  close: any[];\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSClosableSearchFieldExposed = {\n  onCloseClicked: ($event: MouseEvent) => void;\n}\n```",
+      "apiDescription": "## Models\n\nTwo-way bindings. Bind each one with the `v-model` syntax shown next to it — do not pass the prop and listen to its `update:` event separately.\n\n```\nexport type FSClosableSearchFieldModels = {\n  /** @default null */\n  modelValue?: string | null; // v-model=\"...\"\n}\n```\n\n## Props\n\n```\nexport type FSClosableSearchFieldProps = {\n  /** @default true */\n  closable?: boolean;\n  /** @default true */\n  unfocusOnClose?: boolean;\n  /** @default true */\n  clearOnClose?: boolean;\n  /** @default \"mdi-close\" */\n  appendInnerIcon?: string;\n}\n```\n\n## Events\n\n```\nexport type FSClosableSearchFieldEvents = {\n  \"update:modelValue\": any[];\n  close: any[];\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSClosableSearchFieldExposed = {\n  props: LooseRequired<Readonly<ExtractPropTypes<{ closable: { type: PropType<boolean>; required: false; default: boolean; }; unfocusOnClose: { type: PropType<boolean>; required: false; default: boolean; }; clearOnClose: { type: PropType<boolean>; required: false; default: boolean; }; modelValue: { type: PropType<string | null>; required: false; default: null; }; appendInnerIcon: { type: PropType<string | undefined>; required: false; default: string; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; onClose?: ((...args: any[]) => any) | undefined; }> & {}>;\n  onCloseClicked: ($event: MouseEvent) => void;\n}\n```",
       "renderer": "vue3"
     }
   }

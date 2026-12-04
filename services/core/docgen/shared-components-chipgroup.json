@@ -374,6 +374,14 @@
         ],
         "exposed": [
           {
+            "name": "props",
+            "type": "LooseRequired<Readonly<ExtractPropTypes<{ items: { type: PropType<any[] | string[]>; required: false; default: () => never[]; }; variant: { type: PropType<ChipGroupVariant>; required: false; default: ChipGroupVariants; }; chipVariant: { type: PropType<CardVariant>; required: false; default: CardVariants; }; color: { type: PropType<string>; required: false; default: ColorEnum; }; maxItems: { type: PropType<number | null>; required: false; default: null; }; }>> & Readonly<{}> & {}>",
+            "description": "",
+            "tags": [],
+            "schema": "LooseRequired<Readonly<ExtractPropTypes<{ items: { type: PropType<any[] | string[]>; required: false; default: () => never[]; }; variant: { type: PropType<ChipGroupVariant>; required: false; default: ChipGroupVariants; }; chipVariant: { type: PropType<CardVariant>; required: false; default: CardVariants; }; color: { type: PropType<string>; required: false; default: ColorEnum; }; maxItems: { type: PropType<number | null>; required: false; default: null; }; }>> & Readonly<{}> & {}>",
+            "declarations": []
+          },
+          {
             "name": "menuActivatorColor",
             "type": "string",
             "description": "",
@@ -569,6 +577,23 @@
             "category": "slots"
           }
         },
+        "props": {
+          "name": "props",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "LooseRequired<Readonly<ExtractPropTypes<{ items: { type: PropType<any[] | string[]>; required: false; default: () => never[]; }; variant: { type: PropType<ChipGroupVariant>; required: false; default: ChipGroupVariants; }; chipVariant: { type: PropType<CardVariant>; required: false; default: CardVariants; }; color: { type: PropType<string>; required: false; default: ColorEnum; }; maxItems: { type: PropType<number | null>; required: false; default: null; }; }>> & Readonly<{}> & {}>"
+          },
+          "table": {
+            "type": {
+              "summary": "LooseRequired<Readonly<ExtractPropTypes<{ items: { type: PropType<any[] | string[]>; required: false; default: () => never[]; }; variant: { type: PropType<ChipGroupVariant>; required: false; default: ChipGroupVariants; }; chipVariant: { type: PropType<CardVariant>; required: false; default: CardVariants; }; color: { type: PropType<string>; required: false; default: ColorEnum; }; maxItems: { type: PropType<number | null>; required: false; default: null; }; }>> & Readonly<{}> & {}>"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
         "menuActivatorColor": {
           "name": "menuActivatorColor",
           "description": "",
@@ -638,7 +663,7 @@
           }
         }
       },
-      "apiDescription": "## Props\n\n```\nexport type FSChipGroupProps = {\n  /** @default ChipGroupVariants.Wrap */\n  variant?: ChipGroupVariant;\n  /** @default ColorEnum.Light */\n  color?: string;\n  /** @default [] */\n  items?: any[] | string[];\n  /** @default CardVariants.Full */\n  chipVariant?: CardVariant;\n  /** @default null */\n  maxItems?: number | null;\n}\n```\n\n## Slots\n\nEach slot is typed with the props it passes to its content.\n\n```\nexport type FSChipGroupSlots = {\n  \"item.chip\": { index: unknown; item: unknown };\n  default: {};\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSChipGroupExposed = {\n  menuActivatorColor: string;\n  ChipGroupVariants: typeof ChipGroupVariants;\n  ColorEnum: typeof ColorEnum;\n  menuOpen: boolean;\n}\n```",
+      "apiDescription": "## Props\n\n```\nexport type FSChipGroupProps = {\n  /** @default ChipGroupVariants.Wrap */\n  variant?: ChipGroupVariant;\n  /** @default ColorEnum.Light */\n  color?: string;\n  /** @default [] */\n  items?: any[] | string[];\n  /** @default CardVariants.Full */\n  chipVariant?: CardVariant;\n  /** @default null */\n  maxItems?: number | null;\n}\n```\n\n## Slots\n\nEach slot is typed with the props it passes to its content.\n\n```\nexport type FSChipGroupSlots = {\n  \"item.chip\": { index: unknown; item: unknown };\n  default: {};\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSChipGroupExposed = {\n  props: LooseRequired<Readonly<ExtractPropTypes<{ items: { type: PropType<any[] | string[]>; required: false; default: () => never[]; }; variant: { type: PropType<ChipGroupVariant>; required: false; default: ChipGroupVariants; }; chipVariant: { type: PropType<CardVariant>; required: false; default: CardVariants; }; color: { type: PropType<string>; required: false; default: ColorEnum; }; maxItems: { type: PropType<number | null>; required: false; default: null; }; }>> & Readonly<{}> & {}>;\n  menuActivatorColor: string;\n  ChipGroupVariants: typeof ChipGroupVariants;\n  ColorEnum: typeof ColorEnum;\n  menuOpen: boolean;\n}\n```",
       "renderer": "vue3"
     }
   }

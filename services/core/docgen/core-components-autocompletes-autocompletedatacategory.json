@@ -369,6 +369,14 @@
         "slots": [],
         "exposed": [
           {
+            "name": "props",
+            "type": "LooseRequired<Readonly<ExtractPropTypes<{ dataCategoriesFilters: { type: PropType<DataCategoryFilters>; required: false; default: null; }; modelValue: { type: PropType<string | string[] | null>; required: false; default: null; }; multiple: { type: BooleanConstructor; required: false; default: boolean; }; toggleSetDisabled: { type: BooleanConstructor; required: false; default: boolean; }; label: { type: PropType<string | null>; required: false; default: null; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>",
+            "description": "",
+            "tags": [],
+            "schema": "LooseRequired<Readonly<ExtractPropTypes<{ dataCategoriesFilters: { type: PropType<DataCategoryFilters>; required: false; default: null; }; modelValue: { type: PropType<string | string[] | null>; required: false; default: null; }; multiple: { type: BooleanConstructor; required: false; default: boolean; }; toggleSetDisabled: { type: BooleanConstructor; required: false; default: boolean; }; label: { type: PropType<string | null>; required: false; default: null; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>",
+            "declarations": []
+          },
+          {
             "name": "items",
             "type": "{ id: string; label: string; correlated: boolean; }[]",
             "description": "",
@@ -581,6 +589,23 @@
             "disable": true
           }
         },
+        "props": {
+          "name": "props",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "LooseRequired<Readonly<ExtractPropTypes<{ dataCategoriesFilters: { type: PropType<DataCategoryFilters>; required: false; default: null; }; modelValue: { type: PropType<string | string[] | null>; required: false; default: null; }; multiple: { type: BooleanConstructor; required: false; default: boolean; }; toggleSetDisabled: { type: BooleanConstructor; required: false; default: boolean; }; label: { type: PropType<string | null>; required: false; default: null; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>"
+          },
+          "table": {
+            "type": {
+              "summary": "LooseRequired<Readonly<ExtractPropTypes<{ dataCategoriesFilters: { type: PropType<DataCategoryFilters>; required: false; default: null; }; modelValue: { type: PropType<string | string[] | null>; required: false; default: null; }; multiple: { type: BooleanConstructor; required: false; default: boolean; }; toggleSetDisabled: { type: BooleanConstructor; required: false; default: boolean; }; label: { type: PropType<string | null>; required: false; default: null; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any); }> & {}>"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
         "items": {
           "name": "items",
           "description": "",
@@ -684,7 +709,7 @@
           }
         }
       },
-      "apiDescription": "## Models\n\nTwo-way bindings. Bind each one with the `v-model` syntax shown next to it — do not pass the prop and listen to its `update:` event separately.\n\n```\nexport type FSAutocompleteDataCategoryModels = {\n  /** @default null */\n  modelValue?: string | string[] | null; // v-model=\"...\"\n}\n```\n\n## Props\n\n```\nexport type FSAutocompleteDataCategoryProps = {\n  /** @default null */\n  label?: string | null;\n  /** @default false */\n  multiple?: boolean;\n  /** @default false */\n  toggleSetDisabled?: boolean;\n  /** @default null */\n  dataCategoriesFilters?: DataCategoryFilters;\n}\n```\n\n## Events\n\n```\nexport type FSAutocompleteDataCategoryEvents = {\n  \"update:modelValue\": any[];\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSAutocompleteDataCategoryExposed = {\n  items: { id: string; label: string; correlated: boolean; }[];\n  placeholder: string | null;\n  ColorEnum: typeof ColorEnum;\n  toggleSet: boolean;\n  loading: boolean;\n  onUpdate: (value: string | string[] | null) => void;\n}\n```",
+      "apiDescription": "## Models\n\nTwo-way bindings. Bind each one with the `v-model` syntax shown next to it — do not pass the prop and listen to its `update:` event separately.\n\n```\nexport type FSAutocompleteDataCategoryModels = {\n  /** @default null */\n  modelValue?: string | string[] | null; // v-model=\"...\"\n}\n```\n\n## Props\n\n```\nexport type FSAutocompleteDataCategoryProps = {\n  /** @default null */\n  label?: string | null;\n  /** @default false */\n  multiple?: boolean;\n  /** @default false */\n  toggleSetDisabled?: boolean;\n  /** @default null */\n  dataCategoriesFilters?: DataCategoryFilters;\n}\n```\n\n## Events\n\n```\nexport type FSAutocompleteDataCategoryEvents = {\n  \"update:modelValue\": any[];\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSAutocompleteDataCategoryExposed = {\n  props: LooseRequired<Readonly<ExtractPropTypes<{ dataCategoriesFilters: { type: PropType<DataCategoryFilters>; required: false; default: null; }; modelValue: { type: PropType<string | string[] | null>; required: false; default: null; }; multiple: { type: BooleanConstructor; required: false; default: boolean; }; toggleSetDisabled: { type: BooleanConstructor; required: false; default: boolean; }; label: { type: PropType<string | null>; required: false; default: null; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>;\n  items: { id: string; label: string; correlated: boolean; }[];\n  placeholder: string | null;\n  ColorEnum: typeof ColorEnum;\n  toggleSet: boolean;\n  loading: boolean;\n  onUpdate: (value: string | string[] | null) => void;\n}\n```",
       "renderer": "vue3"
     }
   }

@@ -391,6 +391,14 @@
         ],
         "exposed": [
           {
+            "name": "props",
+            "type": "LooseRequired<Readonly<ExtractPropTypes<{ label: { type: PropType<string | null>; required: false; default: null; }; size: { type: PropType<string | number | string[] | number[] | null>; required: false; default: string; }; font: { type: PropType<\"text-h1\" | \"text-h2\" | \"text-h3\" | \"text-body\" | \"text-button\" | \"text-overline\">; required: false; default: string; }; variant: { type: PropType<\"base\" | \"light\" | \"dark\">; required: false; default: string; }; vertical: { type: PropType<boolean>; required: false; default: boolean; }; color: { type: PropType<string>; required: false; default: ColorEnum; }; }>> & Readonly<{}> & {}>",
+            "description": "",
+            "tags": [],
+            "schema": "LooseRequired<Readonly<ExtractPropTypes<{ label: { type: PropType<string | null>; required: false; default: null; }; size: { type: PropType<string | number | string[] | number[] | null>; required: false; default: string; }; font: { type: PropType<\"text-h1\" | \"text-h2\" | \"text-h3\" | \"text-body\" | \"text-button\" | \"text-overline\">; required: false; default: string; }; variant: { type: PropType<\"base\" | \"light\" | \"dark\">; required: false; default: string; }; vertical: { type: PropType<boolean>; required: false; default: boolean; }; color: { type: PropType<string>; required: false; default: ColorEnum; }; }>> & Readonly<{}> & {}>",
+            "declarations": []
+          },
+          {
             "name": "isEmpty",
             "type": "boolean",
             "description": "",
@@ -574,6 +582,23 @@
             "category": "slots"
           }
         },
+        "props": {
+          "name": "props",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "LooseRequired<Readonly<ExtractPropTypes<{ label: { type: PropType<string | null>; required: false; default: null; }; size: { type: PropType<string | number | string[] | number[] | null>; required: false; default: string; }; font: { type: PropType<\"text-h1\" | \"text-h2\" | \"text-h3\" | \"text-body\" | \"text-button\" | \"text-overline\">; required: false; default: string; }; variant: { type: PropType<\"base\" | \"light\" | \"dark\">; required: false; default: string; }; vertical: { type: PropType<boolean>; required: false; default: boolean; }; color: { type: PropType<string>; required: false; default: ColorEnum; }; }>> & Readonly<{}> & {}>"
+          },
+          "table": {
+            "type": {
+              "summary": "LooseRequired<Readonly<ExtractPropTypes<{ label: { type: PropType<string | null>; required: false; default: null; }; size: { type: PropType<string | number | string[] | number[] | null>; required: false; default: string; }; font: { type: PropType<\"text-h1\" | \"text-h2\" | \"text-h3\" | \"text-body\" | \"text-button\" | \"text-overline\">; required: false; default: string; }; variant: { type: PropType<\"base\" | \"light\" | \"dark\">; required: false; default: string; }; vertical: { type: PropType<boolean>; required: false; default: boolean; }; color: { type: PropType<string>; required: false; default: ColorEnum; }; }>> & Readonly<{}> & {}>"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
         "isEmpty": {
           "name": "isEmpty",
           "description": "",
@@ -592,7 +617,7 @@
           }
         }
       },
-      "apiDescription": "## Props\n\n```\nexport type FSDividerProps = {\n  /** @default null */\n  label?: string | null;\n  /** @default \"text-body\" */\n  font?: \"text-h1\" | \"text-h2\" | \"text-h3\" | \"text-body\" | \"text-button\" | \"text-overline\";\n  /** @default \"100%\" */\n  size?: string | number | string[] | number[] | null;\n  /** @default \"base\" */\n  variant?: \"base\" | \"light\" | \"dark\";\n  /** @default ColorEnum.Light */\n  color?: string;\n  /** @default false */\n  vertical?: boolean;\n}\n```\n\n## Slots\n\nEach slot is typed with the props it passes to its content.\n\n```\nexport type FSDividerSlots = {\n  default: {};\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSDividerExposed = {\n  isEmpty: boolean;\n}\n```",
+      "apiDescription": "## Props\n\n```\nexport type FSDividerProps = {\n  /** @default null */\n  label?: string | null;\n  /** @default \"text-body\" */\n  font?: \"text-h1\" | \"text-h2\" | \"text-h3\" | \"text-body\" | \"text-button\" | \"text-overline\";\n  /** @default \"100%\" */\n  size?: string | number | string[] | number[] | null;\n  /** @default \"base\" */\n  variant?: \"base\" | \"light\" | \"dark\";\n  /** @default ColorEnum.Light */\n  color?: string;\n  /** @default false */\n  vertical?: boolean;\n}\n```\n\n## Slots\n\nEach slot is typed with the props it passes to its content.\n\n```\nexport type FSDividerSlots = {\n  default: {};\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSDividerExposed = {\n  props: LooseRequired<Readonly<ExtractPropTypes<{ label: { type: PropType<string | null>; required: false; default: null; }; size: { type: PropType<string | number | string[] | number[] | null>; required: false; default: string; }; font: { type: PropType<\"text-h1\" | \"text-h2\" | \"text-h3\" | \"text-body\" | \"text-button\" | \"text-overline\">; required: false; default: string; }; variant: { type: PropType<\"base\" | \"light\" | \"dark\">; required: false; default: string; }; vertical: { type: PropType<boolean>; required: false; default: boolean; }; color: { type: PropType<string>; required: false; default: ColorEnum; }; }>> & Readonly<{}> & {}>;\n  isEmpty: boolean;\n}\n```",
       "renderer": "vue3"
     }
   }
