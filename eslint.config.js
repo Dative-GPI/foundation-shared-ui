@@ -60,6 +60,7 @@ export default tseslint.config(
       "vue/require-explicit-emits": "error",
       "quotes": ["error", "double", { "avoidEscape": true }],
       "eqeqeq": ["error", "always", { "null": "ignore" }],
+      "vue/custom-event-name-casing": ["error", "camelCase", { "ignores": ["/^[a-z]+(:[a-z][a-zA-Z0-9]*)?$/"] }],
       "vue/match-component-file-name": ["error", { "extensions": ["vue"], "shouldMatchCase": true }],
       "vue/valid-v-slot": "off",
       "vue/no-dupe-keys": "off",

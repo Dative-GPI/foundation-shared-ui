@@ -56,7 +56,7 @@
         <FSButton
           width="100%"
           :label="$tr('ui.chatbot.ask-for-authorization', 'Ask for more credits')"
-          @click="$emit('click:ask-for-authorization')"
+          @click="$emit('click:askForAuthorization')"
         />
       </FSCol>
     </FSCard>
@@ -108,7 +108,7 @@ export default defineComponent({
       default: null
     }
   },
-  emits: ["click:ask-for-authorization"],
+  emits: ["click:askForAuthorization"],
   setup(props) {
     const { epochToMonthYearOnlyFormat } = useDateFormat();
 

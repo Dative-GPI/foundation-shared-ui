@@ -16,7 +16,7 @@
         :usageAmount="chatBudget?.consumed ?? 0"
         :totalAuthorizedAmount="chatBudget?.monthlyLimit ?? 0"
         :periodStart="chatBudget?.periodStart"
-        @click:ask-for-authorization="$emit('click:ask-for-authorization')"
+        @click:askForAuthorization="$emit('click:askForAuthorization')"
       />
       <FSButton
         v-if="outOfCredits"
@@ -38,7 +38,7 @@
           >
             <FSDialogChatBotUsageLimitBody
               @click:cancel="budgetDialog = false"
-              @click:ask-for-authorization="$emit('click:ask-for-authorization')"
+              @click:askForAuthorization="$emit('click:askForAuthorization')"
             />
           </template>
         </FSDialog>
@@ -97,7 +97,7 @@ export default defineComponent({
       required: false
     }
   },
-  emits: ["click:ask-for-authorization", "submit", "update:modelValue"],
+  emits: ["click:askForAuthorization", "submit", "update:modelValue"],
   setup() {
     const { fetch: fetchChatBudget, entity: chatBudget } = useCurrentChatBudget();
     const budgetDialog = ref(false);

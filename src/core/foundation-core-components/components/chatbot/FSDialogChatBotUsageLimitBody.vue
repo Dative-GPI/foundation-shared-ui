@@ -70,7 +70,7 @@
         :label="$tr('ui.chatbot.ask-for-authorization', 'Ask for more credits')"
         variant="full"
         :color="ColorEnum.Primary"
-        @click="$emit('click:ask-for-authorization')"
+        @click="$emit('click:askForAuthorization')"
       />
     </FSRow>
   </FSCol>
@@ -107,7 +107,7 @@ export default defineComponent({
   },
   props: {
   },
-  emits: ["click:cancel", "click:ask-for-authorization"],
+  emits: ["click:cancel", "click:askForAuthorization"],
   setup() {
     const { fetch: fetchChatBudget, entity: chatBudget } = useCurrentChatBudget();
     const { epochToShortDateFormat } = useDateFormat();
