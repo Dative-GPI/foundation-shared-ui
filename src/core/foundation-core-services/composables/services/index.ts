@@ -19,7 +19,6 @@ export * from "./useDashboardExplorerElements";
 export * from "./useDashboardShallows";
 export * from "./useDataCategories";
 export * from "./useDataDefinitions";
-export * from "./useDataTables";
 export * from "./useDeviceConnectivities";
 export * from "./useDeviceDataDefinitions";
 export * from "./useDeviceExplorerElements";
