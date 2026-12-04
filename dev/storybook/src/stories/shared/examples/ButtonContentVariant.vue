@@ -1,6 +1,7 @@
 <template>
   <FSCard
     padding="12px"
+    :variant="CardVariants.Standard"
     :color="ColorEnum.Primary"
   >
     <template
@@ -29,12 +30,13 @@
 <script lang="ts">
 import { defineComponent } from "vue";
 
-import { ColorEnum } from "@dative-gpi/foundation-shared-components/models";
+import { CardVariants, ColorEnum } from "@dative-gpi/foundation-shared-components/models";
 
 export default defineComponent({
   name: "ButtonContentVariant",
   setup() {
     return {
+      CardVariants,
       ColorEnum
     };
   }

@@ -41,6 +41,19 @@
         </template>
       </FSButton>
       <FSButton
+        :color="ColorEnum.Success"
+      >
+        <template
+          #prepend
+        >
+          <FSIcon
+            size="l"
+          >
+            mdi-pencil
+          </FSIcon>
+        </template>
+      </FSButton>
+      <FSButton
         :disabled="true"
       >
         <FSSpan>

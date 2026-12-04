@@ -1,5 +1,5 @@
 <template>
-  <FSRow
+  <FSCol
     width="200px"
   >
     <FSButton
@@ -17,7 +17,7 @@
       :label="$tr('ui.common.remove', 'Remove')"
       :color="ColorEnum.Error"
     />
-  </FSRow>
+  </FSCol>
 </template>
 
 <script lang="ts">
