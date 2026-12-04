@@ -1,6 +1,6 @@
 <template>
   <FSCol
-    v-if="$props.allowAlertComment"
+    v-if="props.allowAlertComment"
     padding="24px"
     gap="48px"
     align="center-center"
@@ -126,6 +126,7 @@ export default defineComponent({
     }, { immediate: true });
 
     return {
+      props,
       creatingComment,
       orderedComments,
       currentUser,

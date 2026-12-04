@@ -3,19 +3,19 @@
     gap="12px"
   >
     <FSSearchField
-      v-if="$props.searchable"
+      v-if="props.searchable"
       :hideHeader="true"
       :modelValue="actualSearch"
       @update:modelValue="onSearch"
     />
     <FSFadeOut
-      v-if="$props.direction == 'column'"
-      :maxHeight="$props.maxHeight"
+      v-if="props.direction == 'column'"
+      :maxHeight="props.maxHeight"
       :maskHeight="0"
     >
       <FSCol>
         <template
-          v-if="$props.loading"
+          v-if="props.loading"
         >
           <FSLoader
             v-for="i in 4"
@@ -31,13 +31,13 @@
             v-for="item in filteredItems"
             :key="item.id"
             :id="item.id"
-            :label="item[$props.itemLabel ?? 'label']"
+            :label="item[props.itemLabel ?? 'label']"
             :icon="item.icon"
             :imageId="item.imageId"
-            :showEdit="$props.showEdit"
-            :showRemove="$props.showRemove"
-            :showDraggable="$props.showDraggable"
-            :tileProps="$props.tileProps ? $props.tileProps(item) : undefined"
+            :showEdit="props.showEdit"
+            :showRemove="props.showRemove"
+            :showDraggable="props.showDraggable"
+            :tileProps="props.tileProps ? props.tileProps(item) : undefined"
             width="100%"
             @click:edit="$emit('click:edit', $event)"
             @click:remove="$emit('click:remove', $event)"
@@ -46,10 +46,10 @@
       </FSCol>
     </FSFadeOut>
     <template
-      v-else-if="$props.direction == 'row'"
+      v-else-if="props.direction == 'row'"
     >
       <FSRow
-        v-if="$props.loading"
+        v-if="props.loading"
         :wrap="false"
       >
         <FSLoader
@@ -67,13 +67,13 @@
           v-for="item in filteredItems"
           :key="item.id"
           :id="item.id"
-          :label="item[$props.itemLabel ?? 'label']"
+          :label="item[props.itemLabel ?? 'label']"
           :icon="item.icon"
           :imageId="item.imageId"
-          :showEdit="$props.showEdit"
-          :showRemove="$props.showRemove"
-          :showDraggable="$props.showDraggable"
-          :tileProps="$props.tileProps ? $props.tileProps(item) : undefined"
+          :showEdit="props.showEdit"
+          :showRemove="props.showRemove"
+          :showDraggable="props.showDraggable"
+          :tileProps="props.tileProps ? props.tileProps(item) : undefined"
           width="fit-content"
           @click:edit="$emit('click:edit', $event)"
           @click:remove="$emit('click:remove', $event)"
@@ -84,7 +84,7 @@
       v-else
     >
       <template
-        v-if="$props.loading"
+        v-if="props.loading"
       >
         <FSLoader
           v-for="i in 4"
@@ -100,13 +100,13 @@
           v-for="item in filteredItems"
           :key="item.id"
           :id="item.id"
-          :label="item[$props.itemLabel ?? 'label']"
+          :label="item[props.itemLabel ?? 'label']"
           :icon="item.icon"
           :imageId="item.imageId"
-          :showEdit="$props.showEdit"
-          :showRemove="$props.showRemove"
-          :showDraggable="$props.showDraggable"
-          :tileProps="$props.tileProps ? $props.tileProps(item) : undefined"
+          :showEdit="props.showEdit"
+          :showRemove="props.showRemove"
+          :showDraggable="props.showDraggable"
+          :tileProps="props.tileProps ? props.tileProps(item) : undefined"
           width="fit-content"
           @click:edit="$emit('click:edit', $event)"
           @click:remove="$emit('click:remove', $event)"
@@ -226,6 +226,7 @@ export default defineComponent({
     });
 
     return {
+      props,
       actualSearch,
       filteredItems,
       ColorEnum,

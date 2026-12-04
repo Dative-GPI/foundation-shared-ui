@@ -2,14 +2,14 @@
   <FSCard
     :padding="['24px', '16px', '16px 12px']"
     gap="24px"
-    :class="$props.cardClasses"
-    :color="$props.color"
+    :class="props.cardClasses"
+    :color="props.color"
     :width="cardWidth"
   >
     <FSCol>
       <slot
         name="header"
-        v-bind="{ title: $props.title, subtitle: $props.subtitle }"
+        v-bind="{ title: props.title, subtitle: props.subtitle }"
       >
         <FSCol>
           <FSRow
@@ -19,7 +19,7 @@
             <FSText
               font="text-h2"
             >
-              {{ $props.title }}
+              {{ props.title }}
             </FSText>
             <FSRow
               align="center-right"
@@ -33,9 +33,9 @@
             </FSRow>
           </FSRow>
           <FSText
-            v-if="$props.subtitle"
+            v-if="props.subtitle"
           >
-            {{ $props.subtitle }}
+            {{ props.subtitle }}
           </FSText>
         </FSCol>
       </slot>
@@ -135,6 +135,7 @@ export default defineComponent({
     });
 
     return {
+      props,
       isExtraSmall,
       cardWidth,
       ColorEnum,

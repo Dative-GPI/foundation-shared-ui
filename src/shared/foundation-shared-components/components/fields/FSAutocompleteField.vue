@@ -1,32 +1,32 @@
 <template>
   <FSCol
-    v-if="$props.loading"
-    :maxWidth="$props.maxWidth"
+    v-if="props.loading"
+    :maxWidth="props.maxWidth"
   >
     <FSLoader
-      v-if="!$props.hideHeader"
+      v-if="!props.hideHeader"
       variant="text-overline"
     />
     <FSLoader
-      v-if="$props.loading"
+      v-if="props.loading"
       width="100%"
       :height="['40px', '36px']"
     />
   </FSCol>
   <FSCol
     v-else-if="isExtraSmall"
-    :maxWidth="$props.maxWidth"
+    :maxWidth="props.maxWidth"
   >
     <FSTextField
-      :validationValue="$props.modelValue"
-      :description="$props.description"
-      :hideHeader="$props.hideHeader"
-      :clearable="$props.clearable"
-      :disabled="$props.disabled"
-      :required="$props.required"
-      :label="$props.label"
-      :rules="$props.rules"
-      :messages="$props.messages"
+      :validationValue="props.modelValue"
+      :description="props.description"
+      :hideHeader="props.hideHeader"
+      :clearable="props.clearable"
+      :disabled="props.disabled"
+      :required="props.required"
+      :label="props.label"
+      :rules="props.rules"
+      :messages="props.messages"
       :readonly="true"
       :modelValue="mobileValue"
       @click="openMobileOverlay"
@@ -65,7 +65,7 @@
             name="clear"
           >
             <FSButton
-              v-if="$props.clearable && !$props.disabled && !!$props.modelValue"
+              v-if="props.clearable && !props.disabled && !!props.modelValue"
               icon="mdi-close"
               variant="icon"
               :color="ColorEnum.Dark"
@@ -80,17 +80,17 @@
         <FSButton
           icon="mdi-chevron-down"
           variant="icon"
-          :disabled="$props.disabled"
+          :disabled="props.disabled"
           :color="ColorEnum.Dark"
           @click="openMobileOverlay"
         />
       </template>
     </FSTextField>
     <FSSlideGroup
-      v-if="$props.multiple && Array.isArray($props.modelValue)"
+      v-if="props.multiple && Array.isArray(props.modelValue)"
     >
       <FSCard
-        v-for="(item, index) in $props.items.filter((item: any) => $props.modelValue.includes(item[$props.itemValue!]))"
+        v-for="(item, index) in props.items.filter((item: any) => props.modelValue.includes(item[props.itemValue!]))"
         variant="standard"
         :height="['40px', '36px']"
         :color="ColorEnum.Light"
@@ -107,7 +107,7 @@
             v-bind="{ item }"
           />
           <FSSpan>
-            {{ item[$props.itemTitle!] }}
+            {{ item[props.itemTitle!] }}
           </FSSpan>
           <slot
             name="item-append"
@@ -117,7 +117,7 @@
             icon="mdi-close"
             variant="icon"
             :color="ColorEnum.Dark"
-            @click="() => onCheckboxChange(item[$props.itemValue!])"
+            @click="() => onCheckboxChange(item[props.itemValue!])"
           />
         </FSRow>
       </FSCard>
@@ -130,7 +130,7 @@
         #body
       >
         <FSSearchField
-          :clearable="$props.clearable"
+          :clearable="props.clearable"
           :hideHeader="true"
           v-model="search"
         />
@@ -146,9 +146,9 @@
               height="36px"
               :wrap="false"
               :key="index"
-              @click="$props.multiple ?
-                onCheckboxChange(item[$props.itemValue!]) :
-                onRadioChange(item[$props.itemValue!])
+              @click="props.multiple ?
+                onCheckboxChange(item[props.itemValue!]) :
+                onRadioChange(item[props.itemValue!])
               "
             >
               <FSRow
@@ -162,7 +162,7 @@
                 <FSSpan
                   :font="selectedItems.includes(item) ? 'text-button' : 'text-body'"
                 >
-                  {{ item[$props.itemTitle!] }}
+                  {{ item[props.itemTitle!] }}
                 </FSSpan>
               </FSRow>
               <FSRow
@@ -175,18 +175,18 @@
                   v-bind="{ item }"
                 />
                 <FSCheckbox
-                  v-if="$props.multiple"
-                  :disabled="$props.disabled"
-                  :modelValue="$props.modelValue?.includes(item[$props.itemValue!])"
-                  @update:modelValue="onCheckboxChange(item[$props.itemValue!])"
+                  v-if="props.multiple"
+                  :disabled="props.disabled"
+                  :modelValue="props.modelValue?.includes(item[props.itemValue!])"
+                  @update:modelValue="onCheckboxChange(item[props.itemValue!])"
                 />
                 <FSRadio
                   v-else
-                  :selected="$props.modelValue === item[$props.itemValue!]"
-                  :disabled="$props.disabled"
+                  :selected="props.modelValue === item[props.itemValue!]"
+                  :disabled="props.disabled"
                   :item="item"
-                  :modelValue="item[$props.itemValue!]"
-                  @update:modelValue="onRadioChange(item[$props.itemValue!])"
+                  :modelValue="item[props.itemValue!]"
+                  @update:modelValue="onRadioChange(item[props.itemValue!])"
                 />
               </FSRow>
             </FSRow>
@@ -216,22 +216,22 @@
   </FSCol>
   <FSBaseField
     v-else
-    :description="$props.description"
-    :hideHeader="$props.hideHeader"
-    :required="$props.required"
-    :disabled="$props.disabled"
-    :label="$props.label"
-    :messages="$props.messages"
-    :maxWidth="$props.maxWidth"
+    :description="props.description"
+    :hideHeader="props.hideHeader"
+    :required="props.required"
+    :disabled="props.disabled"
+    :label="props.label"
+    :messages="props.messages"
+    :maxWidth="props.maxWidth"
   >
     <FSToggleSet
-      v-if="$props.toggleSet"
-      :disabled="$props.disabled"
-      :multiple="$props.multiple"
-      :required="$props.required"
-      :values="$props.items"
-      :rules="$props.rules"
-      :modelValue="$props.modelValue"
+      v-if="props.toggleSet"
+      :disabled="props.disabled"
+      :multiple="props.multiple"
+      :required="props.required"
+      :values="props.items"
+      :rules="props.rules"
+      :modelValue="props.modelValue"
       @update:modelValue="$emit('update:modelValue', $event)"
       v-bind="$attrs"
     >
@@ -251,23 +251,23 @@
       <v-autocomplete
         class="fs-autocomplete-field"
         variant="outlined"
-        :clearable="$props.clearable && !$props.disabled && !!$props.modelValue"
-        :itemTitle="$props.itemTitle"
-        :itemValue="$props.itemValue"
-        :disabled="$props.disabled"
-        :readonly="$props.readonly"
-        :multiple="$props.multiple"
+        :clearable="props.clearable && !props.disabled && !!props.modelValue"
+        :itemTitle="props.itemTitle"
+        :itemValue="props.itemValue"
+        :disabled="props.disabled"
+        :readonly="props.readonly"
+        :multiple="props.multiple"
         :validateOn="validateOn"
         :autoSelectFirst="true"
         :persistentClear="true"
         :listProps="listStyle"
         :returnObject="false"
-        :items="$props.items"
-        :rules="$props.rules"
+        :items="props.items"
+        :rules="props.rules"
         :hideDetails="true"
         :menuIcon="null"
         :style="style"
-        :modelValue="$props.modelValue"
+        :modelValue="props.modelValue"
         @update:modelValue="onSingleChange"
         @click="onClick"
         @blur="onBlur"
@@ -284,20 +284,20 @@
           />
         </template>
         <template
-          #item="{ props, item }"
+          #item="{ props: itemProps, item }"
         >
           <v-list-item
-            v-bind="{ ...props, title: '' }"
+            v-bind="{ ...itemProps, title: '' }"
           >
             <FSRow
               align="center-left"
-              :title="item.raw[$props.itemTitle!]"
+              :title="item.raw[props.itemTitle!]"
               :wrap="false"
             >
               <FSCheckbox
-                v-if="$props.multiple"
-                :modelValue="$props.modelValue?.includes(item.raw[$props.itemValue!])"
-                @click="props.onClick"
+                v-if="props.multiple"
+                :modelValue="props.modelValue?.includes(item.raw[props.itemValue!])"
+                @click="itemProps.onClick"
               >
                 <template
                   #label="{ font }"
@@ -309,7 +309,7 @@
                   <FSSpan
                     :font="font"
                   >
-                    {{ item.raw[$props.itemTitle!] }}
+                    {{ item.raw[props.itemTitle!] }}
                   </FSSpan>
                 </template>
               </FSCheckbox>
@@ -321,9 +321,9 @@
                   v-bind="{ item: item.raw }"
                 />
                 <FSSpan
-                  :font="$props.modelValue === item.raw[$props.itemTitle!] ? 'text-button' : 'text-body'"
+                  :font="props.modelValue === item.raw[props.itemTitle!] ? 'text-button' : 'text-body'"
                 >
-                  {{ item.raw[$props.itemTitle!] }}
+                  {{ item.raw[props.itemTitle!] }}
                 </FSSpan>
               </template>
               <FSRow
@@ -347,13 +347,13 @@
           />
         </template>
         <template
-          v-if="$props.multiple"
+          v-if="props.multiple"
           #selection="{ index }"
         >
           <FSSpan
-            v-if="index === $props.modelValue.length - 1 && showExtra"
+            v-if="index === props.modelValue.length - 1 && showExtra"
           >
-            {{ $props.placeholder }}
+            {{ props.placeholder }}
           </FSSpan>
         </template>
         <template
@@ -371,7 +371,7 @@
               name="clear"
             >
               <FSButton
-                v-if="$props.clearable && !$props.disabled && !!$props.modelValue"
+                v-if="props.clearable && !props.disabled && !!props.modelValue"
                 icon="mdi-close"
                 variant="icon"
                 :color="ColorEnum.Dark"
@@ -389,7 +389,7 @@
             <FSButton
               icon="mdi-chevron-down"
               variant="icon"
-              :disabled="$props.disabled"
+              :disabled="props.disabled"
               :color="ColorEnum.Dark"
             />
           </slot>
@@ -423,10 +423,10 @@
         </template>
       </v-autocomplete>
       <FSSlideGroup
-        v-if="$props.multiple && Array.isArray($props.modelValue)"
+        v-if="props.multiple && Array.isArray(props.modelValue)"
       >
         <FSCard
-          v-for="(item, index) in $props.items.filter((item: any) => $props.modelValue.includes(item[$props.itemValue!]))"
+          v-for="(item, index) in props.items.filter((item: any) => props.modelValue.includes(item[props.itemValue!]))"
           variant="standard"
           :height="['40px', '36px']"
           :color="ColorEnum.Light"
@@ -442,7 +442,7 @@
               v-bind="{ item }"
             />
             <FSSpan>
-              {{ item[$props.itemTitle!] }}
+              {{ item[props.itemTitle!] }}
             </FSSpan>
             <slot
               name="item-append"
@@ -452,7 +452,7 @@
               icon="mdi-close"
               variant="icon"
               :color="ColorEnum.Dark"
-              @click="() => onCheckboxChange(item[$props.itemValue!])"
+              @click="() => onCheckboxChange(item[props.itemValue!])"
             />
           </FSRow>
         </FSCard>
@@ -777,6 +777,7 @@ export default defineComponent({
     });
 
     return {
+      props,
       autocompleteSlots,
       toggleSetSlots,
       selectedItems,

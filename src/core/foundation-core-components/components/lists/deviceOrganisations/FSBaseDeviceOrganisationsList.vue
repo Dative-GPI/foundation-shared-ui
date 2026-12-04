@@ -2,13 +2,13 @@
   <FSDataTable
     defaultMode="iterator"
     :loading="fetchingDeviceOrganisations"
-    :singleSelect="$props.singleSelect"
+    :singleSelect="props.singleSelect"
     :headersOptions="headersOptions"
-    :selectable="$props.selectable"
-    :tableCode="$props.tableCode"
+    :selectable="props.selectable"
+    :tableCode="props.tableCode"
     :items="deviceOrganisations"
-    :itemTo="$props.itemTo"
-    :modelValue="$props.modelValue"
+    :itemTo="props.itemTo"
+    :modelValue="props.modelValue"
     @update:modelValue="$emit('update:modelValue', $event)"
     v-bind="$attrs"
   >
@@ -79,7 +79,7 @@
         v-if="item.worstAlert"
         :deviceWorstAlert="item.worstAlert"
         :deviceAlerts="item.alerts"
-        :alertTo="$props.alertTo"
+        :alertTo="props.alertTo"
       />
       <div
         v-else
@@ -92,7 +92,7 @@
         v-if="item.worstAlert"
         :deviceWorstAlert="item.worstAlert"
         :deviceAlerts="item.alerts"
-        :alertTo="$props.alertTo"
+        :alertTo="props.alertTo"
       />
       <div
         v-else
@@ -200,14 +200,14 @@
     >
       <FSDeviceOrganisationTileUI
         :key="index"
-        :to="$props.itemTo && $props.itemTo(item)"
-        :selectable="$props.selectable"
+        :to="props.itemTo && props.itemTo(item)"
+        :selectable="props.selectable"
         :deviceConnectivity="item.connectivity"
         :deviceStatuses="item.status.statuses"
         :deviceWorstAlert="item.worstAlert"
-        :singleSelect="$props.singleSelect"
+        :singleSelect="props.singleSelect"
         :deviceAlerts="item.alerts"
-        :alertTo="$props.alertTo"
+        :alertTo="props.alertTo"
         :modelValue="isSelected(item.id)"
         @update:modelValue="toggleSelect(item)"
         v-bind="item"
@@ -472,6 +472,7 @@ export default defineComponent({
     }, { immediate: true });
 
     return {
+      props,
       fetchingDeviceOrganisations,
       fecthingCustomProperties,
       deviceOrganisations,

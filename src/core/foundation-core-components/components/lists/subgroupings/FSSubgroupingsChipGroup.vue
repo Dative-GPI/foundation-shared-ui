@@ -1,9 +1,9 @@
 <template>
   <FSChipGroup
-    v-if="$props.subgroupings && $props.subgroupings.length > 0"
-    :items="$props.subgroupings"
-    :maxItems="$props.maxItems"
-    :variant="$props.variant"
+    v-if="props.subgroupings && props.subgroupings.length > 0"
+    :items="props.subgroupings"
+    :maxItems="props.maxItems"
+    :variant="props.variant"
   >
     <template
       #item.chip="{ item }"
@@ -14,7 +14,7 @@
         :groupingColor="item.groupingColor"
         :label="item.label"
         :icon="item.icon"
-        :to="$props.itemTo ? $props.itemTo(item) : null"
+        :to="props.itemTo ? props.itemTo(item) : null"
       />
     </template>
   </FSChipGroup>
@@ -56,6 +56,11 @@ export default defineComponent({
       required: false,
       default: ChipGroupVariants.Menu
     },
+  },
+  setup(props) {
+    return {
+      props
+    };
   }
 });
 </script>

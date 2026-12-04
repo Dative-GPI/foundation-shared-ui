@@ -7,7 +7,7 @@
     :style="style"
   >
     <FSLoader
-      v-if="$props.loading"
+      v-if="props.loading"
       width="100%"
       height="100%"
     />
@@ -18,7 +18,7 @@
       :wrap="false"
     >
       <FSAgendaHoursCol
-        :displayNow="$props.nowIsInSelectedRange"
+        :displayNow="props.nowIsInSelectedRange"
         :modelValue="nowHour"
       />
       <FSCol
@@ -46,9 +46,9 @@
             <FSAgendaVerticalEvent
               v-for="event in dayEvents"
               :key="event.id"
-              :variant="event.end < $props.now ? 'past' : event.start > $props.now ? 'future' : 'current'"
-              :now="$props.now"
-              :dayStart="$props.start"
+              :variant="event.end < props.now ? 'past' : event.start > props.now ? 'future' : 'current'"
+              :now="props.now"
+              :dayStart="props.start"
               :label="event.label"
               :start="event.start"
               :end="event.end"
@@ -190,6 +190,7 @@ export default defineComponent({
     });
 
     return {
+      props,
       dayEvents,
       nowHour,
       style

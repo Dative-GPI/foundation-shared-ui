@@ -4,7 +4,7 @@
     style="position: relative;"
   >
     <FSRow
-      v-if="$props.showSearch || (!isMobileSized && ($slots['prepend-toolbar'] || $slots['toolbar'] || $slots['append-toolbar'])) || (!$props.disableTable && !$props.disableIterator)"
+      v-if="props.showSearch || (!isMobileSized && ($slots['prepend-toolbar'] || $slots['toolbar'] || $slots['append-toolbar'])) || (!props.disableTable && !props.disableIterator)"
       align="top-left"
       :wrap="isMobileSized ? false : true"
       width="fill"
@@ -17,14 +17,14 @@
         align="top-left"
       >
         <FSRow
-          v-if="$props.showSearch || $slots['toolbar']"
+          v-if="props.showSearch || $slots['toolbar']"
           align="bottom-left"
         >
           <template
-            v-if="$props.showSearch"
+            v-if="props.showSearch"
           >
             <FSSearchField
-              v-if="$props.showSearch"
+              v-if="props.showSearch"
               :hideHeader="true"
               v-model="innerSearch"
             />
@@ -46,7 +46,7 @@
         />
       </FSRow>
       <template
-        v-if="(!$props.disableTable && !$props.disableIterator)"
+        v-if="(!props.disableTable && !props.disableIterator)"
       >
         <FSRow
           align="top-right"
@@ -54,7 +54,7 @@
           :wrap="false"
         >
           <FSOptionGroup
-            v-if="!$props.disableTable && !$props.disableIterator"
+            v-if="!props.disableTable && !props.disableIterator"
             :values="modeOptions"
             :singleColor="true"
             :required="true"
@@ -137,7 +137,7 @@
           <FSHiddenButton
             v-if="innerMode === 'table' && hiddenHeaders.length > 0"
             :headers="hiddenHeaders"
-            :color="$props.color"
+            :color="props.color"
             @update:show="(value) => updateHeader(value, 'hidden', false)"
           />
         </FSRow>
@@ -149,15 +149,15 @@
       <v-data-table
         v-if="!isExtraSmall"
         loadingText=""
-        :selectStrategy="$props.singleSelect ? 'single' : 'all'"
+        :selectStrategy="props.singleSelect ? 'single' : 'all'"
         :groupBy="vuetifyGroupBy"
         :headers="extraHeaders.concat(innerHeaders)"
         :sortBy="vuetifySortBy"
         :itemsPerPage="innerRowsPerPage"
-        :selectable="$props.selectable"
-        :hover="!$props.sortDraggable"
-        :itemValue="$props.itemValue"
-        :loading="$props.loading"
+        :selectable="props.selectable"
+        :hover="!props.sortDraggable"
+        :itemValue="props.itemValue"
+        :loading="props.loading"
         :rowProps="rowProps"
         :fixedHeader="true"
         :items="innerItems"
@@ -165,7 +165,7 @@
         :page="innerPage"
         :class="classes"
         :style="style"
-        :modelValue="$props.modelValue"
+        :modelValue="props.modelValue"
         @auxclick:row="onClickLibrary.row"
         @click:row="onClickLibrary.row"
         @update:sortBy="innerSortBy = $event ? $event[0] : null"
@@ -184,23 +184,23 @@
           </FSText>
         </template>
         <template
-          #header.data-table-select="props"
+          #header.data-table-select="headerDataTableSelectProps"
         >
           <FSRow
-            v-if="!$props.singleSelect"
+            v-if="!props.singleSelect"
             class="fs-data-table-select"
             align="bottom-center"
             width="hug"
           >
             <FSCheckbox
-              :indeterminate="props.someSelected && !props.allSelected"
-              :modelValue="props.allSelected"
-              @update:modelValue="toggleSelectAll(props.allSelected)"
+              :indeterminate="headerDataTableSelectProps.someSelected && !headerDataTableSelectProps.allSelected"
+              :modelValue="headerDataTableSelectProps.allSelected"
+              @update:modelValue="toggleSelectAll(headerDataTableSelectProps.allSelected)"
             />
           </FSRow>
         </template>
         <template
-          #item.data-table-select="props"
+          #item.data-table-select="itemDataTableSelectProps"
         >
           <FSRow
             class="fs-data-table-select"
@@ -208,18 +208,18 @@
             width="hug"
           >
             <FSCheckbox
-              :modelValue="modelValue.includes(props.item[itemValue])"
-              @update:modelValue="toggleSelect(props.item)"
+              :modelValue="props.modelValue.includes(itemDataTableSelectProps.item[props.itemValue])"
+              @update:modelValue="toggleSelect(itemDataTableSelectProps.item)"
             />
           </FSRow>
         </template>
         <template
-          #item.data-table-draggable="props"
+          #item.data-table-draggable="itemDataTableDraggableProps"
         >
           <FSDraggable
             elementSelector="tr.v-data-table__tr"
             :disabled="draggableDisabled"
-            :item="props"
+            :item="itemDataTableDraggableProps"
             @update:dragend="(event, dragged) => onDragEnd(event, dragged, 'tbody')"
           >
             <FSRow
@@ -236,26 +236,26 @@
           </FSDraggable>
         </template>
         <template
-          #header.data-table-group="props"
+          #header.data-table-group="headerDataTableGroupProps"
         >
           <slot
             name="header.data-table-group"
-            v-bind="props"
+            v-bind="headerDataTableGroupProps"
           />
         </template>
         <template
-          #item.data-table-group="props"
+          #item.data-table-group="itemDataTableGroupProps"
         >
           <slot
             name="item.data-table-group"
-            v-bind="props"
+            v-bind="itemDataTableGroupProps"
           />
         </template>
         <template
-          #group-header="props"
+          #group-header="groupHeaderProps"
         >
           <template
-            :ref="() => { if (!props.isGroupOpen(props.item)) { props.toggleGroup(props.item) } }"
+            :ref="() => { if (!groupHeaderProps.isGroupOpen(groupHeaderProps.item)) { groupHeaderProps.toggleGroup(groupHeaderProps.item) } }"
           />
           <tr
             class="fs-data-table-group-header"
@@ -267,7 +267,7 @@
             >
               <slot
                 name="group-header"
-                v-bind="{ ...props, toggleSelectGroup }"
+                v-bind="{ ...groupHeaderProps, toggleSelectGroup }"
               >
                 <FSCard
                   padding="12px 16px"
@@ -277,17 +277,17 @@
                     width="hug"
                   >
                     <FSCheckbox
-                      v-if="$props.selectable"
-                      :modelValue="props.item.items.every((item) => modelValue.includes(item.key))"
-                      :indeterminate="modelValue.some((id) => props.item.items.some((item) => item.key === id)) && !props.item.items.every((item) => modelValue.includes(item.key))"
-                      @update:modelValue="toggleSelectGroup(props.item)"
+                      v-if="props.selectable"
+                      :modelValue="groupHeaderProps.item.items.every((item) => props.modelValue.includes(item.key))"
+                      :indeterminate="props.modelValue.some((id) => groupHeaderProps.item.items.some((item) => item.key === id)) && !groupHeaderProps.item.items.every((item) => props.modelValue.includes(item.key))"
+                      @update:modelValue="toggleSelectGroup(groupHeaderProps.item)"
                     />
                     <FSText>
                       <slot
                         name="group-header-title"
-                        v-bind="props"
+                        v-bind="groupHeaderProps"
                       >
-                        {{ props.item.value }}
+                        {{ groupHeaderProps.item.value }}
                       </slot>
                     </FSText>
                   </FSRow>
@@ -298,11 +298,11 @@
         </template>
         <template
           v-for="(header, index) in headersSlots"
-          #[header.slotName]="props"
+          #[header.slotName]="headerSlotNameProps"
         >
           <slot
             :name="header.slotName"
-            v-bind="props"
+            v-bind="headerSlotNameProps"
           >
             <FSRow
               align="center-left"
@@ -339,8 +339,8 @@
                   <FSButton
                     v-if="header.sortable"
                     variant="icon"
-                    :color="sortColor(header, props)"
-                    :icon="sortIcon(header, props)"
+                    :color="sortColor(header, headerSlotNameProps)"
+                    :icon="sortIcon(header, headerSlotNameProps)"
                     @click="toggleSort(header)"
                   />
                 </slot>
@@ -350,14 +350,14 @@
         </template>
         <template
           v-for="item in itemsSlots"
-          #[item.slotName]="props"
+          #[item.slotName]="itemSlotNameProps"
         >
           <div
             class="fs-td-color"
           >
             <slot
               :name="item.slotName"
-              v-bind="props"
+              v-bind="itemSlotNameProps"
             >
               <FSRow
                 align="center-left"
@@ -365,7 +365,7 @@
                 <FSSpan
                   font="text-overline"
                 >
-                  {{ props.item[item.value] }}
+                  {{ itemSlotNameProps.item[item.value] }}
                 </FSSpan>
               </FSRow>
             </slot>
@@ -404,7 +404,7 @@
               >
                 <FSRow>
                   <FSText>
-                    {{ $tr("data-table.some-selected", "{0} element(s) selected", modelValue.length.toString()) }}
+                    {{ $tr("data-table.some-selected", "{0} element(s) selected", props.modelValue.length.toString()) }}
                   </FSText>
                 </FSRow>
               </template>
@@ -439,11 +439,11 @@
         </template>
         <template
           v-for="(_, name) in innerSlots"
-          #[name]="props"
+          #[name]="nameProps"
         >
           <slot
             :name="name"
-            v-bind="props"
+            v-bind="nameProps"
           />
         </template>
       </v-data-table>
@@ -451,7 +451,7 @@
         v-else
         class="fs-data-table-iterator"
         :itemsPerPage="innerRowsPerPage"
-        :loading="$props.loading"
+        :loading="props.loading"
         :items="innerItems"
         :page="innerPage"
       >
@@ -497,15 +497,15 @@
               >
                 <FSDataIteratorItem
                   v-if="item.type === 'item'"
-                  :leftColor="$props.rowColor ? $props.rowColor(item.raw) : null"
-                  :headers="innerHeaders.filter(h => h.value == null || !sneakyHeaders.includes(h.value))"
-                  :selectable="$props.selectable"
-                  :singleSelect="$props.singleSelect"
-                  :to="$props.itemTo && $props.itemTo(item.raw)"
-                  :bottomColor="$props.color"
+                  :leftColor="props.rowColor ? props.rowColor(item.raw) : null"
+                  :headers="innerHeaders.filter(h => h.value == null || !props.sneakyHeaders.includes(h.value))"
+                  :selectable="props.selectable"
+                  :singleSelect="props.singleSelect"
+                  :to="props.itemTo && props.itemTo(item.raw)"
+                  :bottomColor="props.color"
                   :item="item.raw"
                   :key="index"
-                  :modelValue="modelValue.includes(item.raw[itemValue])"
+                  :modelValue="props.modelValue.includes(item.raw[props.itemValue])"
                   @update:modelValue="toggleSelect(item.raw)"
                   v-bind="onClickLibrary.clickable ? {
                     onClick: (event: MouseEvent) => onClickLibrary.mobile(event, item),
@@ -513,34 +513,34 @@
                   } : {}"
                 >
                   <template
-                    #item.top="props"
+                    #item.top="itemTopProps"
                   >
                     <slot
                       name="item.top"
-                      v-bind="props"
+                      v-bind="itemTopProps"
                     />
                   </template>
                   <template
                     v-for="item in itemsSlots"
-                    #[item.slotName]="props"
+                    #[item.slotName]="itemSlotNameProps"
                   >
                     <slot
                       :name="item.slotName"
-                      v-bind="props"
+                      v-bind="itemSlotNameProps"
                     >
                       <FSSpan
                         font="text-overline"
                       >
-                        {{ props.item[item.value] }}
+                        {{ itemSlotNameProps.item[item.value] }}
                       </FSSpan>
                     </slot>
                   </template>
                   <template
-                    #item.bottom="props"
+                    #item.bottom="itemBottomProps"
                   >
                     <slot
                       name="item.bottom"
-                      v-bind="props"
+                      v-bind="itemBottomProps"
                     />
                   </template>
                 </FSDataIteratorItem>
@@ -581,7 +581,7 @@
               >
                 <FSRow>
                   <FSText>
-                    {{ $tr("data-table.some-selected", "{0} element(s) selected", modelValue.length.toString()) }}
+                    {{ $tr("data-table.some-selected", "{0} element(s) selected", props.modelValue.length.toString()) }}
                   </FSText>
                 </FSRow>
               </template>
@@ -624,7 +624,7 @@
     >
       <v-data-iterator
         class="fs-data-table-iterator"
-        :loading="$props.loading"
+        :loading="props.loading"
         :itemsPerPage="size"
         :items="innerItems"
       >
@@ -651,7 +651,7 @@
           <FSRow
             width="hug"
             class="fs-data-iterator-container"
-            :gap="$props.tileGap"
+            :gap="props.tileGap"
           >
             <FSDraggable
               v-for="(item, index) in items.filter((item) => item.type === 'item')"
@@ -670,15 +670,15 @@
                 v-bind="{ index, item: item.raw, toggleSelect }"
               >
                 <FSDataIteratorItem
-                  :leftColor="$props.rowColor ? $props.rowColor(item.raw) : null"
-                  :headers="innerHeaders.filter(h => h.value == null || !sneakyHeaders.includes(h.value))"
-                  :selectable="$props.selectable"
-                  :singleSelect="$props.singleSelect"
-                  :to="$props.itemTo && $props.itemTo(item.raw)"
-                  :bottomColor="$props.color"
+                  :leftColor="props.rowColor ? props.rowColor(item.raw) : null"
+                  :headers="innerHeaders.filter(h => h.value == null || !props.sneakyHeaders.includes(h.value))"
+                  :selectable="props.selectable"
+                  :singleSelect="props.singleSelect"
+                  :to="props.itemTo && props.itemTo(item.raw)"
+                  :bottomColor="props.color"
                   :item="item.raw"
                   :key="index"
-                  :modelValue="modelValue.includes(item.raw[itemValue])"
+                  :modelValue="props.modelValue.includes(item.raw[props.itemValue])"
                   @update:modelValue="toggleSelect(item.raw)"
                   v-bind="onClickLibrary.clickable ? {
                     onClick: (event: MouseEvent) => onClickLibrary.mobile(event, item),
@@ -686,34 +686,34 @@
                   } : {}"
                 >
                   <template
-                    #item.top="props"
+                    #item.top="itemTopProps"
                   >
                     <slot
                       name="item.top"
-                      v-bind="props"
+                      v-bind="itemTopProps"
                     />
                   </template>
                   <template
                     v-for="item in itemsSlots"
-                    #[item.slotName]="props"
+                    #[item.slotName]="itemSlotNameProps"
                   >
                     <slot
                       :name="item.slotName"
-                      v-bind="props"
+                      v-bind="itemSlotNameProps"
                     >
                       <FSSpan
                         font="text-overline"
                       >
-                        {{ props.item[item.value] }}
+                        {{ itemSlotNameProps.item[item.value] }}
                       </FSSpan>
                     </slot>
                   </template>
                   <template
-                    #item.bottom="props"
+                    #item.bottom="itemBottomProps"
                   >
                     <slot
                       name="item.bottom"
-                      v-bind="props"
+                      v-bind="itemBottomProps"
                     />
                   </template>
                 </FSDataIteratorItem>
@@ -1624,6 +1624,7 @@ export default defineComponent({
     }, { deep: true });
 
     return {
+      props,
       ColorEnum,
       innerSlots,
       rowsPerPageOptions,

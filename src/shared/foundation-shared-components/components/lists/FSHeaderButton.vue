@@ -3,14 +3,14 @@
     v-model="expanded"
   >
     <template
-      #activator="{ props }"
+      #activator="{ props: activatorProps }"
     >
       <FSButton
         class="fs-header-button"
         icon="mdi-dots-vertical"
         variant="icon"
         :color="ColorEnum.Light"
-        v-bind="props"
+        v-bind="activatorProps"
       />
     </template>
     <FSCard
@@ -40,7 +40,7 @@
             @click="$emit('update:hide')"
           />
           <FSChip
-            v-if="!$props.first"
+            v-if="!props.first"
             class="fs-header-button-chip"
             variant="background"
             :border="false"
@@ -51,7 +51,7 @@
             @click="$emit('update:left')"
           />
           <FSChip
-            v-if="!$props.last"
+            v-if="!props.last"
             class="fs-header-button-chip"
             variant="background"
             :border="false"
@@ -102,10 +102,11 @@ export default defineComponent({
     }
   },
   emits: ["update:hide", "update:left", "update:right"],
-  setup() {
+  setup(props) {
     const expanded = ref(false);
 
     return {
+      props,
       ColorEnum,
       expanded
     };

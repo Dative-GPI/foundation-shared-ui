@@ -5,21 +5,21 @@
     location="bottom center"
   >
     <template
-      #activator="{ props }"
+      #activator="{ props: activatorProps }"
     >
       <FSColorIcon
         class="fs-stopclick"
-        :size="$props.size"
-        :padding="$props.padding"
-        :color="$props.deviceConnectivity.color"
+        :size="props.size"
+        :padding="props.padding"
+        :color="props.deviceConnectivity.color"
         @click.prevent.stop
-        v-bind="props"
+        v-bind="activatorProps"
       >
-        {{ $props.deviceConnectivity.icon }}
+        {{ props.deviceConnectivity.icon }}
       </FSColorIcon>
     </template>
     <FSConnectivityCard
-      :deviceConnectivity="$props.deviceConnectivity"
+      :deviceConnectivity="props.deviceConnectivity"
       @close="menu = false"
     />
   </FSMenu>
@@ -56,10 +56,11 @@ export default defineComponent({
       default: "8px"
     }
   },
-  setup() {
+  setup(props) {
     const menu = ref(false);
 
     return {
+      props,
       menu
     };
   }

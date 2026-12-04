@@ -1,9 +1,9 @@
 <template>
   <FSAutocompleteField
-    :label="$props.label ?? $tr('ui.common.filter-type','Filter type')"
+    :label="props.label ?? $tr('ui.common.filter-type','Filter type')"
     :toggleSet="true"
     :items="filterTypeItems"
-    :modelValue="$props.modelValue"
+    :modelValue="props.modelValue"
     @update:modelValue="$emit('update:modelValue', $event)"
     v-bind="$attrs"
   />
@@ -36,7 +36,7 @@ export default defineComponent({
     }
   },
   emits: ["update:modelValue"],
-  setup() {
+  setup(props) {
 
     const filterTypeItems = computed(()=>{
       return getEnumEntries(FilterType).filter(f=>f.value !== FilterType.None).map((f)=>{
@@ -48,6 +48,7 @@ export default defineComponent({
     });
 
     return {
+      props,
       filterTypeItems
     }
   }

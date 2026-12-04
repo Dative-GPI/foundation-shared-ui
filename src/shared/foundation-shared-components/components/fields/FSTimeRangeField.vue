@@ -1,22 +1,22 @@
 <template>
   <FSBaseField
-    :description="$props.description"
-    :hideHeader="$props.hideHeader"
-    :required="$props.required"
-    :disabled="$props.disabled"
-    :label="$props.label"
+    :description="props.description"
+    :hideHeader="props.hideHeader"
+    :required="props.required"
+    :disabled="props.disabled"
+    :label="props.label"
     :messages="messages"
-    :maxWidth="$props.maxWidth"
+    :maxWidth="props.maxWidth"
   >
     <FSRow>
       <FSRow
         :wrap="false"
       >
         <FSSelectField
-          :validationValue="$props.modelValue"
-          :disabled="$props.disabled"
+          :validationValue="props.modelValue"
+          :disabled="props.disabled"
           :validateOn="validateOn"
-          :rules="$props.rules"
+          :rules="props.rules"
           :items="daysItems"
           :hideHeader="true"
           :clearable="false"
@@ -24,7 +24,7 @@
           @update:modelValue="onChangeDayStart"
         />
         <FSClock
-          :disabled="$props.disabled"
+          :disabled="props.disabled"
           :color="ColorEnum.Light"
           :slider="false"
           :modelValue="startTime"
@@ -35,7 +35,7 @@
         :wrap="false"
       >
         <FSSelectField
-          :disabled="$props.disabled"
+          :disabled="props.disabled"
           :items="daysItems"
           :hideHeader="true"
           :clearable="false"
@@ -43,7 +43,7 @@
           @update:modelValue="onChangeDayEnd"
         />
         <FSClock
-          :disabled="$props.disabled"
+          :disabled="props.disabled"
           :color="ColorEnum.Light"
           :slider="false"
           :modelValue="endTime"
@@ -51,13 +51,13 @@
         />
       </FSRow>
       <FSSelectField
-        v-if="$props.showVariant"
+        v-if="props.showVariant"
         width="hug"
         :label="$tr('ui.common.type', 'Type')"
         :items="dateTypeItems"
         :hideHeader="true"
         :clearable="false"
-        :modelValue="$props.modelValue?.variant ?? DateType.Local"
+        :modelValue="props.modelValue?.variant ?? DateType.Local"
         @update:modelValue="onUpdateVariant"
       />
     </FSRow>
@@ -290,6 +290,7 @@ export default defineComponent({
     };
 
     return {
+      props,
       dateTypeItems,
       validateOn,
       daysItems,

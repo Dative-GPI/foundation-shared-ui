@@ -3,7 +3,7 @@
     gap="0"
   >
     <FSRow
-      v-for="(item, index) in $props.items"
+      v-for="(item, index) in props.items"
       align="center-center"
       class="fs-grid-item"
       padding="0 8px"
@@ -89,7 +89,7 @@ export default defineComponent({
       default: () => []
     }
   },
-  setup() {
+  setup(props) {
     const { getColors } = useColors();
     const { slots } = useSlots();
 
@@ -130,6 +130,7 @@ export default defineComponent({
     };
 
     return {
+      props,
       style,
       itemEndSlot,
       headerSlot,

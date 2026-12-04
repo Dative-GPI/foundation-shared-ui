@@ -1,11 +1,11 @@
 <template>
   <FSCard
-    :variant="$props.backgroundVariant"
-    :borderColor="$props.backgroundVariant === 'background' ? ColorEnum.Light : $props.borderColor"
-    :color="$props.backgroundColor"
-    :border="$props.border"
-    :height="$props.size"
-    :width="$props.size"
+    :variant="props.backgroundVariant"
+    :borderColor="props.backgroundVariant === 'background' ? ColorEnum.Light : props.borderColor"
+    :color="props.backgroundColor"
+    :border="props.border"
+    :height="props.size"
+    :width="props.size"
   >
     <FSRow
       align="center-center"
@@ -15,7 +15,7 @@
         :color="iconColor"
         :size="actualIconSize"
       >
-        {{ $props.icon }}
+        {{ props.icon }}
       </FSIcon>
     </FSRow>
   </FSCard>
@@ -133,6 +133,7 @@ export default defineComponent({
     });
 
     return {
+      props,
       actualIconSize,
       iconVariant,
       ColorEnum,

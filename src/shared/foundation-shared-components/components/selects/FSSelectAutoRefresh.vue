@@ -2,7 +2,7 @@
   <FSSelectField
     :items="autoRefreshes"
     :clearable="false"
-    :modelValue="$props.modelValue"
+    :modelValue="props.modelValue"
     @update:modelValue="$emit('update:modelValue', $event)"
     v-bind="$attrs"
   />
@@ -55,6 +55,7 @@ export default defineComponent({
     });
 
     return {
+      props,
       autoRefreshes
     };
   }

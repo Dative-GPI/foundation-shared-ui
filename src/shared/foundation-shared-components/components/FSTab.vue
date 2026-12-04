@@ -12,30 +12,30 @@
           name="prepend"
         >
           <FSIcon
-            v-if="$props.prependIcon"
+            v-if="props.prependIcon"
             size="m"
           >
-            {{ $props.prependIcon }}
+            {{ props.prependIcon }}
           </FSIcon>
         </slot>
         <slot
           name="label"
         >
           <FSSpan
-            v-if="$props.label"
+            v-if="props.label"
             font="text-button"
           >
-            {{ $props.label }}
+            {{ props.label }}
           </FSSpan>
         </slot>
         <slot
           name="append"
         >
           <FSIcon
-            v-if="$props.appendIcon"
+            v-if="props.appendIcon"
             size="m"
           >
-            {{ $props.appendIcon }}
+            {{ props.appendIcon }}
           </FSIcon>
         </slot>
         <FSRow
@@ -46,10 +46,10 @@
             name="tag"
           >
             <FSSpan
-              v-if="$props.tag"
+              v-if="props.tag"
               class="fs-tab-tag"
             >
-              {{ $props.tag }}
+              {{ props.tag }}
             </FSSpan>
           </slot>
         </FSRow>
@@ -100,6 +100,11 @@ export default defineComponent({
       required: false,
       default: ColorEnum.Dark
     }
+  },
+  setup(props) {
+    return {
+      props
+    };
   }
 });
 </script>

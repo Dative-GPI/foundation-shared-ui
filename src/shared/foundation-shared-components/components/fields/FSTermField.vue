@@ -1,10 +1,10 @@
 <template>
   <FSBaseField
-    :description="$props.description"
-    :hideHeader="$props.hideHeader"
-    :required="$props.required"
-    :disabled="$props.disabled"
-    :label="$props.label"
+    :description="props.description"
+    :hideHeader="props.hideHeader"
+    :required="props.required"
+    :disabled="props.disabled"
+    :label="props.label"
     :messages="messages"
   >
     <FSForm
@@ -15,9 +15,9 @@
       >
         <FSSelectDateSetting
           minWidth="180px"
-          :lastPeriod="$props.lastPeriod"
-          :disabled="$props.disabled"
-          :variant="$props.variant"
+          :lastPeriod="props.lastPeriod"
+          :disabled="props.disabled"
+          :variant="props.variant"
           :hideHeader="true"
           :modelValue="innerDateSetting"
           @update:modelValue="innerDateSettingChange"
@@ -26,7 +26,7 @@
           minWidth="60px"
           v-if="pastSettings.includes(innerDateSetting)"
           :rules="[NumberRules.required(), NumberRules.min(0)]"
-          :disabled="$props.disabled"
+          :disabled="props.disabled"
           :hideHeader="true"
           :clearable="false"
           :modelValue="innerDateValue"
@@ -43,8 +43,8 @@
               mdi-clock-start
             </FSIcon>
             <FSTextField
-              :rules="[TextRules.required(), DateRules.validateExpression($props.variant)]"
-              :disabled="$props.disabled"
+              :rules="[TextRules.required(), DateRules.validateExpression(props.variant)]"
+              :disabled="props.disabled"
               :hideHeader="true"
               :clearable="false"
               :modelValue="innerStartDate"
@@ -59,8 +59,8 @@
               mdi-clock-end
             </FSIcon>
             <FSTextField
-              :rules="[TextRules.required(), DateRules.validateExpression($props.variant)]"
-              :disabled="$props.disabled"
+              :rules="[TextRules.required(), DateRules.validateExpression(props.variant)]"
+              :disabled="props.disabled"
               :hideHeader="true"
               :clearable="false"
               :modelValue="innerEndDate"
@@ -73,7 +73,7 @@
         >
           <FSDateTimeRangeField
             :width="['350px', '310px']"
-            :disabled="$props.disabled"
+            :disabled="props.disabled"
             :hideHeader="true"
             :clearable="false"
             :modelValue="actualValue"
@@ -670,6 +670,7 @@ export default defineComponent({
     });
 
     return {
+      props,
       dateTimeRangeDialog,
       innerDateSetting,
       innerDateValue,

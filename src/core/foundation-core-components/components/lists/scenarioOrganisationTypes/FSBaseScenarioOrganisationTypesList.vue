@@ -1,11 +1,11 @@
 <template>
   <FSDataTable
     :items="scenarioOrganisationTypes"
-    :itemTo="$props.itemTo"
+    :itemTo="props.itemTo"
     :loading="fetchingScenarioOrganisationTypes"
-    :selectable="$props.selectable"
-    :tableCode="$props.tableCode"
-    :modelValue="$props.modelValue"
+    :selectable="props.selectable"
+    :tableCode="props.tableCode"
+    :modelValue="props.modelValue"
     @update:modelValue="$emit('update:modelValue', $event)"
     v-bind="$attrs"
   >
@@ -146,6 +146,7 @@ export default defineComponent({
     }, { immediate: true });
 
     return {
+      props,
       fetchingScenarioOrganisationTypes,
       scenarioOrganisationTypes,
       headersOptions,

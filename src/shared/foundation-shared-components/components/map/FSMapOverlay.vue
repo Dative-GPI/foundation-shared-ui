@@ -1,7 +1,7 @@
 <template>
   <v-overlay
     v-if="isExtraSmall"
-    :modelValue="$props.mode === MapOverlayPositions.Expand"
+    :modelValue="props.mode === MapOverlayPositions.Expand"
     :contained="true"
     @click="$emit('update:mode', MapOverlayPositions.Collapse)"
     zIndex="0"
@@ -10,7 +10,7 @@
     v-show="isExtraSmall"
     ref="mobileOverlayWrapper"
     class="fs-map-overlay-mobile"
-    :style="{ height: $props.mode === MapOverlayPositions.Expand ? '90%' : ($props.mode === MapOverlayPositions.Half ? '60%' : 'auto') }"
+    :style="{ height: props.mode === MapOverlayPositions.Expand ? '90%' : (props.mode === MapOverlayPositions.Half ? '60%' : 'auto') }"
   >
     <FSCard
       width="100%"
@@ -29,15 +29,15 @@
           @mousedown="onClick"
         >
           <FSIcon>
-            {{ $props.mode === MapOverlayPositions.Expand ? 'mdi-chevron-down' : 'mdi-chevron-up' }}
+            {{ props.mode === MapOverlayPositions.Expand ? 'mdi-chevron-down' : 'mdi-chevron-up' }}
           </FSIcon>
         </FSRow>
         <slot
-          v-if="$props.mode === MapOverlayPositions.Collapse"
+          v-if="props.mode === MapOverlayPositions.Collapse"
           name="collapsed"
         />
         <FSCol
-          v-if="$props.mode !== MapOverlayPositions.Collapse"
+          v-if="props.mode !== MapOverlayPositions.Collapse"
           height="fill"
           style="min-height: 0;"
         >
@@ -144,6 +144,7 @@ export default defineComponent({
     });
 
     return {
+      props,
       mobileOverlayWrapper,
       isTouchScreenEnabled,
       MapOverlayPositions,

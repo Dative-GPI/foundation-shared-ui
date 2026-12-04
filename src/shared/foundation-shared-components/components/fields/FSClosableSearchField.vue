@@ -1,7 +1,7 @@
 <template>
   <FSSearchField
-    :modelValue="$props.modelValue"
-    :appendInnerIcon="$props.closable ? $props.appendInnerIcon : null"
+    :modelValue="props.modelValue"
+    :appendInnerIcon="props.closable ? props.appendInnerIcon : null"
     :clearable="false"
     @click:appendInner="onCloseClicked"
     @update:modelValue="$emit('update:modelValue', $event)"
@@ -76,6 +76,7 @@ export default defineComponent({
     };
 
     return {
+      props,
       onCloseClicked
     };
   }

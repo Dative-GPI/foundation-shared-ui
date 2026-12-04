@@ -4,7 +4,7 @@
     :title="title"
     :submitButtonLabel="$tr('ui.common.remove', 'Remove')"
     :submitButtonColor="ColorEnum.Error"
-    :modelValue="$props.modelValue"
+    :modelValue="props.modelValue"
     @update:modelValue="$emit('update:modelValue', $event)"
     v-bind="$attrs"
   >
@@ -40,14 +40,14 @@
     </template>
     <template
       #footer
-      v-if="$props.removing"
+      v-if="props.removing"
     >
       <FSRow
         align="center-right"
         :height="footerHeight"
       >
         <FSSpan>
-          {{ $props.removeCurrent }} / {{ $props.removeTotal }}
+          {{ props.removeCurrent }} / {{ props.removeTotal }}
         </FSSpan>
         <v-progress-circular
           :color="ColorEnum.Dark"
@@ -120,6 +120,7 @@ export default defineComponent({
     });
     
     return {
+      props,
       ColorEnum,
       footerHeight,
       title

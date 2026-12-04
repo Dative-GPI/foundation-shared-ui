@@ -5,27 +5,27 @@
     location="bottom center"
   >
     <template
-      #activator="{ props }"
+      #activator="{ props: activatorProps }"
     >
       <FSBadge
         :content="badgeLabel"
-        :color="AlertTools.criticityColor($props.deviceWorstAlert?.criticity)"
+        :color="AlertTools.criticityColor(props.deviceWorstAlert?.criticity)"
       >
         <FSColorIcon
           class="fs-stopclick"
-          :padding="$props.padding"
-          :color="AlertTools.criticityColor($props.deviceWorstAlert?.criticity)"
-          :size="$props.size"
+          :padding="props.padding"
+          :color="AlertTools.criticityColor(props.deviceWorstAlert?.criticity)"
+          :size="props.size"
           @click.prevent.stop
-          v-bind="props"
+          v-bind="activatorProps"
         >
-          {{ AlertTools.statusIcon($props.deviceWorstAlert?.status) }}
+          {{ AlertTools.statusIcon(props.deviceWorstAlert?.status) }}
         </FSColorIcon>
       </FSBadge>
     </template>
     <FSWorstAlertCard
-      :deviceAlert="$props.deviceWorstAlert"
-      :alertTo="$props.alertTo"
+      :deviceAlert="props.deviceWorstAlert"
+      :alertTo="props.alertTo"
       @close="menu = false"
     />
   </FSMenu>
@@ -88,6 +88,7 @@ export default defineComponent({
     });
 
     return {
+      props,
       AlertTools,
       badgeLabel,
       menu

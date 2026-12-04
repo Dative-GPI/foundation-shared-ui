@@ -1,8 +1,8 @@
 <template>
   <FSCard
     class="fs-map"
-    :width="$props.width"
-    :height="$props.height"
+    :width="props.width"
+    :height="props.height"
     :style="style"
     v-bind="$attrs"
   >
@@ -27,10 +27,10 @@
     </div>
 
     <FSMapLayerButton
-      v-if="$props.allowedLayers?.length && $props.allowedLayers.length > 1"
-      :disabled="$props.disabled"
-      :layers="layers.filter((layer) => $props.allowedLayers?.includes(layer.name) ?? true)"
-      :modelValue="$props.currentLayer"
+      v-if="props.allowedLayers?.length && props.allowedLayers.length > 1"
+      :disabled="props.disabled"
+      :layers="layers.filter((layer) => props.allowedLayers?.includes(layer.name) ?? true)"
+      :modelValue="props.currentLayer"
       @update:model-value="$emit('update:currentLayer', $event)"
     />
 
@@ -39,8 +39,8 @@
       class="fs-map-control-buttons"
     >
       <FSButton
-        v-if="$props.showMyLocation"
-        :disabled="$props.disabled"
+        v-if="props.showMyLocation"
+        :disabled="props.disabled"
         icon="mdi-crosshairs-gps"
         color="primary"
         variant="full"
@@ -48,21 +48,21 @@
         @click="() => map!.locate()"
       />
       <FSCard
-        v-if="$props.showZoomButtons"
+        v-if="props.showZoomButtons"
         :elevation="true"
       >
         <FSCol
           gap="0"
         >
           <FSButton
-            :disabled="$props.disabled"
+            :disabled="props.disabled"
             class="fs-map-zoom-plus-button"
             icon="mdi-plus"
             @click="() => map!.zoomIn()"
             :border="false"
           />
           <FSButton
-            :disabled="$props.disabled"
+            :disabled="props.disabled"
             class="fs-map-zoom-minus-button"
             icon="mdi-minus"
             @click="() => map!.zoomOut()"
@@ -74,7 +74,7 @@
 
     <FSMapOverlay
       v-if="overlaySlots && Object.keys(overlaySlots).length"
-      :mode="$props.overlayMode"
+      :mode="props.overlayMode"
       @update:mode="$emit('update:overlayMode', $event)"
       @update:height="(height) => overlayHeight = height"
       @update:width="(width) => overlayWidth = width"
@@ -419,6 +419,7 @@ export default defineComponent({
     }, { immediate: true });
 
     return {
+      props,
       ColorEnum,
       leafletContainer,
       overlayHeight,

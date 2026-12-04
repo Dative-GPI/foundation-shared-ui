@@ -1,11 +1,11 @@
 <template>
   <FSBaseField
-    :description="$props.description"
-    :hideHeader="$props.hideHeader"
-    :required="$props.required"
-    :disabled="$props.disabled"
-    :label="$props.label"
-    :maxWidth="$props.maxWidth"
+    :description="props.description"
+    :hideHeader="props.hideHeader"
+    :required="props.required"
+    :disabled="props.disabled"
+    :label="props.label"
+    :maxWidth="props.maxWidth"
   >
     <FSRow
       align="bottom-center"
@@ -14,9 +14,9 @@
       <FSTermField
         width="430px"
         :label="$tr('ui.instant-picker.analyze-period', 'Analyze Period')"
-        :startDate="$props.startDate"
-        :endDate="$props.endDate"
-        :disabled="$props.disabled"
+        :startDate="props.startDate"
+        :endDate="props.endDate"
+        :disabled="props.disabled"
         @update:startDate="$emit('update:startDate', $event)"
         @update:endDate="$emit('update:endDate', $event)"
       />
@@ -27,20 +27,20 @@
         <FSCol>
           <FSRangeSlider
             minWidth='min(300px, 90vw)'
-            :disabled="$props.disabled"
+            :disabled="props.disabled"
             :color="ColorEnum.Light"
             :thumbColor="ColorEnum.Primary"
             :trackFillColor="ColorEnum.Primary"
             :trackSize="8"
             thumb-label="always"
-            :step="$props.stepTime"
+            :step="props.stepTime"
             :min="startTimestamp"
             :max="endTimestamp"
             :hideHeader="true"
             :maxWidth="null"
             :ticks="ticks"
             showTicks="always"
-            :modelValue="$props.modelValue"
+            :modelValue="props.modelValue"
             @update:modelValue="$emit('update:modelValue', $event)"
           >
             <template
@@ -67,8 +67,8 @@
           </FSRangeSlider>
         </FSCol>
         <FSPlayButtons
-          v-if="$props.playable"
-          :disabled="$props.disabled"
+          v-if="props.playable"
+          :disabled="props.disabled"
           :modelValue="playing"
           @click:backward="onClickBackward"
           @click:forward="onClickForward"
@@ -259,6 +259,7 @@ export default defineComponent({
     });
 
     return {
+      props,
       ticks,
       playing,
       ColorEnum,

@@ -1,17 +1,17 @@
 <template>
   <FSRouterLink
-    :to="$props.to"
-    :href="$props.href"
+    :to="props.to"
+    :href="props.href"
     :class="classes"
     :style="style"
     v-bind="$attrs"
-    v-slot="props"
+    v-slot="slotProps"
   >
     <slot
-      v-bind="props"
+      v-bind="slotProps"
     >
       <FSSpan>
-        {{ $props.label }}
+        {{ props.label }}
       </FSSpan>
     </slot>
   </FSRouterLink>
@@ -117,6 +117,7 @@ export default defineComponent({
     });
 
     return {
+      props,
       classes,
       style
     };

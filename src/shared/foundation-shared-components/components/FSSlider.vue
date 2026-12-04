@@ -1,9 +1,9 @@
 <template>
   <FSBaseField
-    :label="$props.label"
-    :description="$props.description"
-    :required="$props.required"
-    :disabled="$props.disabled"
+    :label="props.label"
+    :description="props.description"
+    :required="props.required"
+    :disabled="props.disabled"
     :style="style"
   >
     <FSRow>
@@ -11,13 +11,13 @@
         hide-details
         class="fs-slider"
         width="100%"
-        :color="$props.color"
-        :disabled="$props.disabled"
+        :color="props.color"
+        :disabled="props.disabled"
         :ripple="false"
         :trackSize="6"
         :elevation="0"
         :tickSize="4"
-        :modelValue="$props.modelValue ?? undefined"
+        :modelValue="props.modelValue ?? undefined"
         @update:modelValue="$emit('update:modelValue', $event)"
         v-bind="$attrs"
       >
@@ -102,6 +102,7 @@ export default defineComponent({
     });
 
     return {
+      props,
       colors,
       style
     };

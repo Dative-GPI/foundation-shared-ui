@@ -17,9 +17,9 @@
       <FSMetaField
         v-for="(property, index) in properties"
         :customProperty="property"
-        :disabled="$props.disabled"
+        :disabled="props.disabled"
         :key="index"
-        :modelValue="$props.modelValue[property.code]"
+        :modelValue="props.modelValue[property.code]"
         @update:modelValue="(event) => $emit('update:modelValue', { ...modelValue, [property.code]: event})"
       />
     </FSCol>
@@ -67,6 +67,7 @@ export default defineComponent({
     }, {} as { [key: string]: CustomPropertyInfos[] });
 
     return {
+      props,
       categories
     };
   }

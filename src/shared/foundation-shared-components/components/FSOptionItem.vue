@@ -1,11 +1,11 @@
 <template>
   <FSCard
-    :disabled="$props.disabled"
+    :disabled="props.disabled"
     :height="['32px', '28px']"
-    :padding="$props.padding"
-    :variant="$props.variant"
-    :color="$props.color"
-    :load="$props.load"
+    :padding="props.padding"
+    :variant="props.variant"
+    :color="props.color"
+    :load="props.load"
     :border="false"
     @click.stop="onClick"
     v-bind="$attrs"
@@ -17,33 +17,33 @@
     >
       <slot
         name="prepend"
-        v-bind="{ color: $props.color, colors }"
+        v-bind="{ color: props.color, colors }"
       >
         <FSIcon
-          v-if="$props.prependIcon || $props.icon"
+          v-if="props.prependIcon || props.icon"
           size="l"
         >
-          {{ $props.prependIcon ?? $props.icon }}
+          {{ props.prependIcon ?? props.icon }}
         </FSIcon>
       </slot>
       <slot
-        v-bind="{ color: $props.color, colors }"
+        v-bind="{ color: props.color, colors }"
       >
         <FSSpan
-          v-if="$props.label"
+          v-if="props.label"
         >
-          {{ $props.label }}
+          {{ props.label }}
         </FSSpan>
       </slot>
       <slot
         name="append"
-        v-bind="{ color: $props.color, colors }"
+        v-bind="{ color: props.color, colors }"
       >
         <FSIcon
-          v-if="$props.appendIcon"
+          v-if="props.appendIcon"
           size="l"
         >
-          {{ $props.appendIcon }}
+          {{ props.appendIcon }}
         </FSIcon>
       </slot>
     </FSRow>
@@ -129,6 +129,7 @@ export default defineComponent({
     };
 
     return {
+      props,
       colors,
       onClick
     };

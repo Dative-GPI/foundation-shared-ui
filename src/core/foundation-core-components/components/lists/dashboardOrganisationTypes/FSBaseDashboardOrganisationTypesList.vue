@@ -3,11 +3,11 @@
     defaultMode="iterator"
     :loading="fetchingDashboardOrganisationTypes"
     :items="dashboardOrganisationTypes"
-    :itemTo="$props.itemTo"
-    :tableCode="$props.tableCode"
-    :modelValue="$props.modelValue"
-    :selectable="$props.selectable"
-    :singleSelect="$props.singleSelect"
+    :itemTo="props.itemTo"
+    :tableCode="props.tableCode"
+    :modelValue="props.modelValue"
+    :selectable="props.selectable"
+    :singleSelect="props.singleSelect"
     @update:modelValue="$emit('update:modelValue', $event)"
     v-bind="$attrs"
   >
@@ -71,9 +71,9 @@
       <FSDashboardOrganisationTypeTileUI
         :key="index"
         :bottomColor="item.colors"
-        :selectable="$props.selectable"
-        :singleSelect="$props.singleSelect"
-        :to="$props.itemTo && $props.itemTo(item)"
+        :selectable="props.selectable"
+        :singleSelect="props.singleSelect"
+        :to="props.itemTo && props.itemTo(item)"
         :modelValue="isSelected(item.id)"
         @update:modelValue="toggleSelect(item)"
         v-bind="item"
@@ -186,6 +186,7 @@ export default defineComponent({
     }, { immediate: true });
 
     return {
+      props,
       fetchingDashboardOrganisationTypes,
       userOrganisationMainDashboardId,
       organisationMainDashboardId,

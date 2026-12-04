@@ -1,6 +1,6 @@
 <template>
   <FSCol
-    v-if="$props.translationsExpanded"
+    v-if="props.translationsExpanded"
   >
     <FSCol
       gap="16px"
@@ -8,12 +8,12 @@
       <FSRichTextField
         :disabled="true"
         :label="$tr('ui.common.default-value', 'Default value')"
-        :modelValue="$props.modelValue"
+        :modelValue="props.modelValue"
         v-bind="$attrs"
       />
       <FSRichTextField
         v-for="(language, index) in languages"
-        :disabled="$props.disabled"
+        :disabled="props.disabled"
         :key="index"
         :modelValue="getTranslation(language.code)"
         @update:modelValue="setTranslation(language.code, $event)"
@@ -48,7 +48,7 @@
         @click="onCancelTranslations"
       />
       <FSButton
-        v-if="!$props.disabled"
+        v-if="!props.disabled"
         prependIcon="mdi-check"
         color="primary"
         width="100%"
@@ -59,8 +59,8 @@
   </FSCol>
   <FSRichTextField
     v-else
-    :disabled="$props.disabled"
-    :modelValue="$props.modelValue"
+    :disabled="props.disabled"
+    :modelValue="props.modelValue"
     @update:modelValue="$emit('update:modelValue', $event)"
     v-bind="$attrs"
   >
@@ -196,6 +196,7 @@ export default defineComponent({
     }, { immediate: true, deep: true });
 
     return {
+      props,
       languages,
       onCancelTranslations,
       onSubmitTranslations,

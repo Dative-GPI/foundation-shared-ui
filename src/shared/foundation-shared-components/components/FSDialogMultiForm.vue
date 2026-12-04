@@ -1,9 +1,9 @@
 <template>
   <FSDialog
-    :subtitle="$props.subtitle"
-    :title="$props.title"
-    :width="$props.width"
-    :modelValue="$props.modelValue"
+    :subtitle="props.subtitle"
+    :title="props.title"
+    :width="props.width"
+    :modelValue="props.modelValue"
     @update:modelValue="$emit('update:modelValue', $event)"
     v-bind="$attrs"
   >
@@ -11,8 +11,8 @@
       #body
     >
       <FSDialogMultiFormBody
-        :subtitle="$props.subtitle"
-        :steps="$props.steps"
+        :subtitle="props.subtitle"
+        :steps="props.steps"
         @click:submitButton="$emit('click:submitButton')"
         @click:cancelButton="$emit('update:modelValue', false)"
         v-bind="$attrs"
@@ -71,9 +71,10 @@ export default defineComponent({
     },
   },
   emits: ["update:modelValue", "click:submitButton"],
-  setup() {
+  setup(props) {
 
     return {
+      props,
     };
   }
 });

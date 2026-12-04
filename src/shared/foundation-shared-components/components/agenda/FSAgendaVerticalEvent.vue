@@ -1,18 +1,18 @@
 <template>
   <FSAgendaVerticalEvent
-    v-if="$props.variant === 'current'"
-    :key="$props.id"
+    v-if="props.variant === 'current'"
+    :key="props.id"
     variant="future"
-    :now="$props.now"
-    :dayStart="$props.dayStart"
-    :label="$props.label"
-    :start="$props.start"
-    :end="$props.end"
-    :icon="$props.icon"
-    :iconBis="$props.iconBis"
-    :id="$props.id"
-    :color="$props.color"
-    @click="$emit('click', $props.id)"
+    :now="props.now"
+    :dayStart="props.dayStart"
+    :label="props.label"
+    :start="props.start"
+    :end="props.end"
+    :icon="props.icon"
+    :iconBis="props.iconBis"
+    :id="props.id"
+    :color="props.color"
+    @click="$emit('click', props.id)"
   >
     <template
       #default="{ label, icon, timeStart, timeEnd, iconBis, variant }"
@@ -29,24 +29,24 @@
     </template>
   </FSAgendaVerticalEvent>
   <FSCard
-    v-if="$props.variant !== 'current' || $props.dayStart < $props.now"
-    :class="`fs-agenda-event fs-agenda-vertical-event fs-agenda-event-${$props.variant}`"
-    :variant="$props.variant === 'current' ? 'full' : 'standard'"
+    v-if="props.variant !== 'current' || props.dayStart < props.now"
+    :class="`fs-agenda-event fs-agenda-vertical-event fs-agenda-event-${props.variant}`"
+    :variant="props.variant === 'current' ? 'full' : 'standard'"
     :style="style"
-    :color="$props.color"
+    :color="props.color"
     :height="`${height}%`"
     width="100%"
     :border="false"
-    @click="$emit('click', $props.id)"
+    @click="$emit('click', props.id)"
   >
     <slot
       name="default"
-      :label="$props.label"
-      :icon="$props.icon"
-      :iconBis="$props.iconBis"
-      :timeStart="epochToShortTimeOnlyFormat($props.start)"
-      :timeEnd="epochToShortTimeOnlyFormat($props.end)"
-      :variant="$props.variant"
+      :label="props.label"
+      :icon="props.icon"
+      :iconBis="props.iconBis"
+      :timeStart="epochToShortTimeOnlyFormat(props.start)"
+      :timeEnd="epochToShortTimeOnlyFormat(props.end)"
+      :variant="props.variant"
     />
   </FSCard>
 </template>
@@ -151,6 +151,7 @@ export default defineComponent({
     });
 
     return {
+      props,
       style,
       height,
       epochToShortTimeOnlyFormat

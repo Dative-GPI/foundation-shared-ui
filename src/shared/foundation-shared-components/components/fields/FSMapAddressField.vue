@@ -12,8 +12,8 @@
     >
       <FSMapMarker
         v-if="actualLatitude && actualLongitude"
-        :label="$props.label"
-        :icon="$props.icon"
+        :label="props.label"
+        :icon="props.icon"
         :latlng="{ lat: actualLatitude, lng: actualLongitude }"
         :selected="true"
       />
@@ -21,7 +21,7 @@
     <FSCol>
       <FSAutoCompleteAddress
         :maxWidth="null"
-        :modelValue="$props.modelValue"
+        :modelValue="props.modelValue"
         @update:modelValue="$emit('update:modelValue', $event)"
       />
       <FSRow>
@@ -173,6 +173,7 @@ export default defineComponent({
     }, { immediate: true });
 
     return {
+      props,
       center, 
       mapLayer,
       NumberRules,

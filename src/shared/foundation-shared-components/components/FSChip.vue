@@ -3,9 +3,9 @@
     class="fs-chip"
     padding="2px 20px"
     :borderRadius="50"
-    :color="$props.color"
-    :variant="$props.variant"
-    :height="$props.height"
+    :color="props.color"
+    :variant="props.variant"
+    :height="props.height"
     @click="$emit('click', $event)"
     v-bind="$attrs"
   >
@@ -13,39 +13,39 @@
       #default="{ contentVariant }"
     >
       <FSRow
-        :align="$props.align"
+        :align="props.align"
         :wrap="false"
       >
         <slot
           name="prepend"
-          v-bind="{ color: $props.color, contentVariant }"
+          v-bind="{ color: props.color, contentVariant }"
         >
           <FSIcon
-            v-if="$props.prependIcon"
+            v-if="props.prependIcon"
             size="s"
           >
-            {{ $props.prependIcon }}
+            {{ props.prependIcon }}
           </FSIcon>
         </slot>
         <slot
-          v-bind="{ color: $props.color, contentVariant }"
+          v-bind="{ color: props.color, contentVariant }"
         >
           <FSSpan
-            v-if="$props.label"
+            v-if="props.label"
             font="text-overline"
           >
-            {{ $props.label }}
+            {{ props.label }}
           </FSSpan>
         </slot>
         <slot
           name="append"
-          v-bind="{ color: $props.color, contentVariant }"
+          v-bind="{ color: props.color, contentVariant }"
         >
           <FSIcon
-            v-if="$props.appendIcon"
+            v-if="props.appendIcon"
             size="s"
           >
-            {{ $props.appendIcon }}
+            {{ props.appendIcon }}
           </FSIcon>
         </slot>
       </FSRow>
@@ -110,9 +110,10 @@ export default defineComponent({
   },
   inheritsAttrs: false,
   emits: ["click"],
-  setup() {
+  setup(props) {
 
     return {
+      props,
     };
   }
 });

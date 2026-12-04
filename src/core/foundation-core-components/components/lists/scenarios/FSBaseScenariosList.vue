@@ -5,8 +5,8 @@
     :extraHeaders="headerAssociation"
     :items="scenarios"
     :itemTo="routerLink"
-    :modelValue="$props.modelValue"
-    :tableCode="$props.tableCode"
+    :modelValue="props.modelValue"
+    :tableCode="props.tableCode"
     @update:modelValue="$emit('update:modelValue', $event)"
     v-bind="$attrs"
   >
@@ -224,6 +224,7 @@ export default defineComponent({
 
 
     return {
+      props,
       fetchingScenarioOrganisationTypes,
       fetchingScenarioOrganisations,
       scenarioOrganisationTypes,

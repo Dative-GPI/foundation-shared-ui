@@ -20,11 +20,11 @@
       :color="ColorEnum.Light"
       borderRadius="50%"
       padding="2px"
-      @click="$emit('update:modelValue', !$props.modelValue)"
+      @click="$emit('update:modelValue', !props.modelValue)"
     >
       <FSIcon
         size="18px"
-        :icon="$props.modelValue ? 'mdi-pause' : 'mdi-play'"
+        :icon="props.modelValue ? 'mdi-pause' : 'mdi-play'"
       />
     </FSCard>
     <FSCard
@@ -65,8 +65,9 @@ export default defineComponent({
     }
   },
   emits: ["update:modelValue", "click:backward", "click:forward"],
-  setup() {
+  setup(props) {
     return {
+      props,
       ColorEnum
     };
   },

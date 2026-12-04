@@ -5,7 +5,7 @@
   >
     <FSRadioGroup
       :values="availablePeriods"
-      :disabled="$props.disabled"
+      :disabled="props.disabled"
       v-model="selectedPeriod"
     />
     <FSRow
@@ -19,26 +19,26 @@
       />
       <FSPeriodicDailyField
         v-if="selectedPeriod === CronPeriod.Daily"
-        :disabled="$props.disabled"
-        :modelValue="$props.modelValue.split(' ')"
+        :disabled="props.disabled"
+        :modelValue="props.modelValue.split(' ')"
         @update:modelValue="$emit('update:modelValue', $event.join(' '))"
       />
       <FSPeriodicWeeklyField
         v-else-if="selectedPeriod === CronPeriod.Weekly"
-        :disabled="$props.disabled"
-        :modelValue="$props.modelValue.split(' ')"
+        :disabled="props.disabled"
+        :modelValue="props.modelValue.split(' ')"
         @update:modelValue="$emit('update:modelValue', $event.join(' '))"
       />
       <FSPeriodicMonthlyField
         v-else-if="selectedPeriod === CronPeriod.Monthly"
-        :disabled="$props.disabled"
-        :modelValue="$props.modelValue.split(' ')"
+        :disabled="props.disabled"
+        :modelValue="props.modelValue.split(' ')"
         @update:modelValue="$emit('update:modelValue', $event.join(' '))"
       />
       <FSPeriodicYearlyField
         v-else-if="selectedPeriod === CronPeriod.Yearly"
-        :disabled="$props.disabled"
-        :modelValue="$props.modelValue.split(' ')"
+        :disabled="props.disabled"
+        :modelValue="props.modelValue.split(' ')"
         @update:modelValue="$emit('update:modelValue', $event.join(' '))"
       />
     </FSRow>
@@ -103,6 +103,7 @@ export default defineComponent({
     }, { immediate: true });
 
     return {
+      props,
       availablePeriods,
       selectedPeriod,
       CronPeriod

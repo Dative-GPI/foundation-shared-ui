@@ -1,6 +1,6 @@
 <template>
   <FSDialog
-    :modelValue="$props.dialog"
+    :modelValue="props.dialog"
     @update:modelValue="$emit('update:dialog', $event)"
   >
     <FSCard
@@ -68,6 +68,7 @@ export default defineComponent({
     }, {immediate: true});
 
     return {
+      props,
       calendarValue,
       onSubmit
     };

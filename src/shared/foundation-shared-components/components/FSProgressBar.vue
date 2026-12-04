@@ -10,11 +10,11 @@
         class="fs-progress-bar-track"
       >
         <div
-          v-if="$props.cursor && isValueInRange"
+          v-if="props.cursor && isValueInRange"
           class="fs-progress-bar-cursor"
         >
           <FSText
-            v-if="$props.showValue"
+            v-if="props.showValue"
             class="fs-progress-bar-cursor-label"
             font="text-overline"
             :ellipsis="false"
@@ -23,7 +23,7 @@
           </FSText>
         </div>
         <div
-          v-if="!$props.cursor"
+          v-if="!props.cursor"
           class="fs-progress-bar-fill"
         ></div>
       </div>
@@ -50,7 +50,7 @@
       </div>
     </div>
     <FSText
-      v-if="$props.showValue && !$props.cursor"
+      v-if="props.showValue && !props.cursor"
       font="text-button"
     >
       {{ displayValue }}
@@ -198,6 +198,7 @@ export default defineComponent({
     }));
 
     return {
+      props,
       positionedLabels,
       isValueInRange,
       displayValue,

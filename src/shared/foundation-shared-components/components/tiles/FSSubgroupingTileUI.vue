@@ -7,13 +7,13 @@
       #append-info
     >
       <FSRow
-        v-if="$props.groupingLabel && $props.groupingIcon"
+        v-if="props.groupingLabel && props.groupingIcon"
         align="center-left"
         :wrap="false"
       >
         <FSColor
           height="24px"
-          :color="$props.groupingColor"
+          :color="props.groupingColor"
           :border="false"
           variant="standard"
         >
@@ -24,19 +24,19 @@
             <FSIcon
               size="16px"
             >
-              {{ $props.groupingIcon }}
+              {{ props.groupingIcon }}
             </FSIcon>
           </FSRow>
         </FSColor>
         <FSSpan
           font="text-overline"
         >
-          {{ $props.groupingLabel }}
+          {{ props.groupingLabel }}
         </FSSpan>
       </FSRow>
       <FSEntityCountBadge
         :label="$tr('ui.common.devices', 'Devices')"
-        :count="$props.deviceOrganisationsCount ?? 0"
+        :count="props.deviceOrganisationsCount ?? 0"
         :color="ColorEnum.Primary"
       />
     </template>
@@ -88,8 +88,9 @@ export default defineComponent({
     }
   },
   inheritAttrs: false,
-  setup() {
+  setup(props) {
     return {
+      props,
       ColorEnum,
     };
   }

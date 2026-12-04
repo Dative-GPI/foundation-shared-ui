@@ -1,7 +1,7 @@
 <template>
   <FSRadioGroup
     :values="availableConfigurations"
-    :disabled="$props.disabled"
+    :disabled="props.disabled"
     v-model="selectedConfiguration"
   >
     <template
@@ -17,7 +17,7 @@
           {{ $tr("ui.common.day", "Day") }}
         </FSSpan>
         <FSSelectField
-          :disabled="$props.disabled"
+          :disabled="props.disabled"
           :items="dayNumbers"
           :hideHeader="true"
           :clearable="false"
@@ -30,7 +30,7 @@
           {{ $tr("periodic-monthly-field.every-month-at", "every month at") }}
         </FSSpan>
         <FSClock
-          :disabled="$props.disabled"
+          :disabled="props.disabled"
           :color="ColorEnum.Light"
           :hideHeader="true"
           :slider="false"
@@ -48,7 +48,7 @@
           {{ $tr("ui.common.every", "Every") }}
         </FSSpan>
         <FSSelectField
-          :disabled="$props.disabled"
+          :disabled="props.disabled"
           :items="dayWeekNumbers"
           :hideHeader="true"
           :clearable="false"
@@ -56,7 +56,7 @@
           @update:modelValue="onUpdateDayWeekNumber($event)"
         />
         <FSSelectDays
-          :disabled="$props.disabled"
+          :disabled="props.disabled"
           :useAllDays="false"
           :hideHeader="true"
           :modelValue="dayWeek"
@@ -68,7 +68,7 @@
           {{ $tr("ui.common.at", "at") }}
         </FSSpan>
         <FSClock
-          :disabled="$props.disabled"
+          :disabled="props.disabled"
           :color="ColorEnum.Light"
           :hideHeader="true"
           :slider="false"
@@ -203,6 +203,7 @@ export default defineComponent({
     });
 
     return {
+      props,
       availableConfigurations,
       selectedConfiguration,
       dayWeekNumbers,

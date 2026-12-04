@@ -1,8 +1,8 @@
 <template>
   <FSLoadTile
     v-if="getting"
-    :selectable="$props.selectable"
-    :modelValue="$props.modelValue"
+    :selectable="props.selectable"
+    :modelValue="props.modelValue"
     @update:modelValue="$emit('update:modelValue', $event)"
   />
   <FSDeviceOrganisationTileUI
@@ -15,9 +15,9 @@
     :deviceAlerts="entity.alerts"
     :modelStatuses="entity.modelStatuses"
     :deviceStatuses="entity.status?.statuses"
-    :selectable="$props.selectable"
-    :alertTo="$props.alertTo"
-    :modelValue="$props.modelValue"
+    :selectable="props.selectable"
+    :alertTo="props.alertTo"
+    :modelValue="props.modelValue"
     @update:modelValue="$emit('update:modelValue', $event)"
     v-bind="$attrs"
   />
@@ -67,6 +67,7 @@ export default defineComponent({
     }, { immediate: true });
 
     return {
+      props,
       getting,
       entity
     };

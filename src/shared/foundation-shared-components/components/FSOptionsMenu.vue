@@ -1,6 +1,6 @@
 <template>
   <FSMenu
-    :location="$props.location"
+    :location="props.location"
     :closeOnContentClick="true"
     :contained="false"
     minWidth="0"
@@ -8,24 +8,24 @@
     v-bind="$attrs"
   >
     <template
-      #activator="{ props }"
+      #activator="{ props: activatorProps }"
     >
       <slot
         name="activator"
-        v-bind="props"
+        v-bind="activatorProps"
       >
         <FSButton
-          v-bind="props"
-          :icon="$props.icon"
-          :iconSize="$props.iconSize"
-          :color="$props.buttonColor"
-          :variant="$props.buttonVariant"
+          v-bind="activatorProps"
+          :icon="props.icon"
+          :iconSize="props.iconSize"
+          :color="props.buttonColor"
+          :variant="props.buttonVariant"
         />
       </slot>
     </template>
     <FSCard
-      :maxWidth="$props.maxWidth"
-      :width="$props.width"
+      :maxWidth="props.maxWidth"
+      :width="props.width"
       padding="2px"
       :border="false"
       :elevation="true"
@@ -42,7 +42,7 @@
             maxHeight="80dvh"
           >
             <FSCard
-              v-for="(item, index) in $props.items"
+              v-for="(item, index) in props.items"
               width="100%"
               padding="8px"
               height="40px"
@@ -139,7 +139,7 @@ export default defineComponent({
     },
   },
   emits: ["update:modelValue"],
-  setup() {
+  setup(props) {
     const modelValue = ref(false);
 
     const { getColors } = useColors();
@@ -154,6 +154,7 @@ export default defineComponent({
     };
 
     return {
+      props,
       ColorEnum,
       modelValue,
       lightColors,

@@ -2,8 +2,8 @@
   <FSTile
     :activeColor="ColorEnum.Primary"
     :bottomColor="ColorEnum.Primary"
-    :width="$props.width"
-    :modelValue="$props.modelValue"
+    :width="props.width"
+    :modelValue="props.modelValue"
     v-bind="$attrs"
   >
     <FSCol
@@ -27,27 +27,27 @@
               font="text-button"
               :lineClamp="2"
             >
-              {{ $props.label }}
+              {{ props.label }}
             </FSSpan>
             <FSSpan
               font="text-overline"
               variant="soft"
             >
-              {{ $props.code }}
+              {{ props.code }}
             </FSSpan>
           </FSCol>
           <FSStatusesRow
-            :deviceConnectivity="$props.deviceConnectivity"
-            :deviceWorstAlert="$props.deviceWorstAlert"
+            :deviceConnectivity="props.deviceConnectivity"
+            :deviceWorstAlert="props.deviceWorstAlert"
             :deviceStatuses="singleDeviceStatuses"
             :modelStatuses="singleModelStatuses"
-            :deviceAlerts="$props.deviceAlerts"
-            :alertTo="$props.alertTo"
+            :deviceAlerts="props.deviceAlerts"
+            :alertTo="props.alertTo"
           />
         </FSCol>
         <FSImage
-          v-if="$props.imageId"
-          :imageId="$props.imageId"
+          v-if="props.imageId"
+          :imageId="props.imageId"
           :width="imageSize"
         />
       </FSRow>
@@ -203,6 +203,7 @@ export default defineComponent({
     });
 
     return {
+      props,
       carouselDeviceStatuses,
       carouselModelStatuses,
       singleDeviceStatuses,

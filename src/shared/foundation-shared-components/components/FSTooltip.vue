@@ -4,11 +4,11 @@
     location="top"
   >
     <template
-      #activator="{ props }"
+      #activator="{ props: activatorProps }"
     >
       <slot
         name="activator"
-        v-bind="props"
+        v-bind="activatorProps"
       />
     </template>
     <template

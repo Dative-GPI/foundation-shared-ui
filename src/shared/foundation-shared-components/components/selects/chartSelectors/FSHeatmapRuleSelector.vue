@@ -1,8 +1,8 @@
 <template>
   <FSAutocompleteField
-    :label="$props.label ?? $tr('autocomplete.heat-rule.label','Heat rule')"
+    :label="props.label ?? $tr('autocomplete.heat-rule.label','Heat rule')"
     :items="heatmapRuleItems"
-    :modelValue="$props.modelValue"
+    :modelValue="props.modelValue"
     @update:modelValue="$emit('update:modelValue', $event)"
     v-bind="$attrs"
   />
@@ -36,7 +36,7 @@ export default defineComponent({
     
   },
   emits: ["update:modelValue"],
-  setup() {
+  setup(props) {
     
     const heatmapRuleItems = computed(()=>{
       return getEnumEntries(HeatmapRule).filter(f=>f.value !== HeatmapRule.None).map((f)=>{
@@ -48,6 +48,7 @@ export default defineComponent({
     });
 
     return {
+      props,
       heatmapRuleItems
     }
   }

@@ -1,13 +1,13 @@
 <template>
   <FSWrapGroup
-    v-if="$props.variant === 'wrap'"
+    v-if="props.variant === 'wrap'"
     v-bind="$attrs"
   >
     <FSTag
-      v-for="(tag, index) in $props.tags"
-      :variant="$props.tagVariant"
-      :showRemove="$props.showRemove"
-      :color="$props.color"
+      v-for="(tag, index) in props.tags"
+      :variant="props.tagVariant"
+      :showRemove="props.showRemove"
+      :color="props.color"
       :label="tag"
       :key="index"
       @remove="() => $emit('remove', tag)"
@@ -15,14 +15,14 @@
     <slot />
   </FSWrapGroup>
   <FSSlideGroup
-    v-else-if="$props.variant === 'slide'"
+    v-else-if="props.variant === 'slide'"
     v-bind="$attrs"
   >
     <FSTag
-      v-for="(tag, index) in $props.tags"
-      :variant="$props.tagVariant"
-      :showRemove="$props.showRemove"
-      :color="$props.color"
+      v-for="(tag, index) in props.tags"
+      :variant="props.tagVariant"
+      :showRemove="props.showRemove"
+      :color="props.color"
       :label="tag"
       :key="index"
       @remove="() => $emit('remove', tag)"
@@ -74,6 +74,11 @@ export default defineComponent({
       default: true
     }
   },
-  emits: ["remove"]
+  emits: ["remove"],
+  setup(props) {
+    return {
+      props
+    };
+  }
 });
 </script>

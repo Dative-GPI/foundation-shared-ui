@@ -2,12 +2,12 @@
   <FSSimpleTileUI
     :activeColor="ColorEnum.Primary"
     :bottomColor="ColorEnum.Error"
-    :width="$props.width"
-    :modelValue="$props.modelValue"
-    :label="$props.label"
-    :code="$props.code"
-    :imageId="$props.imageId"
-    :icon="$props.icon"
+    :width="props.width"
+    :modelValue="props.modelValue"
+    :label="props.label"
+    :code="props.code"
+    :imageId="props.imageId"
+    :icon="props.icon"
     v-bind="$attrs"
   >
     <template
@@ -18,12 +18,12 @@
       >
         <FSEntityCountBadge
           :label="$tr('ui.common.groups', 'Group(s)')"
-          :count="recursiveGroupsIds.length"
+          :count="props.recursiveGroupsIds.length"
           :color="ColorEnum.Primary"
         />
         <FSEntityCountBadge
           :label="$tr('ui.common.devices', 'Device(s)')"
-          :count="recursiveDeviceOrganisationsIds.length"
+          :count="props.recursiveDeviceOrganisationsIds.length"
           :color="ColorEnum.Success"
         />
       </FSCol>
@@ -88,8 +88,9 @@ export default defineComponent({
       default: () => [352, 336]
     },
   },
-  setup() {
+  setup(props) {
     return {
+      props,
       ColorEnum,
     };
   }

@@ -10,8 +10,8 @@
       :wrap="false"
     >
       <FSAgendaHoursRow
-        :firstColumnWidth="$props.firstColumnWidth"
-        :displayNow="$props.nowIsInSelectedRange"
+        :firstColumnWidth="props.firstColumnWidth"
+        :displayNow="props.nowIsInSelectedRange"
         :modelValue="nowHour"
       />
     </FSRow>
@@ -26,7 +26,7 @@
         class="fs-agenda-label-day-container"
         height="100%"
         gap="0"
-        :width="$props.firstColumnWidth"
+        :width="props.firstColumnWidth"
       >
         <FSCol
           v-for="day in monthDays"
@@ -88,8 +88,8 @@
             <FSAgendaHorizontalEvent
               v-for="event in getDayEvents(day.dayStartEpoch)"
               :key="event.id"
-              :now="$props.now"
-              :variant="event.end < $props.now ? 'past' : event.start > $props.now ? 'future' : 'current'"
+              :now="props.now"
+              :variant="event.end < props.now ? 'past' : event.start > props.now ? 'future' : 'current'"
               :dayStart="day.dayStartEpoch"
               :label="event.label"
               :start="event.start"
@@ -241,6 +241,7 @@ export default defineComponent({
     };
 
     return {
+      props,
       nowHour,
       monthDays,
       style,

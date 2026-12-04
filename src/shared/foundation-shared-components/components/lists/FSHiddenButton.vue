@@ -4,15 +4,15 @@
     v-model="expanded"
   >
     <template
-      #activator="{ props }"
+      #activator="{ props: activatorProps }"
     >
       <FSChip
         prependIcon="mdi-eye-off-outline"
         :height="[30, 24]"
         :color="ColorEnum.Light"
         :clickable="true"
-        :label="$tr('data-table.hidden-columns', '{0} hidden column(s)', $props.headers.length.toString())"
-        v-bind="props"
+        :label="$tr('data-table.hidden-columns', '{0} hidden column(s)', props.headers.length.toString())"
+        v-bind="activatorProps"
       />
     </template>
     <FSCard
@@ -40,11 +40,11 @@
             gap="6px"
           >
             <FSChip
-              v-for="(header, index) in $props.headers"
+              v-for="(header, index) in props.headers"
               class="fs-hidden-button-chip"
               variant="full"
               :height="['30px', '24px']"
-              :color="$props.color"
+              :color="props.color"
               :label="header.text"
               :clickable="true"
               :key="index"
@@ -90,10 +90,11 @@ export default defineComponent({
     }
   },
   emits: ["update:show"],
-  setup() {
+  setup(props) {
     const expanded = ref(false);
 
     return {
+      props,
       ColorEnum,
       expanded
     };

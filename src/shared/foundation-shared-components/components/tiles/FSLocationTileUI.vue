@@ -1,12 +1,12 @@
 <template>
   <FSSimpleTileUI
-    :activeColor="$props.color"
-    :bottomColor="$props.color"
-    :modelValue="$props.modelValue"
-    :width="$props.width"
-    :label="$props.label"
-    :icon="$props.icon"
-    :code="$props.code"
+    :activeColor="props.color"
+    :bottomColor="props.color"
+    :modelValue="props.modelValue"
+    :width="props.width"
+    :label="props.label"
+    :icon="props.icon"
+    :code="props.code"
     v-bind="$attrs"
   >
     <template
@@ -16,13 +16,13 @@
         gap="8px"
       >
         <FSEntityCountBadge
-          v-if="$props.deviceCount !== undefined"
+          v-if="props.deviceCount !== undefined"
           :label="$tr('ui.common.devices', 'Device(s)')"
-          :count="$props.deviceCount"
+          :count="props.deviceCount"
           :color="ColorEnum.Primary"
         />
         <FSRow
-          v-if="$props.address"
+          v-if="props.address"
           :wrap="false"
           align="center-left"
         >
@@ -44,7 +44,7 @@
           <FSSpan
             font="text-overline"
           >
-            {{ $props.address }}
+            {{ props.address }}
           </FSSpan>
         </FSRow>
       </FSCol>
@@ -118,9 +118,10 @@ export default defineComponent({
       default: false
     }
   },
-  setup() {
+  setup(props) {
 
     return {
+      props,
       ColorEnum,
       capNumberToString
     };

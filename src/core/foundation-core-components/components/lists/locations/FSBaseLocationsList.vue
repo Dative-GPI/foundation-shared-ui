@@ -3,9 +3,9 @@
     defaultMode="iterator"
     :loading="fetchingLocations"
     :items="locations"
-    :selectable="$props.selectable"
-    :tableCode="$props.tableCode"
-    :modelValue="$props.modelValue"
+    :selectable="props.selectable"
+    :tableCode="props.tableCode"
+    :modelValue="props.modelValue"
     @update:modelValue="$emit('update:modelValue', $event)"
     v-bind="$attrs"
   >
@@ -33,10 +33,10 @@
         :key="index"
         v-bind="item"
         :bottomColor="item.colors"
-        :selectable="$props.selectable"
-        :singleSelect="$props.singleSelect"
+        :selectable="props.selectable"
+        :singleSelect="props.singleSelect"
         :modelValue="isSelected(item.id)"
-        :to="$props.itemTo && $props.itemTo(item)"
+        :to="props.itemTo && props.itemTo(item)"
         @update:modelValue="toggleSelect(item)"
         :address="item.address.formattedAddress"
       />
@@ -110,6 +110,7 @@ export default defineComponent({
     };
 
     return {
+      props,
       fetchingLocations,
       isSelected,
       locations

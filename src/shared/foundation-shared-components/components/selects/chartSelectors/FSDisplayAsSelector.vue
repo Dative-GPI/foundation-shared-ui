@@ -1,8 +1,8 @@
 <template>
   <FSAutocompleteField
-    :label="$props.label ?? $tr('autocomplete.display-as.label','Display as')"
+    :label="props.label ?? $tr('autocomplete.display-as.label','Display as')"
     :items="displayAsItems"
-    :modelValue="$props.modelValue"
+    :modelValue="props.modelValue"
     @update:modelValue="$emit('update:modelValue', $event)"
     v-bind="$attrs"
   />
@@ -35,7 +35,7 @@ export default defineComponent({
     
   },
   emits: ["update:modelValue"],
-  setup() {
+  setup(props) {
     
     const displayAsItems = computed(()=>{
       return getEnumEntries(DisplayAs).filter(f=>f.value !== DisplayAs.None).map((f)=>{
@@ -47,6 +47,7 @@ export default defineComponent({
     });
 
     return {
+      props,
       displayAsItems,
     }
   }

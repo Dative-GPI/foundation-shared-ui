@@ -2,13 +2,13 @@
   <FSDataTable
     rowGap="6px"
     :rowColor="criticityColor"
-    :itemTo="$props.itemTo"
+    :itemTo="props.itemTo"
     :items="alertsOrdered"
     :loading="fetchingAlerts"
     :headersOptions="headersOptions"
-    :tableCode="$props.tableCode"
-    :modelValue="$props.modelValue"
-    :selectable="$props.selectable"
+    :tableCode="props.tableCode"
+    :modelValue="props.modelValue"
+    :selectable="props.selectable"
     @update:modelValue="$emit('update:modelValue', $event)"
     v-bind="$attrs"
   >
@@ -86,7 +86,7 @@
         {{ $tr('entity.alert.acknowledged', 'Acknowledged') }}
       </FSSpan>
       <FSButtonAcknowledgeAlert
-        v-else-if="!item.acknowledged && $props.allowAcknowledge"
+        v-else-if="!item.acknowledged && props.allowAcknowledge"
         :alertId="item.id"
       />
       <FSSpan
@@ -179,9 +179,9 @@
         :label="item.label"
         :deviceOrganisationLabel="item.deviceOrganisationLabel"
         :icon="item.icon"
-        :selectable="$props.selectable"
+        :selectable="props.selectable"
         :triggerActualTimestamp="item.triggerActualTimestamp"
-        :to="$props.itemTo && $props.itemTo(item)"
+        :to="props.itemTo && props.itemTo(item)"
         :modelValue="isSelected(item.id)"
         :color="alertColorByCriticity(item.criticity)"
         @update:modelValue="toggleSelect(item)"
@@ -332,6 +332,7 @@ export default defineComponent({
 
 
     return {
+      props,
       fetchingAlerts,
       headersOptions,
       alertsOrdered,

@@ -8,7 +8,7 @@
     >
       <FSEntityCountBadge
         :label="$tr('ui.common.subgroupings', 'Categories')"
-        :count="$props.subgroupingCount ?? 0"
+        :count="props.subgroupingCount ?? 0"
         :color="ColorEnum.Primary"
       />
     </template>
@@ -36,8 +36,9 @@ export default defineComponent({
       default: null
     }
   },
-  setup() {
+  setup(props) {
     return {
+      props,
       ColorEnum,
     };
   }

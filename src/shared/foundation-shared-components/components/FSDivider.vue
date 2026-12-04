@@ -20,10 +20,10 @@
     />
     <FSText
       variant="soft"
-      :font="$props.font"
+      :font="props.font"
     >
       <slot>
-        {{ $props.label }}
+        {{ props.label }}
       </slot>
     </FSText>
     <FSCol
@@ -111,6 +111,7 @@ export default defineComponent({
     });
 
     return {
+      props,
       isEmpty,
       style
     };

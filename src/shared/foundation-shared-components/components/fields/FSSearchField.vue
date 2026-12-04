@@ -2,7 +2,7 @@
   <FSTextField
     class="fs-search-field"
     :placeholder="placeholder"
-    :modelValue="$props.modelValue"
+    :modelValue="props.modelValue"
     prependInnerIcon="mdi-magnify"
     minWidth="200px"
     @update:modelValue="$emit('update:modelValue', $event)"
@@ -53,6 +53,7 @@ export default defineComponent({
     });
 
     return {
+      props,
       placeholder,
     };
   }

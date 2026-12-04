@@ -3,19 +3,19 @@
     gap="24px"
   >
     <FSPagination
-      v-if="$props.mode === 'pagination'"
+      v-if="props.mode === 'pagination'"
       width="calc(100% - 16px)"
-      :pages="$props.steps"
+      :pages="props.steps"
       :modelValue="currentStep - 1"
     />
     <FSTabs
-      v-else-if="$props.mode === 'tabs'"
+      v-else-if="props.mode === 'tabs'"
       :tab="currentStep - 1"
-      :color="$props.tabsColor"
+      :color="props.tabsColor"
       @update:tab="(val) => currentStep = val + 1"
     >
       <FSTab
-        v-for="(step, index) in $props.steps"
+        v-for="(step, index) in props.steps"
         :key="index"
       >
         <slot
@@ -47,8 +47,8 @@
       :modelValue="currentStep - 1"
     >
       <FSForm
-        v-for="(step, index) in $props.steps"
-        :variant="$props.variant"
+        v-for="(step, index) in props.steps"
+        :variant="props.variant"
         :key="index"
         @submit="onSubmit"
         v-model="valid"
@@ -73,24 +73,24 @@
               :wrap="false"
             >
               <FSButton
-                v-if="$props.showCancelButton || currentStep > 1"
-                :prependIcon="$props.cancelButtonPrependIcon"
-                :appendIcon="$props.cancelButtonAppendIcon"
-                :variant="$props.cancelButtonVariant"
-                :color="$props.cancelButtonColor"
+                v-if="props.showCancelButton || currentStep > 1"
+                :prependIcon="props.cancelButtonPrependIcon"
+                :appendIcon="props.cancelButtonAppendIcon"
+                :variant="props.cancelButtonVariant"
+                :color="props.cancelButtonColor"
                 :label="previousButtonLabel"
                 @click="onPrevious()"
               />
               <FSButton
-                v-if="$props.showSubmitButton || currentStep < $props.steps"
+                v-if="props.showSubmitButton || currentStep < props.steps"
                 type="submit"
-                :prependIcon="$props.submitButtonPrependIcon"
-                :appendIcon="$props.submitButtonAppendIcon"
-                :color="$props.submitButtonColor"
+                :prependIcon="props.submitButtonPrependIcon"
+                :appendIcon="props.submitButtonAppendIcon"
+                :color="props.submitButtonColor"
                 :variant="nextButtonVariant"
-                :disabled="$props.disabled"
+                :disabled="props.disabled"
                 :label="nextButtonLabel"
-                :load="$props.load"
+                :load="props.load"
               />
             </FSRow>
           </FSRow>
@@ -304,6 +304,7 @@ export default defineComponent({
     };
 
     return {
+      props,
       previousButtonLabel,
       nextButtonVariant,
       nextButtonLabel,

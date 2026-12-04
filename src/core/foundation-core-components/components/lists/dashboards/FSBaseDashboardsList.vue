@@ -1,12 +1,12 @@
 <template>
   <FSBaseDashboardsExplorer
-    :tableCode="$props.tableCode"
-    :allowedTypes="$props.allowedTypes"
-    :dashboardExplorerElementsFilters="$props.dashboardExplorerElementsFilters"
-    :itemTo="$props.itemTo"
-    :selectable="$props.selectable"
-    :singleSelect="$props.singleSelect"
-    :modelValue="$props.modelValue"
+    :tableCode="props.tableCode"
+    :allowedTypes="props.allowedTypes"
+    :dashboardExplorerElementsFilters="props.dashboardExplorerElementsFilters"
+    :itemTo="props.itemTo"
+    :selectable="props.selectable"
+    :singleSelect="props.singleSelect"
+    :modelValue="props.modelValue"
     @update:modelValue="$emit('update:modelValue', $event)"
     @update:types="onUpdateTypes"
     v-bind="$attrs"
@@ -78,7 +78,7 @@ export default defineComponent({
     },
   },
   emits: ["update:modelValue", "update:types"],
-  setup(_, { emit }) {
+  setup(props, { emit }) {
     const onUpdateTypes = (types: (DashboardExplorerElementType | undefined)[]): void => {
       emit("update:types", types.map(t => {
         switch (t) {
@@ -91,6 +91,7 @@ export default defineComponent({
     };
 
     return { 
+      props,
       onUpdateTypes 
     };
   }

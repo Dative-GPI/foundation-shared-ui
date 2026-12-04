@@ -1,14 +1,14 @@
 <template>
   <FSCol
-    v-if="$props.start && $props.end"
-    :height="$props.height"
-    :width="$props.width"
+    v-if="props.start && props.end"
+    :height="props.height"
+    :width="props.width"
     gap="24px"
   >
     <FSAgendaHeader
-      :mode="$props.mode!"
-      :start="$props.start"
-      :end="$props.end"
+      :mode="props.mode!"
+      :start="props.start"
+      :end="props.end"
       :now="now"
       @update:start="($event) => $emit('update:start', $event)"
       @update:end="($event) => $emit('update:end', $event)"
@@ -20,20 +20,20 @@
       gap="0"
     >
       <FSWindow
-        v-if="$props.mode"
-        :modelValue="$props.mode"
+        v-if="props.mode"
+        :modelValue="props.mode"
         width="100%"
         height="100%"
       >
         <FSDayAgenda
           :value="AgendaMode.Day"
-          :events="$props.events"
+          :events="props.events"
           :firstColumnWidth="dayColumnWidth"
-          :start="$props.start"
-          :end="$props.end"
+          :start="props.start"
+          :end="props.end"
           :now="now"
           :nowIsInSelectedRange="nowIsInSelectedRange"
-          :loading="$props.loading"
+          :loading="props.loading"
           @click:event-id="$emit('click:eventId', $event)"
         >
           <FSAgendaVerticalTimeLineMarker
@@ -43,13 +43,13 @@
         </FSDayAgenda>
         <FSWeekAgenda
           :value="AgendaMode.Week"
-          :events="$props.events"
+          :events="props.events"
           :firstColumnWidth="dayColumnWidth"
-          :start="$props.start"
-          :end="$props.end"
+          :start="props.start"
+          :end="props.end"
           :now="now"
           :nowIsInSelectedRange="nowIsInSelectedRange"
-          :loading="$props.loading"
+          :loading="props.loading"
           @click:event-id="$emit('click:eventId', $event)"
         >
           <FSAgendaHorizontalTimeLineMarker
@@ -59,13 +59,13 @@
         </FSWeekAgenda>
         <FSMonthAgenda
           :value="AgendaMode.Month"
-          :events="$props.events"
+          :events="props.events"
           :firstColumnWidth="dayColumnWidth"
-          :start="$props.start"
-          :end="$props.end"
+          :start="props.start"
+          :end="props.end"
           :now="now"
           :nowIsInSelectedRange="nowIsInSelectedRange"
-          :loading="$props.loading"
+          :loading="props.loading"
           @click:event-id="$emit('click:eventId', $event)"
         >
           <FSAgendaHorizontalTimeLineMarker
@@ -213,6 +213,7 @@ export default defineComponent({
     });
 
     return {
+      props,
       AgendaMode,
       dayColumnWidth,
       now,

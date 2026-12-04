@@ -10,15 +10,15 @@
           :wrap="false"
         >
           <FSSpan
-            v-if="$props.label"
+            v-if="props.label"
             class="fs-rich-text-field-label"
             font="text-overline"
             :style="style"
           >
-            {{ $props.label }}
+            {{ props.label }}
           </FSSpan>
           <FSSpan
-            v-if="$props.label && $props.required"
+            v-if="props.label && props.required"
             class="fs-rich-text-field-label"
             style="margin-left: -8px;"
             font="text-overline"
@@ -30,7 +30,7 @@
         </FSRow>
       </slot>
       <FSRow
-        v-if="!$props.disabled"
+        v-if="!props.disabled"
         align="center-right"
         :wrap="false"
       >
@@ -117,15 +117,15 @@
           mdi-link
         </FSIcon>
         <FSMenu
-          v-if="$props.variableReferences && $props.variableReferences.length > 0"
+          v-if="props.variableReferences && props.variableReferences.length > 0"
           :closeOnContentClick="false"
           v-model="menuVariable"
         >
           <template
-            v-slot:activator="{ props }"
+            v-slot:activator="{ props: activatorProps }"
           >
             <FSIcon
-              v-bind="props"
+              v-bind="activatorProps"
               class="fs-rich-text-field-icon"
               :color="toolbarColors.variable"
               :style="style"
@@ -142,7 +142,7 @@
               itemTitle="label"
               itemValue="code"
               :placeholder="$tr('rich-text-field.variable-placeholder', 'Choose a variable...')"
-              :items="$props.variableReferences"
+              :items="props.variableReferences"
               @update:modelValue="insertVariable($event)"
             />
           </FSCard>
@@ -181,10 +181,10 @@
       </FSRow>
     </FSRow>
     <FSText
-      v-if="readonly && !$props.modelValue && $props.emptyLabel"
+      v-if="readonly && !props.modelValue && props.emptyLabel"
       variant="soft"
     >
-      {{ $props.emptyLabel }}
+      {{ props.emptyLabel }}
     </FSText>
     <div
       :class="classes"
@@ -193,18 +193,18 @@
       <div
         class="fs-rich-text-field-content"
         :data-variable-values="variableValues"
-        :contenteditable="!readonly && !$props.disabled && !loading"
-        :data-readonly="$props.variant === 'readonly'"
+        :contenteditable="!readonly && !props.disabled && !loading"
+        :data-readonly="props.variant === 'readonly'"
         :id="id"
       />
       <slot
         name="append-inner"
-        v-bind="{ props: $props }"
+        v-bind="{ props: props }"
       />
     </div>
 
     <FSTextField
-      v-if="isLink && !readonly && !$props.disabled"
+      v-if="isLink && !readonly && !props.disabled"
       :hideHeader="true"
       @keypress.enter.stop="toggleLink"
       v-model="linkUrl"
@@ -213,13 +213,13 @@
       name="description"
     >
       <FSSpan
-        v-if="!readonly && $props.description"
+        v-if="!readonly && props.description"
         class="fs-rich-text-field-description"
         font="text-overline"
         :lineClamp="2"
         :style="style"
       >
-        {{ $props.description }}
+        {{ props.description }}
       </FSSpan>
     </slot>
   </FSCol>
@@ -695,6 +695,7 @@ export default defineComponent({
     });
 
     return {
+      props,
       FORMAT_ELEMENT_COMMAND,
       FORMAT_TEXT_COMMAND,
       variableValues,

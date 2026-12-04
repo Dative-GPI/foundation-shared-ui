@@ -1,7 +1,7 @@
 <template>
   <FSRadioGroup
     :values="availableConfigurations"
-    :disabled="$props.disabled"
+    :disabled="props.disabled"
     v-model="selectedConfiguration"
   >
     <template
@@ -17,14 +17,14 @@
           {{ $tr("ui.common.every-year", "Every year") }}
         </FSSpan>
         <FSSelectMonths
-          :disabled="$props.disabled"
+          :disabled="props.disabled"
           :useAllMonths="false"
           :hideHeader="true"
           :modelValue="month"
           @update:modelValue="onUpdateMonth($event)"
         />
         <FSNumberField
-          :disabled="$props.disabled"
+          :disabled="props.disabled"
           :hideHeader="true"
           :clearable="false"
           :modelValue="day"
@@ -36,7 +36,7 @@
           {{ $tr("ui.common.at", "at") }}
         </FSSpan>
         <FSClock
-          :disabled="$props.disabled"
+          :disabled="props.disabled"
           :color="ColorEnum.Light"
           :hideHeader="true"
           :slider="false"
@@ -129,6 +129,7 @@ export default defineComponent({
     };
 
     return {
+      props,
       availableConfigurations,
       selectedConfiguration,
       ColorEnum,

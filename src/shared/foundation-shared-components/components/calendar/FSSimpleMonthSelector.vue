@@ -10,7 +10,7 @@
       <FSColor
         :border="false"
         padding="0px 30px"
-        :color="$props.color"
+        :color="props.color"
         width="100%"
         :height="[40, 36]"
         style="min-width: 210px;"
@@ -23,12 +23,12 @@
           <FSSpan
             font="text-h3"
           >
-            {{ monthToString($props.month) }}
+            {{ monthToString(props.month) }}
           </FSSpan>
           <FSSpan
             font="text-h3"
           >
-            {{ $props.year }}
+            {{ props.year }}
           </FSSpan>
         </FSRow>
       </FSColor>
@@ -129,6 +129,7 @@ export default defineComponent({
     }
 
     return {
+      props,
       monthToString,
       onNext,
       onPrevious

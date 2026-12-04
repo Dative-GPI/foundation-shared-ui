@@ -3,20 +3,20 @@
     v-bind="$attrs"
   >
     <FSAutocompleteField
-      v-if="$props.showSelector"
-      :hideHeader="$props.hideHeader"
-      :clearable="$props.clearable"
-      :label="$props.label ?? $tr('ui.common.plot-per','Plot per')"
+      v-if="props.showSelector"
+      :hideHeader="props.hideHeader"
+      :clearable="props.clearable"
+      :label="props.label ?? $tr('ui.common.plot-per','Plot per')"
       :items="plotPerItems"
-      v-bind="$props.plotPerSelectorProps"
+      v-bind="props.plotPerSelectorProps"
       v-model="actualPlotPer"
     />
     <FSAutocompleteGrouping
       v-if="actualPlotPer === PlotPer.Grouping && showGroupingAutocomplete"
-      :hideHeader="$props.hideHeader"
-      :clearable="$props.clearable"
+      :hideHeader="props.hideHeader"
+      :clearable="props.clearable"
       :toggleSetDisabled="true"
-      v-bind="$props.groupingAutocompleteProps"
+      v-bind="props.groupingAutocompleteProps"
       v-model="actualGroupingId"
     />
   </FSRow>
@@ -120,6 +120,7 @@ export default defineComponent({
     });
 
     return {
+      props,
       actualGroupingId,
       actualPlotPer,
       plotPerItems,

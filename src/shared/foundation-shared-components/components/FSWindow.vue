@@ -4,11 +4,11 @@
   >
     <slot 
       name="error"
-      v-bind="{ goBack, width: $props.width, height: $props.height }"
+      v-bind="{ goBack, width: props.width, height: props.height }"
     >
       <FSRow
         padding="16px"
-        :width="$props.width"
+        :width="props.width"
       >
         <FSCol
           align="center-center"
@@ -48,7 +48,7 @@
     ref="windowRef"
     :touch="false"
     :style="style"
-    :modelValue="$props.modelValue"
+    :modelValue="props.modelValue"
     v-bind="$attrs"
   >
     <template
@@ -177,6 +177,7 @@ export default defineComponent({
     };
 
     return {
+      props,
       ColorEnum,
       windowRef,
       showError,

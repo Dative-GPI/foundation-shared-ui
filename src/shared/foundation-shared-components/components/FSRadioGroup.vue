@@ -1,14 +1,14 @@
 <template>
   <FSCol
     width="hug"
-    :gap="$props.gap"
+    :gap="props.gap"
   >
     <FSRadio
-      v-for="(item, index) in $props.values"
+      v-for="(item, index) in props.values"
       :selected="isSelected(item.value)"
       :description="item.description"
-      :disabled="$props.disabled"
-      :color="$props.color"
+      :disabled="props.disabled"
+      :color="props.color"
       :label="item.label"
       :item="item.item"
       :key="index"
@@ -82,6 +82,7 @@ export default defineComponent({
     };
 
     return {
+      props,
       isSelected,
       onToggle
     };

@@ -14,7 +14,7 @@
           gap="12px"
         >
           <FSImage
-            :imageId="$props.userImageId"
+            :imageId="props.userImageId"
             width="24px"
             height="24px"
             rounded="circle"
@@ -22,9 +22,9 @@
           <FSText
             font="text-overline"
           >
-            {{ $props.userName }}
+            {{ props.userName }}
             -
-            {{ $props.timestamp }}
+            {{ props.timestamp }}
           </FSText>
           <FSRow
             align="center-right"
@@ -47,7 +47,7 @@
         <FSText 
           class="text-wrap"
         >
-          {{ $props.comment }}
+          {{ props.comment }}
         </FSText>
       </template>
       <template
@@ -60,9 +60,9 @@
       v-if="showEditComment"
     >
       <FSCommentField
-        :userImageId="$props.userImageId"
+        :userImageId="props.userImageId"
         :showCancelButton="true"
-        :text="$props.comment"
+        :text="props.comment"
         @cancel="showEditComment = false"
         @submit="updateComment"
       />
@@ -70,7 +70,7 @@
     <FSDialogRemove 
       v-model="removeDialog"
       :removeTotal="1"
-      :removing="$props.removing"
+      :removing="props.removing"
       @click:submitButton="$emit('remove')"
     />
   </FSCol>
@@ -164,6 +164,7 @@ export default defineComponent({
     });
 
     return {
+      props,
       showEditComment,
       removeDialog,
       ColorEnum,

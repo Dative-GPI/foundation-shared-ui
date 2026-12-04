@@ -10,12 +10,12 @@
         v-if="icon"
         size="32px"
       >
-        {{ $props.icon }}
+        {{ props.icon }}
       </FSIcon>
       <FSText
         font="text-overline"
       >
-        {{ $props.label }}
+        {{ props.label }}
       </FSText>
     </FSCol>
   </FSCard>
@@ -47,6 +47,11 @@ export default defineComponent({
       type: String, 
       required: true 
     }
+  },
+  setup(props) {
+    return {
+      props
+    };
   }
 });
 </script>

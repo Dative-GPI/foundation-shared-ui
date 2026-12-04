@@ -2,8 +2,8 @@
   <FSTileList
     :items="dashboards"
     :loading="fetching"
-    :selectable="$props.selectable"
-    :modelValue="$props.modelValue"
+    :selectable="props.selectable"
+    :modelValue="props.modelValue"
     @update:modelValue="$emit('update:modelValue', $event)"
     v-bind="$attrs"
   >
@@ -17,9 +17,9 @@
         :label="item.label"
         :imageId="item.imageId"
         :bottomColor="item.colors"
-        :modelValue="($props.modelValue ?? []).includes(item.id)"
+        :modelValue="(props.modelValue ?? []).includes(item.id)"
         :width="direction === ListDirections.Column ? 'fill' : undefined"
-        :selectable="$props.selectable"
+        :selectable="props.selectable"
         @update:modelValue="toggleSelect(item)"
       />
       <FSDashboardOrganisationTypeTileUI
@@ -29,9 +29,9 @@
         :label="item.label"
         :imageId="item.imageId"
         :bottomColor="item.colors"
-        :modelValue="($props.modelValue ?? []).includes(item.id)"
+        :modelValue="(props.modelValue ?? []).includes(item.id)"
         :width="direction === ListDirections.Column ? 'fill' : undefined"
-        :selectable="$props.selectable"
+        :selectable="props.selectable"
         @update:modelValue="toggleSelect(item)"
       />
       <FSDashboardShallowTileUI
@@ -41,9 +41,9 @@
         :label="item.label"
         :imageId="item.imageId"
         :bottomColor="item.colors"
-        :modelValue="($props.modelValue ?? []).includes(item.id)"
+        :modelValue="(props.modelValue ?? []).includes(item.id)"
         :width="direction === ListDirections.Column ? 'fill' : undefined"
-        :selectable="$props.selectable"
+        :selectable="props.selectable"
         @update:modelValue="toggleSelect(item)"
       />
     </template>
@@ -116,6 +116,7 @@ export default defineComponent({
     watch(() => props.dashboardExplorerElementsFilters, fetch, { immediate: true });
 
     return {
+      props,
       dashboards,
       fetching,
       DashboardExplorerElementType,

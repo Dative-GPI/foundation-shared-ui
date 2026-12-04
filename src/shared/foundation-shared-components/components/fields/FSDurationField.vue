@@ -1,10 +1,10 @@
 <template>
   <FSBaseField
-    :description="$props.description"
-    :hideHeader="$props.hideHeader"
-    :required="$props.required"
-    :disabled="$props.disabled"
-    :label="$props.label"
+    :description="props.description"
+    :hideHeader="props.hideHeader"
+    :required="props.required"
+    :disabled="props.disabled"
+    :label="props.label"
     :messages="messages"
   >
     <FSRow
@@ -15,7 +15,7 @@
         suffix="h"
         :hideHeader="true"
         :modelValue="innerHours"
-        :disabled="$props.disabled"
+        :disabled="props.disabled"
         :rules="[() => messages.length === 0 || '']"
         @update:modelValue="onChangeHours"
       />
@@ -23,7 +23,7 @@
       <FSNumberField
         suffix="min"
         :hideHeader="true"
-        :disabled="$props.disabled"
+        :disabled="props.disabled"
         :rules="[() => messages.length === 0 || '']"
         :modelValue="innerMinutes"
         @update:modelValue="onChangeMinutes"
@@ -171,6 +171,7 @@ export default defineComponent({
     }, { immediate: true });
 
     return {
+      props,
       NumberRules,
       innerHours,
       innerMinutes,

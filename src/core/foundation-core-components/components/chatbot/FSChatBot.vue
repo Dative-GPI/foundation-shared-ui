@@ -1,9 +1,9 @@
 <template>
   <FSChatBotUI
-    :title="$props.title"
-    :subtitle="$props.subtitle"
-    :placeholder="$props.placeholder"
-    :modelValue="$props.modelValue"
+    :title="props.title"
+    :subtitle="props.subtitle"
+    :placeholder="props.placeholder"
+    :modelValue="props.modelValue"
     :disableSubmit="outOfCredits"
     @submit="$emit('submit', $event)"
     @update:model-value="$emit('update:modelValue', $event)"
@@ -98,7 +98,7 @@ export default defineComponent({
     }
   },
   emits: ["click:askForAuthorization", "submit", "update:modelValue"],
-  setup() {
+  setup(props) {
     const { fetch: fetchChatBudget, entity: chatBudget } = useCurrentChatBudget();
     const budgetDialog = ref(false);
 
@@ -109,6 +109,7 @@ export default defineComponent({
     });
 
     return {
+      props,
       ColorEnum,
       chatBudget,
       budgetDialog,

@@ -3,7 +3,7 @@
     align="center-center"
   >
     <template 
-      v-if="$props.mode !== AgendaMode.Day"
+      v-if="props.mode !== AgendaMode.Day"
     >
       <FSRow
         align="center-left"
@@ -25,7 +25,7 @@
             class="fs-agenda-header-text"
             font="text-button"
           >
-            {{ epochToMonthYearOnlyFormat($props.start) }}
+            {{ epochToMonthYearOnlyFormat(props.start) }}
           </FSSpan>
         </FSButton>
         <FSButton
@@ -41,7 +41,7 @@
           width="hug"
         >
           <FSSelectAgendaMode
-            :modelValue="$props.mode"
+            :modelValue="props.mode"
             :hideHeader="true"
             @update:modelValue="$emit('update:mode', $event)"
           />
@@ -76,7 +76,7 @@
           width="100%"
           color="primary"
           :border="false"
-          :label="epochToDayMonthLongOnly($props.start)"
+          :label="epochToDayMonthLongOnly(props.start)"
           @click="showCalendarDialog = true"
         />
         <FSButton
@@ -89,7 +89,7 @@
   </FSRow>
   <FSAgendaDialogCalendar
     v-model:dialog="showCalendarDialog"
-    :modelValue="$props.start"
+    :modelValue="props.start"
     @update:modelValue="updateDateRange($event)"
   />
 </template>
@@ -201,6 +201,7 @@ export default defineComponent({
     });
 
     return {
+      props,
       AgendaMode,
       showCalendarDialog,
       epochToDayMonthLongOnly,

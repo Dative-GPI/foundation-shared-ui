@@ -2,9 +2,9 @@
   <FSTileList
     :items="playlists"
     :loading="fetching"
-    :selectable="$props.selectable"
-    :singleSelect="$props.singleSelect"
-    :modelValue="$props.modelValue"
+    :selectable="props.selectable"
+    :singleSelect="props.singleSelect"
+    :modelValue="props.modelValue"
     @update:modelValue="$emit('update:modelValue', $event)"
     v-bind="$attrs"
   >
@@ -22,9 +22,9 @@
     >
       <FSPlaylistTileUI
         :dashboardsCount="item.dashboards.length"
-        :selectable="$props.selectable"
-        :singleSelect="$props.singleSelect"
-        :modelValue="($props.modelValue ?? []).includes(item.id)"
+        :selectable="props.selectable"
+        :singleSelect="props.singleSelect"
+        :modelValue="(props.modelValue ?? []).includes(item.id)"
         :width="direction === ListDirections.Column ? 'fill' : undefined"
         @update:modelValue="toggleSelect(item)"
         v-bind="item"
@@ -85,6 +85,7 @@ export default defineComponent({
 
     watch(() => props.playlistFilters, fetch, { immediate: true });
     return {
+      props,
       ListDirections,
       playlists,
       ColorEnum,

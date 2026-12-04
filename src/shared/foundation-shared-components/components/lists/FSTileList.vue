@@ -3,12 +3,12 @@
     gap="12px"
   >
     <FSRow
-      v-if="$props.searchable || $slots.action"
+      v-if="props.searchable || $slots.action"
       :wrap="false"
       align="center-left"
     >
       <FSSearchField
-        v-if="$props.searchable"
+        v-if="props.searchable"
         :hideHeader="true"
         :modelValue="actualSearch"
         @update:modelValue="onSearch"
@@ -18,13 +18,13 @@
       />
     </FSRow>
     <FSFadeOut
-      v-if="$props.direction == ListDirections.Column"
-      :maxHeight="$props.maxHeight"
+      v-if="props.direction == ListDirections.Column"
+      :maxHeight="props.maxHeight"
       :maskHeight="0"
     >
       <FSCol>
         <template
-          v-if="$props.loading"
+          v-if="props.loading"
         >
           <FSLoader
             v-for="i in 4"
@@ -42,7 +42,7 @@
           >
             <slot
               name="item.tile"
-              v-bind="{ index, item, direction: $props.direction, toggleSelect }"
+              v-bind="{ index, item, direction: props.direction, toggleSelect }"
             >
               <FSSimpleTileUI
                 :key="index"
@@ -51,9 +51,9 @@
                 :code="item.code"
                 :icon="item.icon"
                 :imageId="item.imageId"
-                :selectable="$props.selectable"
+                :selectable="props.selectable"
                 width="fill"
-                v-bind="$props.tileProps ? $props.tileProps(item) : undefined"
+                v-bind="props.tileProps ? props.tileProps(item) : undefined"
                 :modelValue="isSelected(item.id)"
                 @update:modelValue="toggleSelect(item)"
               />
@@ -66,7 +66,7 @@
       v-else
     >
       <template
-        v-if="$props.loading"
+        v-if="props.loading"
       >
         <FSLoader
           v-for="i in 4"
@@ -84,7 +84,7 @@
         >
           <slot
             name="item.tile"
-            v-bind="{ index, item, direction: $props.direction, toggleSelect }"
+            v-bind="{ index, item, direction: props.direction, toggleSelect }"
           >
             <FSSimpleTileUI
               :key="index"
@@ -93,8 +93,8 @@
               :code="item.code"
               :icon="item.icon"
               :imageId="item.imageId"
-              :selectable="$props.selectable"
-              v-bind="$props.tileProps ? $props.tileProps(item) : undefined"
+              :selectable="props.selectable"
+              v-bind="props.tileProps ? props.tileProps(item) : undefined"
               :modelValue="isSelected(item.id)"
               @update:modelValue="toggleSelect(item)"
             />
@@ -241,6 +241,7 @@ export default defineComponent({
     }, { immediate: true });
 
     return {
+      props,
       actualSearch,
       filteredItems,
       ListDirections,

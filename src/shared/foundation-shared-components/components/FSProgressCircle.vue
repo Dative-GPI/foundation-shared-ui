@@ -10,16 +10,16 @@
         class="fs-progress-circle-track"
       >
         <div
-          v-if="!$props.cursor"
+          v-if="!props.cursor"
           class="fs-progress-circle-fill"
         />
       </div>
       <div
-        v-if="$props.cursor && isValueInRange"
+        v-if="props.cursor && isValueInRange"
         class="fs-progress-circle-cursor"
       />
       <FSText
-        v-if="$props.showValue"
+        v-if="props.showValue"
         class="fs-progress-circle-value"
         font="text-button"
       >
@@ -178,6 +178,7 @@ export default defineComponent({
     }));
 
     return {
+      props,
       positionedLabels,
       isValueInRange,
       displayValue,

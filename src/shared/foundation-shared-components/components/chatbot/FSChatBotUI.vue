@@ -1,12 +1,12 @@
 <template>
   <FSCol
     gap="32px"
-    :maxWidth="$props.maxWidth"
+    :maxWidth="props.maxWidth"
     align="center-center"
     style="min-width: 0;"
   >
     <FSCol
-      v-if="$props.events?.length === 0"
+      v-if="props.events?.length === 0"
       gap="42px"
     >
       <FSCol
@@ -17,14 +17,14 @@
           align="center"
           font="text-h1"
         >
-          {{ $props.title }}
+          {{ props.title }}
         </FSText>
         <FSText
           align="center"
           font="text-overline"
           :ellipsis="false"
         >
-          {{ $props.subtitle }}
+          {{ props.subtitle }}
         </FSText>
       </FSCol>
       <FSCard
@@ -69,7 +69,7 @@
           align="bottom-center"
         >
           <template
-            v-for="(event, index) in $props.events"
+            v-for="(event, index) in props.events"
             :key="index"
           >
             <FSChatbotUserMessage
@@ -92,7 +92,7 @@
             />
           </template>
           <FSRow
-            v-if="$props.thinking"
+            v-if="props.thinking"
             align="center-left"
           >
             <FSIcon
@@ -114,8 +114,8 @@
       gap="32px"
     >
       <FSChatbotSuggestions
-        v-if="$props.suggestions?.length && $props.events?.length === 0"
-        :suggestions="$props.suggestions"
+        v-if="props.suggestions?.length && props.events?.length === 0"
+        :suggestions="props.suggestions"
         @select="$emit('update:modelValue', $event)"
       />
       <FSCol
@@ -127,10 +127,10 @@
           :maxWidth="null"
           :hideHeader="true"
           :clearable="false"
-          :placeholder="$props.placeholder"
-          :rows="$props.events?.length ? 1 : 3"
-          :maxRows="$props.events?.length ? 3 : 5"
-          :modelValue="$props.modelValue"
+          :placeholder="props.placeholder"
+          :rows="props.events?.length ? 1 : 3"
+          :maxRows="props.events?.length ? 3 : 5"
+          :modelValue="props.modelValue"
           @update:modelValue="$emit('update:modelValue', $event)"
           @keydown.enter.exact="onPressEnter($event)"
         >
@@ -150,7 +150,7 @@
                   name="append-inner"
                 />
                 <FSCard
-                  v-if="$props.thinking"
+                  v-if="props.thinking"
                   :variant="CardVariants.Standard"
                   :color="ColorEnum.Primary"
                   :border="false"
@@ -165,19 +165,19 @@
                   </FSRow>
                 </FSCard>
                 <FSButton
-                  v-else-if="!$props.disableSubmit"
+                  v-else-if="!props.disableSubmit"
                   icon="mdi-send"
                   variant="icon"
                   :color="ColorEnum.Primary"
-                  :disabled="!$props.modelValue"
-                  @click="$emit('submit', $props.modelValue)"
+                  :disabled="!props.modelValue"
+                  @click="$emit('submit', props.modelValue)"
                 />
               </FSRow>
             </FSRow>
           </template>
         </FSTextArea>
         <FSText
-          v-if="$props.events?.length"
+          v-if="props.events?.length"
           font="text-overline"
           :color="ColorEnum.Light"
           variant="dark"
@@ -296,6 +296,7 @@ export default defineComponent({
     });
 
     return {
+      props,
       ChatbotEventType,
       scrollContainer,
       CardVariants,

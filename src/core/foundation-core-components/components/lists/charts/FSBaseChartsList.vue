@@ -4,10 +4,10 @@
     :loading="fetchingChartOrganisationTypes || fetchingChartOrganisations"
     :headersOptions="headersOptions"
     :items="charts"
-    :selectable="$props.selectable"
-    :singleSelect="$props.singleSelect"
-    :tableCode="$props.tableCode"
-    :modelValue="$props.modelValue"
+    :selectable="props.selectable"
+    :singleSelect="props.singleSelect"
+    :tableCode="props.tableCode"
+    :modelValue="props.modelValue"
     @update:modelValue="onSelect"
     v-bind="$attrs"
   >
@@ -87,8 +87,8 @@
         :imageId="item.imageId"
         :type="item.chartType"
         :scope="item.scope"
-        :singleSelect="$props.singleSelect"
-        :selectable="$props.selectable"
+        :singleSelect="props.singleSelect"
+        :selectable="props.selectable"
         :modelValue="isSelected(item.id)"
         @update:modelValue="update(item.id)"
       />
@@ -281,6 +281,7 @@ export default defineComponent({
     }, { immediate: true });
     
     return {
+      props,
       fetchingChartOrganisationTypes,
       fetchingChartOrganisations,
       chartOrganisationTypes,

@@ -2,8 +2,8 @@
   <FSRow>
     <FSSimpleMonthSelector 
       width="hug"
-      :year="$props.year"
-      :month="$props.month"
+      :year="props.year"
+      :month="props.month"
       @update:year="$emit('update:year', $event)"
       @update:month="$emit('update:month', $event)"
       @update="$emit('update', $event)"
@@ -42,7 +42,7 @@ export default defineComponent({
     }
   },
   emits: ["update", "update:month", "update:year"],
-  setup(_props, { emit }) {
+  setup(props, { emit }) {
     const onToday = () => {
       const now = new Date();
       emit("update:year", now.getFullYear());
@@ -54,6 +54,7 @@ export default defineComponent({
     };
 
     return {
+      props,
       onToday
     };
   }

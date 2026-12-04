@@ -1,8 +1,8 @@
 <template>
   <FSCard
     class="fs-image-card"
-    :height="$props.height"
-    :width="$props.width"
+    :height="props.height"
+    :width="props.width"
     :style="style"
     v-bind="$attrs"
   >
@@ -18,7 +18,7 @@
         <FSSpan
           font="text-overline"
         >
-          {{ $props.label }}
+          {{ props.label }}
         </FSSpan>
       </FSRow>
     </FSRow>
@@ -65,6 +65,7 @@ export default defineComponent({
     }));
 
     return {
+      props,
       style
     };
   }

@@ -1,21 +1,21 @@
 <template>
   <FSBaseField
-    :label="$props.label"
-    :description="$props.description"
-    :required="$props.required"
-    :disabled="$props.disabled"
+    :label="props.label"
+    :description="props.description"
+    :required="props.required"
+    :disabled="props.disabled"
   >
     <FSRow>
       <v-range-slider
         hide-details
         width="100%"
-        :disabled="$props.disabled"
+        :disabled="props.disabled"
         :ripple="false"
-        :color="$props.color"
+        :color="props.color"
         :trackSize="6"
         :elevation="0"
         :tickSize="4"
-        :modelValue="$props.modelValue ?? undefined"
+        :modelValue="props.modelValue ?? undefined"
         @update:modelValue="$emit('update:modelValue', $event)"
         v-bind="$attrs"
       >
@@ -79,6 +79,11 @@ export default defineComponent({
       default: false
     }
   },
-  emits: ["update:modelValue"]
+  emits: ["update:modelValue"],
+  setup(props) {
+    return {
+      props
+    };
+  }
 });
 </script>

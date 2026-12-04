@@ -1,6 +1,6 @@
 <template>
   <FSGrid
-    :items="$props.items"
+    :items="props.items"
   >
     <template
       v-for="(_, name) in $slots"
@@ -20,7 +20,7 @@
       <FSMetaValue
         v-if="!metaItem.value.hideDefault && metaItem.customProperty"
         :customProperty="metaItem.customProperty"
-        :meta="$props.meta"
+        :meta="props.meta"
       />
     </template>
     <template
@@ -31,7 +31,7 @@
       <FSMetaValue
         v-if="metaItem.value.hideDefault && metaItem.customProperty"
         :customProperty="metaItem.customProperty"
-        :meta="$props.meta"
+        :meta="props.meta"
       />
     </template>
   </FSGrid>
@@ -83,6 +83,7 @@ export default defineComponent({
     };
 
     return {
+      props,
       metaItems
     };
   }
