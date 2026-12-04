@@ -72,11 +72,11 @@ export default defineComponent({
   emits: ["update:modelValue"],
   setup(props, { emit }) {
     const isSelected = (item: string | boolean | number): boolean => {
-      return item == props.modelValue;
+      return item === props.modelValue;
     };
 
     const onToggle = (item: string | boolean | number): void => {
-      if (item != props.modelValue) {
+      if (item !== props.modelValue) {
         emit("update:modelValue", item);
       }
     };

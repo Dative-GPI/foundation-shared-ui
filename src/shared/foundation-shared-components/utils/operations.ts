@@ -76,12 +76,12 @@ export const validateOperation = (rawOperation: string, operands: string[] = [],
   const parenthesis: number[] = [];
 
   for (let i = 0; i < operation.length; i++) {
-    if (operation[i] == "(") {
+    if (operation[i] === "(") {
       parenthesis.push(i);
     }
-    else if (operation[i] == ")") {
+    else if (operation[i] === ")") {
       if (parenthesis.length > 0) {
-        if (i == parenthesis.pop()! + 1) {
+        if (i === parenthesis.pop()! + 1) {
           return false;
         }
       }

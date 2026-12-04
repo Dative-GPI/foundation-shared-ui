@@ -38,7 +38,7 @@ export default defineComponent({
   setup() {
     
     const displayAsItems = computed(()=>{
-      return getEnumEntries(DisplayAs).filter(f=>f.value != DisplayAs.None).map((f)=>{
+      return getEnumEntries(DisplayAs).filter(f=>f.value !== DisplayAs.None).map((f)=>{
         return {
           id: f.value,
           label: displayAsLabel(f.value)

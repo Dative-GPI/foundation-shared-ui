@@ -84,7 +84,7 @@ export default defineComponent({
           if (props.exclude.includes(item[props.itemValue])) {
             return false;
           }
-          return item[props.itemParent] == parentId;
+          return (item[props.itemParent] ?? null) === parentId;
         });
       });
       const process = ((item: any): any => {

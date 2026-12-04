@@ -88,10 +88,10 @@ export default defineComponent({
     const selectedPeriod = ref(CronPeriod.Daily);
 
     watch(() => selectedPeriod.value, () => {
-      if (getCronPeriod(props.modelValue).value == selectedPeriod.value) {
+      if (getCronPeriod(props.modelValue).value === selectedPeriod.value) {
         return;
       }
-      const period = availablePeriods.find((item) => item.value == selectedPeriod.value);
+      const period = availablePeriods.find((item) => item.value === selectedPeriod.value);
       if (!period) {
         return;
       }

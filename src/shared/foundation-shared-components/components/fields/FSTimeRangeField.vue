@@ -204,7 +204,7 @@ export default defineComponent({
           startDay: value,
           startHour: realTime.value.startHour,
           startMinute: realTime.value.startMinute,
-          endDay: props.modelValue.endDay == Days.AllDays ? value : realTime.value.endDay,
+          endDay: props.modelValue.endDay === Days.AllDays ? value : realTime.value.endDay,
           endHour: realTime.value.endHour,
           endMinute: realTime.value.endMinute,
           variant: realTime.value.variant
@@ -246,7 +246,7 @@ export default defineComponent({
       }
       else {
         const t = applyOffset({
-          startDay: props.modelValue.startDay == Days.AllDays ? value : realTime.value.startDay,
+          startDay: props.modelValue.startDay === Days.AllDays ? value : realTime.value.startDay,
           startHour: realTime.value.startHour,
           startMinute: realTime.value.startMinute,
           endDay: value,

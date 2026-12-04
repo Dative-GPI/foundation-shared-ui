@@ -50,7 +50,7 @@ export default defineComponent({
           }
         })
       }
-      return getEnumEntries(AggregationType).filter(f=>f.value != AggregationType.None).map((f)=>{
+      return getEnumEntries(AggregationType).filter(f=>f.value !== AggregationType.None).map((f)=>{
         return {
           id: f.value,
           label: aggregationTypeLabel(f.value)

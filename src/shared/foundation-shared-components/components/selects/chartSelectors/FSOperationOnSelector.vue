@@ -38,7 +38,7 @@ export default defineComponent({
   setup() {
     
     const operationOnItems = computed(()=>{
-      return getEnumEntries(OperationOn).filter(f=>f.value != OperationOn.None).map((f)=>{
+      return getEnumEntries(OperationOn).filter(f=>f.value !== OperationOn.None).map((f)=>{
         return {
           id: f.value,
           label: operationOnLabel(f.value)

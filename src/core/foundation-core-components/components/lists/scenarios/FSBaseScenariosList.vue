@@ -144,15 +144,15 @@ export default defineComponent({
           value: e.value,
           text: AlertTools.criticityLabel(e.value)
         })),
-        methodFilter: (value: Criticity, item: Criticity) => value == item
+        methodFilter: (value: Criticity, item: Criticity) => value === item
       }
     }));
     
     const scenarios = computed(() => {
-      if(props.scope == ApplicationScope.Organisation){
+      if(props.scope === ApplicationScope.Organisation){
         return scenarioOrganisations.value
       }
-      else if(props.scope == ApplicationScope.OrganisationType){
+      else if(props.scope === ApplicationScope.OrganisationType){
         return scenarioOrganisationTypes.value
       }
       else{
@@ -194,7 +194,7 @@ export default defineComponent({
     });
 
     const routerLink = (item: any) => {
-      if(item.scope == ApplicationScope.OrganisationType){
+      if(item.scope === ApplicationScope.OrganisationType){
         return $r({ name: "scenario-organisation-type", params: { entityId: item.id } });
       }
       else
@@ -204,10 +204,10 @@ export default defineComponent({
     };
 
     const fetch = () =>{
-      if(props.scope == ApplicationScope.OrganisationType){
+      if(props.scope === ApplicationScope.OrganisationType){
         getManyScenarioOrganisationTypes(props.scenarioOrganisationTypeFilters)
       }
-      else if(props.scope == ApplicationScope.Organisation){
+      else if(props.scope === ApplicationScope.Organisation){
         getManyScenarioOrganisations(props.scenarioOrganisationFilters);
       }
       else{

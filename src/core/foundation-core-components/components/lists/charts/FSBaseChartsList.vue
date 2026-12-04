@@ -227,21 +227,21 @@ export default defineComponent({
           value: "",
           text: "--"
         }),
-        methodFilter: (value: string, items: ModelInfos[]) => (items.length == 0 && value == "") || (items.length  > 0 && items.some(ml => ml.id == value))
+        methodFilter: (value: string, items: ModelInfos[]) => (items.length === 0 && value === "") || (items.length  > 0 && items.some(ml => ml.id === value))
       },
       chartType: {
         fixedFilters: getEnumEntries(ChartType).map(e => ({
           value: e.value,
           text: chartTypeLabel(e.value)
         })),
-        methodFilter: (value: ChartType, item: ChartType) => value == item
+        methodFilter: (value: ChartType, item: ChartType) => value === item
       },
       scope: {
-        fixedFilters: getEnumEntries(ChartOrigin).filter(e => e.value != ChartOrigin.None).map(e => ({
+        fixedFilters: getEnumEntries(ChartOrigin).filter(e => e.value !== ChartOrigin.None).map(e => ({
           value: e.value,
           text: applicationScopeLabel(e.value)
         })),
-        methodFilter: (value: ChartOrigin, item: ChartOrigin) => value == item
+        methodFilter: (value: ChartOrigin, item: ChartOrigin) => value === item
       }
 
     }));
@@ -249,7 +249,7 @@ export default defineComponent({
     const update = (value : string) => {
       const isAlreadySelected = isSelected(value);
       if (isAlreadySelected) {
-        onSelect(props.modelValue.filter(m => m != value));
+        onSelect(props.modelValue.filter(m => m !== value));
       }
       else if(props.singleSelect){
         onSelect([value]);

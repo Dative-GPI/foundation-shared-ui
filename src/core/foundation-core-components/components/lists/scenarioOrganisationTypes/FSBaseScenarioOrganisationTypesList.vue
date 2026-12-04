@@ -131,7 +131,7 @@ export default defineComponent({
           value: e.value,
           text: AlertTools.criticityLabel(e.value)
         })),
-        methodFilter: (value: Criticity, item: Criticity) => value == item
+        methodFilter: (value: Criticity, item: Criticity) => value === item
       }
     }));
 

@@ -59,6 +59,7 @@ export default tseslint.config(
       "vue/require-v-for-key": "off",
       "vue/require-explicit-emits": "error",
       "quotes": ["error", "double", { "avoidEscape": true }],
+      "eqeqeq": ["error", "always", { "null": "ignore" }],
       "vue/match-component-file-name": ["error", { "extensions": ["vue"], "shouldMatchCase": true }],
       "vue/valid-v-slot": "off",
       "vue/no-dupe-keys": "off",

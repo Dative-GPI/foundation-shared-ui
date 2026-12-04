@@ -314,7 +314,7 @@ export default defineComponent({
 
     const deviceOrganisations = computed((): DeviceOrganisationInfos[] => {
       if (props.connectedOnly) {
-        return entities.value.filter(d => d.connectivity != null && d.connectivity.status != ConnectivityStatus.None);
+        return entities.value.filter(d => d.connectivity != null && d.connectivity.status !== ConnectivityStatus.None);
       }
       return entities.value;
     });
@@ -381,7 +381,7 @@ export default defineComponent({
             case ConnectivityStatus.None:
               return !item.status;
             default:
-              return item.status == value;
+              return item.status === value;
           }
         },
         sort: (a: DeviceConnectivityDetails, b: DeviceConnectivityDetails) => alphanumericSort(a?.status, b?.status)
@@ -446,9 +446,9 @@ export default defineComponent({
           }))): undefined,
           methodFilterRaw: (value: any, item: DeviceOrganisationInfos) => {
             if (cp.useOnlyAllowedValues) {
-              return (!Object.keys(cp.allowedValues).includes(item.meta[cp.code])) && !value || item.meta[cp.code] == value
+              return (!Object.keys(cp.allowedValues).includes(item.meta[cp.code])) && !value || (item.meta[cp.code] ?? null) === value
             }
-            return item.meta[cp.code] == value
+            return (item.meta[cp.code] ?? null) === value
           },
           sort: (a: string, b: string) => alphanumericSort(a, b)
         }

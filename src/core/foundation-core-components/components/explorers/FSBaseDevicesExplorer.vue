@@ -261,7 +261,7 @@ export default defineComponent({
       if (props.connectedOnly) {
         elements = elements.filter(dee =>
           dee.type === DeviceExplorerElementType.Group ||
-          (dee.connectivity != null && dee.connectivity.status != ConnectivityStatus.None)
+          (dee.connectivity != null && dee.connectivity.status !== ConnectivityStatus.None)
         );
       }
       return elements.sort((a, b) => a.type - b.type);

@@ -302,14 +302,14 @@ export default defineComponent({
           value: e.value,
           text: AlertTools.statusLabel(e.value)
         })),
-        methodFilter: (value: AlertStatus, item: AlertStatus) => value == item
+        methodFilter: (value: AlertStatus, item: AlertStatus) => value === item
       },
       criticity: {
         fixedFilters: getEnumEntries(Criticity).map(e => ({
           value: e.value,
           text: AlertTools.criticityLabel(e.value)
         })),
-        methodFilter: (value: Criticity, item: Criticity) => value == item
+        methodFilter: (value: Criticity, item: Criticity) => value === item
       },
       acknowledged: {
         fixedFilters: [

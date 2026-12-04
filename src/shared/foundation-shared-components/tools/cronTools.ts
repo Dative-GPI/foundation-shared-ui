@@ -13,13 +13,13 @@ export const availablePeriods = [
 export const getCronPeriod = (value: string) => {
   const cronArray = value.split(" ");
   if (cronArray[3] !== "*") {
-    return availablePeriods.find(c => c.value == CronPeriod.Yearly)!;
+    return availablePeriods.find(c => c.value === CronPeriod.Yearly)!;
   }
   else if (!cronArray[2].includes("*") || cronArray[2].includes("-")) {
-    return availablePeriods.find(c => c.value == CronPeriod.Monthly)!;
+    return availablePeriods.find(c => c.value === CronPeriod.Monthly)!;
   }
   else if (cronArray[4] !== "*") {
-    return availablePeriods.find(c => c.value == CronPeriod.Weekly)!;
+    return availablePeriods.find(c => c.value === CronPeriod.Weekly)!;
   }
-  return availablePeriods.find(c => c.value == CronPeriod.Daily)!;
+  return availablePeriods.find(c => c.value === CronPeriod.Daily)!;
 }

@@ -38,7 +38,7 @@ export default defineComponent({
   setup() {
     
     const serieTypeItems = computed(()=>{
-      return getEnumEntries(SerieType).filter(f=>f.value != SerieType.None).map((f)=>{
+      return getEnumEntries(SerieType).filter(f=>f.value !== SerieType.None).map((f)=>{
         return {
           id: f.value,
           label: serieTypeLabel(f.value)

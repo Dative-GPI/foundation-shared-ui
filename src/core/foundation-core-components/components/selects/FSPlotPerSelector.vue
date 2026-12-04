@@ -99,7 +99,7 @@ export default defineComponent({
           }
         })
       }
-      return getEnumEntries(PlotPer).filter(f=>f.value != PlotPer.None).map((f)=>{
+      return getEnumEntries(PlotPer).filter(f=>f.value !== PlotPer.None).map((f)=>{
         return {
           id: f.value,
           label: plotPerLabel(f.value)

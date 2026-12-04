@@ -68,7 +68,7 @@ export default defineComponent({
     const { isExtraSmall } = useBreakpoints();
 
     const width = computed(() => {
-      return props.cols == 2 && !isExtraSmall.value ? "calc(50% - 16px)" : "100%";
+      return props.cols === 2 && !isExtraSmall.value ? "calc(50% - 16px)" : "100%";
     });
 
     return {

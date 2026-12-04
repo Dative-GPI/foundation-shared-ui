@@ -38,7 +38,7 @@ export default defineComponent({
   setup() {
     
     const planningTypeItems = computed(()=>{
-      return getEnumEntries(PlanningType).filter(f=>f.value != PlanningType.None).map((f)=>{
+      return getEnumEntries(PlanningType).filter(f=>f.value !== PlanningType.None).map((f)=>{
         return {
           id: f.value,
           label: planningTypeLabel(f.value)

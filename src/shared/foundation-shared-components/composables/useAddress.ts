@@ -122,7 +122,7 @@ export const useAddress = () => {
             locationBias: userLocation,
           },
           function (result, status) {
-            if (status != google.maps.places.PlacesServiceStatus.OK || !result) {
+            if (status !== google.maps.places.PlacesServiceStatus.OK || !result) {
               reject(status);
             } else {
               resolve(result);
@@ -143,7 +143,7 @@ export const useAddress = () => {
           location: { lat: lat, lng: lon }
         },
         (result, status) => {
-          if (status != google.maps.GeocoderStatus.OK || !result) {
+          if (status !== google.maps.GeocoderStatus.OK || !result) {
             reject(status);
           } else {
             resolve(result);
@@ -165,7 +165,7 @@ export const useAddress = () => {
           fields: ["formatted_address", "geometry", "address_components", "name"]
         },
         (result, status) => {
-          if (status != google.maps.places.PlacesServiceStatus.OK || !result) {
+          if (status !== google.maps.places.PlacesServiceStatus.OK || !result) {
             reject(status);
           } else {
             resolve(result);

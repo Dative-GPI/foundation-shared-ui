@@ -1302,7 +1302,7 @@ export default defineComponent({
 
         if (header.fixedFilters) {
           value = header.fixedFilters.map((ff): FSDataTableFilter => ({
-            hidden: currentFilters?.find((cf) => cf.value == (ff.value || null))?.hidden ?? false,
+            hidden: currentFilters?.find((cf) => cf.value === (ff.value || null))?.hidden ?? false,
             text: ff.text?.toString() ?? "—",
             value: ff.value ?? null,
             filter: header.methodFilter ?? ((_, property, item) => {
@@ -1310,7 +1310,9 @@ export default defineComponent({
                 return header.methodFilterRaw(ff.value, item);
               }
               const flat = property = [property].flat();
-              return (!ff.value && flat.length == 0) || flat.some(f => f == ff.value);
+              // Valeurs de filtre fournies par le consommateur (`value: any`) ou restaurées : type non garanti, comparaison lâche voulue.
+              // eslint-disable-next-line eqeqeq
+              return (!ff.value && flat.length === 0) || flat.some(f => f == ff.value);
             })
           }));
           filterDictionary[key] = value;
@@ -1319,13 +1321,13 @@ export default defineComponent({
           if (props.items && props.items.length) {
             const mapToInnerValue = header.innerValue ? header.innerValue : (i: any) => i;
             const itemValues = props.items.flatMap((item) => {
-              return Array.isArray(getPath(item, key.split("."))) && getPath(item, key.split(".")).length == 0 ? undefined : getPath(item, key.split("."))
+              return Array.isArray(getPath(item, key.split("."))) && getPath(item, key.split(".")).length === 0 ? undefined : getPath(item, key.split("."))
             }).map(mapToInnerValue);
             const distinctValues = [...new Set(itemValues)];
 
             value = distinctValues.map((dv): FSDataTableFilter => {
               return {
-                hidden: currentFilters?.find((cf) => cf.value == (dv || null))?.hidden ?? false,
+                hidden: currentFilters?.find((cf) => cf.value === (dv || null))?.hidden ?? false,
                 text: dv?.toString() ?? "—",
                 value: dv || null,
                 filter: header.methodFilter ?? ((_, property, item) => {
@@ -1333,7 +1335,7 @@ export default defineComponent({
                     return header.methodFilterRaw(dv, item);
                   }
                   const flat = [property].flat().map(mapToInnerValue);
-                  return (!dv && flat.length == 0) || flat.some(f => f == dv);
+                  return (!dv && flat.length === 0) || flat.some(f => f === dv);
                 })
               }
             });
@@ -1345,6 +1347,8 @@ export default defineComponent({
       }
       for (const [key, filters] of Object.entries(props.filters)) {
         for (const filter of filters) {
+          // Valeurs de filtre fournies par le consommateur (`value: any`) ou restaurées : type non garanti, comparaison lâche voulue.
+          // eslint-disable-next-line eqeqeq
           const fromDictionary = filterDictionary[key]?.find(f => f.value == filter.value);
           if (fromDictionary) {
             fromDictionary.hidden = filter.hidden;
@@ -1355,7 +1359,7 @@ export default defineComponent({
     };
 
     const sortColor = (header: FSDataTableColumn, slotProps: any) => {
-      const sort = slotProps.sortBy.find((s: any) => s.key == header.value);
+      const sort = slotProps.sortBy.find((s: any) => s.key === header.value);
       if (sort) {
         return props.color;
       }
@@ -1363,7 +1367,7 @@ export default defineComponent({
     };
 
     const sortIcon = (header: FSDataTableColumn, slotProps: any) => {
-      const sort = slotProps.sortBy.find((s: any) => s.key == header.value);
+      const sort = slotProps.sortBy.find((s: any) => s.key === header.value);
       if (sort) {
         switch (sort.order) {
           case "asc": return "mdi-sort-reverse-variant";
@@ -1545,7 +1549,7 @@ export default defineComponent({
         const rowData = row.item ?? row.raw;
 
         if (target != null && target !== draggedElement) {
-          if (props.includeDraggable && itemsData[props.itemValue] != rowData[props.itemValue]) {
+          if (props.includeDraggable && itemsData[props.itemValue] !== rowData[props.itemValue]) {
             emit("update:include", { draggedItem: itemsData, targetItem: rowData })
           }
           target.closest(".fs-dropzone-include")?.classList.remove("fs-dropzone-include");

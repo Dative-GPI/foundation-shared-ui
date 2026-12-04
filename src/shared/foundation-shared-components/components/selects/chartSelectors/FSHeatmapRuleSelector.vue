@@ -39,7 +39,7 @@ export default defineComponent({
   setup() {
     
     const heatmapRuleItems = computed(()=>{
-      return getEnumEntries(HeatmapRule).filter(f=>f.value != HeatmapRule.None).map((f)=>{
+      return getEnumEntries(HeatmapRule).filter(f=>f.value !== HeatmapRule.None).map((f)=>{
         return {
           id: f.value,
           label: heatmapRuleLabel(f.value)

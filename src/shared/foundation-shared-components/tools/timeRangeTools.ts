@@ -19,7 +19,7 @@ export const applyOffset = (r: DateTimeRange, negative: boolean) => {
     variant: r.variant
   };
 
-  if (r.variant == DateType.UTC) {
+  if (r.variant === DateType.UTC) {
     let innerStartHour = 0;
     let innerEndHour = 0;
 
