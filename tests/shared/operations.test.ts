@@ -1,3 +1,4 @@
+import { describe, expect, test } from "vitest";
 import { validateOperation } from '../../src/shared/foundation-shared-components/utils/operations';
 
 describe('validateOperation', () => {

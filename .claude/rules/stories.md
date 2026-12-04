@@ -14,4 +14,7 @@ Les bonnes pratiques générales viennent du skill `/write-stories` (géré par 
 - Un composant de présentation (`shared-components`, suffixe `UI`) a des stories qui passent tout par `args` : état nominal, vide, chargement, erreur ou désactivé quand la prop existe.
 - Un composant connecté (`core-components`) obtient ses données par l'API mockée : ajouter les données dans `src/mocks/<entités>.mock.ts` et la route dans `mockApp()` de `src/plugins/axiosmock.ts` (URL de `organisations/dative/...`, via `onGetWithRegex`). Jamais d'appel réseau réel, jamais de données en dur dans la story pour contourner le service.
 - Un mock respecte le DTO de l'API (`*InfosDTO`, `*DetailsDTO`) : tous les champs que le constructeur du modèle lit, sinon la story plante au chargement.
-- Une fonction `play` documente une interaction ; aucune CI ne l'exécute aujourd'hui, elle ne remplace donc pas une vérification.
+- Chaque story est un test exécuté en CI (rendu dans Chromium, `play`, accessibilité) : une story qui plante ou laisse une promesse rejetée fait échouer la PR.
+- Un comportement se teste dans une `play` : `args` avec `fn()` (`import { expect, fn } from "storybook/test"`), action par le `userEvent` du contexte de `play`, requêtes sur `canvas` (par rôle ou libellé, sans `within`), puis `expect(args.onX).toHaveBeenCalledTimes(n)` ou une assertion sur le rendu.
+- `render: (args) => ({ props: Object.keys(args), setup() { return { args }; }, ... })` : jamais `argTypes` dans le contexte de `render` (retiré en Storybook 11).
+- Lancer les stories modifiées : `dev/storybook/scripts/test-stories.sh <fichiers…>` (Docker).

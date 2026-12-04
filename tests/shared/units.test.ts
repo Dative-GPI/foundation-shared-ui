@@ -1,8 +1,9 @@
+import { describe, expect, it, vi } from "vitest";
 import { ref } from 'vue';
 import { useUnitFormat } from '../../src/shared/foundation-shared-services/composables/useUnitFormat';
 
 // Mock useAppLanguageCode with en-US (decimal separator ".")
-jest.mock('../../src/shared/foundation-shared-services/composables/app', () => ({
+vi.mock('../../src/shared/foundation-shared-services/composables/app', () => ({
   useAppLanguageCode: () => ({
     languageCode: { value: 'en-US' }
   })

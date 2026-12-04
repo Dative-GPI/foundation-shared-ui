@@ -1,3 +1,4 @@
+import { describe, expect, test } from "vitest";
 import { emptyLexicalState, isLexicalState } from '../../src/shared/foundation-shared-components/utils/lexical';
 
 describe('isLexicalState', () => {

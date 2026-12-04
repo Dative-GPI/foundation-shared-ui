@@ -32,3 +32,27 @@ jobs:
         run: |
           cd dev/storybook
           yarn install --frozen-lockfile --prefer-offline && yarn build-storybook
+
+  stories:
+    # Chaque story est un test (rendu, fonction play, accessibilité en "todo"), exécuté par Vitest
+    # dans Chromium. Le script lance l'image Docker Playwright qui correspond au paquet playwright
+    # installé : même environnement qu'en local.
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout 🛎️
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Setting things up 🔧
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22.x'
+          registry-url: 'https://registry.npmjs.org'
+          scope: '@dative-gpi'
+
+      - name: Install dependencies 📦
+        run: npm ci
+
+      - name: Test stories 🧪
+        run: dev/storybook/scripts/test-stories.sh
