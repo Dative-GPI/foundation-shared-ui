@@ -626,7 +626,7 @@
 <main>
   <div class="wrap">
     <div class="note ok" style="margin-bottom: 16px;">
-              Using <code>vue-component-meta</code>. Generation took <strong>0.1s</strong>.
+              Using <code>vue-component-meta</code>. Generation took <strong>0.0s</strong>.
             </div>
     <h2 class="section-title">Components</h2>
     <div class="grid" role="list">
@@ -3112,9 +3112,9 @@ export type FSAutocompleteDashboardProps = {
   /** @default false */
   toggleSetDisabled?: boolean;
   /** @default null */
-  dashboardOrganisationFilters?: DashboardOrganisationFilters;
-  /** @default null */
   dashboardOrganisationTypeFilters?: DashboardOrganisationTypeFilters;
+  /** @default null */
+  dashboardOrganisationFilters?: DashboardOrganisationFilters;
   /** @default null */
   dashboardShallowFilters?: DashboardShallowFilters;
   /** @default false */
@@ -6771,14 +6771,14 @@ export type FSBaseDashboardOrganisationTypesListModels = {
 
 ```
 export type FSBaseDashboardOrganisationTypesListProps = {
+  /** @default undefined */
+  dashboardOrganisationTypeFilters?: DashboardOrganisationTypeFilters;
   /** @default true */
   selectable?: boolean;
   /** @default false */
   singleSelect?: boolean;
   /** @default null */
   tableCode?: string | null;
-  /** @default undefined */
-  dashboardOrganisationTypeFilters?: DashboardOrganisationTypeFilters;
   itemTo?: ((item: DashboardOrganisationTypeInfos) =&gt; Partial&lt;RouteLocation&gt;);
 }
 ```
@@ -6952,6 +6952,8 @@ export type FSBaseDashboardsExplorerModels = {
 
 ```
 export type FSBaseDashboardsExplorerProps = {
+  /** @default false */
+  root?: boolean;
   /** @default true */
   selectable?: boolean;
   /** @default false */
@@ -6971,8 +6973,6 @@ export type FSBaseDashboardsExplorerProps = {
   tableCode?: string | null;
   /** @default true */
   recursiveSearch?: boolean;
-  /** @default false */
-  root?: boolean;
   itemTo?: ((item: DashboardExplorerElementInfos) =&gt; Partial&lt;RouteLocation&gt;);
 }
 ```
@@ -7642,6 +7642,8 @@ export type FSBaseDevicesExplorerModels = {
 ```
 export type FSBaseDevicesExplorerProps = {
   /** @default true */
+  root?: boolean;
+  /** @default true */
   selectable?: boolean;
   /** @default false */
   singleSelect?: boolean;
@@ -7655,8 +7657,6 @@ export type FSBaseDevicesExplorerProps = {
   connectedOnly?: boolean;
   /** @default true */
   recursiveSearch?: boolean;
-  /** @default true */
-  root?: boolean;
   itemTo?: ((item: DeviceExplorerElementInfos) =&gt; Partial&lt;RouteLocation&gt;);
 }
 ```
