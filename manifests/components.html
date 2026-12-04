@@ -620,13 +620,13 @@
 <header>
   <div class="wrap">
     <h1>Manifest Debugger</h1>
-    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">5/206 API errors</a><a class="filter-pill info" data-k="infos" href="#filter-infos">206/206 infos</a><a class="filter-pill" data-k="no-api" href="#filter-no-api">3/206 without API description</a><span class="filter-pill ok" aria-disabled="true">390 stories ok</span><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">300/390 incomplete snippets</a></div>
+    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">5/206 API errors</a><a class="filter-pill info" data-k="infos" href="#filter-infos">206/206 infos</a><a class="filter-pill" data-k="no-api" href="#filter-no-api">3/206 without API description</a><span class="filter-pill ok" aria-disabled="true">390 stories ok</span><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">300/390 incomplete snippets</a><a class="filter-pill ok" data-k="docs" href="#filter-docs">1 doc ok</a></div>
   </div>
 </header>
 <main>
   <div class="wrap">
     <div class="note ok" style="margin-bottom: 16px;">
-              Using <code>vue-component-meta</code>. Generation took <strong>0.0s</strong>.
+              Using <code>vue-component-meta</code>. Generation took <strong>0.1s</strong>.
             </div>
     <h2 class="section-title">Components</h2>
     <div class="grid" role="list">
@@ -36842,7 +36842,143 @@ export const StartOnVisible: Story = {
 </article></div>
         </section>
       </div>
+    <h2 class="section-title">Unattached Docs</h2>
+    <div class="grid" role="list">
+      
+<article
+  class="card is-doc no-doc-error"
+  role="listitem"
+  aria-label="Docs">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> Foundation-UI/Releases</h2>
+      <div class="badges">
+        
+        <label for="doc-0-foundation-ui-releases-docs-content" class="badge ok as-toggle">view content</label>
+      </div>
+    </div>
+    <div class="meta" title="./src/docs/Releases.mdx">foundation-ui-releases--docs · ./src/docs/Releases.mdx</div>
+    <div># Releases What changes for an application that uses `@dative-gpi/foundation-*`, version b...</div>
+  </div>
+
+  <!-- Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="doc-0-foundation-ui-releases-docs-content" class="tg tg-content" type="checkbox" hidden />
+
+  <div class="panels">
     
+    
+        <div class="panel panel-content">
+          <div class="mdx-content">
+            <pre><code>import { Meta } from &quot;@storybook/addon-docs/blocks&quot;;
+
+&lt;Meta title=&quot;Foundation-UI/Releases&quot; /&gt;
+
+# Releases
+
+What changes for an application that uses `@dative-gpi/foundation-*`, version by version, newest first.
+Each entry says what changed, what to check or change in your code, and which story shows it.
+
+The rest of this Storybook documents the latest `main`. An application pinned to an older version may not have
+what it shows yet: check here since which version a prop, an event or a behaviour exists.
+
+## Next version (unreleased, after 1.1.40)
+
+### Undeclared attributes reach a component once ([#761](https://github.com/Dative-GPI/foundation-shared-ui/pull/761))
+
+21 components relay their attributes to an inner element: the fields (`FSTextField`, `FSSelectField`, `FSTagField`,
+`FSTextArea`, `FSTimeField`, `FSTreeViewField`…), `FSCheckbox`, `FSRadio`, `FSSwitch`, `FSSlider`, `FSRangeSlider`, the
+`FSButtonFile*` buttons and `FSButton` with `variant=&quot;icon&quot;`. Each attribute used to reach both the root and the inner
+element. Now:
+
+- an undeclared `class` or `style` applies to the **root only**;
+- an undeclared listener (`@keydown`, `@keyup`…) is bound to the **inner element only**, so it runs once instead of twice;
+- every other attribute (`id`, `name`, `aria-*`…) still reaches both.
+
+To check in your application:
+
+- a `style` or `class` that adds spacing or size: it applied twice, it now applies once. For example
+  `&lt;FSSwitch style=&quot;padding-top: 32px&quot;&gt;` moved the switch 32 px below its label; it now lines up with it;
+- a `style` that rotates or moves an icon button (`variant=&quot;icon&quot;`): two rotations of 180° showed none, one now shows;
+- a handler that guarded against being called twice can drop the guard;
+- on mobile, select, autocomplete, date and tree-view fields open their overlay on a tap on the input, not on the label.
+
+### Parents receive each event once ([#762](https://github.com/Dative-GPI/foundation-shared-ui/pull/762))
+
+These components relayed an event without declaring it, so the parent&#39;s handler ran twice:
+
+- `update:modelValue`: `FSFolderTile`, `FSGroupTile`, `FSDashboardOrganisationTile`, `FSDashboardOrganisationTypeTile`,
+  `FSDashboardShallowTile`, `FSUserOrganisationTile`, `FSServiceAccountOrganisationTile`, `FSTilePlaylistsList`,
+  `FSTileUserOrganisationsList`, `FSSlider`;
+- `error`: `FSImageUI`.
+
+A handler that toggled a value cancelled itself; one that assigns the new value sees no difference:
+
+```vue
+&lt;template&gt;
+  &lt;FSFolderTile
+    :folderId=&quot;folderId&quot;
+    :modelValue=&quot;selected&quot;
+    @update:modelValue=&quot;onSelect&quot;
+  /&gt;
+&lt;/template&gt;
+
+&lt;script lang=&quot;ts&quot;&gt;
+import { defineComponent, ref } from &quot;vue&quot;;
+
+import FSFolderTile from &quot;@dative-gpi/foundation-core-components/components/tiles/FSFolderTile.vue&quot;;
+
+export default defineComponent({
+  name: &quot;FolderPicker&quot;,
+  components: { FSFolderTile },
+  props: {
+    folderId: { type: String, required: true }
+  },
+  setup() {
+    const selected = ref(false);
+
+    // Assign the value the event carries: right before and after this release.
+    // `selected.value = !selected.value` toggled twice before this release, so it did nothing.
+    const onSelect = (value: boolean): void =&gt; {
+      selected.value = value;
+    };
+
+    return { selected, onSelect };
+  }
+});
+&lt;/script&gt;
+```
+
+Stories that check it: `core-components-tiles-folder--selection-emits-once`, `shared-components-slider--change-emits-once`,
+`shared-components-imageui--load-error-emits-once`.
+
+### Other fixes
+
+- `FSInstantPicker`, `FSRangePicker`: the playback timer stops when the picker is unmounted (stories
+  `shared-components-instantpicker--stops-playing-when-unmounted`, `shared-components-rangepicker--stops-playing-when-unmounted`).
+- `FSFolderTile` shows its number of dashboards (it always showed 0).
+- `FSDialog` applies a responsive width given as an array.
+- `WIDGET_TEMPLATE_URL` and `NOTIFICATION_URL` encode their id, like the other URL functions.
+- 25 components carried a wrong or no `name`: Vue warnings and devtools now show the right one.
+
+### API changes
+
+- `FSChatBot`, `FSDialogChatBotUsageLimitBody`, `FSChatbotUsageMenu` emit `click:askForAuthorization` instead of
+  `click:ask-for-authorization`. Nothing to do: `@click:ask-for-authorization` in a template still works.
+- `useMagicFieldProvider` and `useDataTables` move from `@dative-gpi/foundation-core-services` to
+  `@dative-gpi/foundation-core-components/composables`: change the import.
+- `FSEditImageUI` `aspectRatio` is a `number`.
+- `FSMenu` `scrollStrategy` takes Vuetify&#39;s values only.
+- `FSDataTable` `items` is declared and required.
+- `font=&quot;text-h4&quot;` is removed from `FSText`, `FSLabel` and `FSDivider`, as from the design system: use another font.
+- `useRouting` also accepts any `RouteLocationRaw`. Nothing to do.
+
+</code></pre>
+          </div>
+        </div>
+  </div>
+</article>
+    </div>
     
   </div>
 </main>

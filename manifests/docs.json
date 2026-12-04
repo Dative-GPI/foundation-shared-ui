@@ -1,0 +1,14 @@
+{
+  "v": 1,
+  "docs": {
+    "foundation-ui-releases--docs": {
+      "id": "foundation-ui-releases--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/foundation-ui-releases--docs.json#/components/foundation-ui-releases--docs/docs/foundation-ui-releases--docs"
+      },
+      "title": "Foundation-UI/Releases",
+      "summary": "# Releases What changes for an application that uses `@dative-gpi/foundation-*`, version b..."
+    }
+  }
+}
