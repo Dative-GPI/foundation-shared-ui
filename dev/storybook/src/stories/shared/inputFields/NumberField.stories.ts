@@ -26,9 +26,9 @@ export const Variations: Story = {
       value3: 1500,
     }
   },
-  render: (args, { argTypes }) => ({
+  render: (args) => ({
     components: { FSNumberField, FSCol },
-    props: Object.keys(argTypes),
+    props: Object.keys(args),
     setup() {
       return { ...args };
     },
@@ -65,9 +65,9 @@ export const Rules: Story = {
       rules: NumberRules
     }
   },
-  render: (args, { argTypes }) => ({
+  render: (args) => ({
     components: { FSForm, FSNumberField, FSCol, FSRow },
-    props: Object.keys(argTypes),
+    props: Object.keys(args),
     setup() {
       return { ...args };
     },

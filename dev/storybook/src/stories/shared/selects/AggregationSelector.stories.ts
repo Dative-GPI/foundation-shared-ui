@@ -21,9 +21,9 @@ export const Variations: Story = {
       value: null,
     }
   },
-  render: (args, { argTypes }) => ({
+  render: (args) => ({
     components: { FSAggregationSelector, FSCol },
-    props: Object.keys(argTypes),
+    props: Object.keys(args),
     setup() {
       return { ...args };
     },

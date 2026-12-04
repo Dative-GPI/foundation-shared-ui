@@ -23,9 +23,9 @@ type Story = StoryObj<typeof meta>;
 export const Variations: Story = {
   args: {
   },
-  render: (args, { argTypes }) => ({
+  render: (args) => ({
     components: { FSClosableSearchField, FSCol },
-    props: Object.keys(argTypes),
+    props: Object.keys(args),
     setup() {
       return { args };
     },

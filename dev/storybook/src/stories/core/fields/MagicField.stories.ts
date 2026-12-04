@@ -29,9 +29,9 @@ export const Variations: Story = {
       value9: null,
     }
   },
-  render: (args, { argTypes }) => ({
+  render: (args) => ({
     components: { FSMagicField, FSCol },
-    props: Object.keys(argTypes),
+    props: Object.keys(args),
     setup() {
       return { ...args };
     },
@@ -172,9 +172,9 @@ export const Selects: Story = {
       value8: 3
     }
   },
-  render: (args, { argTypes }) => ({
+  render: (args) => ({
     components: { FSMagicField, FSCol },
-    props: Object.keys(argTypes),
+    props: Object.keys(args),
     setup() {
       return { ...args };
     },

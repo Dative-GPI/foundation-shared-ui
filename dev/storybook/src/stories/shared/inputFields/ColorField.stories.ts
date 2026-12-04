@@ -27,9 +27,9 @@ export const Variations: Story = {
       opacity4: 0.5
     }
   },
-  render: (args, { argTypes }) => ({
+  render: (args) => ({
     components: { FSColorField, FSCol },
-    props: Object.keys(argTypes),
+    props: Object.keys(args),
     setup() {
       return { ...args };
     },

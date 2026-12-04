@@ -51,9 +51,9 @@ export const Variations: Story = {
       value4: "2"
     }
   },
-  render: (args, { argTypes }) => ({
+  render: (args) => ({
     components: { FSTreeViewField, FSCol, FSIcon },
-    props: Object.keys(argTypes),
+    props: Object.keys(args),
     setup() {
       return { ...args };
     },
@@ -124,9 +124,9 @@ export const Rules: Story = {
       rules: TreeViewRules
     }
   },
-  render: (args, { argTypes }) => ({
+  render: (args) => ({
     components: { FSForm, FSTreeViewField, FSCol, FSRow },
-    props: Object.keys(argTypes),
+    props: Object.keys(args),
     setup() {
       return { ...args };
     },

@@ -36,9 +36,9 @@ export const Variations: Story = {
       value6: null
     }
   },
-  render: (args, { argTypes }) => ({
+  render: (args) => ({
     components: { FSAutocompleteField, FSCol },
-    props: Object.keys(argTypes),
+    props: Object.keys(args),
     setup() {
       return { ...args };
     },
@@ -104,9 +104,9 @@ export const Rules: Story = {
       rules: AutocompleteRules
     }
   },
-  render: (args, { argTypes }) => ({
+  render: (args) => ({
     components: { FSForm, FSAutocompleteField, FSCol, FSRow },
-    props: Object.keys(argTypes),
+    props: Object.keys(args),
     setup() {
       return { ...args };
     },

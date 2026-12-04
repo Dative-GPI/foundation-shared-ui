@@ -35,9 +35,9 @@ export const Standard: Story = {
       ]
     }
   },
-  render: (args, { argTypes }) => ({
+  render: (args) => ({
     components: { FSBreadcrumbs },
-    props: Object.keys(argTypes),
+    props: Object.keys(args),
     setup() {
       return { ...args };
     },

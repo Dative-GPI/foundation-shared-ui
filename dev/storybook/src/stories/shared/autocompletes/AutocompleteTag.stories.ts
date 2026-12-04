@@ -27,9 +27,9 @@ export const Variations: Story = {
       value2: null
     }
   },
-  render: (args, { argTypes }) => ({
+  render: (args) => ({
     components: { FSAutocompleteTag, FSCol },
-    props: Object.keys(argTypes),
+    props: Object.keys(args),
     setup() {
       return { ...args };
     },

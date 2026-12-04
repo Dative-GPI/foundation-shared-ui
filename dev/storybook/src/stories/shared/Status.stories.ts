@@ -39,9 +39,9 @@ export const Default: Story = {
     size: '32',
     padding: '8px',
   },
-  render: (args, { argTypes }) => ({
+  render: (args) => ({
     components: { FSStatus },
-    props: Object.keys(argTypes),
+    props: Object.keys(args),
     setup() {
       return { args };
     },

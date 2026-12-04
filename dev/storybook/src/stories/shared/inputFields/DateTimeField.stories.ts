@@ -30,9 +30,9 @@ export const Variations: Story = {
       value3: 1701234000000
     }
   },
-  render: (args, { argTypes }) => ({
+  render: (args) => ({
     components: { FSDateTimeField, FSButton, FSCol, FSRow },
-    props: Object.keys(argTypes),
+    props: Object.keys(args),
     setup() {
       return { ...args };
     },
@@ -90,9 +90,9 @@ export const Rules: Story = {
       rules: DateRules
     }
   },
-  render: (args, { argTypes }) => ({
+  render: (args) => ({
     components: { FSForm, FSDateTimeField, FSCol, FSRow },
-    props: Object.keys(argTypes),
+    props: Object.keys(args),
     setup() {
       return { ...args };
     },

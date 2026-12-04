@@ -19,9 +19,9 @@ type Story = StoryObj<typeof meta>;
 export const Source: Story = {
   args: {
   },
-  render: (args, { argTypes }) => ({
+  render: (args) => ({
     components: { FSImage, FSCol, FSRow },
-    props: Object.keys(argTypes),
+    props: Object.keys(args),
     setup() {
       return { ...args };
     },
@@ -58,9 +58,9 @@ export const Source: Story = {
 export const ImageId: Story = {
   args: {
   },
-  render: (args, { argTypes }) => ({
+  render: (args) => ({
     components: { FSImage, FSCol, FSRow },
-    props: Object.keys(argTypes),
+    props: Object.keys(args),
     setup() {
       return { ...args };
     },
@@ -100,9 +100,9 @@ export const ImageB64: Story = {
       imgBase64: "iVBORw0KGgoAAAANSUhEUgAAAAUAAAAFCAYAAACNbyblAAAAHElEQVQI12P4//8/w38GIAXDIBKE0DHxgljNBAAO9TXL0Y4OHwAAAABJRU5ErkJggg=="
     }
   },
-  render: (args, { argTypes }) => ({
+  render: (args) => ({
     components: { FSImage, FSCol, FSRow },
-    props: Object.keys(argTypes),
+    props: Object.keys(args),
     setup() {
       return { ...args };
     },

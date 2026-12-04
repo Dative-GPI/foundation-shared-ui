@@ -44,9 +44,9 @@ export const Variations: Story = {
       ]
     }
   },
-  render: (args, { argTypes }) => ({
+  render: (args) => ({
   components: { FSUserOrganisationTileUI },
-  props: Object.keys(argTypes),
+  props: Object.keys(args),
   setup() {
     return { ...args };
   },
@@ -92,9 +92,9 @@ export const Imageless: Story = {
       ]
     }
   },
-  render: (args, { argTypes }) => ({
+  render: (args) => ({
   components: { FSUserOrganisationTileUI },
-  props: Object.keys(argTypes),
+  props: Object.keys(args),
   setup() {
     return { ...args };
   },
