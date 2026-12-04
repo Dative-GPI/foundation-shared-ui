@@ -17,4 +17,5 @@ Les bonnes pratiques générales viennent du skill `/write-stories` (géré par 
 - Chaque story est un test exécuté en CI (rendu dans Chromium, `play`, accessibilité) : une story qui plante ou laisse une promesse rejetée fait échouer la PR.
 - Un comportement se teste dans une `play` : `args` avec `fn()` (`import { expect, fn } from "storybook/test"`), action par le `userEvent` du contexte de `play`, requêtes sur `canvas` (par rôle ou libellé, sans `within`), puis `expect(args.onX).toHaveBeenCalledTimes(n)` ou une assertion sur le rendu.
 - `render: (args) => ({ props: Object.keys(args), setup() { return { args }; }, ... })` : jamais `argTypes` dans le contexte de `render` (retiré en Storybook 11).
+- Une story qui n'est qu'un test (hors catalogue, titre `Tests/...`) porte `tags: ["!dev", "!autodocs", "!manifest"]` : `!manifest` la retire de la doc servie aux agents (MCP), qui la prendraient pour un composant.
 - Lancer les stories modifiées : `dev/storybook/scripts/test-stories.sh <fichiers…>` (Docker).
