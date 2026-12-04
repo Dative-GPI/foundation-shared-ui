@@ -34,7 +34,8 @@ export default tseslint.config(
       '**/vite.config.ts',
       '**/tsconfig.app.json',
       '**/tsconfig.node.json',
-      '**/dev'
+      '**/dev',
+      '.verify-logs'
     ],
   },
   {
