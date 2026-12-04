@@ -94,11 +94,12 @@
     :href="props.href"
     :class="iconClasses"
     @click.stop="onClick"
+    v-bind="rootAttrs($attrs)"
   >
     <FSRow
       width="hug"
       :align="props.align ?? 'center-left'"
-      v-bind="$attrs"
+      v-bind="innerAttrs($attrs)"
     >
       <template
         v-if="props.load"
@@ -137,6 +138,7 @@ import { computed, defineComponent, type PropType, useSlots } from "vue";
 import { type RouteLocation } from "vue-router";
 
 import { type ColorBase, ColorEnum } from "@dative-gpi/foundation-shared-components/models";
+import { innerAttrs, rootAttrs } from "@dative-gpi/foundation-shared-components/utils";
 import { useColors } from "@dative-gpi/foundation-shared-components/composables";
 
 import FSRouterLink from "./FSRouterLink.vue";
@@ -155,6 +157,7 @@ const DEFAULT_PADDING = PADDING_ICON_LABEL;
 
 export default defineComponent({
   name: "FSButton",
+  inheritAttrs: false,
   components: {
     FSRouterLink,
     FSCard,
@@ -298,6 +301,8 @@ export default defineComponent({
     };
 
     return {
+      innerAttrs,
+      rootAttrs,
       props,
       colors,
       padding,

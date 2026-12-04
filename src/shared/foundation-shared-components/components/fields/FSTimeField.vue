@@ -6,6 +6,7 @@
     :disabled="props.disabled"
     :label="props.label"
     :messages="messages"
+    v-bind="rootAttrs($attrs)"
   >
     <FSRow>
       <FSNumberField
@@ -17,7 +18,7 @@
         :messages="messages"
         :modelValue="innerTime"
         @update:modelValue="onSubmitValue"
-        v-bind="$attrs"
+        v-bind="innerAttrs($attrs)"
       >
         <template
           v-for="(_, name) in numberSlots"
@@ -56,7 +57,7 @@
 import { computed, defineComponent, type PropType, ref, watch, type StyleValue } from "vue";
 
 import { useColors, useRules, useSlots } from "@dative-gpi/foundation-shared-components/composables";
-import { getTimeScaleIndex, timeScale } from "@dative-gpi/foundation-shared-components/utils";
+import { getTimeScaleIndex, timeScale, innerAttrs, rootAttrs } from "@dative-gpi/foundation-shared-components/utils";
 import { ColorEnum } from "@dative-gpi/foundation-shared-components/models";
 
 import FSNumberField from "./FSNumberField.vue";
@@ -66,6 +67,7 @@ import FSRow from "../FSRow.vue";
 
 export default defineComponent({
   name: "FSTimeField",
+  inheritAttrs: false,
   components: {
     FSNumberField,
     FSSelectField,
@@ -196,6 +198,8 @@ export default defineComponent({
     }, { immediate: true });
 
     return {
+      innerAttrs,
+      rootAttrs,
       props,
       selectedUnit,
       numberSlots,

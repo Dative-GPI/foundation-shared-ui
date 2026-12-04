@@ -1,13 +1,14 @@
 <template>
   <FSCol
     class="fs-gradient-field"
+    v-bind="rootAttrs($attrs)"
   >
     <FSBaseField
       :label="props.label"
       :description="props.description"
       :required="props.required"
       :disabled="props.disabled"
-      v-bind="$attrs"
+      v-bind="innerAttrs($attrs)"
     >
       <FSRow>
         <FSColorField
@@ -49,6 +50,8 @@
 <script lang="ts">
 import { type PropType, defineComponent, computed } from "vue";
 
+import { innerAttrs, rootAttrs } from "@dative-gpi/foundation-shared-components/utils";
+
 import { groupedGradients } from "../../utils";
 import { useColors } from "../../composables";
 
@@ -60,6 +63,7 @@ import FSRow from "../FSRow.vue";
 
 export default defineComponent({
   name: "FSGradientField",
+  inheritAttrs: false,
   components: {
     FSSelectField,
     FSColorField,
@@ -128,6 +132,8 @@ export default defineComponent({
     };
 
     return {
+      innerAttrs,
+      rootAttrs,
       props,
       allGradients,
       items,

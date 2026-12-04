@@ -2,7 +2,9 @@
   <template
     v-if="props.loading"
   >
-    <FSCol>
+    <FSCol
+      v-bind="rootAttrs($attrs)"
+    >
       <FSLoader
         v-if="!props.hideHeader"
         variant="text-overline"
@@ -17,7 +19,9 @@
   <template
     v-else
   >
-    <FSCol>
+    <FSCol
+      v-bind="rootAttrs($attrs)"
+    >
       <template
         v-if="isExtraSmall"
       >
@@ -38,7 +42,7 @@
           :modelValue="innerValue"
           @update:modelValue="$emit('update:modelValue', $event)"
           @click="openMobileOverlay"
-          v-bind="$attrs"
+          v-bind="innerAttrs($attrs)"
         >
           <template
             v-for="(_, name) in fieldSlots"
@@ -155,7 +159,7 @@
               :style="style"
               :modelValue="innerValue"
               @update:modelValue="$emit('update:modelValue', $event)"
-              v-bind="{ ...$attrs, ...activatorProps }"
+              v-bind="{ ...innerAttrs($attrs), ...activatorProps }"
             >
               <template
                 v-for="(_, name) in fieldSlots"
@@ -243,6 +247,7 @@
 import { computed, defineComponent, type PropType, ref, type Slot, type StyleValue } from "vue";
 
 import { useBreakpoints, useColors, useRules, useSlots } from "@dative-gpi/foundation-shared-components/composables";
+import { innerAttrs, rootAttrs } from "@dative-gpi/foundation-shared-components/utils";
 import { ColorEnum } from "@dative-gpi/foundation-shared-components/models";
 
 import FSDialogMenu from "../FSDialogMenu.vue";
@@ -258,6 +263,7 @@ import FSCol from "../FSCol.vue";
 
 export default defineComponent({
   name: "FSTreeViewField",
+  inheritAttrs: false,
   components: {
     FSTreeView,
     FSDialogMenu,
@@ -503,6 +509,8 @@ export default defineComponent({
     };
 
     return {
+      innerAttrs,
+      rootAttrs,
       props,
       isExtraSmall,
       innerValue,

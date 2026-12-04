@@ -6,6 +6,7 @@
     :required="props.required"
     :disabled="props.disabled"
     :messages="messages"
+    v-bind="rootAttrs($attrs)"
   >
     <template
       v-if="$slots.label"
@@ -38,7 +39,7 @@
       :validateOn="validateOn"
       :modelValue="props.modelValue"
       @update:modelValue="$emit('update:modelValue', $event)"
-      v-bind="$attrs"
+      v-bind="innerAttrs($attrs)"
     >
       <template
         v-for="(_, name) in slots"
@@ -72,6 +73,7 @@
 import { computed, defineComponent, type PropType, type StyleValue } from "vue";
 
 import { useBreakpoints, useColors, useRules, useSlots } from "@dative-gpi/foundation-shared-components/composables";
+import { innerAttrs, rootAttrs } from "@dative-gpi/foundation-shared-components/utils";
 import { ColorEnum } from "@dative-gpi/foundation-shared-components/models";
 
 import FSBaseField from "./FSBaseField.vue";
@@ -79,6 +81,7 @@ import FSButton from "../FSButton.vue";
 
 export default defineComponent({
   name: "FSTextField",
+  inheritAttrs: false,
   components: {
     FSBaseField,
     FSButton
@@ -174,6 +177,8 @@ export default defineComponent({
     const messages = computed((): string[] => props.messages ?? getMessages(props.modelValue, props.rules));
 
     return {
+      innerAttrs,
+      rootAttrs,
       props,
       validateOn,
       ColorEnum,

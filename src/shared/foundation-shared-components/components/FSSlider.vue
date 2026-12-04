@@ -5,6 +5,7 @@
     :required="props.required"
     :disabled="props.disabled"
     :style="style"
+    v-bind="rootAttrs($attrs)"
   >
     <FSRow>
       <v-slider
@@ -19,7 +20,7 @@
         :tickSize="4"
         :modelValue="props.modelValue ?? undefined"
         @update:modelValue="$emit('update:modelValue', $event)"
-        v-bind="$attrs"
+        v-bind="innerAttrs($attrs)"
       >
         <template
           v-for="(_, name) in $slots"
@@ -39,6 +40,7 @@
 import { computed, defineComponent, type PropType, type StyleValue } from "vue";
 
 import { useColors } from "@dative-gpi/foundation-shared-components/composables";
+import { innerAttrs, rootAttrs } from "@dative-gpi/foundation-shared-components/utils";
 
 import { type ColorBase, ColorEnum } from "@dative-gpi/foundation-shared-components/models";
 
@@ -47,6 +49,7 @@ import FSBaseField from "@dative-gpi/foundation-shared-components/components/fie
 
 export default defineComponent({
   name: "FSSlider",
+  inheritAttrs: false,
   components: {
     FSRow,
     FSBaseField
@@ -102,6 +105,8 @@ export default defineComponent({
     });
 
     return {
+      innerAttrs,
+      rootAttrs,
       props,
       colors,
       style

@@ -1,6 +1,7 @@
 <template>
   <FSCol
     width="hug"
+    v-bind="rootAttrs($attrs)"
   >
     <v-checkbox
       class="fs-stopclick"
@@ -10,7 +11,7 @@
       :validateOn="validateOn"
       :modelValue="props.modelValue"
       @click.prevent.stop="onToggle"
-      v-bind="$attrs"
+      v-bind="innerAttrs($attrs)"
     >
       <template
         #input
@@ -63,6 +64,7 @@
 import { computed, defineComponent, type PropType, type StyleValue } from "vue";
 
 import { type ColorBase, ColorEnum } from "@dative-gpi/foundation-shared-components/models";
+import { innerAttrs, rootAttrs } from "@dative-gpi/foundation-shared-components/utils";
 import { useColors, useRules } from "@dative-gpi/foundation-shared-components/composables";
 
 import FSIcon from "./FSIcon.vue";
@@ -72,6 +74,7 @@ import FSRow from "./FSRow.vue";
 
 export default defineComponent({
   name: "FSCheckbox",
+  inheritAttrs: false,
   components: {
     FSIcon,
     FSSpan,
@@ -166,6 +169,8 @@ export default defineComponent({
     };
 
     return {
+      innerAttrs,
+      rootAttrs,
       props,
       validateOn,
       messages,

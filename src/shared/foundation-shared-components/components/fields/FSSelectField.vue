@@ -1,6 +1,7 @@
 <template>
   <FSCol
     v-if="props.loading"
+    v-bind="rootAttrs($attrs)"
   >
     <FSLoader
       v-if="!props.hideHeader"
@@ -14,6 +15,7 @@
   </FSCol>
   <FSCol
     v-else-if="isExtraSmall"
+    v-bind="rootAttrs($attrs)"
   >
     <FSTextField
       :validationValue="props.modelValue"
@@ -29,7 +31,7 @@
       :readonly="true"
       :modelValue="mobileValue"
       @click="openMobileOverlay"
-      v-bind="$attrs"
+      v-bind="innerAttrs($attrs)"
     >
       <template
         v-for="(_, name) in $slots"
@@ -206,6 +208,7 @@
     :disabled="props.disabled"
     :label="props.label"
     :messages="messages"
+    v-bind="rootAttrs($attrs)"
   >
     <FSToggleSet
       v-if="props.toggleSet"
@@ -216,7 +219,7 @@
       :rules="props.rules"
       :modelValue="props.modelValue"
       @update:modelValue="$emit('update:modelValue', $event)"
-      v-bind="$attrs"
+      v-bind="innerAttrs($attrs)"
     >
       <template
         v-for="(_, name) in toggleSetSlots"
@@ -250,7 +253,7 @@
         :menuIcon="null"
         :modelValue="props.modelValue"
         @update:modelValue="onSingleChange"
-        v-bind="$attrs"
+        v-bind="innerAttrs($attrs)"
       >
         <template
           v-for="(_, name) in selectSlots"
@@ -429,6 +432,7 @@
 import { computed, defineComponent, type PropType, ref, type Slot, type StyleValue } from "vue";
 
 import { useBreakpoints, useColors, useRules, useSlots } from "@dative-gpi/foundation-shared-components/composables";
+import { innerAttrs, rootAttrs } from "@dative-gpi/foundation-shared-components/utils";
 import { ColorEnum } from "@dative-gpi/foundation-shared-components/models";
 
 import FSDialogMenu from "../FSDialogMenu.vue";
@@ -448,6 +452,7 @@ import FSRow from "../FSRow.vue";
 
 export default defineComponent({
   name: "FSSelectField",
+  inheritAttrs: false,
   components: {
     FSDialogMenu,
     FSSlideGroup,
@@ -698,6 +703,8 @@ export default defineComponent({
     };
 
     return {
+      innerAttrs,
+      rootAttrs,
       props,
       toggleSetSlots,
       selectedItems,
