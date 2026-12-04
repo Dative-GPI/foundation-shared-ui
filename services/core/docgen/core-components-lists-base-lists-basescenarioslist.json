@@ -84,27 +84,6 @@
             "declarations": []
           },
           {
-            "name": "scenarioOrganisationFilters",
-            "global": false,
-            "default": "null",
-            "description": "",
-            "tags": [],
-            "required": false,
-            "type": "ScenarioOrganisationFilters | undefined",
-            "schema": {
-              "kind": "enum",
-              "type": "ScenarioOrganisationFilters | undefined",
-              "schema": [
-                "undefined",
-                {
-                  "kind": "object",
-                  "type": "ScenarioOrganisationFilters"
-                }
-              ]
-            },
-            "declarations": []
-          },
-          {
             "name": "scenarioOrganisationTypeFilters",
             "global": false,
             "default": "null",
@@ -120,6 +99,27 @@
                 {
                   "kind": "object",
                   "type": "ScenarioOrganisationTypeFilters"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "scenarioOrganisationFilters",
+            "global": false,
+            "default": "null",
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "ScenarioOrganisationFilters | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "ScenarioOrganisationFilters | undefined",
+              "schema": [
+                "undefined",
+                {
+                  "kind": "object",
+                  "type": "ScenarioOrganisationFilters"
                 }
               ]
             },
@@ -621,25 +621,6 @@
             "category": "props"
           }
         },
-        "scenarioOrganisationFilters": {
-          "name": "scenarioOrganisationFilters",
-          "description": "",
-          "type": {
-            "name": "object",
-            "value": {},
-            "required": false
-          },
-          "table": {
-            "type": {
-              "summary": "ScenarioOrganisationFilters",
-              "detail": "ScenarioOrganisationFilters {\n  modelId?: string | null\n  draft?: boolean | null\n}"
-            },
-            "defaultValue": {
-              "summary": "null"
-            },
-            "category": "props"
-          }
-        },
         "scenarioOrganisationTypeFilters": {
           "name": "scenarioOrganisationTypeFilters",
           "description": "",
@@ -652,6 +633,25 @@
             "type": {
               "summary": "ScenarioOrganisationTypeFilters",
               "detail": "ScenarioOrganisationTypeFilters {\n  modelId?: string | null\n  draft?: boolean | null\n}"
+            },
+            "defaultValue": {
+              "summary": "null"
+            },
+            "category": "props"
+          }
+        },
+        "scenarioOrganisationFilters": {
+          "name": "scenarioOrganisationFilters",
+          "description": "",
+          "type": {
+            "name": "object",
+            "value": {},
+            "required": false
+          },
+          "table": {
+            "type": {
+              "summary": "ScenarioOrganisationFilters",
+              "detail": "ScenarioOrganisationFilters {\n  modelId?: string | null\n  draft?: boolean | null\n}"
             },
             "defaultValue": {
               "summary": "null"
@@ -881,7 +881,7 @@
           }
         }
       },
-      "apiDescription": "## Models\n\nTwo-way bindings. Bind each one with the `v-model` syntax shown next to it — do not pass the prop and listen to its `update:` event separately.\n\n```\nexport type FSBaseScenariosListModels = {\n  /** @default [] */\n  modelValue?: string[]; // v-model=\"...\"\n}\n```\n\n## Props\n\n```\nexport type FSBaseScenariosListProps = {\n  /** @default ApplicationScope.None */\n  scope?: ApplicationScope;\n  /** @default null */\n  tableCode?: string | null;\n  /** @default null */\n  scenarioOrganisationFilters?: ScenarioOrganisationFilters;\n  /** @default null */\n  scenarioOrganisationTypeFilters?: ScenarioOrganisationTypeFilters;\n  /** @default true */\n  showAssociation?: boolean;\n}\n```\n\n## Events\n\n```\nexport type FSBaseScenariosListEvents = {\n  \"update:modelValue\": any[];\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSBaseScenariosListExposed = {\n  fetchingScenarioOrganisationTypes: boolean;\n  fetchingScenarioOrganisations: boolean;\n  scenarioOrganisationTypes: ScenarioOrganisationTypeInfos[];\n  scenarioOrganisations: ScenarioOrganisationInfos[];\n  headerAssociation: { columnId: string; text: string; value: string; sortable: boolean; filterable: boolean; index: number; hidden: boolean; }[] | undefined;\n  ApplicationScope: typeof ApplicationScope;\n  headersOptions: { criticity: { fixedFilters: { value: any; text: string; }[]; methodFilter: (value: Criticity, item: Criticity) => boolean; }; };\n  AlertTools: { statusIcon(value: AlertStatus): string; statusLabel(value: AlertStatus): string; statusAlternativeColor(value: AlertStatus): string; statusAlternativeIcon(value: AlertStatus): string; criticityColor(value: Criticity): ColorEnum; criticityIcon(value: Criticity): string; criticityLabel(value: Criticity): string; statusColor(status: AlertStatus): ColorEnum; formatValue(value: string): string | number; };\n  ColorEnum: typeof ColorEnum;\n  scenarios: { id: string; modelId: string | null; dataCategoryId: string | null; dataCategoryLabel: string; scenarioId: string; scope: ApplicationScope; label: string; modelLabel: string; code: string; icon: string; tags: string[]; criticity: Criticity; parameters: ScenarioParameter[]; }[];\n  routerLink: (item: any) => Partial<RouteLocation>;\n}\n```",
+      "apiDescription": "## Models\n\nTwo-way bindings. Bind each one with the `v-model` syntax shown next to it — do not pass the prop and listen to its `update:` event separately.\n\n```\nexport type FSBaseScenariosListModels = {\n  /** @default [] */\n  modelValue?: string[]; // v-model=\"...\"\n}\n```\n\n## Props\n\n```\nexport type FSBaseScenariosListProps = {\n  /** @default ApplicationScope.None */\n  scope?: ApplicationScope;\n  /** @default null */\n  tableCode?: string | null;\n  /** @default null */\n  scenarioOrganisationTypeFilters?: ScenarioOrganisationTypeFilters;\n  /** @default null */\n  scenarioOrganisationFilters?: ScenarioOrganisationFilters;\n  /** @default true */\n  showAssociation?: boolean;\n}\n```\n\n## Events\n\n```\nexport type FSBaseScenariosListEvents = {\n  \"update:modelValue\": any[];\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSBaseScenariosListExposed = {\n  fetchingScenarioOrganisationTypes: boolean;\n  fetchingScenarioOrganisations: boolean;\n  scenarioOrganisationTypes: ScenarioOrganisationTypeInfos[];\n  scenarioOrganisations: ScenarioOrganisationInfos[];\n  headerAssociation: { columnId: string; text: string; value: string; sortable: boolean; filterable: boolean; index: number; hidden: boolean; }[] | undefined;\n  ApplicationScope: typeof ApplicationScope;\n  headersOptions: { criticity: { fixedFilters: { value: any; text: string; }[]; methodFilter: (value: Criticity, item: Criticity) => boolean; }; };\n  AlertTools: { statusIcon(value: AlertStatus): string; statusLabel(value: AlertStatus): string; statusAlternativeColor(value: AlertStatus): string; statusAlternativeIcon(value: AlertStatus): string; criticityColor(value: Criticity): ColorEnum; criticityIcon(value: Criticity): string; criticityLabel(value: Criticity): string; statusColor(status: AlertStatus): ColorEnum; formatValue(value: string): string | number; };\n  ColorEnum: typeof ColorEnum;\n  scenarios: { id: string; modelId: string | null; dataCategoryId: string | null; dataCategoryLabel: string; scenarioId: string; scope: ApplicationScope; label: string; modelLabel: string; code: string; icon: string; tags: string[]; criticity: Criticity; parameters: ScenarioParameter[]; }[];\n  routerLink: (item: any) => Partial<RouteLocation>;\n}\n```",
       "renderer": "vue3",
       "subcomponents": {
         "FSDataTable": {

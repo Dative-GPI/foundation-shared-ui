@@ -73,25 +73,6 @@
             "declarations": []
           },
           {
-            "name": "toggleSetDisabled",
-            "global": false,
-            "default": "false",
-            "description": "",
-            "tags": [],
-            "required": false,
-            "type": "boolean | undefined",
-            "schema": {
-              "kind": "enum",
-              "type": "boolean | undefined",
-              "schema": [
-                "undefined",
-                "false",
-                "true"
-              ]
-            },
-            "declarations": []
-          },
-          {
             "name": "dashboardOrganisationFilters",
             "global": false,
             "default": "null",
@@ -108,6 +89,25 @@
                   "kind": "object",
                   "type": "DashboardOrganisationFilters"
                 }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "toggleSetDisabled",
+            "global": false,
+            "default": "false",
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "boolean | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "boolean | undefined",
+              "schema": [
+                "undefined",
+                "false",
+                "true"
               ]
             },
             "declarations": []
@@ -517,23 +517,6 @@
             "category": "props"
           }
         },
-        "toggleSetDisabled": {
-          "name": "toggleSetDisabled",
-          "description": "",
-          "type": {
-            "name": "boolean",
-            "required": false
-          },
-          "table": {
-            "type": {
-              "summary": "boolean"
-            },
-            "defaultValue": {
-              "summary": "false"
-            },
-            "category": "props"
-          }
-        },
         "dashboardOrganisationFilters": {
           "name": "dashboardOrganisationFilters",
           "description": "",
@@ -549,6 +532,23 @@
             },
             "defaultValue": {
               "summary": "null"
+            },
+            "category": "props"
+          }
+        },
+        "toggleSetDisabled": {
+          "name": "toggleSetDisabled",
+          "description": "",
+          "type": {
+            "name": "boolean",
+            "required": false
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
             },
             "category": "props"
           }
@@ -656,7 +656,7 @@
           }
         }
       },
-      "apiDescription": "## Models\n\nTwo-way bindings. Bind each one with the `v-model` syntax shown next to it — do not pass the prop and listen to its `update:` event separately.\n\n```\nexport type FSAutocompleteDashboardOrganisationModels = {\n  /** @default null */\n  modelValue?: string | string[] | null; // v-model=\"...\"\n}\n```\n\n## Props\n\n```\nexport type FSAutocompleteDashboardOrganisationProps = {\n  /** @default null */\n  label?: string | null;\n  /** @default false */\n  multiple?: boolean;\n  /** @default false */\n  toggleSetDisabled?: boolean;\n  /** @default null */\n  dashboardOrganisationFilters?: DashboardOrganisationFilters;\n}\n```\n\n## Events\n\n```\nexport type FSAutocompleteDashboardOrganisationEvents = {\n  \"update:modelValue\": any[];\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSAutocompleteDashboardOrganisationExposed = {\n  dashboardOrganisations: DashboardOrganisationInfos[];\n  placeholder: string | null;\n  toggleSet: boolean;\n  loading: boolean;\n  onUpdate: (value: string | string[] | null) => void;\n}\n```",
+      "apiDescription": "## Models\n\nTwo-way bindings. Bind each one with the `v-model` syntax shown next to it — do not pass the prop and listen to its `update:` event separately.\n\n```\nexport type FSAutocompleteDashboardOrganisationModels = {\n  /** @default null */\n  modelValue?: string | string[] | null; // v-model=\"...\"\n}\n```\n\n## Props\n\n```\nexport type FSAutocompleteDashboardOrganisationProps = {\n  /** @default null */\n  label?: string | null;\n  /** @default false */\n  multiple?: boolean;\n  /** @default null */\n  dashboardOrganisationFilters?: DashboardOrganisationFilters;\n  /** @default false */\n  toggleSetDisabled?: boolean;\n}\n```\n\n## Events\n\n```\nexport type FSAutocompleteDashboardOrganisationEvents = {\n  \"update:modelValue\": any[];\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSAutocompleteDashboardOrganisationExposed = {\n  dashboardOrganisations: DashboardOrganisationInfos[];\n  placeholder: string | null;\n  toggleSet: boolean;\n  loading: boolean;\n  onUpdate: (value: string | string[] | null) => void;\n}\n```",
       "renderer": "vue3"
     }
   }

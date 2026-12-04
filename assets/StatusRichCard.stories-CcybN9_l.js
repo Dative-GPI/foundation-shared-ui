@@ -1,0 +1,222 @@
+import{ad as X,c as l,ae as Y,af as g,ah as r,aJ as Z,ak as h,al as w,am as C,b,an as F,ao as v,ar as q,as as $,at as O}from"./iframe-DGrE3sco.js";import{F as ee}from"./FSCard-BNvHxZT9.js";import{F as n}from"./FSChip-Bj-UnCcB.js";import{F as te}from"./FSText-DPNvdYH1.js";import{F as U}from"./FSRow-Ccnaq1UN.js";import{F as W}from"./FSCol-B4lut_Yk.js";import{u as ae,C as j}from"./useColors-aktergZq.js";import{F as o}from"./FSIcon-CR-ALsl0.js";import"./preload-helper-Dp1pzeXC.js";import"./FSRouterLink-BA5iOh5w.js";import"./css-Bz4_iJT-.js";import"./useBreakpoints-ShZ6aliv.js";import"./VProgressCircular-DMX7k46v.js";import"./color-DsfGJZ6Z.js";import"./intersectionObserver-R5_4huu0.js";import"./size-DTposuRR.js";import"./FSSpan-C9ZQ8dZv.js";import"./useSlots-C5a0tuM-.js";import"./VIcon-B6Rfdn3W.js";const re=X({name:"FSStatusRichCard",components:{FSCard:ee,FSIcon:n,FSText:te,FSRow:U,FSCol:W},props:{height:{type:[Array,String,Number],required:!1,default:"100px"},width:{type:[Array,String,Number],required:!1,default:"160px"},padding:{type:[Array,String,Number],required:!1,default:"12px"},gap:{type:[Array,String,Number],required:!1,default:"8px"},title:{type:[String,null],required:!1,default:null},titleClamp:{type:Number,required:!1,default:2},color:{type:[String,null],required:!1,default:null},fillBackground:{type:Boolean,required:!1,default:!1},modelStatus:{type:Object,required:!0},statusGroup:{type:Object,required:!0}},setup(e){const{getColors:u}=ae(),i=l(()=>{var t,a;return e.color??((t=e.statusGroup)==null?void 0:t.color)??((a=e.modelStatus)==null?void 0:a.colorDefault)??j.Primary}),k=l(()=>{var t,a;return((t=e.statusGroup)==null?void 0:t.icon)??((a=e.modelStatus)==null?void 0:a.iconDefault)??null}),y=l(()=>{var t;return e.title??((t=e.modelStatus)==null?void 0:t.label)??""}),T=l(()=>{var t,a,R,D,G,B;return(t=e.statusGroup)!=null&&t.label?e.statusGroup.label:(a=e.statusGroup)!=null&&a.value&&!isNaN(parseFloat((R=e.statusGroup)==null?void 0:R.value))?`${parseFloat(e.statusGroup.value).toLocaleString("fullwide",{maximumFractionDigits:2})} ${e.statusGroup.unit}`:(D=e.statusGroup)!=null&&D.value?`${(G=e.statusGroup)==null?void 0:G.value} ${(B=e.statusGroup)==null?void 0:B.unit}`:null}),d=l(()=>({"--fs-status-rich-card-background-color":e.fillBackground?u(i.value).light:"transparent","--fs-status-rich-card-border-color":e.fillBackground?u(i.value).base:u(j.Light).dark}));return{color:i,style:d,title:y,value:T,icon:k}}});function ne(e,u,i,k,y,T){const d=w("FSText"),t=w("FSCard");return e.$props.modelStatus?(C(),g(t,{key:0,class:"fs-status-rich-card",topRightPadding:"2px",variant:"standard",padding:e.$props.padding,height:e.$props.height,width:e.$props.width,color:e.color,style:Z(e.style)},{"top-right":r(()=>[q(e.$slots,"corner",$(O({color:e.color})))]),default:r(()=>[b(W,{align:"center-center",gap:e.$props.gap},{default:r(()=>[b(U,{align:"top-center"},{default:r(()=>[e.icon?(C(),g(o,{key:0},{default:r(()=>[F(v(e.icon),1)]),_:1})):h("",!0),e.value?(C(),g(d,{key:1,font:"text-button"},{default:r(()=>[F(v(e.value),1)]),_:1})):h("",!0)]),_:1}),b(d,{font:"text-overline",align:"center",lineClamp:e.$props.titleClamp},{default:r(()=>[F(v(e.title),1)]),_:1},8,["lineClamp"]),q(e.$slots,"footer",$(O({color:e.color})))]),_:3},8,["gap"])]),_:3},8,["padding","height","width","color","style"])):h("",!0)}const s=Y(re,[["render",ne]]),Te={title:"Shared/Components/StatusRichCard",component:s,tags:["autodocs"],argTypes:{}},c={args:{modelStatus:{id:"1",label:"Status label that should clamp after two lines",index:1,showDefault:!1},statusGroup:{label:"",value:"70",unit:"°C",icon:"mdi-thermometer",color:"#E01515",sourceTimestamp:1726547886e3,enqueuedTimestamp:1726547952e3,processedTimestamp:1726547958156},title:void 0,titleClamp:2,fillBackground:!1},render:e=>({components:{FSStatusRichCard:s,FSChip:n,FSIcon:o},props:Object.keys(e),setup(){return{args:e}},template:`
+      <FSStatusRichCard
+        v-bind="args"
+      />`})},m={args:{modelStatus:{id:"1",label:"Status label",index:1,showDefault:!1},statusGroup:{label:"",value:"70",unit:"°C",icon:"mdi-thermometer",color:"#E01515",sourceTimestamp:1726547886e3,enqueuedTimestamp:1726547952e3,processedTimestamp:1726547958156},title:void 0,titleClamp:1,color:"#50CC50",fillBackground:!0},render:e=>({components:{FSStatusRichCard:s,FSChip:n,FSIcon:o},props:Object.keys(e),setup(){return{args:e}},template:`
+      <FSStatusRichCard
+        v-bind="args"
+      >
+        <template
+          #footer="{ color }"
+        >
+          <FSChip
+            :color="color"
+            label="Target: 69°C"
+          />
+        </template>
+      </FSStatusRichCard>`})},p={args:{modelStatus:{id:"1",label:"Status label",index:1,showDefault:!1},statusGroup:{label:"Too hot",value:"",unit:"",icon:"mdi-thermometer",color:"#E01515",sourceTimestamp:1726547886e3,enqueuedTimestamp:1726547952e3,processedTimestamp:1726547958156},title:void 0,titleClamp:2,color:void 0,fillBackground:!0},render:e=>({components:{FSStatusRichCard:s,FSChip:n,FSIcon:o},props:Object.keys(e),setup(){return{args:e}},template:`
+      <FSStatusRichCard
+        v-bind="args"
+      >
+        <template
+          #corner="{ color }"
+        >
+          <FSIcon
+            :color="color"
+          >
+            mdi-information-outline
+          </FSIcon>
+        </template>
+      </FSStatusRichCard>`})},f={args:{modelStatus:{id:"1",label:"Status label",index:1,iconDefault:"mdi-information-outline",colorDefault:"#00ff00",showDefault:!0},statusGroup:void 0,title:void 0,titleClamp:2,color:void 0,fillBackground:!0},render:e=>({components:{FSStatusRichCard:s,FSChip:n,FSIcon:o},props:Object.keys(e),setup(){return{args:e}},template:`
+      <FSStatusRichCard
+        v-bind="args"
+        @click
+      />`})},S={args:{modelStatus:{id:"1",label:"Status label",index:1,iconDefault:"mdi-information-outline",colorDefault:"#00ff00",showDefault:!0},statusGroup:{label:"Too cold",value:"",unit:"",icon:"mdi-thermometer",color:"#0088BB",sourceTimestamp:1726547886e3,enqueuedTimestamp:1726547952e3,processedTimestamp:1726547958156},title:void 0,titleClamp:2,color:void 0,fillBackground:!0},render:e=>({components:{FSStatusRichCard:s,FSChip:n,FSIcon:o},props:Object.keys(e),setup(){return{args:e}},template:`
+      <FSStatusRichCard
+        v-bind="args"
+        @click
+      />`})},Re=["Default","Footer","Corner","Clickable","OtherClickable"];var I,x,N;c.parameters={...c.parameters,docs:{...(I=c.parameters)==null?void 0:I.docs,source:{originalSource:`{
+  args: {
+    modelStatus: {
+      id: '1',
+      label: 'Status label that should clamp after two lines',
+      index: 1,
+      showDefault: false
+    },
+    statusGroup: {
+      label: '',
+      value: '70',
+      unit: '°C',
+      icon: 'mdi-thermometer',
+      color: '#E01515',
+      sourceTimestamp: 1726547886000,
+      enqueuedTimestamp: 1726547952000,
+      processedTimestamp: 1726547958156,
+    },
+    title: undefined,
+    titleClamp: 2,
+    fillBackground: false
+  },
+  render: (args) => ({
+    components: { FSStatusRichCard, FSChip, FSIcon },
+    props: Object.keys(args),
+    setup() {
+      return { args };
+    },
+    template: \`
+      <FSStatusRichCard
+        v-bind="args"
+      />\`
+  })
+}`,...(N=(x=c.parameters)==null?void 0:x.docs)==null?void 0:N.source}}};var E,A,P;m.parameters={...m.parameters,docs:{...(E=m.parameters)==null?void 0:E.docs,source:{originalSource:`{
+  args: {
+    modelStatus: {
+      id: '1',
+      label: 'Status label',
+      index: 1,
+      showDefault: false
+    },
+    statusGroup: {
+      label: '',
+      value: '70',
+      unit: '°C',
+      icon: 'mdi-thermometer',
+      color: '#E01515',
+      sourceTimestamp: 1726547886000,
+      enqueuedTimestamp: 1726547952000,
+      processedTimestamp: 1726547958156,
+    },
+    title: undefined,
+    titleClamp: 1,
+    color: "#50CC50",
+    fillBackground: true
+  },
+  render: (args) => ({
+    components: { FSStatusRichCard, FSChip, FSIcon },
+    props: Object.keys(args),
+    setup() {
+      return { args };
+    },
+    template: \`
+      <FSStatusRichCard
+        v-bind="args"
+      >
+        <template
+          #footer="{ color }"
+        >
+          <FSChip
+            :color="color"
+            label="Target: 69°C"
+          />
+        </template>
+      </FSStatusRichCard>\`
+  })
+}`,...(P=(A=m.parameters)==null?void 0:A.docs)==null?void 0:P.source}}};var V,_,z;p.parameters={...p.parameters,docs:{...(V=p.parameters)==null?void 0:V.docs,source:{originalSource:`{
+  args: {
+    modelStatus: {
+      id: '1',
+      label: 'Status label',
+      index: 1,
+      showDefault: false
+    },
+    statusGroup: {
+      label: 'Too hot',
+      value: '',
+      unit: '',
+      icon: 'mdi-thermometer',
+      color: '#E01515',
+      sourceTimestamp: 1726547886000,
+      enqueuedTimestamp: 1726547952000,
+      processedTimestamp: 1726547958156,
+    },
+    title: undefined,
+    titleClamp: 2,
+    color: undefined,
+    fillBackground: true
+  },
+  render: (args) => ({
+    components: { FSStatusRichCard, FSChip, FSIcon },
+    props: Object.keys(args),
+    setup() {
+      return { args };
+    },
+    template: \`
+      <FSStatusRichCard
+        v-bind="args"
+      >
+        <template
+          #corner="{ color }"
+        >
+          <FSIcon
+            :color="color"
+          >
+            mdi-information-outline
+          </FSIcon>
+        </template>
+      </FSStatusRichCard>\`
+  })
+}`,...(z=(_=p.parameters)==null?void 0:_.docs)==null?void 0:z.source}}};var L,J,H;f.parameters={...f.parameters,docs:{...(L=f.parameters)==null?void 0:L.docs,source:{originalSource:`{
+  args: {
+    modelStatus: {
+      id: '1',
+      label: 'Status label',
+      index: 1,
+      iconDefault: 'mdi-information-outline',
+      colorDefault: '#00ff00',
+      showDefault: true
+    },
+    statusGroup: undefined,
+    title: undefined,
+    titleClamp: 2,
+    color: undefined,
+    fillBackground: true
+  },
+  render: (args) => ({
+    components: { FSStatusRichCard, FSChip, FSIcon },
+    props: Object.keys(args),
+    setup() {
+      return { args };
+    },
+    template: \`
+      <FSStatusRichCard
+        v-bind="args"
+        @click
+      />\`
+  })
+}`,...(H=(J=f.parameters)==null?void 0:J.docs)==null?void 0:H.source}}};var K,M,Q;S.parameters={...S.parameters,docs:{...(K=S.parameters)==null?void 0:K.docs,source:{originalSource:`{
+  args: {
+    modelStatus: {
+      id: '1',
+      label: 'Status label',
+      index: 1,
+      iconDefault: 'mdi-information-outline',
+      colorDefault: '#00ff00',
+      showDefault: true
+    },
+    statusGroup: {
+      label: 'Too cold',
+      value: '',
+      unit: '',
+      icon: 'mdi-thermometer',
+      color: '#0088BB',
+      sourceTimestamp: 1726547886000,
+      enqueuedTimestamp: 1726547952000,
+      processedTimestamp: 1726547958156,
+    },
+    title: undefined,
+    titleClamp: 2,
+    color: undefined,
+    fillBackground: true
+  },
+  render: (args) => ({
+    components: { FSStatusRichCard, FSChip, FSIcon },
+    props: Object.keys(args),
+    setup() {
+      return { args };
+    },
+    template: \`
+      <FSStatusRichCard
+        v-bind="args"
+        @click
+      />\`
+  })
+}`,...(Q=(M=S.parameters)==null?void 0:M.docs)==null?void 0:Q.source}}};export{f as Clickable,p as Corner,c as Default,m as Footer,S as OtherClickable,Re as __namedExportsOrder,Te as default};
