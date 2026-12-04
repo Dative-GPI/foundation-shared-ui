@@ -99,6 +99,7 @@ describe("bundle contents", () => {
       "shared/foundation-shared-components/composables/useSlots.ts",
       "shared/foundation-shared-components/models/colors.ts",
       "shared/foundation-shared-components/models/variants.ts",
+      "shared/foundation-shared-components/utils/attrs.ts",
       "shared/foundation-shared-components/utils/css.ts",
       "shared/foundation-shared-services/composables/app/useAppHost.ts",
       "shared/foundation-shared-services/composables/useRouting.ts"
@@ -117,6 +118,7 @@ describe("bundle contents", () => {
       "shared/foundation-shared-components/composables/useRules.ts",
       "shared/foundation-shared-components/composables/useSlots.ts",
       "shared/foundation-shared-components/models/colors.ts",
+      "shared/foundation-shared-components/utils/attrs.ts",
       "shared/foundation-shared-components/utils/css.ts"
     ]);
   });
@@ -139,6 +141,7 @@ describe("bundle contents", () => {
       "shared/foundation-shared-components/composables/useSlots.ts",
       "shared/foundation-shared-components/models/colors.ts",
       "shared/foundation-shared-components/models/variants.ts",
+      "shared/foundation-shared-components/utils/attrs.ts",
       "shared/foundation-shared-components/utils/css.ts",
       "shared/foundation-shared-services/composables/app/useAppHost.ts",
       "shared/foundation-shared-services/composables/useRouting.ts"
@@ -175,6 +178,7 @@ describe("bundle contents", () => {
       "shared/foundation-shared-components/composables/useSlots.ts",
       "shared/foundation-shared-components/models/colors.ts",
       "shared/foundation-shared-components/models/variants.ts",
+      "shared/foundation-shared-components/utils/attrs.ts",
       "shared/foundation-shared-components/utils/css.ts",
       "shared/foundation-shared-services/composables/app/useAppHost.ts",
       "shared/foundation-shared-services/composables/useRouting.ts"
@@ -198,6 +202,7 @@ describe("bundle contents", () => {
       "shared/foundation-shared-components/composables/useSlots.ts",
       "shared/foundation-shared-components/models/colors.ts",
       "shared/foundation-shared-components/models/variants.ts",
+      "shared/foundation-shared-components/utils/attrs.ts",
       "shared/foundation-shared-components/utils/css.ts",
       "shared/foundation-shared-services/composables/app/useAppHost.ts",
       "shared/foundation-shared-services/composables/useRouting.ts"
