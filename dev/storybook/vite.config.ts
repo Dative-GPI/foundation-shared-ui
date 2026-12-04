@@ -10,6 +10,7 @@ import { fileURLToPath, URL } from "node:url";
 import FoundationSharedAutoImport from "@dative-gpi/foundation-shared-loader";
 import path from "node:path";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { createHash } from "node:crypto";
 import { createRequire } from "node:module";
 import { storybookTest } from "@storybook/addon-vitest/vitest-plugin";
 import { playwright } from "@vitest/browser-playwright";
@@ -55,6 +56,20 @@ function internalModules(): string[] {
   return [...specifiers].filter((specifier) => !enumOnly(specifier)).sort();
 }
 
+// Empreinte du contenu des paquets domaine et services. Vite ne reconstruit son pré-bundle que si sa clé de
+// cache change, et cette clé ne dépend que du lockfile et de la configuration : sans empreinte, une modification
+// d'un modèle resterait invisible, même après redémarrage (et les tests de stories tourneraient sur l'ancien code).
+function internalSourcesHash(): string {
+  const hash = createHash("sha1");
+  const src = path.join(import.meta.dirname, "../../src");
+  for (const file of readdirSync(src, { recursive: true, encoding: "utf-8" }).sort()) {
+    if (/foundation-[a-z]+-(domain|services)\//.test(file) && file.endsWith(".ts") && !file.includes("node_modules")) {
+      hash.update(file).update(readFileSync(path.join(src, file)));
+    }
+  }
+  return hash.digest("hex");
+}
+
 // https://vitejs.dev/config/
 export default defineConfig({
   plugins: [
@@ -81,6 +96,8 @@ export default defineConfig({
   // ces imports en cours de route, ré-optimise et recharge la page (en test : les fichiers en cours échouent).
   optimizeDeps: {
     include: [...vuetifyModules(), ...internalModules()],
+    // Constante que le code n'utilise pas : elle ne change rien au bundle, seulement la clé de cache.
+    esbuildOptions: { define: { __FOUNDATION_SOURCES_HASH__: JSON.stringify(internalSourcesHash()) } },
   },
   test: {
     projects: [
