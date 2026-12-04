@@ -45,9 +45,9 @@ export const DefaultTheme: Story = {  args: {
         }
     }
   },
-  render: (args, { argTypes }) => ({
+  render: (args) => ({
     components: { FSCol, FSRow, FSButton, FSText },
-    props: Object.keys(argTypes),
+    props: Object.keys(args),
     setup() {
       return { ...args };
     },

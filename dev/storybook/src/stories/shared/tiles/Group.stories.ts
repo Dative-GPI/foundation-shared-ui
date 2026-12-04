@@ -79,9 +79,9 @@ export const Imageless: Story = {
       ]
     }
   },
-  render: (args, { argTypes }) => ({
+  render: (args) => ({
   components: { FSGroupTileUI },
-  props: Object.keys(argTypes),
+  props: Object.keys(args),
   setup() {
     return { ...args };
   },

@@ -23,9 +23,9 @@ export const Variations: Story = {
       value3: null
     }
   },
-  render: (args, { argTypes }) => ({
+  render: (args) => ({
     components: { FSTreeViewFolder, FSCol },
-    props: Object.keys(argTypes),
+    props: Object.keys(args),
     setup() {
       return { ...args };
     },

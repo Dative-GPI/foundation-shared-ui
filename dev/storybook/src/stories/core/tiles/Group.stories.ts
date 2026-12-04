@@ -27,9 +27,9 @@ export const Variations: Story = {
       ]
     }
   },
-  render: (args, { argTypes }) => ({
+  render: (args) => ({
     components: { FSGroupTile },
-    props: Object.keys(argTypes),
+    props: Object.keys(args),
     setup() {
       return { ...args };
     },

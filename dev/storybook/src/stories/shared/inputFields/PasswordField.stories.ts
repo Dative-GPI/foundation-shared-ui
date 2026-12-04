@@ -27,9 +27,9 @@ export const Variations: Story = {
       value3: "General Kenobi"
     }
   },
-  render: (args, { argTypes }) => ({
+  render: (args) => ({
     components: { FSPasswordField, FSCol },
-    props: Object.keys(argTypes),
+    props: Object.keys(args),
     setup() {
       return { ...args };
     },
@@ -67,9 +67,9 @@ export const Rules: Story = {
       rules: TextRules
     }
   },
-  render: (args, { argTypes }) => ({
+  render: (args) => ({
     components: { FSForm, FSPasswordField, FSCol, FSRow },
-    props: Object.keys(argTypes),
+    props: Object.keys(args),
     setup() {
       return { ...args };
     },

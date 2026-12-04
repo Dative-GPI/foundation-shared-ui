@@ -30,9 +30,9 @@ export const Default: Story = {
       longitude: 5.071675
     })
   },
-  render: (args, { argTypes }) => ({
+  render: (args) => ({
     components: { FSAutocompleteAddress, FSCol },
-    props: Object.keys(argTypes),
+    props: Object.keys(args),
     setup() {
       return { args };
     },

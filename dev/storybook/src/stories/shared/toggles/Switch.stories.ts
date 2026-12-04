@@ -26,9 +26,9 @@ export const Variations: Story = {
       value6: false
     }
   },
-  render: (args, { argTypes }) => ({
+  render: (args) => ({
     components: { FSSwitch, FSText },
-    props: Object.keys(argTypes),
+    props: Object.keys(args),
     setup() {
       return { ...args };
     },

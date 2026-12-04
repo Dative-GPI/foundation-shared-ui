@@ -27,9 +27,9 @@ export const Default: Story = {
       { title: 'MIZAR CDC', disabled: true }
     ],
   },
-  render: (args, { argTypes }) => ({
+  render: (args) => ({
     components: { FSSimpleView, FSButtonEdit, FSButtonRemove, FSLoader, FSCol },
-    props: Object.keys(argTypes),
+    props: Object.keys(args),
     setup() { 
       return { args };
     },
@@ -64,9 +64,9 @@ export const Classic: Story = {
       { title: 'MIZAR CDC', disabled: true }
     ],
   },
-  render: (args, { argTypes }) => ({
+  render: (args) => ({
     components: { FSSimpleView, FSButtonEdit, FSButtonRemove, FSLoader, FSCol },
-    props: Object.keys(argTypes),
+    props: Object.keys(args),
     setup() { 
       return { args };
     },
