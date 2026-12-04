@@ -9,6 +9,48 @@
           "id": "core-components-tiles-dashboardshallow--variations",
           "name": "Variations",
           "warning": "No static snippet: the `render` function could not be resolved statically."
+        },
+        "core-components-tiles-dashboardshallow--selection-emits-once": {
+          "id": "core-components-tiles-dashboardshallow--selection-emits-once",
+          "name": "Selection Emits Once",
+          "snippet": "<script lang=\"ts\" setup>\nimport { ref } from \"vue\";\nimport FSDashboardShallowTile from '@dative-gpi/foundation-core-components/components/tiles/FSDashboardShallowTile.vue';\n\nconst modelValue = ref(false);\n</script>\n\n<template>\n  <FSDashboardShallowTile\n    dashboardShallowId=\"1\"\n    v-model=\"modelValue\"\n    selectable\n  />\n</template>",
+          "template": [
+            "<script lang=\"ts\" setup>\nimport { ref } from \"vue\";\nimport FSDashboardShallowTile from '@dative-gpi/foundation-core-components/components/tiles/FSDashboardShallowTile.vue';\n\nconst modelValue = ref(",
+            {
+              "kind": "value",
+              "in": "script",
+              "arg": "modelValue",
+              "text": "false"
+            },
+            ");\n</script>\n\n<template>\n  <FSDashboardShallowTile",
+            {
+              "kind": "attr",
+              "arg": "dashboardShallowId",
+              "text": "\n    dashboardShallowId=\"1\"",
+              "space": "\n    "
+            },
+            "\n    v-model=\"modelValue\"",
+            {
+              "kind": "attr",
+              "arg": "selectable",
+              "text": "\n    selectable",
+              "space": "\n    "
+            },
+            {
+              "kind": "props",
+              "except": [
+                "dashboardShallowId",
+                "selectable",
+                "modelValue"
+              ],
+              "separator": "\n    ",
+              "spread": true,
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n</template>"
+          ],
+          "warning": "Incomplete snippet: `onUpdate:modelValue: fn()` could not be resolved statically."
         }
       }
     }

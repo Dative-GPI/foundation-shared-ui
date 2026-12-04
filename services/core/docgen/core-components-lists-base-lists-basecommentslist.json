@@ -8,6 +8,7 @@
       "vueComponentMeta": {
         "exportName": "default",
         "displayName": "FSBaseCommentsList",
+        "name": "FSBaseCommentsList",
         "type": 1,
         "props": [
           {

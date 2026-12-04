@@ -1,0 +1,39 @@
+import{a as $,b as T}from"./properties-Qw-O9fbT.js";import{F as g}from"./FSEntitySelectPresetConfiguration-BuCsBxTa.js";import{F as D}from"./FSDateSelectPresetConfiguration-xQ6R_hGx.js";import{af as v,ag as F,al as I,b as p,F as w,an as a,ao as B}from"./iframe-C6XcUpek.js";import{E as n}from"./applications-WAjZkOx7.js";import{s as C}from"./settings.mock-C_Bbmwxm.js";import"./FSSwitch-BhOu_jYB.js";import"./FSSpan-CZVQP_Q4.js";import"./useBreakpoints-jluQhiiN.js";import"./useSlots-q4jxVzfx.js";import"./FSCol-D0cfG9wp.js";import"./css-DRrVMwlv.js";import"./FSRow-DTqjarAx.js";import"./useColors-B7w7mNm3.js";import"./useRules-BEprJMJf.js";import"./index-CQnHMG20.js";import"./VDefaultsProvider-CAo0xeaA.js";import"./VInput-C4uvAjLJ.js";import"./VIcon-CP--Ny1S.js";import"./color-tFOZ4N26.js";import"./size-7DzDip6s.js";import"./transition-CmB_j7Dq.js";import"./density-BkucZmPB.js";import"./VSelectionControl-CNGry0FB.js";import"./index-V1uoEC5M.js";import"./VLabel-oNnt0eYQ.js";import"./loader-Cwi_YUaF.js";import"./VProgressLinear-C5RAIKzb.js";import"./intersectionObserver-3urkT1sl.js";import"./anchor-DV1FndHI.js";import"./rounded-BWTlvFTj.js";import"./VProgressCircular-DwdRW7VI.js";import"./FSSelectDashboardEntityPreset-DQdACxJF.js";import"./FSAutocompleteField-BYtu5uwB.js";import"./FSSearchField-B6USTu7q.js";import"./FSTextField-CtG38UfA.js";import"./FSBaseField-BGcmCVNx.js";import"./FSButton-B20F41Dg.js";import"./FSRouterLink-C1FAT5Cs.js";import"./FSText-ByvVNocT.js";import"./FSIcon-BJ6xlTRl.js";import"./FSCard-CKKbtyWX.js";import"./VTextField-C1F91dtj.js";import"./VField-BWDHCCAA.js";import"./easing-DY7PVvcf.js";import"./forwardRefs-C-GTDzx5.js";import"./index-CuNRufVb.js";import"./preload-helper-Dp1pzeXC.js";import"./FSDialogMenu-Du2tv76z.js";import"./VDialog-MrmjKX-Y.js";import"./VOverlay-BRkUYhCX.js";import"./lazy-dbb2aW4f.js";import"./router-DDH90FhI.js";import"./scopeId-BvjwtmQS.js";import"./dialog-transition-C4wsq7PL.js";import"./FSSlideGroup-B7spHzLT.js";import"./FSButtonNextIcon-CkRyPNOh.js";import"./VSlideGroup-CQDjKM_t.js";import"./group-BZ-gnG0e.js";import"./VSlideGroupItem-Bqwoo6bM.js";import"./FSToggleSet-uVJu7AKE.js";import"./FSWrapGroup-B-ZxpfwJ.js";import"./FSCheckbox-BmW6Tfkg.js";import"./VCheckboxBtn-lT74oWI5.js";import"./FSFadeOut-Dpe-S69L.js";import"./FSLoader-CDG58GE4.js";import"./elevation-DRkgCbs_.js";import"./FSRadio-fSTxarwk.js";import"./VSelect-WlgpYCHf.js";import"./VList-BwrI6rR0.js";import"./border-cN0-EFWs.js";import"./variant-D_kav9zF.js";import"./VImg-CSoXHrHq.js";import"./VDivider-Cnr9FD91.js";import"./VMenu-DkO-z7uz.js";import"./filter-Dw9O-nCm.js";import"./FSSelectEntitiesField-CGgguSwP.js";import"./FSEntityField-yJydLD32.js";import"./FSSelectField-CRAqsBuX.js";import"./FSColor-BN7sOF7y.js";import"./FSDialogSelectEntities-jYAqa41u.js";import"./FSDialogSubmit-tp7fHwPj.js";import"./FSDialog-BidQB0P1.js";import"./FSTermField-2bZByxRP.js";import"./dates-DFP4a3ym.js";import"./FSDateTimeRangeField-DIaKL7rj.js";import"./FSCalendarTwin-DDSfsrFy.js";import"./useDateFormat-BqL4_dR3.js";import"./datesTools-DpylUQoJ.js";import"./startOfWeek-uXTpkxA4.js";import"./startOfDay-C4pDH4rb.js";import"./VLocaleProvider-CIbxC2cs.js";import"./VBtn-DczEtC81.js";import"./position-BvKAk2lv.js";import"./FSClock-DX7d2hF5.js";import"./FSSlider-hBh1RDgf.js";import"./VSlider-BYfbrb5m.js";import"./VSliderTrack-BupNnJ5E.js";import"./FSNumberField-Bgj5QrKh.js";import"./FSForm-Cxle5Gb2.js";import"./rules-Duu8Wflh.js";import"./time-61J5qwcf.js";import"./times-CqUFey1a.js";import"./FSSelectDashboardDatePreset-xJMIc1tX.js";const U=v({name:"FSBaseSelectPresetConfiguration",components:{FSEntitySelectPresetConfiguration:g,FSDateSelectPresetConfiguration:D},props:{settings:{type:Object,required:!0},useEntityPreset:{type:Boolean,required:!0},entityPresetCode:{type:String,required:!1,default:""},entityType:{type:Number,required:!1,default:n.None},entitiesIds:{type:Array,required:!1,default:()=>[]},singleEntity:{type:Boolean,required:!1,default:!1},useDatePreset:{type:Boolean,required:!0},datePresetCode:{type:String,required:!1,default:""},startDate:{type:String,required:!1,default:"now - 1d"},endDate:{type:String,required:!1,default:"now"}},emits:["update","update:useEntityPreset","update:entityPresetCode","update:entityType","update:entitiesIds","update:useDatePreset","update:datePresetCode","update:startDate","update:endDate"]});function q(e,t,k,b,M,N){const S=a("FSEntitySelectPresetConfiguration"),E=a("FSDateSelectPresetConfiguration");return B(),I(w,null,[p(S,{settings:e.$props.settings,useEntityPreset:e.$props.useEntityPreset,entityPresetCode:e.$props.entityPresetCode,entityType:e.$props.entityType,entitiesIds:e.$props.entitiesIds,singleEntity:e.$props.singleEntity,"onUpdate:useEntityPreset":t[0]||(t[0]=r=>e.$emit("update:useEntityPreset",r)),"onUpdate:entityPresetCode":t[1]||(t[1]=r=>e.$emit("update:entityPresetCode",r)),"onUpdate:entityType":t[2]||(t[2]=r=>e.$emit("update:entityType",r)),"onUpdate:entitiesIds":t[3]||(t[3]=r=>e.$emit("update:entitiesIds",r)),onUpdate:t[4]||(t[4]=r=>e.$emit("update",r))},null,8,["settings","useEntityPreset","entityPresetCode","entityType","entitiesIds","singleEntity"]),p(E,{settings:e.$props.settings,useDatePreset:e.$props.useDatePreset,datePresetCode:e.$props.datePresetCode,startDate:e.$props.startDate,endDate:e.$props.endDate,"onUpdate:useDatePreset":t[5]||(t[5]=r=>e.$emit("update:useDatePreset",r)),"onUpdate:datePresetCode":t[6]||(t[6]=r=>e.$emit("update:datePresetCode",r)),"onUpdate:startDate":t[7]||(t[7]=r=>e.$emit("update:startDate",r)),"onUpdate:endDate":t[8]||(t[8]=r=>e.$emit("update:endDate",r)),onUpdate:t[9]||(t[9]=r=>e.$emit("update",r))},null,8,["settings","useDatePreset","datePresetCode","startDate","endDate"])],64)}const i=F(U,[["render",q]]),kt={title:"Core/Components/WidgetConfigurations/BaseSelectPresetConfiguration",component:i,tags:["autodocs"],argTypes:{...T([g,D],i),...$(i)}},f={render:e=>({components:{FSBaseSelectPresetConfiguration:i},setup(){return{args:e}},template:`
+      <FSBaseSelectPresetConfiguration
+        v-model:useEntityPreset="args.useEntityPreset"
+        v-model:entityPresetCode="args.entityPresetCode"
+        v-model:entityType="args.entityType"
+        v-model:entitiesIds="args.entitiesIds"
+        v-model:useDatePreset="args.useDatePreset"
+        v-model:datePresetCode="args.datePresetCode"
+        v-model:startDate="args.startDate"
+        v-model:endDate="args.endDate"
+        v-bind="args"
+      />
+    `})},s={...f,args:{settings:C,useEntityPreset:!1,entityPresetCode:"",entityType:n.Device,entitiesIds:[],useDatePreset:!1,datePresetCode:"",startDate:"now - 1d",endDate:"now"}},o={...f,args:{settings:C,useEntityPreset:!0,entityPresetCode:"locations",entityType:n.Device,entitiesIds:[],useDatePreset:!0,datePresetCode:"last-week",startDate:"now - 1d",endDate:"now"}},bt=["CustomValues","UsePresets"];var m,d,u;s.parameters={...s.parameters,docs:{...(m=s.parameters)==null?void 0:m.docs,source:{originalSource:`{
+  ...BaseStory,
+  args: {
+    settings: settingsMock,
+    useEntityPreset: false,
+    entityPresetCode: '',
+    entityType: EntityType.Device,
+    entitiesIds: [],
+    useDatePreset: false,
+    datePresetCode: '',
+    startDate: 'now - 1d',
+    endDate: 'now',
+  },
+}`,...(u=(d=s.parameters)==null?void 0:d.docs)==null?void 0:u.source}}};var y,l,P;o.parameters={...o.parameters,docs:{...(y=o.parameters)==null?void 0:y.docs,source:{originalSource:`{
+  ...BaseStory,
+  args: {
+    settings: settingsMock,
+    useEntityPreset: true,
+    entityPresetCode: 'locations',
+    entityType: EntityType.Device,
+    entitiesIds: [],
+    useDatePreset: true,
+    datePresetCode: 'last-week',
+    startDate: 'now - 1d',
+    endDate: 'now',
+  },
+}`,...(P=(l=o.parameters)==null?void 0:l.docs)==null?void 0:P.source}}};export{s as CustomValues,o as UsePresets,bt as __namedExportsOrder,kt as default};

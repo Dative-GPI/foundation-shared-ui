@@ -9,6 +9,48 @@
           "id": "core-components-tiles-deviceorganisation--variations",
           "name": "Variations",
           "warning": "No static snippet: the `render` function could not be resolved statically."
+        },
+        "core-components-tiles-deviceorganisation--selection-emits-once": {
+          "id": "core-components-tiles-deviceorganisation--selection-emits-once",
+          "name": "Selection Emits Once",
+          "snippet": "<script lang=\"ts\" setup>\nimport { ref } from \"vue\";\nimport FSDeviceOrganisationTile from '@dative-gpi/foundation-core-components/components/tiles/FSDeviceOrganisationTile.vue';\n\nconst modelValue = ref(false);\n</script>\n\n<template>\n  <FSDeviceOrganisationTile\n    deviceOrganisationId=\"1\"\n    v-model=\"modelValue\"\n    selectable\n  />\n</template>",
+          "template": [
+            "<script lang=\"ts\" setup>\nimport { ref } from \"vue\";\nimport FSDeviceOrganisationTile from '@dative-gpi/foundation-core-components/components/tiles/FSDeviceOrganisationTile.vue';\n\nconst modelValue = ref(",
+            {
+              "kind": "value",
+              "in": "script",
+              "arg": "modelValue",
+              "text": "false"
+            },
+            ");\n</script>\n\n<template>\n  <FSDeviceOrganisationTile",
+            {
+              "kind": "attr",
+              "arg": "deviceOrganisationId",
+              "text": "\n    deviceOrganisationId=\"1\"",
+              "space": "\n    "
+            },
+            "\n    v-model=\"modelValue\"",
+            {
+              "kind": "attr",
+              "arg": "selectable",
+              "text": "\n    selectable",
+              "space": "\n    "
+            },
+            {
+              "kind": "props",
+              "except": [
+                "deviceOrganisationId",
+                "selectable",
+                "modelValue"
+              ],
+              "separator": "\n    ",
+              "spread": true,
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n</template>"
+          ],
+          "warning": "Incomplete snippet: `onUpdate:modelValue: fn()` could not be resolved statically."
         }
       }
     }

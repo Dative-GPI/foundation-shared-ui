@@ -8,37 +8,50 @@
         "core-components-lists-tile-lists-tileuserorganisationslist--default": {
           "id": "core-components-lists-tile-lists-tileuserorganisationslist--default",
           "name": "Default",
-          "snippet": "<script lang=\"ts\" setup>\nimport FSTileUserOrganisationsList from '@dative-gpi/foundation-core-components/components/lists/userOrganisations/FSTileUserOrganisationsList.vue';\n\nconst modelValue = [];\n\nconst userOrganisationFilters = {};\n</script>\n\n<template>\n  <FSTileUserOrganisationsList\n    :modelValue=\"modelValue\" :userOrganisationFilters=\"userOrganisationFilters\"\n  />\n</template>",
+          "warning": "No static snippet: the story template could not be resolved statically."
+        },
+        "core-components-lists-tile-lists-tileuserorganisationslist--selection-emits-once": {
+          "id": "core-components-lists-tile-lists-tileuserorganisationslist--selection-emits-once",
+          "name": "Selection Emits Once",
+          "snippet": "<script lang=\"ts\" setup>\nimport { ref } from \"vue\";\nimport FSTileUserOrganisationsList from '@dative-gpi/foundation-core-components/components/lists/userOrganisations/FSTileUserOrganisationsList.vue';\n\nconst modelValue = ref([]);\n\nconst userOrganisationFilters = {};\n</script>\n\n<template>\n  <FSTileUserOrganisationsList\n    v-model=\"modelValue\"\n    selectable\n    :userOrganisationFilters=\"userOrganisationFilters\"\n  />\n</template>",
           "template": [
-            "<script lang=\"ts\" setup>\nimport FSTileUserOrganisationsList from '@dative-gpi/foundation-core-components/components/lists/userOrganisations/FSTileUserOrganisationsList.vue';\n\nconst modelValue = ",
+            "<script lang=\"ts\" setup>\nimport { ref } from \"vue\";\nimport FSTileUserOrganisationsList from '@dative-gpi/foundation-core-components/components/lists/userOrganisations/FSTileUserOrganisationsList.vue';\n\nconst modelValue = ref(",
             {
               "kind": "value",
               "in": "script",
               "arg": "modelValue",
               "text": "[]"
             },
-            ";\n\nconst userOrganisationFilters = ",
+            ");\n\nconst userOrganisationFilters = ",
             {
               "kind": "value",
               "in": "script",
               "arg": "userOrganisationFilters",
               "text": "{}"
             },
-            ";\n</script>\n\n<template>\n  <FSTileUserOrganisationsList\n    :modelValue=\"modelValue\" :userOrganisationFilters=\"userOrganisationFilters\"",
+            ";\n</script>\n\n<template>\n  <FSTileUserOrganisationsList\n    v-model=\"modelValue\"",
+            {
+              "kind": "attr",
+              "arg": "selectable",
+              "text": "\n    selectable",
+              "space": "\n    "
+            },
+            "\n    :userOrganisationFilters=\"userOrganisationFilters\"",
             {
               "kind": "props",
               "except": [
+                "selectable",
                 "modelValue",
-                "model-value",
                 "userOrganisationFilters"
               ],
-              "separator": " ",
+              "separator": "\n    ",
               "spread": true,
               "text": "",
-              "space": " "
+              "space": "\n    "
             },
             "\n  />\n</template>"
-          ]
+          ],
+          "warning": "Incomplete snippet: `onUpdate:modelValue: fn()` could not be resolved statically."
         }
       }
     }

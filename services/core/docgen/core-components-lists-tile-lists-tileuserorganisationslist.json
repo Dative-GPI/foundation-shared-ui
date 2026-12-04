@@ -312,7 +312,19 @@
             "declarations": []
           }
         ],
-        "events": [],
+        "events": [
+          {
+            "name": "update:modelValue",
+            "description": "",
+            "tags": [],
+            "type": "any[]",
+            "signature": "(event: \"update:modelValue\", ...args: any[]): void",
+            "schema": [
+              "any"
+            ],
+            "declarations": []
+          }
+        ],
         "slots": [],
         "exposed": [
           {
@@ -407,6 +419,23 @@
             "category": "props"
           }
         },
+        "update:modelValue": {
+          "name": "update:modelValue",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "any[]"
+          },
+          "table": {
+            "type": {
+              "summary": "any[]"
+            },
+            "category": "events"
+          },
+          "control": {
+            "disable": true
+          }
+        },
         "userOrganisations": {
           "name": "userOrganisations",
           "description": "",
@@ -459,7 +488,7 @@
           }
         }
       },
-      "apiDescription": "## Props\n\n```\nexport type FSTileUserOrganisationsListProps = {\n  /** @default {} */\n  userOrganisationFilters?: UserOrganisationFilters;\n  /** @default false */\n  selectable?: boolean;\n  modelValue?: string[];\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSTileUserOrganisationsListExposed = {\n  userOrganisations: UserOrganisationInfos[];\n  fetching: boolean;\n  ListDirections: typeof ListDirections;\n}\n```",
+      "apiDescription": "## Models\n\nTwo-way bindings. Bind each one with the `v-model` syntax shown next to it — do not pass the prop and listen to its `update:` event separately.\n\n```\nexport type FSTileUserOrganisationsListModels = {\n  modelValue?: string[]; // v-model=\"...\"\n}\n```\n\n## Props\n\n```\nexport type FSTileUserOrganisationsListProps = {\n  /** @default {} */\n  userOrganisationFilters?: UserOrganisationFilters;\n  /** @default false */\n  selectable?: boolean;\n}\n```\n\n## Events\n\n```\nexport type FSTileUserOrganisationsListEvents = {\n  \"update:modelValue\": any[];\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSTileUserOrganisationsListExposed = {\n  userOrganisations: UserOrganisationInfos[];\n  fetching: boolean;\n  ListDirections: typeof ListDirections;\n}\n```",
       "renderer": "vue3"
     }
   }

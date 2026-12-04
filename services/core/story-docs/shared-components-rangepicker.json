@@ -14,6 +14,11 @@
           "id": "shared-components-rangepicker--with-refresh",
           "name": "With Refresh",
           "warning": "No static snippet: the `setup` function could not be read statically."
+        },
+        "shared-components-rangepicker--stops-playing-when-unmounted": {
+          "id": "shared-components-rangepicker--stops-playing-when-unmounted",
+          "name": "Stops Playing When Unmounted",
+          "warning": "No static snippet: `setup` references `args`, which the snippet cannot declare."
         }
       }
     }

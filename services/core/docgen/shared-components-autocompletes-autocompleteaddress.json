@@ -8,7 +8,7 @@
       "vueComponentMeta": {
         "exportName": "default",
         "displayName": "FSAutoCompleteAddress",
-        "name": "FSAutocompleteAddress",
+        "name": "FSAutoCompleteAddress",
         "type": 1,
         "props": [
           {

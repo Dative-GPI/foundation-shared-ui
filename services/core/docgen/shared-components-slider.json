@@ -366,7 +366,19 @@
             "declarations": []
           }
         ],
-        "events": [],
+        "events": [
+          {
+            "name": "update:modelValue",
+            "description": "",
+            "tags": [],
+            "type": "any[]",
+            "signature": "(event: \"update:modelValue\", ...args: any[]): void",
+            "schema": [
+              "any"
+            ],
+            "declarations": []
+          }
+        ],
         "slots": [],
         "exposed": [
           {
@@ -523,6 +535,23 @@
             "category": "props"
           }
         },
+        "update:modelValue": {
+          "name": "update:modelValue",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "any[]"
+          },
+          "table": {
+            "type": {
+              "summary": "any[]"
+            },
+            "category": "events"
+          },
+          "control": {
+            "disable": true
+          }
+        },
         "colors": {
           "name": "colors",
           "description": "",
@@ -541,7 +570,7 @@
           }
         }
       },
-      "apiDescription": "## Props\n\n```\nexport type FSSliderProps = {\n  /** @default null */\n  label?: string | null;\n  /** @default false */\n  required?: boolean;\n  /** @default null */\n  description?: string | null;\n  /** @default false */\n  disabled?: boolean;\n  /** @default ColorEnum.Dark */\n  color?: string;\n  /** @default null */\n  modelValue?: string | number | null;\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSSliderExposed = {\n  colors: ColorVariations;\n}\n```",
+      "apiDescription": "## Models\n\nTwo-way bindings. Bind each one with the `v-model` syntax shown next to it — do not pass the prop and listen to its `update:` event separately.\n\n```\nexport type FSSliderModels = {\n  /** @default null */\n  modelValue?: string | number | null; // v-model=\"...\"\n}\n```\n\n## Props\n\n```\nexport type FSSliderProps = {\n  /** @default null */\n  label?: string | null;\n  /** @default false */\n  required?: boolean;\n  /** @default null */\n  description?: string | null;\n  /** @default false */\n  disabled?: boolean;\n  /** @default ColorEnum.Dark */\n  color?: string;\n}\n```\n\n## Events\n\n```\nexport type FSSliderEvents = {\n  \"update:modelValue\": any[];\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSSliderExposed = {\n  colors: ColorVariations;\n}\n```",
       "renderer": "vue3"
     }
   }

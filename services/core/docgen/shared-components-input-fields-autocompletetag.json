@@ -8,6 +8,7 @@
       "vueComponentMeta": {
         "exportName": "default",
         "displayName": "FSAutocompleteTag",
+        "name": "FSAutocompleteTag",
         "type": 1,
         "props": [
           {

@@ -300,7 +300,19 @@
             "declarations": []
           }
         ],
-        "events": [],
+        "events": [
+          {
+            "name": "update:modelValue",
+            "description": "",
+            "tags": [],
+            "type": "any[]",
+            "signature": "(event: \"update:modelValue\", ...args: any[]): void",
+            "schema": [
+              "any"
+            ],
+            "declarations": []
+          }
+        ],
         "slots": [],
         "exposed": [
           {
@@ -388,6 +400,23 @@
             "category": "props"
           }
         },
+        "update:modelValue": {
+          "name": "update:modelValue",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "any[]"
+          },
+          "table": {
+            "type": {
+              "summary": "any[]"
+            },
+            "category": "events"
+          },
+          "control": {
+            "disable": true
+          }
+        },
         "getting": {
           "name": "getting",
           "description": "",
@@ -423,7 +452,7 @@
           }
         }
       },
-      "apiDescription": "## Props\n\n```\nexport type FSDashboardOrganisationTileProps = {\n  /** @default false */\n  modelValue?: boolean;\n  /** @default true */\n  selectable?: boolean;\n  dashboardOrganisationId: string;\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSDashboardOrganisationTileExposed = {\n  getting: boolean;\n  entity: DashboardOrganisationDetails | null;\n}\n```",
+      "apiDescription": "## Models\n\nTwo-way bindings. Bind each one with the `v-model` syntax shown next to it — do not pass the prop and listen to its `update:` event separately.\n\n```\nexport type FSDashboardOrganisationTileModels = {\n  /** @default false */\n  modelValue?: boolean; // v-model=\"...\"\n}\n```\n\n## Props\n\n```\nexport type FSDashboardOrganisationTileProps = {\n  /** @default true */\n  selectable?: boolean;\n  dashboardOrganisationId: string;\n}\n```\n\n## Events\n\n```\nexport type FSDashboardOrganisationTileEvents = {\n  \"update:modelValue\": any[];\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSDashboardOrganisationTileExposed = {\n  getting: boolean;\n  entity: DashboardOrganisationDetails | null;\n}\n```",
       "renderer": "vue3"
     }
   }

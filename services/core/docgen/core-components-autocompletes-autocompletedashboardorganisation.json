@@ -8,7 +8,7 @@
       "vueComponentMeta": {
         "exportName": "default",
         "displayName": "FSAutocompleteDashboardOrganisation",
-        "name": "FSAutocompleteDashboard",
+        "name": "FSAutocompleteDashboardOrganisation",
         "type": 1,
         "props": [
           {

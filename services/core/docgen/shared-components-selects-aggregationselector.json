@@ -8,6 +8,7 @@
       "vueComponentMeta": {
         "exportName": "default",
         "displayName": "FSAggregationSelector",
+        "name": "FSAggregationSelector",
         "type": 1,
         "props": [
           {

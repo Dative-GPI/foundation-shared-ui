@@ -8,7 +8,7 @@
       "vueComponentMeta": {
         "exportName": "default",
         "displayName": "FSSimpleCalendarHeader",
-        "name": "FSCalendarHeader",
+        "name": "FSSimpleCalendarHeader",
         "type": 1,
         "props": [
           {
@@ -272,7 +272,41 @@
             "declarations": []
           }
         ],
-        "events": [],
+        "events": [
+          {
+            "name": "update:year",
+            "description": "",
+            "tags": [],
+            "type": "any[]",
+            "signature": "(event: \"update:year\", ...args: any[]): void",
+            "schema": [
+              "any"
+            ],
+            "declarations": []
+          },
+          {
+            "name": "update:month",
+            "description": "",
+            "tags": [],
+            "type": "any[]",
+            "signature": "(event: \"update:month\", ...args: any[]): void",
+            "schema": [
+              "any"
+            ],
+            "declarations": []
+          },
+          {
+            "name": "update",
+            "description": "",
+            "tags": [],
+            "type": "any[]",
+            "signature": "(event: \"update\", ...args: any[]): void",
+            "schema": [
+              "any"
+            ],
+            "declarations": []
+          }
+        ],
         "slots": [],
         "exposed": [
           {
@@ -318,6 +352,57 @@
             "category": "props"
           }
         },
+        "update:year": {
+          "name": "update:year",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "any[]"
+          },
+          "table": {
+            "type": {
+              "summary": "any[]"
+            },
+            "category": "events"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "update:month": {
+          "name": "update:month",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "any[]"
+          },
+          "table": {
+            "type": {
+              "summary": "any[]"
+            },
+            "category": "events"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "update": {
+          "name": "update",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "any[]"
+          },
+          "table": {
+            "type": {
+              "summary": "any[]"
+            },
+            "category": "events"
+          },
+          "control": {
+            "disable": true
+          }
+        },
         "onToday": {
           "name": "onToday",
           "description": "",
@@ -336,7 +421,7 @@
           }
         }
       },
-      "apiDescription": "## Props\n\n```\nexport type FSSimpleCalendarHeaderProps = {\n  month: number;\n  year: number;\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSSimpleCalendarHeaderExposed = {\n  onToday: () => void;\n}\n```",
+      "apiDescription": "## Models\n\nTwo-way bindings. Bind each one with the `v-model` syntax shown next to it — do not pass the prop and listen to its `update:` event separately.\n\n```\nexport type FSSimpleCalendarHeaderModels = {\n  month: number; // v-model:month=\"...\"\n  year: number; // v-model:year=\"...\"\n}\n```\n\n## Events\n\n```\nexport type FSSimpleCalendarHeaderEvents = {\n  \"update:year\": any[];\n  \"update:month\": any[];\n  update: any[];\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSSimpleCalendarHeaderExposed = {\n  onToday: () => void;\n}\n```",
       "renderer": "vue3"
     }
   }

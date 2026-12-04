@@ -8,7 +8,7 @@
       "vueComponentMeta": {
         "exportName": "default",
         "displayName": "FSOptionsMenu",
-        "name": "FSInformationsMenu",
+        "name": "FSOptionsMenu",
         "type": 1,
         "props": [
           {

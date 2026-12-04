@@ -9,6 +9,48 @@
           "id": "core-components-tiles-group--variations",
           "name": "Variations",
           "warning": "No static snippet: the `render` function could not be resolved statically."
+        },
+        "core-components-tiles-group--selection-emits-once": {
+          "id": "core-components-tiles-group--selection-emits-once",
+          "name": "Selection Emits Once",
+          "snippet": "<script lang=\"ts\" setup>\nimport { ref } from \"vue\";\nimport FSGroupTile from '@dative-gpi/foundation-core-components/components/tiles/FSGroupTile.vue';\n\nconst modelValue = ref(false);\n</script>\n\n<template>\n  <FSGroupTile groupId=\"1\" v-model=\"modelValue\" selectable />\n</template>",
+          "template": [
+            "<script lang=\"ts\" setup>\nimport { ref } from \"vue\";\nimport FSGroupTile from '@dative-gpi/foundation-core-components/components/tiles/FSGroupTile.vue';\n\nconst modelValue = ref(",
+            {
+              "kind": "value",
+              "in": "script",
+              "arg": "modelValue",
+              "text": "false"
+            },
+            ");\n</script>\n\n<template>\n  <FSGroupTile",
+            {
+              "kind": "attr",
+              "arg": "groupId",
+              "text": " groupId=\"1\"",
+              "space": " "
+            },
+            " v-model=\"modelValue\"",
+            {
+              "kind": "attr",
+              "arg": "selectable",
+              "text": " selectable",
+              "space": " "
+            },
+            {
+              "kind": "props",
+              "except": [
+                "groupId",
+                "selectable",
+                "modelValue"
+              ],
+              "separator": " ",
+              "spread": true,
+              "text": "",
+              "space": " "
+            },
+            " />\n</template>"
+          ],
+          "warning": "Incomplete snippet: `onUpdate:modelValue: fn()` could not be resolved statically."
         }
       }
     }

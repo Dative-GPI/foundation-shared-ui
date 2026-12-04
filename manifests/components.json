@@ -1101,6 +1101,16 @@
         "$ref": "../services/core/story-docs/shared-components-image.json#/components/shared-components-image"
       }
     },
+    "shared-components-imageui": {
+      "id": "shared-components-imageui",
+      "name": "FSImageUI",
+      "docgen": {
+        "$ref": "../services/core/docgen/shared-components-imageui.json#/components/shared-components-imageui"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/shared-components-imageui.json#/components/shared-components-imageui"
+      }
+    },
     "shared-components-menu-informationsmenu": {
       "id": "shared-components-menu-informationsmenu",
       "name": "FSInformationsMenu",

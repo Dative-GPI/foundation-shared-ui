@@ -1,0 +1,52 @@
+{
+  "components": {
+    "shared-components-imageui": {
+      "id": "shared-components-imageui",
+      "name": "FSImageUI",
+      "path": "./src/stories/shared/ImageUI.stories.ts",
+      "stories": {
+        "shared-components-imageui--load-error-emits-once": {
+          "id": "shared-components-imageui--load-error-emits-once",
+          "name": "Load Error Emits Once",
+          "snippet": "<script lang=\"ts\" setup>\nimport FSImageUI from '@dative-gpi/foundation-shared-components/components/FSImageUI.vue';\n</script>\n\n<template>\n  <FSImageUI :height=\"80\" source=\"/not-an-image.png\" :width=\"120\" />\n</template>",
+          "template": [
+            "<script lang=\"ts\" setup>\nimport FSImageUI from '@dative-gpi/foundation-shared-components/components/FSImageUI.vue';\n</script>\n\n<template>\n  <FSImageUI",
+            {
+              "kind": "attr",
+              "arg": "height",
+              "text": " :height=\"80\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "source",
+              "text": " source=\"/not-an-image.png\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "width",
+              "text": " :width=\"120\"",
+              "space": " "
+            },
+            {
+              "kind": "props",
+              "except": [
+                "source",
+                "width",
+                "height"
+              ],
+              "separator": " ",
+              "spread": true,
+              "text": "",
+              "space": " "
+            },
+            " />\n</template>"
+          ],
+          "warning": "Incomplete snippet: `onError: fn()` could not be resolved statically."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

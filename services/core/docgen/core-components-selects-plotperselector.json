@@ -8,6 +8,7 @@
       "vueComponentMeta": {
         "exportName": "default",
         "displayName": "FSPlotPerSelector",
+        "name": "FSPlotPerSelector",
         "type": 1,
         "props": [
           {
