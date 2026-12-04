@@ -1,0 +1,31 @@
+#!/usr/bin/env bash
+# Exécute les tests de stories (Vitest en mode navigateur, Chromium piloté par Playwright)
+# dans l'image Docker officielle de Playwright : même Chromium, mêmes polices et mêmes
+# bibliothèques qu'en CI, rien à installer sur l'hôte.
+#
+#   dev/storybook/scripts/test-stories.sh                      # toutes les stories
+#   dev/storybook/scripts/test-stories.sh src/stories/shared/FSButton.stories.ts
+#
+# Les arguments sont passés à `vitest run --project storybook`. Le dépôt et ses
+# node_modules (installés sur l'hôte par `npm ci`) sont montés dans le conteneur.
+# Hors Docker (CI déjà dans l'image) : FSUI_NO_DOCKER=1.
+set -euo pipefail
+
+STORYBOOK_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+REPO_ROOT="$(cd "$STORYBOOK_DIR/../.." && pwd)"
+
+if [[ "${FSUI_NO_DOCKER:-}" == "1" ]]; then
+  cd "$STORYBOOK_DIR"
+  exec npx vitest run --project storybook "$@"
+fi
+
+# La version de l'image suit celle du paquet playwright installé : un écart casse le lancement de Chromium.
+PLAYWRIGHT_VERSION="$(cd "$STORYBOOK_DIR" && node -p "require('playwright/package.json').version")"
+IMAGE="mcr.microsoft.com/playwright:v${PLAYWRIGHT_VERSION}-noble"
+
+exec docker run --rm --init --ipc=host \
+  --user "$(id -u):$(id -g)" \
+  -e HOME=/tmp -e CI=1 -e STORYBOOK_DISABLE_TELEMETRY=1 \
+  -v "$REPO_ROOT:$REPO_ROOT" -w "$STORYBOOK_DIR" \
+  "$IMAGE" \
+  npx vitest run --project storybook "$@"
