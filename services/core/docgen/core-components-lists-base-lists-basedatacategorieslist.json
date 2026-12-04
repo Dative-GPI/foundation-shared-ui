@@ -329,6 +329,28 @@
         "slots": [],
         "exposed": [
           {
+            "name": "innerAttrs",
+            "type": "(attrs: Record<string, unknown>) => Record<string, unknown>",
+            "description": "",
+            "tags": [],
+            "schema": {
+              "kind": "event",
+              "type": "(attrs: Record<string, unknown>): Record<string, unknown>"
+            },
+            "declarations": []
+          },
+          {
+            "name": "rootAttrs",
+            "type": "(attrs: Record<string, unknown>) => Record<string, unknown>",
+            "description": "",
+            "tags": [],
+            "schema": {
+              "kind": "event",
+              "type": "(attrs: Record<string, unknown>): Record<string, unknown>"
+            },
+            "declarations": []
+          },
+          {
             "name": "props",
             "type": "LooseRequired<Readonly<ExtractPropTypes<{ tableCode: { type: PropType<string | null>; required: false; default: null; }; dataCategoryFilters: { type: PropType<DataCategoryFilters>; required: false; default: null; }; modelValue: { type: PropType<string[]>; default: () => never[]; required: false; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>",
             "description": "",
@@ -512,6 +534,40 @@
             "disable": true
           }
         },
+        "innerAttrs": {
+          "name": "innerAttrs",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "(attrs: Record<string, unknown>) => Record<string, unknown>"
+          },
+          "table": {
+            "type": {
+              "summary": "(attrs: Record<string, unknown>) => Record<string, unknown>"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "rootAttrs": {
+          "name": "rootAttrs",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "(attrs: Record<string, unknown>) => Record<string, unknown>"
+          },
+          "table": {
+            "type": {
+              "summary": "(attrs: Record<string, unknown>) => Record<string, unknown>"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
         "props": {
           "name": "props",
           "description": "",
@@ -649,7 +705,7 @@
           }
         }
       },
-      "apiDescription": "## Models\n\nTwo-way bindings. Bind each one with the `v-model` syntax shown next to it — do not pass the prop and listen to its `update:` event separately.\n\n```\nexport type FSBaseDataCategoriesListModels = {\n  /** @default [] */\n  modelValue?: string[]; // v-model=\"...\"\n}\n```\n\n## Props\n\n```\nexport type FSBaseDataCategoriesListProps = {\n  /** @default null */\n  tableCode?: string | null;\n  /** @default null */\n  dataCategoryFilters?: DataCategoryFilters;\n}\n```\n\n## Events\n\n```\nexport type FSBaseDataCategoriesListEvents = {\n  \"update:modelValue\": any[];\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSBaseDataCategoriesListExposed = {\n  props: LooseRequired<Readonly<ExtractPropTypes<{ tableCode: { type: PropType<string | null>; required: false; default: null; }; dataCategoryFilters: { type: PropType<DataCategoryFilters>; required: false; default: null; }; modelValue: { type: PropType<string[]>; default: () => never[]; required: false; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>;\n  fetchingDataCategories: boolean;\n  dataCategories: DataCategoryInfos[];\n  CardVariants: typeof CardVariants;\n  ColorEnum: typeof ColorEnum;\n  search: string | null | undefined;\n  correlated: boolean;\n  isSelected: (id: string) => boolean;\n}\n```",
+      "apiDescription": "## Models\n\nTwo-way bindings. Bind each one with the `v-model` syntax shown next to it — do not pass the prop and listen to its `update:` event separately.\n\n```\nexport type FSBaseDataCategoriesListModels = {\n  /** @default [] */\n  modelValue?: string[]; // v-model=\"...\"\n}\n```\n\n## Props\n\n```\nexport type FSBaseDataCategoriesListProps = {\n  /** @default null */\n  tableCode?: string | null;\n  /** @default null */\n  dataCategoryFilters?: DataCategoryFilters;\n}\n```\n\n## Events\n\n```\nexport type FSBaseDataCategoriesListEvents = {\n  \"update:modelValue\": any[];\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSBaseDataCategoriesListExposed = {\n  innerAttrs: (attrs: Record<string, unknown>) => Record<string, unknown>;\n  rootAttrs: (attrs: Record<string, unknown>) => Record<string, unknown>;\n  props: LooseRequired<Readonly<ExtractPropTypes<{ tableCode: { type: PropType<string | null>; required: false; default: null; }; dataCategoryFilters: { type: PropType<DataCategoryFilters>; required: false; default: null; }; modelValue: { type: PropType<string[]>; default: () => never[]; required: false; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>;\n  fetchingDataCategories: boolean;\n  dataCategories: DataCategoryInfos[];\n  CardVariants: typeof CardVariants;\n  ColorEnum: typeof ColorEnum;\n  search: string | null | undefined;\n  correlated: boolean;\n  isSelected: (id: string) => boolean;\n}\n```",
       "renderer": "vue3"
     }
   }

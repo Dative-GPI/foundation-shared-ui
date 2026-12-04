@@ -608,6 +608,28 @@
         ],
         "exposed": [
           {
+            "name": "innerAttrs",
+            "type": "(attrs: Record<string, unknown>) => Record<string, unknown>",
+            "description": "",
+            "tags": [],
+            "schema": {
+              "kind": "event",
+              "type": "(attrs: Record<string, unknown>): Record<string, unknown>"
+            },
+            "declarations": []
+          },
+          {
+            "name": "rootAttrs",
+            "type": "(attrs: Record<string, unknown>) => Record<string, unknown>",
+            "description": "",
+            "tags": [],
+            "schema": {
+              "kind": "event",
+              "type": "(attrs: Record<string, unknown>): Record<string, unknown>"
+            },
+            "declarations": []
+          },
+          {
             "name": "props",
             "type": "LooseRequired<Readonly<ExtractPropTypes<{ label: { type: PropType<string | null>; required: false; default: null; }; placeholder: { type: PropType<string | null>; required: false; default: null; }; description: { type: PropType<string | null>; required: false; default: null; }; items: { type: PropType<any[]>; required: true; }; itemValue: { type: StringConstructor; required: false; default: string; }; itemTitle: { type: StringConstructor; required: false; default: string; }; modelValue: { type: PropType<any>; required: false; default: null; }; multiple: { type: BooleanConstructor; required: false; default: boolean; }; hideHeader: { type: BooleanConstructor; required: false; default: boolean; }; required: { type: BooleanConstructor; required: false; default: boolean; }; rules: { type: PropType<any[]>; required: false; default: () => never[]; }; messages: { type: PropType<string[]>; required: false; default: null; }; clearable: { type: BooleanConstructor; required: false; default: boolean; }; disabled: { type: BooleanConstructor; required: false; default: boolean; }; readonly: { type: BooleanConstructor; required: false; default: boolean; }; loading: { type: BooleanConstructor; required: false; default: boolean; }; toggleSet: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>",
             "description": "",
@@ -1201,6 +1223,40 @@
             "category": "slots"
           }
         },
+        "innerAttrs": {
+          "name": "innerAttrs",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "(attrs: Record<string, unknown>) => Record<string, unknown>"
+          },
+          "table": {
+            "type": {
+              "summary": "(attrs: Record<string, unknown>) => Record<string, unknown>"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "rootAttrs": {
+          "name": "rootAttrs",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "(attrs: Record<string, unknown>) => Record<string, unknown>"
+          },
+          "table": {
+            "type": {
+              "summary": "(attrs: Record<string, unknown>) => Record<string, unknown>"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
         "props": {
           "name": "props",
           "description": "",
@@ -1491,7 +1547,7 @@
           }
         }
       },
-      "apiDescription": "## Models\n\nTwo-way bindings. Bind each one with the `v-model` syntax shown next to it — do not pass the prop and listen to its `update:` event separately.\n\n```\nexport type FSSelectFieldModels = {\n  /** @default null */\n  modelValue?: any; // v-model=\"...\"\n}\n```\n\n## Props\n\n```\nexport type FSSelectFieldProps = {\n  /** @default null */\n  label?: string | null;\n  /** @default false */\n  required?: boolean;\n  /** @default null */\n  description?: string | null;\n  /** @default false */\n  hideHeader?: boolean;\n  /** @default null */\n  messages?: string[];\n  /** @default false */\n  disabled?: boolean;\n  /** @default [] */\n  rules?: any[];\n  /** @default true */\n  clearable?: boolean;\n  /** @default null */\n  placeholder?: string | null;\n  /** @default false */\n  multiple?: boolean;\n  /** @default \"id\" */\n  itemValue?: string;\n  /** @default \"label\" */\n  itemTitle?: string;\n  /** @default false */\n  readonly?: boolean;\n  /** @default false */\n  loading?: boolean;\n  /** @default false */\n  toggleSet?: boolean;\n  items: any[];\n}\n```\n\n## Events\n\n```\nexport type FSSelectFieldEvents = {\n  \"update:modelValue\": any[];\n}\n```\n\n## Slots\n\nEach slot is typed with the props it passes to its content.\n\n```\nexport type FSSelectFieldSlots = {\n  \"item-prepend\": { item: unknown };\n  \"item-append\": { item: unknown };\n  clear: {};\n  \"append-inner\": {};\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSSelectFieldExposed = {\n  props: LooseRequired<Readonly<ExtractPropTypes<{ label: { type: PropType<string | null>; required: false; default: null; }; placeholder: { type: PropType<string | null>; required: false; default: null; }; description: { type: PropType<string | null>; required: false; default: null; }; items: { type: PropType<any[]>; required: true; }; itemValue: { type: StringConstructor; required: false; default: string; }; itemTitle: { type: StringConstructor; required: false; default: string; }; modelValue: { type: PropType<any>; required: false; default: null; }; multiple: { type: BooleanConstructor; required: false; default: boolean; }; hideHeader: { type: BooleanConstructor; required: false; default: boolean; }; required: { type: BooleanConstructor; required: false; default: boolean; }; rules: { type: PropType<any[]>; required: false; default: () => never[]; }; messages: { type: PropType<string[]>; required: false; default: null; }; clearable: { type: BooleanConstructor; required: false; default: boolean; }; disabled: { type: BooleanConstructor; required: false; default: boolean; }; readonly: { type: BooleanConstructor; required: false; default: boolean; }; loading: { type: BooleanConstructor; required: false; default: boolean; }; toggleSet: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>;\n  toggleSetSlots: { [key: string]: Slot<any>; };\n  selectedItems: any[];\n  isExtraSmall: boolean;\n  selectedItem: any;\n  mobileValue: string | null;\n  selectSlots: { [key: string]: Slot<any>; };\n  validateOn: \"submit\" | \"input\";\n  ColorEnum: typeof ColorEnum;\n  listStyle: { style: StyleValue; };\n  maxHeight: string;\n  dialog: boolean;\n  openMobileOverlay: () => void;\n  onCheckboxChange: (value: string) => void;\n  onSingleChange: (value: string) => void;\n  onRadioChange: (value: string | null) => void;\n  onClear: () => void;\n}\n```",
+      "apiDescription": "## Models\n\nTwo-way bindings. Bind each one with the `v-model` syntax shown next to it — do not pass the prop and listen to its `update:` event separately.\n\n```\nexport type FSSelectFieldModels = {\n  /** @default null */\n  modelValue?: any; // v-model=\"...\"\n}\n```\n\n## Props\n\n```\nexport type FSSelectFieldProps = {\n  /** @default null */\n  label?: string | null;\n  /** @default false */\n  required?: boolean;\n  /** @default null */\n  description?: string | null;\n  /** @default false */\n  hideHeader?: boolean;\n  /** @default null */\n  messages?: string[];\n  /** @default false */\n  disabled?: boolean;\n  /** @default [] */\n  rules?: any[];\n  /** @default true */\n  clearable?: boolean;\n  /** @default null */\n  placeholder?: string | null;\n  /** @default false */\n  multiple?: boolean;\n  /** @default \"id\" */\n  itemValue?: string;\n  /** @default \"label\" */\n  itemTitle?: string;\n  /** @default false */\n  readonly?: boolean;\n  /** @default false */\n  loading?: boolean;\n  /** @default false */\n  toggleSet?: boolean;\n  items: any[];\n}\n```\n\n## Events\n\n```\nexport type FSSelectFieldEvents = {\n  \"update:modelValue\": any[];\n}\n```\n\n## Slots\n\nEach slot is typed with the props it passes to its content.\n\n```\nexport type FSSelectFieldSlots = {\n  \"item-prepend\": { item: unknown };\n  \"item-append\": { item: unknown };\n  clear: {};\n  \"append-inner\": {};\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSSelectFieldExposed = {\n  innerAttrs: (attrs: Record<string, unknown>) => Record<string, unknown>;\n  rootAttrs: (attrs: Record<string, unknown>) => Record<string, unknown>;\n  props: LooseRequired<Readonly<ExtractPropTypes<{ label: { type: PropType<string | null>; required: false; default: null; }; placeholder: { type: PropType<string | null>; required: false; default: null; }; description: { type: PropType<string | null>; required: false; default: null; }; items: { type: PropType<any[]>; required: true; }; itemValue: { type: StringConstructor; required: false; default: string; }; itemTitle: { type: StringConstructor; required: false; default: string; }; modelValue: { type: PropType<any>; required: false; default: null; }; multiple: { type: BooleanConstructor; required: false; default: boolean; }; hideHeader: { type: BooleanConstructor; required: false; default: boolean; }; required: { type: BooleanConstructor; required: false; default: boolean; }; rules: { type: PropType<any[]>; required: false; default: () => never[]; }; messages: { type: PropType<string[]>; required: false; default: null; }; clearable: { type: BooleanConstructor; required: false; default: boolean; }; disabled: { type: BooleanConstructor; required: false; default: boolean; }; readonly: { type: BooleanConstructor; required: false; default: boolean; }; loading: { type: BooleanConstructor; required: false; default: boolean; }; toggleSet: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>;\n  toggleSetSlots: { [key: string]: Slot<any>; };\n  selectedItems: any[];\n  isExtraSmall: boolean;\n  selectedItem: any;\n  mobileValue: string | null;\n  selectSlots: { [key: string]: Slot<any>; };\n  validateOn: \"submit\" | \"input\";\n  ColorEnum: typeof ColorEnum;\n  listStyle: { style: StyleValue; };\n  maxHeight: string;\n  dialog: boolean;\n  openMobileOverlay: () => void;\n  onCheckboxChange: (value: string) => void;\n  onSingleChange: (value: string) => void;\n  onRadioChange: (value: string | null) => void;\n  onClear: () => void;\n}\n```",
       "renderer": "vue3"
     }
   }

@@ -382,6 +382,28 @@
         "slots": [],
         "exposed": [
           {
+            "name": "innerAttrs",
+            "type": "(attrs: Record<string, unknown>) => Record<string, unknown>",
+            "description": "",
+            "tags": [],
+            "schema": {
+              "kind": "event",
+              "type": "(attrs: Record<string, unknown>): Record<string, unknown>"
+            },
+            "declarations": []
+          },
+          {
+            "name": "rootAttrs",
+            "type": "(attrs: Record<string, unknown>) => Record<string, unknown>",
+            "description": "",
+            "tags": [],
+            "schema": {
+              "kind": "event",
+              "type": "(attrs: Record<string, unknown>): Record<string, unknown>"
+            },
+            "declarations": []
+          },
+          {
             "name": "props",
             "type": "LooseRequired<Readonly<ExtractPropTypes<{ label: { type: PropType<string | null>; required: false; default: null; }; description: { type: PropType<string | null>; required: false; default: null; }; modelValue: { type: PropType<string | number | null>; required: false; default: null; }; color: { type: PropType<string>; required: false; default: ColorEnum; }; required: { type: BooleanConstructor; required: false; default: boolean; }; disabled: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>",
             "description": "",
@@ -560,6 +582,40 @@
             "disable": true
           }
         },
+        "innerAttrs": {
+          "name": "innerAttrs",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "(attrs: Record<string, unknown>) => Record<string, unknown>"
+          },
+          "table": {
+            "type": {
+              "summary": "(attrs: Record<string, unknown>) => Record<string, unknown>"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "rootAttrs": {
+          "name": "rootAttrs",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "(attrs: Record<string, unknown>) => Record<string, unknown>"
+          },
+          "table": {
+            "type": {
+              "summary": "(attrs: Record<string, unknown>) => Record<string, unknown>"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
         "props": {
           "name": "props",
           "description": "",
@@ -595,7 +651,7 @@
           }
         }
       },
-      "apiDescription": "## Models\n\nTwo-way bindings. Bind each one with the `v-model` syntax shown next to it — do not pass the prop and listen to its `update:` event separately.\n\n```\nexport type FSSliderModels = {\n  /** @default null */\n  modelValue?: string | number | null; // v-model=\"...\"\n}\n```\n\n## Props\n\n```\nexport type FSSliderProps = {\n  /** @default null */\n  label?: string | null;\n  /** @default false */\n  required?: boolean;\n  /** @default null */\n  description?: string | null;\n  /** @default false */\n  disabled?: boolean;\n  /** @default ColorEnum.Dark */\n  color?: string;\n}\n```\n\n## Events\n\n```\nexport type FSSliderEvents = {\n  \"update:modelValue\": any[];\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSSliderExposed = {\n  props: LooseRequired<Readonly<ExtractPropTypes<{ label: { type: PropType<string | null>; required: false; default: null; }; description: { type: PropType<string | null>; required: false; default: null; }; modelValue: { type: PropType<string | number | null>; required: false; default: null; }; color: { type: PropType<string>; required: false; default: ColorEnum; }; required: { type: BooleanConstructor; required: false; default: boolean; }; disabled: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>;\n  colors: ColorVariations;\n}\n```",
+      "apiDescription": "## Models\n\nTwo-way bindings. Bind each one with the `v-model` syntax shown next to it — do not pass the prop and listen to its `update:` event separately.\n\n```\nexport type FSSliderModels = {\n  /** @default null */\n  modelValue?: string | number | null; // v-model=\"...\"\n}\n```\n\n## Props\n\n```\nexport type FSSliderProps = {\n  /** @default null */\n  label?: string | null;\n  /** @default false */\n  required?: boolean;\n  /** @default null */\n  description?: string | null;\n  /** @default false */\n  disabled?: boolean;\n  /** @default ColorEnum.Dark */\n  color?: string;\n}\n```\n\n## Events\n\n```\nexport type FSSliderEvents = {\n  \"update:modelValue\": any[];\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSSliderExposed = {\n  innerAttrs: (attrs: Record<string, unknown>) => Record<string, unknown>;\n  rootAttrs: (attrs: Record<string, unknown>) => Record<string, unknown>;\n  props: LooseRequired<Readonly<ExtractPropTypes<{ label: { type: PropType<string | null>; required: false; default: null; }; description: { type: PropType<string | null>; required: false; default: null; }; modelValue: { type: PropType<string | number | null>; required: false; default: null; }; color: { type: PropType<string>; required: false; default: ColorEnum; }; required: { type: BooleanConstructor; required: false; default: boolean; }; disabled: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>;\n  colors: ColorVariations;\n}\n```",
       "renderer": "vue3"
     }
   }

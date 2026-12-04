@@ -536,6 +536,28 @@
         ],
         "exposed": [
           {
+            "name": "innerAttrs",
+            "type": "(attrs: Record<string, unknown>) => Record<string, unknown>",
+            "description": "",
+            "tags": [],
+            "schema": {
+              "kind": "event",
+              "type": "(attrs: Record<string, unknown>): Record<string, unknown>"
+            },
+            "declarations": []
+          },
+          {
+            "name": "rootAttrs",
+            "type": "(attrs: Record<string, unknown>) => Record<string, unknown>",
+            "description": "",
+            "tags": [],
+            "schema": {
+              "kind": "event",
+              "type": "(attrs: Record<string, unknown>): Record<string, unknown>"
+            },
+            "declarations": []
+          },
+          {
             "name": "props",
             "type": "LooseRequired<Readonly<ExtractPropTypes<{ label: { type: PropType<string | null>; required: false; default: null; }; description: { type: PropType<string | null>; required: false; default: null; }; preSelection: { type: PropType<string[]>; required: false; default: null; }; buttonVariant: { type: PropType<\"standard\" | \"full\" | \"icon\">; required: false; default: string; }; activeVariant: { type: PropType<\"standard\" | \"full\" | \"icon\">; required: false; default: string; }; modelValue: { type: PropType<string | null>; required: false; default: null; }; buttonColor: { type: PropType<string>; required: false; default: ColorEnum; }; activeColor: { type: PropType<string>; required: false; default: ColorEnum; }; hideHeader: { type: BooleanConstructor; required: false; default: boolean; }; required: { type: BooleanConstructor; required: false; default: boolean; }; rules: { type: PropType<any[]>; required: false; default: () => never[]; }; disabled: { type: BooleanConstructor; required: false; default: boolean; }; maxWidth: { type: PropType<string | number | string[] | number[] | null>; required: false; default: string; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>",
             "description": "",
@@ -939,6 +961,40 @@
             "category": "slots"
           }
         },
+        "innerAttrs": {
+          "name": "innerAttrs",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "(attrs: Record<string, unknown>) => Record<string, unknown>"
+          },
+          "table": {
+            "type": {
+              "summary": "(attrs: Record<string, unknown>) => Record<string, unknown>"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "rootAttrs": {
+          "name": "rootAttrs",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "(attrs: Record<string, unknown>) => Record<string, unknown>"
+          },
+          "table": {
+            "type": {
+              "summary": "(attrs: Record<string, unknown>) => Record<string, unknown>"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
         "props": {
           "name": "props",
           "description": "",
@@ -1042,7 +1098,7 @@
           }
         }
       },
-      "apiDescription": "## Models\n\nTwo-way bindings. Bind each one with the `v-model` syntax shown next to it — do not pass the prop and listen to its `update:` event separately.\n\n```\nexport type FSIconFieldModels = {\n  /** @default null */\n  modelValue?: string | null; // v-model=\"...\"\n}\n```\n\n## Props\n\n```\nexport type FSIconFieldProps = {\n  /** @default null */\n  label?: string | null;\n  /** @default false */\n  required?: boolean;\n  /** @default \"600px\" */\n  maxWidth?: string | number | string[] | number[] | null;\n  /** @default null */\n  description?: string | null;\n  /** @default false */\n  hideHeader?: boolean;\n  /** @default false */\n  disabled?: boolean;\n  /** @default [] */\n  rules?: any[];\n  /** @default \"standard\" */\n  buttonVariant?: \"standard\" | \"full\" | \"icon\";\n  /** @default \"standard\" */\n  activeVariant?: \"standard\" | \"full\" | \"icon\";\n  /** @default ColorEnum.Light */\n  buttonColor?: string;\n  /** @default ColorEnum.Primary */\n  activeColor?: string;\n  /** @default null */\n  preSelection?: string[];\n}\n```\n\n## Events\n\n```\nexport type FSIconFieldEvents = {\n  \"update:modelValue\": any[];\n}\n```\n\n## Slots\n\nEach slot is typed with the props it passes to its content.\n\n```\nexport type FSIconFieldSlots = {\n  \"append-inner\": {};\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSIconFieldExposed = {\n  props: LooseRequired<Readonly<ExtractPropTypes<{ label: { type: PropType<string | null>; required: false; default: null; }; description: { type: PropType<string | null>; required: false; default: null; }; preSelection: { type: PropType<string[]>; required: false; default: null; }; buttonVariant: { type: PropType<\"standard\" | \"full\" | \"icon\">; required: false; default: string; }; activeVariant: { type: PropType<\"standard\" | \"full\" | \"icon\">; required: false; default: string; }; modelValue: { type: PropType<string | null>; required: false; default: null; }; buttonColor: { type: PropType<string>; required: false; default: ColorEnum; }; activeColor: { type: PropType<string>; required: false; default: ColorEnum; }; hideHeader: { type: BooleanConstructor; required: false; default: boolean; }; required: { type: BooleanConstructor; required: false; default: boolean; }; rules: { type: PropType<any[]>; required: false; default: () => never[]; }; disabled: { type: BooleanConstructor; required: false; default: boolean; }; maxWidth: { type: PropType<string | number | string[] | number[] | null>; required: false; default: string; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>;\n  toggleSetRef: HTMLElement | null;\n  innerValue: string | null;\n  validateOn: \"submit\" | \"input\";\n  messages: string[];\n  icons: FSToggle[];\n}\n```",
+      "apiDescription": "## Models\n\nTwo-way bindings. Bind each one with the `v-model` syntax shown next to it — do not pass the prop and listen to its `update:` event separately.\n\n```\nexport type FSIconFieldModels = {\n  /** @default null */\n  modelValue?: string | null; // v-model=\"...\"\n}\n```\n\n## Props\n\n```\nexport type FSIconFieldProps = {\n  /** @default null */\n  label?: string | null;\n  /** @default false */\n  required?: boolean;\n  /** @default \"600px\" */\n  maxWidth?: string | number | string[] | number[] | null;\n  /** @default null */\n  description?: string | null;\n  /** @default false */\n  hideHeader?: boolean;\n  /** @default false */\n  disabled?: boolean;\n  /** @default [] */\n  rules?: any[];\n  /** @default \"standard\" */\n  buttonVariant?: \"standard\" | \"full\" | \"icon\";\n  /** @default \"standard\" */\n  activeVariant?: \"standard\" | \"full\" | \"icon\";\n  /** @default ColorEnum.Light */\n  buttonColor?: string;\n  /** @default ColorEnum.Primary */\n  activeColor?: string;\n  /** @default null */\n  preSelection?: string[];\n}\n```\n\n## Events\n\n```\nexport type FSIconFieldEvents = {\n  \"update:modelValue\": any[];\n}\n```\n\n## Slots\n\nEach slot is typed with the props it passes to its content.\n\n```\nexport type FSIconFieldSlots = {\n  \"append-inner\": {};\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSIconFieldExposed = {\n  innerAttrs: (attrs: Record<string, unknown>) => Record<string, unknown>;\n  rootAttrs: (attrs: Record<string, unknown>) => Record<string, unknown>;\n  props: LooseRequired<Readonly<ExtractPropTypes<{ label: { type: PropType<string | null>; required: false; default: null; }; description: { type: PropType<string | null>; required: false; default: null; }; preSelection: { type: PropType<string[]>; required: false; default: null; }; buttonVariant: { type: PropType<\"standard\" | \"full\" | \"icon\">; required: false; default: string; }; activeVariant: { type: PropType<\"standard\" | \"full\" | \"icon\">; required: false; default: string; }; modelValue: { type: PropType<string | null>; required: false; default: null; }; buttonColor: { type: PropType<string>; required: false; default: ColorEnum; }; activeColor: { type: PropType<string>; required: false; default: ColorEnum; }; hideHeader: { type: BooleanConstructor; required: false; default: boolean; }; required: { type: BooleanConstructor; required: false; default: boolean; }; rules: { type: PropType<any[]>; required: false; default: () => never[]; }; disabled: { type: BooleanConstructor; required: false; default: boolean; }; maxWidth: { type: PropType<string | number | string[] | number[] | null>; required: false; default: string; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>;\n  toggleSetRef: HTMLElement | null;\n  innerValue: string | null;\n  validateOn: \"submit\" | \"input\";\n  messages: string[];\n  icons: FSToggle[];\n}\n```",
       "renderer": "vue3"
     }
   }
