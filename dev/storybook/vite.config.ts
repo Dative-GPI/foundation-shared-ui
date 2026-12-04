@@ -9,8 +9,23 @@ import { fileURLToPath, URL } from "node:url";
 
 import FoundationSharedAutoImport from "@dative-gpi/foundation-shared-loader";
 import path from "node:path";
+import { readFileSync } from "node:fs";
+import { createRequire } from "node:module";
 import { storybookTest } from "@storybook/addon-vitest/vitest-plugin";
 import { playwright } from "@vitest/browser-playwright";
+
+const require = createRequire(import.meta.url);
+
+// Modules publics de Vuetify, lus dans ses index (les dossiers de lib/ en contiennent
+// d'anciens, non exportés et cassés, comme VTreeview).
+function vuetifyModules(): string[] {
+  const lib = path.dirname(require.resolve("vuetify/lib/components/index.mjs"));
+  return ["components", "directives"].flatMap((folder) => {
+    const index = readFileSync(path.join(lib, "..", folder, "index.mjs"), "utf-8");
+    return [...index.matchAll(/^export[^;]*from "\.\/([\w-]+)\/index\.mjs";/gm)]
+      .map((match) => `vuetify/lib/${folder}/${match[1]}/index.mjs`);
+  });
+}
 
 // https://vitejs.dev/config/
 export default defineConfig({
@@ -45,6 +60,14 @@ export default defineConfig({
             configDir: path.join(import.meta.dirname, ".storybook"),
           }),
         ],
+        // vite-plugin-vuetify importe chaque composant Vuetify à la demande : sans cette liste,
+        // Vite découvre ces imports en cours d'exécution, ré-optimise et recharge la page,
+        // ce qui fait échouer les fichiers de stories en cours.
+        optimizeDeps: {
+          include: vuetifyModules(),
+        },
+        // Signale aux plugins de Storybook qu'ils tournent dans un test (voir src/plugins/index.ts).
+        define: { "import.meta.env.VITE_STORY_TESTS": JSON.stringify("true") },
         test: {
           name: "storybook",
           browser: {

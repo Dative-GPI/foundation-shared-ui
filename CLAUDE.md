@@ -20,14 +20,14 @@ Bibliothèque front (Vue 3 + Vuetify 3) des produits DATIVE, publiée sur npm so
 | `core/foundation-core-components` | Composants connectés aux services Core (listes, tuiles, autocomplètes) | core-*, shared-* |
 | `admin/foundation-admin-{domain,services}` | Équivalents Admin | admin-domain, shared-domain |
 | `dev/storybook` | Catalogue, mocks d'API (`src/mocks`, `src/plugins/axiosmock.ts`) | tout |
-| `tests` | Tests Jest des fonctions pures | tout |
+| `tests` | Tests unitaires Vitest (fonctions pures, composables), rangés comme `src/` | tout |
 
-Les dépendances entre paquets ne remontent jamais : shared n'importe rien de core ni d'admin, un domaine n'importe aucun service, **un service n'importe jamais rien d'un paquet de composants** (ni composant, ni modèle, ni utilitaire). Ce qui est partagé entre services et composants vit dans le domaine. Les dernières violations (dans `core-services`) sont corrigées par #755.
+Les dépendances entre paquets ne remontent jamais : shared n'importe rien de core ni d'admin, un domaine n'importe aucun service, **un service n'importe jamais rien d'un paquet de composants** (ni composant, ni modèle, ni utilitaire). Ce qui est partagé entre services et composants vit dans le domaine.
 
 ## Commandes
 
-- Vérifier (lint, types, tests, build Storybook, comme la CI) : `python3 .claude/skills/verifying-changes/scripts/verify.py`
-- Séparément : `npm run lint`, `npm run type-check`, `npm test`
+- Vérifier (lint, types, tests unitaires, tests de stories, build Storybook, comme la CI) : `python3 .claude/skills/verifying-changes/scripts/verify.py`
+- Séparément : `npm run lint`, `npm run type-check`, `npm test` (unitaires), `npm run test:stories [fichiers…]` (stories, dans Docker)
 - Storybook local : `npm run storybook -w foundation-storybook`
 
 ## Flux de travail
@@ -47,11 +47,21 @@ Les règles de code sont dans `.claude/rules/` et se chargent seules selon les f
 - Gestion des erreurs des handlers `async` : pas de convention à ce jour (dette https://www.wrike.com/open.htm?id=4619538307). Ne pas inventer de mécanisme global dans une PR qui ne traite pas ce sujet.
 - Ne jamais réparer une erreur de type par `any`, `as unknown as`, `// @ts-ignore` ou `// @ts-expect-error` sans expliquer dans un commentaire pourquoi le type ne peut pas être exprimé.
 
+## Tests
+
+- **Unitaires** (`tests/`, Vitest, Node) : fonctions pures, constructeurs DTO → modèle, composables. Les specs ne vont pas à côté du code : les paquets sont publiés en sources sans liste `files`, elles partiraient chez les consommateurs.
+- **Stories** (`dev/storybook`, `@storybook/addon-vitest`) : chaque story est un test de rendu dans Chromium ; sa fonction `play` en fait un test d'interaction ; axe vérifie l'accessibilité (`a11y.test: "todo"` : signalé, pas bloquant). Elles tournent dans l'image Docker Playwright (`dev/storybook/scripts/test-stories.sh`), en local comme en CI : jamais de Chromium installé sur l'hôte. `npx storybook tools test run` (cité dans `AGENTS.md`) lance Chromium sur l'hôte : utiliser le script à la place.
+- Un bug corrigé arrive avec le test qui échoue sans la correction : écrire le test, le voir échouer, puis corriger.
+- Un comportement (event, interaction) se prouve par une `play` avec des assertions : `expect(args.onClick).toHaveBeenCalledTimes(1)`, pas seulement un rendu.
+- On teste l'interface publique (props, events, slots, rendu), jamais l'état interne.
+- Mocks d'API : `axios-mock-adapter` (`dev/storybook/src/plugins/axiosmock.ts`). Google Maps est simulé sous test (`src/mocks/googleMaps.mock.ts`).
+- Interdit pour obtenir un vert : supprimer ou désactiver un test, affaiblir une assertion, passer l'accessibilité d'une story à `off`.
+
 ## Pièges
 
 - **Auto-import par nom de fichier** : le loader indexe chaque `.vue` des paquets de composants par son seul nom de fichier. Deux fichiers de même nom, même dans deux paquets différents, entrent en collision chez le consommateur. Les maps (`foundation-shared-loader/dist/mapping`) sont régénérées par la CI au moment de la publication.
 - **À l'intérieur de la lib, les composants s'importent explicitement** (`import FSButton from "@dative-gpi/foundation-shared-components/components/FSButton.vue"`) et se déclarent dans `components: {}`. L'auto-import ne sert qu'aux applications consommatrices.
 - **Bones.UI ≥ 1.1** (`ComposableFactory`) : une instance de composable ne garde que le **dernier** appel `get`/`getMany` (le précédent est annulé). Pour charger deux choses en parallèle, il faut deux instances. `getMany` ne prend plus de fonction de filtre en dernier argument. `update` renvoie une `Ref`.
 - Dépendances tierces : en `peerDependencies` du paquet qui les utilise, et en `dependencies` de `dev/storybook`. Les dépendances entre paquets internes sont en `dependencies` à `1.0.0` (lerna réécrit la version à la publication).
-- Les fonctions `play` des stories ne sont exécutées par aucune CI : une story qui passe en local ne prouve pas le comportement.
+- Vuetify est importé composant par composant (`vite-plugin-vuetify`) : le projet de test Storybook pré-optimise ses modules (`optimizeDeps.include` de `dev/storybook/vite.config.ts`), sinon Vite recharge la page en plein test.
 - `AGENTS.md` contient une section gérée par Storybook (entre les marqueurs `storybook-skills`) : ne pas l'éditer à la main.

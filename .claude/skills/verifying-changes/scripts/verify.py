@@ -1,14 +1,16 @@
 #!/usr/bin/env python3
 """Vérifie la branche comme la CI de foundation-shared-ui, en ne lançant que ce que le diff touche.
 
-Étapes : conventions (lignes ajoutées), lint (ESLint), types (vue-tsc), tests (Jest), build Storybook.
+Étapes : conventions (lignes ajoutées), lint (ESLint), types (vue-tsc), tests unitaires (Vitest),
+tests de stories (Vitest en navigateur, dans l'image Docker Playwright), build Storybook.
 
 Usage : python3 .claude/skills/verifying-changes/scripts/verify.py [options]
   --base REF        Référence de comparaison (défaut : origin/main ; la base est merge-base(HEAD, REF)).
   --all             Tout lancer, quel que soit le diff (lint de tout le dépôt compris).
   --plan            Afficher les étapes qui seraient lancées, sans rien exécuter.
   --skip-build      Ne pas construire Storybook.
-  --skip-tests      Ne pas lancer Jest.
+  --skip-tests      Ne pas lancer les tests unitaires.
+  --skip-stories    Ne pas lancer les tests de stories.
   --report FICHIER  Écrire le tableau des résultats en Markdown (pour la description de PR).
 
 Logs complets : .verify-logs/<étape>.log
@@ -63,7 +65,15 @@ def plan(files: List[str], args: argparse.Namespace, base: str) -> List[Step]:
         steps.append(Step("types", ["npm", "run", "type-check"], "code ou configuration TypeScript modifié"))
 
     if not args.skip_tests and (args.all or touches_src or touches_tests or touches_config):
-        steps.append(Step("tests", ["npm", "test"], "src/ ou tests/ modifié"))
+        steps.append(Step("tests", ["npm", "test"], "tests unitaires : src/ ou tests/ modifié"))
+
+    if not args.skip_stories and (args.all or touches_src or touches_storybook or touches_config):
+        script = "dev/storybook/scripts/test-stories.sh"
+        if args.all or touches_config:
+            steps.append(Step("stories", [script], "toutes les stories (configuration modifiée)" if not args.all else "toutes les stories"))
+        else:
+            # Vitest ne garde que les stories dont le graphe d'imports contient un fichier modifié.
+            steps.append(Step("stories", [script, "--changed", base], "stories touchées par le diff (vitest --changed)"))
 
     if not args.skip_build and (args.all or touches_src or touches_storybook or touches_config):
         steps.append(Step("storybook", ["npx", "storybook", "build", "--quiet", "-o", os.path.abspath(f"{LOG_DIR}/storybook-static")],
@@ -99,6 +109,7 @@ def main() -> int:
     parser.add_argument("--plan", action="store_true")
     parser.add_argument("--skip-build", action="store_true")
     parser.add_argument("--skip-tests", action="store_true")
+    parser.add_argument("--skip-stories", action="store_true")
     parser.add_argument("--report")
     args = parser.parse_args()
 
@@ -112,12 +123,16 @@ def main() -> int:
         return 2
 
     files = changed_files(base)
-    steps = plan(files, args, args.base)
+    steps = plan(files, args, base)
     print(f"Base : {args.base} ({base[:9]}) — {len(files)} fichier(s) modifié(s)")
     for step in steps:
         print(f"  • {step.name:<12} {step.reason}")
     if args.plan:
         return 0
+    if any(step.name == "stories" for step in steps) and subprocess.run(["docker", "info"], capture_output=True).returncode != 0:
+        print("Docker indisponible : les tests de stories tournent dans l'image Playwright. Démarrer Docker, "
+              "ou relancer avec --skip-stories et le signaler.", file=sys.stderr)
+        return 2
 
     os.makedirs(LOG_DIR, exist_ok=True)
     results = []
