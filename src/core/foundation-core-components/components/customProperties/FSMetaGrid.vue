@@ -42,7 +42,7 @@ import { computed, defineComponent, type PropType } from "vue";
 
 import { type FSGridItem } from "@dative-gpi/foundation-shared-components/models";
 
-import { type CustomPropertyInfos } from "../../../foundation-core-domain/models";
+import { type CustomPropertyInfos } from "@dative-gpi/foundation-core-domain/models";
 
 import FSGrid from "@dative-gpi/foundation-shared-components/components/FSGrid.vue";
 

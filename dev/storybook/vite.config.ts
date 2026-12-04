@@ -9,7 +9,7 @@ import { fileURLToPath, URL } from "node:url";
 
 import FoundationSharedAutoImport from "@dative-gpi/foundation-shared-loader";
 import path from "node:path";
-import { readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { storybookTest } from "@storybook/addon-vitest/vitest-plugin";
 import { playwright } from "@vitest/browser-playwright";
@@ -25,6 +25,34 @@ function vuetifyModules(): string[] {
     return [...index.matchAll(/^export[^;]*from "\.\/([\w-]+)\/index\.mjs";/gm)]
       .map((match) => `vuetify/lib/${folder}/${match[1]}/index.mjs`);
   });
+}
+
+// Points d'entrée des paquets domaine et services de la lib importés par le code (lib et stories).
+// Ce sont des liens de workspace : sans pré-bundle, Vite sert chacun de leurs fichiers à part et une story
+// en charge ~700. La page de revue, qui ouvre une vingtaine de stories à la fois, épuise alors Chrome
+// (ERR_INSUFFICIENT_RESOURCES). On les liste tous : un point d'entrée oublié serait servi depuis la source,
+// à côté du bundle, avec une seconde instance de l'état des services (organisation courante...).
+function internalModules(): string[] {
+  const roots = [path.join(import.meta.dirname, "../../src"), path.join(import.meta.dirname, "src"), path.join(import.meta.dirname, ".storybook")];
+  const specifiers = new Set<string>();
+  for (const root of roots) {
+    for (const file of readdirSync(root, { recursive: true, encoding: "utf-8" })) {
+      if (!/\.(ts|vue)$/.test(file) || file.includes("node_modules")) {
+        continue;
+      }
+      const code = readFileSync(path.join(root, file), "utf-8");
+      for (const match of code.matchAll(/from\s+["'](@dative-gpi\/foundation-[a-z]+-(?:domain|services)[^"']*)["']/g)) {
+        specifiers.add(match[1]);
+      }
+    }
+  }
+  // Un fichier d'enums seul (`enums/agendas`) est pris par Vite pour du CommonJS (needsInterop) : l'import
+  // nommé échoue. Ce sont des valeurs sans état, on peut les laisser servir depuis la source.
+  const enumOnly = (specifier: string): boolean => {
+    const file = path.join(import.meta.dirname, "../..", specifier.replace(/^@dative-gpi\/foundation-([a-z]+)-/, "src/$1/foundation-$1-") + ".ts");
+    return existsSync(file) && /^export enum /m.test(readFileSync(file, "utf-8")) && !/^export (?!enum )/m.test(readFileSync(file, "utf-8"));
+  };
+  return [...specifiers].filter((specifier) => !enumOnly(specifier)).sort();
 }
 
 // https://vitejs.dev/config/
@@ -49,6 +77,11 @@ export default defineConfig({
   server: {
     port: 3000,
   },
+  // vite-plugin-vuetify importe chaque composant Vuetify à la demande : sans cette liste, Vite découvre
+  // ces imports en cours de route, ré-optimise et recharge la page (en test : les fichiers en cours échouent).
+  optimizeDeps: {
+    include: [...vuetifyModules(), ...internalModules()],
+  },
   test: {
     projects: [
       {
@@ -60,12 +93,6 @@ export default defineConfig({
             configDir: path.join(import.meta.dirname, ".storybook"),
           }),
         ],
-        // vite-plugin-vuetify importe chaque composant Vuetify à la demande : sans cette liste,
-        // Vite découvre ces imports en cours d'exécution, ré-optimise et recharge la page,
-        // ce qui fait échouer les fichiers de stories en cours.
-        optimizeDeps: {
-          include: vuetifyModules(),
-        },
         // Signale aux plugins de Storybook qu'ils tournent dans un test (voir src/plugins/index.ts).
         define: { "import.meta.env.VITE_STORY_TESTS": JSON.stringify("true") },
         test: {
