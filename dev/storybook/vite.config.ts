@@ -70,6 +70,8 @@ export default defineConfig({
         define: { "import.meta.env.VITE_STORY_TESTS": JSON.stringify("true") },
         test: {
           name: "storybook",
+          // L'analyse d'accessibilité (axe) d'une grande story dépasse les 15 s par défaut (Contrasts : 17 s).
+          testTimeout: 30_000,
           browser: {
             enabled: true,
             headless: true,

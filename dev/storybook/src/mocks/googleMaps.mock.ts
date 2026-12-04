@@ -49,5 +49,5 @@ export const installGoogleMapsMock = (): void => {
     }
   };
   (window as unknown as { google: { maps: unknown } }).google = { maps };
-  window.initMap = Promise.resolve();
+  (window as Window & { initMap?: Promise<void> }).initMap = Promise.resolve();
 };

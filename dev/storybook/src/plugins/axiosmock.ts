@@ -2,7 +2,7 @@ import MockAdapter from 'axios-mock-adapter';
 
 import { ServiceFactory } from '@dative-gpi/bones-ui';
 
-import { AUTHTOKENS, CUSTOMPROPERTIES, CONNECTIVITYSCENARIOS, PLAYLISTS, SCENARIOORGANISATIONS, SCENARIOORGANISATIONTYPES, CUSTOMPROPERTYVALUES, DASHBOARDEXPLORERELEMENTS, DASHBOARDORGANISATIONS, DASHBOARDORGANISATIONTYPES, DASHBOARDSHALLOWS, DEVICEEXPLORERELEMENTS, DEVICEORGANISATIONS, FOLDERS, GROUPINGS, GROUPS, IMAGES, LANGUAGES, USERORGANISATIONTABLES, TIMEZONES, TRANSLATIONS, ORGANISATIONS, ROLEORGANISATIONS, ROLEORGANISATIONTYPES, LOCATIONS, MANUFACTURERS, USERORGANISATIONS, ORGANISATIONTYPES, MODELS, DATACATEGORIES, DATADEFINITIONS, ALERTS, COMMENTS, CHARTORGANISATIONS, CHARTORGANISATIONTYPES, SERVICEACCOUNTORGANISATIONS, CURRENT_USERORGANISATION, LEGAL_INFORMATIONS, SUBGROUPINGS, CURRENT_CHATBUDGET } from '@/mocks';
+import { AUTHTOKENS, CUSTOMPROPERTIES, CONNECTIVITYSCENARIOS, PLAYLISTS, SCENARIOORGANISATIONS, SCENARIOORGANISATIONTYPES, CUSTOMPROPERTYVALUES, DASHBOARDEXPLORERELEMENTS, DASHBOARDORGANISATIONS, DASHBOARDORGANISATIONTYPES, DASHBOARDSHALLOWS, DEVICEEXPLORERELEMENTS, DEVICEORGANISATIONS, FOLDERS, GROUPINGS, GROUPS, IMAGES, LANGUAGES, USERORGANISATIONTABLES, TIMEZONES, TRANSLATIONS, ORGANISATIONS, ROLEORGANISATIONS, ROLEORGANISATIONTYPES, LOCATIONS, MANUFACTURERS, USERORGANISATIONS, ORGANISATIONTYPES, MODELS, DATACATEGORIES, DATADEFINITIONS, ALERTS, COMMENTS, CHARTORGANISATIONS, CHARTORGANISATIONTYPES, SERVICEACCOUNTORGANISATIONS, CURRENT_USERORGANISATION, LEGAL_INFORMATIONS, SUBGROUPINGS, CURRENT_CHATBUDGET, CURRENT_USER, ORGANISATION_DATIVE } from '@/mocks';
 
 const mock = new MockAdapter((ServiceFactory.http as any), { delayResponse: 200 });
 
@@ -128,4 +128,28 @@ export function mockApp() {
     onGetWithRegex("/api/foundation/shared/v1/images/1", IMAGES[0]);
 
     onGetWithRegex("/api/foundation/shared/v1/pats", AUTHTOKENS);
+
+    onGetWithRegex("/api/foundation/shared/v1/users/current", CURRENT_USER);
+    onGetWithRegex("/api/foundation/shared/v1/organisations/dative", ORGANISATION_DATIVE);
+
+    // Toute image : les stories passent des ids variés (GUID, 2, 3…) et n'affichent que le blurhash.
+    mock.onGet(/^\/api\/foundation\/shared\/v1\/images\/[^/?]+(\?.+)?$/).reply(200, IMAGES[0]);
+
+    // Mise à jour d'une table (FSDataTable) : on renvoie la table mockée, avec les réglages envoyés.
+    mock.onPost(/^\/api\/foundation\/core\/v1\/organisations\/dative\/user-organisation-tables\/([^/?]+)$/).reply((config) => {
+        const code = decodeURIComponent(config.url!.split("/").pop()!);
+        const table = USERORGANISATIONTABLES.find((candidate) => candidate.code === code);
+        if (!table) {
+            console.warn(`[axiosmock] Table sans mock : ${code}`);
+            return [404];
+        }
+        const { mode, rowsPerPage, sortByKey, sortByOrder } = JSON.parse(config.data);
+        return [200, { ...table, mode, rowsPerPage, sortByKey, sortByOrder }];
+    });
+
+    // Dernier recours : une requête sans mock répond 404, et on la nomme pour savoir quoi ajouter ici.
+    mock.onAny().reply((config) => {
+        console.warn(`[axiosmock] Requête sans mock : ${config.method?.toUpperCase()} ${config.url}`);
+        return [404];
+    });
 }
