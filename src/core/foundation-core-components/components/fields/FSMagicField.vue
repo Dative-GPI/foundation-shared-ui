@@ -64,7 +64,7 @@ import { useTranslations as useTranslationsProvider } from "@dative-gpi/bones-ui
 
 import { useDateFormat } from "@dative-gpi/foundation-shared-services/composables";
 
-import { useMagicFieldProvider } from "@dative-gpi/foundation-core-services/composables";
+import { useMagicFieldProvider } from "@dative-gpi/foundation-core-components/composables";
 import { MagicFieldType } from "@dative-gpi/foundation-shared-domain/enums";
 import { getTimeBestString, timeStepToString } from "@dative-gpi/foundation-shared-components/utils";
 
