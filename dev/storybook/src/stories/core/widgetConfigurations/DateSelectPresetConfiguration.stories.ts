@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/vue3';
+import type { Meta, StoryObj } from '@storybook/vue3-vite';
 import { addComponentEmits, addSubcomponentsArgTypes } from '@/utils/properties';
 
 import FSSwitch from '@dative-gpi/foundation-shared-components/components/FSSwitch.vue';

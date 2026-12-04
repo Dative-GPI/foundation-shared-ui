@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/vue3';
+import type { Meta, StoryObj } from '@storybook/vue3-vite';
 import { addComponentEmits } from '@/utils/properties';
 
 import { PropertyDataType, PropertyEntity } from '@dative-gpi/foundation-shared-domain/enums';

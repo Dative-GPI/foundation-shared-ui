@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/vue3';
+import type { Meta, StoryObj } from '@storybook/vue3-vite';
 
 import FSErrorToast from "@dative-gpi/foundation-shared-components/components/FSErrorToast.vue";
 import FSRow from '@dative-gpi/foundation-shared-components/components/FSRow.vue';

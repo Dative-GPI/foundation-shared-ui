@@ -30,7 +30,7 @@
       </FSRow>
     </slot>
     <FSCard
-      v-if="['standard'].includes($props.variant)"
+      v-if="$props.variant === 'standard'"
       padding="12px"
       width="100%"
     >
@@ -209,7 +209,7 @@ export default defineComponent({
       default: null
     },
     aspectRatio: {
-      type: String as PropType<string | null>,
+      type: Number as PropType<number | null>,
       required: false,
       default: null
     },

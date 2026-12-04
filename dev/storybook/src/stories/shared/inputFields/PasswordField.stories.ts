@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/vue3';
+import type { Meta, StoryObj } from '@storybook/vue3-vite';
 
 import FSPasswordField from "@dative-gpi/foundation-shared-components/components/fields/FSPasswordField.vue";
 import FSForm from "@dative-gpi/foundation-shared-components/components/FSForm.vue";

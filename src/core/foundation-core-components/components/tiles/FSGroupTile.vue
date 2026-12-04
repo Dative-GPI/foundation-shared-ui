@@ -3,7 +3,7 @@
     v-if="getting"
     :selectable="$props.selectable"
     :modelValue="modelValue"
-    @update:modelValue="(value) => $emit('update:modelValue', value)"
+    @update:modelValue="$emit('update:modelValue', $event)"
   />
   <FSGroupTileUI
     v-else-if="entity"
@@ -14,7 +14,7 @@
     :recursiveDeviceOrganisationsIds="entity.recursiveDeviceOrganisationsIds"
     :selectable="$props.selectable"
     :modelValue="modelValue"
-    @update:modelValue="(value) => $emit('update:modelValue', value)"
+    @update:modelValue="$emit('update:modelValue', $event)"
     v-bind="$attrs"
   />
 </template>

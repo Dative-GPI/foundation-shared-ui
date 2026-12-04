@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/vue3';
+import type { Meta, StoryObj } from '@storybook/vue3-vite';
 
 import FSIconCard from "@dative-gpi/foundation-shared-components/components/FSIconCard.vue";
 

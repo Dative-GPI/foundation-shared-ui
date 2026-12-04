@@ -1,5 +1,5 @@
 import { ref, watch } from 'vue';
-import type { Meta, StoryObj } from '@storybook/vue3';
+import type { Meta, StoryObj } from '@storybook/vue3-vite';
 
 import { EntityType } from '@dative-gpi/foundation-shared-domain/enums';
 import FSEntityField from "@dative-gpi/foundation-core-components/components/entities/FSEntityField.vue";

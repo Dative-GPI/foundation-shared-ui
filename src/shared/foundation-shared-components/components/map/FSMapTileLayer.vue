@@ -51,10 +51,11 @@ export default {
     onMounted(updateLayer);
 
     onUnmounted(() => {
-      if (lastLayers && map.value) {
+      const mapInstance = map.value;
+      if (lastLayers && mapInstance) {
         lastLayers.forEach(layer => {
-          if (map.value.hasLayer(layer)) {
-            map.value.removeLayer(layer);
+          if (mapInstance.hasLayer(layer)) {
+            mapInstance.removeLayer(layer);
           }
         });
         lastLayers = [];

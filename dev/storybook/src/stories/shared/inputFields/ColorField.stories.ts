@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/vue3';
+import type { Meta, StoryObj } from '@storybook/vue3-vite';
 
 import FSColorField from "@dative-gpi/foundation-shared-components/components/fields/FSColorField.vue";
 import FSCol from "@dative-gpi/foundation-shared-components/components/FSCol.vue";

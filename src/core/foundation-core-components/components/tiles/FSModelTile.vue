@@ -3,7 +3,7 @@
     v-if="getting"
     :selectable="$props.selectable"
     :modelValue="modelValue"
-    @update:modelValue="(value) => $emit('update:modelValue', value)"
+    @update:modelValue="$emit('update:modelValue', $event)"
   />
   <FSModelTileUI
     v-else-if="entity"
@@ -12,7 +12,7 @@
     :code="entity.code"
     :selectable="$props.selectable"
     :modelValue="modelValue"
-    @update:modelValue="(value) => $emit('update:modelValue', value)"
+    @update:modelValue="$emit('update:modelValue', $event)"
     v-bind="$attrs"
   />
 </template>

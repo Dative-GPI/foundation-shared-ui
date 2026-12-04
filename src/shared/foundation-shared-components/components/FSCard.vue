@@ -70,7 +70,7 @@ export default defineComponent({
       default: "0"
     },
     class: {
-      type: [String, Array] as PropType<string | string[] | null>,
+      type: [String, Array, Object] as PropType<string | string[] | Record<string, boolean | null | undefined> | null>,
       default: null
     },
     to: {

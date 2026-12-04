@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/vue3';
+import type { Meta, StoryObj } from '@storybook/vue3-vite';
 
 import FSCard from "@dative-gpi/foundation-shared-components/components/FSCard.vue";
 import { ColorEnum } from '@dative-gpi/foundation-shared-components/models';

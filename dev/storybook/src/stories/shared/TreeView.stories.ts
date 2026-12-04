@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/vue3';
+import type { Meta, StoryObj } from '@storybook/vue3-vite';
 
 import FSTreeView from "@dative-gpi/foundation-shared-components/components/FSTreeView.vue";
 import FSIcon from "@dative-gpi/foundation-shared-components/components/FSIcon.vue";

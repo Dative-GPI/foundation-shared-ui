@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/vue3';
+import type { Meta, StoryObj } from '@storybook/vue3-vite';
 
 import FSToggleSet from "@dative-gpi/foundation-shared-components/components/FSToggleSet.vue";
 import FSButton from "@dative-gpi/foundation-shared-components/components/FSButton.vue";

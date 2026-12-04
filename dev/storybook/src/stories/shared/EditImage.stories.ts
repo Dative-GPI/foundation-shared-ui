@@ -1,5 +1,5 @@
-import type { Meta, StoryObj } from '@storybook/vue3';
-import { action } from "@storybook/addon-actions";
+import type { Meta, StoryObj } from '@storybook/vue3-vite';
+import { action } from "storybook/actions";
 
 import FSButton from "@dative-gpi/foundation-shared-components/components/FSButton.vue";
 import FSEditImage from "@dative-gpi/foundation-shared-components/components/FSEditImage.vue";

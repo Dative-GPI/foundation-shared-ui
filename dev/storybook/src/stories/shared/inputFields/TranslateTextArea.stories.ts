@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/vue3';
+import type { Meta, StoryObj } from '@storybook/vue3-vite';
 
 import FSTranslateTextArea from "@dative-gpi/foundation-shared-components/components/fields/FSTranslateTextArea.vue";
 import FSForm from "@dative-gpi/foundation-shared-components/components/FSForm.vue";

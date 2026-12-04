@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/vue3';
+import type { Meta, StoryObj } from '@storybook/vue3-vite';
 
 import FSCarousel from "@dative-gpi/foundation-shared-components/components/carousels/FSCarousel.vue";
 import FSCarouselItem from "@dative-gpi/foundation-shared-components/components/carousels/FSCarouselItem.vue";

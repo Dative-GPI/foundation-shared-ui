@@ -1,5 +1,5 @@
-import type { Meta, StoryObj } from "@storybook/vue3";
-import { action } from "@storybook/addon-actions";
+import type { Meta, StoryObj } from "@storybook/vue3-vite";
+import { action } from "storybook/actions";
 
 import FSSimplePlaylistsList from "@dative-gpi/foundation-core-components/components/lists/playlists/FSSimplePlaylistsList.vue";
 import FSSimpleList from "@dative-gpi/foundation-shared-components/components/lists/FSSimpleList.vue";

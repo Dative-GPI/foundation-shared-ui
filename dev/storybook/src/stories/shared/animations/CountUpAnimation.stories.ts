@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/vue3";
+import type { Meta, StoryObj } from "@storybook/vue3-vite";
 import { defineComponent, toRefs, ref, onMounted, onBeforeUnmount, type ComponentPublicInstance, watch } from "vue";
 
 import { useCountUp } from "@dative-gpi/foundation-shared-components/composables";

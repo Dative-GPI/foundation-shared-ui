@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/vue3';
+import type { Meta, StoryObj } from '@storybook/vue3-vite';
 
 import FSLink from "@dative-gpi/foundation-shared-components/components/FSLink.vue";
 

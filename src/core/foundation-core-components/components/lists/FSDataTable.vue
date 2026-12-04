@@ -11,6 +11,7 @@
     @update:sortBy="table.sortBy = $event"
     @update:mode="table.mode = $event"
     @update:page="table.page = $event"
+    :items="$props.items"
     v-bind="{ ...computedTable, ...$attrs }"
   >
     <template
@@ -42,6 +43,10 @@ export default defineComponent({
     FSDataTableUI
   },
   props: {
+    items: {
+      type: Array as PropType<any[]>,
+      required: true
+    },
     defaultMode: {
       type: String as PropType<"table" | "iterator">,
       required: false,

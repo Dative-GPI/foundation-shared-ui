@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/vue3';
+import type { Meta, StoryObj } from '@storybook/vue3-vite';
 
 import FSMetaGrid from "@dative-gpi/foundation-core-components/components/customProperties/FSMetaGrid.vue";
 import FSIcon from '@dative-gpi/foundation-shared-components/components/FSIcon.vue';

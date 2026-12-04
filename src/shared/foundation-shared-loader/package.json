@@ -1,6 +1,6 @@
 {
   "name": "@dative-gpi/foundation-shared-loader",
-  "repository" : {
+  "repository": {
     "url": "https://github.com/Dative-GPI/foundation-shared-ui.git"
   },
   "version": "1.0.0",
@@ -21,9 +21,9 @@
   "description": "",
   "devDependencies": {
     "@babel/types": "7.23.0",
-    "@types/node": "20.8.9",
-    "typescript": "5.2.2",
-    "vite": "5.1.4",
+    "@types/node": "20.14.5",
+    "typescript": "5.9.3",
+    "vite": "6.4.6",
     "vue": "3.5.26"
   }
 }

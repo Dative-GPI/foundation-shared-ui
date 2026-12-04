@@ -3,7 +3,7 @@
     v-if="getting"
     :selectable="$props.selectable"
     :modelValue="modelValue"
-    @update:modelValue="(value) => $emit('update:modelValue', value)"
+    @update:modelValue="$emit('update:modelValue', $event)"
   />
   <FSLocationTileUI
     v-else-if="entity"
@@ -15,7 +15,7 @@
     :deviceCount="entity.deviceOrganisationsCount"
     :selectable="$props.selectable"
     :modelValue="modelValue"
-    @update:modelValue="(value) => $emit('update:modelValue', value)"
+    @update:modelValue="$emit('update:modelValue', $event)"
     v-bind="$attrs"
   />
 </template>

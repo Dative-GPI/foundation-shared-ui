@@ -1,4 +1,4 @@
-import type { StoryObj } from '@storybook/vue3';
+import type { StoryObj } from '@storybook/vue3-vite';
 
 import FSRow from "@dative-gpi/foundation-shared-components/components/FSRow.vue";
 import FSCol from "@dative-gpi/foundation-shared-components/components/FSCol.vue";

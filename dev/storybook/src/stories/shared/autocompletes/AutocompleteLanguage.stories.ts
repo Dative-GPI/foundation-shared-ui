@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/vue3';
+import type { Meta, StoryObj } from '@storybook/vue3-vite';
 
 import FSAutocompleteLanguage from "@dative-gpi/foundation-shared-components/components/autocompletes/FSAutocompleteLanguage.vue";
 import FSCol from "@dative-gpi/foundation-shared-components/components/FSCol.vue";
