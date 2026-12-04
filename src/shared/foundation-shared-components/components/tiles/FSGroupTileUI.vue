@@ -18,12 +18,12 @@
       >
         <FSEntityCountBadge
           :label="$tr('ui.common.groups', 'Group(s)')"
-          :count="recursiveGroupsIds.length"
+          :count="$props.recursiveGroupsIds.length"
           :color="ColorEnum.Primary"
         />
         <FSEntityCountBadge
           :label="$tr('ui.common.devices', 'Device(s)')"
-          :count="recursiveDeviceOrganisationsIds.length"
+          :count="$props.recursiveDeviceOrganisationsIds.length"
           :color="ColorEnum.Success"
         />
       </FSCol>

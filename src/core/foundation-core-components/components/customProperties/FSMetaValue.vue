@@ -4,25 +4,25 @@
   >
     <FSText
       v-if="$props.customProperty.useOnlyAllowedValues"
-      :color="getColor($props.customProperty, meta[$props.customProperty.code])"
+      :color="getColor($props.customProperty, $props.meta[$props.customProperty.code])"
     >
       {{ value }}
     </FSText>
     <FSText
       v-else-if="[PropertyDataType.Number, PropertyDataType.String, PropertyDataType.DateTime].includes($props.customProperty.dataType)"
-      :color="getColor($props.customProperty, meta[$props.customProperty.code])"
+      :color="getColor($props.customProperty, $props.meta[$props.customProperty.code])"
     >
       {{ value }}
     </FSText>
     <FSIcon
       v-else-if="[PropertyDataType.Icon].includes($props.customProperty.dataType)"
-      :color="getColor($props.customProperty, meta[$props.customProperty.code])"
+      :color="getColor($props.customProperty, $props.meta[$props.customProperty.code])"
     >
       {{ value }}
     </FSIcon>
     <FSIconCheck
       v-else-if="[PropertyDataType.Boolean].includes($props.customProperty.dataType) && value"
-      :color="getColor($props.customProperty, meta[$props.customProperty.code])"
+      :color="getColor($props.customProperty, $props.meta[$props.customProperty.code])"
       :value="value.toLowerCase() === 'true'"
     />
   </template>

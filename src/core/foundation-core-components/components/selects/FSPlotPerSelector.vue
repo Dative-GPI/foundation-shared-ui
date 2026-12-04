@@ -6,7 +6,7 @@
       v-if="$props.showSelector"
       :hideHeader="$props.hideHeader"
       :clearable="$props.clearable"
-      :label="label ?? $tr('ui.common.plot-per','Plot per')"
+      :label="$props.label ?? $tr('ui.common.plot-per','Plot per')"
       :items="plotPerItems"
       v-bind="$props.plotPerSelectorProps"
       v-model="actualPlotPer"

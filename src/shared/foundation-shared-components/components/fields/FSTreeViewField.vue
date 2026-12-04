@@ -60,8 +60,8 @@
               :maxHeight="maxHeight"
             >
               <FSTreeView
-                :itemTitle="itemTitle"
-                :itemValue="itemValue"
+                :itemTitle="$props.itemTitle"
+                :itemValue="$props.itemValue"
                 :items="treeItems"
               >
                 <template
@@ -78,9 +78,9 @@
                 >
                   <FSCheckbox
                     v-if="$props.multiple"
-                    :class="listItemClass(item[itemValue])"
+                    :class="listItemClass(item[$props.itemValue])"
                     :disabled="$props.disabled"
-                    :modelValue="isSelected(item[itemValue])"
+                    :modelValue="isSelected(item[$props.itemValue])"
                     @update:modelValue="() => onCheckboxChange(item[itemValue])"
                   >
                     <template
@@ -93,16 +93,16 @@
                       <FSSpan
                         :font="font"
                       >
-                        {{ item[itemTitle] }}
+                        {{ item[$props.itemTitle] }}
                       </FSSpan>
                     </template>
                   </FSCheckbox>
                   <FSRadio
                     v-if="!$props.multiple"
-                    :selected="$props.modelValue === item[itemValue]"
-                    :class="listItemClass(item[itemValue])"
+                    :selected="$props.modelValue === item[$props.itemValue]"
+                    :class="listItemClass(item[$props.itemValue])"
                     :disabled="$props.disabled"
-                    :modelValue="item[itemValue]"
+                    :modelValue="item[$props.itemValue]"
                     @update:modelValue="onRadioChange"
                   >
                     <template
@@ -115,7 +115,7 @@
                       <FSSpan
                         :font="font"
                       >
-                        {{ item[itemTitle] }}
+                        {{ item[$props.itemTitle] }}
                       </FSSpan>
                     </template>
                   </FSRadio>
@@ -169,8 +169,8 @@
             </FSTextField>
           </template>
           <FSTreeView
-            :itemTitle="itemTitle"
-            :itemValue="itemValue"
+            :itemTitle="$props.itemTitle"
+            :itemValue="$props.itemValue"
             :items="treeItems"
           >
             <template
@@ -187,9 +187,9 @@
             >
               <FSCheckbox
                 v-if="$props.multiple"
-                :class="listItemClass(item[itemValue])"
+                :class="listItemClass(item[$props.itemValue])"
                 :disabled="$props.disabled"
-                :modelValue="isSelected(item[itemValue])"
+                :modelValue="isSelected(item[$props.itemValue])"
                 @update:modelValue="() => onCheckboxChange(item[itemValue])"
               >
                 <template
@@ -202,16 +202,16 @@
                   <FSSpan
                     :font="font"
                   >
-                    {{ item[itemTitle] }}
+                    {{ item[$props.itemTitle] }}
                   </FSSpan>
                 </template>
               </FSCheckbox>
               <FSRadio
                 v-if="!$props.multiple"
-                :selected="$props.modelValue === item[itemValue]"
-                :class="listItemClass(item[itemValue])"
+                :selected="$props.modelValue === item[$props.itemValue]"
+                :class="listItemClass(item[$props.itemValue])"
                 :disabled="$props.disabled"
-                :modelValue="item[itemValue]"
+                :modelValue="item[$props.itemValue]"
                 @update:modelValue="onRadioChange"
               >
                 <template
@@ -224,7 +224,7 @@
                   <FSSpan
                     :font="font"
                   >
-                    {{ item[itemTitle] }}
+                    {{ item[$props.itemTitle] }}
                   </FSSpan>
                 </template>
               </FSRadio>

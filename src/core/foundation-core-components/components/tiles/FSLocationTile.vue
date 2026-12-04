@@ -2,7 +2,7 @@
   <FSLoadTile
     v-if="getting"
     :selectable="$props.selectable"
-    :modelValue="modelValue"
+    :modelValue="$props.modelValue"
     @update:modelValue="$emit('update:modelValue', $event)"
   />
   <FSLocationTileUI
@@ -14,7 +14,7 @@
     :address="entity.address.formattedAddress"
     :deviceCount="entity.deviceOrganisationsCount"
     :selectable="$props.selectable"
-    :modelValue="modelValue"
+    :modelValue="$props.modelValue"
     @update:modelValue="$emit('update:modelValue', $event)"
     v-bind="$attrs"
   />

@@ -42,9 +42,9 @@
   >
     <slot
       name="default"
-      :label="label"
-      :icon="icon"
-      :iconBis="endToday ? iconBis : null"
+      :label="$props.label"
+      :icon="$props.icon"
+      :iconBis="endToday ? $props.iconBis : null"
       :timeStart="epochToShortTimeOnlyFormat($props.start)"
       :timeEnd="epochToShortTimeOnlyFormat($props.end)"
       :variant="$props.variant"

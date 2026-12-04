@@ -1,8 +1,8 @@
 <template>
   <FSAutocompleteField
-    :label="label ?? $tr('autocomplete.serie-type.label','Serie type')"
+    :label="$props.label ?? $tr('autocomplete.serie-type.label','Serie type')"
     :items="serieTypeItems"
-    :modelValue="modelValue"
+    :modelValue="$props.modelValue"
     @update:modelValue="$emit('update:modelValue', $event)"
     v-bind="$attrs"
   />

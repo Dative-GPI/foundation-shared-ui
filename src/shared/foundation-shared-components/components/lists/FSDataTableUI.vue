@@ -156,7 +156,7 @@
         :itemsPerPage="innerRowsPerPage"
         :selectable="$props.selectable"
         :hover="!$props.sortDraggable"
-        :itemValue="itemValue"
+        :itemValue="$props.itemValue"
         :loading="$props.loading"
         :rowProps="rowProps"
         :fixedHeader="true"
@@ -165,7 +165,7 @@
         :page="innerPage"
         :class="classes"
         :style="style"
-        :modelValue="modelValue"
+        :modelValue="$props.modelValue"
         @auxclick:row="onClickLibrary.row"
         @click:row="onClickLibrary.row"
         @update:sortBy="innerSortBy = $event ? $event[0] : null"
@@ -208,7 +208,7 @@
             width="hug"
           >
             <FSCheckbox
-              :modelValue="modelValue.includes(props.item[itemValue])"
+              :modelValue="$props.modelValue.includes(props.item[$props.itemValue])"
               @update:modelValue="toggleSelect(props.item)"
             />
           </FSRow>
@@ -278,8 +278,8 @@
                   >
                     <FSCheckbox
                       v-if="$props.selectable"
-                      :modelValue="props.item.items.every((item) => modelValue.includes(item.key))"
-                      :indeterminate="modelValue.some((id) => props.item.items.some((item) => item.key === id)) && !props.item.items.every((item) => modelValue.includes(item.key))"
+                      :modelValue="props.item.items.every((item) => $props.modelValue.includes(item.key))"
+                      :indeterminate="$props.modelValue.some((id) => props.item.items.some((item) => item.key === id)) && !props.item.items.every((item) => $props.modelValue.includes(item.key))"
                       @update:modelValue="toggleSelectGroup(props.item)"
                     />
                     <FSText>
@@ -404,7 +404,7 @@
               >
                 <FSRow>
                   <FSText>
-                    {{ $tr("data-table.some-selected", "{0} element(s) selected", modelValue.length.toString()) }}
+                    {{ $tr("data-table.some-selected", "{0} element(s) selected", $props.modelValue.length.toString()) }}
                   </FSText>
                 </FSRow>
               </template>
@@ -498,14 +498,14 @@
                 <FSDataIteratorItem
                   v-if="item.type === 'item'"
                   :leftColor="$props.rowColor ? $props.rowColor(item.raw) : null"
-                  :headers="innerHeaders.filter(h => h.value == null || !sneakyHeaders.includes(h.value))"
+                  :headers="innerHeaders.filter(h => h.value == null || !$props.sneakyHeaders.includes(h.value))"
                   :selectable="$props.selectable"
                   :singleSelect="$props.singleSelect"
                   :to="$props.itemTo && $props.itemTo(item.raw)"
                   :bottomColor="$props.color"
                   :item="item.raw"
                   :key="index"
-                  :modelValue="modelValue.includes(item.raw[itemValue])"
+                  :modelValue="$props.modelValue.includes(item.raw[$props.itemValue])"
                   @update:modelValue="toggleSelect(item.raw)"
                   v-bind="onClickLibrary.clickable ? {
                     onClick: (event: MouseEvent) => onClickLibrary.mobile(event, item),
@@ -581,7 +581,7 @@
               >
                 <FSRow>
                   <FSText>
-                    {{ $tr("data-table.some-selected", "{0} element(s) selected", modelValue.length.toString()) }}
+                    {{ $tr("data-table.some-selected", "{0} element(s) selected", $props.modelValue.length.toString()) }}
                   </FSText>
                 </FSRow>
               </template>
@@ -671,14 +671,14 @@
               >
                 <FSDataIteratorItem
                   :leftColor="$props.rowColor ? $props.rowColor(item.raw) : null"
-                  :headers="innerHeaders.filter(h => h.value == null || !sneakyHeaders.includes(h.value))"
+                  :headers="innerHeaders.filter(h => h.value == null || !$props.sneakyHeaders.includes(h.value))"
                   :selectable="$props.selectable"
                   :singleSelect="$props.singleSelect"
                   :to="$props.itemTo && $props.itemTo(item.raw)"
                   :bottomColor="$props.color"
                   :item="item.raw"
                   :key="index"
-                  :modelValue="modelValue.includes(item.raw[itemValue])"
+                  :modelValue="$props.modelValue.includes(item.raw[$props.itemValue])"
                   @update:modelValue="toggleSelect(item.raw)"
                   v-bind="onClickLibrary.clickable ? {
                     onClick: (event: MouseEvent) => onClickLibrary.mobile(event, item),

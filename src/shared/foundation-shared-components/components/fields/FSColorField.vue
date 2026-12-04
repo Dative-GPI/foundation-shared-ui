@@ -52,7 +52,7 @@
           v-if="!$props.onlyBaseColors"
           class="fs-color-field-picker"
           mode="hexa"
-          :modes="allowOpacity ? ['hexa', 'rgba'] : ['hex', 'rgb']"
+          :modes="$props.allowOpacity ? ['hexa', 'rgba'] : ['hex', 'rgb']"
           :elevation="0"
           :modelValue="fullColor"
           @update:modelValue="onSubmit"

@@ -6,7 +6,7 @@
   >
     <slot
       name="item"
-      :item="{ label, icon, imageId, id }"
+      :item="{ label: $props.label, icon: $props.icon, imageId: $props.imageId, id: $props.id }"
     >
       <FSRow
         align="center-left"
@@ -18,7 +18,7 @@
         />
         <slot
           name="itemContent"
-          :item="{ label, icon, imageId, id }"
+          :item="{ label: $props.label, icon: $props.icon, imageId: $props.imageId, id: $props.id }"
         >
           <!-- TODO : add draggable option -->
           <FSImage

@@ -5,7 +5,7 @@
     :required="$props.required"
     :disabled="$props.disabled"
     :label="$props.label"
-    :messages="messages"
+    :messages="$props.messages"
   >
     <FSCol
       gap="12px"
@@ -63,7 +63,7 @@
               <FSSpan
                 font="text-overline"
               >
-                {{ $tr('entity-field.selected', '{0} selected(s)', itemsCount) }}
+                {{ $tr('entity-field.selected', '{0} selected(s)', $props.itemsCount) }}
               </FSSpan>
             </FSRow>
           </FSColor>

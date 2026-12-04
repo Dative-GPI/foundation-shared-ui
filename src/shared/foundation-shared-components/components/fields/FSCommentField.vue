@@ -4,7 +4,7 @@
       align="top-left"
     >
       <FSImage
-        :imageId="userImageId"
+        :imageId="$props.userImageId"
         width="32px"
         height="32px"
         rounded="circle"
@@ -28,8 +28,8 @@
         <FSButton
           prependIcon="mdi-send-outline"
           :color="ColorEnum.Primary"
-          :loading="creating"
-          :label="buttonLabel ?? $tr('ui.common.publish','Publish')"
+          :loading="$props.creating"
+          :label="$props.buttonLabel ?? $tr('ui.common.publish','Publish')"
           @click="onSubmit"
         />
       </FSRow>

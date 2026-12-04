@@ -41,9 +41,9 @@
   >
     <slot
       name="default"
-      :label="label"
-      :icon="icon"
-      :iconBis="iconBis"
+      :label="$props.label"
+      :icon="$props.icon"
+      :iconBis="$props.iconBis"
       :timeStart="epochToShortTimeOnlyFormat($props.start)"
       :timeEnd="epochToShortTimeOnlyFormat($props.end)"
       :variant="$props.variant"

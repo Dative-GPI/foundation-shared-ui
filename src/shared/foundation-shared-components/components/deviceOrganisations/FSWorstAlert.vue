@@ -24,7 +24,7 @@
       </FSBadge>
     </template>
     <FSWorstAlertCard
-      :deviceAlert="deviceWorstAlert"
+      :deviceAlert="$props.deviceWorstAlert"
       :alertTo="$props.alertTo"
       @close="menu = false"
     />

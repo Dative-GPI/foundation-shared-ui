@@ -5,7 +5,7 @@
   >
     <FSRadioGroup
       :values="availablePeriods"
-      :disabled="disabled"
+      :disabled="$props.disabled"
       v-model="selectedPeriod"
     />
     <FSRow
@@ -19,25 +19,25 @@
       />
       <FSPeriodicDailyField
         v-if="selectedPeriod === CronPeriod.Daily"
-        :disabled="disabled"
+        :disabled="$props.disabled"
         :modelValue="$props.modelValue.split(' ')"
         @update:modelValue="$emit('update:modelValue', $event.join(' '))"
       />
       <FSPeriodicWeeklyField
         v-else-if="selectedPeriod === CronPeriod.Weekly"
-        :disabled="disabled"
+        :disabled="$props.disabled"
         :modelValue="$props.modelValue.split(' ')"
         @update:modelValue="$emit('update:modelValue', $event.join(' '))"
       />
       <FSPeriodicMonthlyField
         v-else-if="selectedPeriod === CronPeriod.Monthly"
-        :disabled="disabled"
+        :disabled="$props.disabled"
         :modelValue="$props.modelValue.split(' ')"
         @update:modelValue="$emit('update:modelValue', $event.join(' '))"
       />
       <FSPeriodicYearlyField
         v-else-if="selectedPeriod === CronPeriod.Yearly"
-        :disabled="disabled"
+        :disabled="$props.disabled"
         :modelValue="$props.modelValue.split(' ')"
         @update:modelValue="$emit('update:modelValue', $event.join(' '))"
       />

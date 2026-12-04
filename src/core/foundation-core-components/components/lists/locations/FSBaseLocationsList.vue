@@ -4,7 +4,7 @@
     :loading="fetchingLocations"
     :items="locations"
     :selectable="$props.selectable"
-    :tableCode="tableCode"
+    :tableCode="$props.tableCode"
     :modelValue="$props.modelValue"
     @update:modelValue="$emit('update:modelValue', $event)"
     v-bind="$attrs"

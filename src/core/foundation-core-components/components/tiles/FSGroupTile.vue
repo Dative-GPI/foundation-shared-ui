@@ -2,7 +2,7 @@
   <FSLoadTile
     v-if="getting"
     :selectable="$props.selectable"
-    :modelValue="modelValue"
+    :modelValue="$props.modelValue"
     @update:modelValue="$emit('update:modelValue', $event)"
   />
   <FSGroupTileUI
@@ -13,7 +13,7 @@
     :recursiveGroupsIds="entity.recursiveGroupsIds"
     :recursiveDeviceOrganisationsIds="entity.recursiveDeviceOrganisationsIds"
     :selectable="$props.selectable"
-    :modelValue="modelValue"
+    :modelValue="$props.modelValue"
     @update:modelValue="$emit('update:modelValue', $event)"
     v-bind="$attrs"
   />

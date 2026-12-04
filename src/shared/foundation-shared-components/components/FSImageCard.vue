@@ -1,8 +1,8 @@
 <template>
   <FSCard
     class="fs-image-card"
-    :height="height"
-    :width="width"
+    :height="$props.height"
+    :width="$props.width"
     :style="style"
     v-bind="$attrs"
   >

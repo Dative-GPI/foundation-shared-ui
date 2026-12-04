@@ -2,7 +2,7 @@
   <FSAutocompleteField
     :label="label ?? $tr('autocomplete.operation-on.label','Operation on')"
     :items="operationOnItems"
-    :modelValue="modelValue"
+    :modelValue="$props.modelValue"
     @update:modelValue="$emit('update:modelValue', $event)"
     v-bind="$attrs"
   />

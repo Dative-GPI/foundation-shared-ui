@@ -57,7 +57,7 @@
         :items="dateTypeItems"
         :hideHeader="true"
         :clearable="false"
-        :modelValue="modelValue?.variant ?? DateType.Local"
+        :modelValue="$props.modelValue?.variant ?? DateType.Local"
         @update:modelValue="onUpdateVariant"
       />
     </FSRow>

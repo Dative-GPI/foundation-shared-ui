@@ -89,7 +89,7 @@
               v-for="event in getDayEvents(day.dayStartEpoch)"
               :key="event.id"
               :now="$props.now"
-              :variant="event.end < now ? 'past' : event.start > now ? 'future' : 'current'"
+              :variant="event.end < $props.now ? 'past' : event.start > $props.now ? 'future' : 'current'"
               :dayStart="day.dayStartEpoch"
               :label="event.label"
               :start="event.start"

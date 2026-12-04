@@ -60,7 +60,7 @@
       v-else-if="$props.customProperty.dataType === PropertyDataType.Icon"
       :disabled="$props.disabled"
       :label="$props.label" 
-      :modelValue="modelValue"
+      :modelValue="$props.modelValue"
       @update:modelValue="onUpdate"
     />
   </template>

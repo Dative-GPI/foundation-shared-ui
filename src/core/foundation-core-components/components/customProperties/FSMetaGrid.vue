@@ -20,7 +20,7 @@
       <FSMetaValue
         v-if="!metaItem.value.hideDefault && metaItem.customProperty"
         :customProperty="metaItem.customProperty"
-        :meta="meta"
+        :meta="$props.meta"
       />
     </template>
     <template
@@ -31,7 +31,7 @@
       <FSMetaValue
         v-if="metaItem.value.hideDefault && metaItem.customProperty"
         :customProperty="metaItem.customProperty"
-        :meta="meta"
+        :meta="$props.meta"
       />
     </template>
   </FSGrid>

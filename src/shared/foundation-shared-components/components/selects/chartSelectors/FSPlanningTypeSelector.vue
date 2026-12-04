@@ -1,8 +1,8 @@
 <template>
   <FSAutocompleteField
-    :label="label ?? $tr('autocomplete.planning-type.label','Planning type')"
+    :label="$props.label ?? $tr('autocomplete.planning-type.label','Planning type')"
     :items="planningTypeItems"
-    :modelValue="modelValue"
+    :modelValue="$props.modelValue"
     @update:modelValue="$emit('update:modelValue', $event)"
     v-bind="$attrs"
   />

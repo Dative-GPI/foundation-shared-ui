@@ -2,7 +2,7 @@
   <FSToggleSet
     :hideHeader="true"
     :values="axisTypeItems"
-    :modelValue="modelValue"
+    :modelValue="$props.modelValue"
     @update:modelValue="$emit('update:modelValue', $event)"
     v-bind="$attrs"
   />

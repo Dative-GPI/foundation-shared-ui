@@ -1,8 +1,8 @@
 <template>
   <FSAutocompleteField
-    :label="label ?? $tr('autocomplete.display-as.label','Display as')"
+    :label="$props.label ?? $tr('autocomplete.display-as.label','Display as')"
     :items="displayAsItems"
-    :modelValue="modelValue"
+    :modelValue="$props.modelValue"
     @update:modelValue="$emit('update:modelValue', $event)"
     v-bind="$attrs"
   />

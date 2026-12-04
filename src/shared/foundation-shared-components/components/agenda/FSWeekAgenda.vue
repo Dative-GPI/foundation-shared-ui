@@ -107,8 +107,8 @@
             <FSAgendaHorizontalEvent
               v-for="event in getDayEvents(day.dayStartEpoch)"
               :key="event.id"
-              :variant="event.end < now ? 'past' : event.start > now ? 'future' : 'current'"
-              :now="now"
+              :variant="event.end < $props.now ? 'past' : event.start > $props.now ? 'future' : 'current'"
+              :now="$props.now"
               :dayStart="day.dayStartEpoch"
               :label="event.label"
               :start="event.start"

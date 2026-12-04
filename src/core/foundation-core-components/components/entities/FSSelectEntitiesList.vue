@@ -19,7 +19,7 @@
             :entity-type="$props.entityType"
             :filters="simpleListFilters"
             :showEdit="false"
-            :showRemove="showRemove"
+            :showRemove="$props.showRemove"
             @click:remove="onRemove"
             direction="row"
           />

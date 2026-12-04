@@ -46,8 +46,8 @@
             <FSAgendaVerticalEvent
               v-for="event in dayEvents"
               :key="event.id"
-              :variant="event.end < now ? 'past' : event.start > now ? 'future' : 'current'"
-              :now="now"
+              :variant="event.end < $props.now ? 'past' : event.start > $props.now ? 'future' : 'current'"
+              :now="$props.now"
               :dayStart="$props.start"
               :label="event.label"
               :start="event.start"

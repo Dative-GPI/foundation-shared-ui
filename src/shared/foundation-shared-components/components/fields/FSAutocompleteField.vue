@@ -26,7 +26,7 @@
       :required="$props.required"
       :label="$props.label"
       :rules="$props.rules"
-      :messages="messages"
+      :messages="$props.messages"
       :readonly="true"
       :modelValue="mobileValue"
       @click="openMobileOverlay"
@@ -221,7 +221,7 @@
     :required="$props.required"
     :disabled="$props.disabled"
     :label="$props.label"
-    :messages="messages"
+    :messages="$props.messages"
     :maxWidth="$props.maxWidth"
   >
     <FSToggleSet

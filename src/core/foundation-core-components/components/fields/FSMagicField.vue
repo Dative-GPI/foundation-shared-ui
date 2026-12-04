@@ -1,7 +1,7 @@
 <template>
   <component
     v-if="!$props.useOnlyAllowedValues"
-    :is="get(type)"
+    :is="get($props.type)"
     :modelValue="valueToInput"
     @update:modelValue="inputToValue"
     v-bind="{ ...$attrs, ...bindedProps }"

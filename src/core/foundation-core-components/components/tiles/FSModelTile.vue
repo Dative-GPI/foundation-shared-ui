@@ -2,7 +2,7 @@
   <FSLoadTile
     v-if="getting"
     :selectable="$props.selectable"
-    :modelValue="modelValue"
+    :modelValue="$props.modelValue"
     @update:modelValue="$emit('update:modelValue', $event)"
   />
   <FSModelTileUI
@@ -11,7 +11,7 @@
     :label="entity.label"
     :code="entity.code"
     :selectable="$props.selectable"
-    :modelValue="modelValue"
+    :modelValue="$props.modelValue"
     @update:modelValue="$emit('update:modelValue', $event)"
     v-bind="$attrs"
   />
