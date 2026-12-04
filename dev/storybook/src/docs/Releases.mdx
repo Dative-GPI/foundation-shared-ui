@@ -1,0 +1,103 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Foundation-UI/Releases" />
+
+# Releases
+
+What changes for an application that uses `@dative-gpi/foundation-*`, version by version, newest first.
+Each entry says what changed, what to check or change in your code, and which story shows it.
+
+The rest of this Storybook documents the latest `main`. An application pinned to an older version may not have
+what it shows yet: check here since which version a prop, an event or a behaviour exists.
+
+## Next version (unreleased, after 1.1.40)
+
+### Undeclared attributes reach a component once ([#761](https://github.com/Dative-GPI/foundation-shared-ui/pull/761))
+
+21 components relay their attributes to an inner element: the fields (`FSTextField`, `FSSelectField`, `FSTagField`,
+`FSTextArea`, `FSTimeField`, `FSTreeViewField`…), `FSCheckbox`, `FSRadio`, `FSSwitch`, `FSSlider`, `FSRangeSlider`, the
+`FSButtonFile*` buttons and `FSButton` with `variant="icon"`. Each attribute used to reach both the root and the inner
+element. Now:
+
+- an undeclared `class` or `style` applies to the **root only**;
+- an undeclared listener (`@keydown`, `@keyup`…) is bound to the **inner element only**, so it runs once instead of twice;
+- every other attribute (`id`, `name`, `aria-*`…) still reaches both.
+
+To check in your application:
+
+- a `style` or `class` that adds spacing or size: it applied twice, it now applies once. For example
+  `<FSSwitch style="padding-top: 32px">` moved the switch 32 px below its label; it now lines up with it;
+- a `style` that rotates or moves an icon button (`variant="icon"`): two rotations of 180° showed none, one now shows;
+- a handler that guarded against being called twice can drop the guard;
+- on mobile, select, autocomplete, date and tree-view fields open their overlay on a tap on the input, not on the label.
+
+### Parents receive each event once ([#762](https://github.com/Dative-GPI/foundation-shared-ui/pull/762))
+
+These components relayed an event without declaring it, so the parent's handler ran twice:
+
+- `update:modelValue`: `FSFolderTile`, `FSGroupTile`, `FSDashboardOrganisationTile`, `FSDashboardOrganisationTypeTile`,
+  `FSDashboardShallowTile`, `FSUserOrganisationTile`, `FSServiceAccountOrganisationTile`, `FSTilePlaylistsList`,
+  `FSTileUserOrganisationsList`, `FSSlider`;
+- `error`: `FSImageUI`.
+
+A handler that toggled a value cancelled itself; one that assigns the new value sees no difference:
+
+```vue
+<template>
+  <FSFolderTile
+    :folderId="folderId"
+    :modelValue="selected"
+    @update:modelValue="onSelect"
+  />
+</template>
+
+<script lang="ts">
+import { defineComponent, ref } from "vue";
+
+import FSFolderTile from "@dative-gpi/foundation-core-components/components/tiles/FSFolderTile.vue";
+
+export default defineComponent({
+  name: "FolderPicker",
+  components: { FSFolderTile },
+  props: {
+    folderId: { type: String, required: true }
+  },
+  setup() {
+    const selected = ref(false);
+
+    // Assign the value the event carries: right before and after this release.
+    // `selected.value = !selected.value` toggled twice before this release, so it did nothing.
+    const onSelect = (value: boolean): void => {
+      selected.value = value;
+    };
+
+    return { selected, onSelect };
+  }
+});
+</script>
+```
+
+Stories that check it: `core-components-tiles-folder--selection-emits-once`, `shared-components-slider--change-emits-once`,
+`shared-components-imageui--load-error-emits-once`.
+
+### Other fixes
+
+- `FSInstantPicker`, `FSRangePicker`: the playback timer stops when the picker is unmounted (stories
+  `shared-components-instantpicker--stops-playing-when-unmounted`, `shared-components-rangepicker--stops-playing-when-unmounted`).
+- `FSFolderTile` shows its number of dashboards (it always showed 0).
+- `FSDialog` applies a responsive width given as an array.
+- `WIDGET_TEMPLATE_URL` and `NOTIFICATION_URL` encode their id, like the other URL functions.
+- 25 components carried a wrong or no `name`: Vue warnings and devtools now show the right one.
+
+### API changes
+
+- `FSChatBot`, `FSDialogChatBotUsageLimitBody`, `FSChatbotUsageMenu` emit `click:askForAuthorization` instead of
+  `click:ask-for-authorization`. Nothing to do: `@click:ask-for-authorization` in a template still works.
+- `useMagicFieldProvider` and `useDataTables` move from `@dative-gpi/foundation-core-services` to
+  `@dative-gpi/foundation-core-components/composables`: change the import.
+- `FSEditImageUI` `aspectRatio` is a `number`.
+- `FSMenu` `scrollStrategy` takes Vuetify's values only.
+- `FSDataTable` `items` is declared and required.
+- `font="text-h4"` is removed from `FSText`, `FSLabel` and `FSDivider`, as from the design system: use another font.
+- `useRouting` also accepts any `RouteLocationRaw`. Nothing to do.
+
