@@ -1,8 +1,8 @@
 <template>
   <FSTextField
     :type="type"
-    :disabled="$props.disabled"
-    :modelValue="$props.modelValue"
+    :disabled="props.disabled"
+    :modelValue="props.modelValue"
     @update:modelValue="$emit('update:modelValue', $event)"
     v-bind="$attrs"
   >
@@ -20,7 +20,7 @@
     >
       <FSButton
         variant="icon"
-        :disabled="$props.disabled"
+        :disabled="props.disabled"
         :color="ColorEnum.Dark"
         :icon="icon"
         @click="onToggle"
@@ -95,6 +95,7 @@ export default defineComponent({
     };
 
     return {
+      props,
       ColorEnum,
       type,
       icon,

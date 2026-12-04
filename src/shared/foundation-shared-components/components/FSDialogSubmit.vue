@@ -1,9 +1,9 @@
 <template>
   <FSDialog
-    :subtitle="$props.subtitle"
-    :title="$props.title"
-    :width="$props.width"
-    :modelValue="$props.modelValue"
+    :subtitle="props.subtitle"
+    :title="props.title"
+    :width="props.width"
+    :modelValue="props.modelValue"
     @update:modelValue="$emit('update:modelValue', $event)"
     v-bind="$attrs"
   >
@@ -33,23 +33,23 @@
             :wrap="false"
           >
             <FSButton
-              v-if="$props.showCancelButton"
-              :prependIcon="$props.cancelButtonPrependIcon"
-              :appendIcon="$props.cancelButtonAppendIcon"
-              :variant="$props.cancelButtonVariant"
-              :color="$props.cancelButtonColor"
+              v-if="props.showCancelButton"
+              :prependIcon="props.cancelButtonPrependIcon"
+              :appendIcon="props.cancelButtonAppendIcon"
+              :variant="props.cancelButtonVariant"
+              :color="props.cancelButtonColor"
               :label="cancelLabel"
               @click="$emit('update:modelValue', false)"
             />
             <FSButton
-              v-if="$props.showSubmitButton"
-              :prependIcon="$props.submitButtonPrependIcon"
-              :appendIcon="$props.submitButtonAppendIcon"
-              :variant="$props.submitButtonVariant"
-              :color="$props.submitButtonColor"
-              :disabled="$props.disabled"
+              v-if="props.showSubmitButton"
+              :prependIcon="props.submitButtonPrependIcon"
+              :appendIcon="props.submitButtonAppendIcon"
+              :variant="props.submitButtonVariant"
+              :color="props.submitButtonColor"
+              :disabled="props.disabled"
               :label="submitLabel"
-              :load="$props.load"
+              :load="props.load"
               @click="$emit('click:submitButton')"
             />
           </FSRow>
@@ -193,6 +193,7 @@ export default defineComponent({
     });
 
     return {
+      props,
       cancelLabel,
       submitLabel,
       ColorEnum,

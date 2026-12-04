@@ -26,7 +26,7 @@
           >
             <FSMetaValue
               :meta="{ code: customPropertyValue.value }"
-              :customProperty="$props.customProperty"
+              :customProperty="props.customProperty"
             />
           </FSCol>
         </FSRow>
@@ -83,6 +83,7 @@ export default defineComponent({
     }, { immediate: true });
 
     return {
+      props,
       customPropertyValues,
       dialog,
       epochToLongTimeFormat

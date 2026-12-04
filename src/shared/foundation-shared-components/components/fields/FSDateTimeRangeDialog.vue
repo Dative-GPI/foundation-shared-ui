@@ -1,8 +1,8 @@
 <template>
   <FSDialogSubmit
-    :title="$props.label"
-    :submitButtonColor="$props.color"
-    :modelValue="$props.dialog"
+    :title="props.label"
+    :submitButtonColor="props.color"
+    :modelValue="props.dialog"
     :disabled="!valid"
     @update:modelValue="$emit('cancel')"
     @click:submitButton="onSubmit"
@@ -12,20 +12,20 @@
     >
       <FSCol>
         <FSCalendarTwin
-          :color="$props.color"
+          :color="props.color"
           v-model="innerDateRange"
         />
         <FSRow>
           <FSCol>
             <FSClock
-              :color="$props.color"
+              :color="props.color"
               :date="innerDateLeft"
               v-model="innerTimeLeft"
             />
           </FSCol>
           <FSCol>
             <FSClock
-              :color="$props.color"
+              :color="props.color"
               :date="innerDateRight"
               v-model="innerTimeRight"
             />
@@ -146,6 +146,7 @@ export default defineComponent({
     };
 
     return {
+      props,
       valid,
       innerDateLeft,
       innerTimeLeft,

@@ -2,8 +2,8 @@
   <FSSelectField
     itemTitle="labelDefault"
     itemValue="hiddenCode"
-    :items="$props.items"
-    :modelValue="$props.modelValue"
+    :items="props.items"
+    :modelValue="props.modelValue"
     @update:modelValue="$emit('update:modelValue', $event)"
     v-bind="$attrs"
   />
@@ -30,6 +30,11 @@ export default defineComponent({
       default: null
     }
   },
-  emits: ["update:modelValue"]
+  emits: ["update:modelValue"],
+  setup(props) {
+    return {
+      props
+    };
+  }
 });
 </script>

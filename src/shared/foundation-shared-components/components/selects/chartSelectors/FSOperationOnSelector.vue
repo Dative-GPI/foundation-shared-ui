@@ -2,7 +2,7 @@
   <FSAutocompleteField
     :label="label ?? $tr('autocomplete.operation-on.label','Operation on')"
     :items="operationOnItems"
-    :modelValue="modelValue"
+    :modelValue="props.modelValue"
     @update:modelValue="$emit('update:modelValue', $event)"
     v-bind="$attrs"
   />
@@ -34,11 +34,11 @@ export default defineComponent({
       required: false
     }
   },
-  emits: ['update:modelValue'],
-  setup() {
+  emits: ["update:modelValue"],
+  setup(props) {
     
     const operationOnItems = computed(()=>{
-      return getEnumEntries(OperationOn).filter(f=>f.value != OperationOn.None).map((f)=>{
+      return getEnumEntries(OperationOn).filter(f=>f.value !== OperationOn.None).map((f)=>{
         return {
           id: f.value,
           label: operationOnLabel(f.value)
@@ -47,6 +47,7 @@ export default defineComponent({
     });
 
     return {
+      props,
       operationOnItems
     }
   }

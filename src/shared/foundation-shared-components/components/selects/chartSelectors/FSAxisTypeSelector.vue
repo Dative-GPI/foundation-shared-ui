@@ -2,7 +2,7 @@
   <FSToggleSet
     :hideHeader="true"
     :values="axisTypeItems"
-    :modelValue="modelValue"
+    :modelValue="props.modelValue"
     @update:modelValue="$emit('update:modelValue', $event)"
     v-bind="$attrs"
   />
@@ -30,8 +30,8 @@ export default defineComponent({
       required: false
     }
   },
-  emits: ['update:modelValue'],
-  setup() {
+  emits: ["update:modelValue"],
+  setup(props) {
 
     const axisTypeItems = computed(()=>{
       return getEnumEntries(AxisType).map((f)=>{
@@ -43,6 +43,7 @@ export default defineComponent({
     });
 
     return {
+      props,
       axisTypeItems
     }
   }

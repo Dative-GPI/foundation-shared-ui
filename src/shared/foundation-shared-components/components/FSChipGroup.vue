@@ -1,10 +1,10 @@
 <template>
   <FSWrapGroup
-    v-if="$props.variant == ChipGroupVariants.Wrap"
+    v-if="props.variant == ChipGroupVariants.Wrap"
     v-bind="$attrs"
   >
     <template
-      v-for="(item, index) in $props.items"
+      v-for="(item, index) in props.items"
       :key="index"
     >
       <slot
@@ -12,8 +12,8 @@
         v-bind="{ index, item }"
       >
         <FSChip
-          :variant="$props.chipVariant"
-          :color="$props.color"
+          :variant="props.chipVariant"
+          :color="props.color"
           :label="item.label ?? item"
         />
       </slot>
@@ -21,11 +21,11 @@
     <slot />
   </FSWrapGroup>
   <FSSlideGroup
-    v-else-if="$props.variant == ChipGroupVariants.Slide"
+    v-else-if="props.variant == ChipGroupVariants.Slide"
     v-bind="$attrs"
   >
     <template
-      v-for="(item, index) in $props.items"
+      v-for="(item, index) in props.items"
       :key="index"
     >
       <slot
@@ -33,8 +33,8 @@
         v-bind="{ index, item }"
       >
         <FSChip
-          :variant="$props.chipVariant"
-          :color="$props.color"
+          :variant="props.chipVariant"
+          :color="props.color"
           :label="item.label ?? item"
         />
       </slot>
@@ -42,11 +42,11 @@
     <slot />
   </FSSlideGroup>
   <FSRow
-    v-else-if="$props.variant == ChipGroupVariants.Menu && $props.items"
+    v-else-if="props.variant == ChipGroupVariants.Menu && props.items"
     :wrap="false"
   >
     <template
-      v-for="(item, index) in $props.items.slice(0, $props.maxItems ?? $props.items.length)"
+      v-for="(item, index) in props.items.slice(0, props.maxItems ?? props.items.length)"
       :key="index"
     >
       <slot
@@ -54,14 +54,14 @@
         v-bind="{ index, item }"
       >
         <FSChip
-          :variant="$props.chipVariant"
-          :color="$props.color"
+          :variant="props.chipVariant"
+          :color="props.color"
           :label="item.label ?? item"
         />
       </slot>
     </template>
     <FSMenu
-      v-if="$props.maxItems && $props.items.length > $props.maxItems"
+      v-if="props.maxItems && props.items.length > props.maxItems"
       location="bottom end"
       v-model="menuOpen"
     >
@@ -71,7 +71,7 @@
         <FSChip
           v-bind="activatorProps"
           variant="full"
-          :label="`+${$props.items.length - $props.maxItems}`"
+          :label="`+${props.items.length - props.maxItems}`"
           :color="menuActivatorColor"
           :clickable="true"
         />
@@ -94,7 +94,7 @@
           gap="12px"
         >
           <template
-            v-for="(item, index) in $props.items"
+            v-for="(item, index) in props.items"
             :key="index"
           >
             <slot
@@ -102,8 +102,8 @@
               v-bind="{ index, item }"
             >
               <FSChip
-                :variant="$props.chipVariant"
-                :color="$props.color"
+                :variant="props.chipVariant"
+                :color="props.color"
                 :label="item.label ?? item"
               />
             </slot>
@@ -177,6 +177,7 @@ export default defineComponent({
     });
 
     return {
+      props,
       menuActivatorColor,
       ChipGroupVariants,
       ColorEnum,

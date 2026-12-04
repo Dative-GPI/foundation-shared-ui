@@ -3,20 +3,20 @@
     v-bind="$attrs"
   >
     <FSAutocompleteField
-      v-if="$props.showSelector"
-      :hideHeader="$props.hideHeader"
-      :clearable="$props.clearable"
-      :label="label ?? $tr('ui.common.plot-per','Plot per')"
+      v-if="props.showSelector"
+      :hideHeader="props.hideHeader"
+      :clearable="props.clearable"
+      :label="props.label ?? $tr('ui.common.plot-per','Plot per')"
       :items="plotPerItems"
-      v-bind="$props.plotPerSelectorProps"
+      v-bind="props.plotPerSelectorProps"
       v-model="actualPlotPer"
     />
     <FSAutocompleteGrouping
       v-if="actualPlotPer === PlotPer.Grouping && showGroupingAutocomplete"
-      :hideHeader="$props.hideHeader"
-      :clearable="$props.clearable"
+      :hideHeader="props.hideHeader"
+      :clearable="props.clearable"
       :toggleSetDisabled="true"
-      v-bind="$props.groupingAutocompleteProps"
+      v-bind="props.groupingAutocompleteProps"
       v-model="actualGroupingId"
     />
   </FSRow>
@@ -85,7 +85,7 @@ export default defineComponent({
       default: true
     }
   },
-  emits: ['update:modelValue'],
+  emits: ["update:modelValue"],
   setup(props, { emit }) {
     const actualPlotPer = ref(PlotPer.None);
     const actualGroupingId = ref<string | null>(null)
@@ -99,7 +99,7 @@ export default defineComponent({
           }
         })
       }
-      return getEnumEntries(PlotPer).filter(f=>f.value != PlotPer.None).map((f)=>{
+      return getEnumEntries(PlotPer).filter(f=>f.value !== PlotPer.None).map((f)=>{
         return {
           id: f.value,
           label: plotPerLabel(f.value)
@@ -113,13 +113,14 @@ export default defineComponent({
     }, { immediate: true });
 
     watch([actualPlotPer, actualGroupingId], () => {
-      emit('update:modelValue', {
+      emit("update:modelValue", {
         plotPer: actualPlotPer.value,
         groupingId: actualGroupingId.value
       });
     });
 
     return {
+      props,
       actualGroupingId,
       actualPlotPer,
       plotPerItems,

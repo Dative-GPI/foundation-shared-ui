@@ -4,26 +4,26 @@
     v-bind="rootAttrs($attrs)"
   >
     <FSBaseField
-      :label="$props.label"
-      :description="$props.description"
-      :required="$props.required"
-      :disabled="$props.disabled"
+      :label="props.label"
+      :description="props.description"
+      :required="props.required"
+      :disabled="props.disabled"
       v-bind="innerAttrs($attrs)"
     >
       <FSRow>
         <FSColorField
-          v-for="colorIndex in $props.colorCount"
-          :allowOpacity="$props.allowOpacity"
-          :modelValue="$props.modelValue[colorIndex - 1]"
-          :required="$props.required"
-          :disabled="$props.disabled"
+          v-for="colorIndex in props.colorCount"
+          :allowOpacity="props.allowOpacity"
+          :modelValue="props.modelValue[colorIndex - 1]"
+          :required="props.required"
+          :disabled="props.disabled"
           :key="colorIndex"
-          @update:modelValue="$emit('update:modelValue', $props.modelValue.map((color, i) => colorIndex === i + 1 ? $event : color))"
+          @update:modelValue="$emit('update:modelValue', props.modelValue.map((color, i) => colorIndex === i + 1 ? $event : color))"
         />
       </FSRow>
       <FSSelectField
         class="fs-gradient-field-select"
-        :disabled="$props.disabled"
+        :disabled="props.disabled"
         :clearable="false"
         :items="items"
         modelValue="custom"
@@ -115,7 +115,7 @@ export default defineComponent({
 
     const allGradients = computed<Record<string, string[]>>(() => {
       return {
-        'custom': [
+        "custom": [
           ...props.modelValue
         ],
         ...presetGradients
@@ -134,6 +134,7 @@ export default defineComponent({
     return {
       innerAttrs,
       rootAttrs,
+      props,
       allGradients,
       items,
       encodeGradientCssColors

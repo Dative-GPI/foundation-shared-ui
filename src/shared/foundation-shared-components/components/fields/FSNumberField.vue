@@ -2,8 +2,8 @@
   <FSTextField
     class="fs-number-field"
     minWidth="80px"
-    :disabled="$props.disabled"
-    :modelValue="$props.modelValue?.toString()"
+    :disabled="props.disabled"
+    :modelValue="props.modelValue?.toString()"
     @update:modelValue="onUpdate"
     v-bind="$attrs"
   >
@@ -42,7 +42,7 @@ export default defineComponent({
     }
   },
   emits: ["update:modelValue"],
-  setup(_, { emit }) {
+  setup(props, { emit }) {
     const onUpdate = (value: string | null | undefined) => {
       if (value === "-") {
         return;
@@ -60,6 +60,7 @@ export default defineComponent({
     };
 
     return {
+      props,
       onUpdate
     };
   }

@@ -13,35 +13,35 @@
         hide-details
         inset
         :validateOn="validateOn"
-        :rules="$props.rules"
+        :rules="props.rules"
         :ripple="false"
         :style="style"
-        :disabled="$props.disabled"
-        :modelValue="$props.modelValue"
+        :disabled="props.disabled"
+        :modelValue="props.modelValue"
         @update:modelValue="onToggle"
         v-bind="innerAttrs($attrs)"
       />
       <FSCol>
         <FSSpan
-          v-if="$props.label"
+          v-if="props.label"
           class="fs-switch-label"
           :style="style"
           :font="font"
           @click.stop="onToggle"
         >
-          {{ $props.label }}
+          {{ props.label }}
         </FSSpan>
         <slot
           name="description"
         >
           <FSSpan
-            v-if="$props.description"
+            v-if="props.description"
             class="fs-switch-description"
             font="text-overline"
             :style="style"
             :lineClamp="2"
           >
-            {{ $props.description }}
+            {{ props.description }}
           </FSSpan>
         </slot>
       </FSCol>
@@ -53,12 +53,12 @@
           class="fs-switch"
           hide-details
           inset
-          :disabled="$props.disabled"
+          :disabled="props.disabled"
           :validateOn="validateOn"
-          :rules="$props.rules"
+          :rules="props.rules"
           :ripple="false"
           :style="style"
-          :modelValue="$props.modelValue"
+          :modelValue="props.modelValue"
           @update:modelValue="onToggle"
           v-bind="innerAttrs($attrs)"
         />
@@ -181,6 +181,7 @@ export default defineComponent({
     return {
       innerAttrs,
       rootAttrs,
+      props,
       validateOn,
       messages,
       style,

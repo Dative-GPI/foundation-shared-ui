@@ -24,9 +24,9 @@
         defaultMode="iterator"
         :loading="fetchingDataCategories"
         :items="dataCategories"
-        :modelValue="$props.modelValue"
+        :modelValue="props.modelValue"
         :showSearch="false"
-        :tableCode="$props.tableCode"
+        :tableCode="props.tableCode"
         :search="search"
         @update:modelValue="$emit('update:modelValue', $event)"
         v-bind="innerAttrs($attrs)"
@@ -151,6 +151,7 @@ export default defineComponent({
     return {
       innerAttrs,
       rootAttrs,
+      props,
       fetchingDataCategories,
       dataCategories,
       CardVariants,

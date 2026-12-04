@@ -2,14 +2,14 @@
   <FSDataTable
     defaultMode="iterator"
     :loading="fetchingDashboardExplorerElements"
-    :singleSelect="$props.singleSelect"
+    :singleSelect="props.singleSelect"
     :items="dashboardExplorerElements"
-    :selectable="$props.selectable"
-    :tableCode="$props.tableCode"
-    :itemTo="$props.itemTo"
-    :noSearch="$props.recursiveSearch"
+    :selectable="props.selectable"
+    :tableCode="props.tableCode"
+    :itemTo="props.itemTo"
+    :noSearch="props.recursiveSearch"
     :headersOptions="headersOptions"
-    :modelValue="$props.modelValue"
+    :modelValue="props.modelValue"
     @update:modelValue="onUpdate"
     v-model:search="search"
     v-bind="$attrs"
@@ -78,7 +78,7 @@
       <FSFolderTileUI
         v-if="item.type === DashboardExplorerElementType.Folder"
         :key="index"
-        :to="$props.itemTo && $props.itemTo(item)"
+        :to="props.itemTo && props.itemTo(item)"
         :imageId="item.imageId"
         :icon="item.icon"
         :label="item.label"
@@ -88,46 +88,46 @@
         :recursiveDashboardOrganisationsIds="item.recursiveDashboardOrganisationsIds"
         :recursiveDashboardShallowsIds="item.recursiveDashboardShallowsIds"
         :modelValue="isSelected(item.id)"
-        :selectable="$props.selectable"
+        :selectable="props.selectable"
         @update:modelValue="toggleSelect(item)"
       />
       <FSDashboardOrganisationTileUI
         v-if="item.type === DashboardExplorerElementType.DashboardOrganisation"
         :key="index"
-        :to="$props.itemTo && $props.itemTo(item)"
+        :to="props.itemTo && props.itemTo(item)"
         :bottomColor="item.colors"
         :imageId="item.imageId"
         :icon="item.icon"
         :label="item.label"
         :code="item.code"
         :modelValue="isSelected(item.id)"
-        :selectable="$props.selectable"
+        :selectable="props.selectable"
         @update:modelValue="toggleSelect(item)"
       />
       <FSDashboardShallowTileUI
         v-if="item.type === DashboardExplorerElementType.DashboardShallow"
         :key="index"
-        :to="$props.itemTo && $props.itemTo(item)"
+        :to="props.itemTo && props.itemTo(item)"
         :bottomColor="item.colors"
         :imageId="item.imageId"
         :icon="item.icon"
         :label="item.label"
         :code="item.code"
         :modelValue="isSelected(item.id)"
-        :selectable="$props.selectable"
+        :selectable="props.selectable"
         @update:modelValue="toggleSelect(item)"
       />
       <FSDashboardOrganisationTypeTileUI
         v-if="item.type === DashboardExplorerElementType.DashboardOrganisationType"
         :key="index"
-        :to="$props.itemTo && $props.itemTo(item)"
+        :to="props.itemTo && props.itemTo(item)"
         :bottomColor="item.colors"
         :imageId="item.imageId"
         :icon="item.icon"
         :label="item.label"
         :code="item.code"
         :modelValue="isSelected(item.id)"
-        :selectable="$props.selectable"
+        :selectable="props.selectable"
         @update:modelValue="toggleSelect(item)"
       />
     </template>
@@ -299,6 +299,7 @@ export default defineComponent({
     });
 
     return {
+      props,
       fetchingDashboardExplorerElements,
       DashboardExplorerElementType,
       dashboardExplorerElements,

@@ -1,7 +1,7 @@
 <template>
   <FSBaseMobileView
     v-if="isExtraSmall"
-    :variant="$props.variant"
+    :variant="props.variant"
     v-bind="$attrs"
   >
     <template
@@ -17,7 +17,7 @@
 
   <FSBaseDesktopView
     v-else
-    :variant="$props.variant"
+    :variant="props.variant"
     v-bind="$attrs"
   >
     <template
@@ -53,10 +53,11 @@ export default defineComponent({
       default: "default"
     }
   },
-  setup() {
+  setup(props) {
     const { isExtraSmall } = useBreakpoints();
 
     return {
+      props,
       isExtraSmall
     };
   }

@@ -1,16 +1,16 @@
 <template>
   <FSSelectField
-    v-if="$props.customProperty.useOnlyAllowedValues"
-    :disabled="$props.disabled"
+    v-if="props.customProperty.useOnlyAllowedValues"
+    :disabled="props.disabled"
     :itemTitle="itemTitle"
-    :label="$props.label"
+    :label="props.label"
     :class="classes"
     :items="items"
-    :modelValue="$props.modelValue"
+    :modelValue="props.modelValue"
     @update:modelValue="onUpdate"
   >
     <template
-      v-if="$props.customProperty.dataType === PropertyDataType.Icon"
+      v-if="props.customProperty.dataType === PropertyDataType.Icon"
       #item-prepend="{ item }"
     >
       <FSIcon
@@ -29,38 +29,38 @@
     v-else
   >
     <FSNumberField
-      v-if="$props.customProperty.dataType === PropertyDataType.Number"
-      :disabled="$props.disabled"
-      :label="$props.label"
+      v-if="props.customProperty.dataType === PropertyDataType.Number"
+      :disabled="props.disabled"
+      :label="props.label"
       :modelValue="asNumber()"
       @update:modelValue="onUpdate"
     />
     <FSSwitch
-      v-else-if="$props.customProperty.dataType === PropertyDataType.Boolean"
-      :disabled="$props.disabled"
-      :label="$props.label"
+      v-else-if="props.customProperty.dataType === PropertyDataType.Boolean"
+      :disabled="props.disabled"
+      :label="props.label"
       :modelValue="asBoolean()"
       @update:modelValue="onUpdate"
     />
     <FSTextField
-      v-else-if="$props.customProperty.dataType === PropertyDataType.String"
-      :disabled="$props.disabled"
-      :label="$props.label"
-      :modelValue="$props.modelValue"
+      v-else-if="props.customProperty.dataType === PropertyDataType.String"
+      :disabled="props.disabled"
+      :label="props.label"
+      :modelValue="props.modelValue"
       @update:modelValue="onUpdate"
     />
     <FSDateTimeField
-      v-else-if="$props.customProperty.dataType === PropertyDataType.DateTime"
-      :disabled="$props.disabled"
-      :label="$props.label"
+      v-else-if="props.customProperty.dataType === PropertyDataType.DateTime"
+      :disabled="props.disabled"
+      :label="props.label"
       :modelValue="asNumber()"
       @update:modelValue="onUpdate"
     />
     <FSIconField
-      v-else-if="$props.customProperty.dataType === PropertyDataType.Icon"
-      :disabled="$props.disabled"
-      :label="$props.label" 
-      :modelValue="modelValue"
+      v-else-if="props.customProperty.dataType === PropertyDataType.Icon"
+      :disabled="props.disabled"
+      :label="props.label" 
+      :modelValue="props.modelValue"
       @update:modelValue="onUpdate"
     />
   </template>
@@ -208,6 +208,7 @@ export default defineComponent({
     };
 
     return {
+      props,
       PropertyDataType,
       itemTitle,
       classes,

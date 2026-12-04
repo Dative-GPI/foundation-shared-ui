@@ -1,11 +1,11 @@
 <template>
   <FSDataTable
     :loading="fetchingRoleOrganisations"
-    :selectable="$props.selectable"
-    :tableCode="$props.tableCode"
+    :selectable="props.selectable"
+    :tableCode="props.tableCode"
     :items="roleOrganisations"
-    :itemTo="$props.itemTo"
-    :modelValue="$props.modelValue"
+    :itemTo="props.itemTo"
+    :modelValue="props.modelValue"
     @update:modelValue="$emit('update:modelValue', $event)"
     v-bind="$attrs"
   >
@@ -117,6 +117,7 @@ export default defineComponent({
     }, { immediate: true });
 
     return {
+      props,
       fetchingRoleOrganisations,
       roleOrganisations,
       userTypeLabel,

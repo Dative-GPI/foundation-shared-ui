@@ -2,7 +2,7 @@ import type { Ref} from "vue";
 import { computed, inject, ref } from "vue";
 
 export const useRules = () => {
-  const innerValidateOn = inject<Ref<"submit" | "input">>("validateOn", ref('input'));
+  const innerValidateOn = inject<Ref<"submit" | "input">>("validateOn", ref("input"));
   const submitted = inject<Ref<boolean>>("submitted", ref(false));
 
   const validateOn = computed((): "input" | "submit" => {

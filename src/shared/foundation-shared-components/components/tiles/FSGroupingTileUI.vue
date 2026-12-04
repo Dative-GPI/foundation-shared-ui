@@ -8,7 +8,7 @@
     >
       <FSEntityCountBadge
         :label="$tr('ui.common.subgroupings', 'Categories')"
-        :count="$props.subgroupingCount ?? 0"
+        :count="props.subgroupingCount ?? 0"
         :color="ColorEnum.Primary"
       />
     </template>
@@ -21,7 +21,7 @@ import { defineComponent } from "vue";
 import { ColorEnum } from "@dative-gpi/foundation-shared-components/models";
 
 import FSEntityCountBadge from "./FSEntityCountBadge.vue";
-import FSSimpleTileUI from './FSSimpleTileUI.vue';
+import FSSimpleTileUI from "./FSSimpleTileUI.vue";
 
 export default defineComponent({
   name: "FSGroupingTileUI",
@@ -36,8 +36,9 @@ export default defineComponent({
       default: null
     }
   },
-  setup() {
+  setup(props) {
     return {
+      props,
       ColorEnum,
     };
   }

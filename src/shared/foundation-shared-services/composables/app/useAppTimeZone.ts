@@ -33,7 +33,7 @@ export const useAppTimeZone = () => {
 
   const getUserOffset = (epoch: number | null = null): number => {
     const timeZoneName = getUserOffsetName(epoch);
-    const [hours, minutes] = timeZoneName.slice(3).split(':');
+    const [hours, minutes] = timeZoneName.slice(3).split(":");
     if (isNaN(parseInt(hours)) || isNaN(parseInt(minutes))) {
       return 0;
     }
@@ -49,7 +49,7 @@ export const useAppTimeZone = () => {
 
   const getMachineOffset = (epoch: number | null = null): number => {
     const timeZoneName = getMachineOffsetName(epoch);
-    const [hours, minutes] = timeZoneName.slice(3).split(':');
+    const [hours, minutes] = timeZoneName.slice(3).split(":");
     if (isNaN(parseInt(hours)) || isNaN(parseInt(minutes))) {
       return 0;
     }

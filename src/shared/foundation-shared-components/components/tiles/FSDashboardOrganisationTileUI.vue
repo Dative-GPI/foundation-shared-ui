@@ -1,7 +1,7 @@
 <template>
   <FSSimpleTileUI
     :bottomColor="color"
-    :icon="$props.icon"
+    :icon="props.icon"
     v-bind="$attrs"
   />
 </template>
@@ -39,6 +39,7 @@ export default defineComponent({
     });
 
     return {
+      props,
       color
     };
   }

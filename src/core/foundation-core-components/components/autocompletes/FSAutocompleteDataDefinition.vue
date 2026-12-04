@@ -1,12 +1,12 @@
 <template>
   <FSAutocompleteField
-    :label="$props.label ?? $tr('ui.common.data-definition', 'Data')"
-    :toggleSet="!$props.toggleSetDisabled && toggleSet"
-    :multiple="$props.multiple"
+    :label="props.label ?? $tr('ui.common.data-definition', 'Data')"
+    :toggleSet="!props.toggleSetDisabled && toggleSet"
+    :multiple="props.multiple"
     :placeholder="placeholder"
     :items="dataDefinitions"
     :loading="loading"
-    :modelValue="$props.modelValue"
+    :modelValue="props.modelValue"
     @update:modelValue="onUpdate"
     v-bind="$attrs"
   >
@@ -19,21 +19,21 @@
       />
     </template>
     <template
-      #toggle-set-item="props"
+      #toggle-set-item="toggleSetItemProps"
     >
       <FSButton
-        :variant="props.getVariant(props.item)"
-        :color="props.getColor(props.item)"
-        :class="props.getClass(props.item)"
-        :label="props.item.label"
-        @click="props.toggle(props.item)"
+        :variant="toggleSetItemProps.getVariant(toggleSetItemProps.item)"
+        :color="toggleSetItemProps.getColor(toggleSetItemProps.item)"
+        :class="toggleSetItemProps.getClass(toggleSetItemProps.item)"
+        :label="toggleSetItemProps.item.label"
+        @click="toggleSetItemProps.toggle(toggleSetItemProps.item)"
       >
         <template
-          v-if="props.item.unit"
+          v-if="toggleSetItemProps.item.unit"
           #append
         >
           <FSChip
-            :label="props.item.unit"
+            :label="toggleSetItemProps.item.unit"
           />
         </template>
       </FSButton>
@@ -115,6 +115,7 @@ export default defineComponent({
     );
 
     return {
+      props,
       dataDefinitions,
       placeholder,
       toggleSet,

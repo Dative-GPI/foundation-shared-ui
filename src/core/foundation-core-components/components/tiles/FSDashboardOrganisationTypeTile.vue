@@ -1,8 +1,8 @@
 <template>
   <FSLoadTile
     v-if="getting"
-    :selectable="$props.selectable"
-    :modelValue="$props.modelValue"
+    :selectable="props.selectable"
+    :modelValue="props.modelValue"
     @update:modelValue="$emit('update:modelValue', $event)"
   />
   <FSDashboardOrganisationTypeTileUI
@@ -11,16 +11,16 @@
     :icon="entity.icon"
     :label="entity.label"
     :imageId="entity.imageId"
-    :selectable="$props.selectable"
+    :selectable="props.selectable"
     :bottomColor="entity.colors"
-    :modelValue="$props.modelValue"
+    :modelValue="props.modelValue"
     @update:modelValue="$emit('update:modelValue', $event)"
     v-bind="$attrs"
   />
 </template>
 
 <script lang="ts">
-import { defineComponent, onMounted, watch } from "vue";
+import { defineComponent, watch } from "vue";
 
 import { useDashboardOrganisationType } from "@dative-gpi/foundation-core-services/composables";
 
@@ -53,15 +53,12 @@ export default defineComponent({
   setup(props) {
     const { get, getting, entity } = useDashboardOrganisationType();
 
-    onMounted(() => {
-      get(props.dashboardOrganisationTypeId);
-    });
-
     watch(() => props.dashboardOrganisationTypeId, () => {
       get(props.dashboardOrganisationTypeId);
-    });
+    }, { immediate: true });
 
     return {
+      props,
       getting,
       entity
     };

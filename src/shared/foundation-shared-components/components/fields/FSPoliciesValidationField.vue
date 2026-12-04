@@ -19,7 +19,7 @@
       <FSCheckbox
         :label="$tr('ui.registration.i-have-read-and-understand', 'I have read and understand the')"
         :rules="[ToggleRules.required()]"
-        :modelValue="$props.generalConditions"
+        :modelValue="props.generalConditions"
         @update:modelValue="$emit('update:generalConditions', $event)"
       />
       <FSButton
@@ -36,7 +36,7 @@
       <FSCheckbox
         :label="$tr('ui.registration.i-have-read-and-understand', 'I have read and understand the')"
         :rules="[ToggleRules.required()]"
-        :modelValue="$props.privacyPolicy"
+        :modelValue="props.privacyPolicy"
         @update:modelValue="$emit('update:privacyPolicy', $event)"
       />
       <FSButton
@@ -81,7 +81,7 @@ export default defineComponent({
     }
   },
   emits: ["update:generalConditions", "update:privacyPolicy"],
-  setup() {
+  setup(props) {
     const { fetch: getLegalInformation, entity: legalInformation, fetching } = useCurrentLegalInformation();
     const { downloadFile } = useFiles();
 
@@ -90,6 +90,7 @@ export default defineComponent({
     });
 
     return {
+      props,
       legalInformation,
       ToggleRules,
       ColorEnum,

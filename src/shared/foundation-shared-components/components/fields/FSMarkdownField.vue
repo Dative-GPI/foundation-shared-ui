@@ -12,15 +12,15 @@
           :wrap="false"
         >
           <FSSpan
-            v-if="$props.label"
+            v-if="props.label"
             class="fs-markdown-field-label"
             font="text-overline"
             :style="style"
           >
-            {{ $props.label }}
+            {{ props.label }}
           </FSSpan>
           <FSSpan
-            v-if="$props.label && $props.required"
+            v-if="props.label && props.required"
             class="fs-markdown-field-label"
             style="margin-left: -8px;"
             font="text-overline"
@@ -32,7 +32,7 @@
         </FSRow>
       </slot>
       <FSRow
-        v-if="!$props.disabled"
+        v-if="!props.disabled"
         align="center-right"
         :wrap="false"
       >
@@ -58,15 +58,15 @@
             />
           </template>
           <FSMenu
-            v-if="$props.variableReferences && $props.variableReferences.length > 0"
+            v-if="props.variableReferences && props.variableReferences.length > 0"
             :closeOnContentClick="false"
             v-model="menuVariable"
           >
             <template
-              #activator="{ props }"
+              #activator="{ props: activatorProps }"
             >
               <FSIcon
-                v-bind="props"
+                v-bind="activatorProps"
                 class="fs-markdown-field-icon"
                 :color="ColorEnum.Dark"
                 @mousedown.prevent
@@ -83,13 +83,13 @@
                 itemTitle="label"
                 itemValue="code"
                 :placeholder="$tr('rich-text-field.variable-placeholder', 'Choose a variable...')"
-                :items="$props.variableReferences"
+                :items="props.variableReferences"
                 @update:modelValue="insertVariable"
               />
             </FSCard>
           </FSMenu>
           <v-divider
-            v-if="$props.variableReferences && $props.variableReferences.length > 0"
+            v-if="props.variableReferences && props.variableReferences.length > 0"
             vertical
           />
         </template>
@@ -106,24 +106,24 @@
       v-if="readonly"
     >
       <FSText
-        v-if="!$props.modelValue && $props.emptyLabel"
+        v-if="!props.modelValue && props.emptyLabel"
         variant="soft"
       >
-        {{ $props.emptyLabel }}
+        {{ props.emptyLabel }}
       </FSText>
       <FSMarkdown
         v-else
-        :content="$props.modelValue"
+        :content="props.modelValue"
         :variableValues="variables"
-        :linkColor="$props.linkColor"
+        :linkColor="props.linkColor"
       />
     </template>
     <FSMarkdown
       v-else-if="preview"
       class="fs-markdown-field-preview"
-      :content="$props.modelValue"
+      :content="props.modelValue"
       :variableValues="variables"
-      :linkColor="$props.linkColor"
+      :linkColor="props.linkColor"
       :style="style"
     />
     <FSTextArea
@@ -132,26 +132,26 @@
       :hideHeader="true"
       :clearable="false"
       :maxWidth="null"
-      :rows="$props.rows"
-      :disabled="$props.disabled"
-      :modelValue="$props.modelValue"
+      :rows="props.rows"
+      :disabled="props.disabled"
+      :modelValue="props.modelValue"
       @update:modelValue="$emit('update:modelValue', $event)"
     />
     <slot
       name="append-inner"
-      v-bind="{ props: $props }"
+      v-bind="{ props: props }"
     />
     <slot
       name="description"
     >
       <FSSpan
-        v-if="!readonly && $props.description"
+        v-if="!readonly && props.description"
         class="fs-markdown-field-description"
         font="text-overline"
         :lineClamp="2"
         :style="style"
       >
-        {{ $props.description }}
+        {{ props.description }}
       </FSSpan>
     </slot>
   </FSCol>
@@ -323,6 +323,7 @@ export default defineComponent({
     };
 
     return {
+      props,
       menuVariable,
       textAreaRef,
       ColorEnum,

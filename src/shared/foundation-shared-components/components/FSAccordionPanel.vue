@@ -1,12 +1,12 @@
 <template>
   <v-expansion-panel
     class="fs-accordion-panel"
-    :collapseIcon="$props.collapseIcon"
-    :expandIcon="$props.expandIcon"
+    :collapseIcon="props.collapseIcon"
+    :expandIcon="props.expandIcon"
     :disabled="false"
     :elevation="0"
     :style="style"
-    :hideActions="$props.actionPosition === 'start'"
+    :hideActions="props.actionPosition === 'start'"
     v-bind="$attrs"
   >
     <v-expansion-panel-title>
@@ -17,7 +17,7 @@
           gap="4px"
         >
           <FSCol
-            v-if="$props.actionPosition === 'start'"
+            v-if="props.actionPosition === 'start'"
             width="hug"
             align="center-center"
           >
@@ -31,15 +31,15 @@
           >
             <FSRow>
               <FSIcon
-                v-if="$props.prependIcon"
+                v-if="props.prependIcon"
               >
-                {{ $props.prependIcon }}
+                {{ props.prependIcon }}
               </FSIcon>
               <FSSpan
                 class="fs-accordion-panel-title"
-                :lineClamp="$props.lineClampTitle"
+                :lineClamp="props.lineClampTitle"
               >
-                {{ $props.title }}
+                {{ props.title }}
               </FSSpan>
             </FSRow>
           </slot>
@@ -51,15 +51,15 @@
         name="content"
       >
         <FSText
-          v-if="$props.variant === 'standard'"
-          :lineClamp="$props.lineClampContent"
+          v-if="props.variant === 'standard'"
+          :lineClamp="props.lineClampContent"
         >
-          {{ $props.content }}
+          {{ props.content }}
         </FSText>
         <FSRichTextField
-          v-else-if="$props.variant === 'rich-text'"
+          v-else-if="props.variant === 'rich-text'"
           variant="readonly"
-          :modelValue="$props.content"
+          :modelValue="props.content"
         />
       </slot>
     </v-expansion-panel-text>
@@ -166,6 +166,7 @@ export default defineComponent({
     }));
 
     return {
+      props,
       style
     };
   }

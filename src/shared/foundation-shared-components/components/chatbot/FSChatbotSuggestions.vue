@@ -1,7 +1,7 @@
 <template>
   <FSSlideGroup>
     <FSCard
-      v-for="(suggestion, index) in $props.suggestions"
+      v-for="(suggestion, index) in props.suggestions"
       :key="index"
       width="333px"
       padding="16px"
@@ -62,8 +62,9 @@ export default defineComponent({
     }
   },
   emits: ["select"],
-  setup() {
+  setup(props) {
     return {
+      props,
       ColorEnum
     };
   }

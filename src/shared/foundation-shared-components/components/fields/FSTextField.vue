@@ -1,10 +1,10 @@
 <template>
   <FSBaseField
-    :label="$props.label"
-    :description="$props.description"
-    :hideHeader="$props.hideHeader"
-    :required="$props.required"
-    :disabled="$props.disabled"
+    :label="props.label"
+    :description="props.description"
+    :hideHeader="props.hideHeader"
+    :required="props.required"
+    :disabled="props.disabled"
     :messages="messages"
     v-bind="rootAttrs($attrs)"
   >
@@ -30,14 +30,14 @@
       class="fs-text-field"
       variant="outlined"
       :style="style"
-      :type="$props.type"
+      :type="props.type"
       :persistentClear="true"
       :hideDetails="true"
-      :disabled="$props.disabled"
-      :clearable="$props.clearable && !$props.disabled && !!$props.modelValue"
-      :rules="$props.rules"
+      :disabled="props.disabled"
+      :clearable="props.clearable && !props.disabled && !!props.modelValue"
+      :rules="props.rules"
       :validateOn="validateOn"
-      :modelValue="$props.modelValue"
+      :modelValue="props.modelValue"
       @update:modelValue="$emit('update:modelValue', $event)"
       v-bind="innerAttrs($attrs)"
     >
@@ -57,7 +57,7 @@
           name="clear"
         >
           <FSButton
-            v-if="$props.clearable && !$props.disabled && !!$props.modelValue"
+            v-if="props.clearable && !props.disabled && !!props.modelValue"
             icon="mdi-close"
             variant="icon"
             :color="ColorEnum.Dark"
@@ -179,6 +179,7 @@ export default defineComponent({
     return {
       innerAttrs,
       rootAttrs,
+      props,
       validateOn,
       ColorEnum,
       messages,

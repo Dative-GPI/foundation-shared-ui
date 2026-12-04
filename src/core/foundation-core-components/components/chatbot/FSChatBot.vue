@@ -1,9 +1,9 @@
 <template>
   <FSChatBotUI
-    :title="$props.title"
-    :subtitle="$props.subtitle"
-    :placeholder="$props.placeholder"
-    :modelValue="$props.modelValue"
+    :title="props.title"
+    :subtitle="props.subtitle"
+    :placeholder="props.placeholder"
+    :modelValue="props.modelValue"
     :disableSubmit="outOfCredits"
     @submit="$emit('submit', $event)"
     @update:model-value="$emit('update:modelValue', $event)"
@@ -16,7 +16,7 @@
         :usageAmount="chatBudget?.consumed ?? 0"
         :totalAuthorizedAmount="chatBudget?.monthlyLimit ?? 0"
         :periodStart="chatBudget?.periodStart"
-        @click:ask-for-authorization="$emit('click:ask-for-authorization')"
+        @click:askForAuthorization="$emit('click:askForAuthorization')"
       />
       <FSButton
         v-if="outOfCredits"
@@ -38,7 +38,7 @@
           >
             <FSDialogChatBotUsageLimitBody
               @click:cancel="budgetDialog = false"
-              @click:ask-for-authorization="$emit('click:ask-for-authorization')"
+              @click:askForAuthorization="$emit('click:askForAuthorization')"
             />
           </template>
         </FSDialog>
@@ -61,13 +61,13 @@ import { computed, defineComponent, onMounted, ref } from "vue";
 
 import { useCurrentChatBudget } from "@dative-gpi/foundation-core-services/composables";
 
-import { ColorEnum } from '@dative-gpi/foundation-shared-components/models';
+import { ColorEnum } from "@dative-gpi/foundation-shared-components/models";
 
-import FSDialog from '@dative-gpi/foundation-shared-components/components/FSDialog.vue';
-import FSButton from '@dative-gpi/foundation-shared-components/components/FSButton.vue';
+import FSDialog from "@dative-gpi/foundation-shared-components/components/FSDialog.vue";
+import FSButton from "@dative-gpi/foundation-shared-components/components/FSButton.vue";
 import FSChatBotUI from "@dative-gpi/foundation-shared-components/components/chatbot/FSChatBotUI.vue";
 import FSChatbotUsageMenu from "@dative-gpi/foundation-shared-components/components/chatbot/FSChatbotUsageMenu.vue";
-import FSDialogChatBotUsageLimitBody from './FSDialogChatBotUsageLimitBody.vue';
+import FSDialogChatBotUsageLimitBody from "./FSDialogChatBotUsageLimitBody.vue";
 
 export default defineComponent({
   name: "FSChatBot",
@@ -97,8 +97,8 @@ export default defineComponent({
       required: false
     }
   },
-  emits: ["click:ask-for-authorization", "submit", "update:modelValue"],
-  setup() {
+  emits: ["click:askForAuthorization", "submit", "update:modelValue"],
+  setup(props) {
     const { fetch: fetchChatBudget, entity: chatBudget } = useCurrentChatBudget();
     const budgetDialog = ref(false);
 
@@ -109,6 +109,7 @@ export default defineComponent({
     });
 
     return {
+      props,
       ColorEnum,
       chatBudget,
       budgetDialog,

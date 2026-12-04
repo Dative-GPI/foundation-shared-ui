@@ -13,7 +13,7 @@
         :color="ColorEnum.Primary"
       />
       <FSMarkdown
-        :content="$props.event.content"
+        :content="props.event.content"
       />
     </FSRow>
   </FSRow>
@@ -41,8 +41,9 @@ export default defineComponent({
       required: true
     }
   },
-  setup() {
+  setup(props) {
     return {
+      props,
       ColorEnum
     };
   }

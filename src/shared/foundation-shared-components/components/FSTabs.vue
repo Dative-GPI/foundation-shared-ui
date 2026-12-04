@@ -2,11 +2,11 @@
   <v-tabs
     selectedClass="fs-tab-active"
     class="fs-tabs"
-    :sliderColor="$props.color"
+    :sliderColor="props.color"
     :showArrows="true"
     :style="style"
     :grow="true"
-    :modelValue="$props.tab"
+    :modelValue="props.tab"
     @update:modelValue="onUpdateTab($event)"
     v-bind="$attrs"
   >
@@ -76,6 +76,7 @@ export default defineComponent({
     });
 
     return {
+      props,
       style,
       onUpdateTab
     };

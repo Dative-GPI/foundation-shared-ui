@@ -1,6 +1,6 @@
 <template>
   <FSLoadDataTable
-    v-if="($props.tableCode && !initialized) || gettingUserOrganisationTable || !table"
+    v-if="(props.tableCode && !initialized) || gettingUserOrganisationTable || !table"
   />
   <FSDataTableUI
     v-else
@@ -11,7 +11,7 @@
     @update:sortBy="table.sortBy = $event"
     @update:mode="table.mode = $event"
     @update:page="table.page = $event"
-    :items="$props.items"
+    :items="props.items"
     v-bind="{ ...computedTable, ...$attrs }"
   >
     <template
@@ -105,6 +105,7 @@ export default defineComponent({
     }, { deep: true });
 
     return {
+      props,
       gettingUserOrganisationTable,
       computedTable,
       initialized,

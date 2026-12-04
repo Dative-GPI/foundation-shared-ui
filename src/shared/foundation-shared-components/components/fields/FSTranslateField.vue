@@ -1,7 +1,7 @@
 <template>
   <FSTextField
-    :disabled="$props.disabled"
-    :modelValue="$props.modelValue"
+    :disabled="props.disabled"
+    :modelValue="props.modelValue"
     @update:modelValue="$emit('update:modelValue', $event)"
     v-bind="$attrs"
   >
@@ -18,11 +18,11 @@
       #append
     >
       <FSButton
-        :prependIcon="$props.buttonPrependIcon"
-        :appendIcon="$props.buttonAppendIcon"
-        :variant="$props.buttonVariant"
-        :color="$props.buttonColor"
-        :label="$props.buttonLabel"
+        :prependIcon="props.buttonPrependIcon"
+        :appendIcon="props.buttonAppendIcon"
+        :variant="props.buttonVariant"
+        :color="props.buttonColor"
+        :label="props.buttonLabel"
         @click="dialog = true"
       />
       <slot
@@ -32,7 +32,7 @@
   </FSTextField>
   <FSDialogSubmit
     :title="$tr('translate-field.title', 'Handle translations')"
-    :submitButtonColor="$props.buttonColor"
+    :submitButtonColor="props.buttonColor"
     @click:submitButton="onSubmit"
     v-model="dialog"
   >
@@ -45,14 +45,14 @@
         <FSTextField
           :label="$tr('ui.common.default-value', 'Default value')"
           :disabled="true"
-          :modelValue="$props.modelValue"
+          :modelValue="props.modelValue"
         />
         <FSCol
           gap="16px"
         >
           <FSTextField
             v-for="(language, index) in languages"
-            :disabled="$props.disabled"
+            :disabled="props.disabled"
             :key="index"
             :modelValue="getTranslation(language.code)"
             @update:modelValue="setTranslation(language.code, $event)"
@@ -226,6 +226,7 @@ export default defineComponent({
     }, { immediate: true, deep: true });
 
     return {
+      props,
       innerTranslations,
       ColorEnum,
       languages,

@@ -8,9 +8,9 @@
       gap="12px"
     >
       <FSChip
-        :prependIcon="$props.deviceConnectivity.icon"
-        :color="$props.deviceConnectivity.color"
-        :label="connectivityLabel($props.deviceConnectivity.status)"
+        :prependIcon="props.deviceConnectivity.icon"
+        :color="props.deviceConnectivity.color"
+        :label="connectivityLabel(props.deviceConnectivity.status)"
       />
       <FSCol
         align="center-center"
@@ -22,7 +22,7 @@
         <FSText
           v-if="deviceTimestamp"
           font="text-button"
-          :color="$props.deviceConnectivity.color"
+          :color="props.deviceConnectivity.color"
           variant="soft"
         >
           {{ deviceTimestamp }}
@@ -71,6 +71,7 @@ export default defineComponent({
     });
 
     return {
+      props,
       deviceTimestamp,
       connectivityLabel
     };

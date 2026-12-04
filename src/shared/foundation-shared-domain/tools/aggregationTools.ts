@@ -1,4 +1,4 @@
-import { AggregationType } from '@dative-gpi/foundation-shared-domain/enums';
+import { AggregationType } from "@dative-gpi/foundation-shared-domain/enums";
 
 type ReducerFn = (prev: number, curr: number, index: number, array: number[]) => number;
 

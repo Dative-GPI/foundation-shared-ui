@@ -1,14 +1,14 @@
 <template>
   <FSCol
-    v-if="$props.start && $props.end"
-    :height="$props.height"
-    :width="$props.width"
+    v-if="props.start && props.end"
+    :height="props.height"
+    :width="props.width"
     gap="24px"
   >
     <FSAgendaHeader
-      :mode="$props.mode!"
-      :start="$props.start"
-      :end="$props.end"
+      :mode="props.mode!"
+      :start="props.start"
+      :end="props.end"
       :now="now"
       @update:start="($event) => $emit('update:start', $event)"
       @update:end="($event) => $emit('update:end', $event)"
@@ -20,20 +20,20 @@
       gap="0"
     >
       <FSWindow
-        v-if="$props.mode"
-        :modelValue="$props.mode"
+        v-if="props.mode"
+        :modelValue="props.mode"
         width="100%"
         height="100%"
       >
         <FSDayAgenda
           :value="AgendaMode.Day"
-          :events="$props.events"
+          :events="props.events"
           :firstColumnWidth="dayColumnWidth"
-          :start="$props.start"
-          :end="$props.end"
+          :start="props.start"
+          :end="props.end"
           :now="now"
           :nowIsInSelectedRange="nowIsInSelectedRange"
-          :loading="$props.loading"
+          :loading="props.loading"
           @click:event-id="$emit('click:eventId', $event)"
         >
           <FSAgendaVerticalTimeLineMarker
@@ -43,13 +43,13 @@
         </FSDayAgenda>
         <FSWeekAgenda
           :value="AgendaMode.Week"
-          :events="$props.events"
+          :events="props.events"
           :firstColumnWidth="dayColumnWidth"
-          :start="$props.start"
-          :end="$props.end"
+          :start="props.start"
+          :end="props.end"
           :now="now"
           :nowIsInSelectedRange="nowIsInSelectedRange"
-          :loading="$props.loading"
+          :loading="props.loading"
           @click:event-id="$emit('click:eventId', $event)"
         >
           <FSAgendaHorizontalTimeLineMarker
@@ -59,13 +59,13 @@
         </FSWeekAgenda>
         <FSMonthAgenda
           :value="AgendaMode.Month"
-          :events="$props.events"
+          :events="props.events"
           :firstColumnWidth="dayColumnWidth"
-          :start="$props.start"
-          :end="$props.end"
+          :start="props.start"
+          :end="props.end"
           :now="now"
           :nowIsInSelectedRange="nowIsInSelectedRange"
-          :loading="$props.loading"
+          :loading="props.loading"
           @click:event-id="$emit('click:eventId', $event)"
         >
           <FSAgendaHorizontalTimeLineMarker
@@ -79,26 +79,26 @@
 </template>
 
 <script lang="ts">
-import { defineComponent, type PropType, computed, ref, onUnmounted, watch, onMounted } from 'vue';
+import { defineComponent, type PropType, computed, ref, onUnmounted, watch, onMounted } from "vue";
 
 import { useDateFormat } from "@dative-gpi/foundation-shared-services/composables";
 import { useBreakpoints } from "@dative-gpi/foundation-shared-components/composables";
 
 import type { FSAgendaEvent } from "@dative-gpi/foundation-shared-components/models";
-import { AgendaMode } from '@dative-gpi/foundation-shared-domain/enums/agendas';
+import { AgendaMode } from "@dative-gpi/foundation-shared-domain/enums/agendas";
 
-import FSAgendaVerticalTimeLineMarker from './FSAgendaVerticalTimeLineMarker.vue';
-import FSMonthAgenda from './FSMonthAgenda.vue';
-import FSWeekAgenda from './FSWeekAgenda.vue';
-import FSDayAgenda from './FSDayAgenda.vue';
-import FSAgendaHorizontalTimeLineMarker from './FSAgendaHorizontalTimeLineMarker.vue';
-import FSAgendaHeader from './FSAgendaHeader.vue';
-import FSWindow from '../FSWindow.vue';
-import FSCol from '../FSCol.vue';
+import FSAgendaVerticalTimeLineMarker from "./FSAgendaVerticalTimeLineMarker.vue";
+import FSMonthAgenda from "./FSMonthAgenda.vue";
+import FSWeekAgenda from "./FSWeekAgenda.vue";
+import FSDayAgenda from "./FSDayAgenda.vue";
+import FSAgendaHorizontalTimeLineMarker from "./FSAgendaHorizontalTimeLineMarker.vue";
+import FSAgendaHeader from "./FSAgendaHeader.vue";
+import FSWindow from "../FSWindow.vue";
+import FSCol from "../FSCol.vue";
 
 
 export default defineComponent({
-  name: 'FSAgenda',
+  name: "FSAgenda",
   components: {
     FSAgendaHeader,
     FSAgendaHorizontalTimeLineMarker,
@@ -141,12 +141,12 @@ export default defineComponent({
       required: false
     }
   },
-  emits: ['update', 'update:mode', 'click:eventId', 'update:start', 'update:end'],
+  emits: ["update", "update:mode", "click:eventId", "update:start", "update:end"],
   setup(props, { emit }) {
     const { todayToEpoch, epochToLocalDayStart, epochToLocalDayEnd } = useDateFormat();
     const { isExtraSmall } = useBreakpoints();
 
-    const dayColumnWidth = '46px';
+    const dayColumnWidth = "46px";
 
     const now = ref(todayToEpoch());
     const defaultMode = ref(props.mode);
@@ -196,14 +196,14 @@ export default defineComponent({
 
     watch(isExtraSmall, (value) => {
       if (value && props.mode !== AgendaMode.Day) {
-        emit('update:mode', AgendaMode.Day);
+        emit("update:mode", AgendaMode.Day);
         emit("update", {
           start: props.start,
           end: props.end,
           mode: AgendaMode.Day
         });
       } else if (!value && defaultMode.value !== AgendaMode.Day) {
-        emit('update:mode', defaultMode.value);
+        emit("update:mode", defaultMode.value);
         emit("update", {
           start: props.start,
           end: props.end,
@@ -213,6 +213,7 @@ export default defineComponent({
     });
 
     return {
+      props,
       AgendaMode,
       dayColumnWidth,
       now,

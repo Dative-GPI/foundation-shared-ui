@@ -58,6 +58,14 @@ export default tseslint.config(
       }],
       "vue/require-v-for-key": "off",
       "vue/require-explicit-emits": "error",
+      "quotes": ["error", "double", { "avoidEscape": true }],
+      "eqeqeq": ["error", "always", { "null": "ignore" }],
+      // Les props se lisent par props.x (props renvoyé par setup) : typé avec les défauts appliqués, contrairement à $props.
+      "vue/no-restricted-syntax": ["error",
+        { selector: "Identifier[name='$props']", message: "Lire une prop par props.x (setup renvoie props), pas $props.x." },
+        { selector: "VSlotScopeExpression > Identifier[name='props'], VSlotScopeExpression > ObjectPattern > Property[shorthand=true] > Identifier.value[name='props']", message: "Une variable de slot nommée props masque les props du composant : la renommer ({ props: activatorProps })." }
+      ],
+      "vue/custom-event-name-casing": ["error", "camelCase", { "ignores": ["/^[a-z]+(:[a-z][a-zA-Z0-9]*)?$/"] }],
       "vue/match-component-file-name": ["error", { "extensions": ["vue"], "shouldMatchCase": true }],
       "vue/valid-v-slot": "off",
       "vue/no-dupe-keys": "off",

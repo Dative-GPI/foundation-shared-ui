@@ -1,14 +1,14 @@
 <template>
   <FSAutocompleteField
-    :label="$props.label ?? $tr('ui.common.address', 'Address')"
+    :label="props.label ?? $tr('ui.common.address', 'Address')"
     :clearable="false"
     :toggleSet="false"
     :multiple="false"
     :items="items"
     :customFilter="(_label: string, _query: string, item: any) => {
-      return item.value !== $props.modelValue?.placeId;
+      return item.value !== props.modelValue?.placeId;
     }"
-    :modelValue="$props.modelValue?.placeId"
+    :modelValue="props.modelValue?.placeId"
     @update:modelValue="onUpdate"
     v-model:search="search"
     v-bind="$attrs"
@@ -99,6 +99,7 @@ export default defineComponent({
     };
 
     return {
+      props,
       places,
       items,
       search,

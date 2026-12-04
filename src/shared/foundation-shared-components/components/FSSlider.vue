@@ -1,9 +1,9 @@
 <template>
   <FSBaseField
-    :label="$props.label"
-    :description="$props.description"
-    :required="$props.required"
-    :disabled="$props.disabled"
+    :label="props.label"
+    :description="props.description"
+    :required="props.required"
+    :disabled="props.disabled"
     :style="style"
     v-bind="rootAttrs($attrs)"
   >
@@ -12,13 +12,13 @@
         hide-details
         class="fs-slider"
         width="100%"
-        :color="$props.color"
-        :disabled="$props.disabled"
+        :color="props.color"
+        :disabled="props.disabled"
         :ripple="false"
         :trackSize="6"
         :elevation="0"
         :tickSize="4"
-        :modelValue="$props.modelValue ?? undefined"
+        :modelValue="props.modelValue ?? undefined"
         @update:modelValue="$emit('update:modelValue', $event)"
         v-bind="innerAttrs($attrs)"
       >
@@ -39,13 +39,13 @@
 <script lang="ts">
 import { computed, defineComponent, type PropType, type StyleValue } from "vue";
 
-import { useColors } from '@dative-gpi/foundation-shared-components/composables';
-
-import { type ColorBase, ColorEnum } from "@dative-gpi/foundation-shared-components/models";
+import { useColors } from "@dative-gpi/foundation-shared-components/composables";
 import { innerAttrs, rootAttrs } from "@dative-gpi/foundation-shared-components/utils";
 
-import FSRow from '@dative-gpi/foundation-shared-components/components/FSRow.vue';
-import FSBaseField from '@dative-gpi/foundation-shared-components/components/fields/FSBaseField.vue';
+import { type ColorBase, ColorEnum } from "@dative-gpi/foundation-shared-components/models";
+
+import FSRow from "@dative-gpi/foundation-shared-components/components/FSRow.vue";
+import FSBaseField from "@dative-gpi/foundation-shared-components/components/fields/FSBaseField.vue";
 
 export default defineComponent({
   name: "FSSlider",
@@ -107,6 +107,7 @@ export default defineComponent({
     return {
       innerAttrs,
       rootAttrs,
+      props,
       colors,
       style
     };

@@ -2,17 +2,17 @@
   <v-dialog
     transition="dialog-bottom-transition"
     :class="classes"
-    :modelValue="$props.modelValue"
+    :modelValue="props.modelValue"
     @update:modelValue="$emit('update:modelValue', $event)"
     :width="dialogWidth"
     v-bind="$attrs"
   >
     <slot>
       <FSDialogContent
-        :title="$props.title"
-        :subtitle="$props.subtitle"
-        :width="$props.width"
-        :modelValue="$props.modelValue"
+        :title="props.title"
+        :subtitle="props.subtitle"
+        :width="props.width"
+        :modelValue="props.modelValue"
         @update:modelValue="$emit('update:modelValue', $event)"
       >
         <template
@@ -94,6 +94,7 @@ export default defineComponent({
     });
 
     return {
+      props,
       classes,
       dialogWidth
     };

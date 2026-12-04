@@ -1,12 +1,12 @@
 <template>
   <FSDataTable
     defaultMode="iterator"
-    :singleSelect="$props.singleSelect"
-    :selectable="$props.selectable"
-    :tableCode="$props.tableCode"
+    :singleSelect="props.singleSelect"
+    :selectable="props.selectable"
+    :tableCode="props.tableCode"
     :loading="fetchingModels"
     :items="models"
-    :modelValue="$props.modelValue"
+    :modelValue="props.modelValue"
     @update:modelValue="$emit('update:modelValue', $event)"
     v-bind="$attrs"
   >
@@ -63,9 +63,9 @@
     >
       <FSModelTileUI
         :key="index"
-        :to="$props.itemTo && $props.itemTo(item)"
-        :selectable="$props.selectable"
-        :singleSelect="$props.singleSelect"
+        :to="props.itemTo && props.itemTo(item)"
+        :selectable="props.selectable"
+        :singleSelect="props.singleSelect"
         :imageId="item.imageId"
         :label="item.label"
         :modelValue="isSelected(item.id)"
@@ -147,6 +147,7 @@ export default defineComponent({
     }, { immediate: true });
 
     return {
+      props,
       fetchingModels,
       ColorEnum,
       models,

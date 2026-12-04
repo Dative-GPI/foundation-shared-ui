@@ -1,7 +1,7 @@
 <template>
   <FSSearchField
-    :modelValue="$props.modelValue"
-    :appendInnerIcon="$props.closable ? $props.appendInnerIcon : null"
+    :modelValue="props.modelValue"
+    :appendInnerIcon="props.closable ? props.appendInnerIcon : null"
     :clearable="false"
     @click:appendInner="onCloseClicked"
     @update:modelValue="$emit('update:modelValue', $event)"
@@ -53,7 +53,7 @@ export default defineComponent({
     appendInnerIcon: {
       type: String as PropType<string | undefined>,
       required: false,
-      default: 'mdi-close'
+      default: "mdi-close"
     }
   },
   emits: ["update:modelValue", "close"],
@@ -69,13 +69,14 @@ export default defineComponent({
         (document.activeElement  as HTMLElement)?.blur();
       }
       if (props.clearOnClose) {
-        emit('update:modelValue', null);
+        emit("update:modelValue", null);
       }
 
-      emit('close');
+      emit("close");
     };
 
     return {
+      props,
       onCloseClicked
     };
   }

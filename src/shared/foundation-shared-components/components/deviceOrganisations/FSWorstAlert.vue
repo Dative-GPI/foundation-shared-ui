@@ -5,27 +5,27 @@
     location="bottom center"
   >
     <template
-      #activator="{ props }"
+      #activator="{ props: activatorProps }"
     >
       <FSBadge
         :content="badgeLabel"
-        :color="AlertTools.criticityColor($props.deviceWorstAlert?.criticity)"
+        :color="AlertTools.criticityColor(props.deviceWorstAlert?.criticity)"
       >
         <FSColorIcon
           class="fs-stopclick"
-          :padding="$props.padding"
-          :color="AlertTools.criticityColor($props.deviceWorstAlert?.criticity)"
-          :size="$props.size"
+          :padding="props.padding"
+          :color="AlertTools.criticityColor(props.deviceWorstAlert?.criticity)"
+          :size="props.size"
           @click.prevent.stop
-          v-bind="props"
+          v-bind="activatorProps"
         >
-          {{ AlertTools.statusIcon($props.deviceWorstAlert?.status) }}
+          {{ AlertTools.statusIcon(props.deviceWorstAlert?.status) }}
         </FSColorIcon>
       </FSBadge>
     </template>
     <FSWorstAlertCard
-      :deviceAlert="deviceWorstAlert"
-      :alertTo="$props.alertTo"
+      :deviceAlert="props.deviceWorstAlert"
+      :alertTo="props.alertTo"
       @close="menu = false"
     />
   </FSMenu>
@@ -34,7 +34,7 @@
 <script lang="ts">
 import { computed, defineComponent, type PropType, ref } from "vue";
 
-import { capNumberToString } from '@dative-gpi/foundation-shared-components/utils';
+import { capNumberToString } from "@dative-gpi/foundation-shared-components/utils";
 import { AlertTools } from "@dative-gpi/foundation-shared-components/tools";
 
 import { type FSDeviceAlert } from "@dative-gpi/foundation-shared-components/models";
@@ -42,7 +42,7 @@ import { type FSDeviceAlert } from "@dative-gpi/foundation-shared-components/mod
 import FSWorstAlertCard from "./FSWorstAlertCard.vue";
 import FSColorIcon from "../FSColorIcon.vue";
 import FSBadge from "../FSBadge.vue";
-import FSMenu from '../FSMenu.vue';
+import FSMenu from "../FSMenu.vue";
 
 export default defineComponent({
   name: "FSWorstAlert",
@@ -88,6 +88,7 @@ export default defineComponent({
     });
 
     return {
+      props,
       AlertTools,
       badgeLabel,
       menu

@@ -2,13 +2,13 @@
   <FSDataTable
     defaultMode="iterator"
     :loading="fetchingDeviceExplorerElements"
-    :singleSelect="$props.singleSelect"
+    :singleSelect="props.singleSelect"
     :items="deviceExplorerElements"
-    :selectable="$props.selectable"
-    :tableCode="$props.tableCode"
-    :itemTo="$props.itemTo"
-    :noSearch="$props.recursiveSearch"
-    :modelValue="$props.modelValue"
+    :selectable="props.selectable"
+    :tableCode="props.tableCode"
+    :itemTo="props.itemTo"
+    :noSearch="props.recursiveSearch"
+    :modelValue="props.modelValue"
     @update:modelValue="onUpdate"
     v-model:search="search"
     v-bind="$attrs"
@@ -99,7 +99,7 @@
         v-if="item.worstAlert"
         :deviceWorstAlert="item.worstAlert"
         :deviceAlerts="item.alerts"
-        :alertTo="$props.alertTo"
+        :alertTo="props.alertTo"
       />
       <div
         v-else
@@ -112,7 +112,7 @@
         v-if="item.worstAlert"
         :deviceWorstAlert="item.worstAlert"
         :deviceAlerts="item.alerts"
-        :alertTo="$props.alertTo"
+        :alertTo="props.alertTo"
       />
       <div
         v-else
@@ -134,7 +134,7 @@
       <FSGroupTileUI
         v-if="item.type === DeviceExplorerElementType.Group"
         :key="index"
-        :to="$props.itemTo && $props.itemTo(item)"
+        :to="props.itemTo && props.itemTo(item)"
         :imageId="item.imageId"
         :icon="item.icon"
         :label="item.label"
@@ -142,13 +142,13 @@
         :recursiveGroupsIds="item.recursiveGroupsIds"
         :recursiveDeviceOrganisationsIds="item.recursiveDeviceOrganisationsIds"
         :modelValue="isSelected(item.id)"
-        :selectable="$props.selectable"
+        :selectable="props.selectable"
         @update:modelValue="toggleSelect(item)"
       />
       <FSDeviceOrganisationTileUI
         v-if="item.type === DeviceExplorerElementType.DeviceOrganisation"
         :key="index"
-        :to="$props.itemTo && $props.itemTo(item)"
+        :to="props.itemTo && props.itemTo(item)"
         :deviceConnectivity="item.connectivity"
         :deviceStatuses="item.status.statuses"
         :deviceWorstAlert="item.worstAlert"
@@ -157,9 +157,9 @@
         :label="item.label"
         :code="item.code"
         :modelStatuses="item.modelStatuses"
-        :alertTo="$props.alertTo"
+        :alertTo="props.alertTo"
         :modelValue="isSelected(item.id)"
-        :selectable="$props.selectable"
+        :selectable="props.selectable"
         @update:modelValue="toggleSelect(item)"
       />
     </template>
@@ -261,7 +261,7 @@ export default defineComponent({
       if (props.connectedOnly) {
         elements = elements.filter(dee =>
           dee.type === DeviceExplorerElementType.Group ||
-          (dee.connectivity != null && dee.connectivity.status != ConnectivityStatus.None)
+          (dee.connectivity != null && dee.connectivity.status !== ConnectivityStatus.None)
         );
       }
       return elements.sort((a, b) => a.type - b.type);
@@ -309,6 +309,7 @@ export default defineComponent({
     });
 
     return {
+      props,
       fetchingDeviceExplorerElements,
       DeviceExplorerElementType,
       deviceExplorerElements,

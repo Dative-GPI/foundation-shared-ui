@@ -1,11 +1,11 @@
 <template>
   <FSDataTable
     :items="userOrganisations"
-    :itemTo="$props.itemTo"
+    :itemTo="props.itemTo"
     :loading="fetchingUserOrganisations"
-    :selectable="$props.selectable"
-    :tableCode="$props.tableCode"
-    :modelValue="$props.modelValue"
+    :selectable="props.selectable"
+    :tableCode="props.tableCode"
+    :modelValue="props.modelValue"
     @update:modelValue="$emit('update:modelValue', $event)"
     v-bind="$attrs"
   >
@@ -98,8 +98,8 @@
     >
       <FSUserOrganisationTileUI
         :key="index"
-        :to="$props.itemTo && $props.itemTo(item)"
-        :selectable="$props.selectable"
+        :to="props.itemTo && props.itemTo(item)"
+        :selectable="props.selectable"
         :modelValue="isSelected(item.id)"
         @update:modelValue="toggleSelect(item)"
         v-bind="item"
@@ -180,6 +180,7 @@ export default defineComponent({
     }, { immediate: true });
 
     return {
+      props,
       fetchingUserOrganisations,
       userOrganisations,
       userValidityLabel,

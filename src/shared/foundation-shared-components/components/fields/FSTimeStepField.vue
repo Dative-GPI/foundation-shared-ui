@@ -1,23 +1,23 @@
 <template>
   <FSBaseField
-    :description="$props.description"
-    :hideHeader="$props.hideHeader"
-    :required="$props.required"
-    :disabled="$props.disabled"
-    :label="$props.label"
+    :description="props.description"
+    :hideHeader="props.hideHeader"
+    :required="props.required"
+    :disabled="props.disabled"
+    :label="props.label"
     :messages="messages"
     v-bind="rootAttrs($attrs)"
   >
     <FSRow>
       <FSNumberField
-        :validationValue="$props.modelValue"
-        :disabled="$props.disabled"
+        :validationValue="props.modelValue"
+        :disabled="props.disabled"
         :validateOn="validateOn"
-        :rules="$props.rules"
+        :rules="props.rules"
         :hideHeader="true"
         :messages="messages"
-        :modelValue="$props.modelValue && $props.modelValue.value || 0"
-        @update:modelValue="$emit('update:modelValue', { value: $event, unit: $props.modelValue && $props.modelValue.unit || units[0].id })"
+        :modelValue="props.modelValue && props.modelValue.value || 0"
+        @update:modelValue="$emit('update:modelValue', { value: $event, unit: props.modelValue && props.modelValue.unit || units[0].id })"
         v-bind="innerAttrs($attrs)"
       >
         <template
@@ -32,12 +32,12 @@
       </FSNumberField>
       <FSSelectField
         class="fs-time-field-select"
-        :disabled="$props.disabled"
+        :disabled="props.disabled"
         :hideHeader="true"
         :clearable="false"
         :items="units"
-        :modelValue="$props.modelValue && $props.modelValue.unit || units[0].id"
-        @update:modelValue="$emit('update:modelValue', { value: $props.modelValue && $props.modelValue.value || 0, unit: $event })"
+        :modelValue="props.modelValue && props.modelValue.unit || units[0].id"
+        @update:modelValue="$emit('update:modelValue', { value: props.modelValue && props.modelValue.value || 0, unit: $event })"
       >
         <template
           v-for="(_, name) in selectSlots"
@@ -150,6 +150,7 @@ export default defineComponent({
     return {
       innerAttrs,
       rootAttrs,
+      props,
       numberSlots,
       selectSlots,
       validateOn,

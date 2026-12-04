@@ -1,8 +1,8 @@
 <template>
   <FSCard
-    :variant="$props.variant"
-    :color="$props.color"
-    :clickable="$props.clickable"
+    :variant="props.variant"
+    :color="props.color"
+    :clickable="props.clickable"
     v-bind="$attrs"
   >
     <template
@@ -51,11 +51,12 @@ export default defineComponent({
       default: true
     }
   },
-  setup() {
+  setup(props) {
     onMounted(() => {
       console.warn('[DEPRECATED] <FSClickable> is deprecated. Please use <FSCard :clickable="true" :variant="CardVariants.Standard"  :color="ColorEnum.Light" ... /> instead. Clickable prop to true is not necessary as it is will listen to any click listener or href, to prop. This component will be removed in a future release.');
     });
     return {
+      props,
     };
   }
 });

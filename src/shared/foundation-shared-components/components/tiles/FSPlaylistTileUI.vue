@@ -1,9 +1,9 @@
 <template>
   <FSTile
     :activeColor="ColorEnum.Primary"
-    :modelValue="$props.modelValue"
-    :width="$props.width"
-    :height="$props.height"
+    :modelValue="props.modelValue"
+    :width="props.width"
+    :height="props.height"
     padding="16px 24px"
     v-bind="$attrs"
   >
@@ -17,7 +17,7 @@
         <FSSpan
           font="text-button"
         >
-          {{ $props.label }}
+          {{ props.label }}
         </FSSpan>
         <FSRow
           :wrap="false"
@@ -29,7 +29,7 @@
           <FSSpan
             font="text-overline"
           >
-            {{ $tr('ui.dashboards.dynamic', '{0} dashboard(s)', $props.dashboardsCount) }}
+            {{ $tr('ui.dashboards.dynamic', '{0} dashboard(s)', props.dashboardsCount) }}
           </FSSpan>
         </FSRow>
         <FSRow
@@ -44,7 +44,7 @@
             font="text-overline"
             v-if="automaticTransition"
           >
-            {{$tr('ui.playlist.transition-delay.dynamic', 'Transition : {0}', getTimeBestString($props.delay ?? 0))}}
+            {{$tr('ui.playlist.transition-delay.dynamic', 'Transition : {0}', getTimeBestString(props.delay ?? 0))}}
           </FSSpan>
           <FSSpan
             font="text-overline"
@@ -59,7 +59,7 @@
         >
           <FSIconCheck
             variant="fill"
-            :value="$props.looped"
+            :value="props.looped"
           />
           <FSSpan
             font="text-overline"
@@ -109,7 +109,7 @@ export default defineComponent({
     height: {
       type: [Array, String, Number] as PropType<string[] | number[] | string | number | null>,
       required: false,
-      default: () => 'hug'
+      default: () => "hug"
     },
     label: {
       type: String as PropType<string>,
@@ -140,6 +140,7 @@ export default defineComponent({
     });
 
     return {
+      props,
       getTimeBestString,
       automaticTransition,
       ColorEnum

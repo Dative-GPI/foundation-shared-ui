@@ -7,9 +7,9 @@
       class="fs-stopclick"
       hide-details
       :ripple="false"
-      :rules="$props.rules"
+      :rules="props.rules"
       :validateOn="validateOn"
-      :modelValue="$props.modelValue"
+      :modelValue="props.modelValue"
       @click.prevent.stop="onToggle"
       v-bind="innerAttrs($attrs)"
     >
@@ -34,11 +34,11 @@
             v-bind="{ font }"
           >
             <FSSpan
-              v-if="$props.label"
+              v-if="props.label"
               :style="style"
               :font="font"
             >
-              {{ $props.label }}
+              {{ props.label }}
             </FSSpan>
           </slot>
         </FSRow>
@@ -48,13 +48,13 @@
       name="description"
     >
       <FSSpan
-        v-if="$props.description"
+        v-if="props.description"
         class="fs-checkbox-description"
         font="text-overline"
         :lineClamp="2"
         :style="style"
       >
-        {{ $props.description }}
+        {{ props.description }}
       </FSSpan>
     </slot>
   </FSCol>
@@ -171,6 +171,7 @@ export default defineComponent({
     return {
       innerAttrs,
       rootAttrs,
+      props,
       validateOn,
       messages,
       style,

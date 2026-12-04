@@ -1,11 +1,11 @@
 <template>
   <FSEntitySelectPresetConfiguration
-    :settings="$props.settings"
-    :useEntityPreset="$props.useEntityPreset"
-    :entityPresetCode="$props.entityPresetCode"
-    :entityType="$props.entityType"
-    :entitiesIds="$props.entitiesIds"
-    :singleEntity="$props.singleEntity"
+    :settings="props.settings"
+    :useEntityPreset="props.useEntityPreset"
+    :entityPresetCode="props.entityPresetCode"
+    :entityType="props.entityType"
+    :entitiesIds="props.entitiesIds"
+    :singleEntity="props.singleEntity"
     @update:useEntityPreset="$emit('update:useEntityPreset', $event)"
     @update:entityPresetCode="$emit('update:entityPresetCode', $event)"
     @update:entityType="$emit('update:entityType', $event)"
@@ -13,11 +13,11 @@
     @update="$emit('update', $event)"
   />
   <FSDateSelectPresetConfiguration
-    :settings="$props.settings"
-    :useDatePreset="$props.useDatePreset"
-    :datePresetCode="$props.datePresetCode"
-    :startDate="$props.startDate"
-    :endDate="$props.endDate"
+    :settings="props.settings"
+    :useDatePreset="props.useDatePreset"
+    :datePresetCode="props.datePresetCode"
+    :startDate="props.startDate"
+    :endDate="props.endDate"
     @update:useDatePreset="$emit('update:useDatePreset', $event)"
     @update:datePresetCode="$emit('update:datePresetCode', $event)"
     @update:startDate="$emit('update:startDate', $event)"
@@ -101,5 +101,10 @@ export default defineComponent({
     "update:startDate",
     "update:endDate",
   ],
+  setup(props) {
+    return {
+      props
+    };
+  }
 });
 </script>

@@ -1,11 +1,11 @@
 <template>
   <FSBaseField
-    :description="$props.description"
-    :hideHeader="$props.hideHeader"
-    :required="$props.required"
-    :disabled="$props.disabled"
-    :label="$props.label"
-    :maxWidth="$props.maxWidth"
+    :description="props.description"
+    :hideHeader="props.hideHeader"
+    :required="props.required"
+    :disabled="props.disabled"
+    :label="props.label"
+    :maxWidth="props.maxWidth"
   >
     <FSRow
       align="bottom-center"
@@ -14,9 +14,9 @@
       <FSTermField
         width="430px"
         :label="$tr('ui.instant-picker.analyze-period', 'Analyze Period')"
-        :startDate="$props.startDate"
-        :endDate="$props.endDate"
-        :disabled="$props.disabled"
+        :startDate="props.startDate"
+        :endDate="props.endDate"
+        :disabled="props.disabled"
         @update:startDate="$emit('update:startDate', $event)"
         @update:endDate="$emit('update:endDate', $event)"
       />
@@ -27,19 +27,19 @@
         <FSCol>
           <FSSlider
             minWidth='min(300px, 90vw)'
-            :disabled="$props.disabled"
+            :disabled="props.disabled"
             :color="ColorEnum.Light"
             :thumbColor="ColorEnum.Primary"
             :trackSize="8"
             thumb-label="always"
-            :step="$props.stepTime"
+            :step="props.stepTime"
             :min="startTimestamp"
             :max="endTimestamp"
             :hideHeader="true"
             :maxWidth="null"
             :ticks="ticks"
             showTicks="always"
-            :modelValue="$props.modelValue"
+            :modelValue="props.modelValue"
             @update:modelValue="$emit('update:modelValue', $event)"
           >
             <template
@@ -67,8 +67,8 @@
           </FSSlider>
         </FSCol>
         <FSPlayButtons
-          v-if="$props.playable"
-          :disabled="$props.disabled"
+          v-if="props.playable"
+          :disabled="props.disabled"
           :modelValue="playing"
           @click:backward="onClickBackward"
           @click:forward="onClickForward"
@@ -82,20 +82,20 @@
 <script lang="ts">
 import { computed, defineComponent, onUnmounted, ref, watch, type PropType } from "vue";
 
-import { useBreakpoints, useColors } from '@dative-gpi/foundation-shared-components/composables';
+import { useBreakpoints, useColors } from "@dative-gpi/foundation-shared-components/composables";
 import { useDateFormat, useDateExpression } from "@dative-gpi/foundation-shared-services/composables";
 
 import { ColorEnum } from "@dative-gpi/foundation-shared-components/models";
-import { computeTicks, TimePrecision } from '@dative-gpi/foundation-shared-components/utils';
+import { computeTicks, TimePrecision } from "@dative-gpi/foundation-shared-components/utils";
 
-import FSCol from '@dative-gpi/foundation-shared-components/components/FSCol.vue';
-import FSRow from '@dative-gpi/foundation-shared-components/components/FSRow.vue';
-import FSSpan from '@dative-gpi/foundation-shared-components/components/FSSpan.vue';
-import FSText from '@dative-gpi/foundation-shared-components/components/FSText.vue';
-import FSSlider from '@dative-gpi/foundation-shared-components/components/FSSlider.vue';
-import FSPlayButtons from '@dative-gpi/foundation-shared-components/components/FSPlayButtons.vue';
-import FSBaseField from '@dative-gpi/foundation-shared-components/components/fields/FSBaseField.vue';
-import FSTermField from '@dative-gpi/foundation-shared-components/components/fields/FSTermField.vue';
+import FSCol from "@dative-gpi/foundation-shared-components/components/FSCol.vue";
+import FSRow from "@dative-gpi/foundation-shared-components/components/FSRow.vue";
+import FSSpan from "@dative-gpi/foundation-shared-components/components/FSSpan.vue";
+import FSText from "@dative-gpi/foundation-shared-components/components/FSText.vue";
+import FSSlider from "@dative-gpi/foundation-shared-components/components/FSSlider.vue";
+import FSPlayButtons from "@dative-gpi/foundation-shared-components/components/FSPlayButtons.vue";
+import FSBaseField from "@dative-gpi/foundation-shared-components/components/fields/FSBaseField.vue";
+import FSTermField from "@dative-gpi/foundation-shared-components/components/fields/FSTermField.vue";
 
 export default defineComponent({
   name: "FSInstantPicker",
@@ -167,7 +167,7 @@ export default defineComponent({
       default: null
     }
   },
-  emits: ['update:modelValue', 'update:startDate', 'update:endDate'],
+  emits: ["update:modelValue", "update:startDate", "update:endDate"],
   setup(props, { emit, expose }) {
     const { epochToShortTimeOnlyFormat, epochToShortDateFormat, epochToDayMonthShortOnly, epochToISO, epochToMonthShortTimeFormat } = useDateFormat();
     const { convert : convertTermToEpoch } = useDateExpression();
@@ -211,16 +211,16 @@ export default defineComponent({
     };
 
     const onClickBackward = () => {
-      emit('update:modelValue', startTimestamp.value);
+      emit("update:modelValue", startTimestamp.value);
     };
 
     const onClickForward = () => {
-      emit('update:modelValue', endTimestamp.value);
+      emit("update:modelValue", endTimestamp.value);
     };
 
     watch([() => props.startDate, () => props.endDate, () => props.modelValue], () => {
       if(!props.modelValue || props.modelValue < startTimestamp.value || props.modelValue > endTimestamp.value) {
-        emit('update:modelValue', endTimestamp.value);
+        emit("update:modelValue", endTimestamp.value);
       }
     }, { immediate: true });
 
@@ -235,9 +235,9 @@ export default defineComponent({
       }
       playingInterval.value = setInterval(() => {
         if(props.modelValue && props.modelValue + props.stepTime <= endTimestamp.value) {
-          emit('update:modelValue', props.modelValue + props.stepTime);
+          emit("update:modelValue", props.modelValue + props.stepTime);
         } else {
-          emit('update:modelValue', endTimestamp.value);
+          emit("update:modelValue", endTimestamp.value);
           playing.value = false;
         }
       }, props.playingStepDuration);
@@ -252,6 +252,7 @@ export default defineComponent({
     });
 
     return {
+      props,
       ticks,
       playing,
       ColorEnum,
