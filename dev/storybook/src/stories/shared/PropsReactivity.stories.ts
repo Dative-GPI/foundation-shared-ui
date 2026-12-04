@@ -9,7 +9,7 @@ import FSTextField from "@dative-gpi/foundation-shared-components/components/fie
 // renvoyé par setup(). C'est le proxy réactif de l'instance : quand le parent change une prop, l'enfant se re-rend.
 const meta: Meta = {
   title: "Tests/PropsReactivity",
-  tags: ["!dev", "!autodocs"]
+  tags: ["!dev", "!autodocs", "!manifest"]
 };
 
 export default meta;

@@ -34,7 +34,7 @@ const PROBE = "attrs-probe";
 
 const meta: Meta = {
   title: "Tests/AttrsFallthrough",
-  tags: ["!dev", "!autodocs"]
+  tags: ["!dev", "!autodocs", "!manifest"]
 };
 
 export default meta;
