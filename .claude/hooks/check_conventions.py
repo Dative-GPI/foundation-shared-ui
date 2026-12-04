@@ -137,6 +137,21 @@ def repo_root() -> str:
     return git("rev-parse", "--show-toplevel").strip() or os.getcwd()
 
 
+_RENAMES: dict = {}
+
+
+def renamed_from(base: str) -> dict:
+    """Nouveau chemin -> ancien chemin, pour les fichiers déplacés depuis `base`."""
+    if base not in _RENAMES:
+        renames = {}
+        for line in git("diff", "-M", "--name-status", base).splitlines():
+            parts = line.split("\t")
+            if len(parts) == 3 and parts[0].startswith("R"):
+                renames[parts[2]] = parts[1]
+        _RENAMES[base] = renames
+    return _RENAMES[base]
+
+
 def added_lines(base: Optional[str], path: str) -> List[Tuple[int, str]]:
     """Lignes ajoutées (n°, texte) du fichier de travail par rapport à `base`."""
     tracked = git("ls-files", "--error-unmatch", path) if base else ""
@@ -146,7 +161,9 @@ def added_lines(base: Optional[str], path: str) -> List[Tuple[int, str]]:
                 return [(number, text.rstrip("\n")) for number, text in enumerate(handle, 1)]
         except OSError:
             return []
-    diff = git("diff", "-U0", "--no-color", base, "--", path)
+    # Un fichier déplacé (git mv) est comparé à son ancien chemin : seules ses lignes modifiées comptent.
+    source = renamed_from(base).get(path)
+    diff = git("diff", "-U0", "-M", "--no-color", base, "--", *([source] if source else []), path)
     lines: List[Tuple[int, str]] = []
     current = 0
     for raw in diff.splitlines():
