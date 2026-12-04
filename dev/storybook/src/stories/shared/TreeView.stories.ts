@@ -1,8 +1,10 @@
+import { h } from "vue";
 import type { Meta, StoryObj } from '@storybook/vue3-vite';
 
 import FSTreeView from "@dative-gpi/foundation-shared-components/components/FSTreeView.vue";
-import FSIcon from "@dative-gpi/foundation-shared-components/components/FSIcon.vue";
-import FSCol from "@dative-gpi/foundation-shared-components/components/FSCol.vue";
+
+import TreeViewVariations from "./examples/TreeViewVariations.vue";
+import TreeViewVariationsSource from "./examples/TreeViewVariations.vue?raw";
 
 const meta = {
   title: 'Shared/Components/TreeView',
@@ -15,70 +17,17 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Variations: Story = {
+export const Default: Story = {
   args: {
-    args: {
-      items: [{
-        id: 0,
-        label: "Group 1",
-        icon: "mdi-account"
-      }, {
-        id: 1,
-        label: "Group 2"
-      }, {
-        id: 2,
-        label: "Group 3"
-      }, {
-        id: 3,
-        label: "Group 4",
-        icon: "mdi-folder",
-        parentId: 0
-      }, {
-        id: 4,
-        label: "Group 5",
-        parentId: 0
-      }, {
-        id: 5,
-        label: "Group 6",
-        parentId: 3
-      }],
-      value1: null,
-      value2: ["0", "1", "2"],
-      value3: "2",
-      value4: "2"
-    }
-  },
-  render: (args) => ({
-    components: { FSTreeView, FSCol, FSIcon },
-    props: Object.keys(args),
-    setup() {
-      return { ...args };
-    },
-    template: `
-    <FSCol>
-      <FSTreeView
-        width="100%"
-        :items="args.items"
+    items: [
+      { id: 0, label: "Group 1", icon: "mdi-account" },
+      { id: 1, label: "Group 2" },
+      { id: 2, label: "Child of group 1", parentId: 0 }
+    ]
+  }
+};
 
-      >
-        <template
-          #prepend="{ item }"
-        >
-          <FSIcon :icon="item.icon" />
-        </template>
-      </FSTreeView>
-      <div style="width: 100%; border-bottom: 2px dotted lightgrey" />
-      <FSTreeView
-        :items="args.items"
-      />
-      <div style="width: 100%; border-bottom: 2px dotted lightgrey" />
-      <FSTreeView
-        :items="args.items"
-      />
-      <div style="width: 100%; border-bottom: 2px dotted lightgrey" />
-      <FSTreeView
-        :items="args.items"
-      />
-    </FSCol>`
-  })
+export const Variations: Story = {
+  render: () => h(TreeViewVariations),
+  parameters: { controls: { disable: true }, docs: { source: { code: TreeViewVariationsSource } } }
 }

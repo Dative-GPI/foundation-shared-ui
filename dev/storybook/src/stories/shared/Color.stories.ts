@@ -1,10 +1,11 @@
+import { h } from "vue";
 import type { Meta, StoryObj } from '@storybook/vue3-vite';
-
-import { VDivider } from 'vuetify/lib/components/index.mjs';
 
 import FSColor from "@dative-gpi/foundation-shared-components/components/FSColor.vue";
 import FSSpan from "@dative-gpi/foundation-shared-components/components/FSSpan.vue";
-import FSRow from "@dative-gpi/foundation-shared-components/components/FSRow.vue";
+
+import ColorVariations from "./examples/ColorVariations.vue";
+import ColorVariationsSource from "./examples/ColorVariations.vue?raw";
 
 const meta = {
   title: 'Shared/Components/Color',
@@ -18,21 +19,28 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Variations: Story = {
+export const Default: Story = {
+  args: {
+    color: "primary"
+  },
   render: (args) => ({
-    components: { VDivider, FSColor, FSSpan, FSRow },
+    components: { FSColor, FSSpan },
     setup() {
       return { args };
     },
     template: `
-    <div style="display: flex; flex-direction: column; gap: 10px;">
-        <div style="display: flex; gap: 10px;">
-            <FSColor v-bind="args">
-                <FSRow padding="8px 16px">
-                    <FSSpan> Primary color </FSSpan>
-                </FSRow>
-            </FSColor>
-        </div>
-    </div>`
+      <FSColor
+        v-bind="args"
+      >
+        <FSSpan>
+          Colored content
+        </FSSpan>
+      </FSColor>
+    `
   })
+};
+
+export const Variations: Story = {
+  render: () => h(ColorVariations),
+  parameters: { controls: { disable: true }, docs: { source: { code: ColorVariationsSource } } }
 }

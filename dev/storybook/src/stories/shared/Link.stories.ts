@@ -1,6 +1,10 @@
+import { h } from "vue";
 import type { Meta, StoryObj } from '@storybook/vue3-vite';
 
 import FSLink from "@dative-gpi/foundation-shared-components/components/FSLink.vue";
+
+import LinkVariations from "./examples/LinkVariations.vue";
+import LinkVariationsSource from "./examples/LinkVariations.vue?raw";
 
 const meta = {
   title: 'Shared/Components/Link',
@@ -13,26 +17,14 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Variations: Story = {
+export const Default: Story = {
   args: {
-  },
-  render: (args) => ({
-    components: { FSLink },
-    props: Object.keys(args),
-    setup() {
-      return { ...args };
-    },
-    template: `
-      <div style="display: flex; flex-direction: column; gap: 30px;">
-        <FSLink
-          :to="{ name: 'Home', query: { search: 'Device' } }"
-          label="Using RouteLocation from vue-router"
-        />
-        <FSLink
-          href="https://www.google.fr"
-          label="Using Google URL"
-        />
-      </div>
-    `,
-  })
+    label: "Dative",
+    href: "https://dative-gpi.com"
+  }
+};
+
+export const Variations: Story = {
+  render: () => h(LinkVariations),
+  parameters: { controls: { disable: true }, docs: { source: { code: LinkVariationsSource } } }
 };

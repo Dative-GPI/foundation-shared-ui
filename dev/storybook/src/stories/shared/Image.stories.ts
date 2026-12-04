@@ -1,8 +1,14 @@
+import { h } from "vue";
 import type { Meta, StoryObj } from '@storybook/vue3-vite';
 
 import FSImage from "@dative-gpi/foundation-shared-components/components/FSImage.vue";
-import FSCol from "@dative-gpi/foundation-shared-components/components/FSCol.vue";
-import FSRow from "@dative-gpi/foundation-shared-components/components/FSRow.vue";
+
+import ImageSource from "./examples/ImageSource.vue";
+import ImageSourceSource from "./examples/ImageSource.vue?raw";
+import ImageImageId from "./examples/ImageImageId.vue";
+import ImageImageIdSource from "./examples/ImageImageId.vue?raw";
+import ImageImageB64 from "./examples/ImageImageB64.vue";
+import ImageImageB64Source from "./examples/ImageImageB64.vue?raw";
 
 const meta = {
   title: 'Shared/Components/Image',
@@ -16,122 +22,26 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Source: Story = {
+export const Default: Story = {
   args: {
-  },
-  render: (args) => ({
-    components: { FSImage, FSCol, FSRow },
-    props: Object.keys(args),
-    setup() {
-      return { ...args };
-    },
-    template: `
-    <div style="display: flex; flex-direction: column; gap: 10px;">
-      <FSCol>
-        <FSImage
-          source="https://products.dative-gpi.io/api/foundation/shared/v1/images/8da71ca6-3e31-47b2-93e6-a7a026ea062a/raw"
-          :cover="false"
-          :aspectRatio="1"
-          :height="80"
-        />
-        <FSImage
-          source="https://products.dative-gpi.io/api/foundation/shared/v1/images/8da71ca6-3e31-47b2-93e6-a7a026ea062a/raw"
-          height="80px"
-          width="80px"
-        />
-        <FSImage
-          source="https://products.dative-gpi.io/api/foundation/shared/v1/images/8da71ca6-3e31-47b2-93e6-a7a026ea062a/raw"
-          height="80px"
-          width="100%"
-        />
-        <FSImage
-          source="https://products.dative-gpi.io/api/foundation/shared/v1/images/8da71ca6-3e31-47b2-93e6-a7a026ea062a/raw"
-          :cover="false"
-          height="80px"
-          width="100%"
-        />
-      </FSCol>
-    </div>`
-  })
+    source: "https://products.dative-gpi.io/api/foundation/shared/v1/images/8da71ca6-3e31-47b2-93e6-a7a026ea062a/raw",
+    cover: false,
+    aspectRatio: 1,
+    height: 80
+  }
+};
+
+export const Source: Story = {
+  render: () => h(ImageSource),
+  parameters: { controls: { disable: true }, docs: { source: { code: ImageSourceSource } } }
 }
 
 export const ImageId: Story = {
-  args: {
-  },
-  render: (args) => ({
-    components: { FSImage, FSCol, FSRow },
-    props: Object.keys(args),
-    setup() {
-      return { ...args };
-    },
-    template: `
-    <div style="display: flex; flex-direction: column; gap: 10px;">
-      <FSCol>
-        <FSImage
-          imageId="1"
-          :cover="false"
-          :aspectRatio="1"
-          :height="80"
-        />
-        <FSImage
-          imageId="1"
-          height="80px"
-          width="80px"
-        />
-        <FSImage
-          imageId="1"
-          height="80px"
-          width="100%"
-        />
-        <FSImage
-          imageId="1"
-          :cover="false"
-          height="80px"
-          width="100%"
-        />
-      </FSCol>
-    </div>`
-  })
+  render: () => h(ImageImageId),
+  parameters: { controls: { disable: true }, docs: { source: { code: ImageImageIdSource } } }
 }
 
 export const ImageB64: Story = {
-  args: {
-    args: {
-      imgBase64: "iVBORw0KGgoAAAANSUhEUgAAAAUAAAAFCAYAAACNbyblAAAAHElEQVQI12P4//8/w38GIAXDIBKE0DHxgljNBAAO9TXL0Y4OHwAAAABJRU5ErkJggg=="
-    }
-  },
-  render: (args) => ({
-    components: { FSImage, FSCol, FSRow },
-    props: Object.keys(args),
-    setup() {
-      return { ...args };
-    },
-    template: `
-    <div style="display: flex; flex-direction: column; gap: 10px;">
-      <FSCol>
-        <FSImage
-          :imageB64="args.imgBase64"
-          :cover="false"
-          :aspectRatio="1"
-          :height="80"
-        />
-        <FSImage
-          :imageB64="args.imgBase64"
-          height="80px"
-          width="80px"
-        />
-        <FSImage
-          :imageB64="args.imgBase64"
-          height="80px"
-          width="100%"
-        />
-        <FSImage
-          :imageB64="args.imgBase64"
-          :cover="false"
-          height="80px"
-          width="100%"
-        />
-      </FSCol>
-    </div>`
-  })
+  render: () => h(ImageImageB64),
+  parameters: { controls: { disable: true }, docs: { source: { code: ImageImageB64Source } } }
 }
