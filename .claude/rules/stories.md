@@ -28,5 +28,6 @@ Les bonnes pratiques générales viennent du skill `/write-stories` (géré par 
   };
   ```
   Son extrait (doc des agents, panneau Code) devient la source du `.vue` (`.storybook/exampleSnippets.ts`). Une story qui montre **un** composant et ses props reste pilotée par `args`, sans `render` ou avec `<FSXxx v-bind="args" />` : son extrait suit les contrôles.
+- Chaque composant garde une story `Default` pilotée par `args` (contrôles et table des props, que les exemples n'ont pas), avec les props requises renseignées. Un conteneur (`FSAccordion`, `FSTabs`, `FSCarousel`…) y reçoit des enfants fixes : `<FSXxx v-bind="args"><FSXxxItem … /></FSXxx>`.
 - Une story qui n'est qu'un test (hors catalogue, titre `Tests/...`) porte `tags: ["!dev", "!autodocs", "!manifest"]` : `!manifest` la retire de la doc servie aux agents (MCP), qui la prendraient pour un composant.
 - Lancer les stories modifiées : `dev/storybook/scripts/test-stories.sh <fichiers…>` (Docker).
