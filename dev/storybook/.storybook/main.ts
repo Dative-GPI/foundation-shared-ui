@@ -3,6 +3,8 @@ import { createRequire } from "node:module";
 import { dirname, join } from "node:path";
 import type { StorybookConfig } from "@storybook/vue3-vite";
 
+import { withExampleSnippets } from "./exampleSnippets";
+
 const require = createRequire(import.meta.url);
 
 const config: StorybookConfig = {
@@ -19,7 +21,8 @@ const config: StorybookConfig = {
     name: getAbsolutePath("@storybook/vue3-vite"),
     options: {},
   },
-  storySorts: [{ order: ["Foundation-UI", "Foundation", "Pages"] }]
+  storySorts: [{ order: ["Foundation-UI", "Foundation", "Pages"] }],
+  experimental_storyDocsProvider: async (provider) => withExampleSnippets(provider)
 };
 export default config;
 
