@@ -4,113 +4,115 @@
       "id": "tests-attrsfallthrough",
       "name": "AttrsFallthrough",
       "path": "./src/stories/shared/AttrsFallthrough.stories.ts",
-      "stories": {
-        "tests-attrsfallthrough--data-categories-list-class": {
-          "id": "tests-attrsfallthrough--data-categories-list-class",
-          "name": "Data Categories List Class"
-        },
-        "tests-attrsfallthrough--button-class": {
-          "id": "tests-attrsfallthrough--button-class",
-          "name": "Button Class"
-        },
-        "tests-attrsfallthrough--button-link-class": {
-          "id": "tests-attrsfallthrough--button-link-class",
-          "name": "Button Link Class"
-        },
-        "tests-attrsfallthrough--button-icon-class": {
-          "id": "tests-attrsfallthrough--button-icon-class",
-          "name": "Button Icon Class"
-        },
-        "tests-attrsfallthrough--button-file-class": {
-          "id": "tests-attrsfallthrough--button-file-class",
-          "name": "Button File Class"
-        },
-        "tests-attrsfallthrough--button-file-icon-class": {
-          "id": "tests-attrsfallthrough--button-file-icon-class",
-          "name": "Button File Icon Class"
-        },
-        "tests-attrsfallthrough--button-file-label-class": {
-          "id": "tests-attrsfallthrough--button-file-label-class",
-          "name": "Button File Label Class"
-        },
-        "tests-attrsfallthrough--button-file-mini-class": {
-          "id": "tests-attrsfallthrough--button-file-mini-class",
-          "name": "Button File Mini Class"
-        },
-        "tests-attrsfallthrough--checkbox-class": {
-          "id": "tests-attrsfallthrough--checkbox-class",
-          "name": "Checkbox Class"
-        },
-        "tests-attrsfallthrough--edit-image-ui-class": {
-          "id": "tests-attrsfallthrough--edit-image-ui-class",
-          "name": "Edit Image UI Class"
-        },
-        "tests-attrsfallthrough--gradient-field-class": {
-          "id": "tests-attrsfallthrough--gradient-field-class",
-          "name": "Gradient Field Class"
-        },
-        "tests-attrsfallthrough--icon-field-class": {
-          "id": "tests-attrsfallthrough--icon-field-class",
-          "name": "Icon Field Class"
-        },
-        "tests-attrsfallthrough--map-address-field-class": {
-          "id": "tests-attrsfallthrough--map-address-field-class",
-          "name": "Map Address Field Class"
-        },
-        "tests-attrsfallthrough--radio-class": {
-          "id": "tests-attrsfallthrough--radio-class",
-          "name": "Radio Class"
-        },
-        "tests-attrsfallthrough--range-slider-class": {
-          "id": "tests-attrsfallthrough--range-slider-class",
-          "name": "Range Slider Class"
-        },
-        "tests-attrsfallthrough--select-field-class": {
-          "id": "tests-attrsfallthrough--select-field-class",
-          "name": "Select Field Class"
-        },
-        "tests-attrsfallthrough--slider-class": {
-          "id": "tests-attrsfallthrough--slider-class",
-          "name": "Slider Class"
-        },
-        "tests-attrsfallthrough--switch-class": {
-          "id": "tests-attrsfallthrough--switch-class",
-          "name": "Switch Class"
-        },
-        "tests-attrsfallthrough--tag-field-class": {
-          "id": "tests-attrsfallthrough--tag-field-class",
-          "name": "Tag Field Class"
-        },
-        "tests-attrsfallthrough--text-area-class": {
-          "id": "tests-attrsfallthrough--text-area-class",
-          "name": "Text Area Class"
-        },
-        "tests-attrsfallthrough--text-field-class": {
-          "id": "tests-attrsfallthrough--text-field-class",
-          "name": "Text Field Class"
-        },
-        "tests-attrsfallthrough--time-field-class": {
-          "id": "tests-attrsfallthrough--time-field-class",
-          "name": "Time Field Class"
-        },
-        "tests-attrsfallthrough--time-step-field-class": {
-          "id": "tests-attrsfallthrough--time-step-field-class",
-          "name": "Time Step Field Class"
-        },
-        "tests-attrsfallthrough--tree-view-field-class": {
-          "id": "tests-attrsfallthrough--tree-view-field-class",
-          "name": "Tree View Field Class"
-        },
-        "tests-attrsfallthrough--text-field-keydown": {
-          "id": "tests-attrsfallthrough--text-field-keydown",
-          "name": "Text Field Keydown"
-        },
-        "tests-attrsfallthrough--text-area-keydown": {
-          "id": "tests-attrsfallthrough--text-area-keydown",
-          "name": "Text Area Keydown"
-        }
-      }
+      "stories": {}
     }
   },
-  "nonManifestStories": {}
+  "nonManifestStories": {
+    "tests-attrsfallthrough": {
+      "tests-attrsfallthrough--data-categories-list-class": {
+        "id": "tests-attrsfallthrough--data-categories-list-class",
+        "name": "Data Categories List Class"
+      },
+      "tests-attrsfallthrough--button-class": {
+        "id": "tests-attrsfallthrough--button-class",
+        "name": "Button Class"
+      },
+      "tests-attrsfallthrough--button-link-class": {
+        "id": "tests-attrsfallthrough--button-link-class",
+        "name": "Button Link Class"
+      },
+      "tests-attrsfallthrough--button-icon-class": {
+        "id": "tests-attrsfallthrough--button-icon-class",
+        "name": "Button Icon Class"
+      },
+      "tests-attrsfallthrough--button-file-class": {
+        "id": "tests-attrsfallthrough--button-file-class",
+        "name": "Button File Class"
+      },
+      "tests-attrsfallthrough--button-file-icon-class": {
+        "id": "tests-attrsfallthrough--button-file-icon-class",
+        "name": "Button File Icon Class"
+      },
+      "tests-attrsfallthrough--button-file-label-class": {
+        "id": "tests-attrsfallthrough--button-file-label-class",
+        "name": "Button File Label Class"
+      },
+      "tests-attrsfallthrough--button-file-mini-class": {
+        "id": "tests-attrsfallthrough--button-file-mini-class",
+        "name": "Button File Mini Class"
+      },
+      "tests-attrsfallthrough--checkbox-class": {
+        "id": "tests-attrsfallthrough--checkbox-class",
+        "name": "Checkbox Class"
+      },
+      "tests-attrsfallthrough--edit-image-ui-class": {
+        "id": "tests-attrsfallthrough--edit-image-ui-class",
+        "name": "Edit Image UI Class"
+      },
+      "tests-attrsfallthrough--gradient-field-class": {
+        "id": "tests-attrsfallthrough--gradient-field-class",
+        "name": "Gradient Field Class"
+      },
+      "tests-attrsfallthrough--icon-field-class": {
+        "id": "tests-attrsfallthrough--icon-field-class",
+        "name": "Icon Field Class"
+      },
+      "tests-attrsfallthrough--map-address-field-class": {
+        "id": "tests-attrsfallthrough--map-address-field-class",
+        "name": "Map Address Field Class"
+      },
+      "tests-attrsfallthrough--radio-class": {
+        "id": "tests-attrsfallthrough--radio-class",
+        "name": "Radio Class"
+      },
+      "tests-attrsfallthrough--range-slider-class": {
+        "id": "tests-attrsfallthrough--range-slider-class",
+        "name": "Range Slider Class"
+      },
+      "tests-attrsfallthrough--select-field-class": {
+        "id": "tests-attrsfallthrough--select-field-class",
+        "name": "Select Field Class"
+      },
+      "tests-attrsfallthrough--slider-class": {
+        "id": "tests-attrsfallthrough--slider-class",
+        "name": "Slider Class"
+      },
+      "tests-attrsfallthrough--switch-class": {
+        "id": "tests-attrsfallthrough--switch-class",
+        "name": "Switch Class"
+      },
+      "tests-attrsfallthrough--tag-field-class": {
+        "id": "tests-attrsfallthrough--tag-field-class",
+        "name": "Tag Field Class"
+      },
+      "tests-attrsfallthrough--text-area-class": {
+        "id": "tests-attrsfallthrough--text-area-class",
+        "name": "Text Area Class"
+      },
+      "tests-attrsfallthrough--text-field-class": {
+        "id": "tests-attrsfallthrough--text-field-class",
+        "name": "Text Field Class"
+      },
+      "tests-attrsfallthrough--time-field-class": {
+        "id": "tests-attrsfallthrough--time-field-class",
+        "name": "Time Field Class"
+      },
+      "tests-attrsfallthrough--time-step-field-class": {
+        "id": "tests-attrsfallthrough--time-step-field-class",
+        "name": "Time Step Field Class"
+      },
+      "tests-attrsfallthrough--tree-view-field-class": {
+        "id": "tests-attrsfallthrough--tree-view-field-class",
+        "name": "Tree View Field Class"
+      },
+      "tests-attrsfallthrough--text-field-keydown": {
+        "id": "tests-attrsfallthrough--text-field-keydown",
+        "name": "Text Field Keydown"
+      },
+      "tests-attrsfallthrough--text-area-keydown": {
+        "id": "tests-attrsfallthrough--text-area-keydown",
+        "name": "Text Area Keydown"
+      }
+    }
+  }
 }

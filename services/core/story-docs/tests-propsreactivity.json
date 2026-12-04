@@ -4,13 +4,15 @@
       "id": "tests-propsreactivity",
       "name": "PropsReactivity",
       "path": "./src/stories/shared/PropsReactivity.stories.ts",
-      "stories": {
-        "tests-propsreactivity--child-rerenders-when-parent-changes-a-prop": {
-          "id": "tests-propsreactivity--child-rerenders-when-parent-changes-a-prop",
-          "name": "Child Rerenders When Parent Changes A Prop"
-        }
-      }
+      "stories": {}
     }
   },
-  "nonManifestStories": {}
+  "nonManifestStories": {
+    "tests-propsreactivity": {
+      "tests-propsreactivity--child-rerenders-when-parent-changes-a-prop": {
+        "id": "tests-propsreactivity--child-rerenders-when-parent-changes-a-prop",
+        "name": "Child Rerenders When Parent Changes A Prop"
+      }
+    }
+  }
 }

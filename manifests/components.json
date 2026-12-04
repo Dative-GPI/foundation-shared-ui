@@ -921,16 +921,6 @@
         "$ref": "../services/core/story-docs/shared-components-agenda.json#/components/shared-components-agenda"
       }
     },
-    "tests-attrsfallthrough": {
-      "id": "tests-attrsfallthrough",
-      "name": "AttrsFallthrough",
-      "docgen": {
-        "$ref": "../services/core/docgen/tests-attrsfallthrough.json#/components/tests-attrsfallthrough"
-      },
-      "stories": {
-        "$ref": "../services/core/story-docs/tests-attrsfallthrough.json#/components/tests-attrsfallthrough"
-      }
-    },
     "shared-components-breadcrumbs": {
       "id": "shared-components-breadcrumbs",
       "name": "FSBreadcrumbs",
@@ -1219,16 +1209,6 @@
       },
       "stories": {
         "$ref": "../services/core/story-docs/shared-components-progresscircle.json#/components/shared-components-progresscircle"
-      }
-    },
-    "tests-propsreactivity": {
-      "id": "tests-propsreactivity",
-      "name": "PropsReactivity",
-      "docgen": {
-        "$ref": "../services/core/docgen/tests-propsreactivity.json#/components/tests-propsreactivity"
-      },
-      "stories": {
-        "$ref": "../services/core/story-docs/tests-propsreactivity.json#/components/tests-propsreactivity"
       }
     },
     "shared-components-rangepicker": {
