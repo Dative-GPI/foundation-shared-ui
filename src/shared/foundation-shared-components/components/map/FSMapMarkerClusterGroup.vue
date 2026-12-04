@@ -24,6 +24,7 @@ export default {
       required: false
     }
   },
+  emits: ["update:bounds"],
   setup(props, { emit }) {
     const map = inject<Ref<Map | null>>(MAP);
     let added = false;

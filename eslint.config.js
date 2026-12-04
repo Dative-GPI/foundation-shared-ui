@@ -57,6 +57,7 @@ export default tseslint.config(
         "ignores": []
       }],
       "vue/require-v-for-key": "off",
+      "vue/require-explicit-emits": "error",
       "vue/valid-v-slot": "off",
       "vue/no-dupe-keys": "off",
       "vue/return-in-computed-property": "off",

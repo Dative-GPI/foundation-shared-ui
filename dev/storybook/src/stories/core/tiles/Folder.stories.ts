@@ -1,4 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/vue3-vite';
+import { expect, fn } from "storybook/test";
+
+import { findTileCheckbox } from "../../utils/selection";
 
 import FSFolderTile from "@dative-gpi/foundation-core-components/components/tiles/FSFolderTile.vue";
 
@@ -51,3 +54,18 @@ export const Variations: Story = {
     </div>`
   })
 }
+
+// Le parent reçoit un seul update:modelValue par clic (relais sans `emits` = deux appels).
+export const SelectionEmitsOnce: Story = {
+  args: {
+    folderId: "1",
+    selectable: true,
+    modelValue: false,
+    "onUpdate:modelValue": fn()
+  },
+  play: async ({ canvasElement, userEvent, args }) => {
+    await userEvent.click(await findTileCheckbox(canvasElement));
+    await expect(args["onUpdate:modelValue"]).toHaveBeenCalledTimes(1);
+    await expect(args["onUpdate:modelValue"]).toHaveBeenCalledWith(true);
+  }
+};

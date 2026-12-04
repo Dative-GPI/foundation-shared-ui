@@ -41,6 +41,7 @@ export default defineComponent({
       required: true
     }
   },
+  emits: ["update", "update:month", "update:year"],
   setup(_props, { emit }) {
     const onToday = () => {
       const now = new Date();
