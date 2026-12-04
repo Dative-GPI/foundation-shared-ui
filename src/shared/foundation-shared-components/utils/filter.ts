@@ -1,15 +1,7 @@
-export const containsSearchTerm = (obj: any, searchTerm: string): boolean => {
-  if (obj == null) {
-    return false;
-  }
-  if (typeof obj === 'object') {
-    return Object.values(obj).some(value => containsSearchTerm(value, searchTerm));
-  }
-  if (Array.isArray(obj)) {
-    return obj.some(element => containsSearchTerm(element, searchTerm));
-  }
-  return String(obj).toLowerCase().includes(searchTerm);
-};
+import { containsSearchTerm } from "@dative-gpi/foundation-shared-domain/tools";
+
+// Moved to the domain so that services can use it; re-exported for existing consumers.
+export { containsSearchTerm };
 
 export const filterItems = <T>(items: T[], filter: string): T[] => {
   const searchTerm = filter.toLowerCase();
