@@ -3,7 +3,8 @@
     v-if="$props.loading"
   >
     <FSCol
-      v-bind="rootAttrs($attrs)">
+      v-bind="rootAttrs($attrs)"
+    >
       <FSLoader
         v-if="!$props.hideHeader"
         variant="text-overline"
@@ -19,7 +20,8 @@
     v-else
   >
     <FSCol
-      v-bind="rootAttrs($attrs)">
+      v-bind="rootAttrs($attrs)"
+    >
       <template
         v-if="isExtraSmall"
       >
@@ -157,7 +159,7 @@
               :style="style"
               :modelValue="innerValue"
               @update:modelValue="$emit('update:modelValue', $event)"
-              v-bind="{ ...$attrs, ...props }"
+              v-bind="{ ...innerAttrs($attrs), ...props }"
             >
               <template
                 v-for="(_, name) in fieldSlots"

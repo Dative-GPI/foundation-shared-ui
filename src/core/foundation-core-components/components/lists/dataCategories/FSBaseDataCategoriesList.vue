@@ -1,6 +1,7 @@
 <template>
   <FSCol
-    v-bind="rootAttrs($attrs)">
+    v-bind="rootAttrs($attrs)"
+  >
     <FSRow
       align="bottom-center"
       width="50%"

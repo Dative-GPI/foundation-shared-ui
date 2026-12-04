@@ -1,6 +1,7 @@
 <template>
   <div
-    v-bind="rootAttrs($attrs)">
+    v-bind="rootAttrs($attrs)"
+  >
     <FSButton
       
       :prependIcon="$props.icon"

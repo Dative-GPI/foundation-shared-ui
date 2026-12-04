@@ -1,6 +1,7 @@
 <template>
   <FSCol
-    v-bind="rootAttrs($attrs)">
+    v-bind="rootAttrs($attrs)"
+  >
     <FSTextField
       :label="$props.label"
       :description="$props.description"

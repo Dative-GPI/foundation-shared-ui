@@ -1,6 +1,7 @@
 <template>
   <FSCol
-    v-bind="rootAttrs($attrs)">
+    v-bind="rootAttrs($attrs)"
+  >
     <FSMap
       :lockZoomOnFlyTo="true"
       v-model:center="center"

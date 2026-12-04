@@ -1,6 +1,7 @@
 <template>
   <div
-    v-bind="rootAttrs($attrs)">
+    v-bind="rootAttrs($attrs)"
+  >
     <FSButton
       :label="$tr('ui.common.import-file', 'Import file')"
       :color="ColorEnum.Light"
