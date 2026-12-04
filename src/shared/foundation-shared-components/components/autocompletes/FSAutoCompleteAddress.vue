@@ -26,7 +26,7 @@ import { useAddress } from "../../composables/useAddress";
 import FSAutocompleteField from "@dative-gpi/foundation-shared-components/components/fields/FSAutocompleteField.vue";
 
 export default defineComponent({
-  name: "FSAutocompleteAddress",
+  name: "FSAutoCompleteAddress",
   components: {
     FSAutocompleteField
   },

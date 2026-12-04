@@ -99,6 +99,7 @@ export default defineComponent({
       default: false
     }
   },
+  emits: ["error"],
   setup(props) {
 
     const imageRef = ref<HTMLFormElement | null>(null);

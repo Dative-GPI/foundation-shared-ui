@@ -54,7 +54,7 @@ import FSButtonNextIcon from "../buttons/FSButtonNextIcon.vue";
 import FSButtonPreviousIcon from "../buttons/FSButtonPreviousIcon.vue";
 
 export default defineComponent({
-  name: "FSMonthSelector",
+  name: "FSSimpleMonthSelector",
   components: {
     FSRow,
     FSSpan,

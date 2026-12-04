@@ -48,7 +48,7 @@ import FSRow from "../FSRow.vue";
 import FSCol from "../FSCol.vue";
 
 export default defineComponent({
-  name: "FSCalendarHeader",
+  name: "FSSimpleCalendar",
   components: {
     FSRow,
     FSCol

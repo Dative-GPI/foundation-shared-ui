@@ -1,4 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/vue3-vite';
+import { expect, fn } from "storybook/test";
+
+import { findTileCheckbox } from "../../../utils/selection";
 import { addComponentEmits, addSubcomponentsArgTypes } from '@/utils/properties';
 
 import FSPlaylistTileUI from '@dative-gpi/foundation-shared-components/components/tiles/FSPlaylistTileUI.vue';
@@ -76,4 +79,18 @@ export const SingleSelect: Story = {
     selectable: true,
     singleSelect: true,
   },
+};
+
+// Le parent reçoit un seul update:modelValue par clic (relais sans `emits` = deux appels).
+export const SelectionEmitsOnce: Story = {
+  args: {
+    selectable: true,
+    modelValue: [],
+    playlistFilters: {},
+    "onUpdate:modelValue": fn()
+  },
+  play: async ({ canvasElement, userEvent, args }) => {
+    await userEvent.click(await findTileCheckbox(canvasElement));
+    await expect(args["onUpdate:modelValue"]).toHaveBeenCalledTimes(1);
+  }
 };

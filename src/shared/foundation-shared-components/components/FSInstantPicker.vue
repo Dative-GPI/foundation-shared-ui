@@ -80,7 +80,7 @@
 </template>
 
 <script lang="ts">
-import { computed, defineComponent, ref, watch, type PropType } from "vue";
+import { computed, defineComponent, onUnmounted, ref, watch, type PropType } from "vue";
 
 import { useBreakpoints, useColors } from '@dative-gpi/foundation-shared-components/composables';
 import { useDateFormat, useDateExpression } from "@dative-gpi/foundation-shared-services/composables";
@@ -229,18 +229,22 @@ export default defineComponent({
     }, { immediate: true });
 
     watch(playing, (value) => {
-      if(!value && playingInterval.value) {
-        clearInterval(playingInterval.value);
-      } else {
-        playingInterval.value = setInterval(() => {
-          if(props.modelValue && props.modelValue + props.stepTime <= endTimestamp.value) {
-            emit('update:modelValue', props.modelValue + props.stepTime);
-          } else {
-            emit('update:modelValue', endTimestamp.value);
-            playing.value = false;
-          }
-        }, props.playingStepDuration);
+      clearInterval(playingInterval.value);
+      if (!value) {
+        return;
       }
+      playingInterval.value = setInterval(() => {
+        if(props.modelValue && props.modelValue + props.stepTime <= endTimestamp.value) {
+          emit('update:modelValue', props.modelValue + props.stepTime);
+        } else {
+          emit('update:modelValue', endTimestamp.value);
+          playing.value = false;
+        }
+      }, props.playingStepDuration);
+    });
+
+    onUnmounted(() => {
+      clearInterval(playingInterval.value);
     });
 
     expose({

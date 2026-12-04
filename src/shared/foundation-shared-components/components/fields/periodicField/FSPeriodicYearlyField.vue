@@ -61,7 +61,7 @@ import FSSpan from "../../FSSpan.vue";
 import FSRow from "../../FSRow.vue";
 
 export default defineComponent({
-  name: "FSPeriodicDailyField",
+  name: "FSPeriodicYearlyField",
   components: {
     FSSelectMonths,
     FSNumberField,

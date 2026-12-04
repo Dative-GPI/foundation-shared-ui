@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/vue3-vite';
+import { expect, fn } from "storybook/test";
 
 import FSButton from "@dative-gpi/foundation-shared-components/components/FSButton.vue";
 import FSIcon from "@dative-gpi/foundation-shared-components/components/FSIcon.vue";
@@ -546,3 +547,15 @@ export const CustomButton: Story = {
     </div>`
   })
 }
+
+// Un clic sur le bouton émet un seul `click` (FSButton relaie le click de FSCard).
+export const ClickEmitsOnce: Story = {
+  args: {
+    label: "Save",
+    onClick: fn()
+  },
+  play: async ({ canvas, userEvent, args }) => {
+    await userEvent.click(await canvas.findByRole("button", { name: "Save" }));
+    await expect(args.onClick).toHaveBeenCalledTimes(1);
+  }
+};

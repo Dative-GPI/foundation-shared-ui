@@ -35,7 +35,7 @@ import FSIcon from "@dative-gpi/foundation-shared-components/components/FSIcon.v
 
 
 export default defineComponent({
-  name: "FSAutocompleteDashboard",
+  name: "FSAutocompleteDashboardOrganisation",
   components: {
     FSAutocompleteField,
     FSIcon
