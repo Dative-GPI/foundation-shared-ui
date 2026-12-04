@@ -44,6 +44,7 @@ Les dépendances entre paquets ne remontent jamais : shared n'importe rien de co
 Les règles de code sont dans `.claude/rules/` et se chargent seules selon les fichiers lus (composants, services et domaine, stories). Règles transverses :
 - Le code existant viole parfois ces règles (`getMany(filtre, fonction)`, `name` copié d'un autre composant, events relayés sans `emits`…). Ne pas copier un voisin sans le confronter aux règles : **les règles priment**.
 - Toute modification d'API publique (prop, event, slot, export, signature de composable) est un changement pour les consommateurs : la PR le liste dans « Impact consommateurs », avec la migration à faire dans DAT-Foundation.
+- Un changement visible par un consommateur (API, comportement, apparence) s'ajoute aussi à la page `dev/storybook/src/docs/Releases.mdx`, sous « Next version » : ce qui change, quoi faire, la story qui le montre, un exemple écrit selon les règles. Elle est servie aux agents par le MCP. À la publication d'un tag, ce titre prend le numéro de version.
 - Gestion des erreurs des handlers `async` : pas de convention à ce jour (dette https://www.wrike.com/open.htm?id=4619538307). Ne pas inventer de mécanisme global dans une PR qui ne traite pas ce sujet.
 - Ne jamais réparer une erreur de type par `any`, `as unknown as`, `// @ts-ignore` ou `// @ts-expect-error` sans expliquer dans un commentaire pourquoi le type ne peut pas être exprimé.
 
