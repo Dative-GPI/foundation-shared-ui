@@ -3,7 +3,7 @@ import { createRequire } from "node:module";
 import { dirname, join } from "node:path";
 import type { StorybookConfig } from "@storybook/vue3-vite";
 
-import { withExampleSnippets } from "./exampleSnippets";
+import { withExampleSnippets } from "./exampleSnippets.ts";
 
 const require = createRequire(import.meta.url);
 
