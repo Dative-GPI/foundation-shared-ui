@@ -4,13 +4,13 @@ import { innerAttrs, rootAttrs } from "../../src/shared/foundation-shared-compon
 
 describe("attrs", () => {
   const onKeydown = () => undefined;
-  const attrs = { class: "probe", style: { width: "100px" }, placeholder: "Search", onKeydown };
+  const attrs = { class: "probe", style: { width: "100px" }, maxWidth: "200px", onKeydown };
 
-  it("keeps class and style for the root", () => {
-    expect(rootAttrs(attrs)).toEqual({ class: "probe", style: { width: "100px" } });
+  it("gives the root everything but the listeners", () => {
+    expect(rootAttrs(attrs)).toEqual({ class: "probe", style: { width: "100px" }, maxWidth: "200px" });
   });
 
-  it("passes everything else to the inner element", () => {
-    expect(innerAttrs(attrs)).toEqual({ placeholder: "Search", onKeydown });
+  it("gives the inner element everything but class and style", () => {
+    expect(innerAttrs(attrs)).toEqual({ maxWidth: "200px", onKeydown });
   });
 });
