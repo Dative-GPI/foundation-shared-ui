@@ -1,0 +1,57 @@
+# foundation-shared-ui
+
+Toujours répondre en français. Montrer les chemins de fichiers quand on explore du code.
+
+Bibliothèque front (Vue 3 + Vuetify 3) des produits DATIVE, publiée sur npm sous `@dative-gpi/foundation-*`. Elle est consommée par DAT-Foundation (Core.UI, Gateway.UI, Shared.UI) et les applications produits. Les paquets sont publiés **en sources TypeScript** (`"main": "index.ts"`) : le consommateur compile notre code avec son propre `tsconfig`, donc une erreur de type ici devient une erreur chez lui.
+
+@AGENTS.md
+
+## Carte
+
+| Paquet (`src/`) | Rôle | Peut importer |
+|---|---|---|
+| `shared/foundation-shared-domain` | Modèles, enums, outils purs | — |
+| `shared/foundation-shared-services` | Services et composables Gateway (`/api/foundation/shared/v1`) | shared-domain |
+| `shared/foundation-shared-components` | Composants `FS*` génériques, thèmes, règles de validation | shared-domain, shared-services |
+| `shared/foundation-shared-visualization` | Graphiques (ECharts) | — |
+| `shared/foundation-shared-loader` | Plugin Vite d'auto-import et maps de composants générées | — |
+| `core/foundation-core-domain` | Modèles Core (`*InfosDTO`, `*Infos`, `*Details`, `*Filters`) | shared-domain, shared-services |
+| `core/foundation-core-services` | Services Core (`/api/foundation/core/v1/organisations/:id`) | core-domain, shared-domain, shared-services |
+| `core/foundation-core-components` | Composants connectés aux services Core (listes, tuiles, autocomplètes) | core-*, shared-* |
+| `admin/foundation-admin-{domain,services}` | Équivalents Admin | admin-domain, shared-domain |
+| `dev/storybook` | Catalogue, mocks d'API (`src/mocks`, `src/plugins/axiosmock.ts`) | tout |
+| `tests` | Tests Jest des fonctions pures | tout |
+
+Les dépendances entre paquets ne remontent jamais : shared n'importe rien de core ni d'admin, un domaine n'importe aucun service, **un service n'importe jamais rien d'un paquet de composants** (ni composant, ni modèle, ni utilitaire). Ce qui est partagé entre services et composants vit dans le domaine. Les dernières violations (dans `core-services`) sont corrigées par #755.
+
+## Commandes
+
+- Vérifier (lint, types, tests, build Storybook, comme la CI) : `python3 .claude/skills/verifying-changes/scripts/verify.py`
+- Séparément : `npm run lint`, `npm run type-check`, `npm test`
+- Storybook local : `npm run storybook -w foundation-storybook`
+
+## Flux de travail
+
+- Branches `features/<sujet>` ou `fixes/<sujet>` depuis `origin/main` ; PR vers `main` sur GitHub (`Dative-GPI/foundation-shared-ui`) ; revue et merge **humains**. Jamais de push sur `main`, jamais de force push, jamais de merge.
+- Commits : `type(portée): résumé` (`feat`, `fix`, `refactor`, `test`, `docs`, `chore`, `ci`), la portée étant le composant ou le paquet (`fix(FSBaseFoldersList): …`, `chore(deps): …`).
+- Publication : un tag poussé publie **tous** les paquets avec le nom du tag comme version (`publish-npm.yml`, lerna `--force-publish`). Ne jamais créer de tag sans qu'on le demande.
+- `gh pr edit` échoue sur ce dépôt (API Projects classic dépréciée) : modifier une PR avec `gh api repos/Dative-GPI/foundation-shared-ui/pulls/<n> -X PATCH -F body=@<fichier>`.
+- Une PR = un sujet. Une montée de dépendance et une évolution de composant vont dans deux PR.
+- Pas de « prochaine itération » : finir proprement, ou s'arrêter et le dire.
+
+## Règles
+
+Les règles de code sont dans `.claude/rules/` et se chargent seules selon les fichiers lus (composants, services et domaine, stories). Règles transverses :
+- Le code existant viole parfois ces règles (`getMany(filtre, fonction)`, `name` copié d'un autre composant, events relayés sans `emits`…). Ne pas copier un voisin sans le confronter aux règles : **les règles priment**.
+- Toute modification d'API publique (prop, event, slot, export, signature de composable) est un changement pour les consommateurs : la PR le liste dans « Impact consommateurs », avec la migration à faire dans DAT-Foundation.
+- Gestion des erreurs des handlers `async` : pas de convention à ce jour (dette https://www.wrike.com/open.htm?id=4619538307). Ne pas inventer de mécanisme global dans une PR qui ne traite pas ce sujet.
+- Ne jamais réparer une erreur de type par `any`, `as unknown as`, `// @ts-ignore` ou `// @ts-expect-error` sans expliquer dans un commentaire pourquoi le type ne peut pas être exprimé.
+
+## Pièges
+
+- **Auto-import par nom de fichier** : le loader indexe chaque `.vue` des paquets de composants par son seul nom de fichier. Deux fichiers de même nom, même dans deux paquets différents, entrent en collision chez le consommateur. Les maps (`foundation-shared-loader/dist/mapping`) sont régénérées par la CI au moment de la publication.
+- **À l'intérieur de la lib, les composants s'importent explicitement** (`import FSButton from "@dative-gpi/foundation-shared-components/components/FSButton.vue"`) et se déclarent dans `components: {}`. L'auto-import ne sert qu'aux applications consommatrices.
+- **Bones.UI ≥ 1.1** (`ComposableFactory`) : une instance de composable ne garde que le **dernier** appel `get`/`getMany` (le précédent est annulé). Pour charger deux choses en parallèle, il faut deux instances. `getMany` ne prend plus de fonction de filtre en dernier argument. `update` renvoie une `Ref`.
+- Dépendances tierces : en `peerDependencies` du paquet qui les utilise, et en `dependencies` de `dev/storybook`. Les dépendances entre paquets internes sont en `dependencies` à `1.0.0` (lerna réécrit la version à la publication).
+- Les fonctions `play` des stories ne sont exécutées par aucune CI : une story qui passe en local ne prouve pas le comportement.
+- `AGENTS.md` contient une section gérée par Storybook (entre les marqueurs `storybook-skills`) : ne pas l'éditer à la main.
