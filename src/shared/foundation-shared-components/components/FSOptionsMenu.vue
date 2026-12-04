@@ -93,7 +93,7 @@ import FSText from '@dative-gpi/foundation-shared-components/components/FSText.v
 import FSButton from '@dative-gpi/foundation-shared-components/components/FSButton.vue';
 
 export default defineComponent({
-  name: "FSInformationsMenu",
+  name: "FSOptionsMenu",
   components: {
     FSMenu,
     FSCard,

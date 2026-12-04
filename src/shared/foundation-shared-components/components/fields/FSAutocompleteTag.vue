@@ -30,6 +30,7 @@ import { useTranslations as useTranslationsProvider, uuidv4 } from "@dative-gpi/
 import FSAutocompleteField from "../fields/FSAutocompleteField.vue";
 
 export default defineComponent({
+  name: "FSAutocompleteTag",
   components: {
     FSAutocompleteField
   },

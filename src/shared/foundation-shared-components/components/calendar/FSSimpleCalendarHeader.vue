@@ -25,7 +25,7 @@ import FSButton from "../FSButton.vue";
 import FSSimpleMonthSelector from "./FSSimpleMonthSelector.vue";
 
 export default defineComponent({
-  name: "FSCalendarHeader",
+  name: "FSSimpleCalendarHeader",
   components: {
     FSRow,
     FSButton,

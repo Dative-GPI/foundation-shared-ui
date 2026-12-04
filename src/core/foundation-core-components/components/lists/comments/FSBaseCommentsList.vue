@@ -59,6 +59,7 @@ import FSCol from "@dative-gpi/foundation-shared-components/components/FSCol.vue
 import FSRow from "@dative-gpi/foundation-shared-components/components/FSRow.vue";
 
 export default defineComponent({
+  name: "FSBaseCommentsList",
   title: "FSBaseCommentsList",
   components: {
     FSText,

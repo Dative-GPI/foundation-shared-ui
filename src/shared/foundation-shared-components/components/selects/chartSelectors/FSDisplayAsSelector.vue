@@ -19,6 +19,7 @@ import { displayAsLabel } from "@dative-gpi/foundation-shared-components/tools";
 import FSAutocompleteField from "@dative-gpi/foundation-shared-components/components/fields/FSAutocompleteField.vue";
 
 export default defineComponent({
+  name: "FSDisplayAsSelector",
   components: {
     FSAutocompleteField
   },

@@ -48,6 +48,7 @@ import FSTileList from "@dative-gpi/foundation-shared-components/components/list
 
 
 export default defineComponent({
+  name: "FSTilePlaylistsList",
   title: "FSTilePlaylistsList",
   components: {
     FSPlaylistTileUI,

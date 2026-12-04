@@ -35,7 +35,7 @@ import FSNumberField from "./fields/FSNumberField.vue";
 import FSSwitch from "./FSSwitch.vue";
 
 export default defineComponent({
-  name: "WidgetStandardOptions",
+  name: "FSWidgetStandardOptions",
   components: {
     FSRow,
     FSNumberField,

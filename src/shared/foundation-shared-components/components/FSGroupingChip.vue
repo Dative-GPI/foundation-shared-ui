@@ -47,7 +47,7 @@ import FSRow from "./FSRow.vue";
 import { useColors } from "../composables";
 
 export default defineComponent({
-  name: "FSSubgroupingChip",
+  name: "FSGroupingChip",
   components: {
     FSChip,
     FSIcon,

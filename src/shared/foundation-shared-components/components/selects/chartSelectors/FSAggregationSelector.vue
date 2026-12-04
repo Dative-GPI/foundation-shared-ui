@@ -19,6 +19,7 @@ import { aggregationTypeLabel } from "@dative-gpi/foundation-shared-components/t
 import FSAutocompleteField from "@dative-gpi/foundation-shared-components/components/fields/FSAutocompleteField.vue";
 
 export default defineComponent({
+  name: "FSAggregationSelector",
   components: {
     FSAutocompleteField
   },

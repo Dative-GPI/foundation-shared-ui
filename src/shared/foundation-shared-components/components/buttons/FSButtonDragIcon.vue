@@ -14,7 +14,7 @@ import { ColorEnum } from "@dative-gpi/foundation-shared-components/models";
 import FSButton from "../FSButton.vue";
 
 export default defineComponent({
-  name: "FSButtonCopyIcon",
+  name: "FSButtonDragIcon",
   components: {
     FSButton
   },

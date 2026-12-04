@@ -24,7 +24,7 @@ import { ListModes } from "@dative-gpi/foundation-shared-domain/enums";
 import FSSelectField from "../fields/FSSelectField.vue";
   
 export default defineComponent({
-  name: "FSSelectViewMode",
+  name: "FSSelectListMode",
   components: {
     FSSelectField
   },
