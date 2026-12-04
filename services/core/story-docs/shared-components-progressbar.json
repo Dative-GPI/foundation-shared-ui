@@ -1,0 +1,167 @@
+{
+  "components": {
+    "shared-components-progressbar": {
+      "id": "shared-components-progressbar",
+      "name": "FSProgressBar",
+      "path": "./src/stories/shared/ProgressBar.stories.ts",
+      "stories": {
+        "shared-components-progressbar--default": {
+          "id": "shared-components-progressbar--default",
+          "name": "Default",
+          "snippet": "<script lang=\"ts\" setup>\nimport FSProgressBar from '@dative-gpi/foundation-shared-components/components/FSProgressBar.vue';\n</script>\n\n<template>\n  <FSProgressBar\n    :modelValue=\"0.70\" showValue\n  />\n</template>",
+          "template": [
+            "<script lang=\"ts\" setup>\nimport FSProgressBar from '@dative-gpi/foundation-shared-components/components/FSProgressBar.vue';\n</script>\n\n<template>\n  <FSProgressBar",
+            {
+              "kind": "attr",
+              "arg": "modelValue",
+              "text": "\n    :modelValue=\"0.70\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "showValue",
+              "text": " showValue",
+              "space": " "
+            },
+            {
+              "kind": "props",
+              "except": [
+                "modelValue",
+                "showValue"
+              ],
+              "separator": " ",
+              "spread": true,
+              "text": "",
+              "space": " "
+            },
+            "\n  />\n</template>"
+          ]
+        },
+        "shared-components-progressbar--interval": {
+          "id": "shared-components-progressbar--interval",
+          "name": "Interval",
+          "snippet": "<script lang=\"ts\" setup>\nimport FSProgressBar from '@dative-gpi/foundation-shared-components/components/FSProgressBar.vue';\n\nconst labels = [{ value: -1 }, { value: 0 }, { value: 1 }];\n</script>\n\n<template>\n  <FSProgressBar\n    :labels=\"labels\" :max=\"1\" :min=\"-1\" :modelValue=\"-0.6\" showValue valueFormat=\"raw\"\n  />\n</template>",
+          "template": [
+            "<script lang=\"ts\" setup>\nimport FSProgressBar from '@dative-gpi/foundation-shared-components/components/FSProgressBar.vue';\n\nconst labels = ",
+            {
+              "kind": "value",
+              "in": "script",
+              "arg": "labels",
+              "text": "[{ value: -1 }, { value: 0 }, { value: 1 }]"
+            },
+            ";\n</script>\n\n<template>\n  <FSProgressBar\n    :labels=\"labels\"",
+            {
+              "kind": "attr",
+              "arg": "max",
+              "text": " :max=\"1\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "min",
+              "text": " :min=\"-1\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "modelValue",
+              "text": " :modelValue=\"-0.6\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "showValue",
+              "text": " showValue",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "valueFormat",
+              "text": " valueFormat=\"raw\"",
+              "space": " "
+            },
+            {
+              "kind": "props",
+              "except": [
+                "modelValue",
+                "min",
+                "max",
+                "valueFormat",
+                "showValue",
+                "labels"
+              ],
+              "separator": " ",
+              "spread": true,
+              "text": "",
+              "space": " "
+            },
+            "\n  />\n</template>"
+          ]
+        },
+        "shared-components-progressbar--interval-cursor": {
+          "id": "shared-components-progressbar--interval-cursor",
+          "name": "Interval Cursor",
+          "snippet": "<script lang=\"ts\" setup>\nimport FSProgressBar from '@dative-gpi/foundation-shared-components/components/FSProgressBar.vue';\n\nconst labels = [{ value: -10 }, { value: 0 }, { value: 10 }];\n</script>\n\n<template>\n  <FSProgressBar\n    cursor :labels=\"labels\" :max=\"10\" :min=\"-10\" :modelValue=\"5\" showValue\n  />\n</template>",
+          "template": [
+            "<script lang=\"ts\" setup>\nimport FSProgressBar from '@dative-gpi/foundation-shared-components/components/FSProgressBar.vue';\n\nconst labels = ",
+            {
+              "kind": "value",
+              "in": "script",
+              "arg": "labels",
+              "text": "[{ value: -10 }, { value: 0 }, { value: 10 }]"
+            },
+            ";\n</script>\n\n<template>\n  <FSProgressBar",
+            {
+              "kind": "attr",
+              "arg": "cursor",
+              "text": "\n    cursor",
+              "space": "\n    "
+            },
+            " :labels=\"labels\"",
+            {
+              "kind": "attr",
+              "arg": "max",
+              "text": " :max=\"10\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "min",
+              "text": " :min=\"-10\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "modelValue",
+              "text": " :modelValue=\"5\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "showValue",
+              "text": " showValue",
+              "space": " "
+            },
+            {
+              "kind": "props",
+              "except": [
+                "modelValue",
+                "min",
+                "max",
+                "cursor",
+                "showValue",
+                "labels"
+              ],
+              "separator": " ",
+              "spread": true,
+              "text": "",
+              "space": " "
+            },
+            "\n  />\n</template>"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

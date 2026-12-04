@@ -1,0 +1,56 @@
+{
+  "components": {
+    "core-components-lists-base-lists-baseuserorganisationslist": {
+      "id": "core-components-lists-base-lists-baseuserorganisationslist",
+      "name": "FSBaseUserOrganisationsList",
+      "path": "./src/stories/core/lists/baseLists/BaseUserOrganisationsList.stories.ts",
+      "stories": {
+        "core-components-lists-base-lists-baseuserorganisationslist--default": {
+          "id": "core-components-lists-base-lists-baseuserorganisationslist--default",
+          "name": "Default",
+          "snippet": "<script lang=\"ts\" setup>\nimport { ref } from \"vue\";\nimport FSBaseUserOrganisationsList from '@dative-gpi/foundation-core-components/components/lists/userOrganisations/FSBaseUserOrganisationsList.vue';\n\nconst modelValue = ref([]);\n</script>\n\n<template>\n  <FSBaseUserOrganisationsList\n    v-model:modelValue=\"modelValue\"\n    tableCode=\"users1\"\n  />\n</template>",
+          "template": [
+            "<script lang=\"ts\" setup>\nimport { ref } from \"vue\";\nimport FSBaseUserOrganisationsList from '@dative-gpi/foundation-core-components/components/lists/userOrganisations/FSBaseUserOrganisationsList.vue';\n\nconst modelValue = ref(",
+            {
+              "kind": "value",
+              "in": "script",
+              "arg": "modelValue",
+              "text": "[]"
+            },
+            ");\n</script>\n\n<template>\n  <FSBaseUserOrganisationsList\n    v-model:modelValue=\"modelValue\"",
+            {
+              "kind": "attr",
+              "arg": "tableCode",
+              "text": "\n    tableCode=\"users1\"",
+              "space": "\n    "
+            },
+            "\n  />\n</template>"
+          ]
+        },
+        "core-components-lists-base-lists-baseuserorganisationslist--variant-1": {
+          "id": "core-components-lists-base-lists-baseuserorganisationslist--variant-1",
+          "name": "Variant 1",
+          "snippet": "<script lang=\"ts\" setup>\nimport { ref } from \"vue\";\nimport FSBaseUserOrganisationsList from '@dative-gpi/foundation-core-components/components/lists/userOrganisations/FSBaseUserOrganisationsList.vue';\n\nconst modelValue = ref([]);\n</script>\n\n<template>\n  <FSBaseUserOrganisationsList\n    v-model:modelValue=\"modelValue\"\n    tableCode=\"users2\"\n  />\n</template>",
+          "template": [
+            "<script lang=\"ts\" setup>\nimport { ref } from \"vue\";\nimport FSBaseUserOrganisationsList from '@dative-gpi/foundation-core-components/components/lists/userOrganisations/FSBaseUserOrganisationsList.vue';\n\nconst modelValue = ref(",
+            {
+              "kind": "value",
+              "in": "script",
+              "arg": "modelValue",
+              "text": "[]"
+            },
+            ");\n</script>\n\n<template>\n  <FSBaseUserOrganisationsList\n    v-model:modelValue=\"modelValue\"",
+            {
+              "kind": "attr",
+              "arg": "tableCode",
+              "text": "\n    tableCode=\"users2\"",
+              "space": "\n    "
+            },
+            "\n  />\n</template>"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

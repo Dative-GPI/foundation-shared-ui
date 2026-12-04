@@ -1,0 +1,17 @@
+{
+  "components": {
+    "shared-components-selects-selectuserorganisation": {
+      "id": "shared-components-selects-selectuserorganisation",
+      "name": "FSSelectField",
+      "path": "./src/stories/shared/selects/SelectUserOrganisation.stories.ts",
+      "stories": {
+        "shared-components-selects-selectuserorganisation--variations": {
+          "id": "shared-components-selects-selectuserorganisation--variations",
+          "name": "Variations",
+          "warning": "No static snippet: the `render` function could not be resolved statically."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

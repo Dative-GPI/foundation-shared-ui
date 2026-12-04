@@ -1,0 +1,27 @@
+{
+  "components": {
+    "core-components-lists-fsuserorganisationschipgroup": {
+      "id": "core-components-lists-fsuserorganisationschipgroup",
+      "name": "FSUserOrganisationsChipGroup",
+      "path": "./src/stories/core/lists/UserOrganisationsChipGroup.stories.ts",
+      "stories": {
+        "core-components-lists-fsuserorganisationschipgroup--user-organisations": {
+          "id": "core-components-lists-fsuserorganisationschipgroup--user-organisations",
+          "name": "User Organisations",
+          "snippet": "<script lang=\"ts\" setup>\nimport FSUserOrganisationsChipGroup from '@dative-gpi/foundation-core-components/components/lists/userOrganisations/FSUserOrganisationsChipGroup.vue';\n\nconst userOrganisationIds = [\"1\", \"2\"];\n</script>\n\n<template>\n  <FSUserOrganisationsChipGroup\n    :userOrganisationIds=\"userOrganisationIds\"\n  />\n</template>",
+          "template": [
+            "<script lang=\"ts\" setup>\nimport FSUserOrganisationsChipGroup from '@dative-gpi/foundation-core-components/components/lists/userOrganisations/FSUserOrganisationsChipGroup.vue';\n\nconst userOrganisationIds = ",
+            {
+              "kind": "value",
+              "in": "script",
+              "arg": "userOrganisationIds",
+              "text": "[\"1\", \"2\"]"
+            },
+            ";\n</script>\n\n<template>\n  <FSUserOrganisationsChipGroup\n    :userOrganisationIds=\"userOrganisationIds\"\n  />\n</template>"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

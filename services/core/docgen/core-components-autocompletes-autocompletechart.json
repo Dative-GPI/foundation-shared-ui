@@ -1,0 +1,934 @@
+{
+  "components": {
+    "core-components-autocompletes-autocompletechart": {
+      "id": "core-components-autocompletes-autocompletechart",
+      "name": "FSAutocompleteChart",
+      "path": "./src/stories/core/autocompletes/AutocompleteChart.stories.ts",
+      "jsDocTags": {},
+      "vueComponentMeta": {
+        "exportName": "default",
+        "displayName": "FSAutocompleteChart",
+        "name": "FSAutocompleteChart",
+        "type": 1,
+        "props": [
+          {
+            "name": "label",
+            "global": false,
+            "default": "null",
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "string | null | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "string | null | undefined",
+              "schema": [
+                "undefined",
+                "null",
+                "string"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "type",
+            "global": false,
+            "default": "ChartOrigin.None",
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "ChartOrigin | ChartOrigin[] | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "ChartOrigin | ChartOrigin[] | undefined",
+              "schema": [
+                "undefined",
+                {
+                  "kind": "literal",
+                  "type": "ChartOrigin.None",
+                  "value": "0"
+                },
+                {
+                  "kind": "literal",
+                  "type": "ChartOrigin.Organisation",
+                  "value": "1"
+                },
+                {
+                  "kind": "literal",
+                  "type": "ChartOrigin.OrganisationType",
+                  "value": "2"
+                },
+                {
+                  "kind": "array",
+                  "type": "ChartOrigin[]"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "modelValue",
+            "global": false,
+            "default": "null",
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "string | string[] | null | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "string | string[] | null | undefined",
+              "schema": [
+                "undefined",
+                "null",
+                "string",
+                {
+                  "kind": "array",
+                  "type": "string[]"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "multiple",
+            "global": false,
+            "default": "false",
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "boolean | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "boolean | undefined",
+              "schema": [
+                "undefined",
+                "false",
+                "true"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "chartOrganisationTypeFilters",
+            "global": false,
+            "default": "null",
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "ChartOrganisationTypeFilters | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "ChartOrganisationTypeFilters | undefined",
+              "schema": [
+                "undefined",
+                {
+                  "kind": "object",
+                  "type": "ChartOrganisationTypeFilters"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "chartOrganisationFilters",
+            "global": false,
+            "default": "null",
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "ChartOrganisationFilters | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "ChartOrganisationFilters | undefined",
+              "schema": [
+                "undefined",
+                {
+                  "kind": "object",
+                  "type": "ChartOrganisationFilters"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "ignoreChartOrganisationTypes",
+            "global": false,
+            "default": "false",
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "boolean | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "boolean | undefined",
+              "schema": [
+                "undefined",
+                "false",
+                "true"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "ignoreChartOrganisations",
+            "global": false,
+            "default": "false",
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "boolean | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "boolean | undefined",
+              "schema": [
+                "undefined",
+                "false",
+                "true"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "toggleSetDisabled",
+            "global": false,
+            "default": "false",
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "boolean | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "boolean | undefined",
+              "schema": [
+                "undefined",
+                "false",
+                "true"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "style",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "unknown",
+            "schema": "unknown",
+            "declarations": []
+          },
+          {
+            "name": "class",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "unknown",
+            "schema": "unknown",
+            "declarations": []
+          },
+          {
+            "name": "key",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "PropertyKey | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "PropertyKey | undefined",
+              "schema": [
+                "undefined",
+                "string",
+                "number",
+                "symbol"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "ref",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "VNodeRef | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "VNodeRef | undefined",
+              "schema": [
+                "undefined",
+                "string",
+                "Ref<any, any>",
+                {
+                  "kind": "event",
+                  "type": "(ref: Element | ComponentPublicInstance<{}, {}, {}, {}, {}, {}, {}, {}, false, ComponentOptionsBase<any, any, any, any, any, any, any, any, any, {}, {}, string, {}, {}, {}, string, ComponentProvideOptions>, ... 4 more ..., any> | null, refs: Record<...>): void"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "ref_for",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "boolean | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "boolean | undefined",
+              "schema": [
+                "undefined",
+                "false",
+                "true"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "ref_key",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "string | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "string | undefined",
+              "schema": [
+                "undefined",
+                "string"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "onVue:beforeMount",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "VNodeMountHook | VNodeMountHook[] | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "VNodeMountHook | VNodeMountHook[] | undefined",
+              "schema": [
+                "undefined",
+                {
+                  "kind": "event",
+                  "type": "(vnode: VNode<RendererNode, RendererElement, { [key: string]: any; }>): void"
+                },
+                {
+                  "kind": "array",
+                  "type": "VNodeMountHook[]"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "onVue:mounted",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "VNodeMountHook | VNodeMountHook[] | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "VNodeMountHook | VNodeMountHook[] | undefined",
+              "schema": [
+                "undefined",
+                {
+                  "kind": "event",
+                  "type": "(vnode: VNode<RendererNode, RendererElement, { [key: string]: any; }>): void"
+                },
+                {
+                  "kind": "array",
+                  "type": "VNodeMountHook[]"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "onVue:beforeUpdate",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "VNodeUpdateHook | VNodeUpdateHook[] | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "VNodeUpdateHook | VNodeUpdateHook[] | undefined",
+              "schema": [
+                "undefined",
+                {
+                  "kind": "event",
+                  "type": "(vnode: VNode<RendererNode, RendererElement, { [key: string]: any; }>, oldVNode: VNode<RendererNode, RendererElement, { ...; }>): void"
+                },
+                {
+                  "kind": "array",
+                  "type": "VNodeUpdateHook[]"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "onVue:updated",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "VNodeUpdateHook | VNodeUpdateHook[] | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "VNodeUpdateHook | VNodeUpdateHook[] | undefined",
+              "schema": [
+                "undefined",
+                {
+                  "kind": "event",
+                  "type": "(vnode: VNode<RendererNode, RendererElement, { [key: string]: any; }>, oldVNode: VNode<RendererNode, RendererElement, { ...; }>): void"
+                },
+                {
+                  "kind": "array",
+                  "type": "VNodeUpdateHook[]"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "onVue:beforeUnmount",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "VNodeMountHook | VNodeMountHook[] | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "VNodeMountHook | VNodeMountHook[] | undefined",
+              "schema": [
+                "undefined",
+                {
+                  "kind": "event",
+                  "type": "(vnode: VNode<RendererNode, RendererElement, { [key: string]: any; }>): void"
+                },
+                {
+                  "kind": "array",
+                  "type": "VNodeMountHook[]"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "onVue:unmounted",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "VNodeMountHook | VNodeMountHook[] | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "VNodeMountHook | VNodeMountHook[] | undefined",
+              "schema": [
+                "undefined",
+                {
+                  "kind": "event",
+                  "type": "(vnode: VNode<RendererNode, RendererElement, { [key: string]: any; }>): void"
+                },
+                {
+                  "kind": "array",
+                  "type": "VNodeMountHook[]"
+                }
+              ]
+            },
+            "declarations": []
+          }
+        ],
+        "events": [
+          {
+            "name": "update",
+            "description": "",
+            "tags": [],
+            "type": "any[]",
+            "signature": "(event: \"update\", ...args: any[]): void",
+            "schema": [
+              "any"
+            ],
+            "declarations": []
+          },
+          {
+            "name": "update:modelValue",
+            "description": "",
+            "tags": [],
+            "type": "any[]",
+            "signature": "(event: \"update:modelValue\", ...args: any[]): void",
+            "schema": [
+              "any"
+            ],
+            "declarations": []
+          },
+          {
+            "name": "update:type",
+            "description": "",
+            "tags": [],
+            "type": "any[]",
+            "signature": "(event: \"update:type\", ...args: any[]): void",
+            "schema": [
+              "any"
+            ],
+            "declarations": []
+          }
+        ],
+        "slots": [],
+        "exposed": [
+          {
+            "name": "placeholder",
+            "type": "string | null",
+            "description": "",
+            "tags": [],
+            "schema": {
+              "kind": "enum",
+              "type": "string | null",
+              "schema": [
+                "null",
+                "string"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "toggleSet",
+            "type": "boolean",
+            "description": "",
+            "tags": [],
+            "schema": {
+              "kind": "enum",
+              "type": "boolean",
+              "schema": [
+                "false",
+                "true"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "loading",
+            "type": "boolean",
+            "description": "",
+            "tags": [],
+            "schema": {
+              "kind": "enum",
+              "type": "boolean",
+              "schema": [
+                "false",
+                "true"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "charts",
+            "type": "{ id: string; icon: string; label: string; type: ChartOrigin; }[]",
+            "description": "",
+            "tags": [],
+            "schema": {
+              "kind": "array",
+              "type": "{ id: string; icon: string; label: string; type: ChartOrigin; }[]"
+            },
+            "declarations": []
+          },
+          {
+            "name": "chartOriginColor",
+            "type": "(type: ChartOrigin) => string",
+            "description": "",
+            "tags": [],
+            "schema": {
+              "kind": "event",
+              "type": "(type: ChartOrigin): string"
+            },
+            "declarations": []
+          },
+          {
+            "name": "chartOriginLabel",
+            "type": "(type: ChartOrigin) => string",
+            "description": "",
+            "tags": [],
+            "schema": {
+              "kind": "event",
+              "type": "(type: ChartOrigin): string"
+            },
+            "declarations": []
+          }
+        ],
+        "sourceFiles": "../../src/core/foundation-core-components/components/autocompletes/FSAutocompleteChart.vue"
+      },
+      "argTypes": {
+        "label": {
+          "name": "label",
+          "description": "",
+          "type": {
+            "name": "union",
+            "value": [
+              {
+                "name": "other",
+                "value": "null",
+                "required": false
+              },
+              {
+                "name": "string",
+                "required": false
+              }
+            ],
+            "required": false
+          },
+          "table": {
+            "type": {
+              "summary": "string | null"
+            },
+            "defaultValue": {
+              "summary": "null"
+            },
+            "category": "props"
+          }
+        },
+        "type": {
+          "name": "type",
+          "description": "",
+          "type": {
+            "name": "union",
+            "value": [
+              {
+                "name": "other",
+                "value": "ChartOrigin.None",
+                "required": false
+              },
+              {
+                "name": "other",
+                "value": "ChartOrigin.Organisation",
+                "required": false
+              },
+              {
+                "name": "other",
+                "value": "ChartOrigin.OrganisationType",
+                "required": false
+              },
+              {
+                "name": "other",
+                "value": "ChartOrigin[]",
+                "required": false
+              }
+            ],
+            "required": false
+          },
+          "table": {
+            "type": {
+              "summary": "ChartOrigin | ChartOrigin[]"
+            },
+            "defaultValue": {
+              "summary": "ChartOrigin.None"
+            },
+            "category": "props"
+          }
+        },
+        "modelValue": {
+          "name": "modelValue",
+          "description": "",
+          "type": {
+            "name": "union",
+            "value": [
+              {
+                "name": "other",
+                "value": "null",
+                "required": false
+              },
+              {
+                "name": "string",
+                "required": false
+              },
+              {
+                "name": "other",
+                "value": "string[]",
+                "required": false
+              }
+            ],
+            "required": false
+          },
+          "table": {
+            "type": {
+              "summary": "string | string[] | null"
+            },
+            "defaultValue": {
+              "summary": "null"
+            },
+            "category": "props"
+          }
+        },
+        "multiple": {
+          "name": "multiple",
+          "description": "",
+          "type": {
+            "name": "boolean",
+            "required": false
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "props"
+          }
+        },
+        "chartOrganisationTypeFilters": {
+          "name": "chartOrganisationTypeFilters",
+          "description": "",
+          "type": {
+            "name": "object",
+            "value": {},
+            "required": false
+          },
+          "table": {
+            "type": {
+              "summary": "ChartOrganisationTypeFilters",
+              "detail": "ChartOrganisationTypeFilters {\n  modelsIds?: string[] | null\n  plotPers?: PlotPer[] | null\n  search?: string | null\n  draft?: boolean | null\n  deprecatedChartId?: string | null\n  deviceOrganisationsIds?: string[] | null\n  dataDefinitionsIds?: string[] | null\n}"
+            },
+            "defaultValue": {
+              "summary": "null"
+            },
+            "category": "props"
+          }
+        },
+        "chartOrganisationFilters": {
+          "name": "chartOrganisationFilters",
+          "description": "",
+          "type": {
+            "name": "object",
+            "value": {},
+            "required": false
+          },
+          "table": {
+            "type": {
+              "summary": "ChartOrganisationFilters",
+              "detail": "ChartOrganisationFilters {\n  modelsIds?: string[] | null\n  plotPers?: PlotPer[] | null\n  search?: string | null\n  draft?: boolean | null\n  deprecatedChartId?: string | null\n  deviceOrganisationsIds?: string[] | null\n  dataDefinitionsIds?: string[] | null\n}"
+            },
+            "defaultValue": {
+              "summary": "null"
+            },
+            "category": "props"
+          }
+        },
+        "ignoreChartOrganisationTypes": {
+          "name": "ignoreChartOrganisationTypes",
+          "description": "",
+          "type": {
+            "name": "boolean",
+            "required": false
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "props"
+          }
+        },
+        "ignoreChartOrganisations": {
+          "name": "ignoreChartOrganisations",
+          "description": "",
+          "type": {
+            "name": "boolean",
+            "required": false
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "props"
+          }
+        },
+        "toggleSetDisabled": {
+          "name": "toggleSetDisabled",
+          "description": "",
+          "type": {
+            "name": "boolean",
+            "required": false
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "props"
+          }
+        },
+        "update": {
+          "name": "update",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "any[]"
+          },
+          "table": {
+            "type": {
+              "summary": "any[]"
+            },
+            "category": "events"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "update:modelValue": {
+          "name": "update:modelValue",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "any[]"
+          },
+          "table": {
+            "type": {
+              "summary": "any[]"
+            },
+            "category": "events"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "update:type": {
+          "name": "update:type",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "any[]"
+          },
+          "table": {
+            "type": {
+              "summary": "any[]"
+            },
+            "category": "events"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "placeholder": {
+          "name": "placeholder",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "string | null"
+          },
+          "table": {
+            "type": {
+              "summary": "string | null"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "toggleSet": {
+          "name": "toggleSet",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "loading": {
+          "name": "loading",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "charts": {
+          "name": "charts",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "{ id: string; icon: string; label: string; type: ChartOrigin; }[]"
+          },
+          "table": {
+            "type": {
+              "summary": "{ id: string; icon: string; label: string; type: ChartOrigin; }[]"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "chartOriginColor": {
+          "name": "chartOriginColor",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "(type: ChartOrigin) => string"
+          },
+          "table": {
+            "type": {
+              "summary": "(type: ChartOrigin) => string"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "chartOriginLabel": {
+          "name": "chartOriginLabel",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "(type: ChartOrigin) => string"
+          },
+          "table": {
+            "type": {
+              "summary": "(type: ChartOrigin) => string"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        }
+      },
+      "apiDescription": "## Models\n\nTwo-way bindings. Bind each one with the `v-model` syntax shown next to it — do not pass the prop and listen to its `update:` event separately.\n\n```\nexport type FSAutocompleteChartModels = {\n  /** @default ChartOrigin.None */\n  type?: ChartOrigin | ChartOrigin[]; // v-model:type=\"...\"\n  /** @default null */\n  modelValue?: string | string[] | null; // v-model=\"...\"\n}\n```\n\n## Props\n\n```\nexport type FSAutocompleteChartProps = {\n  /** @default null */\n  label?: string | null;\n  /** @default false */\n  multiple?: boolean;\n  /** @default null */\n  chartOrganisationTypeFilters?: ChartOrganisationTypeFilters;\n  /** @default null */\n  chartOrganisationFilters?: ChartOrganisationFilters;\n  /** @default false */\n  ignoreChartOrganisationTypes?: boolean;\n  /** @default false */\n  ignoreChartOrganisations?: boolean;\n  /** @default false */\n  toggleSetDisabled?: boolean;\n}\n```\n\n## Events\n\n```\nexport type FSAutocompleteChartEvents = {\n  update: any[];\n  \"update:modelValue\": any[];\n  \"update:type\": any[];\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSAutocompleteChartExposed = {\n  placeholder: string | null;\n  toggleSet: boolean;\n  loading: boolean;\n  charts: { id: string; icon: string; label: string; type: ChartOrigin; }[];\n  chartOriginColor: (type: ChartOrigin) => string;\n  chartOriginLabel: (type: ChartOrigin) => string;\n}\n```",
+      "renderer": "vue3"
+    }
+  }
+}

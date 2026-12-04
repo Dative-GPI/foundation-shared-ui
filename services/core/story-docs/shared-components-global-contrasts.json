@@ -1,0 +1,20 @@
+{
+  "components": {
+    "shared-components-global-contrasts": {
+      "id": "shared-components-global-contrasts",
+      "name": "Contrasts",
+      "path": "./src/stories/shared/global/Contrasts.stories.ts",
+      "stories": {
+        "shared-components-global-contrasts--base-colors": {
+          "id": "shared-components-global-contrasts--base-colors",
+          "name": "Base Colors",
+          "snippet": "<script lang=\"ts\" setup>\nimport { useColors } from \"@dative-gpi/foundation-shared-components/composables\";\nimport Contrasts from './Contrasts.vue';\nimport FSCol from '@dative-gpi/foundation-shared-components/components/FSCol.vue';\nimport FSRow from '@dative-gpi/foundation-shared-components/components/FSRow.vue';\n\nconst allColors = useColors().getBasePaletteColors();\n</script>\n\n<template>\n  <div style=\"max-width: 100vw; overflow-x: auto;\">\n    Colors : \n    <FSRow v-for=\"colorRow in allColors\" :wrap=\"false\">\n      <FSCol v-for=\"color in colorRow\">\n        <Contrasts :color=\"color\" />\n      </FSCol>\n    </FSRow>\n  </div>\n</template>",
+          "template": [
+            "<script lang=\"ts\" setup>\nimport { useColors } from \"@dative-gpi/foundation-shared-components/composables\";\nimport Contrasts from './Contrasts.vue';\nimport FSCol from '@dative-gpi/foundation-shared-components/components/FSCol.vue';\nimport FSRow from '@dative-gpi/foundation-shared-components/components/FSRow.vue';\n\nconst allColors = useColors().getBasePaletteColors();\n</script>\n\n<template>\n  <div style=\"max-width: 100vw; overflow-x: auto;\">\n    Colors : \n    <FSRow v-for=\"colorRow in allColors\" :wrap=\"false\">\n      <FSCol v-for=\"color in colorRow\">\n        <Contrasts :color=\"color\" />\n      </FSCol>\n    </FSRow>\n  </div>\n</template>"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

@@ -1,0 +1,17 @@
+{
+  "components": {
+    "core-components-lists-tile-lists-tilegroupingslist": {
+      "id": "core-components-lists-tile-lists-tilegroupingslist",
+      "name": "FSTileGroupingsList",
+      "path": "./src/stories/core/lists/tileLists/TileGroupingsList.stories.ts",
+      "stories": {
+        "core-components-lists-tile-lists-tilegroupingslist--default": {
+          "id": "core-components-lists-tile-lists-tilegroupingslist--default",
+          "name": "Default",
+          "warning": "No static snippet: the story template could not be resolved statically."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

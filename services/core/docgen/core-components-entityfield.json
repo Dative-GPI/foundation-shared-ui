@@ -1,0 +1,1419 @@
+{
+  "components": {
+    "core-components-entityfield": {
+      "id": "core-components-entityfield",
+      "name": "FSEntityField",
+      "path": "./src/stories/core/fields/EntityField.stories.ts",
+      "jsDocTags": {},
+      "vueComponentMeta": {
+        "exportName": "default",
+        "displayName": "FSEntityField",
+        "name": "FSEntityField",
+        "type": 1,
+        "props": [
+          {
+            "name": "label",
+            "global": false,
+            "default": "null",
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "string | null | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "string | null | undefined",
+              "schema": [
+                "undefined",
+                "null",
+                "string"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "required",
+            "global": false,
+            "default": "false",
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "boolean | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "boolean | undefined",
+              "schema": [
+                "undefined",
+                "false",
+                "true"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "description",
+            "global": false,
+            "default": "null",
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "string | null | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "string | null | undefined",
+              "schema": [
+                "undefined",
+                "null",
+                "string"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "hideHeader",
+            "global": false,
+            "default": "false",
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "boolean | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "boolean | undefined",
+              "schema": [
+                "undefined",
+                "false",
+                "true"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "messages",
+            "global": false,
+            "default": "null",
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "string[] | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "string[] | undefined",
+              "schema": [
+                "undefined",
+                {
+                  "kind": "array",
+                  "type": "string[]"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "disabled",
+            "global": false,
+            "default": "false",
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "boolean | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "boolean | undefined",
+              "schema": [
+                "undefined",
+                "false",
+                "true"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "filters",
+            "global": false,
+            "default": "null",
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "Record<string, any> | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "Record<string, any> | undefined",
+              "schema": [
+                "undefined",
+                "Record<string, any>"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "modelValue",
+            "global": false,
+            "default": "[]",
+            "description": "",
+            "tags": [],
+            "required": true,
+            "type": "string[] | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "string[] | undefined",
+              "schema": [
+                "undefined",
+                {
+                  "kind": "array",
+                  "type": "string[]"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "rules",
+            "global": false,
+            "default": "[]",
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "any[] | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "any[] | undefined",
+              "schema": [
+                "undefined",
+                {
+                  "kind": "array",
+                  "type": "any[]"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "allowedEntityTypes",
+            "global": false,
+            "default": "[]",
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "EntityType[] | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "EntityType[] | undefined",
+              "schema": [
+                "undefined",
+                {
+                  "kind": "array",
+                  "type": "EntityType[]"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "showEntities",
+            "global": false,
+            "default": "true",
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "boolean | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "boolean | undefined",
+              "schema": [
+                "undefined",
+                "false",
+                "true"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "showCount",
+            "global": false,
+            "default": "true",
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "boolean | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "boolean | undefined",
+              "schema": [
+                "undefined",
+                "false",
+                "true"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "singleSelect",
+            "global": false,
+            "default": "false",
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "boolean | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "boolean | undefined",
+              "schema": [
+                "undefined",
+                "false",
+                "true"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "style",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "unknown",
+            "schema": "unknown",
+            "declarations": []
+          },
+          {
+            "name": "class",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "unknown",
+            "schema": "unknown",
+            "declarations": []
+          },
+          {
+            "name": "entityType",
+            "global": false,
+            "description": "",
+            "tags": [],
+            "required": true,
+            "type": "EntityType",
+            "schema": {
+              "kind": "enum",
+              "type": "EntityType",
+              "schema": [
+                {
+                  "kind": "literal",
+                  "type": "EntityType.None",
+                  "value": "0"
+                },
+                {
+                  "kind": "literal",
+                  "type": "EntityType.Model",
+                  "value": "1"
+                },
+                {
+                  "kind": "literal",
+                  "type": "EntityType.Group",
+                  "value": "2"
+                },
+                {
+                  "kind": "literal",
+                  "type": "EntityType.Location",
+                  "value": "3"
+                },
+                {
+                  "kind": "literal",
+                  "type": "EntityType.Device",
+                  "value": "5"
+                },
+                {
+                  "kind": "literal",
+                  "type": "EntityType.Alert",
+                  "value": "6"
+                },
+                {
+                  "kind": "literal",
+                  "type": "EntityType.Scenario",
+                  "value": "7"
+                },
+                {
+                  "kind": "literal",
+                  "type": "EntityType.User",
+                  "value": "8"
+                },
+                {
+                  "kind": "literal",
+                  "type": "EntityType.DataCategory",
+                  "value": "9"
+                },
+                {
+                  "kind": "literal",
+                  "type": "EntityType.DataDefinition",
+                  "value": "10"
+                },
+                {
+                  "kind": "literal",
+                  "type": "EntityType.ServiceAccount",
+                  "value": "11"
+                },
+                {
+                  "kind": "literal",
+                  "type": "EntityType.Role",
+                  "value": "12"
+                },
+                {
+                  "kind": "literal",
+                  "type": "EntityType.Dashboard",
+                  "value": "13"
+                },
+                {
+                  "kind": "literal",
+                  "type": "EntityType.Organisation",
+                  "value": "14"
+                },
+                {
+                  "kind": "literal",
+                  "type": "EntityType.OrganisationType",
+                  "value": "15"
+                },
+                {
+                  "kind": "literal",
+                  "type": "EntityType.Language",
+                  "value": "16"
+                },
+                {
+                  "kind": "literal",
+                  "type": "EntityType.AuthToken",
+                  "value": "19"
+                },
+                {
+                  "kind": "literal",
+                  "type": "EntityType.Article",
+                  "value": "20"
+                },
+                {
+                  "kind": "literal",
+                  "type": "EntityType.Manufacturer",
+                  "value": "21"
+                },
+                {
+                  "kind": "literal",
+                  "type": "EntityType.Family",
+                  "value": "22"
+                },
+                {
+                  "kind": "literal",
+                  "type": "EntityType.Folder",
+                  "value": "23"
+                },
+                {
+                  "kind": "literal",
+                  "type": "EntityType.Chart",
+                  "value": "24"
+                },
+                {
+                  "kind": "literal",
+                  "type": "EntityType.ChartCategory",
+                  "value": "25"
+                },
+                {
+                  "kind": "literal",
+                  "type": "EntityType.ConnectivityAlert",
+                  "value": "26"
+                },
+                {
+                  "kind": "literal",
+                  "type": "EntityType.ConnectivityScenario",
+                  "value": "27"
+                },
+                {
+                  "kind": "literal",
+                  "type": "EntityType.ScenarioDevice",
+                  "value": "28"
+                },
+                {
+                  "kind": "literal",
+                  "type": "EntityType.AlertState",
+                  "value": "29"
+                },
+                {
+                  "kind": "literal",
+                  "type": "EntityType.ChartAxis",
+                  "value": "30"
+                },
+                {
+                  "kind": "literal",
+                  "type": "EntityType.ChartFilter",
+                  "value": "31"
+                },
+                {
+                  "kind": "literal",
+                  "type": "EntityType.ChartModifier",
+                  "value": "32"
+                },
+                {
+                  "kind": "literal",
+                  "type": "EntityType.ChartSerie",
+                  "value": "33"
+                },
+                {
+                  "kind": "literal",
+                  "type": "EntityType.TimeStep",
+                  "value": "34"
+                },
+                {
+                  "kind": "literal",
+                  "type": "EntityType.ChartValueRange",
+                  "value": "35"
+                },
+                {
+                  "kind": "literal",
+                  "type": "EntityType.ValueRange",
+                  "value": "36"
+                },
+                {
+                  "kind": "literal",
+                  "type": "EntityType.ChartVariable",
+                  "value": "37"
+                },
+                {
+                  "kind": "literal",
+                  "type": "EntityType.DashboardDatePreset",
+                  "value": "38"
+                },
+                {
+                  "kind": "literal",
+                  "type": "EntityType.CustomProperty",
+                  "value": "39"
+                },
+                {
+                  "kind": "literal",
+                  "type": "EntityType.DashboardVariable",
+                  "value": "40"
+                },
+                {
+                  "kind": "literal",
+                  "type": "EntityType.ScenarioParameter",
+                  "value": "41"
+                },
+                {
+                  "kind": "literal",
+                  "type": "EntityType.Widget",
+                  "value": "42"
+                },
+                {
+                  "kind": "literal",
+                  "type": "EntityType.DeviceExplorerElement",
+                  "value": "43"
+                },
+                {
+                  "kind": "literal",
+                  "type": "EntityType.Grouping",
+                  "value": "44"
+                },
+                {
+                  "kind": "literal",
+                  "type": "EntityType.Subgrouping",
+                  "value": "45"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "key",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "PropertyKey | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "PropertyKey | undefined",
+              "schema": [
+                "undefined",
+                "string",
+                "number",
+                "symbol"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "ref",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "VNodeRef | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "VNodeRef | undefined",
+              "schema": [
+                "undefined",
+                "string",
+                "Ref<any, any>",
+                {
+                  "kind": "event",
+                  "type": "(ref: Element | ComponentPublicInstance<{}, {}, {}, {}, {}, {}, {}, {}, false, ComponentOptionsBase<any, any, any, any, any, any, any, any, any, {}, {}, string, {}, {}, {}, string, ComponentProvideOptions>, ... 4 more ..., any> | null, refs: Record<...>): void"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "ref_for",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "boolean | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "boolean | undefined",
+              "schema": [
+                "undefined",
+                "false",
+                "true"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "ref_key",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "string | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "string | undefined",
+              "schema": [
+                "undefined",
+                "string"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "onVue:beforeMount",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "VNodeMountHook | VNodeMountHook[] | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "VNodeMountHook | VNodeMountHook[] | undefined",
+              "schema": [
+                "undefined",
+                {
+                  "kind": "event",
+                  "type": "(vnode: VNode<RendererNode, RendererElement, { [key: string]: any; }>): void"
+                },
+                {
+                  "kind": "array",
+                  "type": "VNodeMountHook[]"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "onVue:mounted",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "VNodeMountHook | VNodeMountHook[] | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "VNodeMountHook | VNodeMountHook[] | undefined",
+              "schema": [
+                "undefined",
+                {
+                  "kind": "event",
+                  "type": "(vnode: VNode<RendererNode, RendererElement, { [key: string]: any; }>): void"
+                },
+                {
+                  "kind": "array",
+                  "type": "VNodeMountHook[]"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "onVue:beforeUpdate",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "VNodeUpdateHook | VNodeUpdateHook[] | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "VNodeUpdateHook | VNodeUpdateHook[] | undefined",
+              "schema": [
+                "undefined",
+                {
+                  "kind": "event",
+                  "type": "(vnode: VNode<RendererNode, RendererElement, { [key: string]: any; }>, oldVNode: VNode<RendererNode, RendererElement, { ...; }>): void"
+                },
+                {
+                  "kind": "array",
+                  "type": "VNodeUpdateHook[]"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "onVue:updated",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "VNodeUpdateHook | VNodeUpdateHook[] | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "VNodeUpdateHook | VNodeUpdateHook[] | undefined",
+              "schema": [
+                "undefined",
+                {
+                  "kind": "event",
+                  "type": "(vnode: VNode<RendererNode, RendererElement, { [key: string]: any; }>, oldVNode: VNode<RendererNode, RendererElement, { ...; }>): void"
+                },
+                {
+                  "kind": "array",
+                  "type": "VNodeUpdateHook[]"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "onVue:beforeUnmount",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "VNodeMountHook | VNodeMountHook[] | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "VNodeMountHook | VNodeMountHook[] | undefined",
+              "schema": [
+                "undefined",
+                {
+                  "kind": "event",
+                  "type": "(vnode: VNode<RendererNode, RendererElement, { [key: string]: any; }>): void"
+                },
+                {
+                  "kind": "array",
+                  "type": "VNodeMountHook[]"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "onVue:unmounted",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "VNodeMountHook | VNodeMountHook[] | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "VNodeMountHook | VNodeMountHook[] | undefined",
+              "schema": [
+                "undefined",
+                {
+                  "kind": "event",
+                  "type": "(vnode: VNode<RendererNode, RendererElement, { [key: string]: any; }>): void"
+                },
+                {
+                  "kind": "array",
+                  "type": "VNodeMountHook[]"
+                }
+              ]
+            },
+            "declarations": []
+          }
+        ],
+        "events": [
+          {
+            "name": "update",
+            "description": "",
+            "tags": [],
+            "type": "any[]",
+            "signature": "(event: \"update\", ...args: any[]): void",
+            "schema": [
+              "any"
+            ],
+            "declarations": []
+          },
+          {
+            "name": "update:modelValue",
+            "description": "",
+            "tags": [],
+            "type": "any[]",
+            "signature": "(event: \"update:modelValue\", ...args: any[]): void",
+            "schema": [
+              "any"
+            ],
+            "declarations": []
+          },
+          {
+            "name": "update:entityType",
+            "description": "",
+            "tags": [],
+            "type": "any[]",
+            "signature": "(event: \"update:entityType\", ...args: any[]): void",
+            "schema": [
+              "any"
+            ],
+            "declarations": []
+          }
+        ],
+        "slots": [],
+        "exposed": [
+          {
+            "name": "dialog",
+            "type": "boolean",
+            "description": "",
+            "tags": [],
+            "schema": {
+              "kind": "enum",
+              "type": "boolean",
+              "schema": [
+                "false",
+                "true"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "simpleListFilters",
+            "type": "{ deviceOrganisationsIds: string[]; dashboardExplorerElementsIds?: undefined; groupsIds?: undefined; foldersIds?: undefined; locationsIds?: undefined; userOrganisationsIds?: undefined; modelsIds?: undefined; groupingsIds?: undefined; subgroupingsIds?: undefined; } | { dashboardExplorerElementsIds: string[]; deviceOrganisationsIds?: undefined; groupsIds?: undefined; foldersIds?: undefined; locationsIds?: undefined; userOrganisationsIds?: undefined; modelsIds?: undefined; groupingsIds?: undefined; subgroupingsIds?: undefined; } | { groupsIds: string[]; deviceOrganisationsIds?: undefined; dashboardExplorerElementsIds?: undefined; foldersIds?: undefined; locationsIds?: undefined; userOrganisationsIds?: undefined; modelsIds?: undefined; groupingsIds?: undefined; subgroupingsIds?: undefined; } | { foldersIds: string[]; deviceOrganisationsIds?: undefined; dashboardExplorerElementsIds?: undefined; groupsIds?: undefined; locationsIds?: undefined; userOrganisationsIds?: undefined; modelsIds?: undefined; groupingsIds?: undefined; subgroupingsIds?: undefined; } | { locationsIds: string[]; deviceOrganisationsIds?: undefined; dashboardExplorerElementsIds?: undefined; groupsIds?: undefined; foldersIds?: undefined; userOrganisationsIds?: undefined; modelsIds?: undefined; groupingsIds?: undefined; subgroupingsIds?: undefined; } | { userOrganisationsIds: string[]; deviceOrganisationsIds?: undefined; dashboardExplorerElementsIds?: undefined; groupsIds?: undefined; foldersIds?: undefined; locationsIds?: undefined; modelsIds?: undefined; groupingsIds?: undefined; subgroupingsIds?: undefined; } | { modelsIds: string[]; deviceOrganisationsIds?: undefined; dashboardExplorerElementsIds?: undefined; groupsIds?: undefined; foldersIds?: undefined; locationsIds?: undefined; userOrganisationsIds?: undefined; groupingsIds?: undefined; subgroupingsIds?: undefined; } | { groupingsIds: string[]; deviceOrganisationsIds?: undefined; dashboardExplorerElementsIds?: undefined; groupsIds?: undefined; foldersIds?: undefined; locationsIds?: undefined; userOrganisationsIds?: undefined; modelsIds?: undefined; subgroupingsIds?: undefined; } | { subgroupingsIds: string[]; deviceOrganisationsIds?: undefined; dashboardExplorerElementsIds?: undefined; groupsIds?: undefined; foldersIds?: undefined; locationsIds?: undefined; userOrganisationsIds?: undefined; modelsIds?: undefined; groupingsIds?: undefined; } | undefined",
+            "description": "",
+            "tags": [],
+            "schema": {
+              "kind": "enum",
+              "type": "{ deviceOrganisationsIds: string[]; dashboardExplorerElementsIds?: undefined; groupsIds?: undefined; foldersIds?: undefined; locationsIds?: undefined; userOrganisationsIds?: undefined; modelsIds?: undefined; groupingsIds?: undefined; subgroupingsIds?: undefined; } | { dashboardExplorerElementsIds: string[]; deviceOrganisationsIds?: undefined; groupsIds?: undefined; foldersIds?: undefined; locationsIds?: undefined; userOrganisationsIds?: undefined; modelsIds?: undefined; groupingsIds?: undefined; subgroupingsIds?: undefined; } | { groupsIds: string[]; deviceOrganisationsIds?: undefined; dashboardExplorerElementsIds?: undefined; foldersIds?: undefined; locationsIds?: undefined; userOrganisationsIds?: undefined; modelsIds?: undefined; groupingsIds?: undefined; subgroupingsIds?: undefined; } | { foldersIds: string[]; deviceOrganisationsIds?: undefined; dashboardExplorerElementsIds?: undefined; groupsIds?: undefined; locationsIds?: undefined; userOrganisationsIds?: undefined; modelsIds?: undefined; groupingsIds?: undefined; subgroupingsIds?: undefined; } | { locationsIds: string[]; deviceOrganisationsIds?: undefined; dashboardExplorerElementsIds?: undefined; groupsIds?: undefined; foldersIds?: undefined; userOrganisationsIds?: undefined; modelsIds?: undefined; groupingsIds?: undefined; subgroupingsIds?: undefined; } | { userOrganisationsIds: string[]; deviceOrganisationsIds?: undefined; dashboardExplorerElementsIds?: undefined; groupsIds?: undefined; foldersIds?: undefined; locationsIds?: undefined; modelsIds?: undefined; groupingsIds?: undefined; subgroupingsIds?: undefined; } | { modelsIds: string[]; deviceOrganisationsIds?: undefined; dashboardExplorerElementsIds?: undefined; groupsIds?: undefined; foldersIds?: undefined; locationsIds?: undefined; userOrganisationsIds?: undefined; groupingsIds?: undefined; subgroupingsIds?: undefined; } | { groupingsIds: string[]; deviceOrganisationsIds?: undefined; dashboardExplorerElementsIds?: undefined; groupsIds?: undefined; foldersIds?: undefined; locationsIds?: undefined; userOrganisationsIds?: undefined; modelsIds?: undefined; subgroupingsIds?: undefined; } | { subgroupingsIds: string[]; deviceOrganisationsIds?: undefined; dashboardExplorerElementsIds?: undefined; groupsIds?: undefined; foldersIds?: undefined; locationsIds?: undefined; userOrganisationsIds?: undefined; modelsIds?: undefined; groupingsIds?: undefined; } | undefined",
+              "schema": [
+                "undefined",
+                {
+                  "kind": "object",
+                  "type": "{ deviceOrganisationsIds: string[]; dashboardExplorerElementsIds?: undefined; groupsIds?: undefined; foldersIds?: undefined; locationsIds?: undefined; userOrganisationsIds?: undefined; modelsIds?: undefined; groupingsIds?: undefined; subgroupingsIds?: undefined; }"
+                },
+                {
+                  "kind": "object",
+                  "type": "{ dashboardExplorerElementsIds: string[]; deviceOrganisationsIds?: undefined; groupsIds?: undefined; foldersIds?: undefined; locationsIds?: undefined; userOrganisationsIds?: undefined; modelsIds?: undefined; groupingsIds?: undefined; subgroupingsIds?: undefined; }"
+                },
+                {
+                  "kind": "object",
+                  "type": "{ groupsIds: string[]; deviceOrganisationsIds?: undefined; dashboardExplorerElementsIds?: undefined; foldersIds?: undefined; locationsIds?: undefined; userOrganisationsIds?: undefined; modelsIds?: undefined; groupingsIds?: undefined; subgroupingsIds?: undefined; }"
+                },
+                {
+                  "kind": "object",
+                  "type": "{ foldersIds: string[]; deviceOrganisationsIds?: undefined; dashboardExplorerElementsIds?: undefined; groupsIds?: undefined; locationsIds?: undefined; userOrganisationsIds?: undefined; modelsIds?: undefined; groupingsIds?: undefined; subgroupingsIds?: undefined; }"
+                },
+                {
+                  "kind": "object",
+                  "type": "{ locationsIds: string[]; deviceOrganisationsIds?: undefined; dashboardExplorerElementsIds?: undefined; groupsIds?: undefined; foldersIds?: undefined; userOrganisationsIds?: undefined; modelsIds?: undefined; groupingsIds?: undefined; subgroupingsIds?: undefined; }"
+                },
+                {
+                  "kind": "object",
+                  "type": "{ userOrganisationsIds: string[]; deviceOrganisationsIds?: undefined; dashboardExplorerElementsIds?: undefined; groupsIds?: undefined; foldersIds?: undefined; locationsIds?: undefined; modelsIds?: undefined; groupingsIds?: undefined; subgroupingsIds?: undefined; }"
+                },
+                {
+                  "kind": "object",
+                  "type": "{ modelsIds: string[]; deviceOrganisationsIds?: undefined; dashboardExplorerElementsIds?: undefined; groupsIds?: undefined; foldersIds?: undefined; locationsIds?: undefined; userOrganisationsIds?: undefined; groupingsIds?: undefined; subgroupingsIds?: undefined; }"
+                },
+                {
+                  "kind": "object",
+                  "type": "{ groupingsIds: string[]; deviceOrganisationsIds?: undefined; dashboardExplorerElementsIds?: undefined; groupsIds?: undefined; foldersIds?: undefined; locationsIds?: undefined; userOrganisationsIds?: undefined; modelsIds?: undefined; subgroupingsIds?: undefined; }"
+                },
+                {
+                  "kind": "object",
+                  "type": "{ subgroupingsIds: string[]; deviceOrganisationsIds?: undefined; dashboardExplorerElementsIds?: undefined; groupsIds?: undefined; foldersIds?: undefined; locationsIds?: undefined; userOrganisationsIds?: undefined; modelsIds?: undefined; groupingsIds?: undefined; }"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "onRemove",
+            "type": "(id: string) => void",
+            "description": "",
+            "tags": [],
+            "schema": {
+              "kind": "event",
+              "type": "(id: string): void"
+            },
+            "declarations": []
+          },
+          {
+            "name": "onEntityTypeChanged",
+            "type": "(entityType: EntityType) => void",
+            "description": "",
+            "tags": [],
+            "schema": {
+              "kind": "event",
+              "type": "(entityType: EntityType): void"
+            },
+            "declarations": []
+          },
+          {
+            "name": "onModelValueChanged",
+            "type": "(modelValue: string[]) => void",
+            "description": "",
+            "tags": [],
+            "schema": {
+              "kind": "event",
+              "type": "(modelValue: string[]): void"
+            },
+            "declarations": []
+          }
+        ],
+        "sourceFiles": "../../src/core/foundation-core-components/components/entities/FSEntityField.vue"
+      },
+      "argTypes": {
+        "label": {
+          "name": "label",
+          "description": "",
+          "type": {
+            "name": "union",
+            "value": [
+              {
+                "name": "other",
+                "value": "null",
+                "required": false
+              },
+              {
+                "name": "string",
+                "required": false
+              }
+            ],
+            "required": false
+          },
+          "table": {
+            "type": {
+              "summary": "string | null"
+            },
+            "defaultValue": {
+              "summary": "null"
+            },
+            "category": "props"
+          }
+        },
+        "required": {
+          "name": "required",
+          "description": "",
+          "type": {
+            "name": "boolean",
+            "required": false
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "props"
+          }
+        },
+        "description": {
+          "name": "description",
+          "description": "",
+          "type": {
+            "name": "union",
+            "value": [
+              {
+                "name": "other",
+                "value": "null",
+                "required": false
+              },
+              {
+                "name": "string",
+                "required": false
+              }
+            ],
+            "required": false
+          },
+          "table": {
+            "type": {
+              "summary": "string | null"
+            },
+            "defaultValue": {
+              "summary": "null"
+            },
+            "category": "props"
+          }
+        },
+        "hideHeader": {
+          "name": "hideHeader",
+          "description": "",
+          "type": {
+            "name": "boolean",
+            "required": false
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "props"
+          }
+        },
+        "messages": {
+          "name": "messages",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "string[] | undefined",
+            "required": false
+          },
+          "table": {
+            "type": {
+              "summary": "string[]"
+            },
+            "defaultValue": {
+              "summary": "null"
+            },
+            "category": "props"
+          }
+        },
+        "disabled": {
+          "name": "disabled",
+          "description": "",
+          "type": {
+            "name": "boolean",
+            "required": false
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "props"
+          }
+        },
+        "filters": {
+          "name": "filters",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "Record<string, any> | undefined",
+            "required": false
+          },
+          "table": {
+            "type": {
+              "summary": "Record<string, any>"
+            },
+            "defaultValue": {
+              "summary": "null"
+            },
+            "category": "props"
+          }
+        },
+        "modelValue": {
+          "name": "modelValue",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "string[] | undefined",
+            "required": true
+          },
+          "table": {
+            "type": {
+              "summary": "string[]"
+            },
+            "defaultValue": {
+              "summary": "[]"
+            },
+            "category": "props"
+          }
+        },
+        "rules": {
+          "name": "rules",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "any[] | undefined",
+            "required": false
+          },
+          "table": {
+            "type": {
+              "summary": "any[]"
+            },
+            "defaultValue": {
+              "summary": "[]"
+            },
+            "category": "props"
+          }
+        },
+        "allowedEntityTypes": {
+          "name": "allowedEntityTypes",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "EntityType[] | undefined",
+            "required": false
+          },
+          "table": {
+            "type": {
+              "summary": "EntityType[]"
+            },
+            "defaultValue": {
+              "summary": "[]"
+            },
+            "category": "props"
+          }
+        },
+        "showEntities": {
+          "name": "showEntities",
+          "description": "",
+          "type": {
+            "name": "boolean",
+            "required": false
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "true"
+            },
+            "category": "props"
+          }
+        },
+        "showCount": {
+          "name": "showCount",
+          "description": "",
+          "type": {
+            "name": "boolean",
+            "required": false
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "true"
+            },
+            "category": "props"
+          }
+        },
+        "singleSelect": {
+          "name": "singleSelect",
+          "description": "",
+          "type": {
+            "name": "boolean",
+            "required": false
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "props"
+          }
+        },
+        "entityType": {
+          "name": "entityType",
+          "description": "",
+          "type": {
+            "name": "enum",
+            "value": [
+              0,
+              1,
+              2,
+              3,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              31,
+              32,
+              33,
+              34,
+              35,
+              36,
+              37,
+              38,
+              39,
+              40,
+              41,
+              42,
+              43,
+              44,
+              45
+            ],
+            "required": true
+          },
+          "options": [
+            0,
+            1,
+            2,
+            3,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45
+          ],
+          "control": {
+            "labels": {
+              "0": "EntityType.None",
+              "1": "EntityType.Model",
+              "2": "EntityType.Group",
+              "3": "EntityType.Location",
+              "5": "EntityType.Device",
+              "6": "EntityType.Alert",
+              "7": "EntityType.Scenario",
+              "8": "EntityType.User",
+              "9": "EntityType.DataCategory",
+              "10": "EntityType.DataDefinition",
+              "11": "EntityType.ServiceAccount",
+              "12": "EntityType.Role",
+              "13": "EntityType.Dashboard",
+              "14": "EntityType.Organisation",
+              "15": "EntityType.OrganisationType",
+              "16": "EntityType.Language",
+              "19": "EntityType.AuthToken",
+              "20": "EntityType.Article",
+              "21": "EntityType.Manufacturer",
+              "22": "EntityType.Family",
+              "23": "EntityType.Folder",
+              "24": "EntityType.Chart",
+              "25": "EntityType.ChartCategory",
+              "26": "EntityType.ConnectivityAlert",
+              "27": "EntityType.ConnectivityScenario",
+              "28": "EntityType.ScenarioDevice",
+              "29": "EntityType.AlertState",
+              "30": "EntityType.ChartAxis",
+              "31": "EntityType.ChartFilter",
+              "32": "EntityType.ChartModifier",
+              "33": "EntityType.ChartSerie",
+              "34": "EntityType.TimeStep",
+              "35": "EntityType.ChartValueRange",
+              "36": "EntityType.ValueRange",
+              "37": "EntityType.ChartVariable",
+              "38": "EntityType.DashboardDatePreset",
+              "39": "EntityType.CustomProperty",
+              "40": "EntityType.DashboardVariable",
+              "41": "EntityType.ScenarioParameter",
+              "42": "EntityType.Widget",
+              "43": "EntityType.DeviceExplorerElement",
+              "44": "EntityType.Grouping",
+              "45": "EntityType.Subgrouping"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "EntityType",
+              "detail": "EntityType {\n  None = 0\n  Model = 1\n  Group = 2\n  Location = 3\n  Device = 5\n  Alert = 6\n  Scenario = 7\n  User = 8\n  DataCategory = 9\n  DataDefinition = 10\n  ServiceAccount = 11\n  Role = 12\n  Dashboard = 13\n  Organisation = 14\n  OrganisationType = 15\n  Language = 16\n  AuthToken = 19\n  Article = 20\n  Manufacturer = 21\n  Family = 22\n… 23 more\n}"
+            },
+            "category": "props"
+          }
+        },
+        "update": {
+          "name": "update",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "any[]"
+          },
+          "table": {
+            "type": {
+              "summary": "any[]"
+            },
+            "category": "events"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "update:modelValue": {
+          "name": "update:modelValue",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "any[]"
+          },
+          "table": {
+            "type": {
+              "summary": "any[]"
+            },
+            "category": "events"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "update:entityType": {
+          "name": "update:entityType",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "any[]"
+          },
+          "table": {
+            "type": {
+              "summary": "any[]"
+            },
+            "category": "events"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "dialog": {
+          "name": "dialog",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "simpleListFilters": {
+          "name": "simpleListFilters",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "{ deviceOrganisationsIds: string[]; dashboardExplorerElementsIds?: undefined; groupsIds?: undefined; foldersIds?: undefined; locationsIds?: undefined; userOrganisationsIds?: undefined; modelsIds?: undefined; groupingsIds?: undefined; subgroupingsIds?: undefined; } | { dashboardExplorerElementsIds: string[]; deviceOrganisationsIds?: undefined; groupsIds?: undefined; foldersIds?: undefined; locationsIds?: undefined; userOrganisationsIds?: undefined; modelsIds?: undefined; groupingsIds?: undefined; subgroupingsIds?: undefined; } | { groupsIds: string[]; deviceOrganisationsIds?: undefined; dashboardExplorerElementsIds?: undefined; foldersIds?: undefined; locationsIds?: undefined; userOrganisationsIds?: undefined; modelsIds?: undefined; groupingsIds?: undefined; subgroupingsIds?: undefined; } | { foldersIds: string[]; deviceOrganisationsIds?: undefined; dashboardExplorerElementsIds?: undefined; groupsIds?: undefined; locationsIds?: undefined; userOrganisationsIds?: undefined; modelsIds?: undefined; groupingsIds?: undefined; subgroupingsIds?: undefined; } | { locationsIds: string[]; deviceOrganisationsIds?: undefined; dashboardExplorerElementsIds?: undefined; groupsIds?: undefined; foldersIds?: undefined; userOrganisationsIds?: undefined; modelsIds?: undefined; groupingsIds?: undefined; subgroupingsIds?: undefined; } | { userOrganisationsIds: string[]; deviceOrganisationsIds?: undefined; dashboardExplorerElementsIds?: undefined; groupsIds?: undefined; foldersIds?: undefined; locationsIds?: undefined; modelsIds?: undefined; groupingsIds?: undefined; subgroupingsIds?: undefined; } | { modelsIds: string[]; deviceOrganisationsIds?: undefined; dashboardExplorerElementsIds?: undefined; groupsIds?: undefined; foldersIds?: undefined; locationsIds?: undefined; userOrganisationsIds?: undefined; groupingsIds?: undefined; subgroupingsIds?: undefined; } | { groupingsIds: string[]; deviceOrganisationsIds?: undefined; dashboardExplorerElementsIds?: undefined; groupsIds?: undefined; foldersIds?: undefined; locationsIds?: undefined; userOrganisationsIds?: undefined; modelsIds?: undefined; subgroupingsIds?: undefined; } | { subgroupingsIds: string[]; deviceOrganisationsIds?: undefined; dashboardExplorerElementsIds?: undefined; groupsIds?: undefined; foldersIds?: undefined; locationsIds?: undefined; userOrganisationsIds?: undefined; modelsIds?: undefined; groupingsIds?: undefined; } | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "{ deviceOrganisationsIds: string[]; dashboardExplorerElementsIds?: undefined; groupsIds?: undefined; foldersIds?: undefined; locationsIds?: undefined; userOrganisationsIds?: undefined; modelsIds?: undefined; groupingsIds?: undefined; subgroupingsIds?: undefined; } | { dashboardExplorerElementsIds: string[]; deviceOrganisationsIds?: undefined; groupsIds?: undefined; foldersIds?: undefined; locationsIds?: undefined; userOrganisationsIds?: undefined; modelsIds?: undefined; groupingsIds?: undefined; subgroupingsIds?: undefined; } | { groupsIds: string[]; deviceOrganisationsIds?: undefined; dashboardExplorerElementsIds?: undefined; foldersIds?: undefined; locationsIds?: undefined; userOrganisationsIds?: undefined; modelsIds?: undefined; groupingsIds?: undefined; subgroupingsIds?: undefined; } | { foldersIds: string[]; deviceOrganisationsIds?: undefined; dashboardExplorerElementsIds?: undefined; groupsIds?: undefined; locationsIds?: undefined; userOrganisationsIds?: undefined; modelsIds?: undefined; groupingsIds?: undefined; subgroupingsIds?: undefined; } | { locationsIds: string[]; deviceOrganisationsIds?: undefined; dashboardExplorerElementsIds?: undefined; groupsIds?: undefined; foldersIds?: undefined; userOrganisationsIds?: undefined; modelsIds?: undefined; groupingsIds?: undefined; subgroupingsIds?: undefined; } | { userOrganisationsIds: string[]; deviceOrganisationsIds?: undefined; dashboardExplorerElementsIds?: undefined; groupsIds?: undefined; foldersIds?: undefined; locationsIds?: undefined; modelsIds?: undefined; groupingsIds?: undefined; subgroupingsIds?: undefined; } | { modelsIds: string[]; deviceOrganisationsIds?: undefined; dashboardExplorerElementsIds?: undefined; groupsIds?: undefined; foldersIds?: undefined; locationsIds?: undefined; userOrganisationsIds?: undefined; groupingsIds?: undefined; subgroupingsIds?: undefined; } | { groupingsIds: string[]; deviceOrganisationsIds?: undefined; dashboardExplorerElementsIds?: undefined; groupsIds?: undefined; foldersIds?: undefined; locationsIds?: undefined; userOrganisationsIds?: undefined; modelsIds?: undefined; subgroupingsIds?: undefined; } | { subgroupingsIds: string[]; deviceOrganisationsIds?: undefined; dashboardExplorerElementsIds?: undefined; groupsIds?: undefined; foldersIds?: undefined; locationsIds?: undefined; userOrganisationsIds?: undefined; modelsIds?: undefined; groupingsIds?: undefined; }"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "onRemove": {
+          "name": "onRemove",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "(id: string) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(id: string) => void"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "onEntityTypeChanged": {
+          "name": "onEntityTypeChanged",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "(entityType: EntityType) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(entityType: EntityType) => void"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "onModelValueChanged": {
+          "name": "onModelValueChanged",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "(modelValue: string[]) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(modelValue: string[]) => void"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        }
+      },
+      "apiDescription": "## Models\n\nTwo-way bindings. Bind each one with the `v-model` syntax shown next to it — do not pass the prop and listen to its `update:` event separately.\n\n```\nexport type FSEntityFieldModels = {\n  /** @default [] */\n  modelValue: string[]; // v-model=\"...\"\n  entityType: EntityType; // v-model:entityType=\"...\"\n}\n```\n\n## Props\n\n```\nexport type FSEntityFieldProps = {\n  /** @default null */\n  label?: string | null;\n  /** @default false */\n  required?: boolean;\n  /** @default null */\n  description?: string | null;\n  /** @default false */\n  hideHeader?: boolean;\n  /** @default null */\n  messages?: string[];\n  /** @default false */\n  disabled?: boolean;\n  /** @default null */\n  filters?: Record<string, any>;\n  /** @default [] */\n  rules?: any[];\n  /** @default [] */\n  allowedEntityTypes?: EntityType[];\n  /** @default true */\n  showEntities?: boolean;\n  /** @default true */\n  showCount?: boolean;\n  /** @default false */\n  singleSelect?: boolean;\n}\n```\n\n## Events\n\n```\nexport type FSEntityFieldEvents = {\n  update: any[];\n  \"update:modelValue\": any[];\n  \"update:entityType\": any[];\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSEntityFieldExposed = {\n  dialog: boolean;\n  simpleListFilters: { deviceOrganisationsIds: string[]; dashboardExplorerElementsIds?: undefined; groupsIds?: undefined; foldersIds?: undefined; locationsIds?: undefined; userOrganisationsIds?: undefined; modelsIds?: undefined; groupingsIds?: undefined; subgroupingsIds?: undefined; } | { dashboardExplorerElementsIds: string[]; deviceOrganisationsIds?: undefined; groupsIds?: undefined; foldersIds?: undefined; locationsIds?: undefined; userOrganisationsIds?: undefined; modelsIds?: undefined; groupingsIds?: undefined; subgroupingsIds?: undefined; } | { groupsIds: string[]; deviceOrganisationsIds?: undefined; dashboardExplorerElementsIds?: undefined; foldersIds?: undefined; locationsIds?: undefined; userOrganisationsIds?: undefined; modelsIds?: undefined; groupingsIds?: undefined; subgroupingsIds?: undefined; } | { foldersIds: string[]; deviceOrganisationsIds?: undefined; dashboardExplorerElementsIds?: undefined; groupsIds?: undefined; locationsIds?: undefined; userOrganisationsIds?: undefined; modelsIds?: undefined; groupingsIds?: undefined; subgroupingsIds?: undefined; } | { locationsIds: string[]; deviceOrganisationsIds?: undefined; dashboardExplorerElementsIds?: undefined; groupsIds?: undefined; foldersIds?: undefined; userOrganisationsIds?: undefined; modelsIds?: undefined; groupingsIds?: undefined; subgroupingsIds?: undefined; } | { userOrganisationsIds: string[]; deviceOrganisationsIds?: undefined; dashboardExplorerElementsIds?: undefined; groupsIds?: undefined; foldersIds?: undefined; locationsIds?: undefined; modelsIds?: undefined; groupingsIds?: undefined; subgroupingsIds?: undefined; } | { modelsIds: string[]; deviceOrganisationsIds?: undefined; dashboardExplorerElementsIds?: undefined; groupsIds?: undefined; foldersIds?: undefined; locationsIds?: undefined; userOrganisationsIds?: undefined; groupingsIds?: undefined; subgroupingsIds?: undefined; } | { groupingsIds: string[]; deviceOrganisationsIds?: undefined; dashboardExplorerElementsIds?: undefined; groupsIds?: undefined; foldersIds?: undefined; locationsIds?: undefined; userOrganisationsIds?: undefined; modelsIds?: undefined; subgroupingsIds?: undefined; } | { subgroupingsIds: string[]; deviceOrganisationsIds?: undefined; dashboardExplorerElementsIds?: undefined; groupsIds?: undefined; foldersIds?: undefined; locationsIds?: undefined; userOrganisationsIds?: undefined; modelsIds?: undefined; groupingsIds?: undefined; } | undefined;\n  onRemove: (id: string) => void;\n  onEntityTypeChanged: (entityType: EntityType) => void;\n  onModelValueChanged: (modelValue: string[]) => void;\n}\n```",
+      "renderer": "vue3"
+    }
+  }
+}

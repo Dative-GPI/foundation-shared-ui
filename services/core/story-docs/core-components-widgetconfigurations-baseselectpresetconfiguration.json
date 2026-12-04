@@ -1,0 +1,22 @@
+{
+  "components": {
+    "core-components-widgetconfigurations-baseselectpresetconfiguration": {
+      "id": "core-components-widgetconfigurations-baseselectpresetconfiguration",
+      "name": "FSBaseSelectPresetConfiguration",
+      "path": "./src/stories/core/widgetConfigurations/BaseSelectPresetConfiguration.stories.ts",
+      "stories": {
+        "core-components-widgetconfigurations-baseselectpresetconfiguration--custom-values": {
+          "id": "core-components-widgetconfigurations-baseselectpresetconfiguration--custom-values",
+          "name": "Custom Values",
+          "warning": "No static snippet: the story template could not be resolved statically."
+        },
+        "core-components-widgetconfigurations-baseselectpresetconfiguration--use-presets": {
+          "id": "core-components-widgetconfigurations-baseselectpresetconfiguration--use-presets",
+          "name": "Use Presets",
+          "warning": "No static snippet: the story template could not be resolved statically."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

@@ -1,0 +1,38 @@
+{
+  "components": {
+    "core-components-customproperties-metahistory": {
+      "id": "core-components-customproperties-metahistory",
+      "name": "FSMetaHistory",
+      "path": "./src/stories/core/customProperties/MetaHistory.stories.ts",
+      "stories": {
+        "core-components-customproperties-metahistory--default": {
+          "id": "core-components-customproperties-metahistory--default",
+          "name": "Default",
+          "snippet": "<script lang=\"ts\" setup>\nimport FSMetaHistory from '@dative-gpi/foundation-core-components/components/customProperties/FSMetaHistory.vue';\n</script>\n\n<template>\n  <FSMetaHistory\n    entityId=\"1\"\n  />\n</template>",
+          "template": [
+            "<script lang=\"ts\" setup>\nimport FSMetaHistory from '@dative-gpi/foundation-core-components/components/customProperties/FSMetaHistory.vue';\n</script>\n\n<template>\n  <FSMetaHistory",
+            {
+              "kind": "attr",
+              "arg": "entityId",
+              "text": "\n    entityId=\"1\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "props",
+              "except": [
+                "entityId"
+              ],
+              "separator": " ",
+              "spread": true,
+              "text": "",
+              "space": " "
+            },
+            "\n  />\n</template>"
+          ],
+          "warning": "Incomplete snippet: `customProperty: {\n  id: \"1\",\n  code: \"code\",\n  label: \"Number\",\n  categoryLabel: \"Category\",\n  index: 0,\n  entity: 1,\n  dataType: PropertyDataType.Number,\n  readOnlyCore: false,\n  readOnlyAdmin: false,\n  defaultValue: \"\",\n  history: false,\n  historySize: 0,\n  colorful: true,\n  colorMap: [{\n    priority: 1,\n    filterType: FilterType.MoreOrEqual,\n    filterValues: [\"5\"],\n    color: \"#0000FF\"\n  }, {\n    priority: 2,\n    filterType: FilterType.MoreOrEqual,\n    filterValues: [\"50\"],\n    color: \"#FF0000\"\n  }],\n  useOnlyAllowedValues: false,\n  allowedValues: {}\n}`, `entityType: EntityType.Model` could not be resolved statically."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

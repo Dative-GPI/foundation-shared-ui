@@ -1,0 +1,17 @@
+{
+  "components": {
+    "shared-components-status": {
+      "id": "shared-components-status",
+      "name": "FSStatus",
+      "path": "./src/stories/shared/Status.stories.ts",
+      "stories": {
+        "shared-components-status--default": {
+          "id": "shared-components-status--default",
+          "name": "Default",
+          "warning": "No static snippet: the `render` function could not be resolved statically."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

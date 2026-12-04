@@ -1,0 +1,17 @@
+{
+  "components": {
+    "core-components-lists-tile-lists-tilelocationslist": {
+      "id": "core-components-lists-tile-lists-tilelocationslist",
+      "name": "FSTileLocationsList",
+      "path": "./src/stories/core/lists/tileLists/TileLocationsList.stories.ts",
+      "stories": {
+        "core-components-lists-tile-lists-tilelocationslist--default": {
+          "id": "core-components-lists-tile-lists-tilelocationslist--default",
+          "name": "Default",
+          "warning": "No static snippet: the story template could not be resolved statically."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

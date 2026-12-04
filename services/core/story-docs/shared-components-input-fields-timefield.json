@@ -1,0 +1,22 @@
+{
+  "components": {
+    "shared-components-input-fields-timefield": {
+      "id": "shared-components-input-fields-timefield",
+      "name": "FSTimeField",
+      "path": "./src/stories/shared/inputFields/TimeField.stories.ts",
+      "stories": {
+        "shared-components-input-fields-timefield--variations": {
+          "id": "shared-components-input-fields-timefield--variations",
+          "name": "Variations",
+          "warning": "No static snippet: the `render` function could not be resolved statically."
+        },
+        "shared-components-input-fields-timefield--rules": {
+          "id": "shared-components-input-fields-timefield--rules",
+          "name": "Rules",
+          "warning": "No static snippet: `args: {\n  valid: false,\n  value1: null,\n  value2: 3660,\n  value3: null,\n  rules: TimeRules\n}` could not be resolved statically."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

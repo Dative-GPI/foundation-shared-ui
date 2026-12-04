@@ -1,0 +1,22 @@
+{
+  "components": {
+    "shared-components-input-fields-termfield": {
+      "id": "shared-components-input-fields-termfield",
+      "name": "FSTermField",
+      "path": "./src/stories/shared/inputFields/TermField.stories.ts",
+      "stories": {
+        "shared-components-input-fields-termfield--default": {
+          "id": "shared-components-input-fields-termfield--default",
+          "name": "Default",
+          "warning": "No static snippet: the story template could not be resolved statically."
+        },
+        "shared-components-input-fields-termfield--use-date-expression": {
+          "id": "shared-components-input-fields-termfield--use-date-expression",
+          "name": "Use Date Expression",
+          "warning": "No static snippet: `setup` references `args`, which the snippet cannot declare."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

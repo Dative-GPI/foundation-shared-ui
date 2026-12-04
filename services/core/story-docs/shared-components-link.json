@@ -1,0 +1,17 @@
+{
+  "components": {
+    "shared-components-link": {
+      "id": "shared-components-link",
+      "name": "FSLink",
+      "path": "./src/stories/shared/Link.stories.ts",
+      "stories": {
+        "shared-components-link--variations": {
+          "id": "shared-components-link--variations",
+          "name": "Variations",
+          "warning": "No static snippet: the `render` function could not be resolved statically."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

@@ -1,0 +1,32 @@
+{
+  "components": {
+    "core-components-chatbot": {
+      "id": "core-components-chatbot",
+      "name": "FSChatBot",
+      "path": "./src/stories/core/chatbot/ChatBot.stories.ts",
+      "stories": {
+        "core-components-chatbot--default": {
+          "id": "core-components-chatbot--default",
+          "name": "Default",
+          "warning": "No static snippet: the story template could not be resolved statically."
+        },
+        "core-components-chatbot--with-suggestions": {
+          "id": "core-components-chatbot--with-suggestions",
+          "name": "With Suggestions",
+          "warning": "No static snippet: the `render` function could not be resolved statically."
+        },
+        "core-components-chatbot--long-conversation": {
+          "id": "core-components-chatbot--long-conversation",
+          "name": "Long Conversation",
+          "warning": "No static snippet: the `render` function could not be resolved statically."
+        },
+        "core-components-chatbot--out-of-credits": {
+          "id": "core-components-chatbot--out-of-credits",
+          "name": "Out Of Credits",
+          "warning": "No static snippet: the `render` function could not be resolved statically."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

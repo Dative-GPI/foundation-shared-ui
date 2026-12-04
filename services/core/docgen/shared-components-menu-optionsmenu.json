@@ -1,0 +1,865 @@
+{
+  "components": {
+    "shared-components-menu-optionsmenu": {
+      "id": "shared-components-menu-optionsmenu",
+      "name": "FSOptionsMenu",
+      "path": "./src/stories/shared/OptionsMenu.stories.ts",
+      "jsDocTags": {},
+      "vueComponentMeta": {
+        "exportName": "default",
+        "displayName": "FSOptionsMenu",
+        "name": "FSInformationsMenu",
+        "type": 1,
+        "props": [
+          {
+            "name": "width",
+            "global": false,
+            "default": "null",
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "string | number | string[] | number[] | null | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "string | number | string[] | number[] | null | undefined",
+              "schema": [
+                "undefined",
+                "null",
+                "string",
+                "number",
+                {
+                  "kind": "array",
+                  "type": "string[]"
+                },
+                {
+                  "kind": "array",
+                  "type": "number[]"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "maxWidth",
+            "global": false,
+            "default": "\"90dvw\"",
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "string | number | string[] | number[] | null | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "string | number | string[] | number[] | null | undefined",
+              "schema": [
+                "undefined",
+                "null",
+                "string",
+                "number",
+                {
+                  "kind": "array",
+                  "type": "string[]"
+                },
+                {
+                  "kind": "array",
+                  "type": "number[]"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "icon",
+            "global": false,
+            "default": "\"mdi-dots-horizontal\"",
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "string | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "string | undefined",
+              "schema": [
+                "undefined",
+                "string"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "iconSize",
+            "global": false,
+            "default": "\"18px\"",
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "string | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "string | undefined",
+              "schema": [
+                "undefined",
+                "string"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "buttonVariant",
+            "global": false,
+            "default": "\"icon\"",
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "\"standard\" | \"full\" | \"icon\" | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "\"standard\" | \"full\" | \"icon\" | undefined",
+              "schema": [
+                "undefined",
+                "\"standard\"",
+                "\"full\"",
+                "\"icon\""
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "buttonColor",
+            "global": false,
+            "default": "ColorEnum.Light",
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "string | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "string | undefined",
+              "schema": [
+                "undefined",
+                "string"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "items",
+            "global": false,
+            "default": "[]",
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "{ label: string; icon?: string | undefined; onClick: () => void; closeOnContentClick?: boolean | undefined; }[] | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "{ label: string; icon?: string | undefined; onClick: () => void; closeOnContentClick?: boolean | undefined; }[] | undefined",
+              "schema": [
+                "undefined",
+                {
+                  "kind": "array",
+                  "type": "{ label: string; icon?: string | undefined; onClick: () => void; closeOnContentClick?: boolean | undefined; }[]"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "location",
+            "global": false,
+            "default": "\"bottom\"",
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "string | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "string | undefined",
+              "schema": [
+                "undefined",
+                "string"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "style",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "unknown",
+            "schema": "unknown",
+            "declarations": []
+          },
+          {
+            "name": "class",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "unknown",
+            "schema": "unknown",
+            "declarations": []
+          },
+          {
+            "name": "key",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "PropertyKey | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "PropertyKey | undefined",
+              "schema": [
+                "undefined",
+                "string",
+                "number",
+                "symbol"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "ref",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "VNodeRef | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "VNodeRef | undefined",
+              "schema": [
+                "undefined",
+                "string",
+                "Ref<any, any>",
+                {
+                  "kind": "event",
+                  "type": "(ref: Element | ComponentPublicInstance<{}, {}, {}, {}, {}, {}, {}, {}, false, ComponentOptionsBase<any, any, any, any, any, any, any, any, any, {}, {}, string, {}, {}, {}, string, ComponentProvideOptions>, ... 4 more ..., any> | null, refs: Record<...>): void"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "ref_for",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "boolean | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "boolean | undefined",
+              "schema": [
+                "undefined",
+                "false",
+                "true"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "ref_key",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "string | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "string | undefined",
+              "schema": [
+                "undefined",
+                "string"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "onVue:beforeMount",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "VNodeMountHook | VNodeMountHook[] | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "VNodeMountHook | VNodeMountHook[] | undefined",
+              "schema": [
+                "undefined",
+                {
+                  "kind": "event",
+                  "type": "(vnode: VNode<RendererNode, RendererElement, { [key: string]: any; }>): void"
+                },
+                {
+                  "kind": "array",
+                  "type": "VNodeMountHook[]"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "onVue:mounted",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "VNodeMountHook | VNodeMountHook[] | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "VNodeMountHook | VNodeMountHook[] | undefined",
+              "schema": [
+                "undefined",
+                {
+                  "kind": "event",
+                  "type": "(vnode: VNode<RendererNode, RendererElement, { [key: string]: any; }>): void"
+                },
+                {
+                  "kind": "array",
+                  "type": "VNodeMountHook[]"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "onVue:beforeUpdate",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "VNodeUpdateHook | VNodeUpdateHook[] | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "VNodeUpdateHook | VNodeUpdateHook[] | undefined",
+              "schema": [
+                "undefined",
+                {
+                  "kind": "event",
+                  "type": "(vnode: VNode<RendererNode, RendererElement, { [key: string]: any; }>, oldVNode: VNode<RendererNode, RendererElement, { ...; }>): void"
+                },
+                {
+                  "kind": "array",
+                  "type": "VNodeUpdateHook[]"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "onVue:updated",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "VNodeUpdateHook | VNodeUpdateHook[] | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "VNodeUpdateHook | VNodeUpdateHook[] | undefined",
+              "schema": [
+                "undefined",
+                {
+                  "kind": "event",
+                  "type": "(vnode: VNode<RendererNode, RendererElement, { [key: string]: any; }>, oldVNode: VNode<RendererNode, RendererElement, { ...; }>): void"
+                },
+                {
+                  "kind": "array",
+                  "type": "VNodeUpdateHook[]"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "onVue:beforeUnmount",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "VNodeMountHook | VNodeMountHook[] | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "VNodeMountHook | VNodeMountHook[] | undefined",
+              "schema": [
+                "undefined",
+                {
+                  "kind": "event",
+                  "type": "(vnode: VNode<RendererNode, RendererElement, { [key: string]: any; }>): void"
+                },
+                {
+                  "kind": "array",
+                  "type": "VNodeMountHook[]"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "onVue:unmounted",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "VNodeMountHook | VNodeMountHook[] | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "VNodeMountHook | VNodeMountHook[] | undefined",
+              "schema": [
+                "undefined",
+                {
+                  "kind": "event",
+                  "type": "(vnode: VNode<RendererNode, RendererElement, { [key: string]: any; }>): void"
+                },
+                {
+                  "kind": "array",
+                  "type": "VNodeMountHook[]"
+                }
+              ]
+            },
+            "declarations": []
+          }
+        ],
+        "events": [
+          {
+            "name": "update:modelValue",
+            "description": "",
+            "tags": [],
+            "type": "any[]",
+            "signature": "(event: \"update:modelValue\", ...args: any[]): void",
+            "schema": [
+              "any"
+            ],
+            "declarations": []
+          }
+        ],
+        "slots": [
+          {
+            "name": "activator",
+            "description": "",
+            "type": "{}",
+            "schema": "{}",
+            "tags": []
+          },
+          {
+            "name": "content",
+            "description": "",
+            "type": "{}",
+            "schema": "{}",
+            "tags": []
+          },
+          {
+            "name": "item",
+            "description": "",
+            "type": "{ item: unknown; index: unknown }",
+            "schema": "{ item: unknown; index: unknown }",
+            "tags": []
+          }
+        ],
+        "exposed": [
+          {
+            "name": "ColorEnum",
+            "type": "typeof ColorEnum",
+            "description": "",
+            "tags": [],
+            "schema": {
+              "kind": "object",
+              "type": "typeof ColorEnum"
+            },
+            "declarations": []
+          },
+          {
+            "name": "modelValue",
+            "type": "boolean",
+            "description": "",
+            "tags": [],
+            "schema": {
+              "kind": "enum",
+              "type": "boolean",
+              "schema": [
+                "false",
+                "true"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "lightColors",
+            "type": "ColorVariations",
+            "description": "",
+            "tags": [],
+            "schema": {
+              "kind": "object",
+              "type": "ColorVariations"
+            },
+            "declarations": []
+          },
+          {
+            "name": "CardVariants",
+            "type": "typeof CardVariants",
+            "description": "",
+            "tags": [],
+            "schema": {
+              "kind": "object",
+              "type": "typeof CardVariants"
+            },
+            "declarations": []
+          },
+          {
+            "name": "onClickItem",
+            "type": "(item: { onClick: () => void; closeOnContentClick?: boolean | undefined; }) => void",
+            "description": "",
+            "tags": [],
+            "schema": {
+              "kind": "event",
+              "type": "(item: { onClick: () => void; closeOnContentClick?: boolean | undefined; }): void"
+            },
+            "declarations": []
+          }
+        ],
+        "sourceFiles": "../../src/shared/foundation-shared-components/components/FSOptionsMenu.vue"
+      },
+      "argTypes": {
+        "width": {
+          "name": "width",
+          "description": "",
+          "type": {
+            "name": "union",
+            "value": [
+              {
+                "name": "other",
+                "value": "null",
+                "required": false
+              },
+              {
+                "name": "string",
+                "required": false
+              },
+              {
+                "name": "number",
+                "required": false
+              },
+              {
+                "name": "other",
+                "value": "string[]",
+                "required": false
+              },
+              {
+                "name": "other",
+                "value": "number[]",
+                "required": false
+              }
+            ],
+            "required": false
+          },
+          "table": {
+            "type": {
+              "summary": "string | number | string[] | number[] | null"
+            },
+            "defaultValue": {
+              "summary": "null"
+            },
+            "category": "props"
+          }
+        },
+        "maxWidth": {
+          "name": "maxWidth",
+          "description": "",
+          "type": {
+            "name": "union",
+            "value": [
+              {
+                "name": "other",
+                "value": "null",
+                "required": false
+              },
+              {
+                "name": "string",
+                "required": false
+              },
+              {
+                "name": "number",
+                "required": false
+              },
+              {
+                "name": "other",
+                "value": "string[]",
+                "required": false
+              },
+              {
+                "name": "other",
+                "value": "number[]",
+                "required": false
+              }
+            ],
+            "required": false
+          },
+          "table": {
+            "type": {
+              "summary": "string | number | string[] | number[] | null"
+            },
+            "defaultValue": {
+              "summary": "\"90dvw\""
+            },
+            "category": "props"
+          }
+        },
+        "icon": {
+          "name": "icon",
+          "description": "",
+          "type": {
+            "name": "string",
+            "required": false
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"mdi-dots-horizontal\""
+            },
+            "category": "props"
+          }
+        },
+        "iconSize": {
+          "name": "iconSize",
+          "description": "",
+          "type": {
+            "name": "string",
+            "required": false
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"18px\""
+            },
+            "category": "props"
+          }
+        },
+        "buttonVariant": {
+          "name": "buttonVariant",
+          "description": "",
+          "type": {
+            "name": "enum",
+            "value": [
+              "standard",
+              "full",
+              "icon"
+            ],
+            "required": false
+          },
+          "table": {
+            "type": {
+              "summary": "\"standard\" | \"full\" | \"icon\""
+            },
+            "defaultValue": {
+              "summary": "\"icon\""
+            },
+            "category": "props"
+          }
+        },
+        "buttonColor": {
+          "name": "buttonColor",
+          "description": "",
+          "type": {
+            "name": "string",
+            "required": false
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "ColorEnum.Light"
+            },
+            "category": "props"
+          }
+        },
+        "items": {
+          "name": "items",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "{ label: string; icon?: string | undefined; onClick: () => void; closeOnContentClick?: boolean | undefined; }[] | undefined",
+            "required": false
+          },
+          "table": {
+            "type": {
+              "summary": "{ label: string; icon?: string; onClick: () => void; closeOnContentClick?: boolean | undefined; }[] | undefined"
+            },
+            "defaultValue": {
+              "summary": "[]"
+            },
+            "category": "props"
+          }
+        },
+        "location": {
+          "name": "location",
+          "description": "",
+          "type": {
+            "name": "string",
+            "required": false
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"bottom\""
+            },
+            "category": "props"
+          }
+        },
+        "update:modelValue": {
+          "name": "update:modelValue",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "any[]"
+          },
+          "table": {
+            "type": {
+              "summary": "any[]"
+            },
+            "category": "events"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "activator": {
+          "name": "activator",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "{}"
+          },
+          "table": {
+            "type": {
+              "summary": "{}"
+            },
+            "category": "slots"
+          }
+        },
+        "content": {
+          "name": "content",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "{}"
+          },
+          "table": {
+            "type": {
+              "summary": "{}"
+            },
+            "category": "slots"
+          }
+        },
+        "item": {
+          "name": "item",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "{ item: unknown; index: unknown }"
+          },
+          "table": {
+            "type": {
+              "summary": "{ item: unknown; index: unknown }"
+            },
+            "category": "slots"
+          }
+        },
+        "ColorEnum": {
+          "name": "ColorEnum",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "typeof ColorEnum"
+          },
+          "table": {
+            "type": {
+              "summary": "typeof ColorEnum"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "modelValue": {
+          "name": "modelValue",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "lightColors": {
+          "name": "lightColors",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "ColorVariations"
+          },
+          "table": {
+            "type": {
+              "summary": "ColorVariations"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "CardVariants": {
+          "name": "CardVariants",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "typeof CardVariants"
+          },
+          "table": {
+            "type": {
+              "summary": "typeof CardVariants"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "onClickItem": {
+          "name": "onClickItem",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "(item: { onClick: () => void; closeOnContentClick?: boolean | undefined; }) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(item: { onClick: () => void; closeOnContentClick?: boolean; }) => void"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        }
+      },
+      "apiDescription": "## Props\n\n```\nexport type FSOptionsMenuProps = {\n  /** @default null */\n  width?: string | number | string[] | number[] | null;\n  /** @default \"90dvw\" */\n  maxWidth?: string | number | string[] | number[] | null;\n  /** @default \"mdi-dots-horizontal\" */\n  icon?: string;\n  /** @default \"18px\" */\n  iconSize?: string;\n  /** @default \"icon\" */\n  buttonVariant?: \"standard\" | \"full\" | \"icon\";\n  /** @default ColorEnum.Light */\n  buttonColor?: string;\n  /** @default [] */\n  items?: { label: string; icon?: string; onClick: () => void; closeOnContentClick?: boolean | undefined; }[] | undefined;\n  /** @default \"bottom\" */\n  location?: string;\n}\n```\n\n## Events\n\n```\nexport type FSOptionsMenuEvents = {\n  \"update:modelValue\": any[];\n}\n```\n\n## Slots\n\nEach slot is typed with the props it passes to its content.\n\n```\nexport type FSOptionsMenuSlots = {\n  activator: {};\n  content: {};\n  item: { item: unknown; index: unknown };\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSOptionsMenuExposed = {\n  ColorEnum: typeof ColorEnum;\n  modelValue: boolean;\n  lightColors: ColorVariations;\n  CardVariants: typeof CardVariants;\n  onClickItem: (item: { onClick: () => void; closeOnContentClick?: boolean | undefined; }) => void;\n}\n```",
+      "renderer": "vue3"
+    }
+  }
+}

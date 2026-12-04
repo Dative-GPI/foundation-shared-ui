@@ -1,0 +1,17 @@
+{
+  "components": {
+    "shared-components-pagination": {
+      "id": "shared-components-pagination",
+      "name": "FSPagination",
+      "path": "./src/stories/shared/Pagination.stories.ts",
+      "stories": {
+        "shared-components-pagination--variations": {
+          "id": "shared-components-pagination--variations",
+          "name": "Variations",
+          "warning": "No static snippet: the story template could not be resolved statically."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

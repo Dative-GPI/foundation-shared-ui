@@ -1,0 +1,3378 @@
+{
+  "components": {
+    "shared-components-lists-datatable": {
+      "id": "shared-components-lists-datatable",
+      "name": "FSDataTableUI",
+      "path": "./src/stories/shared/lists/DataTable.stories.ts",
+      "jsDocTags": {},
+      "vueComponentMeta": {
+        "exportName": "default",
+        "displayName": "FSDataTableUI",
+        "name": "FSDataTableUI",
+        "type": 1,
+        "props": [
+          {
+            "name": "filters",
+            "global": false,
+            "default": "{}",
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "{ [key: string]: FSDataTableFilter[]; } | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "{ [key: string]: FSDataTableFilter[]; } | undefined",
+              "schema": [
+                "undefined",
+                {
+                  "kind": "object",
+                  "type": "{ [key: string]: FSDataTableFilter[]; }"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "color",
+            "global": false,
+            "default": "ColorEnum.Primary",
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "ColorEnum | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "ColorEnum | undefined",
+              "schema": [
+                "undefined",
+                {
+                  "kind": "literal",
+                  "type": "ColorEnum.Background",
+                  "value": "\"background\""
+                },
+                {
+                  "kind": "literal",
+                  "type": "ColorEnum.Light",
+                  "value": "\"light\""
+                },
+                {
+                  "kind": "literal",
+                  "type": "ColorEnum.Dark",
+                  "value": "\"dark\""
+                },
+                {
+                  "kind": "literal",
+                  "type": "ColorEnum.Primary",
+                  "value": "\"primary\""
+                },
+                {
+                  "kind": "literal",
+                  "type": "ColorEnum.Error",
+                  "value": "\"error\""
+                },
+                {
+                  "kind": "literal",
+                  "type": "ColorEnum.Warning",
+                  "value": "\"warning\""
+                },
+                {
+                  "kind": "literal",
+                  "type": "ColorEnum.Alert",
+                  "value": "\"alert\""
+                },
+                {
+                  "kind": "literal",
+                  "type": "ColorEnum.Success",
+                  "value": "\"success\""
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "modelValue",
+            "global": false,
+            "default": "[]",
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "string[] | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "string[] | undefined",
+              "schema": [
+                "undefined",
+                {
+                  "kind": "array",
+                  "type": "string[]"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "itemValue",
+            "global": false,
+            "default": "\"id\"",
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "string | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "string | undefined",
+              "schema": [
+                "undefined",
+                "string"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "loading",
+            "global": false,
+            "default": "false",
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "boolean | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "boolean | undefined",
+              "schema": [
+                "undefined",
+                "false",
+                "true"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "showSearch",
+            "global": false,
+            "default": "true",
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "boolean | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "boolean | undefined",
+              "schema": [
+                "undefined",
+                "false",
+                "true"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "selectable",
+            "global": false,
+            "default": "true",
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "boolean | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "boolean | undefined",
+              "schema": [
+                "undefined",
+                "false",
+                "true"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "singleSelect",
+            "global": false,
+            "default": "false",
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "boolean | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "boolean | undefined",
+              "schema": [
+                "undefined",
+                "false",
+                "true"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "itemTo",
+            "global": false,
+            "default": "null",
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "((item: any) => RouteLocationRaw) | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "((item: any) => RouteLocationRaw) | undefined",
+              "schema": [
+                "undefined",
+                {
+                  "kind": "event",
+                  "type": "(item: any): RouteLocationRaw"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "showFilters",
+            "global": false,
+            "default": "false",
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "boolean | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "boolean | undefined",
+              "schema": [
+                "undefined",
+                "false",
+                "true"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "sneakyHeaders",
+            "global": false,
+            "default": "[]",
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "string[] | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "string[] | undefined",
+              "schema": [
+                "undefined",
+                {
+                  "kind": "array",
+                  "type": "string[]"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "rowsPerPage",
+            "global": false,
+            "default": "10",
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "number | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "number | undefined",
+              "schema": [
+                "undefined",
+                "number"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "page",
+            "global": false,
+            "default": "1",
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "number | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "number | undefined",
+              "schema": [
+                "undefined",
+                "number"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "groupBy",
+            "global": false,
+            "default": "null",
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "FSDataTableOrder | null | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "FSDataTableOrder | null | undefined",
+              "schema": [
+                "undefined",
+                "null",
+                {
+                  "kind": "object",
+                  "type": "FSDataTableOrder"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "sortBy",
+            "global": false,
+            "default": "null",
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "FSDataTableOrder | null | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "FSDataTableOrder | null | undefined",
+              "schema": [
+                "undefined",
+                "null",
+                {
+                  "kind": "object",
+                  "type": "FSDataTableOrder"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "noSearch",
+            "global": false,
+            "default": "false",
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "boolean | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "boolean | undefined",
+              "schema": [
+                "undefined",
+                "false",
+                "true"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "selectedOnly",
+            "global": false,
+            "default": "false",
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "boolean | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "boolean | undefined",
+              "schema": [
+                "undefined",
+                "false",
+                "true"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "mode",
+            "global": false,
+            "default": "\"table\"",
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "\"table\" | \"iterator\" | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "\"table\" | \"iterator\" | undefined",
+              "schema": [
+                "undefined",
+                "\"table\"",
+                "\"iterator\""
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "disableTable",
+            "global": false,
+            "default": "false",
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "boolean | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "boolean | undefined",
+              "schema": [
+                "undefined",
+                "false",
+                "true"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "disableIterator",
+            "global": false,
+            "default": "false",
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "boolean | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "boolean | undefined",
+              "schema": [
+                "undefined",
+                "false",
+                "true"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "sizeIterator",
+            "global": false,
+            "default": "20",
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "number | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "number | undefined",
+              "schema": [
+                "undefined",
+                "number"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "sortDraggable",
+            "global": false,
+            "default": "false",
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "boolean | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "boolean | undefined",
+              "schema": [
+                "undefined",
+                "false",
+                "true"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "includeDraggable",
+            "global": false,
+            "default": "false",
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "boolean | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "boolean | undefined",
+              "schema": [
+                "undefined",
+                "false",
+                "true"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "rowColor",
+            "global": false,
+            "default": "null",
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "Function | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "Function | undefined",
+              "schema": [
+                "undefined",
+                {
+                  "kind": "object",
+                  "type": "Function"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "rowGap",
+            "global": false,
+            "default": "\"0\"",
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "string | number | string[] | number[] | null | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "string | number | string[] | number[] | null | undefined",
+              "schema": [
+                "undefined",
+                "null",
+                "string",
+                "number",
+                {
+                  "kind": "array",
+                  "type": "string[]"
+                },
+                {
+                  "kind": "array",
+                  "type": "number[]"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "rowBorderRadius",
+            "global": false,
+            "default": "\"4px\"",
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "string | number | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "string | number | undefined",
+              "schema": [
+                "undefined",
+                "string",
+                "number"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "tileGap",
+            "global": false,
+            "default": "\"12px\"",
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "string | number | string[] | number[] | null | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "string | number | string[] | number[] | null | undefined",
+              "schema": [
+                "undefined",
+                "null",
+                "string",
+                "number",
+                {
+                  "kind": "array",
+                  "type": "string[]"
+                },
+                {
+                  "kind": "array",
+                  "type": "number[]"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "style",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "unknown",
+            "schema": "unknown",
+            "declarations": []
+          },
+          {
+            "name": "class",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "unknown",
+            "schema": "unknown",
+            "declarations": []
+          },
+          {
+            "name": "items",
+            "global": false,
+            "description": "",
+            "tags": [],
+            "required": true,
+            "type": "any[]",
+            "schema": {
+              "kind": "array",
+              "type": "any[]"
+            },
+            "declarations": []
+          },
+          {
+            "name": "key",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "PropertyKey | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "PropertyKey | undefined",
+              "schema": [
+                "undefined",
+                "string",
+                "number",
+                "symbol"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "ref",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "VNodeRef | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "VNodeRef | undefined",
+              "schema": [
+                "undefined",
+                "string",
+                "Ref<any, any>",
+                {
+                  "kind": "event",
+                  "type": "(ref: Element | ComponentPublicInstance<{}, {}, {}, {}, {}, {}, {}, {}, false, ComponentOptionsBase<any, any, any, any, any, any, any, any, any, {}, {}, string, {}, {}, {}, string, ComponentProvideOptions>, ... 4 more ..., any> | null, refs: Record<...>): void"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "ref_for",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "boolean | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "boolean | undefined",
+              "schema": [
+                "undefined",
+                "false",
+                "true"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "ref_key",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "string | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "string | undefined",
+              "schema": [
+                "undefined",
+                "string"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "onVue:beforeMount",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "VNodeMountHook | VNodeMountHook[] | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "VNodeMountHook | VNodeMountHook[] | undefined",
+              "schema": [
+                "undefined",
+                {
+                  "kind": "event",
+                  "type": "(vnode: VNode<RendererNode, RendererElement, { [key: string]: any; }>): void"
+                },
+                {
+                  "kind": "array",
+                  "type": "VNodeMountHook[]"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "onVue:mounted",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "VNodeMountHook | VNodeMountHook[] | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "VNodeMountHook | VNodeMountHook[] | undefined",
+              "schema": [
+                "undefined",
+                {
+                  "kind": "event",
+                  "type": "(vnode: VNode<RendererNode, RendererElement, { [key: string]: any; }>): void"
+                },
+                {
+                  "kind": "array",
+                  "type": "VNodeMountHook[]"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "onVue:beforeUpdate",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "VNodeUpdateHook | VNodeUpdateHook[] | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "VNodeUpdateHook | VNodeUpdateHook[] | undefined",
+              "schema": [
+                "undefined",
+                {
+                  "kind": "event",
+                  "type": "(vnode: VNode<RendererNode, RendererElement, { [key: string]: any; }>, oldVNode: VNode<RendererNode, RendererElement, { ...; }>): void"
+                },
+                {
+                  "kind": "array",
+                  "type": "VNodeUpdateHook[]"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "onVue:updated",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "VNodeUpdateHook | VNodeUpdateHook[] | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "VNodeUpdateHook | VNodeUpdateHook[] | undefined",
+              "schema": [
+                "undefined",
+                {
+                  "kind": "event",
+                  "type": "(vnode: VNode<RendererNode, RendererElement, { [key: string]: any; }>, oldVNode: VNode<RendererNode, RendererElement, { ...; }>): void"
+                },
+                {
+                  "kind": "array",
+                  "type": "VNodeUpdateHook[]"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "onVue:beforeUnmount",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "VNodeMountHook | VNodeMountHook[] | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "VNodeMountHook | VNodeMountHook[] | undefined",
+              "schema": [
+                "undefined",
+                {
+                  "kind": "event",
+                  "type": "(vnode: VNode<RendererNode, RendererElement, { [key: string]: any; }>): void"
+                },
+                {
+                  "kind": "array",
+                  "type": "VNodeMountHook[]"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "onVue:unmounted",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "VNodeMountHook | VNodeMountHook[] | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "VNodeMountHook | VNodeMountHook[] | undefined",
+              "schema": [
+                "undefined",
+                {
+                  "kind": "event",
+                  "type": "(vnode: VNode<RendererNode, RendererElement, { [key: string]: any; }>): void"
+                },
+                {
+                  "kind": "array",
+                  "type": "VNodeMountHook[]"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "headers",
+            "global": false,
+            "description": "",
+            "tags": [],
+            "required": true,
+            "type": "FSDataTableColumn[]",
+            "schema": {
+              "kind": "array",
+              "type": "FSDataTableColumn[]"
+            },
+            "declarations": []
+          }
+        ],
+        "events": [
+          {
+            "name": "update:modelValue",
+            "description": "",
+            "tags": [],
+            "type": "any[]",
+            "signature": "(event: \"update:modelValue\", ...args: any[]): void",
+            "schema": [
+              "any"
+            ],
+            "declarations": []
+          },
+          {
+            "name": "update:headers",
+            "description": "",
+            "tags": [],
+            "type": "any[]",
+            "signature": "(event: \"update:headers\", ...args: any[]): void",
+            "schema": [
+              "any"
+            ],
+            "declarations": []
+          },
+          {
+            "name": "update:search",
+            "description": "",
+            "tags": [],
+            "type": "any[]",
+            "signature": "(event: \"update:search\", ...args: any[]): void",
+            "schema": [
+              "any"
+            ],
+            "declarations": []
+          },
+          {
+            "name": "update:showFilters",
+            "description": "",
+            "tags": [],
+            "type": "any[]",
+            "signature": "(event: \"update:showFilters\", ...args: any[]): void",
+            "schema": [
+              "any"
+            ],
+            "declarations": []
+          },
+          {
+            "name": "update:filters",
+            "description": "",
+            "tags": [],
+            "type": "any[]",
+            "signature": "(event: \"update:filters\", ...args: any[]): void",
+            "schema": [
+              "any"
+            ],
+            "declarations": []
+          },
+          {
+            "name": "update:mode",
+            "description": "",
+            "tags": [],
+            "type": "any[]",
+            "signature": "(event: \"update:mode\", ...args: any[]): void",
+            "schema": [
+              "any"
+            ],
+            "declarations": []
+          },
+          {
+            "name": "update:sortBy",
+            "description": "",
+            "tags": [],
+            "type": "any[]",
+            "signature": "(event: \"update:sortBy\", ...args: any[]): void",
+            "schema": [
+              "any"
+            ],
+            "declarations": []
+          },
+          {
+            "name": "update:rowsPerPage",
+            "description": "",
+            "tags": [],
+            "type": "any[]",
+            "signature": "(event: \"update:rowsPerPage\", ...args: any[]): void",
+            "schema": [
+              "any"
+            ],
+            "declarations": []
+          },
+          {
+            "name": "update:page",
+            "description": "",
+            "tags": [],
+            "type": "any[]",
+            "signature": "(event: \"update:page\", ...args: any[]): void",
+            "schema": [
+              "any"
+            ],
+            "declarations": []
+          },
+          {
+            "name": "update:include",
+            "description": "",
+            "tags": [],
+            "type": "any[]",
+            "signature": "(event: \"update:include\", ...args: any[]): void",
+            "schema": [
+              "any"
+            ],
+            "declarations": []
+          },
+          {
+            "name": "update:items",
+            "description": "",
+            "tags": [],
+            "type": "any[]",
+            "signature": "(event: \"update:items\", ...args: any[]): void",
+            "schema": [
+              "any"
+            ],
+            "declarations": []
+          },
+          {
+            "name": "click:row",
+            "description": "",
+            "tags": [],
+            "type": "any[]",
+            "signature": "(event: \"click:row\", ...args: any[]): void",
+            "schema": [
+              "any"
+            ],
+            "declarations": []
+          }
+        ],
+        "slots": [
+          {
+            "name": "prepend-toolbar",
+            "description": "",
+            "type": "{}",
+            "schema": "{}",
+            "tags": []
+          },
+          {
+            "name": "toolbar",
+            "description": "",
+            "type": "{}",
+            "schema": "{}",
+            "tags": []
+          },
+          {
+            "name": "append-toolbar",
+            "description": "",
+            "type": "{}",
+            "schema": "{}",
+            "tags": []
+          },
+          {
+            "name": "header.data-table-group",
+            "description": "",
+            "type": "{}",
+            "schema": "{}",
+            "tags": []
+          },
+          {
+            "name": "item.data-table-group",
+            "description": "",
+            "type": "{}",
+            "schema": "{}",
+            "tags": []
+          },
+          {
+            "name": "group-header",
+            "description": "",
+            "type": "{ toggleSelectGroup: unknown; v-bind: unknown }",
+            "schema": "{ toggleSelectGroup: unknown; v-bind: unknown }",
+            "tags": []
+          },
+          {
+            "name": "group-header-title",
+            "description": "",
+            "type": "{}",
+            "schema": "{}",
+            "tags": []
+          },
+          {
+            "name": "item.iterator",
+            "description": "",
+            "type": "{ item: unknown; index: unknown }",
+            "schema": "{ item: unknown; index: unknown }",
+            "tags": []
+          },
+          {
+            "name": "item.top",
+            "description": "",
+            "type": "{}",
+            "schema": "{}",
+            "tags": []
+          },
+          {
+            "name": "item.bottom",
+            "description": "",
+            "type": "{}",
+            "schema": "{}",
+            "tags": []
+          },
+          {
+            "name": "item.tile",
+            "description": "",
+            "type": "{ index: unknown; item: unknown; toggleSelect: unknown }",
+            "schema": "{ index: unknown; item: unknown; toggleSelect: unknown }",
+            "tags": []
+          }
+        ],
+        "exposed": [
+          {
+            "name": "ColorEnum",
+            "type": "typeof ColorEnum",
+            "description": "",
+            "tags": [],
+            "schema": {
+              "kind": "object",
+              "type": "typeof ColorEnum"
+            },
+            "declarations": []
+          },
+          {
+            "name": "innerSlots",
+            "type": "{ [label: string]: Slot<any>; }",
+            "description": "",
+            "tags": [],
+            "schema": {
+              "kind": "object",
+              "type": "{ [label: string]: Slot<any>; }"
+            },
+            "declarations": []
+          },
+          {
+            "name": "rowsPerPageOptions",
+            "type": "{ id: number; label: string; }[]",
+            "description": "",
+            "tags": [],
+            "schema": {
+              "kind": "array",
+              "type": "{ id: number; label: string; }[]"
+            },
+            "declarations": []
+          },
+          {
+            "name": "innerRowsPerPage",
+            "type": "number",
+            "description": "",
+            "tags": [],
+            "schema": "number",
+            "declarations": []
+          },
+          {
+            "name": "innerSearch",
+            "type": "string | null",
+            "description": "",
+            "tags": [],
+            "schema": {
+              "kind": "enum",
+              "type": "string | null",
+              "schema": [
+                "null",
+                "string"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "innerMode",
+            "type": "\"table\" | \"iterator\"",
+            "description": "",
+            "tags": [],
+            "schema": {
+              "kind": "enum",
+              "type": "\"table\" | \"iterator\"",
+              "schema": [
+                "\"table\"",
+                "\"iterator\""
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "modeOptions",
+            "type": "FSToggle[]",
+            "description": "",
+            "tags": [],
+            "schema": {
+              "kind": "array",
+              "type": "FSToggle[]"
+            },
+            "declarations": []
+          },
+          {
+            "name": "innerPage",
+            "type": "number",
+            "description": "",
+            "tags": [],
+            "schema": "number",
+            "declarations": []
+          },
+          {
+            "name": "pageOptions",
+            "type": "{ id: number; label: string; }[]",
+            "description": "",
+            "tags": [],
+            "schema": {
+              "kind": "array",
+              "type": "{ id: number; label: string; }[]"
+            },
+            "declarations": []
+          },
+          {
+            "name": "innerShowFilters",
+            "type": "boolean",
+            "description": "",
+            "tags": [],
+            "schema": {
+              "kind": "enum",
+              "type": "boolean",
+              "schema": [
+                "false",
+                "true"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "showFiltersRow",
+            "type": "boolean",
+            "description": "",
+            "tags": [],
+            "schema": {
+              "kind": "enum",
+              "type": "boolean",
+              "schema": [
+                "false",
+                "true"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "showFiltersDivider",
+            "type": "boolean",
+            "description": "",
+            "tags": [],
+            "schema": {
+              "kind": "enum",
+              "type": "boolean",
+              "schema": [
+                "false",
+                "true"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "hasVisibleFilters",
+            "type": "boolean",
+            "description": "",
+            "tags": [],
+            "schema": {
+              "kind": "enum",
+              "type": "boolean",
+              "schema": [
+                "false",
+                "true"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "extraHeaders",
+            "type": "any[]",
+            "description": "",
+            "tags": [],
+            "schema": {
+              "kind": "array",
+              "type": "any[]"
+            },
+            "declarations": []
+          },
+          {
+            "name": "innerHeaders",
+            "type": "FSDataTableColumn[]",
+            "description": "",
+            "tags": [],
+            "schema": {
+              "kind": "array",
+              "type": "FSDataTableColumn[]"
+            },
+            "declarations": []
+          },
+          {
+            "name": "hiddenHeaders",
+            "type": "FSDataTableColumn[]",
+            "description": "",
+            "tags": [],
+            "schema": {
+              "kind": "array",
+              "type": "FSDataTableColumn[]"
+            },
+            "declarations": []
+          },
+          {
+            "name": "filterableHeaders",
+            "type": "(FSDataTableColumn & { value: string; })[]",
+            "description": "",
+            "tags": [],
+            "schema": {
+              "kind": "array",
+              "type": "(FSDataTableColumn & { value: string; })[]"
+            },
+            "declarations": []
+          },
+          {
+            "name": "resetable",
+            "type": "boolean",
+            "description": "",
+            "tags": [],
+            "schema": {
+              "kind": "enum",
+              "type": "boolean",
+              "schema": [
+                "false",
+                "true"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "innerSortBy",
+            "type": "{ key: string | null; order: \"asc\" | \"desc\" | null; } | null",
+            "description": "",
+            "tags": [],
+            "schema": {
+              "kind": "enum",
+              "type": "{ key: string | null; order: \"asc\" | \"desc\" | null; } | null",
+              "schema": [
+                "null",
+                "{ key: string | null; order: \"asc\" | \"desc\" | null; }"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "vuetifyGroupBy",
+            "type": "{ key: string; order?: \"asc\" | \"desc\" | undefined; }[]",
+            "description": "",
+            "tags": [],
+            "schema": {
+              "kind": "array",
+              "type": "{ key: string; order?: \"asc\" | \"desc\" | undefined; }[]"
+            },
+            "declarations": []
+          },
+          {
+            "name": "vuetifySortBy",
+            "type": "{ key: string; order?: \"asc\" | \"desc\" | undefined; }[]",
+            "description": "",
+            "tags": [],
+            "schema": {
+              "kind": "array",
+              "type": "{ key: string; order?: \"asc\" | \"desc\" | undefined; }[]"
+            },
+            "declarations": []
+          },
+          {
+            "name": "innerItems",
+            "type": "any[]",
+            "description": "",
+            "tags": [],
+            "schema": {
+              "kind": "array",
+              "type": "any[]"
+            },
+            "declarations": []
+          },
+          {
+            "name": "headersSlots",
+            "type": "FSDataTableColumn[]",
+            "description": "",
+            "tags": [],
+            "schema": {
+              "kind": "array",
+              "type": "FSDataTableColumn[]"
+            },
+            "declarations": []
+          },
+          {
+            "name": "itemsSlots",
+            "type": "FSDataTableColumn[]",
+            "description": "",
+            "tags": [],
+            "schema": {
+              "kind": "array",
+              "type": "FSDataTableColumn[]"
+            },
+            "declarations": []
+          },
+          {
+            "name": "classes",
+            "type": "string[]",
+            "description": "",
+            "tags": [],
+            "schema": {
+              "kind": "array",
+              "type": "string[]"
+            },
+            "declarations": []
+          },
+          {
+            "name": "size",
+            "type": "number",
+            "description": "",
+            "tags": [],
+            "schema": "number",
+            "declarations": []
+          },
+          {
+            "name": "isMobileSized",
+            "type": "boolean",
+            "description": "",
+            "tags": [],
+            "schema": {
+              "kind": "enum",
+              "type": "boolean",
+              "schema": [
+                "false",
+                "true"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "isExtraSmall",
+            "type": "boolean",
+            "description": "",
+            "tags": [],
+            "schema": {
+              "kind": "enum",
+              "type": "boolean",
+              "schema": [
+                "false",
+                "true"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "draggableDisabled",
+            "type": "boolean",
+            "description": "",
+            "tags": [],
+            "schema": {
+              "kind": "enum",
+              "type": "boolean",
+              "schema": [
+                "false",
+                "true"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "elementId",
+            "type": "string",
+            "description": "",
+            "tags": [],
+            "schema": "string",
+            "declarations": []
+          },
+          {
+            "name": "onClickLibrary",
+            "type": "{ clickable: boolean; row: ((event: PointerEvent, row: any) => void) | null; mobile: (event: MouseEvent, item: any) => void; }",
+            "description": "",
+            "tags": [],
+            "schema": {
+              "kind": "object",
+              "type": "{ clickable: boolean; row: ((event: PointerEvent, row: any) => void) | null; mobile: (event: MouseEvent, item: any) => void; }"
+            },
+            "declarations": []
+          },
+          {
+            "name": "toggleSelectAll",
+            "type": "(allSelected: boolean) => void",
+            "description": "",
+            "tags": [],
+            "schema": {
+              "kind": "event",
+              "type": "(allSelected: boolean): void"
+            },
+            "declarations": []
+          },
+          {
+            "name": "toggleSelectGroup",
+            "type": "(group: any) => void",
+            "description": "",
+            "tags": [],
+            "schema": {
+              "kind": "event",
+              "type": "(group: any): void"
+            },
+            "declarations": []
+          },
+          {
+            "name": "toggleSelect",
+            "type": "(item: any) => void",
+            "description": "",
+            "tags": [],
+            "schema": {
+              "kind": "event",
+              "type": "(item: any): void"
+            },
+            "declarations": []
+          },
+          {
+            "name": "toggleSort",
+            "type": "(header: FSDataTableColumn) => void",
+            "description": "",
+            "tags": [],
+            "schema": {
+              "kind": "event",
+              "type": "(header: FSDataTableColumn): void"
+            },
+            "declarations": []
+          },
+          {
+            "name": "updateHeader",
+            "type": "(header: FSDataTableColumn, property: \"hidden\" | \"index\", value: number | boolean) => void",
+            "description": "",
+            "tags": [],
+            "schema": {
+              "kind": "event",
+              "type": "(header: FSDataTableColumn, property: \"hidden\" | \"index\", value: number | boolean): void"
+            },
+            "declarations": []
+          },
+          {
+            "name": "toggleFilter",
+            "type": "(header: string, value: FSDataTableFilter[]) => void",
+            "description": "",
+            "tags": [],
+            "schema": {
+              "kind": "event",
+              "type": "(header: string, value: FSDataTableFilter[]): void"
+            },
+            "declarations": []
+          },
+          {
+            "name": "resetFilter",
+            "type": "() => void",
+            "description": "",
+            "tags": [],
+            "schema": {
+              "kind": "event",
+              "type": "(): void"
+            },
+            "declarations": []
+          },
+          {
+            "name": "filterSlot",
+            "type": "(header: FSDataTableColumn) => string",
+            "description": "",
+            "tags": [],
+            "schema": {
+              "kind": "event",
+              "type": "(header: FSDataTableColumn): string"
+            },
+            "declarations": []
+          },
+          {
+            "name": "sortColor",
+            "type": "(header: FSDataTableColumn, slotProps: any) => ColorEnum",
+            "description": "",
+            "tags": [],
+            "schema": {
+              "kind": "event",
+              "type": "(header: FSDataTableColumn, slotProps: any): ColorEnum"
+            },
+            "declarations": []
+          },
+          {
+            "name": "sortIcon",
+            "type": "(header: FSDataTableColumn, slotProps: any) => \"mdi-sort-reverse-variant\" | \"mdi-sort-variant\" | \"mdi-sort-variant-off\"",
+            "description": "",
+            "tags": [],
+            "schema": {
+              "kind": "event",
+              "type": "(header: FSDataTableColumn, slotProps: any): \"mdi-sort-reverse-variant\" | \"mdi-sort-variant\" | \"mdi-sort-variant-off\""
+            },
+            "declarations": []
+          },
+          {
+            "name": "rowProps",
+            "type": "(row: any) => Record<string, any>",
+            "description": "",
+            "tags": [],
+            "schema": {
+              "kind": "event",
+              "type": "(row: any): Record<string, any>"
+            },
+            "declarations": []
+          },
+          {
+            "name": "onDrop",
+            "type": "(event: DragEvent, row: any, elementSelector: string) => void",
+            "description": "",
+            "tags": [],
+            "schema": {
+              "kind": "event",
+              "type": "(event: DragEvent, row: any, elementSelector: string): void"
+            },
+            "declarations": []
+          },
+          {
+            "name": "onDragOver",
+            "type": "(event: DragEvent, elementSelector: string, elementContainerSelector: string) => void",
+            "description": "",
+            "tags": [],
+            "schema": {
+              "kind": "event",
+              "type": "(event: DragEvent, elementSelector: string, elementContainerSelector: string): void"
+            },
+            "declarations": []
+          },
+          {
+            "name": "onDragLeave",
+            "type": "(event: DragEvent) => void",
+            "description": "",
+            "tags": [],
+            "schema": {
+              "kind": "event",
+              "type": "(event: DragEvent): void"
+            },
+            "declarations": []
+          },
+          {
+            "name": "onDragEnd",
+            "type": "(event: DragEvent, draggedElement: HTMLElement, elementContainerSelector: string) => void",
+            "description": "",
+            "tags": [],
+            "schema": {
+              "kind": "event",
+              "type": "(event: DragEvent, draggedElement: HTMLElement, elementContainerSelector: string): void"
+            },
+            "declarations": []
+          }
+        ],
+        "sourceFiles": "../../src/shared/foundation-shared-components/components/lists/FSDataTableUI.vue"
+      },
+      "argTypes": {
+        "filters": {
+          "name": "filters",
+          "description": "",
+          "type": {
+            "name": "object",
+            "value": {},
+            "required": false
+          },
+          "table": {
+            "type": {
+              "summary": "{ [key: string]: FSDataTableFilter[]; }"
+            },
+            "defaultValue": {
+              "summary": "{}"
+            },
+            "category": "props"
+          }
+        },
+        "color": {
+          "name": "color",
+          "description": "",
+          "type": {
+            "name": "enum",
+            "value": [
+              "background",
+              "light",
+              "dark",
+              "primary",
+              "error",
+              "warning",
+              "alert",
+              "success"
+            ],
+            "required": false
+          },
+          "options": [
+            "background",
+            "light",
+            "dark",
+            "primary",
+            "error",
+            "warning",
+            "alert",
+            "success"
+          ],
+          "control": {
+            "labels": {
+              "background": "ColorEnum.Background",
+              "light": "ColorEnum.Light",
+              "dark": "ColorEnum.Dark",
+              "primary": "ColorEnum.Primary",
+              "error": "ColorEnum.Error",
+              "warning": "ColorEnum.Warning",
+              "alert": "ColorEnum.Alert",
+              "success": "ColorEnum.Success"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "ColorEnum",
+              "detail": "ColorEnum {\n  Background = 'background'\n  Light = 'light'\n  Dark = 'dark'\n  Primary = 'primary'\n  Error = 'error'\n  Warning = 'warning'\n  Alert = 'alert'\n  Success = 'success'\n}"
+            },
+            "defaultValue": {
+              "summary": "ColorEnum.Primary"
+            },
+            "category": "props"
+          }
+        },
+        "modelValue": {
+          "name": "modelValue",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "string[] | undefined",
+            "required": false
+          },
+          "table": {
+            "type": {
+              "summary": "string[]"
+            },
+            "defaultValue": {
+              "summary": "[]"
+            },
+            "category": "props"
+          }
+        },
+        "itemValue": {
+          "name": "itemValue",
+          "description": "",
+          "type": {
+            "name": "string",
+            "required": false
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"id\""
+            },
+            "category": "props"
+          }
+        },
+        "loading": {
+          "name": "loading",
+          "description": "",
+          "type": {
+            "name": "boolean",
+            "required": false
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "props"
+          }
+        },
+        "showSearch": {
+          "name": "showSearch",
+          "description": "",
+          "type": {
+            "name": "boolean",
+            "required": false
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "true"
+            },
+            "category": "props"
+          }
+        },
+        "selectable": {
+          "name": "selectable",
+          "description": "",
+          "type": {
+            "name": "boolean",
+            "required": false
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "true"
+            },
+            "category": "props"
+          }
+        },
+        "singleSelect": {
+          "name": "singleSelect",
+          "description": "",
+          "type": {
+            "name": "boolean",
+            "required": false
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "props"
+          }
+        },
+        "itemTo": {
+          "name": "itemTo",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "((item: any) => RouteLocationRaw) | undefined",
+            "required": false
+          },
+          "table": {
+            "type": {
+              "summary": "((item: any) => RouteLocationRaw)"
+            },
+            "defaultValue": {
+              "summary": "null"
+            },
+            "category": "props"
+          }
+        },
+        "showFilters": {
+          "name": "showFilters",
+          "description": "",
+          "type": {
+            "name": "boolean",
+            "required": false
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "props"
+          }
+        },
+        "sneakyHeaders": {
+          "name": "sneakyHeaders",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "string[] | undefined",
+            "required": false
+          },
+          "table": {
+            "type": {
+              "summary": "string[]"
+            },
+            "defaultValue": {
+              "summary": "[]"
+            },
+            "category": "props"
+          }
+        },
+        "rowsPerPage": {
+          "name": "rowsPerPage",
+          "description": "",
+          "type": {
+            "name": "number",
+            "required": false
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "10"
+            },
+            "category": "props"
+          }
+        },
+        "page": {
+          "name": "page",
+          "description": "",
+          "type": {
+            "name": "number",
+            "required": false
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "1"
+            },
+            "category": "props"
+          }
+        },
+        "groupBy": {
+          "name": "groupBy",
+          "description": "",
+          "type": {
+            "name": "union",
+            "value": [
+              {
+                "name": "other",
+                "value": "null",
+                "required": false
+              },
+              {
+                "name": "object",
+                "value": {},
+                "required": false
+              }
+            ],
+            "required": false
+          },
+          "table": {
+            "type": {
+              "summary": "FSDataTableOrder | null"
+            },
+            "defaultValue": {
+              "summary": "null"
+            },
+            "category": "props"
+          }
+        },
+        "sortBy": {
+          "name": "sortBy",
+          "description": "",
+          "type": {
+            "name": "union",
+            "value": [
+              {
+                "name": "other",
+                "value": "null",
+                "required": false
+              },
+              {
+                "name": "object",
+                "value": {},
+                "required": false
+              }
+            ],
+            "required": false
+          },
+          "table": {
+            "type": {
+              "summary": "FSDataTableOrder | null"
+            },
+            "defaultValue": {
+              "summary": "null"
+            },
+            "category": "props"
+          }
+        },
+        "noSearch": {
+          "name": "noSearch",
+          "description": "",
+          "type": {
+            "name": "boolean",
+            "required": false
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "props"
+          }
+        },
+        "selectedOnly": {
+          "name": "selectedOnly",
+          "description": "",
+          "type": {
+            "name": "boolean",
+            "required": false
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "props"
+          }
+        },
+        "mode": {
+          "name": "mode",
+          "description": "",
+          "type": {
+            "name": "enum",
+            "value": [
+              "table",
+              "iterator"
+            ],
+            "required": false
+          },
+          "table": {
+            "type": {
+              "summary": "\"table\" | \"iterator\""
+            },
+            "defaultValue": {
+              "summary": "\"table\""
+            },
+            "category": "props"
+          }
+        },
+        "disableTable": {
+          "name": "disableTable",
+          "description": "",
+          "type": {
+            "name": "boolean",
+            "required": false
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "props"
+          }
+        },
+        "disableIterator": {
+          "name": "disableIterator",
+          "description": "",
+          "type": {
+            "name": "boolean",
+            "required": false
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "props"
+          }
+        },
+        "sizeIterator": {
+          "name": "sizeIterator",
+          "description": "",
+          "type": {
+            "name": "number",
+            "required": false
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "20"
+            },
+            "category": "props"
+          }
+        },
+        "sortDraggable": {
+          "name": "sortDraggable",
+          "description": "",
+          "type": {
+            "name": "boolean",
+            "required": false
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "props"
+          }
+        },
+        "includeDraggable": {
+          "name": "includeDraggable",
+          "description": "",
+          "type": {
+            "name": "boolean",
+            "required": false
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "props"
+          }
+        },
+        "rowColor": {
+          "name": "rowColor",
+          "description": "",
+          "type": {
+            "name": "object",
+            "value": {},
+            "required": false
+          },
+          "table": {
+            "type": {
+              "summary": "Function"
+            },
+            "defaultValue": {
+              "summary": "null"
+            },
+            "category": "props"
+          }
+        },
+        "rowGap": {
+          "name": "rowGap",
+          "description": "",
+          "type": {
+            "name": "union",
+            "value": [
+              {
+                "name": "other",
+                "value": "null",
+                "required": false
+              },
+              {
+                "name": "string",
+                "required": false
+              },
+              {
+                "name": "number",
+                "required": false
+              },
+              {
+                "name": "other",
+                "value": "string[]",
+                "required": false
+              },
+              {
+                "name": "other",
+                "value": "number[]",
+                "required": false
+              }
+            ],
+            "required": false
+          },
+          "table": {
+            "type": {
+              "summary": "string | number | string[] | number[] | null"
+            },
+            "defaultValue": {
+              "summary": "\"0\""
+            },
+            "category": "props"
+          }
+        },
+        "rowBorderRadius": {
+          "name": "rowBorderRadius",
+          "description": "",
+          "type": {
+            "name": "union",
+            "value": [
+              {
+                "name": "string",
+                "required": false
+              },
+              {
+                "name": "number",
+                "required": false
+              }
+            ],
+            "required": false
+          },
+          "table": {
+            "type": {
+              "summary": "string | number"
+            },
+            "defaultValue": {
+              "summary": "\"4px\""
+            },
+            "category": "props"
+          }
+        },
+        "tileGap": {
+          "name": "tileGap",
+          "description": "",
+          "type": {
+            "name": "union",
+            "value": [
+              {
+                "name": "other",
+                "value": "null",
+                "required": false
+              },
+              {
+                "name": "string",
+                "required": false
+              },
+              {
+                "name": "number",
+                "required": false
+              },
+              {
+                "name": "other",
+                "value": "string[]",
+                "required": false
+              },
+              {
+                "name": "other",
+                "value": "number[]",
+                "required": false
+              }
+            ],
+            "required": false
+          },
+          "table": {
+            "type": {
+              "summary": "string | number | string[] | number[] | null"
+            },
+            "defaultValue": {
+              "summary": "\"12px\""
+            },
+            "category": "props"
+          }
+        },
+        "items": {
+          "name": "items",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "any[]",
+            "required": true
+          },
+          "table": {
+            "type": {
+              "summary": "any[]"
+            },
+            "category": "props"
+          }
+        },
+        "headers": {
+          "name": "headers",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "FSDataTableColumn[]",
+            "required": true
+          },
+          "table": {
+            "type": {
+              "summary": "FSDataTableColumn[]"
+            },
+            "category": "props"
+          }
+        },
+        "update:modelValue": {
+          "name": "update:modelValue",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "any[]"
+          },
+          "table": {
+            "type": {
+              "summary": "any[]"
+            },
+            "category": "events"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "update:headers": {
+          "name": "update:headers",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "any[]"
+          },
+          "table": {
+            "type": {
+              "summary": "any[]"
+            },
+            "category": "events"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "update:search": {
+          "name": "update:search",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "any[]"
+          },
+          "table": {
+            "type": {
+              "summary": "any[]"
+            },
+            "category": "events"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "update:showFilters": {
+          "name": "update:showFilters",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "any[]"
+          },
+          "table": {
+            "type": {
+              "summary": "any[]"
+            },
+            "category": "events"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "update:filters": {
+          "name": "update:filters",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "any[]"
+          },
+          "table": {
+            "type": {
+              "summary": "any[]"
+            },
+            "category": "events"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "update:mode": {
+          "name": "update:mode",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "any[]"
+          },
+          "table": {
+            "type": {
+              "summary": "any[]"
+            },
+            "category": "events"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "update:sortBy": {
+          "name": "update:sortBy",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "any[]"
+          },
+          "table": {
+            "type": {
+              "summary": "any[]"
+            },
+            "category": "events"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "update:rowsPerPage": {
+          "name": "update:rowsPerPage",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "any[]"
+          },
+          "table": {
+            "type": {
+              "summary": "any[]"
+            },
+            "category": "events"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "update:page": {
+          "name": "update:page",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "any[]"
+          },
+          "table": {
+            "type": {
+              "summary": "any[]"
+            },
+            "category": "events"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "update:include": {
+          "name": "update:include",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "any[]"
+          },
+          "table": {
+            "type": {
+              "summary": "any[]"
+            },
+            "category": "events"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "update:items": {
+          "name": "update:items",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "any[]"
+          },
+          "table": {
+            "type": {
+              "summary": "any[]"
+            },
+            "category": "events"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "click:row": {
+          "name": "click:row",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "any[]"
+          },
+          "table": {
+            "type": {
+              "summary": "any[]"
+            },
+            "category": "events"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "prepend-toolbar": {
+          "name": "prepend-toolbar",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "{}"
+          },
+          "table": {
+            "type": {
+              "summary": "{}"
+            },
+            "category": "slots"
+          }
+        },
+        "toolbar": {
+          "name": "toolbar",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "{}"
+          },
+          "table": {
+            "type": {
+              "summary": "{}"
+            },
+            "category": "slots"
+          }
+        },
+        "append-toolbar": {
+          "name": "append-toolbar",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "{}"
+          },
+          "table": {
+            "type": {
+              "summary": "{}"
+            },
+            "category": "slots"
+          }
+        },
+        "header.data-table-group": {
+          "name": "header.data-table-group",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "{}"
+          },
+          "table": {
+            "type": {
+              "summary": "{}"
+            },
+            "category": "slots"
+          }
+        },
+        "item.data-table-group": {
+          "name": "item.data-table-group",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "{}"
+          },
+          "table": {
+            "type": {
+              "summary": "{}"
+            },
+            "category": "slots"
+          }
+        },
+        "group-header": {
+          "name": "group-header",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "{ toggleSelectGroup: unknown; v-bind: unknown }"
+          },
+          "table": {
+            "type": {
+              "summary": "{ toggleSelectGroup: unknown; v-bind: unknown }"
+            },
+            "category": "slots"
+          }
+        },
+        "group-header-title": {
+          "name": "group-header-title",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "{}"
+          },
+          "table": {
+            "type": {
+              "summary": "{}"
+            },
+            "category": "slots"
+          }
+        },
+        "item.iterator": {
+          "name": "item.iterator",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "{ item: unknown; index: unknown }"
+          },
+          "table": {
+            "type": {
+              "summary": "{ item: unknown; index: unknown }"
+            },
+            "category": "slots"
+          }
+        },
+        "item.top": {
+          "name": "item.top",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "{}"
+          },
+          "table": {
+            "type": {
+              "summary": "{}"
+            },
+            "category": "slots"
+          }
+        },
+        "item.bottom": {
+          "name": "item.bottom",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "{}"
+          },
+          "table": {
+            "type": {
+              "summary": "{}"
+            },
+            "category": "slots"
+          }
+        },
+        "item.tile": {
+          "name": "item.tile",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "{ index: unknown; item: unknown; toggleSelect: unknown }"
+          },
+          "table": {
+            "type": {
+              "summary": "{ index: unknown; item: unknown; toggleSelect: unknown }"
+            },
+            "category": "slots"
+          }
+        },
+        "ColorEnum": {
+          "name": "ColorEnum",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "typeof ColorEnum"
+          },
+          "table": {
+            "type": {
+              "summary": "typeof ColorEnum"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "innerSlots": {
+          "name": "innerSlots",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "{ [label: string]: Slot<any>; }"
+          },
+          "table": {
+            "type": {
+              "summary": "{ [label: string]: Slot<any>; }"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "rowsPerPageOptions": {
+          "name": "rowsPerPageOptions",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "{ id: number; label: string; }[]"
+          },
+          "table": {
+            "type": {
+              "summary": "{ id: number; label: string; }[]"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "innerRowsPerPage": {
+          "name": "innerRowsPerPage",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "innerSearch": {
+          "name": "innerSearch",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "string | null"
+          },
+          "table": {
+            "type": {
+              "summary": "string | null"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "innerMode": {
+          "name": "innerMode",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "\"table\" | \"iterator\""
+          },
+          "table": {
+            "type": {
+              "summary": "\"table\" | \"iterator\""
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "modeOptions": {
+          "name": "modeOptions",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "FSToggle[]"
+          },
+          "table": {
+            "type": {
+              "summary": "FSToggle[]"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "innerPage": {
+          "name": "innerPage",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "pageOptions": {
+          "name": "pageOptions",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "{ id: number; label: string; }[]"
+          },
+          "table": {
+            "type": {
+              "summary": "{ id: number; label: string; }[]"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "innerShowFilters": {
+          "name": "innerShowFilters",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "showFiltersRow": {
+          "name": "showFiltersRow",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "showFiltersDivider": {
+          "name": "showFiltersDivider",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "hasVisibleFilters": {
+          "name": "hasVisibleFilters",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "extraHeaders": {
+          "name": "extraHeaders",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "any[]"
+          },
+          "table": {
+            "type": {
+              "summary": "any[]"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "innerHeaders": {
+          "name": "innerHeaders",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "FSDataTableColumn[]"
+          },
+          "table": {
+            "type": {
+              "summary": "FSDataTableColumn[]"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "hiddenHeaders": {
+          "name": "hiddenHeaders",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "FSDataTableColumn[]"
+          },
+          "table": {
+            "type": {
+              "summary": "FSDataTableColumn[]"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "filterableHeaders": {
+          "name": "filterableHeaders",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "(FSDataTableColumn & { value: string; })[]"
+          },
+          "table": {
+            "type": {
+              "summary": "(FSDataTableColumn & { value: string; })[]"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "resetable": {
+          "name": "resetable",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "innerSortBy": {
+          "name": "innerSortBy",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "{ key: string | null; order: \"asc\" | \"desc\" | null; } | null"
+          },
+          "table": {
+            "type": {
+              "summary": "{ key: string | null; order: \"asc\" | \"desc\" | null; } | null"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "vuetifyGroupBy": {
+          "name": "vuetifyGroupBy",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "{ key: string; order?: \"asc\" | \"desc\" | undefined; }[]"
+          },
+          "table": {
+            "type": {
+              "summary": "{ key: string; order?: \"asc\" | \"desc\"; }[]"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "vuetifySortBy": {
+          "name": "vuetifySortBy",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "{ key: string; order?: \"asc\" | \"desc\" | undefined; }[]"
+          },
+          "table": {
+            "type": {
+              "summary": "{ key: string; order?: \"asc\" | \"desc\"; }[]"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "innerItems": {
+          "name": "innerItems",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "any[]"
+          },
+          "table": {
+            "type": {
+              "summary": "any[]"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "headersSlots": {
+          "name": "headersSlots",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "FSDataTableColumn[]"
+          },
+          "table": {
+            "type": {
+              "summary": "FSDataTableColumn[]"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "itemsSlots": {
+          "name": "itemsSlots",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "FSDataTableColumn[]"
+          },
+          "table": {
+            "type": {
+              "summary": "FSDataTableColumn[]"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "classes": {
+          "name": "classes",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "string[]"
+          },
+          "table": {
+            "type": {
+              "summary": "string[]"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "size": {
+          "name": "size",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "isMobileSized": {
+          "name": "isMobileSized",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "isExtraSmall": {
+          "name": "isExtraSmall",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "draggableDisabled": {
+          "name": "draggableDisabled",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "elementId": {
+          "name": "elementId",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "onClickLibrary": {
+          "name": "onClickLibrary",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "{ clickable: boolean; row: ((event: PointerEvent, row: any) => void) | null; mobile: (event: MouseEvent, item: any) => void; }"
+          },
+          "table": {
+            "type": {
+              "summary": "{ clickable: boolean; row: ((event: PointerEvent, row: any) => void) | null; mobile: (event: MouseEvent, item: any) => void; }"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "toggleSelectAll": {
+          "name": "toggleSelectAll",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "(allSelected: boolean) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(allSelected: boolean) => void"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "toggleSelectGroup": {
+          "name": "toggleSelectGroup",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "(group: any) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(group: any) => void"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "toggleSelect": {
+          "name": "toggleSelect",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "(item: any) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(item: any) => void"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "toggleSort": {
+          "name": "toggleSort",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "(header: FSDataTableColumn) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(header: FSDataTableColumn) => void"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "updateHeader": {
+          "name": "updateHeader",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "(header: FSDataTableColumn, property: \"hidden\" | \"index\", value: number | boolean) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(header: FSDataTableColumn, property: \"hidden\" | \"index\", value: number | boolean) => void"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "toggleFilter": {
+          "name": "toggleFilter",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "(header: string, value: FSDataTableFilter[]) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(header: string, value: FSDataTableFilter[]) => void"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "resetFilter": {
+          "name": "resetFilter",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "() => void"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "filterSlot": {
+          "name": "filterSlot",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "(header: FSDataTableColumn) => string"
+          },
+          "table": {
+            "type": {
+              "summary": "(header: FSDataTableColumn) => string"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "sortColor": {
+          "name": "sortColor",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "(header: FSDataTableColumn, slotProps: any) => ColorEnum"
+          },
+          "table": {
+            "type": {
+              "summary": "(header: FSDataTableColumn, slotProps: any) => ColorEnum"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "sortIcon": {
+          "name": "sortIcon",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "(header: FSDataTableColumn, slotProps: any) => \"mdi-sort-reverse-variant\" | \"mdi-sort-variant\" | \"mdi-sort-variant-off\""
+          },
+          "table": {
+            "type": {
+              "summary": "(header: FSDataTableColumn, slotProps: any) => \"mdi-sort-reverse-variant\" | \"mdi-sort-variant\" | \"mdi-sort-variant-off\""
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "rowProps": {
+          "name": "rowProps",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "(row: any) => Record<string, any>"
+          },
+          "table": {
+            "type": {
+              "summary": "(row: any) => Record<string, any>"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "onDrop": {
+          "name": "onDrop",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "(event: DragEvent, row: any, elementSelector: string) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(event: DragEvent, row: any, elementSelector: string) => void"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "onDragOver": {
+          "name": "onDragOver",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "(event: DragEvent, elementSelector: string, elementContainerSelector: string) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(event: DragEvent, elementSelector: string, elementContainerSelector: string) => void"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "onDragLeave": {
+          "name": "onDragLeave",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "(event: DragEvent) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(event: DragEvent) => void"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "onDragEnd": {
+          "name": "onDragEnd",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "(event: DragEvent, draggedElement: HTMLElement, elementContainerSelector: string) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(event: DragEvent, draggedElement: HTMLElement, elementContainerSelector: string) => void"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        }
+      },
+      "apiDescription": "## Models\n\nTwo-way bindings. Bind each one with the `v-model` syntax shown next to it — do not pass the prop and listen to its `update:` event separately.\n\n```\nexport type FSDataTableUIModels = {\n  /** @default {} */\n  filters?: { [key: string]: FSDataTableFilter[]; }; // v-model:filters=\"...\"\n  /** @default [] */\n  modelValue?: string[]; // v-model=\"...\"\n  /** @default false */\n  showFilters?: boolean; // v-model:showFilters=\"...\"\n  /** @default 10 */\n  rowsPerPage?: number; // v-model:rowsPerPage=\"...\"\n  /** @default 1 */\n  page?: number; // v-model:page=\"...\"\n  /** @default null */\n  sortBy?: FSDataTableOrder | null; // v-model:sortBy=\"...\"\n  /** @default \"table\" */\n  mode?: \"table\" | \"iterator\"; // v-model:mode=\"...\"\n  items: any[]; // v-model:items=\"...\"\n  headers: FSDataTableColumn[]; // v-model:headers=\"...\"\n}\n```\n\n## Props\n\n```\nexport type FSDataTableUIProps = {\n  /** @default ColorEnum.Primary */\n  color?: ColorEnum;\n  /** @default \"id\" */\n  itemValue?: string;\n  /** @default false */\n  loading?: boolean;\n  /** @default true */\n  showSearch?: boolean;\n  /** @default true */\n  selectable?: boolean;\n  /** @default false */\n  singleSelect?: boolean;\n  /** @default null */\n  itemTo?: ((item: any) => RouteLocationRaw);\n  /** @default [] */\n  sneakyHeaders?: string[];\n  /** @default null */\n  groupBy?: FSDataTableOrder | null;\n  /** @default false */\n  noSearch?: boolean;\n  /** @default false */\n  selectedOnly?: boolean;\n  /** @default false */\n  disableTable?: boolean;\n  /** @default false */\n  disableIterator?: boolean;\n  /** @default 20 */\n  sizeIterator?: number;\n  /** @default false */\n  sortDraggable?: boolean;\n  /** @default false */\n  includeDraggable?: boolean;\n  /** @default null */\n  rowColor?: Function;\n  /** @default \"0\" */\n  rowGap?: string | number | string[] | number[] | null;\n  /** @default \"4px\" */\n  rowBorderRadius?: string | number;\n  /** @default \"12px\" */\n  tileGap?: string | number | string[] | number[] | null;\n}\n```\n\n## Events\n\n```\nexport type FSDataTableUIEvents = {\n  \"update:modelValue\": any[];\n  \"update:headers\": any[];\n  \"update:search\": any[];\n  \"update:showFilters\": any[];\n  \"update:filters\": any[];\n  \"update:mode\": any[];\n  \"update:sortBy\": any[];\n  \"update:rowsPerPage\": any[];\n  \"update:page\": any[];\n  \"update:include\": any[];\n  \"update:items\": any[];\n  \"click:row\": any[];\n}\n```\n\n## Slots\n\nEach slot is typed with the props it passes to its content.\n\n```\nexport type FSDataTableUISlots = {\n  \"prepend-toolbar\": {};\n  toolbar: {};\n  \"append-toolbar\": {};\n  \"header.data-table-group\": {};\n  \"item.data-table-group\": {};\n  \"group-header\": { toggleSelectGroup: unknown; v-bind: unknown };\n  \"group-header-title\": {};\n  \"item.iterator\": { item: unknown; index: unknown };\n  \"item.top\": {};\n  \"item.bottom\": {};\n  \"item.tile\": { index: unknown; item: unknown; toggleSelect: unknown };\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSDataTableUIExposed = {\n  ColorEnum: typeof ColorEnum;\n  innerSlots: { [label: string]: Slot<any>; };\n  rowsPerPageOptions: { id: number; label: string; }[];\n  innerRowsPerPage: number;\n  innerSearch: string | null;\n  innerMode: \"table\" | \"iterator\";\n  modeOptions: FSToggle[];\n  innerPage: number;\n  pageOptions: { id: number; label: string; }[];\n  innerShowFilters: boolean;\n  showFiltersRow: boolean;\n  showFiltersDivider: boolean;\n  hasVisibleFilters: boolean;\n  extraHeaders: any[];\n  innerHeaders: FSDataTableColumn[];\n  hiddenHeaders: FSDataTableColumn[];\n  filterableHeaders: (FSDataTableColumn & { value: string; })[];\n  resetable: boolean;\n  innerSortBy: { key: string | null; order: \"asc\" | \"desc\" | null; } | null;\n  vuetifyGroupBy: { key: string; order?: \"asc\" | \"desc\" | undefined; }[];\n  vuetifySortBy: { key: string; order?: \"asc\" | \"desc\" | undefined; }[];\n  innerItems: any[];\n  headersSlots: FSDataTableColumn[];\n  itemsSlots: FSDataTableColumn[];\n  classes: string[];\n  size: number;\n  isMobileSized: boolean;\n  isExtraSmall: boolean;\n  draggableDisabled: boolean;\n  elementId: string;\n  onClickLibrary: { clickable: boolean; row: ((event: PointerEvent, row: any) => void) | null; mobile: (event: MouseEvent, item: any) => void; };\n  toggleSelectAll: (allSelected: boolean) => void;\n  toggleSelectGroup: (group: any) => void;\n  toggleSelect: (item: any) => void;\n  toggleSort: (header: FSDataTableColumn) => void;\n  updateHeader: (header: FSDataTableColumn, property: \"hidden\" | \"index\", value: number | boolean) => void;\n  toggleFilter: (header: string, value: FSDataTableFilter[]) => void;\n  resetFilter: () => void;\n  filterSlot: (header: FSDataTableColumn) => string;\n  sortColor: (header: FSDataTableColumn, slotProps: any) => ColorEnum;\n  sortIcon: (header: FSDataTableColumn, slotProps: any) => \"mdi-sort-reverse-variant\" | \"mdi-sort-variant\" | \"mdi-sort-variant-off\";\n  rowProps: (row: any) => Record<string, any>;\n  onDrop: (event: DragEvent, row: any, elementSelector: string) => void;\n  onDragOver: (event: DragEvent, elementSelector: string, elementContainerSelector: string) => void;\n  onDragLeave: (event: DragEvent) => void;\n  onDragEnd: (event: DragEvent, draggedElement: HTMLElement, elementContainerSelector: string) => void;\n}\n```",
+      "renderer": "vue3"
+    }
+  }
+}

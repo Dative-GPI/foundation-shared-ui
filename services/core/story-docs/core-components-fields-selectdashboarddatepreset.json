@@ -1,0 +1,22 @@
+{
+  "components": {
+    "core-components-fields-selectdashboarddatepreset": {
+      "id": "core-components-fields-selectdashboarddatepreset",
+      "name": "FSSelectDashboardDatePreset",
+      "path": "./src/stories/core/fields/SelectDashboardDatePreset.stories.ts",
+      "stories": {
+        "core-components-fields-selectdashboarddatepreset--default": {
+          "id": "core-components-fields-selectdashboarddatepreset--default",
+          "name": "Default",
+          "warning": "No static snippet: the story template could not be resolved statically."
+        },
+        "core-components-fields-selectdashboarddatepreset--selected": {
+          "id": "core-components-fields-selectdashboarddatepreset--selected",
+          "name": "Selected",
+          "warning": "No static snippet: the story template could not be resolved statically."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

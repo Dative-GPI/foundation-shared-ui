@@ -1,0 +1,17 @@
+{
+  "components": {
+    "shared-components-tiles-simpletile": {
+      "id": "shared-components-tiles-simpletile",
+      "name": "FSSimpleTileUI",
+      "path": "./src/stories/shared/tiles/SimpleTile.stories.ts",
+      "stories": {
+        "shared-components-tiles-simpletile--variations": {
+          "id": "shared-components-tiles-simpletile--variations",
+          "name": "Variations",
+          "warning": "No static snippet: the `render` function could not be resolved statically."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

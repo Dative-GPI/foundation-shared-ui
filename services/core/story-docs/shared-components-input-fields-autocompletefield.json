@@ -1,0 +1,22 @@
+{
+  "components": {
+    "shared-components-input-fields-autocompletefield": {
+      "id": "shared-components-input-fields-autocompletefield",
+      "name": "FSAutocompleteField",
+      "path": "./src/stories/shared/inputFields/AutocompleteField.stories.ts",
+      "stories": {
+        "shared-components-input-fields-autocompletefield--variations": {
+          "id": "shared-components-input-fields-autocompletefield--variations",
+          "name": "Variations",
+          "warning": "No static snippet: `args: {\n  items: Array.from(Array(30).keys()).map(i => ({\n    id: i.toString(),\n    label: `Option ${i + 1}`\n  })),\n  value1: null,\n  value2: null,\n  value3: [\"0\", \"1\", \"2\"],\n  value4: \"2\",\n  value5: \"2\",\n  value6: null\n}` could not be resolved statically."
+        },
+        "shared-components-input-fields-autocompletefield--rules": {
+          "id": "shared-components-input-fields-autocompletefield--rules",
+          "name": "Rules",
+          "warning": "No static snippet: `args: {\n  valid: false,\n  items: Array.from(Array(5).keys()).map(i => ({\n    id: i.toString(),\n    label: `Option ${international[i]}`\n  })),\n  value1: null,\n  value2: null,\n  value3: null,\n  value4: null,\n  rules: AutocompleteRules\n}`, `international` could not be resolved statically."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

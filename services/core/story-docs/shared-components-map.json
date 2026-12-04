@@ -1,0 +1,37 @@
+{
+  "components": {
+    "shared-components-map": {
+      "id": "shared-components-map",
+      "name": "FSMap",
+      "path": "./src/stories/shared/Map.stories.ts",
+      "stories": {
+        "shared-components-map--single-location-map": {
+          "id": "shared-components-map--single-location-map",
+          "name": "Single Location Map",
+          "warning": "No static snippet: the `render` function could not be resolved statically."
+        },
+        "shared-components-map--multi-location-map": {
+          "id": "shared-components-map--multi-location-map",
+          "name": "Multi Location Map",
+          "warning": "No static snippet: `setup` references `locations`, which the snippet cannot declare."
+        },
+        "shared-components-map--custom-pin-map": {
+          "id": "shared-components-map--custom-pin-map",
+          "name": "Custom Pin Map",
+          "warning": "No static snippet: the story template could not be resolved statically."
+        },
+        "shared-components-map--clickable-pin-map": {
+          "id": "shared-components-map--clickable-pin-map",
+          "name": "Clickable Pin Map",
+          "warning": "No static snippet: the `setup` function could not be read statically."
+        },
+        "shared-components-map--generate-pin-map": {
+          "id": "shared-components-map--generate-pin-map",
+          "name": "Generate Pin Map",
+          "warning": "No static snippet: the `setup` function could not be read statically."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

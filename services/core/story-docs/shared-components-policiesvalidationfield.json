@@ -1,0 +1,17 @@
+{
+  "components": {
+    "shared-components-policiesvalidationfield": {
+      "id": "shared-components-policiesvalidationfield",
+      "name": "FSPoliciesValidationField",
+      "path": "./src/stories/shared/inputFields/PoliciesValidationField.stories.ts",
+      "stories": {
+        "shared-components-policiesvalidationfield--policies-validation-field": {
+          "id": "shared-components-policiesvalidationfield--policies-validation-field",
+          "name": "Policies Validation Field",
+          "warning": "No static snippet: the `render` function could not be resolved statically."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

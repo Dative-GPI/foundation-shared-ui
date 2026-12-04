@@ -1,0 +1,17 @@
+{
+  "components": {
+    "core-components-tiles-group": {
+      "id": "core-components-tiles-group",
+      "name": "FSGroupTile",
+      "path": "./src/stories/core/tiles/Group.stories.ts",
+      "stories": {
+        "core-components-tiles-group--variations": {
+          "id": "core-components-tiles-group--variations",
+          "name": "Variations",
+          "warning": "No static snippet: the `render` function could not be resolved statically."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

@@ -1,0 +1,22 @@
+{
+  "components": {
+    "shared-components-widgetstandardoptions": {
+      "id": "shared-components-widgetstandardoptions",
+      "name": "FSWidgetStandardOptions",
+      "path": "./src/stories/shared/WidgetStandardOptions.stories.ts",
+      "stories": {
+        "shared-components-widgetstandardoptions--default": {
+          "id": "shared-components-widgetstandardoptions--default",
+          "name": "Default",
+          "warning": "No static snippet: the story template could not be resolved statically."
+        },
+        "shared-components-widgetstandardoptions--interactive": {
+          "id": "shared-components-widgetstandardoptions--interactive",
+          "name": "Interactive",
+          "warning": "No static snippet: the story template could not be resolved statically."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

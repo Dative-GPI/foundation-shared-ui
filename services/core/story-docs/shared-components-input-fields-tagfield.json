@@ -1,0 +1,22 @@
+{
+  "components": {
+    "shared-components-input-fields-tagfield": {
+      "id": "shared-components-input-fields-tagfield",
+      "name": "FSTagField",
+      "path": "./src/stories/shared/inputFields/TagField.stories.ts",
+      "stories": {
+        "shared-components-input-fields-tagfield--variations": {
+          "id": "shared-components-input-fields-tagfield--variations",
+          "name": "Variations",
+          "warning": "No static snippet: the `render` function could not be resolved statically."
+        },
+        "shared-components-input-fields-tagfield--rules": {
+          "id": "shared-components-input-fields-tagfield--rules",
+          "name": "Rules",
+          "warning": "No static snippet: `args: {\n  valid: false,\n  value1: [],\n  value2: [\"a\", \"b\", \"c\"],\n  value3: [],\n  rules: TagRules\n}` could not be resolved statically."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

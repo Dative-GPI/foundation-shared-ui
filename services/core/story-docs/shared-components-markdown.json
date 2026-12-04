@@ -1,0 +1,78 @@
+{
+  "components": {
+    "shared-components-markdown": {
+      "id": "shared-components-markdown",
+      "name": "FSMarkdown",
+      "path": "./src/stories/shared/Markdown.stories.ts",
+      "stories": {
+        "shared-components-markdown--default": {
+          "id": "shared-components-markdown--default",
+          "name": "Default",
+          "snippet": "<script lang=\"ts\" setup>\nimport FSMarkdown from '@dative-gpi/foundation-shared-components/components/FSMarkdown.vue';\n\nconst content = [\n  \"# Title\",\n  \"## Subtitle\",\n  \"### Section\",\n  \"\",\n  \"Some **bold**, _italic_ and ~~strikethrough~~ text, with a variable: {{name}}.\",\n  \"A line\",\n  \"and the next one\",\n  \"\",\n  \"- A [link](https://www.dative-gpi.com/)\",\n  \"- A plain URL: https://www.dative-gpi.com/\",\n  \"  - A nested item\",\n  \"\",\n  \"1. First step\",\n  \"2. Second step\",\n  \"\",\n  \"> A note, or a quote\",\n  \"\",\n  \"Some `inline code`, and a block:\",\n  \"\",\n  \"```\",\n  \"const answer = 42;\",\n  \"```\",\n  \"\",\n  \"| Column | Value |\",\n  \"|---|---|\",\n  \"| A | 1 |\",\n  \"| B | 2 |\",\n  \"\",\n  \"---\",\n  \"\",\n  \"Raw HTML is escaped: <b>not bold</b>\",\n].join(\"\\n\");\n\nconst variableValues = { name: \"John\" };\n</script>\n\n<template>\n  <FSMarkdown\n    :content=\"content\" :variableValues=\"variableValues\"\n  />\n</template>",
+          "template": [
+            "<script lang=\"ts\" setup>\nimport FSMarkdown from '@dative-gpi/foundation-shared-components/components/FSMarkdown.vue';\n\nconst content = ",
+            {
+              "kind": "value",
+              "in": "script",
+              "arg": "content",
+              "text": "[\n  \"# Title\",\n  \"## Subtitle\",\n  \"### Section\",\n  \"\",\n  \"Some **bold**, _italic_ and ~~strikethrough~~ text, with a variable: {{name}}.\",\n  \"A line\",\n  \"and the next one\",\n  \"\",\n  \"- A [link](https://www.dative-gpi.com/)\",\n  \"- A plain URL: https://www.dative-gpi.com/\",\n  \"  - A nested item\",\n  \"\",\n  \"1. First step\",\n  \"2. Second step\",\n  \"\",\n  \"> A note, or a quote\",\n  \"\",\n  \"Some `inline code`, and a block:\",\n  \"\",\n  \"```\",\n  \"const answer = 42;\",\n  \"```\",\n  \"\",\n  \"| Column | Value |\",\n  \"|---|---|\",\n  \"| A | 1 |\",\n  \"| B | 2 |\",\n  \"\",\n  \"---\",\n  \"\",\n  \"Raw HTML is escaped: <b>not bold</b>\",\n].join(\"\\n\")"
+            },
+            ";\n\nconst variableValues = ",
+            {
+              "kind": "value",
+              "in": "script",
+              "arg": "variableValues",
+              "text": "{ name: \"John\" }"
+            },
+            ";\n</script>\n\n<template>\n  <FSMarkdown\n    :content=\"content\" :variableValues=\"variableValues\"",
+            {
+              "kind": "props",
+              "except": [
+                "content",
+                "variableValues"
+              ],
+              "separator": " ",
+              "spread": true,
+              "text": "",
+              "space": " "
+            },
+            "\n  />\n</template>"
+          ]
+        },
+        "shared-components-markdown--images": {
+          "id": "shared-components-markdown--images",
+          "name": "Images",
+          "snippet": "<script lang=\"ts\" setup>\nimport FSMarkdown from '@dative-gpi/foundation-shared-components/components/FSMarkdown.vue';\n</script>\n\n<template>\n      <FSMarkdown\n        content=\"An image, hidden unless `showImages` is on:\n\n  ![Illustration](https://framerusercontent.com/images/yIHC5rcw1l2hbWpY4Vx3KxCsJw.jpg)\" showImages\n      />\n</template>",
+          "template": [
+            "<script lang=\"ts\" setup>\nimport FSMarkdown from '@dative-gpi/foundation-shared-components/components/FSMarkdown.vue';\n</script>\n\n<template>\n      <FSMarkdown",
+            {
+              "kind": "attr",
+              "arg": "content",
+              "text": "\n        content=\"An image, hidden unless `showImages` is on:\n\n  ![Illustration](https://framerusercontent.com/images/yIHC5rcw1l2hbWpY4Vx3KxCsJw.jpg)\"",
+              "space": "\n        "
+            },
+            {
+              "kind": "attr",
+              "arg": "showImages",
+              "text": " showImages",
+              "space": " "
+            },
+            {
+              "kind": "props",
+              "except": [
+                "content",
+                "showImages"
+              ],
+              "separator": " ",
+              "spread": true,
+              "text": "",
+              "space": " "
+            },
+            "\n      />\n</template>"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

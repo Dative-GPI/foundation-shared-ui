@@ -1,0 +1,22 @@
+{
+  "components": {
+    "shared-components-instantpicker": {
+      "id": "shared-components-instantpicker",
+      "name": "FSInstantPicker",
+      "path": "./src/stories/shared/InstantPicker.stories.ts",
+      "stories": {
+        "shared-components-instantpicker--default": {
+          "id": "shared-components-instantpicker--default",
+          "name": "Default",
+          "warning": "No static snippet: the story template could not be resolved statically."
+        },
+        "shared-components-instantpicker--with-refresh": {
+          "id": "shared-components-instantpicker--with-refresh",
+          "name": "With Refresh",
+          "warning": "No static snippet: the `setup` function could not be read statically."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

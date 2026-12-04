@@ -1,0 +1,17 @@
+{
+  "components": {
+    "core-components-lists-tile-lists-tiledeviceorganisationslist": {
+      "id": "core-components-lists-tile-lists-tiledeviceorganisationslist",
+      "name": "FSTileDeviceOrganisationsList",
+      "path": "./src/stories/core/lists/tileLists/TileDeviceOrganisationsList.stories.ts",
+      "stories": {
+        "core-components-lists-tile-lists-tiledeviceorganisationslist--default": {
+          "id": "core-components-lists-tile-lists-tiledeviceorganisationslist--default",
+          "name": "Default",
+          "warning": "No static snippet: the story template could not be resolved statically."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

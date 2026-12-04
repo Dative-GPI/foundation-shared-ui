@@ -1,0 +1,17 @@
+{
+  "components": {
+    "core-components-tiles-model": {
+      "id": "core-components-tiles-model",
+      "name": "FSModelTile",
+      "path": "./src/stories/core/tiles/Model.stories.ts",
+      "stories": {
+        "core-components-tiles-model--default": {
+          "id": "core-components-tiles-model--default",
+          "name": "Default",
+          "warning": "No static snippet: the story template could not be resolved statically."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

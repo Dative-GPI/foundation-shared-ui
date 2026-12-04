@@ -1,0 +1,20 @@
+{
+  "components": {
+    "shared-components-global-colors": {
+      "id": "shared-components-global-colors",
+      "name": "Colors",
+      "path": "./src/stories/shared/global/Colors.stories.ts",
+      "stories": {
+        "shared-components-global-colors--default-theme": {
+          "id": "shared-components-global-colors--default-theme",
+          "name": "Default Theme"
+        },
+        "shared-components-global-colors--color-container": {
+          "id": "shared-components-global-colors--color-container",
+          "name": "Color Container"
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

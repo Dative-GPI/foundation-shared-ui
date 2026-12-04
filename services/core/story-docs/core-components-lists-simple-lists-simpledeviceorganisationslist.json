@@ -1,0 +1,22 @@
+{
+  "components": {
+    "core-components-lists-simple-lists-simpledeviceorganisationslist": {
+      "id": "core-components-lists-simple-lists-simpledeviceorganisationslist",
+      "name": "FSSimpleDeviceOrganisationsList",
+      "path": "./src/stories/core/lists/simpleLists/SimpleDeviceOrganisationsList.stories.ts",
+      "stories": {
+        "core-components-lists-simple-lists-simpledeviceorganisationslist--default": {
+          "id": "core-components-lists-simple-lists-simpledeviceorganisationslist--default",
+          "name": "Default",
+          "warning": "No static snippet: the story template could not be resolved statically."
+        },
+        "core-components-lists-simple-lists-simpledeviceorganisationslist--list-without-search": {
+          "id": "core-components-lists-simple-lists-simpledeviceorganisationslist--list-without-search",
+          "name": "List Without Search",
+          "warning": "No static snippet: the story template could not be resolved statically."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

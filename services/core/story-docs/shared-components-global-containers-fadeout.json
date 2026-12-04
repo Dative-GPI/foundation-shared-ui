@@ -1,0 +1,20 @@
+{
+  "components": {
+    "shared-components-global-containers-fadeout": {
+      "id": "shared-components-global-containers-fadeout",
+      "name": "FadeOut",
+      "path": "./src/stories/shared/global/containers/FadeOut.stories.ts",
+      "stories": {
+        "shared-components-global-containers-fadeout--default": {
+          "id": "shared-components-global-containers-fadeout--default",
+          "name": "Default"
+        },
+        "shared-components-global-containers-fadeout--nested-fade-out": {
+          "id": "shared-components-global-containers-fadeout--nested-fade-out",
+          "name": "Nested Fade Out"
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

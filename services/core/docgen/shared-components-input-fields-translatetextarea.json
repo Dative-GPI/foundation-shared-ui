@@ -1,0 +1,928 @@
+{
+  "components": {
+    "shared-components-input-fields-translatetextarea": {
+      "id": "shared-components-input-fields-translatetextarea",
+      "name": "FSTranslateTextArea",
+      "path": "./src/stories/shared/inputFields/TranslateTextArea.stories.ts",
+      "jsDocTags": {},
+      "vueComponentMeta": {
+        "exportName": "default",
+        "displayName": "FSTranslateTextArea",
+        "name": "FSTranslateTextArea",
+        "type": 1,
+        "props": [
+          {
+            "name": "disabled",
+            "global": false,
+            "default": "false",
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "boolean | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "boolean | undefined",
+              "schema": [
+                "undefined",
+                "false",
+                "true"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "modelValue",
+            "global": false,
+            "default": "null",
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "string | null | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "string | null | undefined",
+              "schema": [
+                "undefined",
+                "null",
+                "string"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "buttonVariant",
+            "global": false,
+            "default": "\"standard\"",
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "\"standard\" | \"full\" | \"icon\" | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "\"standard\" | \"full\" | \"icon\" | undefined",
+              "schema": [
+                "undefined",
+                "\"standard\"",
+                "\"full\"",
+                "\"icon\""
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "buttonColor",
+            "global": false,
+            "default": "ColorEnum.Primary",
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "string | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "string | undefined",
+              "schema": [
+                "undefined",
+                "string"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "buttonPrependIcon",
+            "global": false,
+            "default": "\"mdi-translate\"",
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "string | null | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "string | null | undefined",
+              "schema": [
+                "undefined",
+                "null",
+                "string"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "buttonLabel",
+            "global": false,
+            "default": "null",
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "string | null | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "string | null | undefined",
+              "schema": [
+                "undefined",
+                "null",
+                "string"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "buttonAppendIcon",
+            "global": false,
+            "default": "null",
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "string | null | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "string | null | undefined",
+              "schema": [
+                "undefined",
+                "null",
+                "string"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "property",
+            "global": false,
+            "default": "\"label\"",
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "string | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "string | undefined",
+              "schema": [
+                "undefined",
+                "string"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "translations",
+            "global": false,
+            "default": "[]",
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "Translation[] | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "Translation[] | undefined",
+              "schema": [
+                "undefined",
+                {
+                  "kind": "array",
+                  "type": "Translation[]"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "style",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "unknown",
+            "schema": "unknown",
+            "declarations": []
+          },
+          {
+            "name": "class",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "unknown",
+            "schema": "unknown",
+            "declarations": []
+          },
+          {
+            "name": "key",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "PropertyKey | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "PropertyKey | undefined",
+              "schema": [
+                "undefined",
+                "string",
+                "number",
+                "symbol"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "ref",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "VNodeRef | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "VNodeRef | undefined",
+              "schema": [
+                "undefined",
+                "string",
+                "Ref<any, any>",
+                {
+                  "kind": "event",
+                  "type": "(ref: Element | ComponentPublicInstance<{}, {}, {}, {}, {}, {}, {}, {}, false, ComponentOptionsBase<any, any, any, any, any, any, any, any, any, {}, {}, string, {}, {}, {}, string, ComponentProvideOptions>, ... 4 more ..., any> | null, refs: Record<...>): void"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "ref_for",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "boolean | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "boolean | undefined",
+              "schema": [
+                "undefined",
+                "false",
+                "true"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "ref_key",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "string | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "string | undefined",
+              "schema": [
+                "undefined",
+                "string"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "onVue:beforeMount",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "VNodeMountHook | VNodeMountHook[] | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "VNodeMountHook | VNodeMountHook[] | undefined",
+              "schema": [
+                "undefined",
+                {
+                  "kind": "event",
+                  "type": "(vnode: VNode<RendererNode, RendererElement, { [key: string]: any; }>): void"
+                },
+                {
+                  "kind": "array",
+                  "type": "VNodeMountHook[]"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "onVue:mounted",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "VNodeMountHook | VNodeMountHook[] | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "VNodeMountHook | VNodeMountHook[] | undefined",
+              "schema": [
+                "undefined",
+                {
+                  "kind": "event",
+                  "type": "(vnode: VNode<RendererNode, RendererElement, { [key: string]: any; }>): void"
+                },
+                {
+                  "kind": "array",
+                  "type": "VNodeMountHook[]"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "onVue:beforeUpdate",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "VNodeUpdateHook | VNodeUpdateHook[] | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "VNodeUpdateHook | VNodeUpdateHook[] | undefined",
+              "schema": [
+                "undefined",
+                {
+                  "kind": "event",
+                  "type": "(vnode: VNode<RendererNode, RendererElement, { [key: string]: any; }>, oldVNode: VNode<RendererNode, RendererElement, { ...; }>): void"
+                },
+                {
+                  "kind": "array",
+                  "type": "VNodeUpdateHook[]"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "onVue:updated",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "VNodeUpdateHook | VNodeUpdateHook[] | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "VNodeUpdateHook | VNodeUpdateHook[] | undefined",
+              "schema": [
+                "undefined",
+                {
+                  "kind": "event",
+                  "type": "(vnode: VNode<RendererNode, RendererElement, { [key: string]: any; }>, oldVNode: VNode<RendererNode, RendererElement, { ...; }>): void"
+                },
+                {
+                  "kind": "array",
+                  "type": "VNodeUpdateHook[]"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "onVue:beforeUnmount",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "VNodeMountHook | VNodeMountHook[] | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "VNodeMountHook | VNodeMountHook[] | undefined",
+              "schema": [
+                "undefined",
+                {
+                  "kind": "event",
+                  "type": "(vnode: VNode<RendererNode, RendererElement, { [key: string]: any; }>): void"
+                },
+                {
+                  "kind": "array",
+                  "type": "VNodeMountHook[]"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "onVue:unmounted",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "VNodeMountHook | VNodeMountHook[] | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "VNodeMountHook | VNodeMountHook[] | undefined",
+              "schema": [
+                "undefined",
+                {
+                  "kind": "event",
+                  "type": "(vnode: VNode<RendererNode, RendererElement, { [key: string]: any; }>): void"
+                },
+                {
+                  "kind": "array",
+                  "type": "VNodeMountHook[]"
+                }
+              ]
+            },
+            "declarations": []
+          }
+        ],
+        "events": [
+          {
+            "name": "update:modelValue",
+            "description": "",
+            "tags": [],
+            "type": "any[]",
+            "signature": "(event: \"update:modelValue\", ...args: any[]): void",
+            "schema": [
+              "any"
+            ],
+            "declarations": []
+          },
+          {
+            "name": "update:translations",
+            "description": "",
+            "tags": [],
+            "type": "any[]",
+            "signature": "(event: \"update:translations\", ...args: any[]): void",
+            "schema": [
+              "any"
+            ],
+            "declarations": []
+          }
+        ],
+        "slots": [
+          {
+            "name": "append",
+            "description": "",
+            "type": "{}",
+            "schema": "{}",
+            "tags": []
+          }
+        ],
+        "exposed": [
+          {
+            "name": "innerTranslations",
+            "type": "{ [x: string]: string; languageCode: string; }[]",
+            "description": "",
+            "tags": [],
+            "schema": {
+              "kind": "array",
+              "type": "{ [x: string]: string; languageCode: string; }[]"
+            },
+            "declarations": []
+          },
+          {
+            "name": "ColorEnum",
+            "type": "typeof ColorEnum",
+            "description": "",
+            "tags": [],
+            "schema": {
+              "kind": "object",
+              "type": "typeof ColorEnum"
+            },
+            "declarations": []
+          },
+          {
+            "name": "languages",
+            "type": "{ id: string; icon: string; code: string; label: string; }[] | undefined",
+            "description": "",
+            "tags": [],
+            "schema": {
+              "kind": "enum",
+              "type": "{ id: string; icon: string; code: string; label: string; }[] | undefined",
+              "schema": [
+                "undefined",
+                {
+                  "kind": "array",
+                  "type": "{ id: string; icon: string; code: string; label: string; }[]"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "dialog",
+            "type": "boolean",
+            "description": "",
+            "tags": [],
+            "schema": {
+              "kind": "enum",
+              "type": "boolean",
+              "schema": [
+                "false",
+                "true"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "getTranslation",
+            "type": "(languageCode: string) => string",
+            "description": "",
+            "tags": [],
+            "schema": {
+              "kind": "event",
+              "type": "(languageCode: string): string"
+            },
+            "declarations": []
+          },
+          {
+            "name": "setTranslation",
+            "type": "(languageCode: string, value: string) => void",
+            "description": "",
+            "tags": [],
+            "schema": {
+              "kind": "event",
+              "type": "(languageCode: string, value: string): void"
+            },
+            "declarations": []
+          },
+          {
+            "name": "onSubmit",
+            "type": "() => void",
+            "description": "",
+            "tags": [],
+            "schema": {
+              "kind": "event",
+              "type": "(): void"
+            },
+            "declarations": []
+          }
+        ],
+        "sourceFiles": "../../src/shared/foundation-shared-components/components/fields/FSTranslateTextArea.vue"
+      },
+      "argTypes": {
+        "disabled": {
+          "name": "disabled",
+          "description": "",
+          "type": {
+            "name": "boolean",
+            "required": false
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "props"
+          }
+        },
+        "modelValue": {
+          "name": "modelValue",
+          "description": "",
+          "type": {
+            "name": "union",
+            "value": [
+              {
+                "name": "other",
+                "value": "null",
+                "required": false
+              },
+              {
+                "name": "string",
+                "required": false
+              }
+            ],
+            "required": false
+          },
+          "table": {
+            "type": {
+              "summary": "string | null"
+            },
+            "defaultValue": {
+              "summary": "null"
+            },
+            "category": "props"
+          }
+        },
+        "buttonVariant": {
+          "name": "buttonVariant",
+          "description": "",
+          "type": {
+            "name": "enum",
+            "value": [
+              "standard",
+              "full",
+              "icon"
+            ],
+            "required": false
+          },
+          "table": {
+            "type": {
+              "summary": "\"standard\" | \"full\" | \"icon\""
+            },
+            "defaultValue": {
+              "summary": "\"standard\""
+            },
+            "category": "props"
+          }
+        },
+        "buttonColor": {
+          "name": "buttonColor",
+          "description": "",
+          "type": {
+            "name": "string",
+            "required": false
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "ColorEnum.Primary"
+            },
+            "category": "props"
+          }
+        },
+        "buttonPrependIcon": {
+          "name": "buttonPrependIcon",
+          "description": "",
+          "type": {
+            "name": "union",
+            "value": [
+              {
+                "name": "other",
+                "value": "null",
+                "required": false
+              },
+              {
+                "name": "string",
+                "required": false
+              }
+            ],
+            "required": false
+          },
+          "table": {
+            "type": {
+              "summary": "string | null"
+            },
+            "defaultValue": {
+              "summary": "\"mdi-translate\""
+            },
+            "category": "props"
+          }
+        },
+        "buttonLabel": {
+          "name": "buttonLabel",
+          "description": "",
+          "type": {
+            "name": "union",
+            "value": [
+              {
+                "name": "other",
+                "value": "null",
+                "required": false
+              },
+              {
+                "name": "string",
+                "required": false
+              }
+            ],
+            "required": false
+          },
+          "table": {
+            "type": {
+              "summary": "string | null"
+            },
+            "defaultValue": {
+              "summary": "null"
+            },
+            "category": "props"
+          }
+        },
+        "buttonAppendIcon": {
+          "name": "buttonAppendIcon",
+          "description": "",
+          "type": {
+            "name": "union",
+            "value": [
+              {
+                "name": "other",
+                "value": "null",
+                "required": false
+              },
+              {
+                "name": "string",
+                "required": false
+              }
+            ],
+            "required": false
+          },
+          "table": {
+            "type": {
+              "summary": "string | null"
+            },
+            "defaultValue": {
+              "summary": "null"
+            },
+            "category": "props"
+          }
+        },
+        "property": {
+          "name": "property",
+          "description": "",
+          "type": {
+            "name": "string",
+            "required": false
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"label\""
+            },
+            "category": "props"
+          }
+        },
+        "translations": {
+          "name": "translations",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "Translation[] | undefined",
+            "required": false
+          },
+          "table": {
+            "type": {
+              "summary": "Translation[]"
+            },
+            "defaultValue": {
+              "summary": "[]"
+            },
+            "category": "props"
+          }
+        },
+        "update:modelValue": {
+          "name": "update:modelValue",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "any[]"
+          },
+          "table": {
+            "type": {
+              "summary": "any[]"
+            },
+            "category": "events"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "update:translations": {
+          "name": "update:translations",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "any[]"
+          },
+          "table": {
+            "type": {
+              "summary": "any[]"
+            },
+            "category": "events"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "append": {
+          "name": "append",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "{}"
+          },
+          "table": {
+            "type": {
+              "summary": "{}"
+            },
+            "category": "slots"
+          }
+        },
+        "innerTranslations": {
+          "name": "innerTranslations",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "{ [x: string]: string; languageCode: string; }[]"
+          },
+          "table": {
+            "type": {
+              "summary": "{ [x: string]: string; languageCode: string; }[]"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "ColorEnum": {
+          "name": "ColorEnum",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "typeof ColorEnum"
+          },
+          "table": {
+            "type": {
+              "summary": "typeof ColorEnum"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "languages": {
+          "name": "languages",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "{ id: string; icon: string; code: string; label: string; }[] | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "{ id: string; icon: string; code: string; label: string; }[]"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "dialog": {
+          "name": "dialog",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "getTranslation": {
+          "name": "getTranslation",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "(languageCode: string) => string"
+          },
+          "table": {
+            "type": {
+              "summary": "(languageCode: string) => string"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "setTranslation": {
+          "name": "setTranslation",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "(languageCode: string, value: string) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(languageCode: string, value: string) => void"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "onSubmit": {
+          "name": "onSubmit",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "() => void"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        }
+      },
+      "apiDescription": "## Models\n\nTwo-way bindings. Bind each one with the `v-model` syntax shown next to it — do not pass the prop and listen to its `update:` event separately.\n\n```\nexport type FSTranslateTextAreaModels = {\n  /** @default null */\n  modelValue?: string | null; // v-model=\"...\"\n  /** @default [] */\n  translations?: Translation[]; // v-model:translations=\"...\"\n}\n```\n\n## Props\n\n```\nexport type FSTranslateTextAreaProps = {\n  /** @default false */\n  disabled?: boolean;\n  /** @default \"standard\" */\n  buttonVariant?: \"standard\" | \"full\" | \"icon\";\n  /** @default ColorEnum.Primary */\n  buttonColor?: string;\n  /** @default \"mdi-translate\" */\n  buttonPrependIcon?: string | null;\n  /** @default null */\n  buttonLabel?: string | null;\n  /** @default null */\n  buttonAppendIcon?: string | null;\n  /** @default \"label\" */\n  property?: string;\n}\n```\n\n## Events\n\n```\nexport type FSTranslateTextAreaEvents = {\n  \"update:modelValue\": any[];\n  \"update:translations\": any[];\n}\n```\n\n## Slots\n\nEach slot is typed with the props it passes to its content.\n\n```\nexport type FSTranslateTextAreaSlots = {\n  append: {};\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSTranslateTextAreaExposed = {\n  innerTranslations: { [x: string]: string; languageCode: string; }[];\n  ColorEnum: typeof ColorEnum;\n  languages: { id: string; icon: string; code: string; label: string; }[] | undefined;\n  dialog: boolean;\n  getTranslation: (languageCode: string) => string;\n  setTranslation: (languageCode: string, value: string) => void;\n  onSubmit: () => void;\n}\n```",
+      "renderer": "vue3"
+    }
+  }
+}

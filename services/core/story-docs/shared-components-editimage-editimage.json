@@ -1,0 +1,17 @@
+{
+  "components": {
+    "shared-components-editimage-editimage": {
+      "id": "shared-components-editimage-editimage",
+      "name": "FSEditImage",
+      "path": "./src/stories/shared/EditImage.stories.ts",
+      "stories": {
+        "shared-components-editimage-editimage--default": {
+          "id": "shared-components-editimage-editimage--default",
+          "name": "Default",
+          "warning": "No static snippet: the `render` function could not be resolved statically."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

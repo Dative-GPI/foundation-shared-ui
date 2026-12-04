@@ -1,0 +1,29 @@
+{
+  "components": {
+    "core-components-dialogchatbotusagelimitbody": {
+      "id": "core-components-dialogchatbotusagelimitbody",
+      "name": "FSDialogChatBotUsageLimitBody",
+      "path": "./src/stories/core/chatbot/DialogChatBotUsageLimitBody.stories.ts",
+      "stories": {
+        "core-components-dialogchatbotusagelimitbody--default": {
+          "id": "core-components-dialogchatbotusagelimitbody--default",
+          "name": "Default",
+          "snippet": "<script lang=\"ts\" setup>\nimport FSCol from '@dative-gpi/foundation-shared-components/components/FSCol.vue';\nimport FSDialogChatBotUsageLimitBody from '@dative-gpi/foundation-core-components/components/chatbot/FSDialogChatBotUsageLimitBody.vue';\n</script>\n\n<template>\n  <FSCol\n    width=\"600px\"\n  >\n    <FSDialogChatBotUsageLimitBody\n    />\n  </FSCol>\n</template>",
+          "template": [
+            "<script lang=\"ts\" setup>\nimport FSCol from '@dative-gpi/foundation-shared-components/components/FSCol.vue';\nimport FSDialogChatBotUsageLimitBody from '@dative-gpi/foundation-core-components/components/chatbot/FSDialogChatBotUsageLimitBody.vue';\n</script>\n\n<template>\n  <FSCol\n    width=\"600px\"\n  >\n    <FSDialogChatBotUsageLimitBody",
+            {
+              "kind": "props",
+              "except": [],
+              "separator": " ",
+              "spread": true,
+              "text": "",
+              "space": " "
+            },
+            "\n    />\n  </FSCol>\n</template>"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

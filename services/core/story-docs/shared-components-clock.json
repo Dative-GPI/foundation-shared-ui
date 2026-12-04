@@ -1,0 +1,35 @@
+{
+  "components": {
+    "shared-components-clock": {
+      "id": "shared-components-clock",
+      "name": "FSClock",
+      "path": "./src/stories/shared/Clock.stories.ts",
+      "stories": {
+        "shared-components-clock--default": {
+          "id": "shared-components-clock--default",
+          "name": "Default",
+          "warning": "No static snippet: the story template could not be resolved statically."
+        },
+        "shared-components-clock--without-slider": {
+          "id": "shared-components-clock--without-slider",
+          "name": "Without Slider",
+          "warning": "No static snippet: the story template could not be resolved statically."
+        },
+        "shared-components-clock--disabled": {
+          "id": "shared-components-clock--disabled",
+          "name": "Disabled",
+          "warning": "No static snippet: the story template could not be resolved statically."
+        },
+        "shared-components-clock--variations": {
+          "id": "shared-components-clock--variations",
+          "name": "Variations",
+          "snippet": "<script lang=\"ts\" setup>\nimport { ref } from \"vue\";\nimport FSClock from '@dative-gpi/foundation-shared-components/components/FSClock.vue';\nimport FSCol from '@dative-gpi/foundation-shared-components/components/FSCol.vue';\n\nconst value1 = ref(0);\nconst value2 = ref(3600000);\nconst value3 = ref(45900000);\nconst value4 = ref(7200000);\n</script>\n\n<template>\n  <FSCol gap=\"20px\">\n    <FSClock\n      v-model=\"value1\"\n      :slider=\"true\"\n    />\n    <div style=\"width: 100%; border-bottom: 2px dotted lightgrey\" />\n    <FSClock\n      v-model=\"value2\"\n      :slider=\"true\"\n    />\n    <div style=\"width: 100%; border-bottom: 2px dotted lightgrey\" />\n    <FSClock\n      v-model=\"value3\"\n      :slider=\"false\"\n    />\n    <div style=\"width: 100%; border-bottom: 2px dotted lightgrey\" />\n    <FSClock\n      v-model=\"value4\"\n      :disabled=\"true\"\n      :slider=\"true\"\n    />\n  </FSCol>\n</template>",
+          "template": [
+            "<script lang=\"ts\" setup>\nimport { ref } from \"vue\";\nimport FSClock from '@dative-gpi/foundation-shared-components/components/FSClock.vue';\nimport FSCol from '@dative-gpi/foundation-shared-components/components/FSCol.vue';\n\nconst value1 = ref(0);\nconst value2 = ref(3600000);\nconst value3 = ref(45900000);\nconst value4 = ref(7200000);\n</script>\n\n<template>\n  <FSCol gap=\"20px\">\n    <FSClock\n      v-model=\"value1\"\n      :slider=\"true\"\n    />\n    <div style=\"width: 100%; border-bottom: 2px dotted lightgrey\" />\n    <FSClock\n      v-model=\"value2\"\n      :slider=\"true\"\n    />\n    <div style=\"width: 100%; border-bottom: 2px dotted lightgrey\" />\n    <FSClock\n      v-model=\"value3\"\n      :slider=\"false\"\n    />\n    <div style=\"width: 100%; border-bottom: 2px dotted lightgrey\" />\n    <FSClock\n      v-model=\"value4\"\n      :disabled=\"true\"\n      :slider=\"true\"\n    />\n  </FSCol>\n</template>"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

@@ -1,0 +1,571 @@
+{
+  "components": {
+    "shared-components-global-texts": {
+      "id": "shared-components-global-texts",
+      "name": "FSSpan",
+      "path": "./src/stories/shared/global/Texts.stories.ts",
+      "jsDocTags": {},
+      "vueComponentMeta": {
+        "exportName": "default",
+        "displayName": "FSSpan",
+        "name": "FSSpan",
+        "type": 1,
+        "props": [
+          {
+            "name": "label",
+            "global": false,
+            "default": "null",
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "string | null | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "string | null | undefined",
+              "schema": [
+                "undefined",
+                "null",
+                "string"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "font",
+            "global": false,
+            "default": "\"text-body\"",
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "\"text-h1\" | \"text-h2\" | \"text-h3\" | \"text-body\" | \"text-button\" | \"text-overline\" | \"text-formula\" | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "\"text-h1\" | \"text-h2\" | \"text-h3\" | \"text-body\" | \"text-button\" | \"text-overline\" | \"text-formula\" | undefined",
+              "schema": [
+                "undefined",
+                "\"text-h1\"",
+                "\"text-h2\"",
+                "\"text-h3\"",
+                "\"text-body\"",
+                "\"text-button\"",
+                "\"text-overline\"",
+                "\"text-formula\""
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "lineClamp",
+            "global": false,
+            "default": "1",
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "number | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "number | undefined",
+              "schema": [
+                "undefined",
+                "number"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "ellipsis",
+            "global": false,
+            "default": "true",
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "boolean | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "boolean | undefined",
+              "schema": [
+                "undefined",
+                "false",
+                "true"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "align",
+            "global": false,
+            "default": "\"left\"",
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "\"left\" | \"center\" | \"right\" | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "\"left\" | \"center\" | \"right\" | undefined",
+              "schema": [
+                "undefined",
+                "\"left\"",
+                "\"center\"",
+                "\"right\""
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "wordBreak",
+            "global": false,
+            "default": "\"normal\"",
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "\"normal\" | \"break-all\" | \"keep-all\" | \"break-word\" | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "\"normal\" | \"break-all\" | \"keep-all\" | \"break-word\" | undefined",
+              "schema": [
+                "undefined",
+                "\"normal\"",
+                "\"break-all\"",
+                "\"keep-all\"",
+                "\"break-word\""
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "style",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "unknown",
+            "schema": "unknown",
+            "declarations": []
+          },
+          {
+            "name": "class",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "unknown",
+            "schema": "unknown",
+            "declarations": []
+          },
+          {
+            "name": "key",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "PropertyKey | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "PropertyKey | undefined",
+              "schema": [
+                "undefined",
+                "string",
+                "number",
+                "symbol"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "ref",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "VNodeRef | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "VNodeRef | undefined",
+              "schema": [
+                "undefined",
+                "string",
+                "Ref<any, any>",
+                {
+                  "kind": "event",
+                  "type": "(ref: Element | ComponentPublicInstance<{}, {}, {}, {}, {}, {}, {}, {}, false, ComponentOptionsBase<any, any, any, any, any, any, any, any, any, {}, {}, string, {}, {}, {}, string, ComponentProvideOptions>, ... 4 more ..., any> | null, refs: Record<...>): void"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "ref_for",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "boolean | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "boolean | undefined",
+              "schema": [
+                "undefined",
+                "false",
+                "true"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "ref_key",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "string | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "string | undefined",
+              "schema": [
+                "undefined",
+                "string"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "onVue:beforeMount",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "VNodeMountHook | VNodeMountHook[] | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "VNodeMountHook | VNodeMountHook[] | undefined",
+              "schema": [
+                "undefined",
+                {
+                  "kind": "event",
+                  "type": "(vnode: VNode<RendererNode, RendererElement, { [key: string]: any; }>): void"
+                },
+                {
+                  "kind": "array",
+                  "type": "VNodeMountHook[]"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "onVue:mounted",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "VNodeMountHook | VNodeMountHook[] | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "VNodeMountHook | VNodeMountHook[] | undefined",
+              "schema": [
+                "undefined",
+                {
+                  "kind": "event",
+                  "type": "(vnode: VNode<RendererNode, RendererElement, { [key: string]: any; }>): void"
+                },
+                {
+                  "kind": "array",
+                  "type": "VNodeMountHook[]"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "onVue:beforeUpdate",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "VNodeUpdateHook | VNodeUpdateHook[] | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "VNodeUpdateHook | VNodeUpdateHook[] | undefined",
+              "schema": [
+                "undefined",
+                {
+                  "kind": "event",
+                  "type": "(vnode: VNode<RendererNode, RendererElement, { [key: string]: any; }>, oldVNode: VNode<RendererNode, RendererElement, { ...; }>): void"
+                },
+                {
+                  "kind": "array",
+                  "type": "VNodeUpdateHook[]"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "onVue:updated",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "VNodeUpdateHook | VNodeUpdateHook[] | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "VNodeUpdateHook | VNodeUpdateHook[] | undefined",
+              "schema": [
+                "undefined",
+                {
+                  "kind": "event",
+                  "type": "(vnode: VNode<RendererNode, RendererElement, { [key: string]: any; }>, oldVNode: VNode<RendererNode, RendererElement, { ...; }>): void"
+                },
+                {
+                  "kind": "array",
+                  "type": "VNodeUpdateHook[]"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "onVue:beforeUnmount",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "VNodeMountHook | VNodeMountHook[] | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "VNodeMountHook | VNodeMountHook[] | undefined",
+              "schema": [
+                "undefined",
+                {
+                  "kind": "event",
+                  "type": "(vnode: VNode<RendererNode, RendererElement, { [key: string]: any; }>): void"
+                },
+                {
+                  "kind": "array",
+                  "type": "VNodeMountHook[]"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "onVue:unmounted",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "VNodeMountHook | VNodeMountHook[] | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "VNodeMountHook | VNodeMountHook[] | undefined",
+              "schema": [
+                "undefined",
+                {
+                  "kind": "event",
+                  "type": "(vnode: VNode<RendererNode, RendererElement, { [key: string]: any; }>): void"
+                },
+                {
+                  "kind": "array",
+                  "type": "VNodeMountHook[]"
+                }
+              ]
+            },
+            "declarations": []
+          }
+        ],
+        "events": [],
+        "slots": [
+          {
+            "name": "default",
+            "description": "",
+            "type": "{}",
+            "schema": "{}",
+            "tags": []
+          }
+        ],
+        "exposed": [
+          {
+            "name": "classes",
+            "type": "string[]",
+            "description": "",
+            "tags": [],
+            "schema": {
+              "kind": "array",
+              "type": "string[]"
+            },
+            "declarations": []
+          }
+        ],
+        "sourceFiles": "../../src/shared/foundation-shared-components/components/FSSpan.vue"
+      },
+      "argTypes": {
+        "label": {
+          "name": "label",
+          "description": "",
+          "type": {
+            "name": "union",
+            "value": [
+              {
+                "name": "other",
+                "value": "null",
+                "required": false
+              },
+              {
+                "name": "string",
+                "required": false
+              }
+            ],
+            "required": false
+          },
+          "table": {
+            "type": {
+              "summary": "string | null"
+            },
+            "defaultValue": {
+              "summary": "null"
+            },
+            "category": "props"
+          }
+        },
+        "font": {
+          "name": "font",
+          "description": "",
+          "type": {
+            "name": "enum",
+            "value": [
+              "text-h1",
+              "text-h2",
+              "text-h3",
+              "text-body",
+              "text-button",
+              "text-overline",
+              "text-formula"
+            ],
+            "required": false
+          },
+          "table": {
+            "type": {
+              "summary": "\"text-h1\" | \"text-h2\" | \"text-h3\" | \"text-body\" | \"text-button\" | \"text-overline\" | \"text-formula\""
+            },
+            "defaultValue": {
+              "summary": "\"text-body\""
+            },
+            "category": "props"
+          }
+        },
+        "lineClamp": {
+          "name": "lineClamp",
+          "description": "",
+          "type": {
+            "name": "number",
+            "required": false
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "1"
+            },
+            "category": "props"
+          }
+        },
+        "ellipsis": {
+          "name": "ellipsis",
+          "description": "",
+          "type": {
+            "name": "boolean",
+            "required": false
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "true"
+            },
+            "category": "props"
+          }
+        },
+        "align": {
+          "name": "align",
+          "description": "",
+          "type": {
+            "name": "enum",
+            "value": [
+              "left",
+              "center",
+              "right"
+            ],
+            "required": false
+          },
+          "table": {
+            "type": {
+              "summary": "\"left\" | \"center\" | \"right\""
+            },
+            "defaultValue": {
+              "summary": "\"left\""
+            },
+            "category": "props"
+          }
+        },
+        "wordBreak": {
+          "name": "wordBreak",
+          "description": "",
+          "type": {
+            "name": "enum",
+            "value": [
+              "normal",
+              "break-all",
+              "keep-all",
+              "break-word"
+            ],
+            "required": false
+          },
+          "table": {
+            "type": {
+              "summary": "\"normal\" | \"break-all\" | \"keep-all\" | \"break-word\""
+            },
+            "defaultValue": {
+              "summary": "\"normal\""
+            },
+            "category": "props"
+          }
+        },
+        "default": {
+          "name": "default",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "{}"
+          },
+          "table": {
+            "type": {
+              "summary": "{}"
+            },
+            "category": "slots"
+          }
+        },
+        "classes": {
+          "name": "classes",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "string[]"
+          },
+          "table": {
+            "type": {
+              "summary": "string[]"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        }
+      },
+      "apiDescription": "## Props\n\n```\nexport type FSSpanProps = {\n  /** @default null */\n  label?: string | null;\n  /** @default \"text-body\" */\n  font?: \"text-h1\" | \"text-h2\" | \"text-h3\" | \"text-body\" | \"text-button\" | \"text-overline\" | \"text-formula\";\n  /** @default 1 */\n  lineClamp?: number;\n  /** @default true */\n  ellipsis?: boolean;\n  /** @default \"left\" */\n  align?: \"left\" | \"center\" | \"right\";\n  /** @default \"normal\" */\n  wordBreak?: \"normal\" | \"break-all\" | \"keep-all\" | \"break-word\";\n}\n```\n\n## Slots\n\nEach slot is typed with the props it passes to its content.\n\n```\nexport type FSSpanSlots = {\n  default: {};\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSSpanExposed = {\n  classes: string[];\n}\n```",
+      "renderer": "vue3"
+    }
+  }
+}

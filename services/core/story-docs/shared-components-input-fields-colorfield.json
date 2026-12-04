@@ -1,0 +1,17 @@
+{
+  "components": {
+    "shared-components-input-fields-colorfield": {
+      "id": "shared-components-input-fields-colorfield",
+      "name": "FSColorField",
+      "path": "./src/stories/shared/inputFields/ColorField.stories.ts",
+      "stories": {
+        "shared-components-input-fields-colorfield--variations": {
+          "id": "shared-components-input-fields-colorfield--variations",
+          "name": "Variations",
+          "warning": "No static snippet: the `render` function could not be resolved statically."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

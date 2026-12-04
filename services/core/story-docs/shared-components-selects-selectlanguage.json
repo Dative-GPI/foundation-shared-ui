@@ -1,0 +1,17 @@
+{
+  "components": {
+    "shared-components-selects-selectlanguage": {
+      "id": "shared-components-selects-selectlanguage",
+      "name": "FSSelectField",
+      "path": "./src/stories/shared/selects/SelectLanguage.stories.ts",
+      "stories": {
+        "shared-components-selects-selectlanguage--variations": {
+          "id": "shared-components-selects-selectlanguage--variations",
+          "name": "Variations",
+          "warning": "No static snippet: the `render` function could not be resolved statically."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

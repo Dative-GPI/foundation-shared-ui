@@ -1,0 +1,17 @@
+{
+  "components": {
+    "core-components-tiles-dashboardorganisation": {
+      "id": "core-components-tiles-dashboardorganisation",
+      "name": "FSDashboardOrganisationTile",
+      "path": "./src/stories/core/tiles/DashboardOrganisation.stories.ts",
+      "stories": {
+        "core-components-tiles-dashboardorganisation--variations": {
+          "id": "core-components-tiles-dashboardorganisation--variations",
+          "name": "Variations",
+          "warning": "No static snippet: the `render` function could not be resolved statically."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

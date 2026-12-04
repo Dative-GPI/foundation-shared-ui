@@ -1,0 +1,17 @@
+{
+  "components": {
+    "core-components-treeviews-treeviewgroup": {
+      "id": "core-components-treeviews-treeviewgroup",
+      "name": "FSTreeViewGroup",
+      "path": "./src/stories/core/treeviews/TreeViewGroup.stories.ts",
+      "stories": {
+        "core-components-treeviews-treeviewgroup--variations": {
+          "id": "core-components-treeviews-treeviewgroup--variations",
+          "name": "Variations",
+          "warning": "No static snippet: the `render` function could not be resolved statically."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

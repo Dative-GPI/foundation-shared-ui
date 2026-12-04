@@ -1,0 +1,22 @@
+{
+  "components": {
+    "shared-components-tiles-subgrouping": {
+      "id": "shared-components-tiles-subgrouping",
+      "name": "FSSubgroupingTileUI",
+      "path": "./src/stories/shared/tiles/Subgrouping.stories.ts",
+      "stories": {
+        "shared-components-tiles-subgrouping--default": {
+          "id": "shared-components-tiles-subgrouping--default",
+          "name": "Default",
+          "warning": "No static snippet: `label: SUBGROUPINGS[1].label`, `code: SUBGROUPINGS[1].code`, `icon: SUBGROUPINGS[1].icon`, `groupingLabel: SUBGROUPINGS[1].groupingLabel`, `groupingIcon: SUBGROUPINGS[1].groupingIcon`, `groupingColor: SUBGROUPINGS[1].groupingColor`, `deviceOrganisationsCount: SUBGROUPINGS[1].deviceOrganisationsCount` could not be resolved statically."
+        },
+        "shared-components-tiles-subgrouping--variations": {
+          "id": "shared-components-tiles-subgrouping--variations",
+          "name": "Variations",
+          "warning": "No static snippet: `label: SUBGROUPINGS[0].label`, `code: SUBGROUPINGS[0].code`, `icon: SUBGROUPINGS[0].icon`, `groupingLabel: SUBGROUPINGS[0].groupingLabel`, `groupingIcon: SUBGROUPINGS[0].groupingIcon`, `groupingColor: SUBGROUPINGS[0].groupingColor`, `deviceOrganisationsCount: SUBGROUPINGS[0].deviceOrganisationsCount` could not be resolved statically."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

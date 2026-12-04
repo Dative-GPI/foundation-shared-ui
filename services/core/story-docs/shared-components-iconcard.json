@@ -1,0 +1,17 @@
+{
+  "components": {
+    "shared-components-iconcard": {
+      "id": "shared-components-iconcard",
+      "name": "FSIconCard",
+      "path": "./src/stories/shared/IconCard.stories.ts",
+      "stories": {
+        "shared-components-iconcard--variations": {
+          "id": "shared-components-iconcard--variations",
+          "name": "Variations",
+          "warning": "No static snippet: the `render` function could not be resolved statically."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

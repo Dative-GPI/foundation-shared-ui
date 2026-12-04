@@ -1,0 +1,17 @@
+{
+  "components": {
+    "core-components-tiles-folder": {
+      "id": "core-components-tiles-folder",
+      "name": "FSFolderTile",
+      "path": "./src/stories/core/tiles/Folder.stories.ts",
+      "stories": {
+        "core-components-tiles-folder--variations": {
+          "id": "core-components-tiles-folder--variations",
+          "name": "Variations",
+          "warning": "No static snippet: the `render` function could not be resolved statically."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

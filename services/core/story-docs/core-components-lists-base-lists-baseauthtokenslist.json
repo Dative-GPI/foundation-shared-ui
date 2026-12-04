@@ -1,0 +1,17 @@
+{
+  "components": {
+    "core-components-lists-base-lists-baseauthtokenslist": {
+      "id": "core-components-lists-base-lists-baseauthtokenslist",
+      "name": "FSBaseAuthTokensList",
+      "path": "./src/stories/core/lists/baseLists/BaseAuthTokensList.stories.ts",
+      "stories": {
+        "core-components-lists-base-lists-baseauthtokenslist--default": {
+          "id": "core-components-lists-base-lists-baseauthtokenslist--default",
+          "name": "Default",
+          "warning": "No static snippet: the story template could not be resolved statically."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

@@ -1,0 +1,596 @@
+{
+  "components": {
+    "shared-components-mapaddressfield": {
+      "id": "shared-components-mapaddressfield",
+      "name": "FSMapAddressField",
+      "path": "./src/stories/shared/inputFields/MapAddressField.stories.ts",
+      "jsDocTags": {},
+      "vueComponentMeta": {
+        "exportName": "default",
+        "displayName": "FSMapAddressField",
+        "name": "FSMapAddressField",
+        "type": 1,
+        "props": [
+          {
+            "name": "label",
+            "global": false,
+            "description": "",
+            "tags": [],
+            "required": true,
+            "type": "string",
+            "schema": "string",
+            "declarations": []
+          },
+          {
+            "name": "style",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "unknown",
+            "schema": "unknown",
+            "declarations": []
+          },
+          {
+            "name": "class",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "unknown",
+            "schema": "unknown",
+            "declarations": []
+          },
+          {
+            "name": "icon",
+            "global": false,
+            "description": "",
+            "tags": [],
+            "required": true,
+            "type": "string",
+            "schema": "string",
+            "declarations": []
+          },
+          {
+            "name": "modelValue",
+            "global": false,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "Address | null | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "Address | null | undefined",
+              "schema": [
+                "undefined",
+                "null",
+                {
+                  "kind": "object",
+                  "type": "Address"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "key",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "PropertyKey | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "PropertyKey | undefined",
+              "schema": [
+                "undefined",
+                "string",
+                "number",
+                "symbol"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "ref",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "VNodeRef | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "VNodeRef | undefined",
+              "schema": [
+                "undefined",
+                "string",
+                "Ref<any, any>",
+                {
+                  "kind": "event",
+                  "type": "(ref: Element | ComponentPublicInstance<{}, {}, {}, {}, {}, {}, {}, {}, false, ComponentOptionsBase<any, any, any, any, any, any, any, any, any, {}, {}, string, {}, {}, {}, string, ComponentProvideOptions>, ... 4 more ..., any> | null, refs: Record<...>): void"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "ref_for",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "boolean | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "boolean | undefined",
+              "schema": [
+                "undefined",
+                "false",
+                "true"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "ref_key",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "string | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "string | undefined",
+              "schema": [
+                "undefined",
+                "string"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "onVue:beforeMount",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "VNodeMountHook | VNodeMountHook[] | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "VNodeMountHook | VNodeMountHook[] | undefined",
+              "schema": [
+                "undefined",
+                {
+                  "kind": "event",
+                  "type": "(vnode: VNode<RendererNode, RendererElement, { [key: string]: any; }>): void"
+                },
+                {
+                  "kind": "array",
+                  "type": "VNodeMountHook[]"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "onVue:mounted",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "VNodeMountHook | VNodeMountHook[] | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "VNodeMountHook | VNodeMountHook[] | undefined",
+              "schema": [
+                "undefined",
+                {
+                  "kind": "event",
+                  "type": "(vnode: VNode<RendererNode, RendererElement, { [key: string]: any; }>): void"
+                },
+                {
+                  "kind": "array",
+                  "type": "VNodeMountHook[]"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "onVue:beforeUpdate",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "VNodeUpdateHook | VNodeUpdateHook[] | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "VNodeUpdateHook | VNodeUpdateHook[] | undefined",
+              "schema": [
+                "undefined",
+                {
+                  "kind": "event",
+                  "type": "(vnode: VNode<RendererNode, RendererElement, { [key: string]: any; }>, oldVNode: VNode<RendererNode, RendererElement, { ...; }>): void"
+                },
+                {
+                  "kind": "array",
+                  "type": "VNodeUpdateHook[]"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "onVue:updated",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "VNodeUpdateHook | VNodeUpdateHook[] | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "VNodeUpdateHook | VNodeUpdateHook[] | undefined",
+              "schema": [
+                "undefined",
+                {
+                  "kind": "event",
+                  "type": "(vnode: VNode<RendererNode, RendererElement, { [key: string]: any; }>, oldVNode: VNode<RendererNode, RendererElement, { ...; }>): void"
+                },
+                {
+                  "kind": "array",
+                  "type": "VNodeUpdateHook[]"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "onVue:beforeUnmount",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "VNodeMountHook | VNodeMountHook[] | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "VNodeMountHook | VNodeMountHook[] | undefined",
+              "schema": [
+                "undefined",
+                {
+                  "kind": "event",
+                  "type": "(vnode: VNode<RendererNode, RendererElement, { [key: string]: any; }>): void"
+                },
+                {
+                  "kind": "array",
+                  "type": "VNodeMountHook[]"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "onVue:unmounted",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "VNodeMountHook | VNodeMountHook[] | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "VNodeMountHook | VNodeMountHook[] | undefined",
+              "schema": [
+                "undefined",
+                {
+                  "kind": "event",
+                  "type": "(vnode: VNode<RendererNode, RendererElement, { [key: string]: any; }>): void"
+                },
+                {
+                  "kind": "array",
+                  "type": "VNodeMountHook[]"
+                }
+              ]
+            },
+            "declarations": []
+          }
+        ],
+        "events": [
+          {
+            "name": "update:modelValue",
+            "description": "",
+            "tags": [],
+            "type": "any[]",
+            "signature": "(event: \"update:modelValue\", ...args: any[]): void",
+            "schema": [
+              "any"
+            ],
+            "declarations": []
+          }
+        ],
+        "slots": [],
+        "exposed": [
+          {
+            "name": "center",
+            "type": "number[] | null",
+            "description": "",
+            "tags": [],
+            "schema": {
+              "kind": "enum",
+              "type": "number[] | null",
+              "schema": [
+                "null",
+                {
+                  "kind": "array",
+                  "type": "number[]"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "mapLayer",
+            "type": "MapLayers",
+            "description": "",
+            "tags": [],
+            "schema": {
+              "kind": "enum",
+              "type": "MapLayers",
+              "schema": [
+                {
+                  "kind": "literal",
+                  "type": "MapLayers.Map",
+                  "value": "\"map\""
+                },
+                {
+                  "kind": "literal",
+                  "type": "MapLayers.Imagery",
+                  "value": "\"imagery\""
+                },
+                {
+                  "kind": "literal",
+                  "type": "MapLayers.Snow",
+                  "value": "\"snow\""
+                },
+                {
+                  "kind": "literal",
+                  "type": "MapLayers.OpenStreetMap",
+                  "value": "\"open-street-map\""
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "NumberRules",
+            "type": "{ required: (message?: string | undefined) => (value: string) => string | true; min: (min: number, message?: string | undefined) => (value: string) => string | true; max: (max: number, message?: string | undefined) => (value: string) => string | true; integer: (message?: string | undefined) => (value: string) => string | true; }",
+            "description": "",
+            "tags": [],
+            "schema": {
+              "kind": "object",
+              "type": "{ required: (message?: string | undefined) => (value: string) => string | true; min: (min: number, message?: string | undefined) => (value: string) => string | true; max: (max: number, message?: string | undefined) => (value: string) => string | true; integer: (message?: string | undefined) => (value: string) => string | true; }"
+            },
+            "declarations": []
+          },
+          {
+            "name": "actualLatitude",
+            "type": "number | null",
+            "description": "",
+            "tags": [],
+            "schema": {
+              "kind": "enum",
+              "type": "number | null",
+              "schema": [
+                "null",
+                "number"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "actualLongitude",
+            "type": "number | null",
+            "description": "",
+            "tags": [],
+            "schema": {
+              "kind": "enum",
+              "type": "number | null",
+              "schema": [
+                "null",
+                "number"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "onNewLatLng",
+            "type": "(lat: string | number, lng: string | number, debounced: boolean) => Promise<void>",
+            "description": "",
+            "tags": [],
+            "schema": {
+              "kind": "event",
+              "type": "(lat: string | number, lng: string | number, debounced: boolean): Promise<void>"
+            },
+            "declarations": []
+          }
+        ],
+        "sourceFiles": "../../src/shared/foundation-shared-components/components/fields/FSMapAddressField.vue"
+      },
+      "argTypes": {
+        "label": {
+          "name": "label",
+          "description": "",
+          "type": {
+            "name": "string",
+            "required": true
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "category": "props"
+          }
+        },
+        "icon": {
+          "name": "icon",
+          "description": "",
+          "type": {
+            "name": "string",
+            "required": true
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "category": "props"
+          }
+        },
+        "modelValue": {
+          "name": "modelValue",
+          "description": "",
+          "type": {
+            "name": "union",
+            "value": [
+              {
+                "name": "other",
+                "value": "null",
+                "required": false
+              },
+              {
+                "name": "object",
+                "value": {},
+                "required": false
+              }
+            ],
+            "required": false
+          },
+          "table": {
+            "type": {
+              "summary": "Address | null"
+            },
+            "category": "props"
+          }
+        },
+        "update:modelValue": {
+          "name": "update:modelValue",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "any[]"
+          },
+          "table": {
+            "type": {
+              "summary": "any[]"
+            },
+            "category": "events"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "center": {
+          "name": "center",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "number[] | null"
+          },
+          "table": {
+            "type": {
+              "summary": "number[] | null"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "mapLayer": {
+          "name": "mapLayer",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "MapLayers"
+          },
+          "table": {
+            "type": {
+              "summary": "MapLayers"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "NumberRules": {
+          "name": "NumberRules",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "{ required: (message?: string | undefined) => (value: string) => string | true; min: (min: number, message?: string | undefined) => (value: string) => string | true; max: (max: number, message?: string | undefined) => (value: string) => string | true; integer: (message?: string | undefined) => (value: string) => string | true; }"
+          },
+          "table": {
+            "type": {
+              "summary": "{ required: (message?: string) => (value: string) => string | true; min: (min: number, message?: string | undefined) => (value: string) => string | true; max: (max: number, message?: string | undefined) => (value: string) => string | true; integer: (message?: string | undefined) => (value: string) => string | true; }"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "actualLatitude": {
+          "name": "actualLatitude",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "number | null"
+          },
+          "table": {
+            "type": {
+              "summary": "number | null"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "actualLongitude": {
+          "name": "actualLongitude",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "number | null"
+          },
+          "table": {
+            "type": {
+              "summary": "number | null"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "onNewLatLng": {
+          "name": "onNewLatLng",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "(lat: string | number, lng: string | number, debounced: boolean) => Promise<void>"
+          },
+          "table": {
+            "type": {
+              "summary": "(lat: string | number, lng: string | number, debounced: boolean) => Promise<void>"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        }
+      },
+      "apiDescription": "## Models\n\nTwo-way bindings. Bind each one with the `v-model` syntax shown next to it — do not pass the prop and listen to its `update:` event separately.\n\n```\nexport type FSMapAddressFieldModels = {\n  modelValue?: Address | null; // v-model=\"...\"\n}\n```\n\n## Props\n\n```\nexport type FSMapAddressFieldProps = {\n  label: string;\n  icon: string;\n}\n```\n\n## Events\n\n```\nexport type FSMapAddressFieldEvents = {\n  \"update:modelValue\": any[];\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSMapAddressFieldExposed = {\n  center: number[] | null;\n  mapLayer: MapLayers;\n  NumberRules: { required: (message?: string | undefined) => (value: string) => string | true; min: (min: number, message?: string | undefined) => (value: string) => string | true; max: (max: number, message?: string | undefined) => (value: string) => string | true; integer: (message?: string | undefined) => (value: string) => string | true; };\n  actualLatitude: number | null;\n  actualLongitude: number | null;\n  onNewLatLng: (lat: string | number, lng: string | number, debounced: boolean) => Promise<void>;\n}\n```",
+      "renderer": "vue3"
+    }
+  }
+}

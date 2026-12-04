@@ -1,0 +1,22 @@
+{
+  "components": {
+    "shared-components-input-fields-textfield": {
+      "id": "shared-components-input-fields-textfield",
+      "name": "FSTextField",
+      "path": "./src/stories/shared/inputFields/TextField.stories.ts",
+      "stories": {
+        "shared-components-input-fields-textfield--variations": {
+          "id": "shared-components-input-fields-textfield--variations",
+          "name": "Variations",
+          "warning": "No static snippet: the `render` function could not be resolved statically."
+        },
+        "shared-components-input-fields-textfield--rules": {
+          "id": "shared-components-input-fields-textfield--rules",
+          "name": "Rules",
+          "warning": "No static snippet: `args: {\n  valid: false,\n  value1: \"\",\n  value2: \"\",\n  value3: \"\",\n  rules: TextRules\n}` could not be resolved statically."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

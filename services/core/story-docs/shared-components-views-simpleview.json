@@ -1,0 +1,22 @@
+{
+  "components": {
+    "shared-components-views-simpleview": {
+      "id": "shared-components-views-simpleview",
+      "name": "FSSimpleView",
+      "path": "./src/stories/shared/views/SimpleView.stories.ts",
+      "stories": {
+        "shared-components-views-simpleview--default": {
+          "id": "shared-components-views-simpleview--default",
+          "name": "Default",
+          "warning": "No static snippet: the `render` function could not be resolved statically."
+        },
+        "shared-components-views-simpleview--classic": {
+          "id": "shared-components-views-simpleview--classic",
+          "name": "Classic",
+          "warning": "No static snippet: the `render` function could not be resolved statically."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

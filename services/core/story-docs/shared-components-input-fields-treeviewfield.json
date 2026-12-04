@@ -1,0 +1,22 @@
+{
+  "components": {
+    "shared-components-input-fields-treeviewfield": {
+      "id": "shared-components-input-fields-treeviewfield",
+      "name": "FSTreeViewField",
+      "path": "./src/stories/shared/inputFields/TreeViewField.stories.ts",
+      "stories": {
+        "shared-components-input-fields-treeviewfield--variations": {
+          "id": "shared-components-input-fields-treeviewfield--variations",
+          "name": "Variations",
+          "warning": "No static snippet: the `render` function could not be resolved statically."
+        },
+        "shared-components-input-fields-treeviewfield--rules": {
+          "id": "shared-components-input-fields-treeviewfield--rules",
+          "name": "Rules",
+          "warning": "No static snippet: `args: {\n  valid: false,\n  items: [{\n    id: 0,\n    label: \"Group 1\",\n    icon: \"mdi-account\"\n  }, {\n    id: 1,\n    label: \"Group 2\"\n  }, {\n    id: 2,\n    label: \"Group 3\"\n  }, {\n    id: 3,\n    label: \"Group 4\",\n    parentId: 0\n  }, {\n    id: 4,\n    label: \"Group 5\",\n    parentId: 0\n  }, {\n    id: 5,\n    label: \"Group 6\",\n    parentId: 3\n  }],\n  value1: null,\n  value2: null,\n  value3: null,\n  rules: TreeViewRules\n}` could not be resolved statically."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

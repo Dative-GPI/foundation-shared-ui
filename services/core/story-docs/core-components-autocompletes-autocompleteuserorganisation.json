@@ -1,0 +1,17 @@
+{
+  "components": {
+    "core-components-autocompletes-autocompleteuserorganisation": {
+      "id": "core-components-autocompletes-autocompleteuserorganisation",
+      "name": "FSAutocompleteUserOrganisation",
+      "path": "./src/stories/core/autocompletes/AutocompleteUserOrganisation.stories.ts",
+      "stories": {
+        "core-components-autocompletes-autocompleteuserorganisation--default": {
+          "id": "core-components-autocompletes-autocompleteuserorganisation--default",
+          "name": "Default",
+          "warning": "No static snippet: the story template could not be resolved statically."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

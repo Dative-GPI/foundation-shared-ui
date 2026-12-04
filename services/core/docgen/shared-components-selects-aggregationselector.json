@@ -1,0 +1,520 @@
+{
+  "components": {
+    "shared-components-selects-aggregationselector": {
+      "id": "shared-components-selects-aggregationselector",
+      "name": "FSAggregationSelector",
+      "path": "./src/stories/shared/selects/AggregationSelector.stories.ts",
+      "jsDocTags": {},
+      "vueComponentMeta": {
+        "exportName": "default",
+        "displayName": "FSAggregationSelector",
+        "type": 1,
+        "props": [
+          {
+            "name": "allowedAggregation",
+            "global": false,
+            "default": "null",
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "AggregationType[] | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "AggregationType[] | undefined",
+              "schema": [
+                "undefined",
+                {
+                  "kind": "array",
+                  "type": "AggregationType[]"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "label",
+            "global": false,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "string | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "string | undefined",
+              "schema": [
+                "undefined",
+                "string"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "style",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "unknown",
+            "schema": "unknown",
+            "declarations": []
+          },
+          {
+            "name": "class",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "unknown",
+            "schema": "unknown",
+            "declarations": []
+          },
+          {
+            "name": "modelValue",
+            "global": false,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "AggregationType | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "AggregationType | undefined",
+              "schema": [
+                "undefined",
+                {
+                  "kind": "literal",
+                  "type": "AggregationType.None",
+                  "value": "0"
+                },
+                {
+                  "kind": "literal",
+                  "type": "AggregationType.Sum",
+                  "value": "1"
+                },
+                {
+                  "kind": "literal",
+                  "type": "AggregationType.Cardinal",
+                  "value": "2"
+                },
+                {
+                  "kind": "literal",
+                  "type": "AggregationType.Mean",
+                  "value": "3"
+                },
+                {
+                  "kind": "literal",
+                  "type": "AggregationType.Median",
+                  "value": "4"
+                },
+                {
+                  "kind": "literal",
+                  "type": "AggregationType.First",
+                  "value": "5"
+                },
+                {
+                  "kind": "literal",
+                  "type": "AggregationType.Last",
+                  "value": "6"
+                },
+                {
+                  "kind": "literal",
+                  "type": "AggregationType.Difference",
+                  "value": "7"
+                },
+                {
+                  "kind": "literal",
+                  "type": "AggregationType.Minimum",
+                  "value": "8"
+                },
+                {
+                  "kind": "literal",
+                  "type": "AggregationType.Maximum",
+                  "value": "9"
+                },
+                {
+                  "kind": "literal",
+                  "type": "AggregationType.Range",
+                  "value": "10"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "key",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "PropertyKey | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "PropertyKey | undefined",
+              "schema": [
+                "undefined",
+                "string",
+                "number",
+                "symbol"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "ref",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "VNodeRef | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "VNodeRef | undefined",
+              "schema": [
+                "undefined",
+                "string",
+                "Ref<any, any>",
+                {
+                  "kind": "event",
+                  "type": "(ref: Element | ComponentPublicInstance<{}, {}, {}, {}, {}, {}, {}, {}, false, ComponentOptionsBase<any, any, any, any, any, any, any, any, any, {}, {}, string, {}, {}, {}, string, ComponentProvideOptions>, ... 4 more ..., any> | null, refs: Record<...>): void"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "ref_for",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "boolean | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "boolean | undefined",
+              "schema": [
+                "undefined",
+                "false",
+                "true"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "ref_key",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "string | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "string | undefined",
+              "schema": [
+                "undefined",
+                "string"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "onVue:beforeMount",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "VNodeMountHook | VNodeMountHook[] | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "VNodeMountHook | VNodeMountHook[] | undefined",
+              "schema": [
+                "undefined",
+                {
+                  "kind": "event",
+                  "type": "(vnode: VNode<RendererNode, RendererElement, { [key: string]: any; }>): void"
+                },
+                {
+                  "kind": "array",
+                  "type": "VNodeMountHook[]"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "onVue:mounted",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "VNodeMountHook | VNodeMountHook[] | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "VNodeMountHook | VNodeMountHook[] | undefined",
+              "schema": [
+                "undefined",
+                {
+                  "kind": "event",
+                  "type": "(vnode: VNode<RendererNode, RendererElement, { [key: string]: any; }>): void"
+                },
+                {
+                  "kind": "array",
+                  "type": "VNodeMountHook[]"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "onVue:beforeUpdate",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "VNodeUpdateHook | VNodeUpdateHook[] | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "VNodeUpdateHook | VNodeUpdateHook[] | undefined",
+              "schema": [
+                "undefined",
+                {
+                  "kind": "event",
+                  "type": "(vnode: VNode<RendererNode, RendererElement, { [key: string]: any; }>, oldVNode: VNode<RendererNode, RendererElement, { ...; }>): void"
+                },
+                {
+                  "kind": "array",
+                  "type": "VNodeUpdateHook[]"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "onVue:updated",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "VNodeUpdateHook | VNodeUpdateHook[] | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "VNodeUpdateHook | VNodeUpdateHook[] | undefined",
+              "schema": [
+                "undefined",
+                {
+                  "kind": "event",
+                  "type": "(vnode: VNode<RendererNode, RendererElement, { [key: string]: any; }>, oldVNode: VNode<RendererNode, RendererElement, { ...; }>): void"
+                },
+                {
+                  "kind": "array",
+                  "type": "VNodeUpdateHook[]"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "onVue:beforeUnmount",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "VNodeMountHook | VNodeMountHook[] | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "VNodeMountHook | VNodeMountHook[] | undefined",
+              "schema": [
+                "undefined",
+                {
+                  "kind": "event",
+                  "type": "(vnode: VNode<RendererNode, RendererElement, { [key: string]: any; }>): void"
+                },
+                {
+                  "kind": "array",
+                  "type": "VNodeMountHook[]"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "onVue:unmounted",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "VNodeMountHook | VNodeMountHook[] | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "VNodeMountHook | VNodeMountHook[] | undefined",
+              "schema": [
+                "undefined",
+                {
+                  "kind": "event",
+                  "type": "(vnode: VNode<RendererNode, RendererElement, { [key: string]: any; }>): void"
+                },
+                {
+                  "kind": "array",
+                  "type": "VNodeMountHook[]"
+                }
+              ]
+            },
+            "declarations": []
+          }
+        ],
+        "events": [
+          {
+            "name": "update:modelValue",
+            "description": "",
+            "tags": [],
+            "type": "any[]",
+            "signature": "(event: \"update:modelValue\", ...args: any[]): void",
+            "schema": [
+              "any"
+            ],
+            "declarations": []
+          }
+        ],
+        "slots": [],
+        "exposed": [
+          {
+            "name": "aggregationTypeItems",
+            "type": "{ id: any; label: string; }[]",
+            "description": "",
+            "tags": [],
+            "schema": {
+              "kind": "array",
+              "type": "{ id: any; label: string; }[]"
+            },
+            "declarations": []
+          }
+        ],
+        "sourceFiles": "../../src/shared/foundation-shared-components/components/selects/chartSelectors/FSAggregationSelector.vue"
+      },
+      "argTypes": {
+        "allowedAggregation": {
+          "name": "allowedAggregation",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "AggregationType[] | undefined",
+            "required": false
+          },
+          "table": {
+            "type": {
+              "summary": "AggregationType[]"
+            },
+            "defaultValue": {
+              "summary": "null"
+            },
+            "category": "props"
+          }
+        },
+        "label": {
+          "name": "label",
+          "description": "",
+          "type": {
+            "name": "string",
+            "required": false
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "category": "props"
+          }
+        },
+        "modelValue": {
+          "name": "modelValue",
+          "description": "",
+          "type": {
+            "name": "enum",
+            "value": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10
+            ],
+            "required": false
+          },
+          "options": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "control": {
+            "labels": {
+              "0": "AggregationType.None",
+              "1": "AggregationType.Sum",
+              "2": "AggregationType.Cardinal",
+              "3": "AggregationType.Mean",
+              "4": "AggregationType.Median",
+              "5": "AggregationType.First",
+              "6": "AggregationType.Last",
+              "7": "AggregationType.Difference",
+              "8": "AggregationType.Minimum",
+              "9": "AggregationType.Maximum",
+              "10": "AggregationType.Range"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "AggregationType",
+              "detail": "AggregationType {\n  None = 0\n  Sum = 1\n  Cardinal = 2\n  Mean = 3\n  Median = 4\n  First = 5\n  Last = 6\n  Difference = 7\n  Minimum = 8\n  Maximum = 9\n  Range = 10\n}"
+            },
+            "category": "props"
+          }
+        },
+        "update:modelValue": {
+          "name": "update:modelValue",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "any[]"
+          },
+          "table": {
+            "type": {
+              "summary": "any[]"
+            },
+            "category": "events"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "aggregationTypeItems": {
+          "name": "aggregationTypeItems",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "{ id: any; label: string; }[]"
+          },
+          "table": {
+            "type": {
+              "summary": "{ id: any; label: string; }[]"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        }
+      },
+      "apiDescription": "## Models\n\nTwo-way bindings. Bind each one with the `v-model` syntax shown next to it — do not pass the prop and listen to its `update:` event separately.\n\n```\nexport type FSAggregationSelectorModels = {\n  modelValue?: AggregationType; // v-model=\"...\"\n}\n```\n\n## Props\n\n```\nexport type FSAggregationSelectorProps = {\n  /** @default null */\n  allowedAggregation?: AggregationType[];\n  label?: string;\n}\n```\n\n## Events\n\n```\nexport type FSAggregationSelectorEvents = {\n  \"update:modelValue\": any[];\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSAggregationSelectorExposed = {\n  aggregationTypeItems: { id: any; label: string; }[];\n}\n```",
+      "renderer": "vue3"
+    }
+  }
+}

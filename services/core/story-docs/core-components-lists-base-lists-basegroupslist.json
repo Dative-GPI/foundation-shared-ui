@@ -1,0 +1,34 @@
+{
+  "components": {
+    "core-components-lists-base-lists-basegroupslist": {
+      "id": "core-components-lists-base-lists-basegroupslist",
+      "name": "FSBaseGroupsList",
+      "path": "./src/stories/core/lists/baseLists/BaseGroupsList.stories.ts",
+      "stories": {
+        "core-components-lists-base-lists-basegroupslist--default": {
+          "id": "core-components-lists-base-lists-basegroupslist--default",
+          "name": "Default",
+          "snippet": "<script lang=\"ts\" setup>\nimport { ref } from \"vue\";\nimport FSBaseGroupsList from '@dative-gpi/foundation-core-components/components/lists/groups/FSBaseGroupsList.vue';\n\nconst modelValue = ref([]);\n</script>\n\n<template>\n  <FSBaseGroupsList\n    v-model:modelValue=\"modelValue\"\n    tableCode=\"groups1\"\n  />\n</template>",
+          "template": [
+            "<script lang=\"ts\" setup>\nimport { ref } from \"vue\";\nimport FSBaseGroupsList from '@dative-gpi/foundation-core-components/components/lists/groups/FSBaseGroupsList.vue';\n\nconst modelValue = ref(",
+            {
+              "kind": "value",
+              "in": "script",
+              "arg": "modelValue",
+              "text": "[]"
+            },
+            ");\n</script>\n\n<template>\n  <FSBaseGroupsList\n    v-model:modelValue=\"modelValue\"",
+            {
+              "kind": "attr",
+              "arg": "tableCode",
+              "text": "\n    tableCode=\"groups1\"",
+              "space": "\n    "
+            },
+            "\n  />\n</template>"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

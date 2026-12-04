@@ -1,0 +1,34 @@
+{
+  "components": {
+    "core-components-lists-base-lists-basescenarioorganisationslist": {
+      "id": "core-components-lists-base-lists-basescenarioorganisationslist",
+      "name": "FSBaseScenarioOrganisationsList",
+      "path": "./src/stories/core/lists/baseLists/BaseScenarioOrganisationsList.stories.ts",
+      "stories": {
+        "core-components-lists-base-lists-basescenarioorganisationslist--default": {
+          "id": "core-components-lists-base-lists-basescenarioorganisationslist--default",
+          "name": "Default",
+          "snippet": "<script lang=\"ts\" setup>\nimport { ref } from \"vue\";\nimport FSBaseScenarioOrganisationsList from '@dative-gpi/foundation-core-components/components/lists/scenarioOrganisations/FSBaseScenarioOrganisationsList.vue';\n\nconst modelValue = ref([]);\n</script>\n\n<template>\n  <FSBaseScenarioOrganisationsList\n    v-model:modelValue=\"modelValue\"\n    tableCode=\"scenarioOrganisations1\"\n  />\n</template>",
+          "template": [
+            "<script lang=\"ts\" setup>\nimport { ref } from \"vue\";\nimport FSBaseScenarioOrganisationsList from '@dative-gpi/foundation-core-components/components/lists/scenarioOrganisations/FSBaseScenarioOrganisationsList.vue';\n\nconst modelValue = ref(",
+            {
+              "kind": "value",
+              "in": "script",
+              "arg": "modelValue",
+              "text": "[]"
+            },
+            ");\n</script>\n\n<template>\n  <FSBaseScenarioOrganisationsList\n    v-model:modelValue=\"modelValue\"",
+            {
+              "kind": "attr",
+              "arg": "tableCode",
+              "text": "\n    tableCode=\"scenarioOrganisations1\"",
+              "space": "\n    "
+            },
+            "\n  />\n</template>"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

@@ -1,0 +1,29 @@
+{
+  "components": {
+    "core-components-lists-simple-lists-simpleplaylistslist": {
+      "id": "core-components-lists-simple-lists-simpleplaylistslist",
+      "name": "FSSimplePlaylistsList",
+      "path": "./src/stories/core/lists/simpleLists/SimplePlaylistsList.stories.ts",
+      "stories": {
+        "core-components-lists-simple-lists-simpleplaylistslist--default": {
+          "id": "core-components-lists-simple-lists-simpleplaylistslist--default",
+          "name": "Default",
+          "snippet": "<script lang=\"ts\" setup>\nimport FSSimplePlaylistsList from '@dative-gpi/foundation-core-components/components/lists/playlists/FSSimplePlaylistsList.vue';\n</script>\n\n<template>\n  <FSSimplePlaylistsList\n  />\n</template>",
+          "template": [
+            "<script lang=\"ts\" setup>\nimport FSSimplePlaylistsList from '@dative-gpi/foundation-core-components/components/lists/playlists/FSSimplePlaylistsList.vue';\n</script>\n\n<template>\n  <FSSimplePlaylistsList",
+            {
+              "kind": "props",
+              "except": [],
+              "separator": " ",
+              "spread": true,
+              "text": "",
+              "space": " "
+            },
+            "\n  />\n</template>"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

@@ -1,0 +1,813 @@
+{
+  "components": {
+    "core-components-lists-base-lists-baselocationslist": {
+      "id": "core-components-lists-base-lists-baselocationslist",
+      "name": "FSBaseLocationsList",
+      "path": "./src/stories/core/lists/baseLists/BaseLocationsList.stories.ts",
+      "jsDocTags": {},
+      "vueComponentMeta": {
+        "exportName": "default",
+        "displayName": "FSBaseLocationsList",
+        "name": "FSBaseLocationsList",
+        "type": 1,
+        "props": [
+          {
+            "name": "modelValue",
+            "global": false,
+            "default": "[]",
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "string[] | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "string[] | undefined",
+              "schema": [
+                "undefined",
+                {
+                  "kind": "array",
+                  "type": "string[]"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "selectable",
+            "global": false,
+            "default": "true",
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "boolean | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "boolean | undefined",
+              "schema": [
+                "undefined",
+                "false",
+                "true"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "singleSelect",
+            "global": false,
+            "default": "false",
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "boolean | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "boolean | undefined",
+              "schema": [
+                "undefined",
+                "false",
+                "true"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "tableCode",
+            "global": false,
+            "default": "null",
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "string | null | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "string | null | undefined",
+              "schema": [
+                "undefined",
+                "null",
+                "string"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "locationsFilters",
+            "global": false,
+            "default": "null",
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "LocationFilters | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "LocationFilters | undefined",
+              "schema": [
+                "undefined",
+                {
+                  "kind": "object",
+                  "type": "LocationFilters"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "style",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "unknown",
+            "schema": "unknown",
+            "declarations": []
+          },
+          {
+            "name": "class",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "unknown",
+            "schema": "unknown",
+            "declarations": []
+          },
+          {
+            "name": "key",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "PropertyKey | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "PropertyKey | undefined",
+              "schema": [
+                "undefined",
+                "string",
+                "number",
+                "symbol"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "ref",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "VNodeRef | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "VNodeRef | undefined",
+              "schema": [
+                "undefined",
+                "string",
+                "Ref<any, any>",
+                {
+                  "kind": "event",
+                  "type": "(ref: Element | ComponentPublicInstance<{}, {}, {}, {}, {}, {}, {}, {}, false, ComponentOptionsBase<any, any, any, any, any, any, any, any, any, {}, {}, string, {}, {}, {}, string, ComponentProvideOptions>, ... 4 more ..., any> | null, refs: Record<...>): void"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "ref_for",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "boolean | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "boolean | undefined",
+              "schema": [
+                "undefined",
+                "false",
+                "true"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "ref_key",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "string | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "string | undefined",
+              "schema": [
+                "undefined",
+                "string"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "onVue:beforeMount",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "VNodeMountHook | VNodeMountHook[] | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "VNodeMountHook | VNodeMountHook[] | undefined",
+              "schema": [
+                "undefined",
+                {
+                  "kind": "event",
+                  "type": "(vnode: VNode<RendererNode, RendererElement, { [key: string]: any; }>): void"
+                },
+                {
+                  "kind": "array",
+                  "type": "VNodeMountHook[]"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "onVue:mounted",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "VNodeMountHook | VNodeMountHook[] | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "VNodeMountHook | VNodeMountHook[] | undefined",
+              "schema": [
+                "undefined",
+                {
+                  "kind": "event",
+                  "type": "(vnode: VNode<RendererNode, RendererElement, { [key: string]: any; }>): void"
+                },
+                {
+                  "kind": "array",
+                  "type": "VNodeMountHook[]"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "onVue:beforeUpdate",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "VNodeUpdateHook | VNodeUpdateHook[] | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "VNodeUpdateHook | VNodeUpdateHook[] | undefined",
+              "schema": [
+                "undefined",
+                {
+                  "kind": "event",
+                  "type": "(vnode: VNode<RendererNode, RendererElement, { [key: string]: any; }>, oldVNode: VNode<RendererNode, RendererElement, { ...; }>): void"
+                },
+                {
+                  "kind": "array",
+                  "type": "VNodeUpdateHook[]"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "onVue:updated",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "VNodeUpdateHook | VNodeUpdateHook[] | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "VNodeUpdateHook | VNodeUpdateHook[] | undefined",
+              "schema": [
+                "undefined",
+                {
+                  "kind": "event",
+                  "type": "(vnode: VNode<RendererNode, RendererElement, { [key: string]: any; }>, oldVNode: VNode<RendererNode, RendererElement, { ...; }>): void"
+                },
+                {
+                  "kind": "array",
+                  "type": "VNodeUpdateHook[]"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "onVue:beforeUnmount",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "VNodeMountHook | VNodeMountHook[] | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "VNodeMountHook | VNodeMountHook[] | undefined",
+              "schema": [
+                "undefined",
+                {
+                  "kind": "event",
+                  "type": "(vnode: VNode<RendererNode, RendererElement, { [key: string]: any; }>): void"
+                },
+                {
+                  "kind": "array",
+                  "type": "VNodeMountHook[]"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "onVue:unmounted",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "VNodeMountHook | VNodeMountHook[] | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "VNodeMountHook | VNodeMountHook[] | undefined",
+              "schema": [
+                "undefined",
+                {
+                  "kind": "event",
+                  "type": "(vnode: VNode<RendererNode, RendererElement, { [key: string]: any; }>): void"
+                },
+                {
+                  "kind": "array",
+                  "type": "VNodeMountHook[]"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "itemTo",
+            "global": false,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "((item: LocationInfos) => Partial<RouteLocation>) | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "((item: LocationInfos) => Partial<RouteLocation>) | undefined",
+              "schema": [
+                "undefined",
+                {
+                  "kind": "event",
+                  "type": "(item: LocationInfos): Partial<RouteLocation>"
+                }
+              ]
+            },
+            "declarations": []
+          }
+        ],
+        "events": [
+          {
+            "name": "update:modelValue",
+            "description": "",
+            "tags": [],
+            "type": "any[]",
+            "signature": "(event: \"update:modelValue\", ...args: any[]): void",
+            "schema": [
+              "any"
+            ],
+            "declarations": []
+          }
+        ],
+        "slots": [],
+        "exposed": [
+          {
+            "name": "fetchingLocations",
+            "type": "boolean",
+            "description": "",
+            "tags": [],
+            "schema": {
+              "kind": "enum",
+              "type": "boolean",
+              "schema": [
+                "false",
+                "true"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "isSelected",
+            "type": "(id: string) => boolean",
+            "description": "",
+            "tags": [],
+            "schema": {
+              "kind": "event",
+              "type": "(id: string): boolean"
+            },
+            "declarations": []
+          },
+          {
+            "name": "locations",
+            "type": "LocationInfos[]",
+            "description": "",
+            "tags": [],
+            "schema": {
+              "kind": "array",
+              "type": "LocationInfos[]"
+            },
+            "declarations": []
+          }
+        ],
+        "sourceFiles": "../../src/core/foundation-core-components/components/lists/locations/FSBaseLocationsList.vue"
+      },
+      "argTypes": {
+        "modelValue": {
+          "name": "modelValue",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "string[] | undefined",
+            "required": false
+          },
+          "table": {
+            "type": {
+              "summary": "string[]"
+            },
+            "defaultValue": {
+              "summary": "[]"
+            },
+            "category": "props"
+          }
+        },
+        "selectable": {
+          "name": "selectable",
+          "description": "",
+          "type": {
+            "name": "boolean",
+            "required": false
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "true"
+            },
+            "category": "props"
+          }
+        },
+        "singleSelect": {
+          "name": "singleSelect",
+          "description": "",
+          "type": {
+            "name": "boolean",
+            "required": false
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "props"
+          }
+        },
+        "tableCode": {
+          "name": "tableCode",
+          "description": "",
+          "type": {
+            "name": "union",
+            "value": [
+              {
+                "name": "other",
+                "value": "null",
+                "required": false
+              },
+              {
+                "name": "string",
+                "required": false
+              }
+            ],
+            "required": false
+          },
+          "table": {
+            "type": {
+              "summary": "string | null"
+            },
+            "defaultValue": {
+              "summary": "null"
+            },
+            "category": "props"
+          }
+        },
+        "locationsFilters": {
+          "name": "locationsFilters",
+          "description": "",
+          "type": {
+            "name": "object",
+            "value": {},
+            "required": false
+          },
+          "table": {
+            "type": {
+              "summary": "LocationFilters",
+              "detail": "LocationFilters {\n  locationsIds?: string[] | null\n  modelsIds?: string[] | null\n  search?: string | null\n  entityType?: EntityType | null\n  entitiesIds?: string[] | null\n}"
+            },
+            "defaultValue": {
+              "summary": "null"
+            },
+            "category": "props"
+          }
+        },
+        "itemTo": {
+          "name": "itemTo",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "((item: LocationInfos) => Partial<RouteLocation>) | undefined",
+            "required": false
+          },
+          "table": {
+            "type": {
+              "summary": "((item: LocationInfos) => Partial<RouteLocation>)"
+            },
+            "category": "props"
+          }
+        },
+        "update:modelValue": {
+          "name": "update:modelValue",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "any[]"
+          },
+          "table": {
+            "type": {
+              "summary": "any[]"
+            },
+            "category": "events"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "fetchingLocations": {
+          "name": "fetchingLocations",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "isSelected": {
+          "name": "isSelected",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "(id: string) => boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "(id: string) => boolean"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "locations": {
+          "name": "locations",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "LocationInfos[]"
+          },
+          "table": {
+            "type": {
+              "summary": "LocationInfos[]"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        }
+      },
+      "apiDescription": "## Models\n\nTwo-way bindings. Bind each one with the `v-model` syntax shown next to it — do not pass the prop and listen to its `update:` event separately.\n\n```\nexport type FSBaseLocationsListModels = {\n  /** @default [] */\n  modelValue?: string[]; // v-model=\"...\"\n}\n```\n\n## Props\n\n```\nexport type FSBaseLocationsListProps = {\n  /** @default true */\n  selectable?: boolean;\n  /** @default false */\n  singleSelect?: boolean;\n  /** @default null */\n  tableCode?: string | null;\n  /** @default null */\n  locationsFilters?: LocationFilters;\n  itemTo?: ((item: LocationInfos) => Partial<RouteLocation>);\n}\n```\n\n## Events\n\n```\nexport type FSBaseLocationsListEvents = {\n  \"update:modelValue\": any[];\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSBaseLocationsListExposed = {\n  fetchingLocations: boolean;\n  isSelected: (id: string) => boolean;\n  locations: LocationInfos[];\n}\n```",
+      "renderer": "vue3",
+      "subcomponents": {
+        "FSDataTable": {
+          "name": "FSDataTable",
+          "path": "../../src/core/foundation-core-components/components/lists/FSDataTable.vue",
+          "jsDocTags": {},
+          "argTypes": {
+            "extraHeaders": {
+              "name": "extraHeaders",
+              "description": "",
+              "type": {
+                "name": "other",
+                "value": "FSDataTableColumn[] | undefined",
+                "required": false
+              },
+              "table": {
+                "type": {
+                  "summary": "FSDataTableColumn[]"
+                },
+                "defaultValue": {
+                  "summary": "[]"
+                },
+                "category": "props"
+              }
+            },
+            "defaultMode": {
+              "name": "defaultMode",
+              "description": "",
+              "type": {
+                "name": "enum",
+                "value": [
+                  "table",
+                  "iterator"
+                ],
+                "required": false
+              },
+              "table": {
+                "type": {
+                  "summary": "\"table\" | \"iterator\""
+                },
+                "defaultValue": {
+                  "summary": "\"table\""
+                },
+                "category": "props"
+              }
+            },
+            "tableCode": {
+              "name": "tableCode",
+              "description": "",
+              "type": {
+                "name": "union",
+                "value": [
+                  {
+                    "name": "other",
+                    "value": "null",
+                    "required": false
+                  },
+                  {
+                    "name": "string",
+                    "required": false
+                  }
+                ],
+                "required": false
+              },
+              "table": {
+                "type": {
+                  "summary": "string | null"
+                },
+                "defaultValue": {
+                  "summary": "null"
+                },
+                "category": "props"
+              }
+            },
+            "debounceTime": {
+              "name": "debounceTime",
+              "description": "",
+              "type": {
+                "name": "number",
+                "required": false
+              },
+              "table": {
+                "type": {
+                  "summary": "number"
+                },
+                "defaultValue": {
+                  "summary": "1000"
+                },
+                "category": "props"
+              }
+            },
+            "headersOptions": {
+              "name": "headersOptions",
+              "description": "",
+              "type": {
+                "name": "object",
+                "value": {},
+                "required": false
+              },
+              "table": {
+                "type": {
+                  "summary": "{ [key: string]: Partial<FSDataTableColumn>; }"
+                },
+                "defaultValue": {
+                  "summary": "{}"
+                },
+                "category": "props"
+              }
+            },
+            "items": {
+              "name": "items",
+              "description": "",
+              "type": {
+                "name": "other",
+                "value": "any[]",
+                "required": true
+              },
+              "table": {
+                "type": {
+                  "summary": "any[]"
+                },
+                "category": "props"
+              }
+            },
+            "gettingUserOrganisationTable": {
+              "name": "gettingUserOrganisationTable",
+              "description": "",
+              "type": {
+                "name": "other",
+                "value": "boolean"
+              },
+              "table": {
+                "type": {
+                  "summary": "boolean"
+                },
+                "category": "exposed"
+              },
+              "control": {
+                "disable": true
+              }
+            },
+            "computedTable": {
+              "name": "computedTable",
+              "description": "",
+              "type": {
+                "name": "other",
+                "value": "{ mode: \"table\" | \"iterator\"; headers: any; sortBy?: { key: string | null; order: \"asc\" | \"desc\" | null; } | null | undefined; rowsPerPage?: -1 | 10 | 30 | undefined; showFilters?: boolean | undefined; filters?: { [key: string]: FSDataTableFilter[]; } | undefined; page?: number | undefined; }"
+              },
+              "table": {
+                "type": {
+                  "summary": "{ mode: \"table\" | \"iterator\"; headers: any; sortBy?: { key: string | null; order: \"asc\" | \"desc\" | null; } | null; rowsPerPage?: -1 | 10 | 30 | undefined; showFilters?: boolean | undefined; filters?: { [key: string]: FSDataTableFilter[]; } | undefined; page?: number | undefined; }"
+                },
+                "category": "exposed"
+              },
+              "control": {
+                "disable": true
+              }
+            },
+            "initialized": {
+              "name": "initialized",
+              "description": "",
+              "type": {
+                "name": "other",
+                "value": "boolean"
+              },
+              "table": {
+                "type": {
+                  "summary": "boolean"
+                },
+                "category": "exposed"
+              },
+              "control": {
+                "disable": true
+              }
+            },
+            "table": {
+              "name": "table",
+              "description": "",
+              "type": {
+                "name": "other",
+                "value": "{ headers: { [x: string]: any; text?: string | null | undefined; value?: string | null | undefined; index: number; hidden: boolean; width?: string | number | null | undefined; sortable?: boolean | null | undefined; sort?: ((a: any, b: any) => number) | null | undefined; sortRaw?: ((a: any, b: any) => number) | null | undefined; filterable?: boolean | null | undefined; fixedFilters?: { value: any; text: string; }[] | null | undefined; methodFilter?: ((value: any, property: any) => boolean) | null | undefined; methodFilterRaw?: ((value: any, item: any) => boolean) | null | undefined; filter?: ((value: any, search: string, item: any) => boolean) | null | undefined; innerValue?: ((value: any) => any) | null | undefined; slotName?: string | null | undefined; }[]; sortBy: { key: string | null; order: \"asc\" | \"desc\" | null; } | null; mode: \"table\" | \"iterator\" | null; rowsPerPage: -1 | 10 | 30; showFilters: boolean; filters: { [key: string]: FSDataTableFilter[]; }; page: number; } | null"
+              },
+              "table": {
+                "type": {
+                  "summary": "{ headers: { [x: string]: any; text?: string | null; value?: string | null | undefined; index: number; hidden: boolean; width?: string | number | null | undefined; sortable?: boolean | null | undefined; sort?: ((a: any, b: any) => number) | null | undefined; sortRaw?: ((a: any, b: any) => number) | null | undefined; filterable?: boolean | null | undefined; fixedFilters?: { value: any; text: string; }[] | null | undefined; methodFilter?: ((value: any, property: any) => boolean) | null | undefined; methodFilterRaw?: ((value: any, item: any) => boolean) | null | undefined; filter?: ((value: any, search: string, item: any) => boolean) | null | undefined; innerValue?: ((value: any) => any) | null | undefined; slotName?: string | null | undefined; }[]; sortBy: { key: string | null; order: \"asc\" | \"desc\" | null; } | null; mode: \"table\" | \"iterator\" | null; rowsPerPage: -1 | 10 | 30; showFilters: boolean; filters: { [key: string]: FSDataTableFilter[]; }; page: number; } | null"
+                },
+                "category": "exposed"
+              },
+              "control": {
+                "disable": true
+              }
+            }
+          },
+          "apiDescription": "## Props\n\n```\nexport type FSDataTableProps = {\n  /** @default [] */\n  extraHeaders?: FSDataTableColumn[];\n  /** @default \"table\" */\n  defaultMode?: \"table\" | \"iterator\";\n  /** @default null */\n  tableCode?: string | null;\n  /** @default 1000 */\n  debounceTime?: number;\n  /** @default {} */\n  headersOptions?: { [key: string]: Partial<FSDataTableColumn>; };\n  items: any[];\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSDataTableExposed = {\n  gettingUserOrganisationTable: boolean;\n  computedTable: { mode: \"table\" | \"iterator\"; headers: any; sortBy?: { key: string | null; order: \"asc\" | \"desc\" | null; } | null | undefined; rowsPerPage?: -1 | 10 | 30 | undefined; showFilters?: boolean | undefined; filters?: { [key: string]: FSDataTableFilter[]; } | undefined; page?: number | undefined; };\n  initialized: boolean;\n  table: { headers: { [x: string]: any; text?: string | null | undefined; value?: string | null | undefined; index: number; hidden: boolean; width?: string | number | null | undefined; sortable?: boolean | null | undefined; sort?: ((a: any, b: any) => number) | null | undefined; sortRaw?: ((a: any, b: any) => number) | null | undefined; filterable?: boolean | null | undefined; fixedFilters?: { value: any; text: string; }[] | null | undefined; methodFilter?: ((value: any, property: any) => boolean) | null | undefined; methodFilterRaw?: ((value: any, item: any) => boolean) | null | undefined; filter?: ((value: any, search: string, item: any) => boolean) | null | undefined; innerValue?: ((value: any) => any) | null | undefined; slotName?: string | null | undefined; }[]; sortBy: { key: string | null; order: \"asc\" | \"desc\" | null; } | null; mode: \"table\" | \"iterator\" | null; rowsPerPage: -1 | 10 | 30; showFilters: boolean; filters: { [key: string]: FSDataTableFilter[]; }; page: number; } | null;\n}\n```",
+          "renderer": "vue3"
+        }
+      }
+    }
+  }
+}

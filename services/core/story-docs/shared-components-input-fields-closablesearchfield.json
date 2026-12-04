@@ -1,0 +1,17 @@
+{
+  "components": {
+    "shared-components-input-fields-closablesearchfield": {
+      "id": "shared-components-input-fields-closablesearchfield",
+      "name": "FSClosableSearchField",
+      "path": "./src/stories/shared/inputFields/ClosableSearchField.stories.ts",
+      "stories": {
+        "shared-components-input-fields-closablesearchfield--variations": {
+          "id": "shared-components-input-fields-closablesearchfield--variations",
+          "name": "Variations",
+          "warning": "No static snippet: the `render` function could not be resolved statically."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

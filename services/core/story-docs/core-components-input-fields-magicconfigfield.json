@@ -1,0 +1,17 @@
+{
+  "components": {
+    "core-components-input-fields-magicconfigfield": {
+      "id": "core-components-input-fields-magicconfigfield",
+      "name": "FSMagicConfigField",
+      "path": "./src/stories/core/fields/MagicConfigField.stories.ts",
+      "stories": {
+        "core-components-input-fields-magicconfigfield--variations": {
+          "id": "core-components-input-fields-magicconfigfield--variations",
+          "name": "Variations",
+          "warning": "No static snippet: the `render` function could not be resolved statically."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

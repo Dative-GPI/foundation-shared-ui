@@ -1,0 +1,17 @@
+{
+  "components": {
+    "core-components-customproperties-metaformcontent": {
+      "id": "core-components-customproperties-metaformcontent",
+      "name": "FSMetaFormContent",
+      "path": "./src/stories/core/customProperties/MetaFormContent.stories.ts",
+      "stories": {
+        "core-components-customproperties-metaformcontent--default": {
+          "id": "core-components-customproperties-metaformcontent--default",
+          "name": "Default",
+          "warning": "No static snippet: the story template could not be resolved statically."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

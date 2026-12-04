@@ -1,0 +1,22 @@
+{
+  "components": {
+    "core-components-widgetconfigurations-entityselectpresetconfiguration": {
+      "id": "core-components-widgetconfigurations-entityselectpresetconfiguration",
+      "name": "FSEntitySelectPresetConfiguration",
+      "path": "./src/stories/core/widgetConfigurations/EntitySelectPresetConfiguration.stories.ts",
+      "stories": {
+        "core-components-widgetconfigurations-entityselectpresetconfiguration--custom-entities": {
+          "id": "core-components-widgetconfigurations-entityselectpresetconfiguration--custom-entities",
+          "name": "Custom Entities",
+          "warning": "No static snippet: the story template could not be resolved statically."
+        },
+        "core-components-widgetconfigurations-entityselectpresetconfiguration--use-preset": {
+          "id": "core-components-widgetconfigurations-entityselectpresetconfiguration--use-preset",
+          "name": "Use Preset",
+          "warning": "No static snippet: the story template could not be resolved statically."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

@@ -1,0 +1,89 @@
+{
+  "components": {
+    "shared-components-menu-optionsmenu": {
+      "id": "shared-components-menu-optionsmenu",
+      "name": "FSOptionsMenu",
+      "path": "./src/stories/shared/OptionsMenu.stories.ts",
+      "stories": {
+        "shared-components-menu-optionsmenu--default": {
+          "id": "shared-components-menu-optionsmenu--default",
+          "name": "Default",
+          "warning": "No static snippet: `items: [\n  { label: 'Display alert', icon: 'mdi-alert', onClick: () => alert('Alert triggered!') },\n  { label: 'Display notification', icon: 'mdi-bell', onClick: () => alert('Notification triggered!') },\n  { label: 'Display print', icon: 'mdi-printer', onClick: () => alert('Print triggered!') }\n]` could not be resolved statically."
+        },
+        "shared-components-menu-optionsmenu--button": {
+          "id": "shared-components-menu-optionsmenu--button",
+          "name": "Button",
+          "snippet": "<script lang=\"ts\" setup>\nimport FSOptionsMenu from '@dative-gpi/foundation-shared-components/components/FSOptionsMenu.vue';\n</script>\n\n<template>\n  <FSOptionsMenu\n    buttonVariant=\"standard\" icon=\"mdi-dots-vertical\"\n  />\n</template>",
+          "template": [
+            "<script lang=\"ts\" setup>\nimport FSOptionsMenu from '@dative-gpi/foundation-shared-components/components/FSOptionsMenu.vue';\n</script>\n\n<template>\n  <FSOptionsMenu",
+            {
+              "kind": "attr",
+              "arg": "buttonVariant",
+              "text": "\n    buttonVariant=\"standard\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "icon",
+              "text": " icon=\"mdi-dots-vertical\"",
+              "space": " "
+            },
+            {
+              "kind": "props",
+              "except": [
+                "buttonVariant",
+                "icon",
+                "activator",
+                "content",
+                "item"
+              ],
+              "separator": " ",
+              "spread": true,
+              "text": "",
+              "space": " "
+            },
+            "\n  />\n</template>"
+          ],
+          "warning": "Incomplete snippet: `items: [\n  { label: 'Display alert', icon: 'mdi-alert', onClick: () => alert('Alert triggered!') },\n  { label: 'Display notification with a longer longer name and longer and longer and longer and longer', onClick: () => alert('Notification triggered!') },\n  { label: 'Display print', onClick: () => alert('Print triggered!') }\n]` could not be resolved statically."
+        },
+        "shared-components-menu-optionsmenu--items-fade-out": {
+          "id": "shared-components-menu-optionsmenu--items-fade-out",
+          "name": "Items Fade Out",
+          "snippet": "<script lang=\"ts\" setup>\nimport FSOptionsMenu from '@dative-gpi/foundation-shared-components/components/FSOptionsMenu.vue';\n</script>\n\n<template>\n  <FSOptionsMenu\n    buttonVariant=\"standard\" icon=\"mdi-dots-vertical\"\n  />\n</template>",
+          "template": [
+            "<script lang=\"ts\" setup>\nimport FSOptionsMenu from '@dative-gpi/foundation-shared-components/components/FSOptionsMenu.vue';\n</script>\n\n<template>\n  <FSOptionsMenu",
+            {
+              "kind": "attr",
+              "arg": "buttonVariant",
+              "text": "\n    buttonVariant=\"standard\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "icon",
+              "text": " icon=\"mdi-dots-vertical\"",
+              "space": " "
+            },
+            {
+              "kind": "props",
+              "except": [
+                "buttonVariant",
+                "icon",
+                "activator",
+                "content",
+                "item"
+              ],
+              "separator": " ",
+              "spread": true,
+              "text": "",
+              "space": " "
+            },
+            "\n  />\n</template>"
+          ],
+          "warning": "Incomplete snippet: `items: Array.from({ length: 80 }, (_, i) => ({\n  label: `Item ${i + 1}`,\n  icon: 'mdi-check',\n  onClick: () => alert(`Item ${i + 1} clicked!`),\n  closeOnContentClick: false\n}))` could not be resolved statically."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

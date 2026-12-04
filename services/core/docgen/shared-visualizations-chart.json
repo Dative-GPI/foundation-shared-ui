@@ -1,0 +1,529 @@
+{
+  "components": {
+    "shared-visualizations-chart": {
+      "id": "shared-visualizations-chart",
+      "name": "FSChart",
+      "path": "./src/stories/shared/visualizations/Chart.stories.ts",
+      "jsDocTags": {},
+      "vueComponentMeta": {
+        "exportName": "default",
+        "displayName": "FSChart",
+        "name": "FSChart",
+        "type": 1,
+        "props": [
+          {
+            "name": "height",
+            "global": false,
+            "default": "\"100%\"",
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "string | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "string | undefined",
+              "schema": [
+                "undefined",
+                "string"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "legendPosition",
+            "global": false,
+            "default": "LegendPositions.Bottom",
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "LegendPosition | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "LegendPosition | undefined",
+              "schema": [
+                "undefined",
+                "\"left\"",
+                "\"right\"",
+                "\"top\"",
+                "\"bottom\""
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "style",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "unknown",
+            "schema": "unknown",
+            "declarations": []
+          },
+          {
+            "name": "class",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "unknown",
+            "schema": "unknown",
+            "declarations": []
+          },
+          {
+            "name": "key",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "PropertyKey | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "PropertyKey | undefined",
+              "schema": [
+                "undefined",
+                "string",
+                "number",
+                "symbol"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "ref",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "VNodeRef | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "VNodeRef | undefined",
+              "schema": [
+                "undefined",
+                "string",
+                "Ref<any, any>",
+                {
+                  "kind": "event",
+                  "type": "(ref: Element | ComponentPublicInstance<{}, {}, {}, {}, {}, {}, {}, {}, false, ComponentOptionsBase<any, any, any, any, any, any, any, any, any, {}, {}, string, {}, {}, {}, string, ComponentProvideOptions>, ... 4 more ..., any> | null, refs: Record<...>): void"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "ref_for",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "boolean | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "boolean | undefined",
+              "schema": [
+                "undefined",
+                "false",
+                "true"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "ref_key",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "string | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "string | undefined",
+              "schema": [
+                "undefined",
+                "string"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "onVue:beforeMount",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "VNodeMountHook | VNodeMountHook[] | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "VNodeMountHook | VNodeMountHook[] | undefined",
+              "schema": [
+                "undefined",
+                {
+                  "kind": "event",
+                  "type": "(vnode: VNode<RendererNode, RendererElement, { [key: string]: any; }>): void"
+                },
+                {
+                  "kind": "array",
+                  "type": "VNodeMountHook[]"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "onVue:mounted",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "VNodeMountHook | VNodeMountHook[] | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "VNodeMountHook | VNodeMountHook[] | undefined",
+              "schema": [
+                "undefined",
+                {
+                  "kind": "event",
+                  "type": "(vnode: VNode<RendererNode, RendererElement, { [key: string]: any; }>): void"
+                },
+                {
+                  "kind": "array",
+                  "type": "VNodeMountHook[]"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "onVue:beforeUpdate",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "VNodeUpdateHook | VNodeUpdateHook[] | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "VNodeUpdateHook | VNodeUpdateHook[] | undefined",
+              "schema": [
+                "undefined",
+                {
+                  "kind": "event",
+                  "type": "(vnode: VNode<RendererNode, RendererElement, { [key: string]: any; }>, oldVNode: VNode<RendererNode, RendererElement, { ...; }>): void"
+                },
+                {
+                  "kind": "array",
+                  "type": "VNodeUpdateHook[]"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "onVue:updated",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "VNodeUpdateHook | VNodeUpdateHook[] | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "VNodeUpdateHook | VNodeUpdateHook[] | undefined",
+              "schema": [
+                "undefined",
+                {
+                  "kind": "event",
+                  "type": "(vnode: VNode<RendererNode, RendererElement, { [key: string]: any; }>, oldVNode: VNode<RendererNode, RendererElement, { ...; }>): void"
+                },
+                {
+                  "kind": "array",
+                  "type": "VNodeUpdateHook[]"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "onVue:beforeUnmount",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "VNodeMountHook | VNodeMountHook[] | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "VNodeMountHook | VNodeMountHook[] | undefined",
+              "schema": [
+                "undefined",
+                {
+                  "kind": "event",
+                  "type": "(vnode: VNode<RendererNode, RendererElement, { [key: string]: any; }>): void"
+                },
+                {
+                  "kind": "array",
+                  "type": "VNodeMountHook[]"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "onVue:unmounted",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "VNodeMountHook | VNodeMountHook[] | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "VNodeMountHook | VNodeMountHook[] | undefined",
+              "schema": [
+                "undefined",
+                {
+                  "kind": "event",
+                  "type": "(vnode: VNode<RendererNode, RendererElement, { [key: string]: any; }>): void"
+                },
+                {
+                  "kind": "array",
+                  "type": "VNodeMountHook[]"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "option",
+            "global": false,
+            "description": "",
+            "tags": [],
+            "required": true,
+            "type": "EChartsOption",
+            "schema": {
+              "kind": "object",
+              "type": "EChartsOption"
+            },
+            "declarations": []
+          }
+        ],
+        "events": [],
+        "slots": [
+          {
+            "name": "legend",
+            "description": "",
+            "type": "{}",
+            "schema": "{}",
+            "tags": []
+          }
+        ],
+        "exposed": [
+          {
+            "name": "chartEl",
+            "type": "HTMLDivElement | null",
+            "description": "",
+            "tags": [],
+            "schema": {
+              "kind": "enum",
+              "type": "HTMLDivElement | null",
+              "schema": [
+                "null",
+                {
+                  "kind": "object",
+                  "type": "HTMLDivElement"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "legendWidth",
+            "type": "\"hug\" | \"fill\"",
+            "description": "",
+            "tags": [],
+            "schema": {
+              "kind": "enum",
+              "type": "\"hug\" | \"fill\"",
+              "schema": [
+                "\"hug\"",
+                "\"fill\""
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "legendHeight",
+            "type": "\"hug\" | \"fill\"",
+            "description": "",
+            "tags": [],
+            "schema": {
+              "kind": "enum",
+              "type": "\"hug\" | \"fill\"",
+              "schema": [
+                "\"hug\"",
+                "\"fill\""
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "flexDirection",
+            "type": "\"row\" | \"column\" | \"row-reverse\" | \"column-reverse\"",
+            "description": "",
+            "tags": [],
+            "schema": {
+              "kind": "enum",
+              "type": "\"row\" | \"column\" | \"row-reverse\" | \"column-reverse\"",
+              "schema": [
+                "\"row\"",
+                "\"column\"",
+                "\"row-reverse\"",
+                "\"column-reverse\""
+              ]
+            },
+            "declarations": []
+          }
+        ],
+        "sourceFiles": "../../src/shared/foundation-shared-visualization/components/FSChart.vue"
+      },
+      "argTypes": {
+        "height": {
+          "name": "height",
+          "description": "",
+          "type": {
+            "name": "string",
+            "required": false
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"100%\""
+            },
+            "category": "props"
+          }
+        },
+        "legendPosition": {
+          "name": "legendPosition",
+          "description": "",
+          "type": {
+            "name": "enum",
+            "value": [
+              "left",
+              "right",
+              "top",
+              "bottom"
+            ],
+            "required": false
+          },
+          "table": {
+            "type": {
+              "summary": "LegendPosition"
+            },
+            "defaultValue": {
+              "summary": "LegendPositions.Bottom"
+            },
+            "category": "props"
+          }
+        },
+        "option": {
+          "name": "option",
+          "description": "",
+          "type": {
+            "name": "object",
+            "value": {},
+            "required": true
+          },
+          "table": {
+            "type": {
+              "summary": "EChartsOption"
+            },
+            "category": "props"
+          }
+        },
+        "legend": {
+          "name": "legend",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "{}"
+          },
+          "table": {
+            "type": {
+              "summary": "{}"
+            },
+            "category": "slots"
+          }
+        },
+        "chartEl": {
+          "name": "chartEl",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "HTMLDivElement | null"
+          },
+          "table": {
+            "type": {
+              "summary": "HTMLDivElement | null"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "legendWidth": {
+          "name": "legendWidth",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "\"hug\" | \"fill\""
+          },
+          "table": {
+            "type": {
+              "summary": "\"hug\" | \"fill\""
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "legendHeight": {
+          "name": "legendHeight",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "\"hug\" | \"fill\""
+          },
+          "table": {
+            "type": {
+              "summary": "\"hug\" | \"fill\""
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "flexDirection": {
+          "name": "flexDirection",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "\"row\" | \"column\" | \"row-reverse\" | \"column-reverse\""
+          },
+          "table": {
+            "type": {
+              "summary": "\"row\" | \"column\" | \"row-reverse\" | \"column-reverse\""
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        }
+      },
+      "apiDescription": "## Props\n\n```\nexport type FSChartProps = {\n  /** @default \"100%\" */\n  height?: string;\n  /** @default LegendPositions.Bottom */\n  legendPosition?: LegendPosition;\n  option: EChartsOption;\n}\n```\n\n## Slots\n\nEach slot is typed with the props it passes to its content.\n\n```\nexport type FSChartSlots = {\n  legend: {};\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSChartExposed = {\n  chartEl: HTMLDivElement | null;\n  legendWidth: \"hug\" | \"fill\";\n  legendHeight: \"hug\" | \"fill\";\n  flexDirection: \"row\" | \"column\" | \"row-reverse\" | \"column-reverse\";\n}\n```",
+      "renderer": "vue3"
+    }
+  }
+}

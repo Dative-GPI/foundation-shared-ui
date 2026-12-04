@@ -1,0 +1,17 @@
+{
+  "components": {
+    "shared-components-selects-selectrole": {
+      "id": "shared-components-selects-selectrole",
+      "name": "FSSelectField",
+      "path": "./src/stories/shared/selects/SelectRole.stories.ts",
+      "stories": {
+        "shared-components-selects-selectrole--variations": {
+          "id": "shared-components-selects-selectrole--variations",
+          "name": "Variations",
+          "warning": "No static snippet: the `render` function could not be resolved statically."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

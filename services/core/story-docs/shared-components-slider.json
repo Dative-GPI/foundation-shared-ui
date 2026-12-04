@@ -1,0 +1,17 @@
+{
+  "components": {
+    "shared-components-slider": {
+      "id": "shared-components-slider",
+      "name": "FSSlider",
+      "path": "./src/stories/shared/Slider.stories.ts",
+      "stories": {
+        "shared-components-slider--variations": {
+          "id": "shared-components-slider--variations",
+          "name": "Variations",
+          "warning": "No static snippet: the `render` function could not be resolved statically."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

@@ -1,0 +1,1325 @@
+{
+  "components": {
+    "shared-components-map": {
+      "id": "shared-components-map",
+      "name": "FSMap",
+      "path": "./src/stories/shared/Map.stories.ts",
+      "jsDocTags": {},
+      "vueComponentMeta": {
+        "exportName": "default",
+        "displayName": "FSMap",
+        "name": "FSMap",
+        "type": 1,
+        "props": [
+          {
+            "name": "center",
+            "global": false,
+            "default": "null",
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "number[] | null | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "number[] | null | undefined",
+              "schema": [
+                "undefined",
+                "null",
+                {
+                  "kind": "array",
+                  "type": "number[]"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "height",
+            "global": false,
+            "default": "'400px'",
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "string | number | null | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "string | number | null | undefined",
+              "schema": [
+                "undefined",
+                "null",
+                "string",
+                "number"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "width",
+            "global": false,
+            "default": "'100%'",
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "string | number | string[] | number[] | null | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "string | number | string[] | number[] | null | undefined",
+              "schema": [
+                "undefined",
+                "null",
+                "string",
+                "number",
+                {
+                  "kind": "array",
+                  "type": "string[]"
+                },
+                {
+                  "kind": "array",
+                  "type": "number[]"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "disabled",
+            "global": false,
+            "default": "false",
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "boolean | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "boolean | undefined",
+              "schema": [
+                "undefined",
+                "false",
+                "true"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "grayscale",
+            "global": false,
+            "default": "false",
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "boolean | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "boolean | undefined",
+              "schema": [
+                "undefined",
+                "false",
+                "true"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "overlayMode",
+            "global": false,
+            "default": "MapOverlayPositions.Collapse",
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "MapOverlayPositions | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "MapOverlayPositions | undefined",
+              "schema": [
+                "undefined",
+                {
+                  "kind": "literal",
+                  "type": "MapOverlayPositions.Expand",
+                  "value": "\"expand\""
+                },
+                {
+                  "kind": "literal",
+                  "type": "MapOverlayPositions.Half",
+                  "value": "\"half\""
+                },
+                {
+                  "kind": "literal",
+                  "type": "MapOverlayPositions.Collapse",
+                  "value": "\"collapse\""
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "showMyLocation",
+            "global": false,
+            "default": "true",
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "boolean | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "boolean | undefined",
+              "schema": [
+                "undefined",
+                "false",
+                "true"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "showZoomButtons",
+            "global": false,
+            "default": "true",
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "boolean | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "boolean | undefined",
+              "schema": [
+                "undefined",
+                "false",
+                "true"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "enableScrollWheelZoom",
+            "global": false,
+            "default": "false",
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "boolean | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "boolean | undefined",
+              "schema": [
+                "undefined",
+                "false",
+                "true"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "bounds",
+            "global": false,
+            "default": "null",
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "L.LatLngBounds | null | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "L.LatLngBounds | null | undefined",
+              "schema": [
+                "undefined",
+                "null",
+                {
+                  "kind": "object",
+                  "type": "L.LatLngBounds"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "currentLayer",
+            "global": false,
+            "default": "MapLayers.Map",
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "MapLayers | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "MapLayers | undefined",
+              "schema": [
+                "undefined",
+                {
+                  "kind": "literal",
+                  "type": "MapLayers.Map",
+                  "value": "\"map\""
+                },
+                {
+                  "kind": "literal",
+                  "type": "MapLayers.Imagery",
+                  "value": "\"imagery\""
+                },
+                {
+                  "kind": "literal",
+                  "type": "MapLayers.Snow",
+                  "value": "\"snow\""
+                },
+                {
+                  "kind": "literal",
+                  "type": "MapLayers.OpenStreetMap",
+                  "value": "\"open-street-map\""
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "allowedLayers",
+            "global": false,
+            "default": "[MapLayers.Map, MapLayers.Imagery]",
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "MapLayers[] | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "MapLayers[] | undefined",
+              "schema": [
+                "undefined",
+                {
+                  "kind": "array",
+                  "type": "MapLayers[]"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "zoom",
+            "global": false,
+            "default": "16",
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "number | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "number | undefined",
+              "schema": [
+                "undefined",
+                "number"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "style",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "unknown",
+            "schema": "unknown",
+            "declarations": []
+          },
+          {
+            "name": "class",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "unknown",
+            "schema": "unknown",
+            "declarations": []
+          },
+          {
+            "name": "key",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "PropertyKey | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "PropertyKey | undefined",
+              "schema": [
+                "undefined",
+                "string",
+                "number",
+                "symbol"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "ref",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "VNodeRef | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "VNodeRef | undefined",
+              "schema": [
+                "undefined",
+                "string",
+                "Ref<any, any>",
+                {
+                  "kind": "event",
+                  "type": "(ref: Element | ComponentPublicInstance<{}, {}, {}, {}, {}, {}, {}, {}, false, ComponentOptionsBase<any, any, any, any, any, any, any, any, any, {}, {}, string, {}, {}, {}, string, ComponentProvideOptions>, ... 4 more ..., any> | null, refs: Record<...>): void"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "ref_for",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "boolean | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "boolean | undefined",
+              "schema": [
+                "undefined",
+                "false",
+                "true"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "ref_key",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "string | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "string | undefined",
+              "schema": [
+                "undefined",
+                "string"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "onVue:beforeMount",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "VNodeMountHook | VNodeMountHook[] | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "VNodeMountHook | VNodeMountHook[] | undefined",
+              "schema": [
+                "undefined",
+                {
+                  "kind": "event",
+                  "type": "(vnode: VNode<RendererNode, RendererElement, { [key: string]: any; }>): void"
+                },
+                {
+                  "kind": "array",
+                  "type": "VNodeMountHook[]"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "onVue:mounted",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "VNodeMountHook | VNodeMountHook[] | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "VNodeMountHook | VNodeMountHook[] | undefined",
+              "schema": [
+                "undefined",
+                {
+                  "kind": "event",
+                  "type": "(vnode: VNode<RendererNode, RendererElement, { [key: string]: any; }>): void"
+                },
+                {
+                  "kind": "array",
+                  "type": "VNodeMountHook[]"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "onVue:beforeUpdate",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "VNodeUpdateHook | VNodeUpdateHook[] | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "VNodeUpdateHook | VNodeUpdateHook[] | undefined",
+              "schema": [
+                "undefined",
+                {
+                  "kind": "event",
+                  "type": "(vnode: VNode<RendererNode, RendererElement, { [key: string]: any; }>, oldVNode: VNode<RendererNode, RendererElement, { ...; }>): void"
+                },
+                {
+                  "kind": "array",
+                  "type": "VNodeUpdateHook[]"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "onVue:updated",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "VNodeUpdateHook | VNodeUpdateHook[] | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "VNodeUpdateHook | VNodeUpdateHook[] | undefined",
+              "schema": [
+                "undefined",
+                {
+                  "kind": "event",
+                  "type": "(vnode: VNode<RendererNode, RendererElement, { [key: string]: any; }>, oldVNode: VNode<RendererNode, RendererElement, { ...; }>): void"
+                },
+                {
+                  "kind": "array",
+                  "type": "VNodeUpdateHook[]"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "onVue:beforeUnmount",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "VNodeMountHook | VNodeMountHook[] | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "VNodeMountHook | VNodeMountHook[] | undefined",
+              "schema": [
+                "undefined",
+                {
+                  "kind": "event",
+                  "type": "(vnode: VNode<RendererNode, RendererElement, { [key: string]: any; }>): void"
+                },
+                {
+                  "kind": "array",
+                  "type": "VNodeMountHook[]"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "onVue:unmounted",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "VNodeMountHook | VNodeMountHook[] | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "VNodeMountHook | VNodeMountHook[] | undefined",
+              "schema": [
+                "undefined",
+                {
+                  "kind": "event",
+                  "type": "(vnode: VNode<RendererNode, RendererElement, { [key: string]: any; }>): void"
+                },
+                {
+                  "kind": "array",
+                  "type": "VNodeMountHook[]"
+                }
+              ]
+            },
+            "declarations": []
+          }
+        ],
+        "events": [
+          {
+            "name": "update:currentLayer",
+            "description": "",
+            "tags": [],
+            "type": "any[]",
+            "signature": "(event: \"update:currentLayer\", ...args: any[]): void",
+            "schema": [
+              "any"
+            ],
+            "declarations": []
+          },
+          {
+            "name": "update:overlayMode",
+            "description": "",
+            "tags": [],
+            "type": "any[]",
+            "signature": "(event: \"update:overlayMode\", ...args: any[]): void",
+            "schema": [
+              "any"
+            ],
+            "declarations": []
+          },
+          {
+            "name": "click:latlng",
+            "description": "",
+            "tags": [],
+            "type": "any[]",
+            "signature": "(event: \"click:latlng\", ...args: any[]): void",
+            "schema": [
+              "any"
+            ],
+            "declarations": []
+          },
+          {
+            "name": "update:zoom",
+            "description": "",
+            "tags": [],
+            "type": "any[]",
+            "signature": "(event: \"update:zoom\", ...args: any[]): void",
+            "schema": [
+              "any"
+            ],
+            "declarations": []
+          },
+          {
+            "name": "update:center",
+            "description": "",
+            "tags": [],
+            "type": "any[]",
+            "signature": "(event: \"update:center\", ...args: any[]): void",
+            "schema": [
+              "any"
+            ],
+            "declarations": []
+          }
+        ],
+        "slots": [
+          {
+            "name": "default",
+            "description": "",
+            "type": "{}",
+            "schema": "{}",
+            "tags": []
+          }
+        ],
+        "exposed": [
+          {
+            "name": "ColorEnum",
+            "type": "typeof ColorEnum",
+            "description": "",
+            "tags": [],
+            "schema": {
+              "kind": "object",
+              "type": "typeof ColorEnum"
+            },
+            "declarations": []
+          },
+          {
+            "name": "leafletContainer",
+            "type": "HTMLElement | undefined",
+            "description": "",
+            "tags": [],
+            "schema": {
+              "kind": "enum",
+              "type": "HTMLElement | undefined",
+              "schema": [
+                "undefined",
+                {
+                  "kind": "object",
+                  "type": "HTMLElement"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "overlayHeight",
+            "type": "number | undefined",
+            "description": "",
+            "tags": [],
+            "schema": {
+              "kind": "enum",
+              "type": "number | undefined",
+              "schema": [
+                "undefined",
+                "number"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "overlayWidth",
+            "type": "number | undefined",
+            "description": "",
+            "tags": [],
+            "schema": {
+              "kind": "enum",
+              "type": "number | undefined",
+              "schema": [
+                "undefined",
+                "number"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "map",
+            "type": "L.Map | null",
+            "description": "",
+            "tags": [],
+            "schema": {
+              "kind": "enum",
+              "type": "L.Map | null",
+              "schema": [
+                "null",
+                {
+                  "kind": "object",
+                  "type": "L.Map"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "actualLayer",
+            "type": "any",
+            "description": "",
+            "tags": [],
+            "schema": "any",
+            "declarations": []
+          },
+          {
+            "name": "layers",
+            "type": "any[]",
+            "description": "",
+            "tags": [],
+            "schema": {
+              "kind": "array",
+              "type": "any[]"
+            },
+            "declarations": []
+          },
+          {
+            "name": "gpsPosition",
+            "type": "L.LatLng | null",
+            "description": "",
+            "tags": [],
+            "schema": {
+              "kind": "enum",
+              "type": "L.LatLng | null",
+              "schema": [
+                "null",
+                {
+                  "kind": "object",
+                  "type": "L.LatLng"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "overlaySlots",
+            "type": "Record<string, unknown>",
+            "description": "",
+            "tags": [],
+            "schema": "Record<string, unknown>",
+            "declarations": []
+          }
+        ],
+        "sourceFiles": "../../src/shared/foundation-shared-components/components/map/FSMap.vue"
+      },
+      "argTypes": {
+        "center": {
+          "name": "center",
+          "description": "",
+          "type": {
+            "name": "union",
+            "value": [
+              {
+                "name": "other",
+                "value": "null",
+                "required": false
+              },
+              {
+                "name": "other",
+                "value": "number[]",
+                "required": false
+              }
+            ],
+            "required": false
+          },
+          "table": {
+            "type": {
+              "summary": "number[] | null"
+            },
+            "defaultValue": {
+              "summary": "null"
+            },
+            "category": "props"
+          }
+        },
+        "height": {
+          "name": "height",
+          "description": "",
+          "type": {
+            "name": "union",
+            "value": [
+              {
+                "name": "other",
+                "value": "null",
+                "required": false
+              },
+              {
+                "name": "string",
+                "required": false
+              },
+              {
+                "name": "number",
+                "required": false
+              }
+            ],
+            "required": false
+          },
+          "table": {
+            "type": {
+              "summary": "string | number | null"
+            },
+            "defaultValue": {
+              "summary": "'400px'"
+            },
+            "category": "props"
+          }
+        },
+        "width": {
+          "name": "width",
+          "description": "",
+          "type": {
+            "name": "union",
+            "value": [
+              {
+                "name": "other",
+                "value": "null",
+                "required": false
+              },
+              {
+                "name": "string",
+                "required": false
+              },
+              {
+                "name": "number",
+                "required": false
+              },
+              {
+                "name": "other",
+                "value": "string[]",
+                "required": false
+              },
+              {
+                "name": "other",
+                "value": "number[]",
+                "required": false
+              }
+            ],
+            "required": false
+          },
+          "table": {
+            "type": {
+              "summary": "string | number | string[] | number[] | null"
+            },
+            "defaultValue": {
+              "summary": "'100%'"
+            },
+            "category": "props"
+          }
+        },
+        "disabled": {
+          "name": "disabled",
+          "description": "",
+          "type": {
+            "name": "boolean",
+            "required": false
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "props"
+          }
+        },
+        "grayscale": {
+          "name": "grayscale",
+          "description": "",
+          "type": {
+            "name": "boolean",
+            "required": false
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "props"
+          }
+        },
+        "overlayMode": {
+          "name": "overlayMode",
+          "description": "",
+          "type": {
+            "name": "enum",
+            "value": [
+              "expand",
+              "half",
+              "collapse"
+            ],
+            "required": false
+          },
+          "options": [
+            "expand",
+            "half",
+            "collapse"
+          ],
+          "control": {
+            "labels": {
+              "expand": "MapOverlayPositions.Expand",
+              "half": "MapOverlayPositions.Half",
+              "collapse": "MapOverlayPositions.Collapse"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "MapOverlayPositions",
+              "detail": "MapOverlayPositions {\n  Expand = 'expand'\n  Half = 'half'\n  Collapse = 'collapse'\n}"
+            },
+            "defaultValue": {
+              "summary": "MapOverlayPositions.Collapse"
+            },
+            "category": "props"
+          }
+        },
+        "showMyLocation": {
+          "name": "showMyLocation",
+          "description": "",
+          "type": {
+            "name": "boolean",
+            "required": false
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "true"
+            },
+            "category": "props"
+          }
+        },
+        "showZoomButtons": {
+          "name": "showZoomButtons",
+          "description": "",
+          "type": {
+            "name": "boolean",
+            "required": false
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "true"
+            },
+            "category": "props"
+          }
+        },
+        "enableScrollWheelZoom": {
+          "name": "enableScrollWheelZoom",
+          "description": "",
+          "type": {
+            "name": "boolean",
+            "required": false
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "props"
+          }
+        },
+        "bounds": {
+          "name": "bounds",
+          "description": "",
+          "type": {
+            "name": "union",
+            "value": [
+              {
+                "name": "other",
+                "value": "null",
+                "required": false
+              },
+              {
+                "name": "object",
+                "value": {},
+                "required": false
+              }
+            ],
+            "required": false
+          },
+          "table": {
+            "type": {
+              "summary": "L.LatLngBounds | null"
+            },
+            "defaultValue": {
+              "summary": "null"
+            },
+            "category": "props"
+          }
+        },
+        "currentLayer": {
+          "name": "currentLayer",
+          "description": "",
+          "type": {
+            "name": "enum",
+            "value": [
+              "map",
+              "imagery",
+              "snow",
+              "open-street-map"
+            ],
+            "required": false
+          },
+          "options": [
+            "map",
+            "imagery",
+            "snow",
+            "open-street-map"
+          ],
+          "control": {
+            "labels": {
+              "map": "MapLayers.Map",
+              "imagery": "MapLayers.Imagery",
+              "snow": "MapLayers.Snow",
+              "open-street-map": "MapLayers.OpenStreetMap"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "MapLayers",
+              "detail": "MapLayers {\n  Map = 'map'\n  Imagery = 'imagery'\n  Snow = 'snow'\n  OpenStreetMap = 'open-street-map'\n}"
+            },
+            "defaultValue": {
+              "summary": "MapLayers.Map"
+            },
+            "category": "props"
+          }
+        },
+        "allowedLayers": {
+          "name": "allowedLayers",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "MapLayers[] | undefined",
+            "required": false
+          },
+          "table": {
+            "type": {
+              "summary": "MapLayers[]"
+            },
+            "defaultValue": {
+              "summary": "[MapLayers.Map, MapLayers.Imagery]"
+            },
+            "category": "props"
+          }
+        },
+        "zoom": {
+          "name": "zoom",
+          "description": "",
+          "type": {
+            "name": "number",
+            "required": false
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "16"
+            },
+            "category": "props"
+          }
+        },
+        "update:currentLayer": {
+          "name": "update:currentLayer",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "any[]"
+          },
+          "table": {
+            "type": {
+              "summary": "any[]"
+            },
+            "category": "events"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "update:overlayMode": {
+          "name": "update:overlayMode",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "any[]"
+          },
+          "table": {
+            "type": {
+              "summary": "any[]"
+            },
+            "category": "events"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "click:latlng": {
+          "name": "click:latlng",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "any[]"
+          },
+          "table": {
+            "type": {
+              "summary": "any[]"
+            },
+            "category": "events"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "update:zoom": {
+          "name": "update:zoom",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "any[]"
+          },
+          "table": {
+            "type": {
+              "summary": "any[]"
+            },
+            "category": "events"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "update:center": {
+          "name": "update:center",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "any[]"
+          },
+          "table": {
+            "type": {
+              "summary": "any[]"
+            },
+            "category": "events"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "default": {
+          "name": "default",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "{}"
+          },
+          "table": {
+            "type": {
+              "summary": "{}"
+            },
+            "category": "slots"
+          }
+        },
+        "ColorEnum": {
+          "name": "ColorEnum",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "typeof ColorEnum"
+          },
+          "table": {
+            "type": {
+              "summary": "typeof ColorEnum"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "leafletContainer": {
+          "name": "leafletContainer",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "HTMLElement | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "HTMLElement"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "overlayHeight": {
+          "name": "overlayHeight",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "number | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "overlayWidth": {
+          "name": "overlayWidth",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "number | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "map": {
+          "name": "map",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "L.Map | null"
+          },
+          "table": {
+            "type": {
+              "summary": "L.Map | null"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "actualLayer": {
+          "name": "actualLayer",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "any"
+          },
+          "table": {
+            "type": {
+              "summary": "any"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "layers": {
+          "name": "layers",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "any[]"
+          },
+          "table": {
+            "type": {
+              "summary": "any[]"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "gpsPosition": {
+          "name": "gpsPosition",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "L.LatLng | null"
+          },
+          "table": {
+            "type": {
+              "summary": "L.LatLng | null"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "overlaySlots": {
+          "name": "overlaySlots",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "Record<string, unknown>"
+          },
+          "table": {
+            "type": {
+              "summary": "Record<string, unknown>"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        }
+      },
+      "apiDescription": "## Models\n\nTwo-way bindings. Bind each one with the `v-model` syntax shown next to it — do not pass the prop and listen to its `update:` event separately.\n\n```\nexport type FSMapModels = {\n  /** @default null */\n  center?: number[] | null; // v-model:center=\"...\"\n  /** @default MapOverlayPositions.Collapse */\n  overlayMode?: MapOverlayPositions; // v-model:overlayMode=\"...\"\n  /** @default MapLayers.Map */\n  currentLayer?: MapLayers; // v-model:currentLayer=\"...\"\n  /** @default 16 */\n  zoom?: number; // v-model:zoom=\"...\"\n}\n```\n\n## Props\n\n```\nexport type FSMapProps = {\n  /** @default '400px' */\n  height?: string | number | null;\n  /** @default '100%' */\n  width?: string | number | string[] | number[] | null;\n  /** @default false */\n  disabled?: boolean;\n  /** @default false */\n  grayscale?: boolean;\n  /** @default true */\n  showMyLocation?: boolean;\n  /** @default true */\n  showZoomButtons?: boolean;\n  /** @default false */\n  enableScrollWheelZoom?: boolean;\n  /** @default null */\n  bounds?: L.LatLngBounds | null;\n  /** @default [MapLayers.Map, MapLayers.Imagery] */\n  allowedLayers?: MapLayers[];\n}\n```\n\n## Events\n\n```\nexport type FSMapEvents = {\n  \"update:currentLayer\": any[];\n  \"update:overlayMode\": any[];\n  \"click:latlng\": any[];\n  \"update:zoom\": any[];\n  \"update:center\": any[];\n}\n```\n\n## Slots\n\nEach slot is typed with the props it passes to its content.\n\n```\nexport type FSMapSlots = {\n  default: {};\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSMapExposed = {\n  ColorEnum: typeof ColorEnum;\n  leafletContainer: HTMLElement | undefined;\n  overlayHeight: number | undefined;\n  overlayWidth: number | undefined;\n  map: L.Map | null;\n  actualLayer: any;\n  layers: any[];\n  gpsPosition: L.LatLng | null;\n  overlaySlots: Record<string, unknown>;\n}\n```",
+      "renderer": "vue3"
+    }
+  }
+}

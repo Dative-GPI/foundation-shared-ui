@@ -1,0 +1,22 @@
+{
+  "components": {
+    "shared-components-tiles-userorganisation": {
+      "id": "shared-components-tiles-userorganisation",
+      "name": "FSUserOrganisationTileUI",
+      "path": "./src/stories/shared/tiles/UserOrganisation.stories.ts",
+      "stories": {
+        "shared-components-tiles-userorganisation--variations": {
+          "id": "shared-components-tiles-userorganisation--variations",
+          "name": "Variations",
+          "warning": "No static snippet: the `render` function could not be resolved statically."
+        },
+        "shared-components-tiles-userorganisation--imageless": {
+          "id": "shared-components-tiles-userorganisation--imageless",
+          "name": "Imageless",
+          "warning": "No static snippet: the `render` function could not be resolved statically."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

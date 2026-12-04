@@ -1,0 +1,22 @@
+{
+  "components": {
+    "shared-components-input-fields-translaterichtextfield": {
+      "id": "shared-components-input-fields-translaterichtextfield",
+      "name": "FSTranslateRichTextField",
+      "path": "./src/stories/shared/inputFields/TranslateRichTextField.stories.ts",
+      "stories": {
+        "shared-components-input-fields-translaterichtextfield--default": {
+          "id": "shared-components-input-fields-translaterichtextfield--default",
+          "name": "Default",
+          "warning": "No static snippet: the `render` function could not be resolved statically."
+        },
+        "shared-components-input-fields-translaterichtextfield--translation-object": {
+          "id": "shared-components-input-fields-translaterichtextfield--translation-object",
+          "name": "Translation Object",
+          "warning": "No static snippet: the `render` function could not be resolved statically."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

@@ -1,0 +1,17 @@
+{
+  "components": {
+    "shared-components-toggleset": {
+      "id": "shared-components-toggleset",
+      "name": "FSToggleSet",
+      "path": "./src/stories/shared/ToggleSet.stories.ts",
+      "stories": {
+        "shared-components-toggleset--variations": {
+          "id": "shared-components-toggleset--variations",
+          "name": "Variations",
+          "warning": "No static snippet: `args: {\n  values1: [...Array(10).keys()].map(i => ({\n    id: i.toString(),\n    label: `Choice number ${i + 1}`\n  })),\n  value1: [],\n  values2: [{\n    id: \"1\",\n    prependIcon: \"mdi-home-thermometer-outline\",\n    label: \"Keep at room temperature\"\n  }, {\n    id: \"2\",\n    prependIcon: \"mdi-pool-thermometer\",\n    label: \"Keep just nice for skinny dipping\"\n  }, {\n    id: \"3\",\n    prependIcon: \"mdi-snowflake-thermometer\",\n    label: \"Keep cool\"\n  }, {\n    id: \"4\",\n    prependIcon: \"mdi-sun-thermometer-outline\",\n    label: \"Keep at full power of the sun\"\n  }],\n  value2: null,\n  values3: [...Array(10).keys()].map(i => ({\n    id: i.toString(),\n    label: `Skier ${i + 1}`\n  })),\n  value3: [],\n  value4: \"0\"\n}` could not be resolved statically."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

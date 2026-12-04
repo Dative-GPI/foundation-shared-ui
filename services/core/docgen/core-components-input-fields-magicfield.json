@@ -1,0 +1,744 @@
+{
+  "components": {
+    "core-components-input-fields-magicfield": {
+      "id": "core-components-input-fields-magicfield",
+      "name": "FSMagicField",
+      "path": "./src/stories/core/fields/MagicField.stories.ts",
+      "jsDocTags": {},
+      "vueComponentMeta": {
+        "exportName": "default",
+        "displayName": "FSMagicField",
+        "name": "FSMagicField",
+        "type": 1,
+        "props": [
+          {
+            "name": "type",
+            "global": false,
+            "default": "MagicFieldType.TextField",
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "MagicFieldType | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "MagicFieldType | undefined",
+              "schema": [
+                "undefined",
+                {
+                  "kind": "literal",
+                  "type": "MagicFieldType.None",
+                  "value": "0"
+                },
+                {
+                  "kind": "literal",
+                  "type": "MagicFieldType.NumberField",
+                  "value": "1"
+                },
+                {
+                  "kind": "literal",
+                  "type": "MagicFieldType.Switch",
+                  "value": "2"
+                },
+                {
+                  "kind": "literal",
+                  "type": "MagicFieldType.TextField",
+                  "value": "3"
+                },
+                {
+                  "kind": "literal",
+                  "type": "MagicFieldType.DateTimeField",
+                  "value": "4"
+                },
+                {
+                  "kind": "literal",
+                  "type": "MagicFieldType.IconField",
+                  "value": "5"
+                },
+                {
+                  "kind": "literal",
+                  "type": "MagicFieldType.TimeField",
+                  "value": "6"
+                },
+                {
+                  "kind": "literal",
+                  "type": "MagicFieldType.TimeStepField",
+                  "value": "7"
+                },
+                {
+                  "kind": "literal",
+                  "type": "MagicFieldType.PlotPerField",
+                  "value": "8"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "meta",
+            "global": false,
+            "default": "{}",
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "Record<string, any> | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "Record<string, any> | undefined",
+              "schema": [
+                "undefined",
+                "Record<string, any>"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "modelValue",
+            "global": false,
+            "default": "null",
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "string | null | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "string | null | undefined",
+              "schema": [
+                "undefined",
+                "null",
+                "string"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "allowedValues",
+            "global": false,
+            "default": "[]",
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "{ value: string; label: string; }[] | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "{ value: string; label: string; }[] | undefined",
+              "schema": [
+                "undefined",
+                {
+                  "kind": "array",
+                  "type": "{ value: string; label: string; }[]"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "useOnlyAllowedValues",
+            "global": false,
+            "default": "false",
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "boolean | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "boolean | undefined",
+              "schema": [
+                "undefined",
+                "false",
+                "true"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "style",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "unknown",
+            "schema": "unknown",
+            "declarations": []
+          },
+          {
+            "name": "class",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "unknown",
+            "schema": "unknown",
+            "declarations": []
+          },
+          {
+            "name": "key",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "PropertyKey | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "PropertyKey | undefined",
+              "schema": [
+                "undefined",
+                "string",
+                "number",
+                "symbol"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "ref",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "VNodeRef | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "VNodeRef | undefined",
+              "schema": [
+                "undefined",
+                "string",
+                "Ref<any, any>",
+                {
+                  "kind": "event",
+                  "type": "(ref: Element | ComponentPublicInstance<{}, {}, {}, {}, {}, {}, {}, {}, false, ComponentOptionsBase<any, any, any, any, any, any, any, any, any, {}, {}, string, {}, {}, {}, string, ComponentProvideOptions>, ... 4 more ..., any> | null, refs: Record<...>): void"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "ref_for",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "boolean | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "boolean | undefined",
+              "schema": [
+                "undefined",
+                "false",
+                "true"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "ref_key",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "string | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "string | undefined",
+              "schema": [
+                "undefined",
+                "string"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "onVue:beforeMount",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "VNodeMountHook | VNodeMountHook[] | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "VNodeMountHook | VNodeMountHook[] | undefined",
+              "schema": [
+                "undefined",
+                {
+                  "kind": "event",
+                  "type": "(vnode: VNode<RendererNode, RendererElement, { [key: string]: any; }>): void"
+                },
+                {
+                  "kind": "array",
+                  "type": "VNodeMountHook[]"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "onVue:mounted",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "VNodeMountHook | VNodeMountHook[] | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "VNodeMountHook | VNodeMountHook[] | undefined",
+              "schema": [
+                "undefined",
+                {
+                  "kind": "event",
+                  "type": "(vnode: VNode<RendererNode, RendererElement, { [key: string]: any; }>): void"
+                },
+                {
+                  "kind": "array",
+                  "type": "VNodeMountHook[]"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "onVue:beforeUpdate",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "VNodeUpdateHook | VNodeUpdateHook[] | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "VNodeUpdateHook | VNodeUpdateHook[] | undefined",
+              "schema": [
+                "undefined",
+                {
+                  "kind": "event",
+                  "type": "(vnode: VNode<RendererNode, RendererElement, { [key: string]: any; }>, oldVNode: VNode<RendererNode, RendererElement, { ...; }>): void"
+                },
+                {
+                  "kind": "array",
+                  "type": "VNodeUpdateHook[]"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "onVue:updated",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "VNodeUpdateHook | VNodeUpdateHook[] | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "VNodeUpdateHook | VNodeUpdateHook[] | undefined",
+              "schema": [
+                "undefined",
+                {
+                  "kind": "event",
+                  "type": "(vnode: VNode<RendererNode, RendererElement, { [key: string]: any; }>, oldVNode: VNode<RendererNode, RendererElement, { ...; }>): void"
+                },
+                {
+                  "kind": "array",
+                  "type": "VNodeUpdateHook[]"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "onVue:beforeUnmount",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "VNodeMountHook | VNodeMountHook[] | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "VNodeMountHook | VNodeMountHook[] | undefined",
+              "schema": [
+                "undefined",
+                {
+                  "kind": "event",
+                  "type": "(vnode: VNode<RendererNode, RendererElement, { [key: string]: any; }>): void"
+                },
+                {
+                  "kind": "array",
+                  "type": "VNodeMountHook[]"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "onVue:unmounted",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "VNodeMountHook | VNodeMountHook[] | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "VNodeMountHook | VNodeMountHook[] | undefined",
+              "schema": [
+                "undefined",
+                {
+                  "kind": "event",
+                  "type": "(vnode: VNode<RendererNode, RendererElement, { [key: string]: any; }>): void"
+                },
+                {
+                  "kind": "array",
+                  "type": "VNodeMountHook[]"
+                }
+              ]
+            },
+            "declarations": []
+          }
+        ],
+        "events": [
+          {
+            "name": "update:modelValue",
+            "description": "",
+            "tags": [],
+            "type": "any[]",
+            "signature": "(event: \"update:modelValue\", ...args: any[]): void",
+            "schema": [
+              "any"
+            ],
+            "declarations": []
+          }
+        ],
+        "slots": [],
+        "exposed": [
+          {
+            "name": "MagicFieldType",
+            "type": "typeof MagicFieldType",
+            "description": "",
+            "tags": [],
+            "schema": {
+              "kind": "object",
+              "type": "typeof MagicFieldType"
+            },
+            "declarations": []
+          },
+          {
+            "name": "valueToInput",
+            "type": "any",
+            "description": "",
+            "tags": [],
+            "schema": "any",
+            "declarations": []
+          },
+          {
+            "name": "bindedProps",
+            "type": "{ showSelector: any; } | { showSelector?: undefined; }",
+            "description": "",
+            "tags": [],
+            "schema": {
+              "kind": "enum",
+              "type": "{ showSelector: any; } | { showSelector?: undefined; }",
+              "schema": [
+                {
+                  "kind": "object",
+                  "type": "{ showSelector: any; }"
+                },
+                {
+                  "kind": "object",
+                  "type": "{ showSelector?: undefined; }"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "items",
+            "type": "{ value: string; label: string | null; }[]",
+            "description": "",
+            "tags": [],
+            "schema": {
+              "kind": "array",
+              "type": "{ value: string; label: string | null; }[]"
+            },
+            "declarations": []
+          },
+          {
+            "name": "inputToValue",
+            "type": "(value: any) => void",
+            "description": "",
+            "tags": [],
+            "schema": {
+              "kind": "event",
+              "type": "(value: any): void"
+            },
+            "declarations": []
+          },
+          {
+            "name": "get",
+            "type": "(code: MagicFieldType) => Component | null",
+            "description": "",
+            "tags": [],
+            "schema": {
+              "kind": "event",
+              "type": "(code: MagicFieldType): Component | null"
+            },
+            "declarations": []
+          }
+        ],
+        "sourceFiles": "../../src/core/foundation-core-components/components/fields/FSMagicField.vue"
+      },
+      "argTypes": {
+        "type": {
+          "name": "type",
+          "description": "",
+          "type": {
+            "name": "enum",
+            "value": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ],
+            "required": false
+          },
+          "options": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "control": {
+            "labels": {
+              "0": "MagicFieldType.None",
+              "1": "MagicFieldType.NumberField",
+              "2": "MagicFieldType.Switch",
+              "3": "MagicFieldType.TextField",
+              "4": "MagicFieldType.DateTimeField",
+              "5": "MagicFieldType.IconField",
+              "6": "MagicFieldType.TimeField",
+              "7": "MagicFieldType.TimeStepField",
+              "8": "MagicFieldType.PlotPerField"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "MagicFieldType",
+              "detail": "MagicFieldType {\n  None = 0\n  NumberField = 1\n  Switch = 2\n  TextField = 3\n  DateTimeField = 4\n  IconField = 5\n  TimeField = 6\n  TimeStepField = 7\n  PlotPerField = 8\n}"
+            },
+            "defaultValue": {
+              "summary": "MagicFieldType.TextField"
+            },
+            "category": "props"
+          }
+        },
+        "meta": {
+          "name": "meta",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "Record<string, any> | undefined",
+            "required": false
+          },
+          "table": {
+            "type": {
+              "summary": "Record<string, any>"
+            },
+            "defaultValue": {
+              "summary": "{}"
+            },
+            "category": "props"
+          }
+        },
+        "modelValue": {
+          "name": "modelValue",
+          "description": "",
+          "type": {
+            "name": "union",
+            "value": [
+              {
+                "name": "other",
+                "value": "null",
+                "required": false
+              },
+              {
+                "name": "string",
+                "required": false
+              }
+            ],
+            "required": false
+          },
+          "table": {
+            "type": {
+              "summary": "string | null"
+            },
+            "defaultValue": {
+              "summary": "null"
+            },
+            "category": "props"
+          }
+        },
+        "allowedValues": {
+          "name": "allowedValues",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "{ value: string; label: string; }[] | undefined",
+            "required": false
+          },
+          "table": {
+            "type": {
+              "summary": "{ value: string; label: string; }[]"
+            },
+            "defaultValue": {
+              "summary": "[]"
+            },
+            "category": "props"
+          }
+        },
+        "useOnlyAllowedValues": {
+          "name": "useOnlyAllowedValues",
+          "description": "",
+          "type": {
+            "name": "boolean",
+            "required": false
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "props"
+          }
+        },
+        "update:modelValue": {
+          "name": "update:modelValue",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "any[]"
+          },
+          "table": {
+            "type": {
+              "summary": "any[]"
+            },
+            "category": "events"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "MagicFieldType": {
+          "name": "MagicFieldType",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "typeof MagicFieldType"
+          },
+          "table": {
+            "type": {
+              "summary": "typeof MagicFieldType"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "valueToInput": {
+          "name": "valueToInput",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "any"
+          },
+          "table": {
+            "type": {
+              "summary": "any"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "bindedProps": {
+          "name": "bindedProps",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "{ showSelector: any; } | { showSelector?: undefined; }"
+          },
+          "table": {
+            "type": {
+              "summary": "{ showSelector: any; } | { showSelector?: undefined; }"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "items": {
+          "name": "items",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "{ value: string; label: string | null; }[]"
+          },
+          "table": {
+            "type": {
+              "summary": "{ value: string; label: string | null; }[]"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "inputToValue": {
+          "name": "inputToValue",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "(value: any) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(value: any) => void"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "get": {
+          "name": "get",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "(code: MagicFieldType) => Component | null"
+          },
+          "table": {
+            "type": {
+              "summary": "(code: MagicFieldType) => Component | null"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        }
+      },
+      "apiDescription": "## Models\n\nTwo-way bindings. Bind each one with the `v-model` syntax shown next to it — do not pass the prop and listen to its `update:` event separately.\n\n```\nexport type FSMagicFieldModels = {\n  /** @default null */\n  modelValue?: string | null; // v-model=\"...\"\n}\n```\n\n## Props\n\n```\nexport type FSMagicFieldProps = {\n  /** @default MagicFieldType.TextField */\n  type?: MagicFieldType;\n  /** @default {} */\n  meta?: Record<string, any>;\n  /** @default [] */\n  allowedValues?: { value: string; label: string; }[];\n  /** @default false */\n  useOnlyAllowedValues?: boolean;\n}\n```\n\n## Events\n\n```\nexport type FSMagicFieldEvents = {\n  \"update:modelValue\": any[];\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSMagicFieldExposed = {\n  MagicFieldType: typeof MagicFieldType;\n  valueToInput: any;\n  bindedProps: { showSelector: any; } | { showSelector?: undefined; };\n  items: { value: string; label: string | null; }[];\n  inputToValue: (value: any) => void;\n  get: (code: MagicFieldType) => Component | null;\n}\n```",
+      "renderer": "vue3"
+    }
+  }
+}

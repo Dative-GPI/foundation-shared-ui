@@ -1,0 +1,17 @@
+{
+  "components": {
+    "shared-components-treeview": {
+      "id": "shared-components-treeview",
+      "name": "FSTreeView",
+      "path": "./src/stories/shared/TreeView.stories.ts",
+      "stories": {
+        "shared-components-treeview--variations": {
+          "id": "shared-components-treeview--variations",
+          "name": "Variations",
+          "warning": "No static snippet: the `render` function could not be resolved statically."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

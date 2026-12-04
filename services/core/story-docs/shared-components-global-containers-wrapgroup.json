@@ -1,0 +1,17 @@
+{
+  "components": {
+    "shared-components-global-containers-wrapgroup": {
+      "id": "shared-components-global-containers-wrapgroup",
+      "name": "FSWrapGroup",
+      "path": "./src/stories/shared/global/containers/WrapGroup.stories.ts",
+      "stories": {
+        "shared-components-global-containers-wrapgroup--default": {
+          "id": "shared-components-global-containers-wrapgroup--default",
+          "name": "Default",
+          "warning": "No static snippet: the story template could not be resolved statically."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

@@ -1,0 +1,1258 @@
+{
+  "components": {
+    "shared-components-rangepicker": {
+      "id": "shared-components-rangepicker",
+      "name": "FSRangePicker",
+      "path": "./src/stories/shared/RangePicker.stories.ts",
+      "jsDocTags": {},
+      "vueComponentMeta": {
+        "exportName": "default",
+        "displayName": "FSRangePicker",
+        "name": "FSRangePicker",
+        "type": 1,
+        "props": [
+          {
+            "name": "required",
+            "global": false,
+            "default": "false",
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "boolean | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "boolean | undefined",
+              "schema": [
+                "undefined",
+                "false",
+                "true"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "maxWidth",
+            "global": false,
+            "default": "null",
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "string | null | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "string | null | undefined",
+              "schema": [
+                "undefined",
+                "null",
+                "string"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "description",
+            "global": false,
+            "default": "null",
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "string | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "string | undefined",
+              "schema": [
+                "undefined",
+                "string"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "hideHeader",
+            "global": false,
+            "default": "false",
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "boolean | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "boolean | undefined",
+              "schema": [
+                "undefined",
+                "false",
+                "true"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "disabled",
+            "global": false,
+            "default": "false",
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "boolean | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "boolean | undefined",
+              "schema": [
+                "undefined",
+                "false",
+                "true"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "mode",
+            "global": false,
+            "default": "'single'",
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "\"single\" | \"range\" | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "\"single\" | \"range\" | undefined",
+              "schema": [
+                "undefined",
+                "\"single\"",
+                "\"range\""
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "playable",
+            "global": false,
+            "default": "true",
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "boolean | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "boolean | undefined",
+              "schema": [
+                "undefined",
+                "false",
+                "true"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "stepTime",
+            "global": false,
+            "default": "60000",
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "number | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "number | undefined",
+              "schema": [
+                "undefined",
+                "number"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "playingStepDuration",
+            "global": false,
+            "default": "50",
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "number | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "number | undefined",
+              "schema": [
+                "undefined",
+                "number"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "label",
+            "global": false,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "string | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "string | undefined",
+              "schema": [
+                "undefined",
+                "string"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "style",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "unknown",
+            "schema": "unknown",
+            "declarations": []
+          },
+          {
+            "name": "class",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "unknown",
+            "schema": "unknown",
+            "declarations": []
+          },
+          {
+            "name": "modelValue",
+            "global": false,
+            "description": "",
+            "tags": [],
+            "required": true,
+            "type": "[number, number]",
+            "schema": {
+              "kind": "array",
+              "type": "[number, number]"
+            },
+            "declarations": []
+          },
+          {
+            "name": "key",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "PropertyKey | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "PropertyKey | undefined",
+              "schema": [
+                "undefined",
+                "string",
+                "number",
+                "symbol"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "ref",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "VNodeRef | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "VNodeRef | undefined",
+              "schema": [
+                "undefined",
+                "string",
+                "Ref<any, any>",
+                {
+                  "kind": "event",
+                  "type": "(ref: Element | ComponentPublicInstance<{}, {}, {}, {}, {}, {}, {}, {}, false, ComponentOptionsBase<any, any, any, any, any, any, any, any, any, {}, {}, string, {}, {}, {}, string, ComponentProvideOptions>, ... 4 more ..., any> | null, refs: Record<...>): void"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "ref_for",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "boolean | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "boolean | undefined",
+              "schema": [
+                "undefined",
+                "false",
+                "true"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "ref_key",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "string | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "string | undefined",
+              "schema": [
+                "undefined",
+                "string"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "onVue:beforeMount",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "VNodeMountHook | VNodeMountHook[] | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "VNodeMountHook | VNodeMountHook[] | undefined",
+              "schema": [
+                "undefined",
+                {
+                  "kind": "event",
+                  "type": "(vnode: VNode<RendererNode, RendererElement, { [key: string]: any; }>): void"
+                },
+                {
+                  "kind": "array",
+                  "type": "VNodeMountHook[]"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "onVue:mounted",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "VNodeMountHook | VNodeMountHook[] | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "VNodeMountHook | VNodeMountHook[] | undefined",
+              "schema": [
+                "undefined",
+                {
+                  "kind": "event",
+                  "type": "(vnode: VNode<RendererNode, RendererElement, { [key: string]: any; }>): void"
+                },
+                {
+                  "kind": "array",
+                  "type": "VNodeMountHook[]"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "onVue:beforeUpdate",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "VNodeUpdateHook | VNodeUpdateHook[] | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "VNodeUpdateHook | VNodeUpdateHook[] | undefined",
+              "schema": [
+                "undefined",
+                {
+                  "kind": "event",
+                  "type": "(vnode: VNode<RendererNode, RendererElement, { [key: string]: any; }>, oldVNode: VNode<RendererNode, RendererElement, { ...; }>): void"
+                },
+                {
+                  "kind": "array",
+                  "type": "VNodeUpdateHook[]"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "onVue:updated",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "VNodeUpdateHook | VNodeUpdateHook[] | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "VNodeUpdateHook | VNodeUpdateHook[] | undefined",
+              "schema": [
+                "undefined",
+                {
+                  "kind": "event",
+                  "type": "(vnode: VNode<RendererNode, RendererElement, { [key: string]: any; }>, oldVNode: VNode<RendererNode, RendererElement, { ...; }>): void"
+                },
+                {
+                  "kind": "array",
+                  "type": "VNodeUpdateHook[]"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "onVue:beforeUnmount",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "VNodeMountHook | VNodeMountHook[] | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "VNodeMountHook | VNodeMountHook[] | undefined",
+              "schema": [
+                "undefined",
+                {
+                  "kind": "event",
+                  "type": "(vnode: VNode<RendererNode, RendererElement, { [key: string]: any; }>): void"
+                },
+                {
+                  "kind": "array",
+                  "type": "VNodeMountHook[]"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "onVue:unmounted",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "VNodeMountHook | VNodeMountHook[] | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "VNodeMountHook | VNodeMountHook[] | undefined",
+              "schema": [
+                "undefined",
+                {
+                  "kind": "event",
+                  "type": "(vnode: VNode<RendererNode, RendererElement, { [key: string]: any; }>): void"
+                },
+                {
+                  "kind": "array",
+                  "type": "VNodeMountHook[]"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "startDate",
+            "global": false,
+            "description": "",
+            "tags": [],
+            "required": true,
+            "type": "string",
+            "schema": "string",
+            "declarations": []
+          },
+          {
+            "name": "endDate",
+            "global": false,
+            "description": "",
+            "tags": [],
+            "required": true,
+            "type": "string",
+            "schema": "string",
+            "declarations": []
+          }
+        ],
+        "events": [
+          {
+            "name": "update:startDate",
+            "description": "",
+            "tags": [],
+            "type": "any[]",
+            "signature": "(event: \"update:startDate\", ...args: any[]): void",
+            "schema": [
+              "any"
+            ],
+            "declarations": []
+          },
+          {
+            "name": "update:endDate",
+            "description": "",
+            "tags": [],
+            "type": "any[]",
+            "signature": "(event: \"update:endDate\", ...args: any[]): void",
+            "schema": [
+              "any"
+            ],
+            "declarations": []
+          },
+          {
+            "name": "update:modelValue",
+            "description": "",
+            "tags": [],
+            "type": "any[]",
+            "signature": "(event: \"update:modelValue\", ...args: any[]): void",
+            "schema": [
+              "any"
+            ],
+            "declarations": []
+          }
+        ],
+        "slots": [],
+        "exposed": [
+          {
+            "name": "ticks",
+            "type": "number[]",
+            "description": "",
+            "tags": [],
+            "schema": {
+              "kind": "array",
+              "type": "number[]"
+            },
+            "declarations": []
+          },
+          {
+            "name": "playing",
+            "type": "boolean",
+            "description": "",
+            "tags": [],
+            "schema": {
+              "kind": "enum",
+              "type": "boolean",
+              "schema": [
+                "false",
+                "true"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "ColorEnum",
+            "type": "typeof ColorEnum",
+            "description": "",
+            "tags": [],
+            "schema": {
+              "kind": "object",
+              "type": "typeof ColorEnum"
+            },
+            "declarations": []
+          },
+          {
+            "name": "lightColors",
+            "type": "ColorVariations",
+            "description": "",
+            "tags": [],
+            "schema": {
+              "kind": "object",
+              "type": "ColorVariations"
+            },
+            "declarations": []
+          },
+          {
+            "name": "endTimestamp",
+            "type": "number",
+            "description": "",
+            "tags": [],
+            "schema": "number",
+            "declarations": []
+          },
+          {
+            "name": "TimePrecision",
+            "type": "typeof TimePrecision",
+            "description": "",
+            "tags": [],
+            "schema": {
+              "kind": "object",
+              "type": "typeof TimePrecision"
+            },
+            "declarations": []
+          },
+          {
+            "name": "tickPrecision",
+            "type": "TimePrecision",
+            "description": "",
+            "tags": [],
+            "schema": {
+              "kind": "enum",
+              "type": "TimePrecision",
+              "schema": [
+                {
+                  "kind": "literal",
+                  "type": "TimePrecision.Hours",
+                  "value": "1"
+                },
+                {
+                  "kind": "literal",
+                  "type": "TimePrecision.Days",
+                  "value": "2"
+                },
+                {
+                  "kind": "literal",
+                  "type": "TimePrecision.Months",
+                  "value": "3"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "startTimestamp",
+            "type": "number",
+            "description": "",
+            "tags": [],
+            "schema": "number",
+            "declarations": []
+          },
+          {
+            "name": "epochToISO",
+            "type": "(epoch: number | null) => string",
+            "description": "",
+            "tags": [],
+            "schema": {
+              "kind": "event",
+              "type": "(epoch: number | null): string"
+            },
+            "declarations": []
+          },
+          {
+            "name": "onPlayingChange",
+            "type": "(value: boolean) => void",
+            "description": "",
+            "tags": [],
+            "schema": {
+              "kind": "event",
+              "type": "(value: boolean): void"
+            },
+            "declarations": []
+          },
+          {
+            "name": "onClickForward",
+            "type": "() => void",
+            "description": "",
+            "tags": [],
+            "schema": {
+              "kind": "event",
+              "type": "(): void"
+            },
+            "declarations": []
+          },
+          {
+            "name": "onClickBackward",
+            "type": "() => void",
+            "description": "",
+            "tags": [],
+            "schema": {
+              "kind": "event",
+              "type": "(): void"
+            },
+            "declarations": []
+          },
+          {
+            "name": "epochToShortDateFormat",
+            "type": "(value: number | null | undefined) => string",
+            "description": "",
+            "tags": [],
+            "schema": {
+              "kind": "event",
+              "type": "(value: number | null | undefined): string"
+            },
+            "declarations": []
+          },
+          {
+            "name": "epochToShortTimeOnlyFormat",
+            "type": "(value: number | null | undefined) => string",
+            "description": "",
+            "tags": [],
+            "schema": {
+              "kind": "event",
+              "type": "(value: number | null | undefined): string"
+            },
+            "declarations": []
+          },
+          {
+            "name": "epochToDayMonthShortOnly",
+            "type": "(value: number | null | undefined) => string",
+            "description": "",
+            "tags": [],
+            "schema": {
+              "kind": "event",
+              "type": "(value: number | null | undefined): string"
+            },
+            "declarations": []
+          },
+          {
+            "name": "epochToMonthShortTimeFormat",
+            "type": "(value: number | null | undefined) => string",
+            "description": "",
+            "tags": [],
+            "schema": {
+              "kind": "event",
+              "type": "(value: number | null | undefined): string"
+            },
+            "declarations": []
+          }
+        ],
+        "sourceFiles": "../../src/shared/foundation-shared-components/components/FSRangePicker.vue"
+      },
+      "argTypes": {
+        "required": {
+          "name": "required",
+          "description": "",
+          "type": {
+            "name": "boolean",
+            "required": false
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "props"
+          }
+        },
+        "maxWidth": {
+          "name": "maxWidth",
+          "description": "",
+          "type": {
+            "name": "union",
+            "value": [
+              {
+                "name": "other",
+                "value": "null",
+                "required": false
+              },
+              {
+                "name": "string",
+                "required": false
+              }
+            ],
+            "required": false
+          },
+          "table": {
+            "type": {
+              "summary": "string | null"
+            },
+            "defaultValue": {
+              "summary": "null"
+            },
+            "category": "props"
+          }
+        },
+        "description": {
+          "name": "description",
+          "description": "",
+          "type": {
+            "name": "string",
+            "required": false
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "null"
+            },
+            "category": "props"
+          }
+        },
+        "hideHeader": {
+          "name": "hideHeader",
+          "description": "",
+          "type": {
+            "name": "boolean",
+            "required": false
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "props"
+          }
+        },
+        "disabled": {
+          "name": "disabled",
+          "description": "",
+          "type": {
+            "name": "boolean",
+            "required": false
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "props"
+          }
+        },
+        "mode": {
+          "name": "mode",
+          "description": "",
+          "type": {
+            "name": "enum",
+            "value": [
+              "single",
+              "range"
+            ],
+            "required": false
+          },
+          "table": {
+            "type": {
+              "summary": "\"single\" | \"range\""
+            },
+            "defaultValue": {
+              "summary": "'single'"
+            },
+            "category": "props"
+          }
+        },
+        "playable": {
+          "name": "playable",
+          "description": "",
+          "type": {
+            "name": "boolean",
+            "required": false
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "true"
+            },
+            "category": "props"
+          }
+        },
+        "stepTime": {
+          "name": "stepTime",
+          "description": "",
+          "type": {
+            "name": "number",
+            "required": false
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "60000"
+            },
+            "category": "props"
+          }
+        },
+        "playingStepDuration": {
+          "name": "playingStepDuration",
+          "description": "",
+          "type": {
+            "name": "number",
+            "required": false
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "50"
+            },
+            "category": "props"
+          }
+        },
+        "label": {
+          "name": "label",
+          "description": "",
+          "type": {
+            "name": "string",
+            "required": false
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "category": "props"
+          }
+        },
+        "modelValue": {
+          "name": "modelValue",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "[number, number]",
+            "required": true
+          },
+          "table": {
+            "type": {
+              "summary": "[number, number]"
+            },
+            "category": "props"
+          }
+        },
+        "startDate": {
+          "name": "startDate",
+          "description": "",
+          "type": {
+            "name": "string",
+            "required": true
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "category": "props"
+          }
+        },
+        "endDate": {
+          "name": "endDate",
+          "description": "",
+          "type": {
+            "name": "string",
+            "required": true
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "category": "props"
+          }
+        },
+        "update:startDate": {
+          "name": "update:startDate",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "any[]"
+          },
+          "table": {
+            "type": {
+              "summary": "any[]"
+            },
+            "category": "events"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "update:endDate": {
+          "name": "update:endDate",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "any[]"
+          },
+          "table": {
+            "type": {
+              "summary": "any[]"
+            },
+            "category": "events"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "update:modelValue": {
+          "name": "update:modelValue",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "any[]"
+          },
+          "table": {
+            "type": {
+              "summary": "any[]"
+            },
+            "category": "events"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "ticks": {
+          "name": "ticks",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "number[]"
+          },
+          "table": {
+            "type": {
+              "summary": "number[]"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "playing": {
+          "name": "playing",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "ColorEnum": {
+          "name": "ColorEnum",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "typeof ColorEnum"
+          },
+          "table": {
+            "type": {
+              "summary": "typeof ColorEnum"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "lightColors": {
+          "name": "lightColors",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "ColorVariations"
+          },
+          "table": {
+            "type": {
+              "summary": "ColorVariations"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "endTimestamp": {
+          "name": "endTimestamp",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "TimePrecision": {
+          "name": "TimePrecision",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "typeof TimePrecision"
+          },
+          "table": {
+            "type": {
+              "summary": "typeof TimePrecision"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "tickPrecision": {
+          "name": "tickPrecision",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "TimePrecision"
+          },
+          "table": {
+            "type": {
+              "summary": "TimePrecision"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "startTimestamp": {
+          "name": "startTimestamp",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "epochToISO": {
+          "name": "epochToISO",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "(epoch: number | null) => string"
+          },
+          "table": {
+            "type": {
+              "summary": "(epoch: number | null) => string"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "onPlayingChange": {
+          "name": "onPlayingChange",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "(value: boolean) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(value: boolean) => void"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "onClickForward": {
+          "name": "onClickForward",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "() => void"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "onClickBackward": {
+          "name": "onClickBackward",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "() => void"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "epochToShortDateFormat": {
+          "name": "epochToShortDateFormat",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "(value: number | null | undefined) => string"
+          },
+          "table": {
+            "type": {
+              "summary": "(value: number | null) => string"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "epochToShortTimeOnlyFormat": {
+          "name": "epochToShortTimeOnlyFormat",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "(value: number | null | undefined) => string"
+          },
+          "table": {
+            "type": {
+              "summary": "(value: number | null) => string"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "epochToDayMonthShortOnly": {
+          "name": "epochToDayMonthShortOnly",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "(value: number | null | undefined) => string"
+          },
+          "table": {
+            "type": {
+              "summary": "(value: number | null) => string"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "epochToMonthShortTimeFormat": {
+          "name": "epochToMonthShortTimeFormat",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "(value: number | null | undefined) => string"
+          },
+          "table": {
+            "type": {
+              "summary": "(value: number | null) => string"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        }
+      },
+      "apiDescription": "## Models\n\nTwo-way bindings. Bind each one with the `v-model` syntax shown next to it — do not pass the prop and listen to its `update:` event separately.\n\n```\nexport type FSRangePickerModels = {\n  modelValue: [number, number]; // v-model=\"...\"\n  startDate: string; // v-model:startDate=\"...\"\n  endDate: string; // v-model:endDate=\"...\"\n}\n```\n\n## Props\n\n```\nexport type FSRangePickerProps = {\n  /** @default false */\n  required?: boolean;\n  /** @default null */\n  maxWidth?: string | null;\n  /** @default null */\n  description?: string;\n  /** @default false */\n  hideHeader?: boolean;\n  /** @default false */\n  disabled?: boolean;\n  /** @default 'single' */\n  mode?: \"single\" | \"range\";\n  /** @default true */\n  playable?: boolean;\n  /** @default 60000 */\n  stepTime?: number;\n  /** @default 50 */\n  playingStepDuration?: number;\n  label?: string;\n}\n```\n\n## Events\n\n```\nexport type FSRangePickerEvents = {\n  \"update:startDate\": any[];\n  \"update:endDate\": any[];\n  \"update:modelValue\": any[];\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSRangePickerExposed = {\n  ticks: number[];\n  playing: boolean;\n  ColorEnum: typeof ColorEnum;\n  lightColors: ColorVariations;\n  endTimestamp: number;\n  TimePrecision: typeof TimePrecision;\n  tickPrecision: TimePrecision;\n  startTimestamp: number;\n  epochToISO: (epoch: number | null) => string;\n  onPlayingChange: (value: boolean) => void;\n  onClickForward: () => void;\n  onClickBackward: () => void;\n  epochToShortDateFormat: (value: number | null | undefined) => string;\n  epochToShortTimeOnlyFormat: (value: number | null | undefined) => string;\n  epochToDayMonthShortOnly: (value: number | null | undefined) => string;\n  epochToMonthShortTimeFormat: (value: number | null | undefined) => string;\n}\n```",
+      "renderer": "vue3"
+    }
+  }
+}

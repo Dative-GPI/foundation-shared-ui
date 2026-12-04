@@ -1,0 +1,27 @@
+{
+  "components": {
+    "core-components-lists-base-lists-basesubgroupingslist": {
+      "id": "core-components-lists-base-lists-basesubgroupingslist",
+      "name": "FSBaseSubgroupingsList",
+      "path": "./src/stories/core/lists/baseLists/BaseSubgroupingsList.stories.ts",
+      "stories": {
+        "core-components-lists-base-lists-basesubgroupingslist--default": {
+          "id": "core-components-lists-base-lists-basesubgroupingslist--default",
+          "name": "Default",
+          "warning": "No static snippet: the story template could not be resolved statically."
+        },
+        "core-components-lists-base-lists-basesubgroupingslist--not-selectable": {
+          "id": "core-components-lists-base-lists-basesubgroupingslist--not-selectable",
+          "name": "Not Selectable",
+          "warning": "No static snippet: the story template could not be resolved statically."
+        },
+        "core-components-lists-base-lists-basesubgroupingslist--single-select": {
+          "id": "core-components-lists-base-lists-basesubgroupingslist--single-select",
+          "name": "Single Select",
+          "warning": "No static snippet: the story template could not be resolved statically."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

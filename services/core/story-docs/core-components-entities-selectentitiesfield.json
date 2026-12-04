@@ -1,0 +1,32 @@
+{
+  "components": {
+    "core-components-entities-selectentitiesfield": {
+      "id": "core-components-entities-selectentitiesfield",
+      "name": "FSSelectEntitiesField",
+      "path": "./src/stories/core/entities/SelectEntitiesField.stories.ts",
+      "stories": {
+        "core-components-entities-selectentitiesfield--default": {
+          "id": "core-components-entities-selectentitiesfield--default",
+          "name": "Default",
+          "warning": "No static snippet: the story template could not be resolved statically."
+        },
+        "core-components-entities-selectentitiesfield--with-selection": {
+          "id": "core-components-entities-selectentitiesfield--with-selection",
+          "name": "With Selection",
+          "warning": "No static snippet: the story template could not be resolved statically."
+        },
+        "core-components-entities-selectentitiesfield--single-entity": {
+          "id": "core-components-entities-selectentitiesfield--single-entity",
+          "name": "Single Entity",
+          "warning": "No static snippet: the story template could not be resolved statically."
+        },
+        "core-components-entities-selectentitiesfield--groups": {
+          "id": "core-components-entities-selectentitiesfield--groups",
+          "name": "Groups",
+          "warning": "No static snippet: the story template could not be resolved statically."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

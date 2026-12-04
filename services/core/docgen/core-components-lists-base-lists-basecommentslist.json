@@ -1,0 +1,1109 @@
+{
+  "components": {
+    "core-components-lists-base-lists-basecommentslist": {
+      "id": "core-components-lists-base-lists-basecommentslist",
+      "name": "FSBaseCommentsList",
+      "path": "./src/stories/core/lists/baseLists/BaseCommentsList.stories.ts",
+      "jsDocTags": {},
+      "vueComponentMeta": {
+        "exportName": "default",
+        "displayName": "FSBaseCommentsList",
+        "type": 1,
+        "props": [
+          {
+            "name": "allowAlertComment",
+            "global": false,
+            "default": "false",
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "boolean | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "boolean | undefined",
+              "schema": [
+                "undefined",
+                "false",
+                "true"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "style",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "unknown",
+            "schema": "unknown",
+            "declarations": []
+          },
+          {
+            "name": "class",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "unknown",
+            "schema": "unknown",
+            "declarations": []
+          },
+          {
+            "name": "key",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "PropertyKey | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "PropertyKey | undefined",
+              "schema": [
+                "undefined",
+                "string",
+                "number",
+                "symbol"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "ref",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "VNodeRef | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "VNodeRef | undefined",
+              "schema": [
+                "undefined",
+                "string",
+                "Ref<any, any>",
+                {
+                  "kind": "event",
+                  "type": "(ref: Element | ComponentPublicInstance<{}, {}, {}, {}, {}, {}, {}, {}, false, ComponentOptionsBase<any, any, any, any, any, any, any, any, any, {}, {}, string, {}, {}, {}, string, ComponentProvideOptions>, ... 4 more ..., any> | null, refs: Record<...>): void"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "ref_for",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "boolean | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "boolean | undefined",
+              "schema": [
+                "undefined",
+                "false",
+                "true"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "ref_key",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "string | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "string | undefined",
+              "schema": [
+                "undefined",
+                "string"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "onVue:beforeMount",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "VNodeMountHook | VNodeMountHook[] | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "VNodeMountHook | VNodeMountHook[] | undefined",
+              "schema": [
+                "undefined",
+                {
+                  "kind": "event",
+                  "type": "(vnode: VNode<RendererNode, RendererElement, { [key: string]: any; }>): void"
+                },
+                {
+                  "kind": "array",
+                  "type": "VNodeMountHook[]"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "onVue:mounted",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "VNodeMountHook | VNodeMountHook[] | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "VNodeMountHook | VNodeMountHook[] | undefined",
+              "schema": [
+                "undefined",
+                {
+                  "kind": "event",
+                  "type": "(vnode: VNode<RendererNode, RendererElement, { [key: string]: any; }>): void"
+                },
+                {
+                  "kind": "array",
+                  "type": "VNodeMountHook[]"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "onVue:beforeUpdate",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "VNodeUpdateHook | VNodeUpdateHook[] | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "VNodeUpdateHook | VNodeUpdateHook[] | undefined",
+              "schema": [
+                "undefined",
+                {
+                  "kind": "event",
+                  "type": "(vnode: VNode<RendererNode, RendererElement, { [key: string]: any; }>, oldVNode: VNode<RendererNode, RendererElement, { ...; }>): void"
+                },
+                {
+                  "kind": "array",
+                  "type": "VNodeUpdateHook[]"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "onVue:updated",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "VNodeUpdateHook | VNodeUpdateHook[] | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "VNodeUpdateHook | VNodeUpdateHook[] | undefined",
+              "schema": [
+                "undefined",
+                {
+                  "kind": "event",
+                  "type": "(vnode: VNode<RendererNode, RendererElement, { [key: string]: any; }>, oldVNode: VNode<RendererNode, RendererElement, { ...; }>): void"
+                },
+                {
+                  "kind": "array",
+                  "type": "VNodeUpdateHook[]"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "onVue:beforeUnmount",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "VNodeMountHook | VNodeMountHook[] | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "VNodeMountHook | VNodeMountHook[] | undefined",
+              "schema": [
+                "undefined",
+                {
+                  "kind": "event",
+                  "type": "(vnode: VNode<RendererNode, RendererElement, { [key: string]: any; }>): void"
+                },
+                {
+                  "kind": "array",
+                  "type": "VNodeMountHook[]"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "onVue:unmounted",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "VNodeMountHook | VNodeMountHook[] | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "VNodeMountHook | VNodeMountHook[] | undefined",
+              "schema": [
+                "undefined",
+                {
+                  "kind": "event",
+                  "type": "(vnode: VNode<RendererNode, RendererElement, { [key: string]: any; }>): void"
+                },
+                {
+                  "kind": "array",
+                  "type": "VNodeMountHook[]"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "commentFilters",
+            "global": false,
+            "description": "",
+            "tags": [],
+            "required": true,
+            "type": "CommentFilters",
+            "schema": {
+              "kind": "object",
+              "type": "CommentFilters"
+            },
+            "declarations": []
+          }
+        ],
+        "events": [],
+        "slots": [],
+        "exposed": [
+          {
+            "name": "creatingComment",
+            "type": "boolean",
+            "description": "",
+            "tags": [],
+            "schema": {
+              "kind": "enum",
+              "type": "boolean",
+              "schema": [
+                "false",
+                "true"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "orderedComments",
+            "type": "any",
+            "description": "",
+            "tags": [],
+            "schema": "any",
+            "declarations": []
+          },
+          {
+            "name": "currentUser",
+            "type": "UserDetails | null",
+            "description": "",
+            "tags": [],
+            "schema": {
+              "kind": "enum",
+              "type": "UserDetails | null",
+              "schema": [
+                "null",
+                {
+                  "kind": "object",
+                  "type": "UserDetails"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "ColorEnum",
+            "type": "typeof ColorEnum",
+            "description": "",
+            "tags": [],
+            "schema": {
+              "kind": "object",
+              "type": "typeof ColorEnum"
+            },
+            "declarations": []
+          },
+          {
+            "name": "comments",
+            "type": "CommentInfos[]",
+            "description": "",
+            "tags": [],
+            "schema": {
+              "kind": "array",
+              "type": "CommentInfos[]"
+            },
+            "declarations": []
+          },
+          {
+            "name": "removing",
+            "type": "boolean",
+            "description": "",
+            "tags": [],
+            "schema": {
+              "kind": "enum",
+              "type": "boolean",
+              "schema": [
+                "false",
+                "true"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "error",
+            "type": "string | null",
+            "description": "",
+            "tags": [],
+            "schema": {
+              "kind": "enum",
+              "type": "string | null",
+              "schema": [
+                "null",
+                "string"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "epochToLongTimeFormat",
+            "type": "(value: number | null | undefined) => string",
+            "description": "",
+            "tags": [],
+            "schema": {
+              "kind": "event",
+              "type": "(value: number | null | undefined): string"
+            },
+            "declarations": []
+          },
+          {
+            "name": "createNewComment",
+            "type": "(comment: string) => void",
+            "description": "",
+            "tags": [],
+            "schema": {
+              "kind": "event",
+              "type": "(comment: string): void"
+            },
+            "declarations": []
+          },
+          {
+            "name": "updateComment",
+            "type": "(payload: any) => void",
+            "description": "",
+            "tags": [],
+            "schema": {
+              "kind": "event",
+              "type": "(payload: any): void"
+            },
+            "declarations": []
+          },
+          {
+            "name": "removeComment",
+            "type": "(commentId: string) => Promise<void>",
+            "description": "",
+            "tags": [],
+            "schema": {
+              "kind": "event",
+              "type": "(commentId: string): Promise<void>"
+            },
+            "declarations": []
+          }
+        ],
+        "sourceFiles": "../../src/core/foundation-core-components/components/lists/comments/FSBaseCommentsList.vue"
+      },
+      "argTypes": {
+        "allowAlertComment": {
+          "name": "allowAlertComment",
+          "description": "",
+          "type": {
+            "name": "boolean",
+            "required": false
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "props"
+          }
+        },
+        "commentFilters": {
+          "name": "commentFilters",
+          "description": "",
+          "type": {
+            "name": "object",
+            "value": {},
+            "required": true
+          },
+          "table": {
+            "type": {
+              "summary": "CommentFilters",
+              "detail": "CommentFilters {\n  alertId?: string\n}"
+            },
+            "category": "props"
+          }
+        },
+        "creatingComment": {
+          "name": "creatingComment",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "orderedComments": {
+          "name": "orderedComments",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "any"
+          },
+          "table": {
+            "type": {
+              "summary": "any"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "currentUser": {
+          "name": "currentUser",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "UserDetails | null"
+          },
+          "table": {
+            "type": {
+              "summary": "UserDetails | null"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "ColorEnum": {
+          "name": "ColorEnum",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "typeof ColorEnum"
+          },
+          "table": {
+            "type": {
+              "summary": "typeof ColorEnum"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "comments": {
+          "name": "comments",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "CommentInfos[]"
+          },
+          "table": {
+            "type": {
+              "summary": "CommentInfos[]"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "removing": {
+          "name": "removing",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "error": {
+          "name": "error",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "string | null"
+          },
+          "table": {
+            "type": {
+              "summary": "string | null"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "epochToLongTimeFormat": {
+          "name": "epochToLongTimeFormat",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "(value: number | null | undefined) => string"
+          },
+          "table": {
+            "type": {
+              "summary": "(value: number | null) => string"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "createNewComment": {
+          "name": "createNewComment",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "(comment: string) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(comment: string) => void"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "updateComment": {
+          "name": "updateComment",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "(payload: any) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(payload: any) => void"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "removeComment": {
+          "name": "removeComment",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "(commentId: string) => Promise<void>"
+          },
+          "table": {
+            "type": {
+              "summary": "(commentId: string) => Promise<void>"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        }
+      },
+      "apiDescription": "## Props\n\n```\nexport type FSBaseCommentsListProps = {\n  /** @default false */\n  allowAlertComment?: boolean;\n  commentFilters: CommentFilters;\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSBaseCommentsListExposed = {\n  creatingComment: boolean;\n  orderedComments: any;\n  currentUser: UserDetails | null;\n  ColorEnum: typeof ColorEnum;\n  comments: CommentInfos[];\n  removing: boolean;\n  error: string | null;\n  epochToLongTimeFormat: (value: number | null | undefined) => string;\n  createNewComment: (comment: string) => void;\n  updateComment: (payload: any) => void;\n  removeComment: (commentId: string) => Promise<void>;\n}\n```",
+      "renderer": "vue3",
+      "subcomponents": {
+        "FSCommentTileUI": {
+          "name": "FSCommentTileUI",
+          "path": "../../src/shared/foundation-shared-components/components/tiles/FSCommentTileUI.vue",
+          "jsDocTags": {},
+          "argTypes": {
+            "id": {
+              "name": "id",
+              "description": "",
+              "type": {
+                "name": "union",
+                "value": [
+                  {
+                    "name": "other",
+                    "value": "null",
+                    "required": false
+                  },
+                  {
+                    "name": "string",
+                    "required": false
+                  }
+                ],
+                "required": false
+              },
+              "table": {
+                "type": {
+                  "summary": "string | null"
+                },
+                "defaultValue": {
+                  "summary": "null"
+                },
+                "category": "props"
+              }
+            },
+            "userImageId": {
+              "name": "userImageId",
+              "description": "",
+              "type": {
+                "name": "union",
+                "value": [
+                  {
+                    "name": "other",
+                    "value": "null",
+                    "required": false
+                  },
+                  {
+                    "name": "string",
+                    "required": false
+                  }
+                ],
+                "required": false
+              },
+              "table": {
+                "type": {
+                  "summary": "string | null"
+                },
+                "defaultValue": {
+                  "summary": "null"
+                },
+                "category": "props"
+              }
+            },
+            "removing": {
+              "name": "removing",
+              "description": "",
+              "type": {
+                "name": "boolean",
+                "required": false
+              },
+              "table": {
+                "type": {
+                  "summary": "boolean"
+                },
+                "defaultValue": {
+                  "summary": "false"
+                },
+                "category": "props"
+              }
+            },
+            "userName": {
+              "name": "userName",
+              "description": "",
+              "type": {
+                "name": "union",
+                "value": [
+                  {
+                    "name": "other",
+                    "value": "null",
+                    "required": false
+                  },
+                  {
+                    "name": "string",
+                    "required": false
+                  }
+                ],
+                "required": false
+              },
+              "table": {
+                "type": {
+                  "summary": "string | null"
+                },
+                "defaultValue": {
+                  "summary": "null"
+                },
+                "category": "props"
+              }
+            },
+            "canEditRemove": {
+              "name": "canEditRemove",
+              "description": "",
+              "type": {
+                "name": "boolean",
+                "required": false
+              },
+              "table": {
+                "type": {
+                  "summary": "boolean"
+                },
+                "defaultValue": {
+                  "summary": "false"
+                },
+                "category": "props"
+              }
+            },
+            "timestamp": {
+              "name": "timestamp",
+              "description": "",
+              "type": {
+                "name": "union",
+                "value": [
+                  {
+                    "name": "other",
+                    "value": "null",
+                    "required": false
+                  },
+                  {
+                    "name": "string",
+                    "required": false
+                  }
+                ],
+                "required": false
+              },
+              "table": {
+                "type": {
+                  "summary": "string | null"
+                },
+                "defaultValue": {
+                  "summary": "null"
+                },
+                "category": "props"
+              }
+            },
+            "comment": {
+              "name": "comment",
+              "description": "",
+              "type": {
+                "name": "string",
+                "required": false
+              },
+              "table": {
+                "type": {
+                  "summary": "string"
+                },
+                "defaultValue": {
+                  "summary": "undefined"
+                },
+                "category": "props"
+              }
+            },
+            "edited": {
+              "name": "edited",
+              "description": "",
+              "type": {
+                "name": "boolean",
+                "required": false
+              },
+              "table": {
+                "type": {
+                  "summary": "boolean"
+                },
+                "defaultValue": {
+                  "summary": "false"
+                },
+                "category": "props"
+              }
+            },
+            "remove": {
+              "name": "remove",
+              "description": "",
+              "type": {
+                "name": "other",
+                "value": "any[]"
+              },
+              "table": {
+                "type": {
+                  "summary": "any[]"
+                },
+                "category": "events"
+              },
+              "control": {
+                "disable": true
+              }
+            },
+            "edit": {
+              "name": "edit",
+              "description": "",
+              "type": {
+                "name": "other",
+                "value": "any[]"
+              },
+              "table": {
+                "type": {
+                  "summary": "any[]"
+                },
+                "category": "events"
+              },
+              "control": {
+                "disable": true
+              }
+            },
+            "showEditComment": {
+              "name": "showEditComment",
+              "description": "",
+              "type": {
+                "name": "other",
+                "value": "boolean"
+              },
+              "table": {
+                "type": {
+                  "summary": "boolean"
+                },
+                "category": "exposed"
+              },
+              "control": {
+                "disable": true
+              }
+            },
+            "removeDialog": {
+              "name": "removeDialog",
+              "description": "",
+              "type": {
+                "name": "other",
+                "value": "boolean"
+              },
+              "table": {
+                "type": {
+                  "summary": "boolean"
+                },
+                "category": "exposed"
+              },
+              "control": {
+                "disable": true
+              }
+            },
+            "ColorEnum": {
+              "name": "ColorEnum",
+              "description": "",
+              "type": {
+                "name": "other",
+                "value": "typeof ColorEnum"
+              },
+              "table": {
+                "type": {
+                  "summary": "typeof ColorEnum"
+                },
+                "category": "exposed"
+              },
+              "control": {
+                "disable": true
+              }
+            },
+            "updateComment": {
+              "name": "updateComment",
+              "description": "",
+              "type": {
+                "name": "other",
+                "value": "(comment: string) => void"
+              },
+              "table": {
+                "type": {
+                  "summary": "(comment: string) => void"
+                },
+                "category": "exposed"
+              },
+              "control": {
+                "disable": true
+              }
+            }
+          },
+          "apiDescription": "## Props\n\n```\nexport type FSCommentTileUIProps = {\n  /** @default null */\n  id?: string | null;\n  /** @default null */\n  userImageId?: string | null;\n  /** @default false */\n  removing?: boolean;\n  /** @default null */\n  userName?: string | null;\n  /** @default false */\n  canEditRemove?: boolean;\n  /** @default null */\n  timestamp?: string | null;\n  /** @default undefined */\n  comment?: string;\n  /** @default false */\n  edited?: boolean;\n}\n```\n\n## Events\n\n```\nexport type FSCommentTileUIEvents = {\n  remove: any[];\n  edit: any[];\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSCommentTileUIExposed = {\n  showEditComment: boolean;\n  removeDialog: boolean;\n  ColorEnum: typeof ColorEnum;\n  updateComment: (comment: string) => void;\n}\n```",
+          "renderer": "vue3"
+        },
+        "FSCommentField": {
+          "name": "FSCommentField",
+          "path": "../../src/shared/foundation-shared-components/components/fields/FSCommentField.vue",
+          "jsDocTags": {},
+          "argTypes": {
+            "showCancelButton": {
+              "name": "showCancelButton",
+              "description": "",
+              "type": {
+                "name": "boolean",
+                "required": false
+              },
+              "table": {
+                "type": {
+                  "summary": "boolean"
+                },
+                "defaultValue": {
+                  "summary": "false"
+                },
+                "category": "props"
+              }
+            },
+            "creating": {
+              "name": "creating",
+              "description": "",
+              "type": {
+                "name": "boolean",
+                "required": false
+              },
+              "table": {
+                "type": {
+                  "summary": "boolean"
+                },
+                "category": "props"
+              }
+            },
+            "text": {
+              "name": "text",
+              "description": "",
+              "type": {
+                "name": "string",
+                "required": false
+              },
+              "table": {
+                "type": {
+                  "summary": "string"
+                },
+                "category": "props"
+              }
+            },
+            "buttonLabel": {
+              "name": "buttonLabel",
+              "description": "",
+              "type": {
+                "name": "string",
+                "required": false
+              },
+              "table": {
+                "type": {
+                  "summary": "string"
+                },
+                "category": "props"
+              }
+            },
+            "userImageId": {
+              "name": "userImageId",
+              "description": "",
+              "type": {
+                "name": "union",
+                "value": [
+                  {
+                    "name": "other",
+                    "value": "null",
+                    "required": false
+                  },
+                  {
+                    "name": "string",
+                    "required": false
+                  }
+                ],
+                "required": false
+              },
+              "table": {
+                "type": {
+                  "summary": "string | null"
+                },
+                "category": "props"
+              }
+            },
+            "cancel": {
+              "name": "cancel",
+              "description": "",
+              "type": {
+                "name": "other",
+                "value": "any[]"
+              },
+              "table": {
+                "type": {
+                  "summary": "any[]"
+                },
+                "category": "events"
+              },
+              "control": {
+                "disable": true
+              }
+            },
+            "submit": {
+              "name": "submit",
+              "description": "",
+              "type": {
+                "name": "other",
+                "value": "any[]"
+              },
+              "table": {
+                "type": {
+                  "summary": "any[]"
+                },
+                "category": "events"
+              },
+              "control": {
+                "disable": true
+              }
+            },
+            "innertext": {
+              "name": "innertext",
+              "description": "",
+              "type": {
+                "name": "other",
+                "value": "string | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "string"
+                },
+                "category": "exposed"
+              },
+              "control": {
+                "disable": true
+              }
+            },
+            "ColorEnum": {
+              "name": "ColorEnum",
+              "description": "",
+              "type": {
+                "name": "other",
+                "value": "typeof ColorEnum"
+              },
+              "table": {
+                "type": {
+                  "summary": "typeof ColorEnum"
+                },
+                "category": "exposed"
+              },
+              "control": {
+                "disable": true
+              }
+            }
+          },
+          "apiDescription": "## Props\n\n```\nexport type FSCommentFieldProps = {\n  /** @default false */\n  showCancelButton?: boolean;\n  creating?: boolean;\n  text?: string;\n  buttonLabel?: string;\n  userImageId?: string | null;\n}\n```\n\n## Events\n\n```\nexport type FSCommentFieldEvents = {\n  cancel: any[];\n  submit: any[];\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSCommentFieldExposed = {\n  innertext: string | undefined;\n  ColorEnum: typeof ColorEnum;\n}\n```",
+          "renderer": "vue3"
+        }
+      }
+    }
+  }
+}

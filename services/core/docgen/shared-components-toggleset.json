@@ -1,0 +1,1340 @@
+{
+  "components": {
+    "shared-components-toggleset": {
+      "id": "shared-components-toggleset",
+      "name": "FSToggleSet",
+      "path": "./src/stories/shared/ToggleSet.stories.ts",
+      "jsDocTags": {},
+      "vueComponentMeta": {
+        "exportName": "default",
+        "displayName": "FSToggleSet",
+        "name": "FSToggleSet",
+        "type": 1,
+        "props": [
+          {
+            "name": "required",
+            "global": false,
+            "default": "false",
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "boolean | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "boolean | undefined",
+              "schema": [
+                "undefined",
+                "false",
+                "true"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "values",
+            "global": false,
+            "default": "[]",
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "FSToggle[] | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "FSToggle[] | undefined",
+              "schema": [
+                "undefined",
+                {
+                  "kind": "array",
+                  "type": "FSToggle[]"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "padding",
+            "global": false,
+            "default": "\"0\"",
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "string | number | string[] | number[] | null | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "string | number | string[] | number[] | null | undefined",
+              "schema": [
+                "undefined",
+                "null",
+                "string",
+                "number",
+                {
+                  "kind": "array",
+                  "type": "string[]"
+                },
+                {
+                  "kind": "array",
+                  "type": "number[]"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "gap",
+            "global": false,
+            "default": "\"8px\"",
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "string | number | string[] | number[] | null | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "string | number | string[] | number[] | null | undefined",
+              "schema": [
+                "undefined",
+                "null",
+                "string",
+                "number",
+                {
+                  "kind": "array",
+                  "type": "string[]"
+                },
+                {
+                  "kind": "array",
+                  "type": "number[]"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "disabled",
+            "global": false,
+            "default": "false",
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "boolean | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "boolean | undefined",
+              "schema": [
+                "undefined",
+                "false",
+                "true"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "variant",
+            "global": false,
+            "default": "\"wrap\"",
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "\"wrap\" | \"slide\" | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "\"wrap\" | \"slide\" | undefined",
+              "schema": [
+                "undefined",
+                "\"wrap\"",
+                "\"slide\""
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "modelValue",
+            "global": false,
+            "default": "null",
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "string | number | (string | number)[] | null | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "string | number | (string | number)[] | null | undefined",
+              "schema": [
+                "undefined",
+                "null",
+                "string",
+                "number",
+                {
+                  "kind": "array",
+                  "type": "(string | number)[]"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "rules",
+            "global": false,
+            "default": "[]",
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "any[] | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "any[] | undefined",
+              "schema": [
+                "undefined",
+                {
+                  "kind": "array",
+                  "type": "any[]"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "buttonVariant",
+            "global": false,
+            "default": "\"standard\"",
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "\"standard\" | \"full\" | \"icon\" | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "\"standard\" | \"full\" | \"icon\" | undefined",
+              "schema": [
+                "undefined",
+                "\"standard\"",
+                "\"full\"",
+                "\"icon\""
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "activeVariant",
+            "global": false,
+            "default": "\"standard\"",
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "\"standard\" | \"full\" | \"icon\" | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "\"standard\" | \"full\" | \"icon\" | undefined",
+              "schema": [
+                "undefined",
+                "\"standard\"",
+                "\"full\"",
+                "\"icon\""
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "errorVariant",
+            "global": false,
+            "default": "\"standard\"",
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "\"standard\" | \"full\" | \"icon\" | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "\"standard\" | \"full\" | \"icon\" | undefined",
+              "schema": [
+                "undefined",
+                "\"standard\"",
+                "\"full\"",
+                "\"icon\""
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "buttonClass",
+            "global": false,
+            "default": "null",
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "string | string[] | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "string | string[] | undefined",
+              "schema": [
+                "undefined",
+                "string",
+                {
+                  "kind": "array",
+                  "type": "string[]"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "activeClass",
+            "global": false,
+            "default": "null",
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "string | string[] | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "string | string[] | undefined",
+              "schema": [
+                "undefined",
+                "string",
+                {
+                  "kind": "array",
+                  "type": "string[]"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "errorClass",
+            "global": false,
+            "default": "null",
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "string | string[] | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "string | string[] | undefined",
+              "schema": [
+                "undefined",
+                "string",
+                {
+                  "kind": "array",
+                  "type": "string[]"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "buttonColor",
+            "global": false,
+            "default": "ColorEnum.Light",
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "string | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "string | undefined",
+              "schema": [
+                "undefined",
+                "string"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "activeColor",
+            "global": false,
+            "default": "ColorEnum.Primary",
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "string | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "string | undefined",
+              "schema": [
+                "undefined",
+                "string"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "errorColor",
+            "global": false,
+            "default": "ColorEnum.Error",
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "string | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "string | undefined",
+              "schema": [
+                "undefined",
+                "string"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "multiple",
+            "global": false,
+            "default": "false",
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "boolean | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "boolean | undefined",
+              "schema": [
+                "undefined",
+                "false",
+                "true"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "style",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "unknown",
+            "schema": "unknown",
+            "declarations": []
+          },
+          {
+            "name": "class",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "unknown",
+            "schema": "unknown",
+            "declarations": []
+          },
+          {
+            "name": "key",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "PropertyKey | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "PropertyKey | undefined",
+              "schema": [
+                "undefined",
+                "string",
+                "number",
+                "symbol"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "ref",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "VNodeRef | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "VNodeRef | undefined",
+              "schema": [
+                "undefined",
+                "string",
+                "Ref<any, any>",
+                {
+                  "kind": "event",
+                  "type": "(ref: Element | ComponentPublicInstance<{}, {}, {}, {}, {}, {}, {}, {}, false, ComponentOptionsBase<any, any, any, any, any, any, any, any, any, {}, {}, string, {}, {}, {}, string, ComponentProvideOptions>, ... 4 more ..., any> | null, refs: Record<...>): void"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "ref_for",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "boolean | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "boolean | undefined",
+              "schema": [
+                "undefined",
+                "false",
+                "true"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "ref_key",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "string | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "string | undefined",
+              "schema": [
+                "undefined",
+                "string"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "onVue:beforeMount",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "VNodeMountHook | VNodeMountHook[] | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "VNodeMountHook | VNodeMountHook[] | undefined",
+              "schema": [
+                "undefined",
+                {
+                  "kind": "event",
+                  "type": "(vnode: VNode<RendererNode, RendererElement, { [key: string]: any; }>): void"
+                },
+                {
+                  "kind": "array",
+                  "type": "VNodeMountHook[]"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "onVue:mounted",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "VNodeMountHook | VNodeMountHook[] | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "VNodeMountHook | VNodeMountHook[] | undefined",
+              "schema": [
+                "undefined",
+                {
+                  "kind": "event",
+                  "type": "(vnode: VNode<RendererNode, RendererElement, { [key: string]: any; }>): void"
+                },
+                {
+                  "kind": "array",
+                  "type": "VNodeMountHook[]"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "onVue:beforeUpdate",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "VNodeUpdateHook | VNodeUpdateHook[] | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "VNodeUpdateHook | VNodeUpdateHook[] | undefined",
+              "schema": [
+                "undefined",
+                {
+                  "kind": "event",
+                  "type": "(vnode: VNode<RendererNode, RendererElement, { [key: string]: any; }>, oldVNode: VNode<RendererNode, RendererElement, { ...; }>): void"
+                },
+                {
+                  "kind": "array",
+                  "type": "VNodeUpdateHook[]"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "onVue:updated",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "VNodeUpdateHook | VNodeUpdateHook[] | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "VNodeUpdateHook | VNodeUpdateHook[] | undefined",
+              "schema": [
+                "undefined",
+                {
+                  "kind": "event",
+                  "type": "(vnode: VNode<RendererNode, RendererElement, { [key: string]: any; }>, oldVNode: VNode<RendererNode, RendererElement, { ...; }>): void"
+                },
+                {
+                  "kind": "array",
+                  "type": "VNodeUpdateHook[]"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "onVue:beforeUnmount",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "VNodeMountHook | VNodeMountHook[] | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "VNodeMountHook | VNodeMountHook[] | undefined",
+              "schema": [
+                "undefined",
+                {
+                  "kind": "event",
+                  "type": "(vnode: VNode<RendererNode, RendererElement, { [key: string]: any; }>): void"
+                },
+                {
+                  "kind": "array",
+                  "type": "VNodeMountHook[]"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "onVue:unmounted",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "VNodeMountHook | VNodeMountHook[] | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "VNodeMountHook | VNodeMountHook[] | undefined",
+              "schema": [
+                "undefined",
+                {
+                  "kind": "event",
+                  "type": "(vnode: VNode<RendererNode, RendererElement, { [key: string]: any; }>): void"
+                },
+                {
+                  "kind": "array",
+                  "type": "VNodeMountHook[]"
+                }
+              ]
+            },
+            "declarations": []
+          }
+        ],
+        "events": [
+          {
+            "name": "update:modelValue",
+            "description": "",
+            "tags": [],
+            "type": "any[]",
+            "signature": "(event: \"update:modelValue\", ...args: any[]): void",
+            "schema": [
+              "any"
+            ],
+            "declarations": []
+          }
+        ],
+        "slots": [
+          {
+            "name": "item",
+            "description": "",
+            "type": "{ item: unknown; toggle: unknown; getVariant: unknown; getColor: unknown; getClass: unknown }",
+            "schema": "{ item: unknown; toggle: unknown; getVariant: unknown; getColor: unknown; getClass: unknown }",
+            "tags": []
+          },
+          {
+            "name": "default",
+            "description": "",
+            "type": "{ toggle: unknown; getVariant: unknown; getColor: unknown; getClass: unknown }",
+            "schema": "{ toggle: unknown; getVariant: unknown; getColor: unknown; getClass: unknown }",
+            "tags": []
+          }
+        ],
+        "exposed": [
+          {
+            "name": "toggleSetRef",
+            "type": "null",
+            "description": "",
+            "tags": [],
+            "schema": "null",
+            "declarations": []
+          },
+          {
+            "name": "getVariant",
+            "type": "(value: FSToggle) => \"standard\" | \"full\" | \"icon\"",
+            "description": "",
+            "tags": [],
+            "schema": {
+              "kind": "event",
+              "type": "(value: FSToggle): \"standard\" | \"full\" | \"icon\""
+            },
+            "declarations": []
+          },
+          {
+            "name": "goToStart",
+            "type": "() => void",
+            "description": "",
+            "tags": [],
+            "schema": {
+              "kind": "event",
+              "type": "(): void"
+            },
+            "declarations": []
+          },
+          {
+            "name": "getColor",
+            "type": "(value: FSToggle) => string",
+            "description": "",
+            "tags": [],
+            "schema": {
+              "kind": "event",
+              "type": "(value: FSToggle): string"
+            },
+            "declarations": []
+          },
+          {
+            "name": "getClass",
+            "type": "(value: FSToggle) => string | string[]",
+            "description": "",
+            "tags": [],
+            "schema": {
+              "kind": "event",
+              "type": "(value: FSToggle): string | string[]"
+            },
+            "declarations": []
+          },
+          {
+            "name": "goToEnd",
+            "type": "() => void",
+            "description": "",
+            "tags": [],
+            "schema": {
+              "kind": "event",
+              "type": "(): void"
+            },
+            "declarations": []
+          },
+          {
+            "name": "toggle",
+            "type": "(value: FSToggle) => void",
+            "description": "",
+            "tags": [],
+            "schema": {
+              "kind": "event",
+              "type": "(value: FSToggle): void"
+            },
+            "declarations": []
+          }
+        ],
+        "sourceFiles": "../../src/shared/foundation-shared-components/components/FSToggleSet.vue"
+      },
+      "argTypes": {
+        "required": {
+          "name": "required",
+          "description": "",
+          "type": {
+            "name": "boolean",
+            "required": false
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "props"
+          }
+        },
+        "values": {
+          "name": "values",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "FSToggle[] | undefined",
+            "required": false
+          },
+          "table": {
+            "type": {
+              "summary": "FSToggle[]"
+            },
+            "defaultValue": {
+              "summary": "[]"
+            },
+            "category": "props"
+          }
+        },
+        "padding": {
+          "name": "padding",
+          "description": "",
+          "type": {
+            "name": "union",
+            "value": [
+              {
+                "name": "other",
+                "value": "null",
+                "required": false
+              },
+              {
+                "name": "string",
+                "required": false
+              },
+              {
+                "name": "number",
+                "required": false
+              },
+              {
+                "name": "other",
+                "value": "string[]",
+                "required": false
+              },
+              {
+                "name": "other",
+                "value": "number[]",
+                "required": false
+              }
+            ],
+            "required": false
+          },
+          "table": {
+            "type": {
+              "summary": "string | number | string[] | number[] | null"
+            },
+            "defaultValue": {
+              "summary": "\"0\""
+            },
+            "category": "props"
+          }
+        },
+        "gap": {
+          "name": "gap",
+          "description": "",
+          "type": {
+            "name": "union",
+            "value": [
+              {
+                "name": "other",
+                "value": "null",
+                "required": false
+              },
+              {
+                "name": "string",
+                "required": false
+              },
+              {
+                "name": "number",
+                "required": false
+              },
+              {
+                "name": "other",
+                "value": "string[]",
+                "required": false
+              },
+              {
+                "name": "other",
+                "value": "number[]",
+                "required": false
+              }
+            ],
+            "required": false
+          },
+          "table": {
+            "type": {
+              "summary": "string | number | string[] | number[] | null"
+            },
+            "defaultValue": {
+              "summary": "\"8px\""
+            },
+            "category": "props"
+          }
+        },
+        "disabled": {
+          "name": "disabled",
+          "description": "",
+          "type": {
+            "name": "boolean",
+            "required": false
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "props"
+          }
+        },
+        "variant": {
+          "name": "variant",
+          "description": "",
+          "type": {
+            "name": "enum",
+            "value": [
+              "wrap",
+              "slide"
+            ],
+            "required": false
+          },
+          "table": {
+            "type": {
+              "summary": "\"wrap\" | \"slide\""
+            },
+            "defaultValue": {
+              "summary": "\"wrap\""
+            },
+            "category": "props"
+          }
+        },
+        "modelValue": {
+          "name": "modelValue",
+          "description": "",
+          "type": {
+            "name": "union",
+            "value": [
+              {
+                "name": "other",
+                "value": "null",
+                "required": false
+              },
+              {
+                "name": "string",
+                "required": false
+              },
+              {
+                "name": "number",
+                "required": false
+              },
+              {
+                "name": "other",
+                "value": "(string | number)[]",
+                "required": false
+              }
+            ],
+            "required": false
+          },
+          "table": {
+            "type": {
+              "summary": "string | number | (string | number)[] | null"
+            },
+            "defaultValue": {
+              "summary": "null"
+            },
+            "category": "props"
+          }
+        },
+        "rules": {
+          "name": "rules",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "any[] | undefined",
+            "required": false
+          },
+          "table": {
+            "type": {
+              "summary": "any[]"
+            },
+            "defaultValue": {
+              "summary": "[]"
+            },
+            "category": "props"
+          }
+        },
+        "buttonVariant": {
+          "name": "buttonVariant",
+          "description": "",
+          "type": {
+            "name": "enum",
+            "value": [
+              "standard",
+              "full",
+              "icon"
+            ],
+            "required": false
+          },
+          "table": {
+            "type": {
+              "summary": "\"standard\" | \"full\" | \"icon\""
+            },
+            "defaultValue": {
+              "summary": "\"standard\""
+            },
+            "category": "props"
+          }
+        },
+        "activeVariant": {
+          "name": "activeVariant",
+          "description": "",
+          "type": {
+            "name": "enum",
+            "value": [
+              "standard",
+              "full",
+              "icon"
+            ],
+            "required": false
+          },
+          "table": {
+            "type": {
+              "summary": "\"standard\" | \"full\" | \"icon\""
+            },
+            "defaultValue": {
+              "summary": "\"standard\""
+            },
+            "category": "props"
+          }
+        },
+        "errorVariant": {
+          "name": "errorVariant",
+          "description": "",
+          "type": {
+            "name": "enum",
+            "value": [
+              "standard",
+              "full",
+              "icon"
+            ],
+            "required": false
+          },
+          "table": {
+            "type": {
+              "summary": "\"standard\" | \"full\" | \"icon\""
+            },
+            "defaultValue": {
+              "summary": "\"standard\""
+            },
+            "category": "props"
+          }
+        },
+        "buttonClass": {
+          "name": "buttonClass",
+          "description": "",
+          "type": {
+            "name": "union",
+            "value": [
+              {
+                "name": "string",
+                "required": false
+              },
+              {
+                "name": "other",
+                "value": "string[]",
+                "required": false
+              }
+            ],
+            "required": false
+          },
+          "table": {
+            "type": {
+              "summary": "string | string[]"
+            },
+            "defaultValue": {
+              "summary": "null"
+            },
+            "category": "props"
+          }
+        },
+        "activeClass": {
+          "name": "activeClass",
+          "description": "",
+          "type": {
+            "name": "union",
+            "value": [
+              {
+                "name": "string",
+                "required": false
+              },
+              {
+                "name": "other",
+                "value": "string[]",
+                "required": false
+              }
+            ],
+            "required": false
+          },
+          "table": {
+            "type": {
+              "summary": "string | string[]"
+            },
+            "defaultValue": {
+              "summary": "null"
+            },
+            "category": "props"
+          }
+        },
+        "errorClass": {
+          "name": "errorClass",
+          "description": "",
+          "type": {
+            "name": "union",
+            "value": [
+              {
+                "name": "string",
+                "required": false
+              },
+              {
+                "name": "other",
+                "value": "string[]",
+                "required": false
+              }
+            ],
+            "required": false
+          },
+          "table": {
+            "type": {
+              "summary": "string | string[]"
+            },
+            "defaultValue": {
+              "summary": "null"
+            },
+            "category": "props"
+          }
+        },
+        "buttonColor": {
+          "name": "buttonColor",
+          "description": "",
+          "type": {
+            "name": "string",
+            "required": false
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "ColorEnum.Light"
+            },
+            "category": "props"
+          }
+        },
+        "activeColor": {
+          "name": "activeColor",
+          "description": "",
+          "type": {
+            "name": "string",
+            "required": false
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "ColorEnum.Primary"
+            },
+            "category": "props"
+          }
+        },
+        "errorColor": {
+          "name": "errorColor",
+          "description": "",
+          "type": {
+            "name": "string",
+            "required": false
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "ColorEnum.Error"
+            },
+            "category": "props"
+          }
+        },
+        "multiple": {
+          "name": "multiple",
+          "description": "",
+          "type": {
+            "name": "boolean",
+            "required": false
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "props"
+          }
+        },
+        "update:modelValue": {
+          "name": "update:modelValue",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "any[]"
+          },
+          "table": {
+            "type": {
+              "summary": "any[]"
+            },
+            "category": "events"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "item": {
+          "name": "item",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "{ item: unknown; toggle: unknown; getVariant: unknown; getColor: unknown; getClass: unknown }"
+          },
+          "table": {
+            "type": {
+              "summary": "{ item: unknown; toggle: unknown; getVariant: unknown; getColor: unknown; getClass: unknown }"
+            },
+            "category": "slots"
+          }
+        },
+        "default": {
+          "name": "default",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "{ toggle: unknown; getVariant: unknown; getColor: unknown; getClass: unknown }"
+          },
+          "table": {
+            "type": {
+              "summary": "{ toggle: unknown; getVariant: unknown; getColor: unknown; getClass: unknown }"
+            },
+            "category": "slots"
+          }
+        },
+        "toggleSetRef": {
+          "name": "toggleSetRef",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "null"
+          },
+          "table": {
+            "type": {
+              "summary": "null"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "getVariant": {
+          "name": "getVariant",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "(value: FSToggle) => \"standard\" | \"full\" | \"icon\""
+          },
+          "table": {
+            "type": {
+              "summary": "(value: FSToggle) => \"standard\" | \"full\" | \"icon\""
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "goToStart": {
+          "name": "goToStart",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "() => void"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "getColor": {
+          "name": "getColor",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "(value: FSToggle) => string"
+          },
+          "table": {
+            "type": {
+              "summary": "(value: FSToggle) => string"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "getClass": {
+          "name": "getClass",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "(value: FSToggle) => string | string[]"
+          },
+          "table": {
+            "type": {
+              "summary": "(value: FSToggle) => string | string[]"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "goToEnd": {
+          "name": "goToEnd",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "() => void"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "toggle": {
+          "name": "toggle",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "(value: FSToggle) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(value: FSToggle) => void"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        }
+      },
+      "apiDescription": "## Models\n\nTwo-way bindings. Bind each one with the `v-model` syntax shown next to it — do not pass the prop and listen to its `update:` event separately.\n\n```\nexport type FSToggleSetModels = {\n  /** @default null */\n  modelValue?: string | number | (string | number)[] | null; // v-model=\"...\"\n}\n```\n\n## Props\n\n```\nexport type FSToggleSetProps = {\n  /** @default false */\n  required?: boolean;\n  /** @default [] */\n  values?: FSToggle[];\n  /** @default \"0\" */\n  padding?: string | number | string[] | number[] | null;\n  /** @default \"8px\" */\n  gap?: string | number | string[] | number[] | null;\n  /** @default false */\n  disabled?: boolean;\n  /** @default \"wrap\" */\n  variant?: \"wrap\" | \"slide\";\n  /** @default [] */\n  rules?: any[];\n  /** @default \"standard\" */\n  buttonVariant?: \"standard\" | \"full\" | \"icon\";\n  /** @default \"standard\" */\n  activeVariant?: \"standard\" | \"full\" | \"icon\";\n  /** @default \"standard\" */\n  errorVariant?: \"standard\" | \"full\" | \"icon\";\n  /** @default null */\n  buttonClass?: string | string[];\n  /** @default null */\n  activeClass?: string | string[];\n  /** @default null */\n  errorClass?: string | string[];\n  /** @default ColorEnum.Light */\n  buttonColor?: string;\n  /** @default ColorEnum.Primary */\n  activeColor?: string;\n  /** @default ColorEnum.Error */\n  errorColor?: string;\n  /** @default false */\n  multiple?: boolean;\n}\n```\n\n## Events\n\n```\nexport type FSToggleSetEvents = {\n  \"update:modelValue\": any[];\n}\n```\n\n## Slots\n\nEach slot is typed with the props it passes to its content.\n\n```\nexport type FSToggleSetSlots = {\n  item: { item: unknown; toggle: unknown; getVariant: unknown; getColor: unknown; getClass: unknown };\n  default: { toggle: unknown; getVariant: unknown; getColor: unknown; getClass: unknown };\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSToggleSetExposed = {\n  toggleSetRef: null;\n  getVariant: (value: FSToggle) => \"standard\" | \"full\" | \"icon\";\n  goToStart: () => void;\n  getColor: (value: FSToggle) => string;\n  getClass: (value: FSToggle) => string | string[];\n  goToEnd: () => void;\n  toggle: (value: FSToggle) => void;\n}\n```",
+      "renderer": "vue3"
+    }
+  }
+}

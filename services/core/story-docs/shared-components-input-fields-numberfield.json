@@ -1,0 +1,22 @@
+{
+  "components": {
+    "shared-components-input-fields-numberfield": {
+      "id": "shared-components-input-fields-numberfield",
+      "name": "FSNumberField",
+      "path": "./src/stories/shared/inputFields/NumberField.stories.ts",
+      "stories": {
+        "shared-components-input-fields-numberfield--variations": {
+          "id": "shared-components-input-fields-numberfield--variations",
+          "name": "Variations",
+          "warning": "No static snippet: the `render` function could not be resolved statically."
+        },
+        "shared-components-input-fields-numberfield--rules": {
+          "id": "shared-components-input-fields-numberfield--rules",
+          "name": "Rules",
+          "warning": "No static snippet: `args: {\n  valid: false,\n  value1: 0,\n  value2: 500,\n  value3: 1500,\n  rules: NumberRules\n}` could not be resolved statically."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

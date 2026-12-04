@@ -1,0 +1,27 @@
+{
+  "components": {
+    "core-components-lists-base-lists-basefolderslist": {
+      "id": "core-components-lists-base-lists-basefolderslist",
+      "name": "FSBaseFoldersList",
+      "path": "./src/stories/core/lists/baseLists/BaseFoldersList.stories.ts",
+      "stories": {
+        "core-components-lists-base-lists-basefolderslist--default": {
+          "id": "core-components-lists-base-lists-basefolderslist--default",
+          "name": "Default",
+          "snippet": "<script lang=\"ts\" setup>\nimport FSBaseFoldersList from '@dative-gpi/foundation-core-components/components/lists/folders/FSBaseFoldersList.vue';\n</script>\n\n<template>\n  <FSBaseFoldersList\n    tableCode=\"folders1\"\n  />\n</template>",
+          "template": [
+            "<script lang=\"ts\" setup>\nimport FSBaseFoldersList from '@dative-gpi/foundation-core-components/components/lists/folders/FSBaseFoldersList.vue';\n</script>\n\n<template>\n  <FSBaseFoldersList",
+            {
+              "kind": "attr",
+              "arg": "tableCode",
+              "text": "\n    tableCode=\"folders1\"",
+              "space": "\n    "
+            },
+            "\n  />\n</template>"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

@@ -1,0 +1,22 @@
+{
+  "components": {
+    "shared-components-input-fields-translatefield": {
+      "id": "shared-components-input-fields-translatefield",
+      "name": "FSTranslateField",
+      "path": "./src/stories/shared/inputFields/TranslateField.stories.ts",
+      "stories": {
+        "shared-components-input-fields-translatefield--variations": {
+          "id": "shared-components-input-fields-translatefield--variations",
+          "name": "Variations",
+          "warning": "No static snippet: the `render` function could not be resolved statically."
+        },
+        "shared-components-input-fields-translatefield--rules": {
+          "id": "shared-components-input-fields-translatefield--rules",
+          "name": "Rules",
+          "warning": "No static snippet: `args: {\n  valid: false,\n  value1: \"\",\n  translations1: null,\n  value2: \"\",\n  translations2: null,\n  rules: TextRules\n}` could not be resolved statically."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

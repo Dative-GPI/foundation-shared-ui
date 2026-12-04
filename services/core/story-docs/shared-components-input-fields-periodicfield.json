@@ -1,0 +1,17 @@
+{
+  "components": {
+    "shared-components-input-fields-periodicfield": {
+      "id": "shared-components-input-fields-periodicfield",
+      "name": "FSPeriodicField",
+      "path": "./src/stories/shared/inputFields/PeriodicField.stories.ts",
+      "stories": {
+        "shared-components-input-fields-periodicfield--variations": {
+          "id": "shared-components-input-fields-periodicfield--variations",
+          "name": "Variations",
+          "warning": "No static snippet: the `render` function could not be resolved statically."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

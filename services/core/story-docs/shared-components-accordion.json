@@ -1,0 +1,32 @@
+{
+  "components": {
+    "shared-components-accordion": {
+      "id": "shared-components-accordion",
+      "name": "FSAccordion",
+      "path": "./src/stories/shared/Accordion.stories.ts",
+      "stories": {
+        "shared-components-accordion--slot-panel-one": {
+          "id": "shared-components-accordion--slot-panel-one",
+          "name": "Slot Panel One",
+          "warning": "No static snippet: the story template could not be resolved statically."
+        },
+        "shared-components-accordion--slot-panel-two": {
+          "id": "shared-components-accordion--slot-panel-two",
+          "name": "Slot Panel Two",
+          "warning": "No static snippet: the story template could not be resolved statically."
+        },
+        "shared-components-accordion--prop-panel-one": {
+          "id": "shared-components-accordion--prop-panel-one",
+          "name": "Prop Panel One",
+          "warning": "No static snippet: the story template could not be resolved statically."
+        },
+        "shared-components-accordion--prop-panel-two": {
+          "id": "shared-components-accordion--prop-panel-two",
+          "name": "Prop Panel Two",
+          "warning": "No static snippet: the story template could not be resolved statically."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

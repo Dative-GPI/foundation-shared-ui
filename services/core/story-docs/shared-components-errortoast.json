@@ -1,0 +1,17 @@
+{
+  "components": {
+    "shared-components-errortoast": {
+      "id": "shared-components-errortoast",
+      "name": "FSErrorToast",
+      "path": "./src/stories/shared/ErrorToast.stories.ts",
+      "stories": {
+        "shared-components-errortoast--variations": {
+          "id": "shared-components-errortoast--variations",
+          "name": "Variations",
+          "warning": "No static snippet: the `render` function could not be resolved statically."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

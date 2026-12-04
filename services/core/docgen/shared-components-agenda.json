@@ -1,0 +1,1841 @@
+{
+  "components": {
+    "shared-components-agenda": {
+      "id": "shared-components-agenda",
+      "name": "FSAgenda",
+      "path": "./src/stories/shared/Agenda.stories.ts",
+      "jsDocTags": {},
+      "vueComponentMeta": {
+        "exportName": "default",
+        "displayName": "FSAgenda",
+        "name": "FSAgenda",
+        "type": 1,
+        "props": [
+          {
+            "name": "height",
+            "global": false,
+            "default": "\"100%\"",
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "string | number | string[] | number[] | null | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "string | number | string[] | number[] | null | undefined",
+              "schema": [
+                "undefined",
+                "null",
+                "string",
+                "number",
+                {
+                  "kind": "array",
+                  "type": "string[]"
+                },
+                {
+                  "kind": "array",
+                  "type": "number[]"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "width",
+            "global": false,
+            "default": "\"100%\"",
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "string | number | string[] | number[] | null | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "string | number | string[] | number[] | null | undefined",
+              "schema": [
+                "undefined",
+                "null",
+                "string",
+                "number",
+                {
+                  "kind": "array",
+                  "type": "string[]"
+                },
+                {
+                  "kind": "array",
+                  "type": "number[]"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "loading",
+            "global": false,
+            "default": "false",
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "boolean | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "boolean | undefined",
+              "schema": [
+                "undefined",
+                "false",
+                "true"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "events",
+            "global": false,
+            "default": "[]",
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "FSAgendaEvent[] | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "FSAgendaEvent[] | undefined",
+              "schema": [
+                "undefined",
+                {
+                  "kind": "array",
+                  "type": "FSAgendaEvent[]"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "mode",
+            "global": false,
+            "default": "AgendaMode.Week",
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "AgendaMode | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "AgendaMode | undefined",
+              "schema": [
+                "undefined",
+                {
+                  "kind": "literal",
+                  "type": "AgendaMode.None",
+                  "value": "0"
+                },
+                {
+                  "kind": "literal",
+                  "type": "AgendaMode.Day",
+                  "value": "1"
+                },
+                {
+                  "kind": "literal",
+                  "type": "AgendaMode.Week",
+                  "value": "2"
+                },
+                {
+                  "kind": "literal",
+                  "type": "AgendaMode.Month",
+                  "value": "3"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "style",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "unknown",
+            "schema": "unknown",
+            "declarations": []
+          },
+          {
+            "name": "class",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "unknown",
+            "schema": "unknown",
+            "declarations": []
+          },
+          {
+            "name": "key",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "PropertyKey | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "PropertyKey | undefined",
+              "schema": [
+                "undefined",
+                "string",
+                "number",
+                "symbol"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "ref",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "VNodeRef | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "VNodeRef | undefined",
+              "schema": [
+                "undefined",
+                "string",
+                "Ref<any, any>",
+                {
+                  "kind": "event",
+                  "type": "(ref: Element | ComponentPublicInstance<{}, {}, {}, {}, {}, {}, {}, {}, false, ComponentOptionsBase<any, any, any, any, any, any, any, any, any, {}, {}, string, {}, {}, {}, string, ComponentProvideOptions>, ... 4 more ..., any> | null, refs: Record<...>): void"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "ref_for",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "boolean | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "boolean | undefined",
+              "schema": [
+                "undefined",
+                "false",
+                "true"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "ref_key",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "string | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "string | undefined",
+              "schema": [
+                "undefined",
+                "string"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "onVue:beforeMount",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "VNodeMountHook | VNodeMountHook[] | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "VNodeMountHook | VNodeMountHook[] | undefined",
+              "schema": [
+                "undefined",
+                {
+                  "kind": "event",
+                  "type": "(vnode: VNode<RendererNode, RendererElement, { [key: string]: any; }>): void"
+                },
+                {
+                  "kind": "array",
+                  "type": "VNodeMountHook[]"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "onVue:mounted",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "VNodeMountHook | VNodeMountHook[] | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "VNodeMountHook | VNodeMountHook[] | undefined",
+              "schema": [
+                "undefined",
+                {
+                  "kind": "event",
+                  "type": "(vnode: VNode<RendererNode, RendererElement, { [key: string]: any; }>): void"
+                },
+                {
+                  "kind": "array",
+                  "type": "VNodeMountHook[]"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "onVue:beforeUpdate",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "VNodeUpdateHook | VNodeUpdateHook[] | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "VNodeUpdateHook | VNodeUpdateHook[] | undefined",
+              "schema": [
+                "undefined",
+                {
+                  "kind": "event",
+                  "type": "(vnode: VNode<RendererNode, RendererElement, { [key: string]: any; }>, oldVNode: VNode<RendererNode, RendererElement, { ...; }>): void"
+                },
+                {
+                  "kind": "array",
+                  "type": "VNodeUpdateHook[]"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "onVue:updated",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "VNodeUpdateHook | VNodeUpdateHook[] | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "VNodeUpdateHook | VNodeUpdateHook[] | undefined",
+              "schema": [
+                "undefined",
+                {
+                  "kind": "event",
+                  "type": "(vnode: VNode<RendererNode, RendererElement, { [key: string]: any; }>, oldVNode: VNode<RendererNode, RendererElement, { ...; }>): void"
+                },
+                {
+                  "kind": "array",
+                  "type": "VNodeUpdateHook[]"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "onVue:beforeUnmount",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "VNodeMountHook | VNodeMountHook[] | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "VNodeMountHook | VNodeMountHook[] | undefined",
+              "schema": [
+                "undefined",
+                {
+                  "kind": "event",
+                  "type": "(vnode: VNode<RendererNode, RendererElement, { [key: string]: any; }>): void"
+                },
+                {
+                  "kind": "array",
+                  "type": "VNodeMountHook[]"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "onVue:unmounted",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "VNodeMountHook | VNodeMountHook[] | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "VNodeMountHook | VNodeMountHook[] | undefined",
+              "schema": [
+                "undefined",
+                {
+                  "kind": "event",
+                  "type": "(vnode: VNode<RendererNode, RendererElement, { [key: string]: any; }>): void"
+                },
+                {
+                  "kind": "array",
+                  "type": "VNodeMountHook[]"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "start",
+            "global": false,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "number | null | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "number | null | undefined",
+              "schema": [
+                "undefined",
+                "null",
+                "number"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "end",
+            "global": false,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "number | null | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "number | null | undefined",
+              "schema": [
+                "undefined",
+                "null",
+                "number"
+              ]
+            },
+            "declarations": []
+          }
+        ],
+        "events": [
+          {
+            "name": "update:start",
+            "description": "",
+            "tags": [],
+            "type": "any[]",
+            "signature": "(event: \"update:start\", ...args: any[]): void",
+            "schema": [
+              "any"
+            ],
+            "declarations": []
+          },
+          {
+            "name": "update:end",
+            "description": "",
+            "tags": [],
+            "type": "any[]",
+            "signature": "(event: \"update:end\", ...args: any[]): void",
+            "schema": [
+              "any"
+            ],
+            "declarations": []
+          },
+          {
+            "name": "update:mode",
+            "description": "",
+            "tags": [],
+            "type": "any[]",
+            "signature": "(event: \"update:mode\", ...args: any[]): void",
+            "schema": [
+              "any"
+            ],
+            "declarations": []
+          },
+          {
+            "name": "click:eventId",
+            "description": "",
+            "tags": [],
+            "type": "any[]",
+            "signature": "(event: \"click:eventId\", ...args: any[]): void",
+            "schema": [
+              "any"
+            ],
+            "declarations": []
+          },
+          {
+            "name": "update",
+            "description": "",
+            "tags": [],
+            "type": "any[]",
+            "signature": "(event: \"update\", ...args: any[]): void",
+            "schema": [
+              "any"
+            ],
+            "declarations": []
+          }
+        ],
+        "slots": [],
+        "exposed": [
+          {
+            "name": "AgendaMode",
+            "type": "typeof AgendaMode",
+            "description": "",
+            "tags": [],
+            "schema": {
+              "kind": "object",
+              "type": "typeof AgendaMode"
+            },
+            "declarations": []
+          },
+          {
+            "name": "dayColumnWidth",
+            "type": "string",
+            "description": "",
+            "tags": [],
+            "schema": "string",
+            "declarations": []
+          },
+          {
+            "name": "now",
+            "type": "number",
+            "description": "",
+            "tags": [],
+            "schema": "number",
+            "declarations": []
+          },
+          {
+            "name": "nowIsInSelectedRange",
+            "type": "boolean",
+            "description": "",
+            "tags": [],
+            "schema": {
+              "kind": "enum",
+              "type": "boolean",
+              "schema": [
+                "false",
+                "true"
+              ]
+            },
+            "declarations": []
+          }
+        ],
+        "sourceFiles": "../../src/shared/foundation-shared-components/components/agenda/FSAgenda.vue"
+      },
+      "argTypes": {
+        "height": {
+          "name": "height",
+          "description": "",
+          "type": {
+            "name": "union",
+            "value": [
+              {
+                "name": "other",
+                "value": "null",
+                "required": false
+              },
+              {
+                "name": "string",
+                "required": false
+              },
+              {
+                "name": "number",
+                "required": false
+              },
+              {
+                "name": "other",
+                "value": "string[]",
+                "required": false
+              },
+              {
+                "name": "other",
+                "value": "number[]",
+                "required": false
+              }
+            ],
+            "required": false
+          },
+          "table": {
+            "type": {
+              "summary": "string | number | string[] | number[] | null"
+            },
+            "defaultValue": {
+              "summary": "\"100%\""
+            },
+            "category": "props"
+          }
+        },
+        "width": {
+          "name": "width",
+          "description": "",
+          "type": {
+            "name": "union",
+            "value": [
+              {
+                "name": "other",
+                "value": "null",
+                "required": false
+              },
+              {
+                "name": "string",
+                "required": false
+              },
+              {
+                "name": "number",
+                "required": false
+              },
+              {
+                "name": "other",
+                "value": "string[]",
+                "required": false
+              },
+              {
+                "name": "other",
+                "value": "number[]",
+                "required": false
+              }
+            ],
+            "required": false
+          },
+          "table": {
+            "type": {
+              "summary": "string | number | string[] | number[] | null"
+            },
+            "defaultValue": {
+              "summary": "\"100%\""
+            },
+            "category": "props"
+          }
+        },
+        "loading": {
+          "name": "loading",
+          "description": "",
+          "type": {
+            "name": "boolean",
+            "required": false
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "props"
+          }
+        },
+        "events": {
+          "name": "events",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "FSAgendaEvent[] | undefined",
+            "required": false
+          },
+          "table": {
+            "type": {
+              "summary": "FSAgendaEvent[]"
+            },
+            "defaultValue": {
+              "summary": "[]"
+            },
+            "category": "props"
+          }
+        },
+        "mode": {
+          "name": "mode",
+          "description": "",
+          "type": {
+            "name": "enum",
+            "value": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "required": false
+          },
+          "options": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "control": {
+            "labels": {
+              "0": "AgendaMode.None",
+              "1": "AgendaMode.Day",
+              "2": "AgendaMode.Week",
+              "3": "AgendaMode.Month"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "AgendaMode",
+              "detail": "AgendaMode {\n  None = 0\n  Day = 1\n  Week = 2\n  Month = 3\n}"
+            },
+            "defaultValue": {
+              "summary": "AgendaMode.Week"
+            },
+            "category": "props"
+          }
+        },
+        "start": {
+          "name": "start",
+          "description": "",
+          "type": {
+            "name": "union",
+            "value": [
+              {
+                "name": "other",
+                "value": "null",
+                "required": false
+              },
+              {
+                "name": "number",
+                "required": false
+              }
+            ],
+            "required": false
+          },
+          "table": {
+            "type": {
+              "summary": "number | null"
+            },
+            "category": "props"
+          }
+        },
+        "end": {
+          "name": "end",
+          "description": "",
+          "type": {
+            "name": "union",
+            "value": [
+              {
+                "name": "other",
+                "value": "null",
+                "required": false
+              },
+              {
+                "name": "number",
+                "required": false
+              }
+            ],
+            "required": false
+          },
+          "table": {
+            "type": {
+              "summary": "number | null"
+            },
+            "category": "props"
+          }
+        },
+        "update:start": {
+          "name": "update:start",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "any[]"
+          },
+          "table": {
+            "type": {
+              "summary": "any[]"
+            },
+            "category": "events"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "update:end": {
+          "name": "update:end",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "any[]"
+          },
+          "table": {
+            "type": {
+              "summary": "any[]"
+            },
+            "category": "events"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "update:mode": {
+          "name": "update:mode",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "any[]"
+          },
+          "table": {
+            "type": {
+              "summary": "any[]"
+            },
+            "category": "events"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "click:eventId": {
+          "name": "click:eventId",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "any[]"
+          },
+          "table": {
+            "type": {
+              "summary": "any[]"
+            },
+            "category": "events"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "update": {
+          "name": "update",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "any[]"
+          },
+          "table": {
+            "type": {
+              "summary": "any[]"
+            },
+            "category": "events"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "AgendaMode": {
+          "name": "AgendaMode",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "typeof AgendaMode"
+          },
+          "table": {
+            "type": {
+              "summary": "typeof AgendaMode"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "dayColumnWidth": {
+          "name": "dayColumnWidth",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "now": {
+          "name": "now",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "nowIsInSelectedRange": {
+          "name": "nowIsInSelectedRange",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        }
+      },
+      "apiDescription": "## Models\n\nTwo-way bindings. Bind each one with the `v-model` syntax shown next to it — do not pass the prop and listen to its `update:` event separately.\n\n```\nexport type FSAgendaModels = {\n  /** @default AgendaMode.Week */\n  mode?: AgendaMode; // v-model:mode=\"...\"\n  start?: number | null; // v-model:start=\"...\"\n  end?: number | null; // v-model:end=\"...\"\n}\n```\n\n## Props\n\n```\nexport type FSAgendaProps = {\n  /** @default \"100%\" */\n  height?: string | number | string[] | number[] | null;\n  /** @default \"100%\" */\n  width?: string | number | string[] | number[] | null;\n  /** @default false */\n  loading?: boolean;\n  /** @default [] */\n  events?: FSAgendaEvent[];\n}\n```\n\n## Events\n\n```\nexport type FSAgendaEvents = {\n  \"update:start\": any[];\n  \"update:end\": any[];\n  \"update:mode\": any[];\n  \"click:eventId\": any[];\n  update: any[];\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSAgendaExposed = {\n  AgendaMode: typeof AgendaMode;\n  dayColumnWidth: string;\n  now: number;\n  nowIsInSelectedRange: boolean;\n}\n```",
+      "renderer": "vue3",
+      "subcomponents": {
+        "FSAgendaDialogCalendar": {
+          "name": "FSAgendaDialogCalendar",
+          "path": "../../src/shared/foundation-shared-components/components/agenda/FSAgendaDialogCalendar.vue",
+          "jsDocTags": {},
+          "argTypes": {
+            "modelValue": {
+              "name": "modelValue",
+              "description": "",
+              "type": {
+                "name": "number",
+                "required": true
+              },
+              "table": {
+                "type": {
+                  "summary": "number"
+                },
+                "category": "props"
+              }
+            },
+            "dialog": {
+              "name": "dialog",
+              "description": "",
+              "type": {
+                "name": "boolean",
+                "required": true
+              },
+              "table": {
+                "type": {
+                  "summary": "boolean"
+                },
+                "category": "props"
+              }
+            },
+            "update:dialog": {
+              "name": "update:dialog",
+              "description": "",
+              "type": {
+                "name": "other",
+                "value": "any[]"
+              },
+              "table": {
+                "type": {
+                  "summary": "any[]"
+                },
+                "category": "events"
+              },
+              "control": {
+                "disable": true
+              }
+            },
+            "update:modelValue": {
+              "name": "update:modelValue",
+              "description": "",
+              "type": {
+                "name": "other",
+                "value": "any[]"
+              },
+              "table": {
+                "type": {
+                  "summary": "any[]"
+                },
+                "category": "events"
+              },
+              "control": {
+                "disable": true
+              }
+            },
+            "calendarValue": {
+              "name": "calendarValue",
+              "description": "",
+              "type": {
+                "name": "other",
+                "value": "number"
+              },
+              "table": {
+                "type": {
+                  "summary": "number"
+                },
+                "category": "exposed"
+              },
+              "control": {
+                "disable": true
+              }
+            },
+            "onSubmit": {
+              "name": "onSubmit",
+              "description": "",
+              "type": {
+                "name": "other",
+                "value": "() => void"
+              },
+              "table": {
+                "type": {
+                  "summary": "() => void"
+                },
+                "category": "exposed"
+              },
+              "control": {
+                "disable": true
+              }
+            }
+          },
+          "apiDescription": "## Models\n\nTwo-way bindings. Bind each one with the `v-model` syntax shown next to it — do not pass the prop and listen to its `update:` event separately.\n\n```\nexport type FSAgendaDialogCalendarModels = {\n  modelValue: number; // v-model=\"...\"\n  dialog: boolean; // v-model:dialog=\"...\"\n}\n```\n\n## Events\n\n```\nexport type FSAgendaDialogCalendarEvents = {\n  \"update:dialog\": any[];\n  \"update:modelValue\": any[];\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSAgendaDialogCalendarExposed = {\n  calendarValue: number;\n  onSubmit: () => void;\n}\n```",
+          "renderer": "vue3"
+        },
+        "FSAgendaHorizontalEvent": {
+          "name": "FSAgendaHorizontalEvent",
+          "path": "../../src/shared/foundation-shared-components/components/agenda/FSAgendaHorizontalEvent.vue",
+          "jsDocTags": {},
+          "argTypes": {
+            "variant": {
+              "name": "variant",
+              "description": "",
+              "type": {
+                "name": "enum",
+                "value": [
+                  "past",
+                  "future",
+                  "current"
+                ],
+                "required": false
+              },
+              "table": {
+                "type": {
+                  "summary": "\"past\" | \"future\" | \"current\""
+                },
+                "defaultValue": {
+                  "summary": "'future'"
+                },
+                "category": "props"
+              }
+            },
+            "label": {
+              "name": "label",
+              "description": "",
+              "type": {
+                "name": "string",
+                "required": true
+              },
+              "table": {
+                "type": {
+                  "summary": "string"
+                },
+                "category": "props"
+              }
+            },
+            "color": {
+              "name": "color",
+              "description": "",
+              "type": {
+                "name": "string",
+                "required": true
+              },
+              "table": {
+                "type": {
+                  "summary": "string"
+                },
+                "category": "props"
+              }
+            },
+            "icon": {
+              "name": "icon",
+              "description": "",
+              "type": {
+                "name": "string",
+                "required": false
+              },
+              "table": {
+                "type": {
+                  "summary": "string"
+                },
+                "category": "props"
+              }
+            },
+            "id": {
+              "name": "id",
+              "description": "",
+              "type": {
+                "name": "string",
+                "required": true
+              },
+              "table": {
+                "type": {
+                  "summary": "string"
+                },
+                "category": "props"
+              }
+            },
+            "now": {
+              "name": "now",
+              "description": "",
+              "type": {
+                "name": "number",
+                "required": true
+              },
+              "table": {
+                "type": {
+                  "summary": "number"
+                },
+                "category": "props"
+              }
+            },
+            "start": {
+              "name": "start",
+              "description": "",
+              "type": {
+                "name": "number",
+                "required": true
+              },
+              "table": {
+                "type": {
+                  "summary": "number"
+                },
+                "category": "props"
+              }
+            },
+            "end": {
+              "name": "end",
+              "description": "",
+              "type": {
+                "name": "number",
+                "required": true
+              },
+              "table": {
+                "type": {
+                  "summary": "number"
+                },
+                "category": "props"
+              }
+            },
+            "iconBis": {
+              "name": "iconBis",
+              "description": "",
+              "type": {
+                "name": "string",
+                "required": false
+              },
+              "table": {
+                "type": {
+                  "summary": "string"
+                },
+                "category": "props"
+              }
+            },
+            "dayStart": {
+              "name": "dayStart",
+              "description": "",
+              "type": {
+                "name": "number",
+                "required": true
+              },
+              "table": {
+                "type": {
+                  "summary": "number"
+                },
+                "category": "props"
+              }
+            },
+            "click": {
+              "name": "click",
+              "description": "",
+              "type": {
+                "name": "other",
+                "value": "any[]"
+              },
+              "table": {
+                "type": {
+                  "summary": "any[]"
+                },
+                "category": "events"
+              },
+              "control": {
+                "disable": true
+              }
+            },
+            "default": {
+              "name": "default",
+              "description": "",
+              "type": {
+                "name": "other",
+                "value": "{ label: unknown; icon: unknown; iconBis: unknown; timeStart: unknown; timeEnd: unknown; variant: unknown; width: unknown }"
+              },
+              "table": {
+                "type": {
+                  "summary": "{ label: unknown; icon: unknown; iconBis: unknown; timeStart: unknown; timeEnd: unknown; variant: unknown; width: unknown }"
+                },
+                "category": "slots"
+              }
+            },
+            "width": {
+              "name": "width",
+              "description": "",
+              "type": {
+                "name": "other",
+                "value": "number"
+              },
+              "table": {
+                "type": {
+                  "summary": "number"
+                },
+                "category": "exposed"
+              },
+              "control": {
+                "disable": true
+              }
+            },
+            "endToday": {
+              "name": "endToday",
+              "description": "",
+              "type": {
+                "name": "other",
+                "value": "boolean"
+              },
+              "table": {
+                "type": {
+                  "summary": "boolean"
+                },
+                "category": "exposed"
+              },
+              "control": {
+                "disable": true
+              }
+            },
+            "epochToShortTimeOnlyFormat": {
+              "name": "epochToShortTimeOnlyFormat",
+              "description": "",
+              "type": {
+                "name": "other",
+                "value": "(value: number | null | undefined) => string"
+              },
+              "table": {
+                "type": {
+                  "summary": "(value: number | null) => string"
+                },
+                "category": "exposed"
+              },
+              "control": {
+                "disable": true
+              }
+            }
+          },
+          "apiDescription": "## Props\n\n```\nexport type FSAgendaHorizontalEventProps = {\n  /** @default 'future' */\n  variant?: \"past\" | \"future\" | \"current\";\n  label: string;\n  color: string;\n  icon?: string;\n  id: string;\n  now: number;\n  start: number;\n  end: number;\n  iconBis?: string;\n  dayStart: number;\n}\n```\n\n## Events\n\n```\nexport type FSAgendaHorizontalEventEvents = {\n  click: any[];\n}\n```\n\n## Slots\n\nEach slot is typed with the props it passes to its content.\n\n```\nexport type FSAgendaHorizontalEventSlots = {\n  default: { label: unknown; icon: unknown; iconBis: unknown; timeStart: unknown; timeEnd: unknown; variant: unknown; width: unknown };\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSAgendaHorizontalEventExposed = {\n  width: number;\n  endToday: boolean;\n  epochToShortTimeOnlyFormat: (value: number | null | undefined) => string;\n}\n```",
+          "renderer": "vue3"
+        },
+        "FSAgendaVerticalEvent": {
+          "name": "FSAgendaVerticalEvent",
+          "path": "../../src/shared/foundation-shared-components/components/agenda/FSAgendaVerticalEvent.vue",
+          "jsDocTags": {},
+          "argTypes": {
+            "variant": {
+              "name": "variant",
+              "description": "",
+              "type": {
+                "name": "enum",
+                "value": [
+                  "past",
+                  "future",
+                  "current"
+                ],
+                "required": false
+              },
+              "table": {
+                "type": {
+                  "summary": "\"past\" | \"future\" | \"current\""
+                },
+                "defaultValue": {
+                  "summary": "'future'"
+                },
+                "category": "props"
+              }
+            },
+            "label": {
+              "name": "label",
+              "description": "",
+              "type": {
+                "name": "string",
+                "required": true
+              },
+              "table": {
+                "type": {
+                  "summary": "string"
+                },
+                "category": "props"
+              }
+            },
+            "color": {
+              "name": "color",
+              "description": "",
+              "type": {
+                "name": "string",
+                "required": true
+              },
+              "table": {
+                "type": {
+                  "summary": "string"
+                },
+                "category": "props"
+              }
+            },
+            "icon": {
+              "name": "icon",
+              "description": "",
+              "type": {
+                "name": "string",
+                "required": false
+              },
+              "table": {
+                "type": {
+                  "summary": "string"
+                },
+                "category": "props"
+              }
+            },
+            "id": {
+              "name": "id",
+              "description": "",
+              "type": {
+                "name": "string",
+                "required": true
+              },
+              "table": {
+                "type": {
+                  "summary": "string"
+                },
+                "category": "props"
+              }
+            },
+            "now": {
+              "name": "now",
+              "description": "",
+              "type": {
+                "name": "number",
+                "required": true
+              },
+              "table": {
+                "type": {
+                  "summary": "number"
+                },
+                "category": "props"
+              }
+            },
+            "start": {
+              "name": "start",
+              "description": "",
+              "type": {
+                "name": "number",
+                "required": true
+              },
+              "table": {
+                "type": {
+                  "summary": "number"
+                },
+                "category": "props"
+              }
+            },
+            "end": {
+              "name": "end",
+              "description": "",
+              "type": {
+                "name": "number",
+                "required": true
+              },
+              "table": {
+                "type": {
+                  "summary": "number"
+                },
+                "category": "props"
+              }
+            },
+            "iconBis": {
+              "name": "iconBis",
+              "description": "",
+              "type": {
+                "name": "string",
+                "required": false
+              },
+              "table": {
+                "type": {
+                  "summary": "string"
+                },
+                "category": "props"
+              }
+            },
+            "dayStart": {
+              "name": "dayStart",
+              "description": "",
+              "type": {
+                "name": "number",
+                "required": true
+              },
+              "table": {
+                "type": {
+                  "summary": "number"
+                },
+                "category": "props"
+              }
+            },
+            "click": {
+              "name": "click",
+              "description": "",
+              "type": {
+                "name": "other",
+                "value": "any[]"
+              },
+              "table": {
+                "type": {
+                  "summary": "any[]"
+                },
+                "category": "events"
+              },
+              "control": {
+                "disable": true
+              }
+            },
+            "default": {
+              "name": "default",
+              "description": "",
+              "type": {
+                "name": "other",
+                "value": "{ label: unknown; icon: unknown; iconBis: unknown; timeStart: unknown; timeEnd: unknown; variant: unknown }"
+              },
+              "table": {
+                "type": {
+                  "summary": "{ label: unknown; icon: unknown; iconBis: unknown; timeStart: unknown; timeEnd: unknown; variant: unknown }"
+                },
+                "category": "slots"
+              }
+            },
+            "height": {
+              "name": "height",
+              "description": "",
+              "type": {
+                "name": "other",
+                "value": "number"
+              },
+              "table": {
+                "type": {
+                  "summary": "number"
+                },
+                "category": "exposed"
+              },
+              "control": {
+                "disable": true
+              }
+            },
+            "epochToShortTimeOnlyFormat": {
+              "name": "epochToShortTimeOnlyFormat",
+              "description": "",
+              "type": {
+                "name": "other",
+                "value": "(value: number | null | undefined) => string"
+              },
+              "table": {
+                "type": {
+                  "summary": "(value: number | null) => string"
+                },
+                "category": "exposed"
+              },
+              "control": {
+                "disable": true
+              }
+            }
+          },
+          "apiDescription": "## Props\n\n```\nexport type FSAgendaVerticalEventProps = {\n  /** @default 'future' */\n  variant?: \"past\" | \"future\" | \"current\";\n  label: string;\n  color: string;\n  icon?: string;\n  id: string;\n  now: number;\n  start: number;\n  end: number;\n  iconBis?: string;\n  dayStart: number;\n}\n```\n\n## Events\n\n```\nexport type FSAgendaVerticalEventEvents = {\n  click: any[];\n}\n```\n\n## Slots\n\nEach slot is typed with the props it passes to its content.\n\n```\nexport type FSAgendaVerticalEventSlots = {\n  default: { label: unknown; icon: unknown; iconBis: unknown; timeStart: unknown; timeEnd: unknown; variant: unknown };\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSAgendaVerticalEventExposed = {\n  height: number;\n  epochToShortTimeOnlyFormat: (value: number | null | undefined) => string;\n}\n```",
+          "renderer": "vue3"
+        },
+        "FSAgendaHoursCol": {
+          "name": "FSAgendaHoursCol",
+          "path": "../../src/shared/foundation-shared-components/components/agenda/FSAgendaHoursCol.vue",
+          "jsDocTags": {},
+          "argTypes": {
+            "displayNow": {
+              "name": "displayNow",
+              "description": "",
+              "type": {
+                "name": "boolean",
+                "required": false
+              },
+              "table": {
+                "type": {
+                  "summary": "boolean"
+                },
+                "defaultValue": {
+                  "summary": "false"
+                },
+                "category": "props"
+              }
+            },
+            "modelValue": {
+              "name": "modelValue",
+              "description": "",
+              "type": {
+                "name": "number",
+                "required": true
+              },
+              "table": {
+                "type": {
+                  "summary": "number"
+                },
+                "category": "props"
+              }
+            },
+            "fontColor": {
+              "name": "fontColor",
+              "description": "",
+              "type": {
+                "name": "other",
+                "value": "string"
+              },
+              "table": {
+                "type": {
+                  "summary": "string"
+                },
+                "category": "exposed"
+              },
+              "control": {
+                "disable": true
+              }
+            },
+            "hours": {
+              "name": "hours",
+              "description": "",
+              "type": {
+                "name": "other",
+                "value": "number[]"
+              },
+              "table": {
+                "type": {
+                  "summary": "number[]"
+                },
+                "category": "exposed"
+              },
+              "control": {
+                "disable": true
+              }
+            },
+            "to2Digits": {
+              "name": "to2Digits",
+              "description": "",
+              "type": {
+                "name": "other",
+                "value": "(value: number) => string"
+              },
+              "table": {
+                "type": {
+                  "summary": "(value: number) => string"
+                },
+                "category": "exposed"
+              },
+              "control": {
+                "disable": true
+              }
+            }
+          },
+          "apiDescription": "## Props\n\n```\nexport type FSAgendaHoursColProps = {\n  /** @default false */\n  displayNow?: boolean;\n  modelValue: number;\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSAgendaHoursColExposed = {\n  fontColor: string;\n  hours: number[];\n  to2Digits: (value: number) => string;\n}\n```",
+          "renderer": "vue3"
+        },
+        "FSAgendaHoursRow": {
+          "name": "FSAgendaHoursRow",
+          "path": "../../src/shared/foundation-shared-components/components/agenda/FSAgendaHoursRow.vue",
+          "jsDocTags": {},
+          "argTypes": {
+            "displayNow": {
+              "name": "displayNow",
+              "description": "",
+              "type": {
+                "name": "boolean",
+                "required": false
+              },
+              "table": {
+                "type": {
+                  "summary": "boolean"
+                },
+                "defaultValue": {
+                  "summary": "false"
+                },
+                "category": "props"
+              }
+            },
+            "modelValue": {
+              "name": "modelValue",
+              "description": "",
+              "type": {
+                "name": "number",
+                "required": true
+              },
+              "table": {
+                "type": {
+                  "summary": "number"
+                },
+                "category": "props"
+              }
+            },
+            "firstColumnWidth": {
+              "name": "firstColumnWidth",
+              "description": "",
+              "type": {
+                "name": "string",
+                "required": true
+              },
+              "table": {
+                "type": {
+                  "summary": "string"
+                },
+                "category": "props"
+              }
+            },
+            "hours": {
+              "name": "hours",
+              "description": "",
+              "type": {
+                "name": "other",
+                "value": "number[]"
+              },
+              "table": {
+                "type": {
+                  "summary": "number[]"
+                },
+                "category": "exposed"
+              },
+              "control": {
+                "disable": true
+              }
+            },
+            "fontColor": {
+              "name": "fontColor",
+              "description": "",
+              "type": {
+                "name": "other",
+                "value": "string"
+              },
+              "table": {
+                "type": {
+                  "summary": "string"
+                },
+                "category": "exposed"
+              },
+              "control": {
+                "disable": true
+              }
+            },
+            "hoursToShow": {
+              "name": "hoursToShow",
+              "description": "",
+              "type": {
+                "name": "other",
+                "value": "12 | 24"
+              },
+              "table": {
+                "type": {
+                  "summary": "12 | 24"
+                },
+                "category": "exposed"
+              },
+              "control": {
+                "disable": true
+              }
+            },
+            "paddingLeftHours": {
+              "name": "paddingLeftHours",
+              "description": "",
+              "type": {
+                "name": "other",
+                "value": "string"
+              },
+              "table": {
+                "type": {
+                  "summary": "string"
+                },
+                "category": "exposed"
+              },
+              "control": {
+                "disable": true
+              }
+            },
+            "paddingRightHours": {
+              "name": "paddingRightHours",
+              "description": "",
+              "type": {
+                "name": "other",
+                "value": "string"
+              },
+              "table": {
+                "type": {
+                  "summary": "string"
+                },
+                "category": "exposed"
+              },
+              "control": {
+                "disable": true
+              }
+            },
+            "paddingLeftMarkers": {
+              "name": "paddingLeftMarkers",
+              "description": "",
+              "type": {
+                "name": "other",
+                "value": "string"
+              },
+              "table": {
+                "type": {
+                  "summary": "string"
+                },
+                "category": "exposed"
+              },
+              "control": {
+                "disable": true
+              }
+            },
+            "paddingRightMarkers": {
+              "name": "paddingRightMarkers",
+              "description": "",
+              "type": {
+                "name": "other",
+                "value": "string"
+              },
+              "table": {
+                "type": {
+                  "summary": "string"
+                },
+                "category": "exposed"
+              },
+              "control": {
+                "disable": true
+              }
+            },
+            "getMarkerStyle": {
+              "name": "getMarkerStyle",
+              "description": "",
+              "type": {
+                "name": "other",
+                "value": "(isNowHour: boolean) => StyleValue"
+              },
+              "table": {
+                "type": {
+                  "summary": "(isNowHour: boolean) => StyleValue"
+                },
+                "category": "exposed"
+              },
+              "control": {
+                "disable": true
+              }
+            },
+            "to2Digits": {
+              "name": "to2Digits",
+              "description": "",
+              "type": {
+                "name": "other",
+                "value": "(value: number) => string"
+              },
+              "table": {
+                "type": {
+                  "summary": "(value: number) => string"
+                },
+                "category": "exposed"
+              },
+              "control": {
+                "disable": true
+              }
+            }
+          },
+          "apiDescription": "## Props\n\n```\nexport type FSAgendaHoursRowProps = {\n  /** @default false */\n  displayNow?: boolean;\n  modelValue: number;\n  firstColumnWidth: string;\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSAgendaHoursRowExposed = {\n  hours: number[];\n  fontColor: string;\n  hoursToShow: 12 | 24;\n  paddingLeftHours: string;\n  paddingRightHours: string;\n  paddingLeftMarkers: string;\n  paddingRightMarkers: string;\n  getMarkerStyle: (isNowHour: boolean) => StyleValue;\n  to2Digits: (value: number) => string;\n}\n```",
+          "renderer": "vue3"
+        },
+        "FSSelectAgendaMode": {
+          "name": "FSSelectAgendaMode",
+          "path": "../../src/shared/foundation-shared-components/components/agenda/FSSelectAgendaMode.vue",
+          "jsDocTags": {},
+          "argTypes": {
+            "modelValue": {
+              "name": "modelValue",
+              "description": "",
+              "type": {
+                "name": "enum",
+                "value": [
+                  0,
+                  1,
+                  2,
+                  3
+                ],
+                "required": false
+              },
+              "options": [
+                0,
+                1,
+                2,
+                3
+              ],
+              "control": {
+                "labels": {
+                  "0": "AgendaMode.None",
+                  "1": "AgendaMode.Day",
+                  "2": "AgendaMode.Week",
+                  "3": "AgendaMode.Month"
+                }
+              },
+              "table": {
+                "type": {
+                  "summary": "AgendaMode",
+                  "detail": "AgendaMode {\n  None = 0\n  Day = 1\n  Week = 2\n  Month = 3\n}"
+                },
+                "defaultValue": {
+                  "summary": "AgendaMode.Week"
+                },
+                "category": "props"
+              }
+            },
+            "update:modelValue": {
+              "name": "update:modelValue",
+              "description": "",
+              "type": {
+                "name": "other",
+                "value": "any[]"
+              },
+              "table": {
+                "type": {
+                  "summary": "any[]"
+                },
+                "category": "events"
+              },
+              "control": {
+                "disable": true
+              }
+            },
+            "items": {
+              "name": "items",
+              "description": "",
+              "type": {
+                "name": "other",
+                "value": "{ id: AgendaMode; label: string; icon: string; }[]"
+              },
+              "table": {
+                "type": {
+                  "summary": "{ id: AgendaMode; label: string; icon: string; }[]"
+                },
+                "category": "exposed"
+              },
+              "control": {
+                "disable": true
+              }
+            }
+          },
+          "apiDescription": "## Models\n\nTwo-way bindings. Bind each one with the `v-model` syntax shown next to it — do not pass the prop and listen to its `update:` event separately.\n\n```\nexport type FSSelectAgendaModeModels = {\n  /** @default AgendaMode.Week */\n  modelValue?: AgendaMode; // v-model=\"...\"\n}\n```\n\n## Events\n\n```\nexport type FSSelectAgendaModeEvents = {\n  \"update:modelValue\": any[];\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSSelectAgendaModeExposed = {\n  items: { id: AgendaMode; label: string; icon: string; }[];\n}\n```",
+          "renderer": "vue3"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "components": {
+    "core-components-lists-base-lists-basechartorganisationslist": {
+      "id": "core-components-lists-base-lists-basechartorganisationslist",
+      "name": "FSBaseChartOrganisationsList",
+      "path": "./src/stories/core/lists/baseLists/BaseChartOrganisationsList.stories.ts",
+      "stories": {
+        "core-components-lists-base-lists-basechartorganisationslist--default": {
+          "id": "core-components-lists-base-lists-basechartorganisationslist--default",
+          "name": "Default",
+          "warning": "No static snippet: the story template could not be resolved statically."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

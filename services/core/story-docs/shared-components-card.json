@@ -1,0 +1,266 @@
+{
+  "components": {
+    "shared-components-card": {
+      "id": "shared-components-card",
+      "name": "FSCard",
+      "path": "./src/stories/shared/Card.stories.ts",
+      "stories": {
+        "shared-components-card--default": {
+          "id": "shared-components-card--default",
+          "name": "Default",
+          "snippet": "<script lang=\"ts\" setup>\nimport FSCard from '@dative-gpi/foundation-shared-components/components/FSCard.vue';\nimport FSSpan from '@dative-gpi/foundation-shared-components/components/FSSpan.vue';\n</script>\n\n<template>\n  <FSCard\n    :clickable=\"false\" padding=\"16px\"\n  >\n    <FSSpan>I am a card content</FSSpan>\n  </FSCard>\n</template>",
+          "template": [
+            "<script lang=\"ts\" setup>\nimport FSCard from '@dative-gpi/foundation-shared-components/components/FSCard.vue';\nimport FSSpan from '@dative-gpi/foundation-shared-components/components/FSSpan.vue';\n</script>\n\n<template>\n  <FSCard",
+            {
+              "kind": "attr",
+              "arg": "clickable",
+              "text": "\n    :clickable=\"false\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "padding",
+              "text": " padding=\"16px\"",
+              "space": " "
+            },
+            {
+              "kind": "props",
+              "except": [
+                "padding",
+                "clickable",
+                "default",
+                "top-right"
+              ],
+              "separator": " ",
+              "spread": true,
+              "text": "",
+              "space": " "
+            },
+            "\n  >\n    <FSSpan>I am a card content</FSSpan>\n  </FSCard>\n</template>"
+          ]
+        },
+        "shared-components-card--variants": {
+          "id": "shared-components-card--variants",
+          "name": "Variants",
+          "snippet": "<script lang=\"ts\" setup>\nimport { ColorEnum } from \"@dative-gpi/foundation-shared-components/models\";\nimport FSCard from '@dative-gpi/foundation-shared-components/components/FSCard.vue';\nimport FSSpan from '@dative-gpi/foundation-shared-components/components/FSSpan.vue';\n</script>\n\n<template>\n  <div\n      style=\"display: flex; flex-direction: row; gap: 16px;\"\n  >\n      <FSCard\n      padding=\"16px\"\n      variant=\"background\"\n      >\n      <FSSpan>Variant : background</FSSpan>\n      </FSCard>\n      <FSCard\n      padding=\"16px\"\n      variant=\"standard\"\n      >\n      <FSSpan>Variant : standard</FSSpan>\n      </FSCard>\n      <FSCard\n      padding=\"16px\"\n      variant=\"full\"\n      >\n      <FSSpan>Variant : full</FSSpan>\n      </FSCard>\n      <FSCard\n      padding=\"16px\"\n      :color=\"[ColorEnum.Primary, ColorEnum.Error]\"\n      variant=\"gradient\"\n      >\n      <FSSpan>Variant : gradient</FSSpan>\n      </FSCard>\n  </div>\n</template>",
+          "template": [
+            "<script lang=\"ts\" setup>\nimport { ColorEnum } from \"@dative-gpi/foundation-shared-components/models\";\nimport FSCard from '@dative-gpi/foundation-shared-components/components/FSCard.vue';\nimport FSSpan from '@dative-gpi/foundation-shared-components/components/FSSpan.vue';\n</script>\n\n<template>\n  <div\n      style=\"display: flex; flex-direction: row; gap: 16px;\"\n  >\n      <FSCard",
+            {
+              "kind": "attr",
+              "arg": "padding",
+              "text": "\n      padding=\"16px\"",
+              "space": "\n      "
+            },
+            {
+              "kind": "props",
+              "except": [
+                "variant",
+                "padding",
+                "default",
+                "top-right"
+              ],
+              "separator": " ",
+              "spread": true,
+              "text": "",
+              "space": " "
+            },
+            "\n      variant=\"background\"\n      >\n      <FSSpan>Variant : background</FSSpan>\n      </FSCard>\n      <FSCard",
+            {
+              "kind": "attr",
+              "arg": "padding",
+              "text": "\n      padding=\"16px\"",
+              "space": "\n      "
+            },
+            {
+              "kind": "props",
+              "except": [
+                "variant",
+                "padding",
+                "default",
+                "top-right"
+              ],
+              "separator": " ",
+              "spread": true,
+              "text": "",
+              "space": " "
+            },
+            "\n      variant=\"standard\"\n      >\n      <FSSpan>Variant : standard</FSSpan>\n      </FSCard>\n      <FSCard",
+            {
+              "kind": "attr",
+              "arg": "padding",
+              "text": "\n      padding=\"16px\"",
+              "space": "\n      "
+            },
+            {
+              "kind": "props",
+              "except": [
+                "variant",
+                "padding",
+                "default",
+                "top-right"
+              ],
+              "separator": " ",
+              "spread": true,
+              "text": "",
+              "space": " "
+            },
+            "\n      variant=\"full\"\n      >\n      <FSSpan>Variant : full</FSSpan>\n      </FSCard>\n      <FSCard",
+            {
+              "kind": "attr",
+              "arg": "padding",
+              "text": "\n      padding=\"16px\"",
+              "space": "\n      "
+            },
+            {
+              "kind": "props",
+              "except": [
+                "color",
+                "variant",
+                "padding",
+                "default",
+                "top-right"
+              ],
+              "separator": " ",
+              "spread": true,
+              "text": "",
+              "space": " "
+            },
+            "\n      :color=\"[ColorEnum.Primary, ColorEnum.Error]\"\n      variant=\"gradient\"\n      >\n      <FSSpan>Variant : gradient</FSSpan>\n      </FSCard>\n  </div>\n</template>"
+          ],
+          "warning": "Incomplete snippet: `color: ColorEnum.Primary` could not be resolved statically."
+        },
+        "shared-components-card--clickables": {
+          "id": "shared-components-card--clickables",
+          "name": "Clickables",
+          "snippet": "<script lang=\"ts\" setup>\nimport { ColorEnum } from \"@dative-gpi/foundation-shared-components/models\";\nimport FSCard from '@dative-gpi/foundation-shared-components/components/FSCard.vue';\nimport FSIcon from '@dative-gpi/foundation-shared-components/components/FSIcon.vue';\nimport FSSpan from '@dative-gpi/foundation-shared-components/components/FSSpan.vue';\n</script>\n\n<template>\n  <div\n      style=\"display: flex; flex-direction: row; gap: 16px;\"\n  >\n      <FSCard\n          padding=\"16px\" variant=\"standard\"\n          href=\"https://dative-gpi.com\"\n      >\n        <FSSpan>\n          Href\n        </FSSpan>\n      </FSCard>\n      <FSCard\n          padding=\"16px\" variant=\"standard\"\n          :to=\"{ name: 'About' }\"\n      >\n        <FSSpan>\n          Router Link\n        </FSSpan>\n      </FSCard>\n     <FSCard\n          padding=\"16px\" variant=\"standard\" \n          @click=\"() => console.log('Card clicked')\"\n      >\n          <template #default=\"{ contentVariant }\">\n              <FSIcon\n                  icon=\"mdi-check\"\n                  :variant=\"contentVariant\"\n                  color=\"error\"\n                  size=\"16\"\n              />\n              <FSSpan>\n                Clickable event\n              </FSSpan>\n          </template>\n      </FSCard>\n      <FSCard\n        :clickable=\"true\"\n        type=\"submit\"\n        padding=\"16px\" variant=\"standard\"\n      >\n          <FSIcon\n              icon=\"mdi-check\"\n              size=\"16\"\n          />\n          <FSSpan>\n            Clickable submit\n          </FSSpan>\n      </FSCard>\n  </div>\n</template>",
+          "template": [
+            "<script lang=\"ts\" setup>\nimport { ColorEnum } from \"@dative-gpi/foundation-shared-components/models\";\nimport FSCard from '@dative-gpi/foundation-shared-components/components/FSCard.vue';\nimport FSIcon from '@dative-gpi/foundation-shared-components/components/FSIcon.vue';\nimport FSSpan from '@dative-gpi/foundation-shared-components/components/FSSpan.vue';\n</script>\n\n<template>\n  <div\n      style=\"display: flex; flex-direction: row; gap: 16px;\"\n  >\n      <FSCard",
+            {
+              "kind": "attr",
+              "arg": "padding",
+              "text": "\n          padding=\"16px\"",
+              "space": "\n          "
+            },
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": " variant=\"standard\"",
+              "space": " "
+            },
+            {
+              "kind": "props",
+              "except": [
+                "href",
+                "padding",
+                "variant",
+                "default",
+                "top-right"
+              ],
+              "separator": " ",
+              "spread": true,
+              "text": "",
+              "space": " "
+            },
+            "\n          href=\"https://dative-gpi.com\"\n      >\n        <FSSpan>\n          Href\n        </FSSpan>\n      </FSCard>\n      <FSCard",
+            {
+              "kind": "attr",
+              "arg": "padding",
+              "text": "\n          padding=\"16px\"",
+              "space": "\n          "
+            },
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": " variant=\"standard\"",
+              "space": " "
+            },
+            {
+              "kind": "props",
+              "except": [
+                "to",
+                "padding",
+                "variant",
+                "default",
+                "top-right"
+              ],
+              "separator": " ",
+              "spread": true,
+              "text": "",
+              "space": " "
+            },
+            "\n          :to=\"{ name: 'About' }\"\n      >\n        <FSSpan>\n          Router Link\n        </FSSpan>\n      </FSCard>\n     <FSCard",
+            {
+              "kind": "attr",
+              "arg": "padding",
+              "text": "\n          padding=\"16px\"",
+              "space": "\n          "
+            },
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": " variant=\"standard\"",
+              "space": " "
+            },
+            {
+              "kind": "props",
+              "except": [
+                "click",
+                "padding",
+                "variant",
+                "default",
+                "top-right"
+              ],
+              "separator": " ",
+              "spread": true,
+              "text": "",
+              "space": " "
+            },
+            " \n          @click=\"() => console.log('Card clicked')\"\n      >\n          <template #default=\"{ contentVariant }\">\n              <FSIcon\n                  icon=\"mdi-check\"\n                  :variant=\"contentVariant\"\n                  color=\"error\"\n                  size=\"16\"\n              />\n              <FSSpan>\n                Clickable event\n              </FSSpan>\n          </template>\n      </FSCard>\n      <FSCard",
+            {
+              "kind": "attr",
+              "arg": "clickable",
+              "text": "\n        :clickable=\"true\"",
+              "space": "\n        "
+            },
+            {
+              "kind": "attr",
+              "arg": "type",
+              "text": "\n        type=\"submit\"",
+              "space": "\n        "
+            },
+            {
+              "kind": "attr",
+              "arg": "padding",
+              "text": "\n        padding=\"16px\"",
+              "space": "\n        "
+            },
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": " variant=\"standard\"",
+              "space": " "
+            },
+            {
+              "kind": "props",
+              "except": [
+                "clickable",
+                "type",
+                "padding",
+                "variant",
+                "default",
+                "top-right"
+              ],
+              "separator": " ",
+              "spread": true,
+              "text": "",
+              "space": " "
+            },
+            "\n      >\n          <FSIcon\n              icon=\"mdi-check\"\n              size=\"16\"\n          />\n          <FSSpan>\n            Clickable submit\n          </FSSpan>\n      </FSCard>\n  </div>\n</template>"
+          ],
+          "warning": "Incomplete snippet: `color: ColorEnum.Primary` could not be resolved statically."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

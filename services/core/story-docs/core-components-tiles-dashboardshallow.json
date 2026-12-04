@@ -1,0 +1,17 @@
+{
+  "components": {
+    "core-components-tiles-dashboardshallow": {
+      "id": "core-components-tiles-dashboardshallow",
+      "name": "FSDashboardShallowTile",
+      "path": "./src/stories/core/tiles/DashboardShallow.stories.ts",
+      "stories": {
+        "core-components-tiles-dashboardshallow--variations": {
+          "id": "core-components-tiles-dashboardshallow--variations",
+          "name": "Variations",
+          "warning": "No static snippet: the `render` function could not be resolved statically."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

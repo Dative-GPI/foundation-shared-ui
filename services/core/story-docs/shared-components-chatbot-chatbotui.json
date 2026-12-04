@@ -1,0 +1,22 @@
+{
+  "components": {
+    "shared-components-chatbot-chatbotui": {
+      "id": "shared-components-chatbot-chatbotui",
+      "name": "FSChatBotUI",
+      "path": "./src/stories/shared/ChatBotUI.stories.ts",
+      "stories": {
+        "shared-components-chatbot-chatbotui--default": {
+          "id": "shared-components-chatbot-chatbotui--default",
+          "name": "Default",
+          "warning": "No static snippet: the story template could not be resolved statically."
+        },
+        "shared-components-chatbot-chatbotui--long-user-messages": {
+          "id": "shared-components-chatbot-chatbotui--long-user-messages",
+          "name": "Long User Messages",
+          "warning": "No static snippet: the `render` function could not be resolved statically."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

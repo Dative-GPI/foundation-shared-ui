@@ -1,0 +1,17 @@
+{
+  "components": {
+    "shared-components-toggles-radio": {
+      "id": "shared-components-toggles-radio",
+      "name": "FSRadioGroup",
+      "path": "./src/stories/shared/toggles/Radio.stories.ts",
+      "stories": {
+        "shared-components-toggles-radio--variations": {
+          "id": "shared-components-toggles-radio--variations",
+          "name": "Variations",
+          "warning": "No static snippet: the `render` function could not be resolved statically."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

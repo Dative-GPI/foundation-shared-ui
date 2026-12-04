@@ -1,0 +1,22 @@
+{
+  "components": {
+    "shared-components-input-fields-selectfield": {
+      "id": "shared-components-input-fields-selectfield",
+      "name": "FSSelectField",
+      "path": "./src/stories/shared/inputFields/SelectField.stories.ts",
+      "stories": {
+        "shared-components-input-fields-selectfield--variations": {
+          "id": "shared-components-input-fields-selectfield--variations",
+          "name": "Variations",
+          "warning": "No static snippet: `args: {\n  items: Array.from(Array(5).keys()).map(i => ({\n    id: i.toString(),\n    label: `Option ${i + 1}`\n  })),\n  value1: null,\n  value2: null,\n  value3: [\"0\", \"1\", \"2\"],\n  value4: \"2\",\n  value5: \"2\"\n}` could not be resolved statically."
+        },
+        "shared-components-input-fields-selectfield--rules": {
+          "id": "shared-components-input-fields-selectfield--rules",
+          "name": "Rules",
+          "warning": "No static snippet: `args: {\n  valid: false,\n  items: Array.from(Array(5).keys()).map(i => ({\n    id: i.toString(),\n    label: `Option ${i + 1}`\n  })),\n  value1: null,\n  value2: null,\n  value3: null,\n  rules: SelectRules\n}` could not be resolved statically."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

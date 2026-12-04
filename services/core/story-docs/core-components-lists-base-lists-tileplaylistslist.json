@@ -1,0 +1,138 @@
+{
+  "components": {
+    "core-components-lists-base-lists-tileplaylistslist": {
+      "id": "core-components-lists-base-lists-tileplaylistslist",
+      "name": "FSTilePlaylistsList",
+      "path": "./src/stories/core/lists/baseLists/TilePlaylistsList.stories.ts",
+      "stories": {
+        "core-components-lists-base-lists-tileplaylistslist--default": {
+          "id": "core-components-lists-base-lists-tileplaylistslist--default",
+          "name": "Default",
+          "snippet": "<script lang=\"ts\" setup>\nimport FSTilePlaylistsList from '@dative-gpi/foundation-core-components/components/lists/playlists/FSTilePlaylistsList.vue';\n\nconst modelValue = [];\n\nconst playlistFilters = {};\n</script>\n\n<template>\n  <FSTilePlaylistsList\n    :modelValue=\"modelValue\" :playlistFilters=\"playlistFilters\"\n  />\n</template>",
+          "template": [
+            "<script lang=\"ts\" setup>\nimport FSTilePlaylistsList from '@dative-gpi/foundation-core-components/components/lists/playlists/FSTilePlaylistsList.vue';\n\nconst modelValue = ",
+            {
+              "kind": "value",
+              "in": "script",
+              "arg": "modelValue",
+              "text": "[]"
+            },
+            ";\n\nconst playlistFilters = ",
+            {
+              "kind": "value",
+              "in": "script",
+              "arg": "playlistFilters",
+              "text": "{}"
+            },
+            ";\n</script>\n\n<template>\n  <FSTilePlaylistsList\n    :modelValue=\"modelValue\" :playlistFilters=\"playlistFilters\"",
+            {
+              "kind": "props",
+              "except": [
+                "modelValue",
+                "model-value",
+                "playlistFilters"
+              ],
+              "separator": " ",
+              "spread": true,
+              "text": "",
+              "space": " "
+            },
+            "\n  />\n</template>"
+          ]
+        },
+        "core-components-lists-base-lists-tileplaylistslist--selectable": {
+          "id": "core-components-lists-base-lists-tileplaylistslist--selectable",
+          "name": "Selectable",
+          "snippet": "<script lang=\"ts\" setup>\nimport FSTilePlaylistsList from '@dative-gpi/foundation-core-components/components/lists/playlists/FSTilePlaylistsList.vue';\n\nconst modelValue = [];\n\nconst playlistFilters = {};\n</script>\n\n<template>\n  <FSTilePlaylistsList\n    :modelValue=\"modelValue\" :playlistFilters=\"playlistFilters\" selectable\n  />\n</template>",
+          "template": [
+            "<script lang=\"ts\" setup>\nimport FSTilePlaylistsList from '@dative-gpi/foundation-core-components/components/lists/playlists/FSTilePlaylistsList.vue';\n\nconst modelValue = ",
+            {
+              "kind": "value",
+              "in": "script",
+              "arg": "modelValue",
+              "text": "[]"
+            },
+            ";\n\nconst playlistFilters = ",
+            {
+              "kind": "value",
+              "in": "script",
+              "arg": "playlistFilters",
+              "text": "{}"
+            },
+            ";\n</script>\n\n<template>\n  <FSTilePlaylistsList\n    :modelValue=\"modelValue\" :playlistFilters=\"playlistFilters\"",
+            {
+              "kind": "attr",
+              "arg": "selectable",
+              "text": " selectable",
+              "space": " "
+            },
+            {
+              "kind": "props",
+              "except": [
+                "modelValue",
+                "model-value",
+                "playlistFilters",
+                "selectable"
+              ],
+              "separator": " ",
+              "spread": true,
+              "text": "",
+              "space": " "
+            },
+            "\n  />\n</template>"
+          ]
+        },
+        "core-components-lists-base-lists-tileplaylistslist--single-select": {
+          "id": "core-components-lists-base-lists-tileplaylistslist--single-select",
+          "name": "Single Select",
+          "snippet": "<script lang=\"ts\" setup>\nimport FSTilePlaylistsList from '@dative-gpi/foundation-core-components/components/lists/playlists/FSTilePlaylistsList.vue';\n\nconst modelValue = [];\n\nconst playlistFilters = {};\n</script>\n\n<template>\n  <FSTilePlaylistsList\n    :modelValue=\"modelValue\" :playlistFilters=\"playlistFilters\" selectable singleSelect\n  />\n</template>",
+          "template": [
+            "<script lang=\"ts\" setup>\nimport FSTilePlaylistsList from '@dative-gpi/foundation-core-components/components/lists/playlists/FSTilePlaylistsList.vue';\n\nconst modelValue = ",
+            {
+              "kind": "value",
+              "in": "script",
+              "arg": "modelValue",
+              "text": "[]"
+            },
+            ";\n\nconst playlistFilters = ",
+            {
+              "kind": "value",
+              "in": "script",
+              "arg": "playlistFilters",
+              "text": "{}"
+            },
+            ";\n</script>\n\n<template>\n  <FSTilePlaylistsList\n    :modelValue=\"modelValue\" :playlistFilters=\"playlistFilters\"",
+            {
+              "kind": "attr",
+              "arg": "selectable",
+              "text": " selectable",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "singleSelect",
+              "text": " singleSelect",
+              "space": " "
+            },
+            {
+              "kind": "props",
+              "except": [
+                "modelValue",
+                "model-value",
+                "playlistFilters",
+                "selectable",
+                "singleSelect"
+              ],
+              "separator": " ",
+              "spread": true,
+              "text": "",
+              "space": " "
+            },
+            "\n  />\n</template>"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

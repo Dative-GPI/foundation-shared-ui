@@ -1,0 +1,42 @@
+{
+  "components": {
+    "shared-components-agenda": {
+      "id": "shared-components-agenda",
+      "name": "FSAgenda",
+      "path": "./src/stories/shared/Agenda.stories.ts",
+      "stories": {
+        "shared-components-agenda--default": {
+          "id": "shared-components-agenda--default",
+          "name": "Default",
+          "warning": "No static snippet: `setup` references `events`, which the snippet cannot declare."
+        },
+        "shared-components-agenda--day-view": {
+          "id": "shared-components-agenda--day-view",
+          "name": "Day View",
+          "warning": "No static snippet: `setup` references `events`, which the snippet cannot declare."
+        },
+        "shared-components-agenda--week-view": {
+          "id": "shared-components-agenda--week-view",
+          "name": "Week View",
+          "warning": "No static snippet: `setup` references `events`, which the snippet cannot declare."
+        },
+        "shared-components-agenda--double-week-view": {
+          "id": "shared-components-agenda--double-week-view",
+          "name": "Double Week View",
+          "warning": "No static snippet: `setup` references `events`, which the snippet cannot declare."
+        },
+        "shared-components-agenda--month-view": {
+          "id": "shared-components-agenda--month-view",
+          "name": "Month View",
+          "warning": "No static snippet: `setup` references `events`, which the snippet cannot declare."
+        },
+        "shared-components-agenda--double-month-view": {
+          "id": "shared-components-agenda--double-month-view",
+          "name": "Double Month View",
+          "warning": "No static snippet: `setup` references `events`, which the snippet cannot declare."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

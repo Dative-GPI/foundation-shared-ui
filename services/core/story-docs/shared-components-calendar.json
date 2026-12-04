@@ -1,0 +1,17 @@
+{
+  "components": {
+    "shared-components-calendar": {
+      "id": "shared-components-calendar",
+      "name": "FSSimpleCalendarHeader",
+      "path": "./src/stories/shared/Calendar.stories.ts",
+      "stories": {
+        "shared-components-calendar--default": {
+          "id": "shared-components-calendar--default",
+          "name": "Default",
+          "warning": "No static snippet: the `render` function could not be resolved statically."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

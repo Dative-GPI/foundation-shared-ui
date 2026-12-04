@@ -1,0 +1,57 @@
+{
+  "components": {
+    "shared-components-lists-datatable": {
+      "id": "shared-components-lists-datatable",
+      "name": "FSDataTableUI",
+      "path": "./src/stories/shared/lists/DataTable.stories.ts",
+      "stories": {
+        "shared-components-lists-datatable--group-by": {
+          "id": "shared-components-lists-datatable--group-by",
+          "name": "Group By",
+          "warning": "No static snippet: the story template could not be resolved statically."
+        },
+        "shared-components-lists-datatable--sort-draggable": {
+          "id": "shared-components-lists-datatable--sort-draggable",
+          "name": "Sort Draggable",
+          "warning": "No static snippet: the story template could not be resolved statically."
+        },
+        "shared-components-lists-datatable--include-draggable": {
+          "id": "shared-components-lists-datatable--include-draggable",
+          "name": "Include Draggable",
+          "warning": "No static snippet: the story template could not be resolved statically."
+        },
+        "shared-components-lists-datatable--selectable-include-sort-draggable": {
+          "id": "shared-components-lists-datatable--selectable-include-sort-draggable",
+          "name": "Selectable Include Sort Draggable",
+          "warning": "No static snippet: the story template could not be resolved statically."
+        },
+        "shared-components-lists-datatable--router-test": {
+          "id": "shared-components-lists-datatable--router-test",
+          "name": "Router Test",
+          "warning": "No static snippet: the story template could not be resolved statically."
+        },
+        "shared-components-lists-datatable--with-toolbar-slot": {
+          "id": "shared-components-lists-datatable--with-toolbar-slot",
+          "name": "With Toolbar Slot",
+          "warning": "No static snippet: the story template could not be resolved statically."
+        },
+        "shared-components-lists-datatable--with-append-toolbar-slot": {
+          "id": "shared-components-lists-datatable--with-append-toolbar-slot",
+          "name": "With Append Toolbar Slot",
+          "warning": "No static snippet: the story template could not be resolved statically."
+        },
+        "shared-components-lists-datatable--drag-and-drop": {
+          "id": "shared-components-lists-datatable--drag-and-drop",
+          "name": "Drag And Drop",
+          "warning": "No static snippet: the `render` function could not be resolved statically."
+        },
+        "shared-components-lists-datatable--carousel": {
+          "id": "shared-components-lists-datatable--carousel",
+          "name": "Carousel",
+          "warning": "No static snippet: the story template could not be resolved statically."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

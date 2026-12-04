@@ -1,0 +1,22 @@
+{
+  "components": {
+    "shared-components-tiles-grouping": {
+      "id": "shared-components-tiles-grouping",
+      "name": "FSGroupingTileUI",
+      "path": "./src/stories/shared/tiles/Grouping.stories.ts",
+      "stories": {
+        "shared-components-tiles-grouping--default": {
+          "id": "shared-components-tiles-grouping--default",
+          "name": "Default",
+          "warning": "No static snippet: `label: GROUPINGS[0].label`, `code: GROUPINGS[0].code`, `icon: GROUPINGS[0].icon`, `iconColor: GROUPINGS[0].color`, `subgroupingCount: GROUPINGS[0].subgroupingCount` could not be resolved statically."
+        },
+        "shared-components-tiles-grouping--variations": {
+          "id": "shared-components-tiles-grouping--variations",
+          "name": "Variations",
+          "warning": "No static snippet: the `setup` return value could not be read statically."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

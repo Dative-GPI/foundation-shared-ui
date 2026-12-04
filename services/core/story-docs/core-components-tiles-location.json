@@ -1,0 +1,17 @@
+{
+  "components": {
+    "core-components-tiles-location": {
+      "id": "core-components-tiles-location",
+      "name": "FSLocationTile",
+      "path": "./src/stories/core/tiles/Location.stories.ts",
+      "stories": {
+        "core-components-tiles-location--default": {
+          "id": "core-components-tiles-location--default",
+          "name": "Default",
+          "warning": "No static snippet: the story template could not be resolved statically."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

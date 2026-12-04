@@ -1,0 +1,22 @@
+{
+  "components": {
+    "core-components-widgetconfigurations-basetitleconfiguration": {
+      "id": "core-components-widgetconfigurations-basetitleconfiguration",
+      "name": "FSBaseTitleConfiguration",
+      "path": "./src/stories/core/widgetConfigurations/BaseTitleConfiguration.stories.ts",
+      "stories": {
+        "core-components-widgetconfigurations-basetitleconfiguration--default": {
+          "id": "core-components-widgetconfigurations-basetitleconfiguration--default",
+          "name": "Default",
+          "warning": "No static snippet: the story template could not be resolved statically."
+        },
+        "core-components-widgetconfigurations-basetitleconfiguration--without-subtitle": {
+          "id": "core-components-widgetconfigurations-basetitleconfiguration--without-subtitle",
+          "name": "Without Subtitle",
+          "warning": "No static snippet: the story template could not be resolved statically."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

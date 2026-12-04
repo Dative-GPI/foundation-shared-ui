@@ -1,0 +1,17 @@
+{
+  "components": {
+    "shared-components-rangeslider": {
+      "id": "shared-components-rangeslider",
+      "name": "FSRangeSlider",
+      "path": "./src/stories/shared/RangeSlider.stories.ts",
+      "stories": {
+        "shared-components-rangeslider--variations": {
+          "id": "shared-components-rangeslider--variations",
+          "name": "Variations",
+          "warning": "No static snippet: the story template could not be resolved statically."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

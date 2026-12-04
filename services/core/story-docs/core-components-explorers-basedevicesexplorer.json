@@ -1,0 +1,27 @@
+{
+  "components": {
+    "core-components-explorers-basedevicesexplorer": {
+      "id": "core-components-explorers-basedevicesexplorer",
+      "name": "FSBaseDevicesExplorer",
+      "path": "./src/stories/core/explorers/BaseDevicesExplorer.stories.ts",
+      "stories": {
+        "core-components-explorers-basedevicesexplorer--default": {
+          "id": "core-components-explorers-basedevicesexplorer--default",
+          "name": "Default",
+          "snippet": "<script lang=\"ts\" setup>\nimport { ref } from \"vue\";\nimport FSBaseDevicesExplorer from '@dative-gpi/foundation-core-components/components/explorers/FSBaseDevicesExplorer.vue';\n\nconst modelValue = ref([]);\n</script>\n\n<template>\n  <FSBaseDevicesExplorer\n    v-model:modelValue=\"modelValue\"\n  />\n</template>",
+          "template": [
+            "<script lang=\"ts\" setup>\nimport { ref } from \"vue\";\nimport FSBaseDevicesExplorer from '@dative-gpi/foundation-core-components/components/explorers/FSBaseDevicesExplorer.vue';\n\nconst modelValue = ref(",
+            {
+              "kind": "value",
+              "in": "script",
+              "arg": "modelValue",
+              "text": "[]"
+            },
+            ");\n</script>\n\n<template>\n  <FSBaseDevicesExplorer\n    v-model:modelValue=\"modelValue\"\n  />\n</template>"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

@@ -1,0 +1,27 @@
+{
+  "components": {
+    "shared-components-image": {
+      "id": "shared-components-image",
+      "name": "FSImage",
+      "path": "./src/stories/shared/Image.stories.ts",
+      "stories": {
+        "shared-components-image--source": {
+          "id": "shared-components-image--source",
+          "name": "Source",
+          "warning": "No static snippet: the `render` function could not be resolved statically."
+        },
+        "shared-components-image--image-id": {
+          "id": "shared-components-image--image-id",
+          "name": "Image Id",
+          "warning": "No static snippet: the `render` function could not be resolved statically."
+        },
+        "shared-components-image--image-b-64": {
+          "id": "shared-components-image--image-b-64",
+          "name": "Image B 64",
+          "warning": "No static snippet: the `render` function could not be resolved statically."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

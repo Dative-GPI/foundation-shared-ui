@@ -1,0 +1,47 @@
+{
+  "components": {
+    "core-components-lists-tile-lists-tileuserorganisationslist": {
+      "id": "core-components-lists-tile-lists-tileuserorganisationslist",
+      "name": "FSTileUserOrganisationsList",
+      "path": "./src/stories/core/lists/tileLists/TileUserOrganisationsList.stories.ts",
+      "stories": {
+        "core-components-lists-tile-lists-tileuserorganisationslist--default": {
+          "id": "core-components-lists-tile-lists-tileuserorganisationslist--default",
+          "name": "Default",
+          "snippet": "<script lang=\"ts\" setup>\nimport FSTileUserOrganisationsList from '@dative-gpi/foundation-core-components/components/lists/userOrganisations/FSTileUserOrganisationsList.vue';\n\nconst modelValue = [];\n\nconst userOrganisationFilters = {};\n</script>\n\n<template>\n  <FSTileUserOrganisationsList\n    :modelValue=\"modelValue\" :userOrganisationFilters=\"userOrganisationFilters\"\n  />\n</template>",
+          "template": [
+            "<script lang=\"ts\" setup>\nimport FSTileUserOrganisationsList from '@dative-gpi/foundation-core-components/components/lists/userOrganisations/FSTileUserOrganisationsList.vue';\n\nconst modelValue = ",
+            {
+              "kind": "value",
+              "in": "script",
+              "arg": "modelValue",
+              "text": "[]"
+            },
+            ";\n\nconst userOrganisationFilters = ",
+            {
+              "kind": "value",
+              "in": "script",
+              "arg": "userOrganisationFilters",
+              "text": "{}"
+            },
+            ";\n</script>\n\n<template>\n  <FSTileUserOrganisationsList\n    :modelValue=\"modelValue\" :userOrganisationFilters=\"userOrganisationFilters\"",
+            {
+              "kind": "props",
+              "except": [
+                "modelValue",
+                "model-value",
+                "userOrganisationFilters"
+              ],
+              "separator": " ",
+              "spread": true,
+              "text": "",
+              "space": " "
+            },
+            "\n  />\n</template>"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

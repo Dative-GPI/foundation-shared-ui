@@ -1,0 +1,1040 @@
+{
+  "components": {
+    "shared-components-subgroupingchip": {
+      "id": "shared-components-subgroupingchip",
+      "name": "FSSubgroupingChip",
+      "path": "./src/stories/shared/SubgroupingChip.stories.ts",
+      "jsDocTags": {},
+      "vueComponentMeta": {
+        "exportName": "default",
+        "displayName": "FSSubgroupingChip",
+        "name": "FSSubgroupingChip",
+        "type": 1,
+        "props": [
+          {
+            "name": "height",
+            "global": false,
+            "default": "[24, 20]",
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "string | number | string[] | number[] | null | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "string | number | string[] | number[] | null | undefined",
+              "schema": [
+                "undefined",
+                "null",
+                "string",
+                "number",
+                {
+                  "kind": "array",
+                  "type": "string[]"
+                },
+                {
+                  "kind": "array",
+                  "type": "number[]"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "width",
+            "global": false,
+            "default": "\"hug\"",
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "string | number | string[] | number[] | null | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "string | number | string[] | number[] | null | undefined",
+              "schema": [
+                "undefined",
+                "null",
+                "string",
+                "number",
+                {
+                  "kind": "array",
+                  "type": "string[]"
+                },
+                {
+                  "kind": "array",
+                  "type": "number[]"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "variant",
+            "global": false,
+            "default": "CardVariants.Background",
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "CardVariant | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "CardVariant | undefined",
+              "schema": [
+                "undefined",
+                "\"background\"",
+                "\"standard\"",
+                "\"full\"",
+                "\"gradient\""
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "color",
+            "global": false,
+            "default": "ColorEnum.Light",
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "string | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "string | undefined",
+              "schema": [
+                "undefined",
+                "string"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "disableHoverStyle",
+            "global": false,
+            "default": "true",
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "boolean | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "boolean | undefined",
+              "schema": [
+                "undefined",
+                "false",
+                "true"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "iconSize",
+            "global": false,
+            "default": "\"18px\"",
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "string | number | string[] | number[] | null | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "string | number | string[] | number[] | null | undefined",
+              "schema": [
+                "undefined",
+                "null",
+                "string",
+                "number",
+                {
+                  "kind": "array",
+                  "type": "string[]"
+                },
+                {
+                  "kind": "array",
+                  "type": "number[]"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "groupingColor",
+            "global": false,
+            "default": "ColorEnum.Dark",
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "string | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "string | undefined",
+              "schema": [
+                "undefined",
+                "string"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "label",
+            "global": false,
+            "description": "",
+            "tags": [],
+            "required": true,
+            "type": "string",
+            "schema": "string",
+            "declarations": []
+          },
+          {
+            "name": "style",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "unknown",
+            "schema": "unknown",
+            "declarations": []
+          },
+          {
+            "name": "class",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "unknown",
+            "schema": "unknown",
+            "declarations": []
+          },
+          {
+            "name": "icon",
+            "global": false,
+            "description": "",
+            "tags": [],
+            "required": true,
+            "type": "string",
+            "schema": "string",
+            "declarations": []
+          },
+          {
+            "name": "key",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "PropertyKey | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "PropertyKey | undefined",
+              "schema": [
+                "undefined",
+                "string",
+                "number",
+                "symbol"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "ref",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "VNodeRef | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "VNodeRef | undefined",
+              "schema": [
+                "undefined",
+                "string",
+                "Ref<any, any>",
+                {
+                  "kind": "event",
+                  "type": "(ref: Element | ComponentPublicInstance<{}, {}, {}, {}, {}, {}, {}, {}, false, ComponentOptionsBase<any, any, any, any, any, any, any, any, any, {}, {}, string, {}, {}, {}, string, ComponentProvideOptions>, ... 4 more ..., any> | null, refs: Record<...>): void"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "ref_for",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "boolean | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "boolean | undefined",
+              "schema": [
+                "undefined",
+                "false",
+                "true"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "ref_key",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "string | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "string | undefined",
+              "schema": [
+                "undefined",
+                "string"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "onVue:beforeMount",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "VNodeMountHook | VNodeMountHook[] | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "VNodeMountHook | VNodeMountHook[] | undefined",
+              "schema": [
+                "undefined",
+                {
+                  "kind": "event",
+                  "type": "(vnode: VNode<RendererNode, RendererElement, { [key: string]: any; }>): void"
+                },
+                {
+                  "kind": "array",
+                  "type": "VNodeMountHook[]"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "onVue:mounted",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "VNodeMountHook | VNodeMountHook[] | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "VNodeMountHook | VNodeMountHook[] | undefined",
+              "schema": [
+                "undefined",
+                {
+                  "kind": "event",
+                  "type": "(vnode: VNode<RendererNode, RendererElement, { [key: string]: any; }>): void"
+                },
+                {
+                  "kind": "array",
+                  "type": "VNodeMountHook[]"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "onVue:beforeUpdate",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "VNodeUpdateHook | VNodeUpdateHook[] | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "VNodeUpdateHook | VNodeUpdateHook[] | undefined",
+              "schema": [
+                "undefined",
+                {
+                  "kind": "event",
+                  "type": "(vnode: VNode<RendererNode, RendererElement, { [key: string]: any; }>, oldVNode: VNode<RendererNode, RendererElement, { ...; }>): void"
+                },
+                {
+                  "kind": "array",
+                  "type": "VNodeUpdateHook[]"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "onVue:updated",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "VNodeUpdateHook | VNodeUpdateHook[] | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "VNodeUpdateHook | VNodeUpdateHook[] | undefined",
+              "schema": [
+                "undefined",
+                {
+                  "kind": "event",
+                  "type": "(vnode: VNode<RendererNode, RendererElement, { [key: string]: any; }>, oldVNode: VNode<RendererNode, RendererElement, { ...; }>): void"
+                },
+                {
+                  "kind": "array",
+                  "type": "VNodeUpdateHook[]"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "onVue:beforeUnmount",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "VNodeMountHook | VNodeMountHook[] | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "VNodeMountHook | VNodeMountHook[] | undefined",
+              "schema": [
+                "undefined",
+                {
+                  "kind": "event",
+                  "type": "(vnode: VNode<RendererNode, RendererElement, { [key: string]: any; }>): void"
+                },
+                {
+                  "kind": "array",
+                  "type": "VNodeMountHook[]"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "onVue:unmounted",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "VNodeMountHook | VNodeMountHook[] | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "VNodeMountHook | VNodeMountHook[] | undefined",
+              "schema": [
+                "undefined",
+                {
+                  "kind": "event",
+                  "type": "(vnode: VNode<RendererNode, RendererElement, { [key: string]: any; }>): void"
+                },
+                {
+                  "kind": "array",
+                  "type": "VNodeMountHook[]"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "groupingLabel",
+            "global": false,
+            "description": "",
+            "tags": [],
+            "required": true,
+            "type": "string",
+            "schema": "string",
+            "declarations": []
+          },
+          {
+            "name": "groupingIcon",
+            "global": false,
+            "description": "",
+            "tags": [],
+            "required": true,
+            "type": "string",
+            "schema": "string",
+            "declarations": []
+          }
+        ],
+        "events": [],
+        "slots": [],
+        "exposed": [
+          {
+            "name": "chipColor",
+            "type": "string",
+            "description": "",
+            "tags": [],
+            "schema": "string",
+            "declarations": []
+          },
+          {
+            "name": "ColorEnum",
+            "type": "typeof ColorEnum",
+            "description": "",
+            "tags": [],
+            "schema": {
+              "kind": "object",
+              "type": "typeof ColorEnum"
+            },
+            "declarations": []
+          }
+        ],
+        "sourceFiles": "../../src/shared/foundation-shared-components/components/FSSubgroupingChip.vue"
+      },
+      "argTypes": {
+        "height": {
+          "name": "height",
+          "description": "",
+          "type": {
+            "name": "union",
+            "value": [
+              {
+                "name": "other",
+                "value": "null",
+                "required": false
+              },
+              {
+                "name": "string",
+                "required": false
+              },
+              {
+                "name": "number",
+                "required": false
+              },
+              {
+                "name": "other",
+                "value": "string[]",
+                "required": false
+              },
+              {
+                "name": "other",
+                "value": "number[]",
+                "required": false
+              }
+            ],
+            "required": false
+          },
+          "table": {
+            "type": {
+              "summary": "string | number | string[] | number[] | null"
+            },
+            "defaultValue": {
+              "summary": "[24, 20]"
+            },
+            "category": "props"
+          }
+        },
+        "width": {
+          "name": "width",
+          "description": "",
+          "type": {
+            "name": "union",
+            "value": [
+              {
+                "name": "other",
+                "value": "null",
+                "required": false
+              },
+              {
+                "name": "string",
+                "required": false
+              },
+              {
+                "name": "number",
+                "required": false
+              },
+              {
+                "name": "other",
+                "value": "string[]",
+                "required": false
+              },
+              {
+                "name": "other",
+                "value": "number[]",
+                "required": false
+              }
+            ],
+            "required": false
+          },
+          "table": {
+            "type": {
+              "summary": "string | number | string[] | number[] | null"
+            },
+            "defaultValue": {
+              "summary": "\"hug\""
+            },
+            "category": "props"
+          }
+        },
+        "variant": {
+          "name": "variant",
+          "description": "",
+          "type": {
+            "name": "enum",
+            "value": [
+              "background",
+              "standard",
+              "full",
+              "gradient"
+            ],
+            "required": false
+          },
+          "table": {
+            "type": {
+              "summary": "CardVariant"
+            },
+            "defaultValue": {
+              "summary": "CardVariants.Background"
+            },
+            "category": "props"
+          }
+        },
+        "color": {
+          "name": "color",
+          "description": "",
+          "type": {
+            "name": "string",
+            "required": false
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "ColorEnum.Light"
+            },
+            "category": "props"
+          }
+        },
+        "disableHoverStyle": {
+          "name": "disableHoverStyle",
+          "description": "",
+          "type": {
+            "name": "boolean",
+            "required": false
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "true"
+            },
+            "category": "props"
+          }
+        },
+        "iconSize": {
+          "name": "iconSize",
+          "description": "",
+          "type": {
+            "name": "union",
+            "value": [
+              {
+                "name": "other",
+                "value": "null",
+                "required": false
+              },
+              {
+                "name": "string",
+                "required": false
+              },
+              {
+                "name": "number",
+                "required": false
+              },
+              {
+                "name": "other",
+                "value": "string[]",
+                "required": false
+              },
+              {
+                "name": "other",
+                "value": "number[]",
+                "required": false
+              }
+            ],
+            "required": false
+          },
+          "table": {
+            "type": {
+              "summary": "string | number | string[] | number[] | null"
+            },
+            "defaultValue": {
+              "summary": "\"18px\""
+            },
+            "category": "props"
+          }
+        },
+        "groupingColor": {
+          "name": "groupingColor",
+          "description": "",
+          "type": {
+            "name": "string",
+            "required": false
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "ColorEnum.Dark"
+            },
+            "category": "props"
+          }
+        },
+        "label": {
+          "name": "label",
+          "description": "",
+          "type": {
+            "name": "string",
+            "required": true
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "category": "props"
+          }
+        },
+        "icon": {
+          "name": "icon",
+          "description": "",
+          "type": {
+            "name": "string",
+            "required": true
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "category": "props"
+          }
+        },
+        "groupingLabel": {
+          "name": "groupingLabel",
+          "description": "",
+          "type": {
+            "name": "string",
+            "required": true
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "category": "props"
+          }
+        },
+        "groupingIcon": {
+          "name": "groupingIcon",
+          "description": "",
+          "type": {
+            "name": "string",
+            "required": true
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "category": "props"
+          }
+        },
+        "chipColor": {
+          "name": "chipColor",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "ColorEnum": {
+          "name": "ColorEnum",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "typeof ColorEnum"
+          },
+          "table": {
+            "type": {
+              "summary": "typeof ColorEnum"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        }
+      },
+      "apiDescription": "## Props\n\n```\nexport type FSSubgroupingChipProps = {\n  /** @default [24, 20] */\n  height?: string | number | string[] | number[] | null;\n  /** @default \"hug\" */\n  width?: string | number | string[] | number[] | null;\n  /** @default CardVariants.Background */\n  variant?: CardVariant;\n  /** @default ColorEnum.Light */\n  color?: string;\n  /** @default true */\n  disableHoverStyle?: boolean;\n  /** @default \"18px\" */\n  iconSize?: string | number | string[] | number[] | null;\n  /** @default ColorEnum.Dark */\n  groupingColor?: string;\n  label: string;\n  icon: string;\n  groupingLabel: string;\n  groupingIcon: string;\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSSubgroupingChipExposed = {\n  chipColor: string;\n  ColorEnum: typeof ColorEnum;\n}\n```",
+      "renderer": "vue3",
+      "subcomponents": {
+        "FSChip": {
+          "name": "FSChip",
+          "path": "../../src/shared/foundation-shared-components/components/FSChip.vue",
+          "jsDocTags": {},
+          "argTypes": {
+            "label": {
+              "name": "label",
+              "description": "",
+              "type": {
+                "name": "union",
+                "value": [
+                  {
+                    "name": "other",
+                    "value": "null",
+                    "required": false
+                  },
+                  {
+                    "name": "string",
+                    "required": false
+                  }
+                ],
+                "required": false
+              },
+              "table": {
+                "type": {
+                  "summary": "string | null"
+                },
+                "defaultValue": {
+                  "summary": "null"
+                },
+                "category": "props"
+              }
+            },
+            "align": {
+              "name": "align",
+              "description": "",
+              "type": {
+                "name": "enum",
+                "value": [
+                  "top-left",
+                  "top-center",
+                  "top-right",
+                  "center-left",
+                  "center-center",
+                  "center-right",
+                  "bottom-left",
+                  "bottom-center",
+                  "bottom-right"
+                ],
+                "required": false
+              },
+              "table": {
+                "type": {
+                  "summary": "\"top-left\" | \"top-center\" | \"top-right\" | \"center-left\" | \"center-center\" | \"center-right\" | \"bottom-left\" | \"bottom-center\" | \"bottom-right\""
+                },
+                "defaultValue": {
+                  "summary": "\"center-center\""
+                },
+                "category": "props"
+              }
+            },
+            "height": {
+              "name": "height",
+              "description": "",
+              "type": {
+                "name": "union",
+                "value": [
+                  {
+                    "name": "other",
+                    "value": "null",
+                    "required": false
+                  },
+                  {
+                    "name": "string",
+                    "required": false
+                  },
+                  {
+                    "name": "number",
+                    "required": false
+                  },
+                  {
+                    "name": "other",
+                    "value": "string[]",
+                    "required": false
+                  },
+                  {
+                    "name": "other",
+                    "value": "number[]",
+                    "required": false
+                  }
+                ],
+                "required": false
+              },
+              "table": {
+                "type": {
+                  "summary": "string | number | string[] | number[] | null"
+                },
+                "defaultValue": {
+                  "summary": "[24, 20]"
+                },
+                "category": "props"
+              }
+            },
+            "variant": {
+              "name": "variant",
+              "description": "",
+              "type": {
+                "name": "enum",
+                "value": [
+                  "background",
+                  "standard",
+                  "full",
+                  "gradient"
+                ],
+                "required": false
+              },
+              "table": {
+                "type": {
+                  "summary": "CardVariant"
+                },
+                "defaultValue": {
+                  "summary": "CardVariants.Full"
+                },
+                "category": "props"
+              }
+            },
+            "color": {
+              "name": "color",
+              "description": "",
+              "type": {
+                "name": "string",
+                "required": false
+              },
+              "table": {
+                "type": {
+                  "summary": "string"
+                },
+                "defaultValue": {
+                  "summary": "ColorEnum.Primary"
+                },
+                "category": "props"
+              }
+            },
+            "prependIcon": {
+              "name": "prependIcon",
+              "description": "",
+              "type": {
+                "name": "union",
+                "value": [
+                  {
+                    "name": "other",
+                    "value": "null",
+                    "required": false
+                  },
+                  {
+                    "name": "string",
+                    "required": false
+                  }
+                ],
+                "required": false
+              },
+              "table": {
+                "type": {
+                  "summary": "string | null"
+                },
+                "defaultValue": {
+                  "summary": "null"
+                },
+                "category": "props"
+              }
+            },
+            "appendIcon": {
+              "name": "appendIcon",
+              "description": "",
+              "type": {
+                "name": "union",
+                "value": [
+                  {
+                    "name": "other",
+                    "value": "null",
+                    "required": false
+                  },
+                  {
+                    "name": "string",
+                    "required": false
+                  }
+                ],
+                "required": false
+              },
+              "table": {
+                "type": {
+                  "summary": "string | null"
+                },
+                "defaultValue": {
+                  "summary": "null"
+                },
+                "category": "props"
+              }
+            },
+            "click": {
+              "name": "click",
+              "description": "",
+              "type": {
+                "name": "other",
+                "value": "any[]"
+              },
+              "table": {
+                "type": {
+                  "summary": "any[]"
+                },
+                "category": "events"
+              },
+              "control": {
+                "disable": true
+              }
+            },
+            "prepend": {
+              "name": "prepend",
+              "description": "",
+              "type": {
+                "name": "other",
+                "value": "{ color: unknown; contentVariant: unknown }"
+              },
+              "table": {
+                "type": {
+                  "summary": "{ color: unknown; contentVariant: unknown }"
+                },
+                "category": "slots"
+              }
+            },
+            "default": {
+              "name": "default",
+              "description": "",
+              "type": {
+                "name": "other",
+                "value": "{ color: unknown; contentVariant: unknown }"
+              },
+              "table": {
+                "type": {
+                  "summary": "{ color: unknown; contentVariant: unknown }"
+                },
+                "category": "slots"
+              }
+            },
+            "append": {
+              "name": "append",
+              "description": "",
+              "type": {
+                "name": "other",
+                "value": "{ color: unknown; contentVariant: unknown }"
+              },
+              "table": {
+                "type": {
+                  "summary": "{ color: unknown; contentVariant: unknown }"
+                },
+                "category": "slots"
+              }
+            }
+          },
+          "apiDescription": "## Props\n\n```\nexport type FSChipProps = {\n  /** @default null */\n  label?: string | null;\n  /** @default \"center-center\" */\n  align?: \"top-left\" | \"top-center\" | \"top-right\" | \"center-left\" | \"center-center\" | \"center-right\" | \"bottom-left\" | \"bottom-center\" | \"bottom-right\";\n  /** @default [24, 20] */\n  height?: string | number | string[] | number[] | null;\n  /** @default CardVariants.Full */\n  variant?: CardVariant;\n  /** @default ColorEnum.Primary */\n  color?: string;\n  /** @default null */\n  prependIcon?: string | null;\n  /** @default null */\n  appendIcon?: string | null;\n}\n```\n\n## Events\n\n```\nexport type FSChipEvents = {\n  click: any[];\n}\n```\n\n## Slots\n\nEach slot is typed with the props it passes to its content.\n\n```\nexport type FSChipSlots = {\n  prepend: { color: unknown; contentVariant: unknown };\n  default: { color: unknown; contentVariant: unknown };\n  append: { color: unknown; contentVariant: unknown };\n}\n```",
+          "renderer": "vue3"
+        }
+      }
+    }
+  }
+}

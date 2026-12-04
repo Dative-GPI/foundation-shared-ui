@@ -1,0 +1,2059 @@
+{
+  "v": 1,
+  "components": {
+    "core-components-autocompletes-autocompletechart": {
+      "id": "core-components-autocompletes-autocompletechart",
+      "name": "FSAutocompleteChart",
+      "docgen": {
+        "$ref": "../services/core/docgen/core-components-autocompletes-autocompletechart.json#/components/core-components-autocompletes-autocompletechart"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/core-components-autocompletes-autocompletechart.json#/components/core-components-autocompletes-autocompletechart"
+      }
+    },
+    "core-components-autocompletes-autocompletedashboard": {
+      "id": "core-components-autocompletes-autocompletedashboard",
+      "name": "FSAutocompleteDashboard",
+      "docgen": {
+        "$ref": "../services/core/docgen/core-components-autocompletes-autocompletedashboard.json#/components/core-components-autocompletes-autocompletedashboard"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/core-components-autocompletes-autocompletedashboard.json#/components/core-components-autocompletes-autocompletedashboard"
+      }
+    },
+    "core-components-autocompletes-autocompletedashboardorganisation": {
+      "id": "core-components-autocompletes-autocompletedashboardorganisation",
+      "name": "FSAutocompleteDashboardOrganisation",
+      "docgen": {
+        "$ref": "../services/core/docgen/core-components-autocompletes-autocompletedashboardorganisation.json#/components/core-components-autocompletes-autocompletedashboardorganisation"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/core-components-autocompletes-autocompletedashboardorganisation.json#/components/core-components-autocompletes-autocompletedashboardorganisation"
+      }
+    },
+    "core-components-autocompletes-autocompletedatacategory": {
+      "id": "core-components-autocompletes-autocompletedatacategory",
+      "name": "FSAutocompleteDataCategory",
+      "docgen": {
+        "$ref": "../services/core/docgen/core-components-autocompletes-autocompletedatacategory.json#/components/core-components-autocompletes-autocompletedatacategory"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/core-components-autocompletes-autocompletedatacategory.json#/components/core-components-autocompletes-autocompletedatacategory"
+      }
+    },
+    "core-components-autocompletes-autocompletedatadefinition": {
+      "id": "core-components-autocompletes-autocompletedatadefinition",
+      "name": "FSAutocompleteDataDefinition",
+      "docgen": {
+        "$ref": "../services/core/docgen/core-components-autocompletes-autocompletedatadefinition.json#/components/core-components-autocompletes-autocompletedatadefinition"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/core-components-autocompletes-autocompletedatadefinition.json#/components/core-components-autocompletes-autocompletedatadefinition"
+      }
+    },
+    "core-components-autocompletes-autocompletegroup": {
+      "id": "core-components-autocompletes-autocompletegroup",
+      "name": "FSAutocompleteGroup",
+      "docgen": {
+        "$ref": "../services/core/docgen/core-components-autocompletes-autocompletegroup.json#/components/core-components-autocompletes-autocompletegroup"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/core-components-autocompletes-autocompletegroup.json#/components/core-components-autocompletes-autocompletegroup"
+      }
+    },
+    "core-components-autocompletes-autocompletegrouping": {
+      "id": "core-components-autocompletes-autocompletegrouping",
+      "name": "FSAutocompleteGrouping",
+      "docgen": {
+        "$ref": "../services/core/docgen/core-components-autocompletes-autocompletegrouping.json#/components/core-components-autocompletes-autocompletegrouping"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/core-components-autocompletes-autocompletegrouping.json#/components/core-components-autocompletes-autocompletegrouping"
+      }
+    },
+    "core-components-autocompletes-autocompletelocation": {
+      "id": "core-components-autocompletes-autocompletelocation",
+      "name": "FSAutocompleteLocation",
+      "docgen": {
+        "$ref": "../services/core/docgen/core-components-autocompletes-autocompletelocation.json#/components/core-components-autocompletes-autocompletelocation"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/core-components-autocompletes-autocompletelocation.json#/components/core-components-autocompletes-autocompletelocation"
+      }
+    },
+    "core-components-autocompletes-autocompletemanufacturer": {
+      "id": "core-components-autocompletes-autocompletemanufacturer",
+      "name": "FSAutocompleteManufacturer",
+      "docgen": {
+        "$ref": "../services/core/docgen/core-components-autocompletes-autocompletemanufacturer.json#/components/core-components-autocompletes-autocompletemanufacturer"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/core-components-autocompletes-autocompletemanufacturer.json#/components/core-components-autocompletes-autocompletemanufacturer"
+      }
+    },
+    "core-components-autocompletes-autocompletemodel": {
+      "id": "core-components-autocompletes-autocompletemodel",
+      "name": "FSAutocompleteModel",
+      "docgen": {
+        "$ref": "../services/core/docgen/core-components-autocompletes-autocompletemodel.json#/components/core-components-autocompletes-autocompletemodel"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/core-components-autocompletes-autocompletemodel.json#/components/core-components-autocompletes-autocompletemodel"
+      }
+    },
+    "core-components-autocompletes-autocompleteorganisationtype": {
+      "id": "core-components-autocompletes-autocompleteorganisationtype",
+      "name": "FSAutocompleteOrganisationType",
+      "docgen": {
+        "$ref": "../services/core/docgen/core-components-autocompletes-autocompleteorganisationtype.json#/components/core-components-autocompletes-autocompleteorganisationtype"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/core-components-autocompletes-autocompleteorganisationtype.json#/components/core-components-autocompletes-autocompleteorganisationtype"
+      }
+    },
+    "core-components-autocompletes-autocompleterole": {
+      "id": "core-components-autocompletes-autocompleterole",
+      "name": "FSAutocompleteRole",
+      "docgen": {
+        "$ref": "../services/core/docgen/core-components-autocompletes-autocompleterole.json#/components/core-components-autocompletes-autocompleterole"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/core-components-autocompletes-autocompleterole.json#/components/core-components-autocompletes-autocompleterole"
+      }
+    },
+    "core-components-autocompletes-autocompleteserviceaccountorganisation": {
+      "id": "core-components-autocompletes-autocompleteserviceaccountorganisation",
+      "name": "FSAutocompleteServiceAccountOrganisation",
+      "docgen": {
+        "$ref": "../services/core/docgen/core-components-autocompletes-autocompleteserviceaccountorganisation.json#/components/core-components-autocompletes-autocompleteserviceaccountorganisation"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/core-components-autocompletes-autocompleteserviceaccountorganisation.json#/components/core-components-autocompletes-autocompleteserviceaccountorganisation"
+      }
+    },
+    "core-components-autocompletes-autocompleteserviceaccountroleorganisation": {
+      "id": "core-components-autocompletes-autocompleteserviceaccountroleorganisation",
+      "name": "FSAutocompleteServiceAccountRoleOrganisation",
+      "docgen": {
+        "$ref": "../services/core/docgen/core-components-autocompletes-autocompleteserviceaccountroleorganisation.json#/components/core-components-autocompletes-autocompleteserviceaccountroleorganisation"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/core-components-autocompletes-autocompleteserviceaccountroleorganisation.json#/components/core-components-autocompletes-autocompleteserviceaccountroleorganisation"
+      }
+    },
+    "core-components-autocompletes-autocompleteuserorganisation": {
+      "id": "core-components-autocompletes-autocompleteuserorganisation",
+      "name": "FSAutocompleteUserOrganisation",
+      "docgen": {
+        "$ref": "../services/core/docgen/core-components-autocompletes-autocompleteuserorganisation.json#/components/core-components-autocompletes-autocompleteuserorganisation"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/core-components-autocompletes-autocompleteuserorganisation.json#/components/core-components-autocompletes-autocompleteuserorganisation"
+      }
+    },
+    "core-components-chatbot": {
+      "id": "core-components-chatbot",
+      "name": "FSChatBot",
+      "docgen": {
+        "$ref": "../services/core/docgen/core-components-chatbot.json#/components/core-components-chatbot"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/core-components-chatbot.json#/components/core-components-chatbot"
+      }
+    },
+    "core-components-dialogchatbotusagelimitbody": {
+      "id": "core-components-dialogchatbotusagelimitbody",
+      "name": "FSDialogChatBotUsageLimitBody",
+      "docgen": {
+        "$ref": "../services/core/docgen/core-components-dialogchatbotusagelimitbody.json#/components/core-components-dialogchatbotusagelimitbody"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/core-components-dialogchatbotusagelimitbody.json#/components/core-components-dialogchatbotusagelimitbody"
+      }
+    },
+    "core-components-customproperties-metafield": {
+      "id": "core-components-customproperties-metafield",
+      "name": "FSMetaField",
+      "docgen": {
+        "$ref": "../services/core/docgen/core-components-customproperties-metafield.json#/components/core-components-customproperties-metafield"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/core-components-customproperties-metafield.json#/components/core-components-customproperties-metafield"
+      }
+    },
+    "core-components-customproperties-metaformcontent": {
+      "id": "core-components-customproperties-metaformcontent",
+      "name": "FSMetaFormContent",
+      "docgen": {
+        "$ref": "../services/core/docgen/core-components-customproperties-metaformcontent.json#/components/core-components-customproperties-metaformcontent"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/core-components-customproperties-metaformcontent.json#/components/core-components-customproperties-metaformcontent"
+      }
+    },
+    "core-components-customproperties-metagrid": {
+      "id": "core-components-customproperties-metagrid",
+      "name": "FSMetaGrid",
+      "docgen": {
+        "$ref": "../services/core/docgen/core-components-customproperties-metagrid.json#/components/core-components-customproperties-metagrid"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/core-components-customproperties-metagrid.json#/components/core-components-customproperties-metagrid"
+      }
+    },
+    "core-components-customproperties-metahistory": {
+      "id": "core-components-customproperties-metahistory",
+      "name": "FSMetaHistory",
+      "docgen": {
+        "$ref": "../services/core/docgen/core-components-customproperties-metahistory.json#/components/core-components-customproperties-metahistory"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/core-components-customproperties-metahistory.json#/components/core-components-customproperties-metahistory"
+      }
+    },
+    "core-components-customproperties-metavalue": {
+      "id": "core-components-customproperties-metavalue",
+      "name": "FSMetaValue",
+      "docgen": {
+        "$ref": "../services/core/docgen/core-components-customproperties-metavalue.json#/components/core-components-customproperties-metavalue"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/core-components-customproperties-metavalue.json#/components/core-components-customproperties-metavalue"
+      }
+    },
+    "core-components-entities-selectentitiesfield": {
+      "id": "core-components-entities-selectentitiesfield",
+      "name": "FSSelectEntitiesField",
+      "docgen": {
+        "$ref": "../services/core/docgen/core-components-entities-selectentitiesfield.json#/components/core-components-entities-selectentitiesfield"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/core-components-entities-selectentitiesfield.json#/components/core-components-entities-selectentitiesfield"
+      }
+    },
+    "core-components-explorers-basedashboardsexplorer": {
+      "id": "core-components-explorers-basedashboardsexplorer",
+      "name": "FSBaseDashboardsExplorer",
+      "docgen": {
+        "$ref": "../services/core/docgen/core-components-explorers-basedashboardsexplorer.json#/components/core-components-explorers-basedashboardsexplorer"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/core-components-explorers-basedashboardsexplorer.json#/components/core-components-explorers-basedashboardsexplorer"
+      }
+    },
+    "core-components-explorers-basedevicesexplorer": {
+      "id": "core-components-explorers-basedevicesexplorer",
+      "name": "FSBaseDevicesExplorer",
+      "docgen": {
+        "$ref": "../services/core/docgen/core-components-explorers-basedevicesexplorer.json#/components/core-components-explorers-basedevicesexplorer"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/core-components-explorers-basedevicesexplorer.json#/components/core-components-explorers-basedevicesexplorer"
+      }
+    },
+    "core-components-entityfield": {
+      "id": "core-components-entityfield",
+      "name": "FSEntityField",
+      "docgen": {
+        "$ref": "../services/core/docgen/core-components-entityfield.json#/components/core-components-entityfield"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/core-components-entityfield.json#/components/core-components-entityfield"
+      }
+    },
+    "core-components-input-fields-magicconfigfield": {
+      "id": "core-components-input-fields-magicconfigfield",
+      "name": "FSMagicConfigField",
+      "docgen": {
+        "$ref": "../services/core/docgen/core-components-input-fields-magicconfigfield.json#/components/core-components-input-fields-magicconfigfield"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/core-components-input-fields-magicconfigfield.json#/components/core-components-input-fields-magicconfigfield"
+      }
+    },
+    "core-components-input-fields-magicfield": {
+      "id": "core-components-input-fields-magicfield",
+      "name": "FSMagicField",
+      "docgen": {
+        "$ref": "../services/core/docgen/core-components-input-fields-magicfield.json#/components/core-components-input-fields-magicfield"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/core-components-input-fields-magicfield.json#/components/core-components-input-fields-magicfield"
+      }
+    },
+    "core-components-fields-selectdashboarddatepreset": {
+      "id": "core-components-fields-selectdashboarddatepreset",
+      "name": "FSSelectDashboardDatePreset",
+      "docgen": {
+        "$ref": "../services/core/docgen/core-components-fields-selectdashboarddatepreset.json#/components/core-components-fields-selectdashboarddatepreset"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/core-components-fields-selectdashboarddatepreset.json#/components/core-components-fields-selectdashboarddatepreset"
+      }
+    },
+    "core-components-fields-selectdashboardentitypreset": {
+      "id": "core-components-fields-selectdashboardentitypreset",
+      "name": "FSSelectDashboardEntityPreset",
+      "docgen": {
+        "$ref": "../services/core/docgen/core-components-fields-selectdashboardentitypreset.json#/components/core-components-fields-selectdashboardentitypreset"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/core-components-fields-selectdashboardentitypreset.json#/components/core-components-fields-selectdashboardentitypreset"
+      }
+    },
+    "core-components-lists-selectentitieslist": {
+      "id": "core-components-lists-selectentitieslist",
+      "name": "FSSelectEntitiesList",
+      "docgen": {
+        "$ref": "../services/core/docgen/core-components-lists-selectentitieslist.json#/components/core-components-lists-selectentitieslist"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/core-components-lists-selectentitieslist.json#/components/core-components-lists-selectentitieslist"
+      }
+    },
+    "core-components-lists-subgroupingschipgroup": {
+      "id": "core-components-lists-subgroupingschipgroup",
+      "name": "FSSubgroupingsChipGroup",
+      "docgen": {
+        "$ref": "../services/core/docgen/core-components-lists-subgroupingschipgroup.json#/components/core-components-lists-subgroupingschipgroup"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/core-components-lists-subgroupingschipgroup.json#/components/core-components-lists-subgroupingschipgroup"
+      }
+    },
+    "core-components-lists-fsuserorganisationschipgroup": {
+      "id": "core-components-lists-fsuserorganisationschipgroup",
+      "name": "FSUserOrganisationsChipGroup",
+      "docgen": {
+        "$ref": "../services/core/docgen/core-components-lists-fsuserorganisationschipgroup.json#/components/core-components-lists-fsuserorganisationschipgroup"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/core-components-lists-fsuserorganisationschipgroup.json#/components/core-components-lists-fsuserorganisationschipgroup"
+      }
+    },
+    "core-components-lists-base-lists-basealertslist": {
+      "id": "core-components-lists-base-lists-basealertslist",
+      "name": "FSBaseAlertsList",
+      "docgen": {
+        "$ref": "../services/core/docgen/core-components-lists-base-lists-basealertslist.json#/components/core-components-lists-base-lists-basealertslist"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/core-components-lists-base-lists-basealertslist.json#/components/core-components-lists-base-lists-basealertslist"
+      }
+    },
+    "core-components-lists-base-lists-baseauthtokenslist": {
+      "id": "core-components-lists-base-lists-baseauthtokenslist",
+      "name": "FSBaseAuthTokensList",
+      "docgen": {
+        "$ref": "../services/core/docgen/core-components-lists-base-lists-baseauthtokenslist.json#/components/core-components-lists-base-lists-baseauthtokenslist"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/core-components-lists-base-lists-baseauthtokenslist.json#/components/core-components-lists-base-lists-baseauthtokenslist"
+      }
+    },
+    "core-components-lists-base-lists-basechartorganisationtypeslist": {
+      "id": "core-components-lists-base-lists-basechartorganisationtypeslist",
+      "name": "FSBaseChartOrganisationTypesList",
+      "docgen": {
+        "$ref": "../services/core/docgen/core-components-lists-base-lists-basechartorganisationtypeslist.json#/components/core-components-lists-base-lists-basechartorganisationtypeslist"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/core-components-lists-base-lists-basechartorganisationtypeslist.json#/components/core-components-lists-base-lists-basechartorganisationtypeslist"
+      }
+    },
+    "core-components-lists-base-lists-basechartorganisationslist": {
+      "id": "core-components-lists-base-lists-basechartorganisationslist",
+      "name": "FSBaseChartOrganisationsList",
+      "docgen": {
+        "$ref": "../services/core/docgen/core-components-lists-base-lists-basechartorganisationslist.json#/components/core-components-lists-base-lists-basechartorganisationslist"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/core-components-lists-base-lists-basechartorganisationslist.json#/components/core-components-lists-base-lists-basechartorganisationslist"
+      }
+    },
+    "core-components-lists-base-lists-basechartslist": {
+      "id": "core-components-lists-base-lists-basechartslist",
+      "name": "FSBaseChartsList",
+      "docgen": {
+        "$ref": "../services/core/docgen/core-components-lists-base-lists-basechartslist.json#/components/core-components-lists-base-lists-basechartslist"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/core-components-lists-base-lists-basechartslist.json#/components/core-components-lists-base-lists-basechartslist"
+      }
+    },
+    "core-components-lists-base-lists-basecommentslist": {
+      "id": "core-components-lists-base-lists-basecommentslist",
+      "name": "FSBaseCommentsList",
+      "docgen": {
+        "$ref": "../services/core/docgen/core-components-lists-base-lists-basecommentslist.json#/components/core-components-lists-base-lists-basecommentslist"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/core-components-lists-base-lists-basecommentslist.json#/components/core-components-lists-base-lists-basecommentslist"
+      }
+    },
+    "core-components-lists-base-lists-baseconnectivityscenarioslist": {
+      "id": "core-components-lists-base-lists-baseconnectivityscenarioslist",
+      "name": "FSBaseConnectivityScenariosList",
+      "docgen": {
+        "$ref": "../services/core/docgen/core-components-lists-base-lists-baseconnectivityscenarioslist.json#/components/core-components-lists-base-lists-baseconnectivityscenarioslist"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/core-components-lists-base-lists-baseconnectivityscenarioslist.json#/components/core-components-lists-base-lists-baseconnectivityscenarioslist"
+      }
+    },
+    "core-components-lists-base-lists-basedashboardorganisationtypeslist": {
+      "id": "core-components-lists-base-lists-basedashboardorganisationtypeslist",
+      "name": "FSBaseDashboardOrganisationTypesList",
+      "docgen": {
+        "$ref": "../services/core/docgen/core-components-lists-base-lists-basedashboardorganisationtypeslist.json#/components/core-components-lists-base-lists-basedashboardorganisationtypeslist"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/core-components-lists-base-lists-basedashboardorganisationtypeslist.json#/components/core-components-lists-base-lists-basedashboardorganisationtypeslist"
+      }
+    },
+    "core-components-lists-base-lists-basedashboardslist": {
+      "id": "core-components-lists-base-lists-basedashboardslist",
+      "name": "FSBaseDashboardsList",
+      "docgen": {
+        "$ref": "../services/core/docgen/core-components-lists-base-lists-basedashboardslist.json#/components/core-components-lists-base-lists-basedashboardslist"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/core-components-lists-base-lists-basedashboardslist.json#/components/core-components-lists-base-lists-basedashboardslist"
+      }
+    },
+    "core-components-lists-base-lists-basedatacategorieslist": {
+      "id": "core-components-lists-base-lists-basedatacategorieslist",
+      "name": "FSBaseDataCategoriesList",
+      "docgen": {
+        "$ref": "../services/core/docgen/core-components-lists-base-lists-basedatacategorieslist.json#/components/core-components-lists-base-lists-basedatacategorieslist"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/core-components-lists-base-lists-basedatacategorieslist.json#/components/core-components-lists-base-lists-basedatacategorieslist"
+      }
+    },
+    "core-components-lists-base-lists-basedatadefinitionslist": {
+      "id": "core-components-lists-base-lists-basedatadefinitionslist",
+      "name": "FSBaseDataDefinitionsList",
+      "docgen": {
+        "$ref": "../services/core/docgen/core-components-lists-base-lists-basedatadefinitionslist.json#/components/core-components-lists-base-lists-basedatadefinitionslist"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/core-components-lists-base-lists-basedatadefinitionslist.json#/components/core-components-lists-base-lists-basedatadefinitionslist"
+      }
+    },
+    "core-components-lists-base-lists-basedeviceorganisationslist": {
+      "id": "core-components-lists-base-lists-basedeviceorganisationslist",
+      "name": "FSBaseDeviceOrganisationsList",
+      "docgen": {
+        "$ref": "../services/core/docgen/core-components-lists-base-lists-basedeviceorganisationslist.json#/components/core-components-lists-base-lists-basedeviceorganisationslist"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/core-components-lists-base-lists-basedeviceorganisationslist.json#/components/core-components-lists-base-lists-basedeviceorganisationslist"
+      }
+    },
+    "core-components-lists-base-lists-basefolderslist": {
+      "id": "core-components-lists-base-lists-basefolderslist",
+      "name": "FSBaseFoldersList",
+      "docgen": {
+        "$ref": "../services/core/docgen/core-components-lists-base-lists-basefolderslist.json#/components/core-components-lists-base-lists-basefolderslist"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/core-components-lists-base-lists-basefolderslist.json#/components/core-components-lists-base-lists-basefolderslist"
+      }
+    },
+    "core-components-lists-base-lists-basegroupingslist": {
+      "id": "core-components-lists-base-lists-basegroupingslist",
+      "name": "FSBaseGroupingsList",
+      "docgen": {
+        "$ref": "../services/core/docgen/core-components-lists-base-lists-basegroupingslist.json#/components/core-components-lists-base-lists-basegroupingslist"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/core-components-lists-base-lists-basegroupingslist.json#/components/core-components-lists-base-lists-basegroupingslist"
+      }
+    },
+    "core-components-lists-base-lists-basegroupslist": {
+      "id": "core-components-lists-base-lists-basegroupslist",
+      "name": "FSBaseGroupsList",
+      "docgen": {
+        "$ref": "../services/core/docgen/core-components-lists-base-lists-basegroupslist.json#/components/core-components-lists-base-lists-basegroupslist"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/core-components-lists-base-lists-basegroupslist.json#/components/core-components-lists-base-lists-basegroupslist"
+      }
+    },
+    "core-components-lists-base-lists-baselocationslist": {
+      "id": "core-components-lists-base-lists-baselocationslist",
+      "name": "FSBaseLocationsList",
+      "docgen": {
+        "$ref": "../services/core/docgen/core-components-lists-base-lists-baselocationslist.json#/components/core-components-lists-base-lists-baselocationslist"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/core-components-lists-base-lists-baselocationslist.json#/components/core-components-lists-base-lists-baselocationslist"
+      }
+    },
+    "core-components-lists-base-lists-basemodelslist": {
+      "id": "core-components-lists-base-lists-basemodelslist",
+      "name": "FSBaseModelsList",
+      "docgen": {
+        "$ref": "../services/core/docgen/core-components-lists-base-lists-basemodelslist.json#/components/core-components-lists-base-lists-basemodelslist"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/core-components-lists-base-lists-basemodelslist.json#/components/core-components-lists-base-lists-basemodelslist"
+      }
+    },
+    "core-components-lists-base-lists-baseroleorganisationtypeslist": {
+      "id": "core-components-lists-base-lists-baseroleorganisationtypeslist",
+      "name": "FSBaseRoleOrganisationTypesList",
+      "docgen": {
+        "$ref": "../services/core/docgen/core-components-lists-base-lists-baseroleorganisationtypeslist.json#/components/core-components-lists-base-lists-baseroleorganisationtypeslist"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/core-components-lists-base-lists-baseroleorganisationtypeslist.json#/components/core-components-lists-base-lists-baseroleorganisationtypeslist"
+      }
+    },
+    "core-components-lists-base-lists-baseroleorganisationslist": {
+      "id": "core-components-lists-base-lists-baseroleorganisationslist",
+      "name": "FSBaseRoleOrganisationsList",
+      "docgen": {
+        "$ref": "../services/core/docgen/core-components-lists-base-lists-baseroleorganisationslist.json#/components/core-components-lists-base-lists-baseroleorganisationslist"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/core-components-lists-base-lists-baseroleorganisationslist.json#/components/core-components-lists-base-lists-baseroleorganisationslist"
+      }
+    },
+    "core-components-lists-base-lists-basescenarioorganisationtypeslist": {
+      "id": "core-components-lists-base-lists-basescenarioorganisationtypeslist",
+      "name": "FSBaseScenarioOrganisationTypesList",
+      "docgen": {
+        "$ref": "../services/core/docgen/core-components-lists-base-lists-basescenarioorganisationtypeslist.json#/components/core-components-lists-base-lists-basescenarioorganisationtypeslist"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/core-components-lists-base-lists-basescenarioorganisationtypeslist.json#/components/core-components-lists-base-lists-basescenarioorganisationtypeslist"
+      }
+    },
+    "core-components-lists-base-lists-basescenarioorganisationslist": {
+      "id": "core-components-lists-base-lists-basescenarioorganisationslist",
+      "name": "FSBaseScenarioOrganisationsList",
+      "docgen": {
+        "$ref": "../services/core/docgen/core-components-lists-base-lists-basescenarioorganisationslist.json#/components/core-components-lists-base-lists-basescenarioorganisationslist"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/core-components-lists-base-lists-basescenarioorganisationslist.json#/components/core-components-lists-base-lists-basescenarioorganisationslist"
+      }
+    },
+    "core-components-lists-base-lists-basescenarioslist": {
+      "id": "core-components-lists-base-lists-basescenarioslist",
+      "name": "FSBaseScenariosList",
+      "docgen": {
+        "$ref": "../services/core/docgen/core-components-lists-base-lists-basescenarioslist.json#/components/core-components-lists-base-lists-basescenarioslist"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/core-components-lists-base-lists-basescenarioslist.json#/components/core-components-lists-base-lists-basescenarioslist"
+      }
+    },
+    "core-components-lists-base-lists-baseserviceaccountorganisationslist": {
+      "id": "core-components-lists-base-lists-baseserviceaccountorganisationslist",
+      "name": "FSBaseServiceAccountOrganisationsList",
+      "docgen": {
+        "$ref": "../services/core/docgen/core-components-lists-base-lists-baseserviceaccountorganisationslist.json#/components/core-components-lists-base-lists-baseserviceaccountorganisationslist"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/core-components-lists-base-lists-baseserviceaccountorganisationslist.json#/components/core-components-lists-base-lists-baseserviceaccountorganisationslist"
+      }
+    },
+    "core-components-lists-base-lists-basesubgroupingslist": {
+      "id": "core-components-lists-base-lists-basesubgroupingslist",
+      "name": "FSBaseSubgroupingsList",
+      "docgen": {
+        "$ref": "../services/core/docgen/core-components-lists-base-lists-basesubgroupingslist.json#/components/core-components-lists-base-lists-basesubgroupingslist"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/core-components-lists-base-lists-basesubgroupingslist.json#/components/core-components-lists-base-lists-basesubgroupingslist"
+      }
+    },
+    "core-components-lists-base-lists-baseuserorganisationslist": {
+      "id": "core-components-lists-base-lists-baseuserorganisationslist",
+      "name": "FSBaseUserOrganisationsList",
+      "docgen": {
+        "$ref": "../services/core/docgen/core-components-lists-base-lists-baseuserorganisationslist.json#/components/core-components-lists-base-lists-baseuserorganisationslist"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/core-components-lists-base-lists-baseuserorganisationslist.json#/components/core-components-lists-base-lists-baseuserorganisationslist"
+      }
+    },
+    "core-components-lists-base-lists-tileplaylistslist": {
+      "id": "core-components-lists-base-lists-tileplaylistslist",
+      "name": "FSTilePlaylistsList",
+      "docgen": {
+        "$ref": "../services/core/docgen/core-components-lists-base-lists-tileplaylistslist.json#/components/core-components-lists-base-lists-tileplaylistslist"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/core-components-lists-base-lists-tileplaylistslist.json#/components/core-components-lists-base-lists-tileplaylistslist"
+      }
+    },
+    "core-components-lists-simple-lists-simpledashboardslist": {
+      "id": "core-components-lists-simple-lists-simpledashboardslist",
+      "name": "FSSimpleDashboardsList",
+      "docgen": {
+        "$ref": "../services/core/docgen/core-components-lists-simple-lists-simpledashboardslist.json#/components/core-components-lists-simple-lists-simpledashboardslist"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/core-components-lists-simple-lists-simpledashboardslist.json#/components/core-components-lists-simple-lists-simpledashboardslist"
+      }
+    },
+    "core-components-lists-simple-lists-simpledeviceorganisationslist": {
+      "id": "core-components-lists-simple-lists-simpledeviceorganisationslist",
+      "name": "FSSimpleDeviceOrganisationsList",
+      "docgen": {
+        "$ref": "../services/core/docgen/core-components-lists-simple-lists-simpledeviceorganisationslist.json#/components/core-components-lists-simple-lists-simpledeviceorganisationslist"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/core-components-lists-simple-lists-simpledeviceorganisationslist.json#/components/core-components-lists-simple-lists-simpledeviceorganisationslist"
+      }
+    },
+    "core-components-lists-simple-lists-simpleplaylistslist": {
+      "id": "core-components-lists-simple-lists-simpleplaylistslist",
+      "name": "FSSimplePlaylistsList",
+      "docgen": {
+        "$ref": "../services/core/docgen/core-components-lists-simple-lists-simpleplaylistslist.json#/components/core-components-lists-simple-lists-simpleplaylistslist"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/core-components-lists-simple-lists-simpleplaylistslist.json#/components/core-components-lists-simple-lists-simpleplaylistslist"
+      }
+    },
+    "core-components-lists-simple-lists-simpleserviceaccountorganisationslist": {
+      "id": "core-components-lists-simple-lists-simpleserviceaccountorganisationslist",
+      "name": "FSSimpleServiceAccountOrganisationsList",
+      "docgen": {
+        "$ref": "../services/core/docgen/core-components-lists-simple-lists-simpleserviceaccountorganisationslist.json#/components/core-components-lists-simple-lists-simpleserviceaccountorganisationslist"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/core-components-lists-simple-lists-simpleserviceaccountorganisationslist.json#/components/core-components-lists-simple-lists-simpleserviceaccountorganisationslist"
+      }
+    },
+    "core-components-lists-simple-lists-simpleuserorganisationslist": {
+      "id": "core-components-lists-simple-lists-simpleuserorganisationslist",
+      "name": "FSSimpleUserOrganisationsList",
+      "docgen": {
+        "$ref": "../services/core/docgen/core-components-lists-simple-lists-simpleuserorganisationslist.json#/components/core-components-lists-simple-lists-simpleuserorganisationslist"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/core-components-lists-simple-lists-simpleuserorganisationslist.json#/components/core-components-lists-simple-lists-simpleuserorganisationslist"
+      }
+    },
+    "core-components-lists-tile-lists-tiledashboardslist": {
+      "id": "core-components-lists-tile-lists-tiledashboardslist",
+      "name": "FSTileDashboardsList",
+      "docgen": {
+        "$ref": "../services/core/docgen/core-components-lists-tile-lists-tiledashboardslist.json#/components/core-components-lists-tile-lists-tiledashboardslist"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/core-components-lists-tile-lists-tiledashboardslist.json#/components/core-components-lists-tile-lists-tiledashboardslist"
+      }
+    },
+    "core-components-lists-tile-lists-tiledeviceorganisationslist": {
+      "id": "core-components-lists-tile-lists-tiledeviceorganisationslist",
+      "name": "FSTileDeviceOrganisationsList",
+      "docgen": {
+        "$ref": "../services/core/docgen/core-components-lists-tile-lists-tiledeviceorganisationslist.json#/components/core-components-lists-tile-lists-tiledeviceorganisationslist"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/core-components-lists-tile-lists-tiledeviceorganisationslist.json#/components/core-components-lists-tile-lists-tiledeviceorganisationslist"
+      }
+    },
+    "core-components-lists-tile-lists-tilefolderslist": {
+      "id": "core-components-lists-tile-lists-tilefolderslist",
+      "name": "FSTileFoldersList",
+      "docgen": {
+        "$ref": "../services/core/docgen/core-components-lists-tile-lists-tilefolderslist.json#/components/core-components-lists-tile-lists-tilefolderslist"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/core-components-lists-tile-lists-tilefolderslist.json#/components/core-components-lists-tile-lists-tilefolderslist"
+      }
+    },
+    "core-components-lists-tile-lists-tilegroupingslist": {
+      "id": "core-components-lists-tile-lists-tilegroupingslist",
+      "name": "FSTileGroupingsList",
+      "docgen": {
+        "$ref": "../services/core/docgen/core-components-lists-tile-lists-tilegroupingslist.json#/components/core-components-lists-tile-lists-tilegroupingslist"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/core-components-lists-tile-lists-tilegroupingslist.json#/components/core-components-lists-tile-lists-tilegroupingslist"
+      }
+    },
+    "core-components-lists-tile-lists-tilegroupslist": {
+      "id": "core-components-lists-tile-lists-tilegroupslist",
+      "name": "FSTileGroupsList",
+      "docgen": {
+        "$ref": "../services/core/docgen/core-components-lists-tile-lists-tilegroupslist.json#/components/core-components-lists-tile-lists-tilegroupslist"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/core-components-lists-tile-lists-tilegroupslist.json#/components/core-components-lists-tile-lists-tilegroupslist"
+      }
+    },
+    "core-components-lists-tile-lists-tilelocationslist": {
+      "id": "core-components-lists-tile-lists-tilelocationslist",
+      "name": "FSTileLocationsList",
+      "docgen": {
+        "$ref": "../services/core/docgen/core-components-lists-tile-lists-tilelocationslist.json#/components/core-components-lists-tile-lists-tilelocationslist"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/core-components-lists-tile-lists-tilelocationslist.json#/components/core-components-lists-tile-lists-tilelocationslist"
+      }
+    },
+    "core-components-lists-tile-lists-tilemodelslist": {
+      "id": "core-components-lists-tile-lists-tilemodelslist",
+      "name": "FSTileModelsList",
+      "docgen": {
+        "$ref": "../services/core/docgen/core-components-lists-tile-lists-tilemodelslist.json#/components/core-components-lists-tile-lists-tilemodelslist"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/core-components-lists-tile-lists-tilemodelslist.json#/components/core-components-lists-tile-lists-tilemodelslist"
+      }
+    },
+    "core-components-lists-tile-lists-tilesubgroupingslist": {
+      "id": "core-components-lists-tile-lists-tilesubgroupingslist",
+      "name": "FSTileSubgroupingsList",
+      "docgen": {
+        "$ref": "../services/core/docgen/core-components-lists-tile-lists-tilesubgroupingslist.json#/components/core-components-lists-tile-lists-tilesubgroupingslist"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/core-components-lists-tile-lists-tilesubgroupingslist.json#/components/core-components-lists-tile-lists-tilesubgroupingslist"
+      }
+    },
+    "core-components-lists-tile-lists-tileuserorganisationslist": {
+      "id": "core-components-lists-tile-lists-tileuserorganisationslist",
+      "name": "FSTileUserOrganisationsList",
+      "docgen": {
+        "$ref": "../services/core/docgen/core-components-lists-tile-lists-tileuserorganisationslist.json#/components/core-components-lists-tile-lists-tileuserorganisationslist"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/core-components-lists-tile-lists-tileuserorganisationslist.json#/components/core-components-lists-tile-lists-tileuserorganisationslist"
+      }
+    },
+    "core-components-tiles-dashboardorganisation": {
+      "id": "core-components-tiles-dashboardorganisation",
+      "name": "FSDashboardOrganisationTile",
+      "docgen": {
+        "$ref": "../services/core/docgen/core-components-tiles-dashboardorganisation.json#/components/core-components-tiles-dashboardorganisation"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/core-components-tiles-dashboardorganisation.json#/components/core-components-tiles-dashboardorganisation"
+      }
+    },
+    "core-components-tiles-dashboardorganisationtype": {
+      "id": "core-components-tiles-dashboardorganisationtype",
+      "name": "FSDashboardOrganisationTypeTile",
+      "docgen": {
+        "$ref": "../services/core/docgen/core-components-tiles-dashboardorganisationtype.json#/components/core-components-tiles-dashboardorganisationtype"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/core-components-tiles-dashboardorganisationtype.json#/components/core-components-tiles-dashboardorganisationtype"
+      }
+    },
+    "core-components-tiles-dashboardshallow": {
+      "id": "core-components-tiles-dashboardshallow",
+      "name": "FSDashboardShallowTile",
+      "docgen": {
+        "$ref": "../services/core/docgen/core-components-tiles-dashboardshallow.json#/components/core-components-tiles-dashboardshallow"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/core-components-tiles-dashboardshallow.json#/components/core-components-tiles-dashboardshallow"
+      }
+    },
+    "core-components-tiles-deviceorganisation": {
+      "id": "core-components-tiles-deviceorganisation",
+      "name": "FSDeviceOrganisationTile",
+      "docgen": {
+        "$ref": "../services/core/docgen/core-components-tiles-deviceorganisation.json#/components/core-components-tiles-deviceorganisation"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/core-components-tiles-deviceorganisation.json#/components/core-components-tiles-deviceorganisation"
+      }
+    },
+    "core-components-tiles-folder": {
+      "id": "core-components-tiles-folder",
+      "name": "FSFolderTile",
+      "docgen": {
+        "$ref": "../services/core/docgen/core-components-tiles-folder.json#/components/core-components-tiles-folder"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/core-components-tiles-folder.json#/components/core-components-tiles-folder"
+      }
+    },
+    "core-components-tiles-group": {
+      "id": "core-components-tiles-group",
+      "name": "FSGroupTile",
+      "docgen": {
+        "$ref": "../services/core/docgen/core-components-tiles-group.json#/components/core-components-tiles-group"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/core-components-tiles-group.json#/components/core-components-tiles-group"
+      }
+    },
+    "core-components-tiles-grouping": {
+      "id": "core-components-tiles-grouping",
+      "name": "FSGroupingTile",
+      "docgen": {
+        "$ref": "../services/core/docgen/core-components-tiles-grouping.json#/components/core-components-tiles-grouping"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/core-components-tiles-grouping.json#/components/core-components-tiles-grouping"
+      }
+    },
+    "core-components-tiles-location": {
+      "id": "core-components-tiles-location",
+      "name": "FSLocationTile",
+      "docgen": {
+        "$ref": "../services/core/docgen/core-components-tiles-location.json#/components/core-components-tiles-location"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/core-components-tiles-location.json#/components/core-components-tiles-location"
+      }
+    },
+    "core-components-tiles-model": {
+      "id": "core-components-tiles-model",
+      "name": "FSModelTile",
+      "docgen": {
+        "$ref": "../services/core/docgen/core-components-tiles-model.json#/components/core-components-tiles-model"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/core-components-tiles-model.json#/components/core-components-tiles-model"
+      }
+    },
+    "core-components-tiles-playlist": {
+      "id": "core-components-tiles-playlist",
+      "name": "FSPlaylistTile",
+      "docgen": {
+        "$ref": "../services/core/docgen/core-components-tiles-playlist.json#/components/core-components-tiles-playlist"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/core-components-tiles-playlist.json#/components/core-components-tiles-playlist"
+      }
+    },
+    "core-components-tiles-subgrouping": {
+      "id": "core-components-tiles-subgrouping",
+      "name": "FSSubgroupingTile",
+      "docgen": {
+        "$ref": "../services/core/docgen/core-components-tiles-subgrouping.json#/components/core-components-tiles-subgrouping"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/core-components-tiles-subgrouping.json#/components/core-components-tiles-subgrouping"
+      }
+    },
+    "core-components-treeviews-treeviewfolder": {
+      "id": "core-components-treeviews-treeviewfolder",
+      "name": "FSTreeViewFolder",
+      "docgen": {
+        "$ref": "../services/core/docgen/core-components-treeviews-treeviewfolder.json#/components/core-components-treeviews-treeviewfolder"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/core-components-treeviews-treeviewfolder.json#/components/core-components-treeviews-treeviewfolder"
+      }
+    },
+    "core-components-treeviews-treeviewgroup": {
+      "id": "core-components-treeviews-treeviewgroup",
+      "name": "FSTreeViewGroup",
+      "docgen": {
+        "$ref": "../services/core/docgen/core-components-treeviews-treeviewgroup.json#/components/core-components-treeviews-treeviewgroup"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/core-components-treeviews-treeviewgroup.json#/components/core-components-treeviews-treeviewgroup"
+      }
+    },
+    "core-components-widgetconfigurations-baseselectpresetconfiguration": {
+      "id": "core-components-widgetconfigurations-baseselectpresetconfiguration",
+      "name": "FSBaseSelectPresetConfiguration",
+      "docgen": {
+        "$ref": "../services/core/docgen/core-components-widgetconfigurations-baseselectpresetconfiguration.json#/components/core-components-widgetconfigurations-baseselectpresetconfiguration"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/core-components-widgetconfigurations-baseselectpresetconfiguration.json#/components/core-components-widgetconfigurations-baseselectpresetconfiguration"
+      }
+    },
+    "core-components-widgetconfigurations-basetitleconfiguration": {
+      "id": "core-components-widgetconfigurations-basetitleconfiguration",
+      "name": "FSBaseTitleConfiguration",
+      "docgen": {
+        "$ref": "../services/core/docgen/core-components-widgetconfigurations-basetitleconfiguration.json#/components/core-components-widgetconfigurations-basetitleconfiguration"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/core-components-widgetconfigurations-basetitleconfiguration.json#/components/core-components-widgetconfigurations-basetitleconfiguration"
+      }
+    },
+    "core-components-widgetconfigurations-dateselectpresetconfiguration": {
+      "id": "core-components-widgetconfigurations-dateselectpresetconfiguration",
+      "name": "FSDateSelectPresetConfiguration",
+      "docgen": {
+        "$ref": "../services/core/docgen/core-components-widgetconfigurations-dateselectpresetconfiguration.json#/components/core-components-widgetconfigurations-dateselectpresetconfiguration"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/core-components-widgetconfigurations-dateselectpresetconfiguration.json#/components/core-components-widgetconfigurations-dateselectpresetconfiguration"
+      }
+    },
+    "core-components-widgetconfigurations-entityselectpresetconfiguration": {
+      "id": "core-components-widgetconfigurations-entityselectpresetconfiguration",
+      "name": "FSEntitySelectPresetConfiguration",
+      "docgen": {
+        "$ref": "../services/core/docgen/core-components-widgetconfigurations-entityselectpresetconfiguration.json#/components/core-components-widgetconfigurations-entityselectpresetconfiguration"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/core-components-widgetconfigurations-entityselectpresetconfiguration.json#/components/core-components-widgetconfigurations-entityselectpresetconfiguration"
+      }
+    },
+    "shared-components-accordion": {
+      "id": "shared-components-accordion",
+      "name": "FSAccordion",
+      "docgen": {
+        "$ref": "../services/core/docgen/shared-components-accordion.json#/components/shared-components-accordion"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/shared-components-accordion.json#/components/shared-components-accordion"
+      }
+    },
+    "shared-components-agenda": {
+      "id": "shared-components-agenda",
+      "name": "FSAgenda",
+      "docgen": {
+        "$ref": "../services/core/docgen/shared-components-agenda.json#/components/shared-components-agenda"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/shared-components-agenda.json#/components/shared-components-agenda"
+      }
+    },
+    "shared-components-breadcrumbs": {
+      "id": "shared-components-breadcrumbs",
+      "name": "FSBreadcrumbs",
+      "docgen": {
+        "$ref": "../services/core/docgen/shared-components-breadcrumbs.json#/components/shared-components-breadcrumbs"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/shared-components-breadcrumbs.json#/components/shared-components-breadcrumbs"
+      }
+    },
+    "shared-components-button": {
+      "id": "shared-components-button",
+      "name": "FSButton",
+      "docgen": {
+        "$ref": "../services/core/docgen/shared-components-button.json#/components/shared-components-button"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/shared-components-button.json#/components/shared-components-button"
+      }
+    },
+    "shared-components-calendar": {
+      "id": "shared-components-calendar",
+      "name": "FSSimpleCalendarHeader",
+      "docgen": {
+        "$ref": "../services/core/docgen/shared-components-calendar.json#/components/shared-components-calendar"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/shared-components-calendar.json#/components/shared-components-calendar"
+      }
+    },
+    "shared-components-card": {
+      "id": "shared-components-card",
+      "name": "FSCard",
+      "docgen": {
+        "$ref": "../services/core/docgen/shared-components-card.json#/components/shared-components-card"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/shared-components-card.json#/components/shared-components-card"
+      }
+    },
+    "shared-components-cardplaceholder": {
+      "id": "shared-components-cardplaceholder",
+      "name": "FSCardPlaceholder",
+      "docgen": {
+        "$ref": "../services/core/docgen/shared-components-cardplaceholder.json#/components/shared-components-cardplaceholder"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/shared-components-cardplaceholder.json#/components/shared-components-cardplaceholder"
+      }
+    },
+    "shared-components-carousel": {
+      "id": "shared-components-carousel",
+      "name": "FSCarousel",
+      "docgen": {
+        "$ref": "../services/core/docgen/shared-components-carousel.json#/components/shared-components-carousel"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/shared-components-carousel.json#/components/shared-components-carousel"
+      }
+    },
+    "shared-components-chatbot-chatbotui": {
+      "id": "shared-components-chatbot-chatbotui",
+      "name": "FSChatBotUI",
+      "docgen": {
+        "$ref": "../services/core/docgen/shared-components-chatbot-chatbotui.json#/components/shared-components-chatbot-chatbotui"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/shared-components-chatbot-chatbotui.json#/components/shared-components-chatbot-chatbotui"
+      }
+    },
+    "shared-components-chip": {
+      "id": "shared-components-chip",
+      "name": "FSChip",
+      "docgen": {
+        "$ref": "../services/core/docgen/shared-components-chip.json#/components/shared-components-chip"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/shared-components-chip.json#/components/shared-components-chip"
+      }
+    },
+    "shared-components-chipgroup": {
+      "id": "shared-components-chipgroup",
+      "name": "FSChipGroup",
+      "docgen": {
+        "$ref": "../services/core/docgen/shared-components-chipgroup.json#/components/shared-components-chipgroup"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/shared-components-chipgroup.json#/components/shared-components-chipgroup"
+      }
+    },
+    "shared-components-clock": {
+      "id": "shared-components-clock",
+      "name": "FSClock",
+      "docgen": {
+        "$ref": "../services/core/docgen/shared-components-clock.json#/components/shared-components-clock"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/shared-components-clock.json#/components/shared-components-clock"
+      }
+    },
+    "shared-components-color": {
+      "id": "shared-components-color",
+      "name": "FSColor",
+      "docgen": {
+        "$ref": "../services/core/docgen/shared-components-color.json#/components/shared-components-color"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/shared-components-color.json#/components/shared-components-color"
+      }
+    },
+    "shared-components-divider": {
+      "id": "shared-components-divider",
+      "name": "FSDivider",
+      "docgen": {
+        "$ref": "../services/core/docgen/shared-components-divider.json#/components/shared-components-divider"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/shared-components-divider.json#/components/shared-components-divider"
+      }
+    },
+    "shared-components-editimage-editimage": {
+      "id": "shared-components-editimage-editimage",
+      "name": "FSEditImage",
+      "docgen": {
+        "$ref": "../services/core/docgen/shared-components-editimage-editimage.json#/components/shared-components-editimage-editimage"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/shared-components-editimage-editimage.json#/components/shared-components-editimage-editimage"
+      }
+    },
+    "shared-components-editimage-editimageui": {
+      "id": "shared-components-editimage-editimageui",
+      "name": "FSEditImageUI",
+      "docgen": {
+        "$ref": "../services/core/docgen/shared-components-editimage-editimageui.json#/components/shared-components-editimage-editimageui"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/shared-components-editimage-editimageui.json#/components/shared-components-editimage-editimageui"
+      }
+    },
+    "shared-components-errortoast": {
+      "id": "shared-components-errortoast",
+      "name": "FSErrorToast",
+      "docgen": {
+        "$ref": "../services/core/docgen/shared-components-errortoast.json#/components/shared-components-errortoast"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/shared-components-errortoast.json#/components/shared-components-errortoast"
+      }
+    },
+    "shared-components-lists-grid": {
+      "id": "shared-components-lists-grid",
+      "name": "FSGrid",
+      "docgen": {
+        "$ref": "../services/core/docgen/shared-components-lists-grid.json#/components/shared-components-lists-grid"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/shared-components-lists-grid.json#/components/shared-components-lists-grid"
+      }
+    },
+    "shared-components-iconcard": {
+      "id": "shared-components-iconcard",
+      "name": "FSIconCard",
+      "docgen": {
+        "$ref": "../services/core/docgen/shared-components-iconcard.json#/components/shared-components-iconcard"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/shared-components-iconcard.json#/components/shared-components-iconcard"
+      }
+    },
+    "shared-components-image": {
+      "id": "shared-components-image",
+      "name": "FSImage",
+      "docgen": {
+        "$ref": "../services/core/docgen/shared-components-image.json#/components/shared-components-image"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/shared-components-image.json#/components/shared-components-image"
+      }
+    },
+    "shared-components-menu-informationsmenu": {
+      "id": "shared-components-menu-informationsmenu",
+      "name": "FSInformationsMenu",
+      "docgen": {
+        "$ref": "../services/core/docgen/shared-components-menu-informationsmenu.json#/components/shared-components-menu-informationsmenu"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/shared-components-menu-informationsmenu.json#/components/shared-components-menu-informationsmenu"
+      }
+    },
+    "shared-components-instantpicker": {
+      "id": "shared-components-instantpicker",
+      "name": "FSInstantPicker",
+      "docgen": {
+        "$ref": "../services/core/docgen/shared-components-instantpicker.json#/components/shared-components-instantpicker"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/shared-components-instantpicker.json#/components/shared-components-instantpicker"
+      }
+    },
+    "shared-components-link": {
+      "id": "shared-components-link",
+      "name": "FSLink",
+      "docgen": {
+        "$ref": "../services/core/docgen/shared-components-link.json#/components/shared-components-link"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/shared-components-link.json#/components/shared-components-link"
+      }
+    },
+    "shared-components-map": {
+      "id": "shared-components-map",
+      "name": "FSMap",
+      "docgen": {
+        "$ref": "../services/core/docgen/shared-components-map.json#/components/shared-components-map"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/shared-components-map.json#/components/shared-components-map"
+      }
+    },
+    "shared-components-markdown": {
+      "id": "shared-components-markdown",
+      "name": "FSMarkdown",
+      "docgen": {
+        "$ref": "../services/core/docgen/shared-components-markdown.json#/components/shared-components-markdown"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/shared-components-markdown.json#/components/shared-components-markdown"
+      }
+    },
+    "shared-components-optiongroup": {
+      "id": "shared-components-optiongroup",
+      "name": "FSOptionGroup",
+      "docgen": {
+        "$ref": "../services/core/docgen/shared-components-optiongroup.json#/components/shared-components-optiongroup"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/shared-components-optiongroup.json#/components/shared-components-optiongroup"
+      }
+    },
+    "shared-components-menu-optionsmenu": {
+      "id": "shared-components-menu-optionsmenu",
+      "name": "FSOptionsMenu",
+      "docgen": {
+        "$ref": "../services/core/docgen/shared-components-menu-optionsmenu.json#/components/shared-components-menu-optionsmenu"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/shared-components-menu-optionsmenu.json#/components/shared-components-menu-optionsmenu"
+      }
+    },
+    "shared-components-pagination": {
+      "id": "shared-components-pagination",
+      "name": "FSPagination",
+      "docgen": {
+        "$ref": "../services/core/docgen/shared-components-pagination.json#/components/shared-components-pagination"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/shared-components-pagination.json#/components/shared-components-pagination"
+      }
+    },
+    "shared-components-progressbar": {
+      "id": "shared-components-progressbar",
+      "name": "FSProgressBar",
+      "docgen": {
+        "$ref": "../services/core/docgen/shared-components-progressbar.json#/components/shared-components-progressbar"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/shared-components-progressbar.json#/components/shared-components-progressbar"
+      }
+    },
+    "shared-components-progresscircle": {
+      "id": "shared-components-progresscircle",
+      "name": "FSProgressCircle",
+      "docgen": {
+        "$ref": "../services/core/docgen/shared-components-progresscircle.json#/components/shared-components-progresscircle"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/shared-components-progresscircle.json#/components/shared-components-progresscircle"
+      }
+    },
+    "shared-components-rangepicker": {
+      "id": "shared-components-rangepicker",
+      "name": "FSRangePicker",
+      "docgen": {
+        "$ref": "../services/core/docgen/shared-components-rangepicker.json#/components/shared-components-rangepicker"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/shared-components-rangepicker.json#/components/shared-components-rangepicker"
+      }
+    },
+    "shared-components-rangeslider": {
+      "id": "shared-components-rangeslider",
+      "name": "FSRangeSlider",
+      "docgen": {
+        "$ref": "../services/core/docgen/shared-components-rangeslider.json#/components/shared-components-rangeslider"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/shared-components-rangeslider.json#/components/shared-components-rangeslider"
+      }
+    },
+    "shared-components-slider": {
+      "id": "shared-components-slider",
+      "name": "FSSlider",
+      "docgen": {
+        "$ref": "../services/core/docgen/shared-components-slider.json#/components/shared-components-slider"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/shared-components-slider.json#/components/shared-components-slider"
+      }
+    },
+    "shared-components-snackbar": {
+      "id": "shared-components-snackbar",
+      "name": "FSSnackbar",
+      "docgen": {
+        "$ref": "../services/core/docgen/shared-components-snackbar.json#/components/shared-components-snackbar"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/shared-components-snackbar.json#/components/shared-components-snackbar"
+      }
+    },
+    "shared-components-status": {
+      "id": "shared-components-status",
+      "name": "FSStatus",
+      "docgen": {
+        "$ref": "../services/core/docgen/shared-components-status.json#/components/shared-components-status"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/shared-components-status.json#/components/shared-components-status"
+      }
+    },
+    "shared-components-statusrichcard": {
+      "id": "shared-components-statusrichcard",
+      "name": "FSStatusRichCard",
+      "docgen": {
+        "$ref": "../services/core/docgen/shared-components-statusrichcard.json#/components/shared-components-statusrichcard"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/shared-components-statusrichcard.json#/components/shared-components-statusrichcard"
+      }
+    },
+    "shared-components-subgroupingchip": {
+      "id": "shared-components-subgroupingchip",
+      "name": "FSSubgroupingChip",
+      "docgen": {
+        "$ref": "../services/core/docgen/shared-components-subgroupingchip.json#/components/shared-components-subgroupingchip"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/shared-components-subgroupingchip.json#/components/shared-components-subgroupingchip"
+      }
+    },
+    "shared-components-tabs": {
+      "id": "shared-components-tabs",
+      "name": "FSTabs",
+      "docgen": {
+        "$ref": "../services/core/docgen/shared-components-tabs.json#/components/shared-components-tabs"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/shared-components-tabs.json#/components/shared-components-tabs"
+      }
+    },
+    "shared-components-tag": {
+      "id": "shared-components-tag",
+      "name": "FSTag",
+      "docgen": {
+        "$ref": "../services/core/docgen/shared-components-tag.json#/components/shared-components-tag"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/shared-components-tag.json#/components/shared-components-tag"
+      }
+    },
+    "shared-components-tests": {
+      "id": "shared-components-tests",
+      "name": "FSTabs",
+      "docgen": {
+        "$ref": "../services/core/docgen/shared-components-tests.json#/components/shared-components-tests"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/shared-components-tests.json#/components/shared-components-tests"
+      }
+    },
+    "shared-components-timeline": {
+      "id": "shared-components-timeline",
+      "name": "FSTimeline",
+      "docgen": {
+        "$ref": "../services/core/docgen/shared-components-timeline.json#/components/shared-components-timeline"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/shared-components-timeline.json#/components/shared-components-timeline"
+      }
+    },
+    "shared-components-toggleset": {
+      "id": "shared-components-toggleset",
+      "name": "FSToggleSet",
+      "docgen": {
+        "$ref": "../services/core/docgen/shared-components-toggleset.json#/components/shared-components-toggleset"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/shared-components-toggleset.json#/components/shared-components-toggleset"
+      }
+    },
+    "shared-components-treeview": {
+      "id": "shared-components-treeview",
+      "name": "FSTreeView",
+      "docgen": {
+        "$ref": "../services/core/docgen/shared-components-treeview.json#/components/shared-components-treeview"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/shared-components-treeview.json#/components/shared-components-treeview"
+      }
+    },
+    "shared-components-widgetstandardoptions": {
+      "id": "shared-components-widgetstandardoptions",
+      "name": "FSWidgetStandardOptions",
+      "docgen": {
+        "$ref": "../services/core/docgen/shared-components-widgetstandardoptions.json#/components/shared-components-widgetstandardoptions"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/shared-components-widgetstandardoptions.json#/components/shared-components-widgetstandardoptions"
+      }
+    },
+    "shared-components-widgettemplatecard": {
+      "id": "shared-components-widgettemplatecard",
+      "name": "FSWidgetTemplateCardUI",
+      "docgen": {
+        "$ref": "../services/core/docgen/shared-components-widgettemplatecard.json#/components/shared-components-widgettemplatecard"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/shared-components-widgettemplatecard.json#/components/shared-components-widgettemplatecard"
+      }
+    },
+    "shared-animations-usecountup": {
+      "id": "shared-animations-usecountup",
+      "name": "useCountUp",
+      "docgen": {
+        "$ref": "../services/core/docgen/shared-animations-usecountup.json#/components/shared-animations-usecountup"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/shared-animations-usecountup.json#/components/shared-animations-usecountup"
+      }
+    },
+    "shared-components-autocompletes-autocompleteaddress": {
+      "id": "shared-components-autocompletes-autocompleteaddress",
+      "name": "FSAutocompleteAddress",
+      "docgen": {
+        "$ref": "../services/core/docgen/shared-components-autocompletes-autocompleteaddress.json#/components/shared-components-autocompletes-autocompleteaddress"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/shared-components-autocompletes-autocompleteaddress.json#/components/shared-components-autocompletes-autocompleteaddress"
+      }
+    },
+    "shared-components-autocompletes-autocompletelanguage": {
+      "id": "shared-components-autocompletes-autocompletelanguage",
+      "name": "FSAutocompleteLanguage",
+      "docgen": {
+        "$ref": "../services/core/docgen/shared-components-autocompletes-autocompletelanguage.json#/components/shared-components-autocompletes-autocompletelanguage"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/shared-components-autocompletes-autocompletelanguage.json#/components/shared-components-autocompletes-autocompletelanguage"
+      }
+    },
+    "shared-components-input-fields-autocompletetag": {
+      "id": "shared-components-input-fields-autocompletetag",
+      "name": "FSAutocompleteTag",
+      "docgen": {
+        "$ref": "../services/core/docgen/shared-components-input-fields-autocompletetag.json#/components/shared-components-input-fields-autocompletetag"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/shared-components-input-fields-autocompletetag.json#/components/shared-components-input-fields-autocompletetag"
+      }
+    },
+    "shared-components-autocompletes-autocompletetimezone": {
+      "id": "shared-components-autocompletes-autocompletetimezone",
+      "name": "FSAutocompleteTimeZone",
+      "docgen": {
+        "$ref": "../services/core/docgen/shared-components-autocompletes-autocompletetimezone.json#/components/shared-components-autocompletes-autocompletetimezone"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/shared-components-autocompletes-autocompletetimezone.json#/components/shared-components-autocompletes-autocompletetimezone"
+      }
+    },
+    "shared-components-dialog": {
+      "id": "shared-components-dialog",
+      "name": "FSDialog",
+      "docgen": {
+        "$ref": "../services/core/docgen/shared-components-dialog.json#/components/shared-components-dialog"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/shared-components-dialog.json#/components/shared-components-dialog"
+      }
+    },
+    "shared-components-global-colors": {
+      "id": "shared-components-global-colors",
+      "name": "Colors",
+      "docgen": {
+        "$ref": "../services/core/docgen/shared-components-global-colors.json#/components/shared-components-global-colors"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/shared-components-global-colors.json#/components/shared-components-global-colors"
+      }
+    },
+    "shared-components-global-contrasts": {
+      "id": "shared-components-global-contrasts",
+      "name": "Contrasts",
+      "docgen": {
+        "$ref": "../services/core/docgen/shared-components-global-contrasts.json#/components/shared-components-global-contrasts"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/shared-components-global-contrasts.json#/components/shared-components-global-contrasts"
+      }
+    },
+    "shared-components-global-datetimes": {
+      "id": "shared-components-global-datetimes",
+      "name": "DateTimes",
+      "docgen": {
+        "$ref": "../services/core/docgen/shared-components-global-datetimes.json#/components/shared-components-global-datetimes"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/shared-components-global-datetimes.json#/components/shared-components-global-datetimes"
+      }
+    },
+    "shared-components-global-layout": {
+      "id": "shared-components-global-layout",
+      "name": "Layout",
+      "docgen": {
+        "$ref": "../services/core/docgen/shared-components-global-layout.json#/components/shared-components-global-layout"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/shared-components-global-layout.json#/components/shared-components-global-layout"
+      }
+    },
+    "shared-components-global-texts": {
+      "id": "shared-components-global-texts",
+      "name": "FSSpan",
+      "docgen": {
+        "$ref": "../services/core/docgen/shared-components-global-texts.json#/components/shared-components-global-texts"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/shared-components-global-texts.json#/components/shared-components-global-texts"
+      }
+    },
+    "shared-components-global-containers-fadeout": {
+      "id": "shared-components-global-containers-fadeout",
+      "name": "FadeOut",
+      "docgen": {
+        "$ref": "../services/core/docgen/shared-components-global-containers-fadeout.json#/components/shared-components-global-containers-fadeout"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/shared-components-global-containers-fadeout.json#/components/shared-components-global-containers-fadeout"
+      }
+    },
+    "shared-components-global-containers-slidegroup": {
+      "id": "shared-components-global-containers-slidegroup",
+      "name": "FSSlideGroup",
+      "docgen": {
+        "$ref": "../services/core/docgen/shared-components-global-containers-slidegroup.json#/components/shared-components-global-containers-slidegroup"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/shared-components-global-containers-slidegroup.json#/components/shared-components-global-containers-slidegroup"
+      }
+    },
+    "shared-components-global-containers-wrapgroup": {
+      "id": "shared-components-global-containers-wrapgroup",
+      "name": "FSWrapGroup",
+      "docgen": {
+        "$ref": "../services/core/docgen/shared-components-global-containers-wrapgroup.json#/components/shared-components-global-containers-wrapgroup"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/shared-components-global-containers-wrapgroup.json#/components/shared-components-global-containers-wrapgroup"
+      }
+    },
+    "shared-components-input-fields-autocompletefield": {
+      "id": "shared-components-input-fields-autocompletefield",
+      "name": "FSAutocompleteField",
+      "docgen": {
+        "$ref": "../services/core/docgen/shared-components-input-fields-autocompletefield.json#/components/shared-components-input-fields-autocompletefield"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/shared-components-input-fields-autocompletefield.json#/components/shared-components-input-fields-autocompletefield"
+      }
+    },
+    "shared-components-input-fields-closablesearchfield": {
+      "id": "shared-components-input-fields-closablesearchfield",
+      "name": "FSClosableSearchField",
+      "docgen": {
+        "$ref": "../services/core/docgen/shared-components-input-fields-closablesearchfield.json#/components/shared-components-input-fields-closablesearchfield"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/shared-components-input-fields-closablesearchfield.json#/components/shared-components-input-fields-closablesearchfield"
+      }
+    },
+    "shared-components-input-fields-colorfield": {
+      "id": "shared-components-input-fields-colorfield",
+      "name": "FSColorField",
+      "docgen": {
+        "$ref": "../services/core/docgen/shared-components-input-fields-colorfield.json#/components/shared-components-input-fields-colorfield"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/shared-components-input-fields-colorfield.json#/components/shared-components-input-fields-colorfield"
+      }
+    },
+    "shared-components-input-fields-datefield": {
+      "id": "shared-components-input-fields-datefield",
+      "name": "FSDateField",
+      "docgen": {
+        "$ref": "../services/core/docgen/shared-components-input-fields-datefield.json#/components/shared-components-input-fields-datefield"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/shared-components-input-fields-datefield.json#/components/shared-components-input-fields-datefield"
+      }
+    },
+    "shared-components-input-fields-daterangefield": {
+      "id": "shared-components-input-fields-daterangefield",
+      "name": "FSDateRangeField",
+      "docgen": {
+        "$ref": "../services/core/docgen/shared-components-input-fields-daterangefield.json#/components/shared-components-input-fields-daterangefield"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/shared-components-input-fields-daterangefield.json#/components/shared-components-input-fields-daterangefield"
+      }
+    },
+    "shared-components-input-fields-datetimefield": {
+      "id": "shared-components-input-fields-datetimefield",
+      "name": "FSDateTimeField",
+      "docgen": {
+        "$ref": "../services/core/docgen/shared-components-input-fields-datetimefield.json#/components/shared-components-input-fields-datetimefield"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/shared-components-input-fields-datetimefield.json#/components/shared-components-input-fields-datetimefield"
+      }
+    },
+    "shared-components-input-fields-datetimerangefield": {
+      "id": "shared-components-input-fields-datetimerangefield",
+      "name": "FSDateTimeRangeField",
+      "docgen": {
+        "$ref": "../services/core/docgen/shared-components-input-fields-datetimerangefield.json#/components/shared-components-input-fields-datetimerangefield"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/shared-components-input-fields-datetimerangefield.json#/components/shared-components-input-fields-datetimerangefield"
+      }
+    },
+    "shared-components-input-fields-durationfield": {
+      "id": "shared-components-input-fields-durationfield",
+      "name": "FSDurationField",
+      "docgen": {
+        "$ref": "../services/core/docgen/shared-components-input-fields-durationfield.json#/components/shared-components-input-fields-durationfield"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/shared-components-input-fields-durationfield.json#/components/shared-components-input-fields-durationfield"
+      }
+    },
+    "shared-components-input-fields-gradientfield": {
+      "id": "shared-components-input-fields-gradientfield",
+      "name": "FSGradientField",
+      "docgen": {
+        "$ref": "../services/core/docgen/shared-components-input-fields-gradientfield.json#/components/shared-components-input-fields-gradientfield"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/shared-components-input-fields-gradientfield.json#/components/shared-components-input-fields-gradientfield"
+      }
+    },
+    "shared-components-input-fields-iconfield": {
+      "id": "shared-components-input-fields-iconfield",
+      "name": "FSIconField",
+      "docgen": {
+        "$ref": "../services/core/docgen/shared-components-input-fields-iconfield.json#/components/shared-components-input-fields-iconfield"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/shared-components-input-fields-iconfield.json#/components/shared-components-input-fields-iconfield"
+      }
+    },
+    "shared-components-mapaddressfield": {
+      "id": "shared-components-mapaddressfield",
+      "name": "FSMapAddressField",
+      "docgen": {
+        "$ref": "../services/core/docgen/shared-components-mapaddressfield.json#/components/shared-components-mapaddressfield"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/shared-components-mapaddressfield.json#/components/shared-components-mapaddressfield"
+      }
+    },
+    "shared-components-input-fields-numberfield": {
+      "id": "shared-components-input-fields-numberfield",
+      "name": "FSNumberField",
+      "docgen": {
+        "$ref": "../services/core/docgen/shared-components-input-fields-numberfield.json#/components/shared-components-input-fields-numberfield"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/shared-components-input-fields-numberfield.json#/components/shared-components-input-fields-numberfield"
+      }
+    },
+    "shared-components-input-fields-passwordfield": {
+      "id": "shared-components-input-fields-passwordfield",
+      "name": "FSPasswordField",
+      "docgen": {
+        "$ref": "../services/core/docgen/shared-components-input-fields-passwordfield.json#/components/shared-components-input-fields-passwordfield"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/shared-components-input-fields-passwordfield.json#/components/shared-components-input-fields-passwordfield"
+      }
+    },
+    "shared-components-input-fields-periodicfield": {
+      "id": "shared-components-input-fields-periodicfield",
+      "name": "FSPeriodicField",
+      "docgen": {
+        "$ref": "../services/core/docgen/shared-components-input-fields-periodicfield.json#/components/shared-components-input-fields-periodicfield"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/shared-components-input-fields-periodicfield.json#/components/shared-components-input-fields-periodicfield"
+      }
+    },
+    "shared-components-policiesvalidationfield": {
+      "id": "shared-components-policiesvalidationfield",
+      "name": "FSPoliciesValidationField",
+      "docgen": {
+        "$ref": "../services/core/docgen/shared-components-policiesvalidationfield.json#/components/shared-components-policiesvalidationfield"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/shared-components-policiesvalidationfield.json#/components/shared-components-policiesvalidationfield"
+      }
+    },
+    "shared-components-input-fields-richtextfield": {
+      "id": "shared-components-input-fields-richtextfield",
+      "name": "FSRichTextField",
+      "docgen": {
+        "$ref": "../services/core/docgen/shared-components-input-fields-richtextfield.json#/components/shared-components-input-fields-richtextfield"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/shared-components-input-fields-richtextfield.json#/components/shared-components-input-fields-richtextfield"
+      }
+    },
+    "shared-components-input-fields-searchfield": {
+      "id": "shared-components-input-fields-searchfield",
+      "name": "FSSearchField",
+      "docgen": {
+        "$ref": "../services/core/docgen/shared-components-input-fields-searchfield.json#/components/shared-components-input-fields-searchfield"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/shared-components-input-fields-searchfield.json#/components/shared-components-input-fields-searchfield"
+      }
+    },
+    "shared-components-input-fields-selectfield": {
+      "id": "shared-components-input-fields-selectfield",
+      "name": "FSSelectField",
+      "docgen": {
+        "$ref": "../services/core/docgen/shared-components-input-fields-selectfield.json#/components/shared-components-input-fields-selectfield"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/shared-components-input-fields-selectfield.json#/components/shared-components-input-fields-selectfield"
+      }
+    },
+    "shared-components-input-fields-tagfield": {
+      "id": "shared-components-input-fields-tagfield",
+      "name": "FSTagField",
+      "docgen": {
+        "$ref": "../services/core/docgen/shared-components-input-fields-tagfield.json#/components/shared-components-input-fields-tagfield"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/shared-components-input-fields-tagfield.json#/components/shared-components-input-fields-tagfield"
+      }
+    },
+    "shared-components-input-fields-termfield": {
+      "id": "shared-components-input-fields-termfield",
+      "name": "FSTermField",
+      "docgen": {
+        "$ref": "../services/core/docgen/shared-components-input-fields-termfield.json#/components/shared-components-input-fields-termfield"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/shared-components-input-fields-termfield.json#/components/shared-components-input-fields-termfield"
+      }
+    },
+    "shared-components-input-fields-textarea": {
+      "id": "shared-components-input-fields-textarea",
+      "name": "FSTextArea",
+      "docgen": {
+        "$ref": "../services/core/docgen/shared-components-input-fields-textarea.json#/components/shared-components-input-fields-textarea"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/shared-components-input-fields-textarea.json#/components/shared-components-input-fields-textarea"
+      }
+    },
+    "shared-components-input-fields-textfield": {
+      "id": "shared-components-input-fields-textfield",
+      "name": "FSTextField",
+      "docgen": {
+        "$ref": "../services/core/docgen/shared-components-input-fields-textfield.json#/components/shared-components-input-fields-textfield"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/shared-components-input-fields-textfield.json#/components/shared-components-input-fields-textfield"
+      }
+    },
+    "shared-components-input-fields-timefield": {
+      "id": "shared-components-input-fields-timefield",
+      "name": "FSTimeField",
+      "docgen": {
+        "$ref": "../services/core/docgen/shared-components-input-fields-timefield.json#/components/shared-components-input-fields-timefield"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/shared-components-input-fields-timefield.json#/components/shared-components-input-fields-timefield"
+      }
+    },
+    "shared-components-input-fields-timerangefield": {
+      "id": "shared-components-input-fields-timerangefield",
+      "name": "FSTimeRangeField",
+      "docgen": {
+        "$ref": "../services/core/docgen/shared-components-input-fields-timerangefield.json#/components/shared-components-input-fields-timerangefield"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/shared-components-input-fields-timerangefield.json#/components/shared-components-input-fields-timerangefield"
+      }
+    },
+    "shared-components-input-fields-timestepfield": {
+      "id": "shared-components-input-fields-timestepfield",
+      "name": "FSTimeStepField",
+      "docgen": {
+        "$ref": "../services/core/docgen/shared-components-input-fields-timestepfield.json#/components/shared-components-input-fields-timestepfield"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/shared-components-input-fields-timestepfield.json#/components/shared-components-input-fields-timestepfield"
+      }
+    },
+    "shared-components-input-fields-translatefield": {
+      "id": "shared-components-input-fields-translatefield",
+      "name": "FSTranslateField",
+      "docgen": {
+        "$ref": "../services/core/docgen/shared-components-input-fields-translatefield.json#/components/shared-components-input-fields-translatefield"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/shared-components-input-fields-translatefield.json#/components/shared-components-input-fields-translatefield"
+      }
+    },
+    "shared-components-input-fields-translaterichtextfield": {
+      "id": "shared-components-input-fields-translaterichtextfield",
+      "name": "FSTranslateRichTextField",
+      "docgen": {
+        "$ref": "../services/core/docgen/shared-components-input-fields-translaterichtextfield.json#/components/shared-components-input-fields-translaterichtextfield"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/shared-components-input-fields-translaterichtextfield.json#/components/shared-components-input-fields-translaterichtextfield"
+      }
+    },
+    "shared-components-input-fields-translatetextarea": {
+      "id": "shared-components-input-fields-translatetextarea",
+      "name": "FSTranslateTextArea",
+      "docgen": {
+        "$ref": "../services/core/docgen/shared-components-input-fields-translatetextarea.json#/components/shared-components-input-fields-translatetextarea"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/shared-components-input-fields-translatetextarea.json#/components/shared-components-input-fields-translatetextarea"
+      }
+    },
+    "shared-components-input-fields-treeviewfield": {
+      "id": "shared-components-input-fields-treeviewfield",
+      "name": "FSTreeViewField",
+      "docgen": {
+        "$ref": "../services/core/docgen/shared-components-input-fields-treeviewfield.json#/components/shared-components-input-fields-treeviewfield"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/shared-components-input-fields-treeviewfield.json#/components/shared-components-input-fields-treeviewfield"
+      }
+    },
+    "shared-components-lists-datatable": {
+      "id": "shared-components-lists-datatable",
+      "name": "FSDataTableUI",
+      "docgen": {
+        "$ref": "../services/core/docgen/shared-components-lists-datatable.json#/components/shared-components-lists-datatable"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/shared-components-lists-datatable.json#/components/shared-components-lists-datatable"
+      }
+    },
+    "shared-components-lists-simplelist": {
+      "id": "shared-components-lists-simplelist",
+      "name": "FSSimpleList",
+      "docgen": {
+        "$ref": "../services/core/docgen/shared-components-lists-simplelist.json#/components/shared-components-lists-simplelist"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/shared-components-lists-simplelist.json#/components/shared-components-lists-simplelist"
+      }
+    },
+    "shared-components-lists-tilelist": {
+      "id": "shared-components-lists-tilelist",
+      "name": "FSTileList",
+      "docgen": {
+        "$ref": "../services/core/docgen/shared-components-lists-tilelist.json#/components/shared-components-lists-tilelist"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/shared-components-lists-tilelist.json#/components/shared-components-lists-tilelist"
+      }
+    },
+    "shared-components-selects-aggregationselector": {
+      "id": "shared-components-selects-aggregationselector",
+      "name": "FSAggregationSelector",
+      "docgen": {
+        "$ref": "../services/core/docgen/shared-components-selects-aggregationselector.json#/components/shared-components-selects-aggregationselector"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/shared-components-selects-aggregationselector.json#/components/shared-components-selects-aggregationselector"
+      }
+    },
+    "core-components-selects-plotperselector": {
+      "id": "core-components-selects-plotperselector",
+      "name": "FSPlotPerSelector",
+      "docgen": {
+        "$ref": "../services/core/docgen/core-components-selects-plotperselector.json#/components/core-components-selects-plotperselector"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/core-components-selects-plotperselector.json#/components/core-components-selects-plotperselector"
+      }
+    },
+    "shared-components-selects-selectlanguage": {
+      "id": "shared-components-selects-selectlanguage",
+      "name": "FSSelectField",
+      "docgen": {
+        "$ref": "../services/core/docgen/shared-components-selects-selectlanguage.json#/components/shared-components-selects-selectlanguage"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/shared-components-selects-selectlanguage.json#/components/shared-components-selects-selectlanguage"
+      }
+    },
+    "shared-components-selects-selectlistmode": {
+      "id": "shared-components-selects-selectlistmode",
+      "name": "FSSelectListMode",
+      "docgen": {
+        "$ref": "../services/core/docgen/shared-components-selects-selectlistmode.json#/components/shared-components-selects-selectlistmode"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/shared-components-selects-selectlistmode.json#/components/shared-components-selects-selectlistmode"
+      }
+    },
+    "shared-components-selects-selectmaplayer": {
+      "id": "shared-components-selects-selectmaplayer",
+      "name": "FSSelectedMapLayer",
+      "docgen": {
+        "$ref": "../services/core/docgen/shared-components-selects-selectmaplayer.json#/components/shared-components-selects-selectmaplayer"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/shared-components-selects-selectmaplayer.json#/components/shared-components-selects-selectmaplayer"
+      }
+    },
+    "shared-components-selects-selectrole": {
+      "id": "shared-components-selects-selectrole",
+      "name": "FSSelectField",
+      "docgen": {
+        "$ref": "../services/core/docgen/shared-components-selects-selectrole.json#/components/shared-components-selects-selectrole"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/shared-components-selects-selectrole.json#/components/shared-components-selects-selectrole"
+      }
+    },
+    "shared-components-selects-selectuserorganisation": {
+      "id": "shared-components-selects-selectuserorganisation",
+      "name": "FSSelectField",
+      "docgen": {
+        "$ref": "../services/core/docgen/shared-components-selects-selectuserorganisation.json#/components/shared-components-selects-selectuserorganisation"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/shared-components-selects-selectuserorganisation.json#/components/shared-components-selects-selectuserorganisation"
+      }
+    },
+    "shared-components-tiles-chart": {
+      "id": "shared-components-tiles-chart",
+      "name": "FSChartTileUI",
+      "docgen": {
+        "$ref": "../services/core/docgen/shared-components-tiles-chart.json#/components/shared-components-tiles-chart"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/shared-components-tiles-chart.json#/components/shared-components-tiles-chart"
+      }
+    },
+    "shared-components-tiles-deviceorganisation": {
+      "id": "shared-components-tiles-deviceorganisation",
+      "name": "FSDeviceOrganisationTileUI",
+      "docgen": {
+        "$ref": "../services/core/docgen/shared-components-tiles-deviceorganisation.json#/components/shared-components-tiles-deviceorganisation"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/shared-components-tiles-deviceorganisation.json#/components/shared-components-tiles-deviceorganisation"
+      }
+    },
+    "shared-components-tiles-group": {
+      "id": "shared-components-tiles-group",
+      "name": "FSGroupTileUI",
+      "docgen": {
+        "$ref": "../services/core/docgen/shared-components-tiles-group.json#/components/shared-components-tiles-group"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/shared-components-tiles-group.json#/components/shared-components-tiles-group"
+      }
+    },
+    "shared-components-tiles-grouping": {
+      "id": "shared-components-tiles-grouping",
+      "name": "FSGroupingTileUI",
+      "docgen": {
+        "$ref": "../services/core/docgen/shared-components-tiles-grouping.json#/components/shared-components-tiles-grouping"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/shared-components-tiles-grouping.json#/components/shared-components-tiles-grouping"
+      }
+    },
+    "shared-components-tiles-location": {
+      "id": "shared-components-tiles-location",
+      "name": "FSLocationTileUI",
+      "docgen": {
+        "$ref": "../services/core/docgen/shared-components-tiles-location.json#/components/shared-components-tiles-location"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/shared-components-tiles-location.json#/components/shared-components-tiles-location"
+      }
+    },
+    "shared-components-tiles-playlist": {
+      "id": "shared-components-tiles-playlist",
+      "name": "FSPlaylistTileUI",
+      "docgen": {
+        "$ref": "../services/core/docgen/shared-components-tiles-playlist.json#/components/shared-components-tiles-playlist"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/shared-components-tiles-playlist.json#/components/shared-components-tiles-playlist"
+      }
+    },
+    "shared-components-tiles-serviceaccountorganisation": {
+      "id": "shared-components-tiles-serviceaccountorganisation",
+      "name": "FSServiceAccountOrganisationTileUI",
+      "docgen": {
+        "$ref": "../services/core/docgen/shared-components-tiles-serviceaccountorganisation.json#/components/shared-components-tiles-serviceaccountorganisation"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/shared-components-tiles-serviceaccountorganisation.json#/components/shared-components-tiles-serviceaccountorganisation"
+      }
+    },
+    "shared-components-tiles-simpletile": {
+      "id": "shared-components-tiles-simpletile",
+      "name": "FSSimpleTileUI",
+      "docgen": {
+        "$ref": "../services/core/docgen/shared-components-tiles-simpletile.json#/components/shared-components-tiles-simpletile"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/shared-components-tiles-simpletile.json#/components/shared-components-tiles-simpletile"
+      }
+    },
+    "shared-components-tiles-subgrouping": {
+      "id": "shared-components-tiles-subgrouping",
+      "name": "FSSubgroupingTileUI",
+      "docgen": {
+        "$ref": "../services/core/docgen/shared-components-tiles-subgrouping.json#/components/shared-components-tiles-subgrouping"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/shared-components-tiles-subgrouping.json#/components/shared-components-tiles-subgrouping"
+      }
+    },
+    "shared-components-tiles-user": {
+      "id": "shared-components-tiles-user",
+      "name": "FSUserTileUI",
+      "docgen": {
+        "$ref": "../services/core/docgen/shared-components-tiles-user.json#/components/shared-components-tiles-user"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/shared-components-tiles-user.json#/components/shared-components-tiles-user"
+      }
+    },
+    "shared-components-tiles-userorganisation": {
+      "id": "shared-components-tiles-userorganisation",
+      "name": "FSUserOrganisationTileUI",
+      "docgen": {
+        "$ref": "../services/core/docgen/shared-components-tiles-userorganisation.json#/components/shared-components-tiles-userorganisation"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/shared-components-tiles-userorganisation.json#/components/shared-components-tiles-userorganisation"
+      }
+    },
+    "shared-components-toggles-checkbox": {
+      "id": "shared-components-toggles-checkbox",
+      "name": "FSCheckbox",
+      "docgen": {
+        "$ref": "../services/core/docgen/shared-components-toggles-checkbox.json#/components/shared-components-toggles-checkbox"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/shared-components-toggles-checkbox.json#/components/shared-components-toggles-checkbox"
+      }
+    },
+    "shared-components-toggles-radio": {
+      "id": "shared-components-toggles-radio",
+      "name": "FSRadioGroup",
+      "docgen": {
+        "$ref": "../services/core/docgen/shared-components-toggles-radio.json#/components/shared-components-toggles-radio"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/shared-components-toggles-radio.json#/components/shared-components-toggles-radio"
+      }
+    },
+    "shared-components-toggles-switch": {
+      "id": "shared-components-toggles-switch",
+      "name": "FSSwitch",
+      "docgen": {
+        "$ref": "../services/core/docgen/shared-components-toggles-switch.json#/components/shared-components-toggles-switch"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/shared-components-toggles-switch.json#/components/shared-components-toggles-switch"
+      }
+    },
+    "shared-components-views-entityview": {
+      "id": "shared-components-views-entityview",
+      "name": "FSEntityView",
+      "docgen": {
+        "$ref": "../services/core/docgen/shared-components-views-entityview.json#/components/shared-components-views-entityview"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/shared-components-views-entityview.json#/components/shared-components-views-entityview"
+      }
+    },
+    "shared-components-views-simpleview": {
+      "id": "shared-components-views-simpleview",
+      "name": "FSSimpleView",
+      "docgen": {
+        "$ref": "../services/core/docgen/shared-components-views-simpleview.json#/components/shared-components-views-simpleview"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/shared-components-views-simpleview.json#/components/shared-components-views-simpleview"
+      }
+    },
+    "shared-visualizations-chart": {
+      "id": "shared-visualizations-chart",
+      "name": "FSChart",
+      "docgen": {
+        "$ref": "../services/core/docgen/shared-visualizations-chart.json#/components/shared-visualizations-chart"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/shared-visualizations-chart.json#/components/shared-visualizations-chart"
+      }
+    }
+  },
+  "meta": {
+    "docgen": "vue-component-meta",
+    "durationMs": 0
+  }
+}

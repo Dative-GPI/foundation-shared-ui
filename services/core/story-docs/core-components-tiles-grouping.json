@@ -1,0 +1,22 @@
+{
+  "components": {
+    "core-components-tiles-grouping": {
+      "id": "core-components-tiles-grouping",
+      "name": "FSGroupingTile",
+      "path": "./src/stories/core/tiles/Grouping.stories.ts",
+      "stories": {
+        "core-components-tiles-grouping--default": {
+          "id": "core-components-tiles-grouping--default",
+          "name": "Default",
+          "warning": "No static snippet: the story template could not be resolved statically."
+        },
+        "core-components-tiles-grouping--selectable": {
+          "id": "core-components-tiles-grouping--selectable",
+          "name": "Selectable",
+          "warning": "No static snippet: the story template could not be resolved statically."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

@@ -1,0 +1,17 @@
+{
+  "components": {
+    "shared-components-selects-aggregationselector": {
+      "id": "shared-components-selects-aggregationselector",
+      "name": "FSAggregationSelector",
+      "path": "./src/stories/shared/selects/AggregationSelector.stories.ts",
+      "stories": {
+        "shared-components-selects-aggregationselector--variations": {
+          "id": "shared-components-selects-aggregationselector--variations",
+          "name": "Variations",
+          "warning": "No static snippet: the `render` function could not be resolved statically."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

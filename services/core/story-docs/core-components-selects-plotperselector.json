@@ -1,0 +1,27 @@
+{
+  "components": {
+    "core-components-selects-plotperselector": {
+      "id": "core-components-selects-plotperselector",
+      "name": "FSPlotPerSelector",
+      "path": "./src/stories/shared/selects/PlotPerSelector.stories.ts",
+      "stories": {
+        "core-components-selects-plotperselector--default": {
+          "id": "core-components-selects-plotperselector--default",
+          "name": "Default",
+          "snippet": "<script lang=\"ts\" setup>\nimport { ref } from \"vue\";\nimport FSPlotPerSelector from '@dative-gpi/foundation-core-components/components/selects/FSPlotPerSelector.vue';\n\nconst modelValue = ref({\n  plotPer: 0,\n  groupingId: null,\n});\n</script>\n\n<template>\n      <FSPlotPerSelector\n  \t    v-model=\"modelValue\"\n  \t  />\n</template>",
+          "template": [
+            "<script lang=\"ts\" setup>\nimport { ref } from \"vue\";\nimport FSPlotPerSelector from '@dative-gpi/foundation-core-components/components/selects/FSPlotPerSelector.vue';\n\nconst modelValue = ref(",
+            {
+              "kind": "value",
+              "in": "script",
+              "arg": "modelValue",
+              "text": "{\n  plotPer: 0,\n  groupingId: null,\n}"
+            },
+            ");\n</script>\n\n<template>\n      <FSPlotPerSelector\n  \t    v-model=\"modelValue\"\n  \t  />\n</template>"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

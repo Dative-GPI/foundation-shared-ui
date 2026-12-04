@@ -1,0 +1,22 @@
+{
+  "components": {
+    "core-components-fields-selectdashboardentitypreset": {
+      "id": "core-components-fields-selectdashboardentitypreset",
+      "name": "FSSelectDashboardEntityPreset",
+      "path": "./src/stories/core/fields/SelectDashboardEntityPreset.stories.ts",
+      "stories": {
+        "core-components-fields-selectdashboardentitypreset--default": {
+          "id": "core-components-fields-selectdashboardentitypreset--default",
+          "name": "Default",
+          "warning": "No static snippet: the story template could not be resolved statically."
+        },
+        "core-components-fields-selectdashboardentitypreset--selected": {
+          "id": "core-components-fields-selectdashboardentitypreset--selected",
+          "name": "Selected",
+          "warning": "No static snippet: the story template could not be resolved statically."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

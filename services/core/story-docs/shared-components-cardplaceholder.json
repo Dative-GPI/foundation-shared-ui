@@ -1,0 +1,20 @@
+{
+  "components": {
+    "shared-components-cardplaceholder": {
+      "id": "shared-components-cardplaceholder",
+      "name": "FSCardPlaceholder",
+      "path": "./src/stories/shared/CardPlaceholder.stories.ts",
+      "stories": {
+        "shared-components-cardplaceholder--variations": {
+          "id": "shared-components-cardplaceholder--variations",
+          "name": "Variations",
+          "snippet": "<script lang=\"ts\" setup>\nimport FSCardPlaceholder from '@dative-gpi/foundation-shared-components/components/FSCardPlaceholder.vue';\n</script>\n\n<template>\n  <div style=\"display: flex; flex-direction: column; gap: 10px;\">\n      <FSCardPlaceholder\n          icon=\"mdi-plus-circle-outline\"\n          label=\"Click here to start\"\n          @click=\"console.log('clicked')\"\n      />\n  </div>\n</template>",
+          "template": [
+            "<script lang=\"ts\" setup>\nimport FSCardPlaceholder from '@dative-gpi/foundation-shared-components/components/FSCardPlaceholder.vue';\n</script>\n\n<template>\n  <div style=\"display: flex; flex-direction: column; gap: 10px;\">\n      <FSCardPlaceholder\n          icon=\"mdi-plus-circle-outline\"\n          label=\"Click here to start\"\n          @click=\"console.log('clicked')\"\n      />\n  </div>\n</template>"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

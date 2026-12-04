@@ -1,0 +1,17 @@
+{
+  "components": {
+    "shared-components-mapaddressfield": {
+      "id": "shared-components-mapaddressfield",
+      "name": "FSMapAddressField",
+      "path": "./src/stories/shared/inputFields/MapAddressField.stories.ts",
+      "stories": {
+        "shared-components-mapaddressfield--map-address-field": {
+          "id": "shared-components-mapaddressfield--map-address-field",
+          "name": "Map Address Field",
+          "warning": "No static snippet: the `render` function could not be resolved statically."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

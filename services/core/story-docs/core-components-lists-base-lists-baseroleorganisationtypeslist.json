@@ -1,0 +1,34 @@
+{
+  "components": {
+    "core-components-lists-base-lists-baseroleorganisationtypeslist": {
+      "id": "core-components-lists-base-lists-baseroleorganisationtypeslist",
+      "name": "FSBaseRoleOrganisationTypesList",
+      "path": "./src/stories/core/lists/baseLists/BaseRoleOrganisationTypesList.stories.ts",
+      "stories": {
+        "core-components-lists-base-lists-baseroleorganisationtypeslist--default": {
+          "id": "core-components-lists-base-lists-baseroleorganisationtypeslist--default",
+          "name": "Default",
+          "snippet": "<script lang=\"ts\" setup>\nimport { ref } from \"vue\";\nimport FSBaseRoleOrganisationTypesList from '@dative-gpi/foundation-core-components/components/lists/roleOrganisationTypes/FSBaseRoleOrganisationTypesList.vue';\n\nconst modelValue = ref([]);\n</script>\n\n<template>\n  <FSBaseRoleOrganisationTypesList\n    v-model:modelValue=\"modelValue\"\n    tableCode=\"roleOrganisationTypes1\"\n  />\n</template>",
+          "template": [
+            "<script lang=\"ts\" setup>\nimport { ref } from \"vue\";\nimport FSBaseRoleOrganisationTypesList from '@dative-gpi/foundation-core-components/components/lists/roleOrganisationTypes/FSBaseRoleOrganisationTypesList.vue';\n\nconst modelValue = ref(",
+            {
+              "kind": "value",
+              "in": "script",
+              "arg": "modelValue",
+              "text": "[]"
+            },
+            ");\n</script>\n\n<template>\n  <FSBaseRoleOrganisationTypesList\n    v-model:modelValue=\"modelValue\"",
+            {
+              "kind": "attr",
+              "arg": "tableCode",
+              "text": "\n    tableCode=\"roleOrganisationTypes1\"",
+              "space": "\n    "
+            },
+            "\n  />\n</template>"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

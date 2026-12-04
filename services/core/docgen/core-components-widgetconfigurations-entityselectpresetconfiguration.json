@@ -1,0 +1,1003 @@
+{
+  "components": {
+    "core-components-widgetconfigurations-entityselectpresetconfiguration": {
+      "id": "core-components-widgetconfigurations-entityselectpresetconfiguration",
+      "name": "FSEntitySelectPresetConfiguration",
+      "path": "./src/stories/core/widgetConfigurations/EntitySelectPresetConfiguration.stories.ts",
+      "jsDocTags": {},
+      "vueComponentMeta": {
+        "exportName": "default",
+        "displayName": "FSEntitySelectPresetConfiguration",
+        "name": "FSEntitySelectPresetConfiguration",
+        "type": 1,
+        "props": [
+          {
+            "name": "entityType",
+            "global": false,
+            "default": "EntityType.None",
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "EntityType | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "EntityType | undefined",
+              "schema": [
+                "undefined",
+                {
+                  "kind": "literal",
+                  "type": "EntityType.None",
+                  "value": "0"
+                },
+                {
+                  "kind": "literal",
+                  "type": "EntityType.Model",
+                  "value": "1"
+                },
+                {
+                  "kind": "literal",
+                  "type": "EntityType.Group",
+                  "value": "2"
+                },
+                {
+                  "kind": "literal",
+                  "type": "EntityType.Location",
+                  "value": "3"
+                },
+                {
+                  "kind": "literal",
+                  "type": "EntityType.Device",
+                  "value": "5"
+                },
+                {
+                  "kind": "literal",
+                  "type": "EntityType.Alert",
+                  "value": "6"
+                },
+                {
+                  "kind": "literal",
+                  "type": "EntityType.Scenario",
+                  "value": "7"
+                },
+                {
+                  "kind": "literal",
+                  "type": "EntityType.User",
+                  "value": "8"
+                },
+                {
+                  "kind": "literal",
+                  "type": "EntityType.DataCategory",
+                  "value": "9"
+                },
+                {
+                  "kind": "literal",
+                  "type": "EntityType.DataDefinition",
+                  "value": "10"
+                },
+                {
+                  "kind": "literal",
+                  "type": "EntityType.ServiceAccount",
+                  "value": "11"
+                },
+                {
+                  "kind": "literal",
+                  "type": "EntityType.Role",
+                  "value": "12"
+                },
+                {
+                  "kind": "literal",
+                  "type": "EntityType.Dashboard",
+                  "value": "13"
+                },
+                {
+                  "kind": "literal",
+                  "type": "EntityType.Organisation",
+                  "value": "14"
+                },
+                {
+                  "kind": "literal",
+                  "type": "EntityType.OrganisationType",
+                  "value": "15"
+                },
+                {
+                  "kind": "literal",
+                  "type": "EntityType.Language",
+                  "value": "16"
+                },
+                {
+                  "kind": "literal",
+                  "type": "EntityType.AuthToken",
+                  "value": "19"
+                },
+                {
+                  "kind": "literal",
+                  "type": "EntityType.Article",
+                  "value": "20"
+                },
+                {
+                  "kind": "literal",
+                  "type": "EntityType.Manufacturer",
+                  "value": "21"
+                },
+                {
+                  "kind": "literal",
+                  "type": "EntityType.Family",
+                  "value": "22"
+                },
+                {
+                  "kind": "literal",
+                  "type": "EntityType.Folder",
+                  "value": "23"
+                },
+                {
+                  "kind": "literal",
+                  "type": "EntityType.Chart",
+                  "value": "24"
+                },
+                {
+                  "kind": "literal",
+                  "type": "EntityType.ChartCategory",
+                  "value": "25"
+                },
+                {
+                  "kind": "literal",
+                  "type": "EntityType.ConnectivityAlert",
+                  "value": "26"
+                },
+                {
+                  "kind": "literal",
+                  "type": "EntityType.ConnectivityScenario",
+                  "value": "27"
+                },
+                {
+                  "kind": "literal",
+                  "type": "EntityType.ScenarioDevice",
+                  "value": "28"
+                },
+                {
+                  "kind": "literal",
+                  "type": "EntityType.AlertState",
+                  "value": "29"
+                },
+                {
+                  "kind": "literal",
+                  "type": "EntityType.ChartAxis",
+                  "value": "30"
+                },
+                {
+                  "kind": "literal",
+                  "type": "EntityType.ChartFilter",
+                  "value": "31"
+                },
+                {
+                  "kind": "literal",
+                  "type": "EntityType.ChartModifier",
+                  "value": "32"
+                },
+                {
+                  "kind": "literal",
+                  "type": "EntityType.ChartSerie",
+                  "value": "33"
+                },
+                {
+                  "kind": "literal",
+                  "type": "EntityType.TimeStep",
+                  "value": "34"
+                },
+                {
+                  "kind": "literal",
+                  "type": "EntityType.ChartValueRange",
+                  "value": "35"
+                },
+                {
+                  "kind": "literal",
+                  "type": "EntityType.ValueRange",
+                  "value": "36"
+                },
+                {
+                  "kind": "literal",
+                  "type": "EntityType.ChartVariable",
+                  "value": "37"
+                },
+                {
+                  "kind": "literal",
+                  "type": "EntityType.DashboardDatePreset",
+                  "value": "38"
+                },
+                {
+                  "kind": "literal",
+                  "type": "EntityType.CustomProperty",
+                  "value": "39"
+                },
+                {
+                  "kind": "literal",
+                  "type": "EntityType.DashboardVariable",
+                  "value": "40"
+                },
+                {
+                  "kind": "literal",
+                  "type": "EntityType.ScenarioParameter",
+                  "value": "41"
+                },
+                {
+                  "kind": "literal",
+                  "type": "EntityType.Widget",
+                  "value": "42"
+                },
+                {
+                  "kind": "literal",
+                  "type": "EntityType.DeviceExplorerElement",
+                  "value": "43"
+                },
+                {
+                  "kind": "literal",
+                  "type": "EntityType.Grouping",
+                  "value": "44"
+                },
+                {
+                  "kind": "literal",
+                  "type": "EntityType.Subgrouping",
+                  "value": "45"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "allowedEntityTypes",
+            "global": false,
+            "default": "[EntityType.Model, EntityType.Group, EntityType.Location, EntityType.Device, EntityType.Grouping, EntityType.Subgrouping]",
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "EntityType[] | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "EntityType[] | undefined",
+              "schema": [
+                "undefined",
+                {
+                  "kind": "array",
+                  "type": "EntityType[]"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "singleEntity",
+            "global": false,
+            "default": "false",
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "boolean | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "boolean | undefined",
+              "schema": [
+                "undefined",
+                "false",
+                "true"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "entitiesIds",
+            "global": false,
+            "default": "[]",
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "string[] | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "string[] | undefined",
+              "schema": [
+                "undefined",
+                {
+                  "kind": "array",
+                  "type": "string[]"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "entityPresetCode",
+            "global": false,
+            "default": "\"\"",
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "string | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "string | undefined",
+              "schema": [
+                "undefined",
+                "string"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "style",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "unknown",
+            "schema": "unknown",
+            "declarations": []
+          },
+          {
+            "name": "class",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "unknown",
+            "schema": "unknown",
+            "declarations": []
+          },
+          {
+            "name": "key",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "PropertyKey | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "PropertyKey | undefined",
+              "schema": [
+                "undefined",
+                "string",
+                "number",
+                "symbol"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "ref",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "VNodeRef | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "VNodeRef | undefined",
+              "schema": [
+                "undefined",
+                "string",
+                "Ref<any, any>",
+                {
+                  "kind": "event",
+                  "type": "(ref: Element | ComponentPublicInstance<{}, {}, {}, {}, {}, {}, {}, {}, false, ComponentOptionsBase<any, any, any, any, any, any, any, any, any, {}, {}, string, {}, {}, {}, string, ComponentProvideOptions>, ... 4 more ..., any> | null, refs: Record<...>): void"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "ref_for",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "boolean | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "boolean | undefined",
+              "schema": [
+                "undefined",
+                "false",
+                "true"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "ref_key",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "string | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "string | undefined",
+              "schema": [
+                "undefined",
+                "string"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "onVue:beforeMount",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "VNodeMountHook | VNodeMountHook[] | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "VNodeMountHook | VNodeMountHook[] | undefined",
+              "schema": [
+                "undefined",
+                {
+                  "kind": "event",
+                  "type": "(vnode: VNode<RendererNode, RendererElement, { [key: string]: any; }>): void"
+                },
+                {
+                  "kind": "array",
+                  "type": "VNodeMountHook[]"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "onVue:mounted",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "VNodeMountHook | VNodeMountHook[] | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "VNodeMountHook | VNodeMountHook[] | undefined",
+              "schema": [
+                "undefined",
+                {
+                  "kind": "event",
+                  "type": "(vnode: VNode<RendererNode, RendererElement, { [key: string]: any; }>): void"
+                },
+                {
+                  "kind": "array",
+                  "type": "VNodeMountHook[]"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "onVue:beforeUpdate",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "VNodeUpdateHook | VNodeUpdateHook[] | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "VNodeUpdateHook | VNodeUpdateHook[] | undefined",
+              "schema": [
+                "undefined",
+                {
+                  "kind": "event",
+                  "type": "(vnode: VNode<RendererNode, RendererElement, { [key: string]: any; }>, oldVNode: VNode<RendererNode, RendererElement, { ...; }>): void"
+                },
+                {
+                  "kind": "array",
+                  "type": "VNodeUpdateHook[]"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "onVue:updated",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "VNodeUpdateHook | VNodeUpdateHook[] | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "VNodeUpdateHook | VNodeUpdateHook[] | undefined",
+              "schema": [
+                "undefined",
+                {
+                  "kind": "event",
+                  "type": "(vnode: VNode<RendererNode, RendererElement, { [key: string]: any; }>, oldVNode: VNode<RendererNode, RendererElement, { ...; }>): void"
+                },
+                {
+                  "kind": "array",
+                  "type": "VNodeUpdateHook[]"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "onVue:beforeUnmount",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "VNodeMountHook | VNodeMountHook[] | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "VNodeMountHook | VNodeMountHook[] | undefined",
+              "schema": [
+                "undefined",
+                {
+                  "kind": "event",
+                  "type": "(vnode: VNode<RendererNode, RendererElement, { [key: string]: any; }>): void"
+                },
+                {
+                  "kind": "array",
+                  "type": "VNodeMountHook[]"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "onVue:unmounted",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "VNodeMountHook | VNodeMountHook[] | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "VNodeMountHook | VNodeMountHook[] | undefined",
+              "schema": [
+                "undefined",
+                {
+                  "kind": "event",
+                  "type": "(vnode: VNode<RendererNode, RendererElement, { [key: string]: any; }>): void"
+                },
+                {
+                  "kind": "array",
+                  "type": "VNodeMountHook[]"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "settings",
+            "global": false,
+            "description": "",
+            "tags": [],
+            "required": true,
+            "type": "DashboardSettings",
+            "schema": {
+              "kind": "object",
+              "type": "DashboardSettings"
+            },
+            "declarations": []
+          },
+          {
+            "name": "useEntityPreset",
+            "global": false,
+            "description": "",
+            "tags": [],
+            "required": true,
+            "type": "boolean",
+            "schema": {
+              "kind": "enum",
+              "type": "boolean",
+              "schema": [
+                "false",
+                "true"
+              ]
+            },
+            "declarations": []
+          }
+        ],
+        "events": [
+          {
+            "name": "update:useEntityPreset",
+            "description": "",
+            "tags": [],
+            "type": "any[]",
+            "signature": "(event: \"update:useEntityPreset\", ...args: any[]): void",
+            "schema": [
+              "any"
+            ],
+            "declarations": []
+          },
+          {
+            "name": "update",
+            "description": "",
+            "tags": [],
+            "type": "any[]",
+            "signature": "(event: \"update\", ...args: any[]): void",
+            "schema": [
+              "any"
+            ],
+            "declarations": []
+          },
+          {
+            "name": "update:entityPresetCode",
+            "description": "",
+            "tags": [],
+            "type": "any[]",
+            "signature": "(event: \"update:entityPresetCode\", ...args: any[]): void",
+            "schema": [
+              "any"
+            ],
+            "declarations": []
+          },
+          {
+            "name": "update:entityType",
+            "description": "",
+            "tags": [],
+            "type": "any[]",
+            "signature": "(event: \"update:entityType\", ...args: any[]): void",
+            "schema": [
+              "any"
+            ],
+            "declarations": []
+          },
+          {
+            "name": "update:entitiesIds",
+            "description": "",
+            "tags": [],
+            "type": "any[]",
+            "signature": "(event: \"update:entitiesIds\", ...args: any[]): void",
+            "schema": [
+              "any"
+            ],
+            "declarations": []
+          }
+        ],
+        "slots": [],
+        "exposed": [],
+        "sourceFiles": "../../src/core/foundation-core-components/components/widgetConfigurations/FSEntitySelectPresetConfiguration.vue"
+      },
+      "argTypes": {
+        "entityType": {
+          "name": "entityType",
+          "description": "",
+          "type": {
+            "name": "enum",
+            "value": [
+              0,
+              1,
+              2,
+              3,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              31,
+              32,
+              33,
+              34,
+              35,
+              36,
+              37,
+              38,
+              39,
+              40,
+              41,
+              42,
+              43,
+              44,
+              45
+            ],
+            "required": false
+          },
+          "options": [
+            0,
+            1,
+            2,
+            3,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45
+          ],
+          "control": {
+            "labels": {
+              "0": "EntityType.None",
+              "1": "EntityType.Model",
+              "2": "EntityType.Group",
+              "3": "EntityType.Location",
+              "5": "EntityType.Device",
+              "6": "EntityType.Alert",
+              "7": "EntityType.Scenario",
+              "8": "EntityType.User",
+              "9": "EntityType.DataCategory",
+              "10": "EntityType.DataDefinition",
+              "11": "EntityType.ServiceAccount",
+              "12": "EntityType.Role",
+              "13": "EntityType.Dashboard",
+              "14": "EntityType.Organisation",
+              "15": "EntityType.OrganisationType",
+              "16": "EntityType.Language",
+              "19": "EntityType.AuthToken",
+              "20": "EntityType.Article",
+              "21": "EntityType.Manufacturer",
+              "22": "EntityType.Family",
+              "23": "EntityType.Folder",
+              "24": "EntityType.Chart",
+              "25": "EntityType.ChartCategory",
+              "26": "EntityType.ConnectivityAlert",
+              "27": "EntityType.ConnectivityScenario",
+              "28": "EntityType.ScenarioDevice",
+              "29": "EntityType.AlertState",
+              "30": "EntityType.ChartAxis",
+              "31": "EntityType.ChartFilter",
+              "32": "EntityType.ChartModifier",
+              "33": "EntityType.ChartSerie",
+              "34": "EntityType.TimeStep",
+              "35": "EntityType.ChartValueRange",
+              "36": "EntityType.ValueRange",
+              "37": "EntityType.ChartVariable",
+              "38": "EntityType.DashboardDatePreset",
+              "39": "EntityType.CustomProperty",
+              "40": "EntityType.DashboardVariable",
+              "41": "EntityType.ScenarioParameter",
+              "42": "EntityType.Widget",
+              "43": "EntityType.DeviceExplorerElement",
+              "44": "EntityType.Grouping",
+              "45": "EntityType.Subgrouping"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "EntityType",
+              "detail": "EntityType {\n  None = 0\n  Model = 1\n  Group = 2\n  Location = 3\n  Device = 5\n  Alert = 6\n  Scenario = 7\n  User = 8\n  DataCategory = 9\n  DataDefinition = 10\n  ServiceAccount = 11\n  Role = 12\n  Dashboard = 13\n  Organisation = 14\n  OrganisationType = 15\n  Language = 16\n  AuthToken = 19\n  Article = 20\n  Manufacturer = 21\n  Family = 22\n… 23 more\n}"
+            },
+            "defaultValue": {
+              "summary": "EntityType.None"
+            },
+            "category": "props"
+          }
+        },
+        "allowedEntityTypes": {
+          "name": "allowedEntityTypes",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "EntityType[] | undefined",
+            "required": false
+          },
+          "table": {
+            "type": {
+              "summary": "EntityType[]"
+            },
+            "defaultValue": {
+              "summary": "[EntityType.Model, EntityType.Group, EntityType.Location, EntityType.Device, EntityType.Grouping, EntityType.Subgrouping]"
+            },
+            "category": "props"
+          }
+        },
+        "singleEntity": {
+          "name": "singleEntity",
+          "description": "",
+          "type": {
+            "name": "boolean",
+            "required": false
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "props"
+          }
+        },
+        "entitiesIds": {
+          "name": "entitiesIds",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "string[] | undefined",
+            "required": false
+          },
+          "table": {
+            "type": {
+              "summary": "string[]"
+            },
+            "defaultValue": {
+              "summary": "[]"
+            },
+            "category": "props"
+          }
+        },
+        "entityPresetCode": {
+          "name": "entityPresetCode",
+          "description": "",
+          "type": {
+            "name": "string",
+            "required": false
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"\""
+            },
+            "category": "props"
+          }
+        },
+        "settings": {
+          "name": "settings",
+          "description": "",
+          "type": {
+            "name": "object",
+            "value": {},
+            "required": true
+          },
+          "table": {
+            "type": {
+              "summary": "DashboardSettings",
+              "detail": "DashboardSettings {\n  folderId: string | null\n  imageId: string | null\n  image: string | null\n  labelDefault: string\n  locked: boolean\n  code: string\n  colors: string[]\n  icon: string\n  tags: string[]\n  translations: DashboardTranslationDTO[]\n  entityPresetCode: string | null\n  datePresetCode: string | null\n  variableCode: string | null\n  datePresets: CreateDashboardDatePresetDTO[]\n  entityPresets: CreateDashboardEntityPresetDTO[]\n  variables: CreateDashboardVariableDTO[]\n  scope: ApplicationScope\n}"
+            },
+            "category": "props"
+          }
+        },
+        "useEntityPreset": {
+          "name": "useEntityPreset",
+          "description": "",
+          "type": {
+            "name": "boolean",
+            "required": true
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "category": "props"
+          }
+        },
+        "update:useEntityPreset": {
+          "name": "update:useEntityPreset",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "any[]"
+          },
+          "table": {
+            "type": {
+              "summary": "any[]"
+            },
+            "category": "events"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "update": {
+          "name": "update",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "any[]"
+          },
+          "table": {
+            "type": {
+              "summary": "any[]"
+            },
+            "category": "events"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "update:entityPresetCode": {
+          "name": "update:entityPresetCode",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "any[]"
+          },
+          "table": {
+            "type": {
+              "summary": "any[]"
+            },
+            "category": "events"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "update:entityType": {
+          "name": "update:entityType",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "any[]"
+          },
+          "table": {
+            "type": {
+              "summary": "any[]"
+            },
+            "category": "events"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "update:entitiesIds": {
+          "name": "update:entitiesIds",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "any[]"
+          },
+          "table": {
+            "type": {
+              "summary": "any[]"
+            },
+            "category": "events"
+          },
+          "control": {
+            "disable": true
+          }
+        }
+      },
+      "apiDescription": "## Models\n\nTwo-way bindings. Bind each one with the `v-model` syntax shown next to it — do not pass the prop and listen to its `update:` event separately.\n\n```\nexport type FSEntitySelectPresetConfigurationModels = {\n  /** @default EntityType.None */\n  entityType?: EntityType; // v-model:entityType=\"...\"\n  /** @default [] */\n  entitiesIds?: string[]; // v-model:entitiesIds=\"...\"\n  /** @default \"\" */\n  entityPresetCode?: string; // v-model:entityPresetCode=\"...\"\n  useEntityPreset: boolean; // v-model:useEntityPreset=\"...\"\n}\n```\n\n## Props\n\n```\nexport type FSEntitySelectPresetConfigurationProps = {\n  /** @default [EntityType.Model, EntityType.Group, EntityType.Location, EntityType.Device, EntityType.Grouping, EntityType.Subgrouping] */\n  allowedEntityTypes?: EntityType[];\n  /** @default false */\n  singleEntity?: boolean;\n  settings: DashboardSettings;\n}\n```\n\n## Events\n\n```\nexport type FSEntitySelectPresetConfigurationEvents = {\n  \"update:useEntityPreset\": any[];\n  update: any[];\n  \"update:entityPresetCode\": any[];\n  \"update:entityType\": any[];\n  \"update:entitiesIds\": any[];\n}\n```",
+      "renderer": "vue3"
+    }
+  }
+}

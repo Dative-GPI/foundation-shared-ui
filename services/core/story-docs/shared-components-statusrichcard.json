@@ -1,0 +1,37 @@
+{
+  "components": {
+    "shared-components-statusrichcard": {
+      "id": "shared-components-statusrichcard",
+      "name": "FSStatusRichCard",
+      "path": "./src/stories/shared/StatusRichCard.stories.ts",
+      "stories": {
+        "shared-components-statusrichcard--default": {
+          "id": "shared-components-statusrichcard--default",
+          "name": "Default",
+          "warning": "No static snippet: the `render` function could not be resolved statically."
+        },
+        "shared-components-statusrichcard--footer": {
+          "id": "shared-components-statusrichcard--footer",
+          "name": "Footer",
+          "warning": "No static snippet: the `render` function could not be resolved statically."
+        },
+        "shared-components-statusrichcard--corner": {
+          "id": "shared-components-statusrichcard--corner",
+          "name": "Corner",
+          "warning": "No static snippet: the `render` function could not be resolved statically."
+        },
+        "shared-components-statusrichcard--clickable": {
+          "id": "shared-components-statusrichcard--clickable",
+          "name": "Clickable",
+          "warning": "No static snippet: the `render` function could not be resolved statically."
+        },
+        "shared-components-statusrichcard--other-clickable": {
+          "id": "shared-components-statusrichcard--other-clickable",
+          "name": "Other Clickable",
+          "warning": "No static snippet: the `render` function could not be resolved statically."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

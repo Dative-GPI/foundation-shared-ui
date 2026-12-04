@@ -1,0 +1,28 @@
+{
+  "components": {
+    "shared-components-global-texts": {
+      "id": "shared-components-global-texts",
+      "name": "FSSpan",
+      "path": "./src/stories/shared/global/Texts.stories.ts",
+      "stories": {
+        "shared-components-global-texts--all-fonts": {
+          "id": "shared-components-global-texts--all-fonts",
+          "name": "All Fonts",
+          "snippet": "<script lang=\"ts\" setup>\nimport FSCol from '@dative-gpi/foundation-shared-components/components/FSCol.vue';\nimport FSSpan from '@dative-gpi/foundation-shared-components/components/FSSpan.vue';\nimport FSText from '@dative-gpi/foundation-shared-components/components/FSText.vue';\n</script>\n\n<template>\n  <FSCol>\n    <FSSpan font=\"text-h1\"> text-h1</FSSpan>\n    <FSSpan font=\"text-h2\"> text-h2 </FSSpan>\n    <FSSpan font=\"text-h3\"> text-h3 </FSSpan>\n    <FSSpan font=\"text-body\"> text-body </FSSpan>\n    <FSSpan font=\"text-button\"> text-button </FSSpan>\n    <FSSpan font=\"text-overline\"> text-overline </FSSpan>\n    <FSSpan font=\"text-formula\"> text-formula </FSSpan>\n    <FSText font=\"text-formula\"> f(x) = a * x + b </FSText>\n    <FSCol width=\"50px\">\n      <FSSpan font=\"text-h3\" \n      wordBreak=\"break-word\"\n      :ellipsis=\"false\"\n      > \n        longgg text Span\n      </FSSpan>\n    </FSCol>\n    <FSCol width=\"50px\">\n      <FSText font=\"text-body\"\n      wordBreak=\"break-word\"\n      :ellipsis=\"false\"\n      >\n        long textttttt Text\n      </FSText>\n    </FSCol>\n  </FSCol>\n</template>",
+          "template": [
+            "<script lang=\"ts\" setup>\nimport FSCol from '@dative-gpi/foundation-shared-components/components/FSCol.vue';\nimport FSSpan from '@dative-gpi/foundation-shared-components/components/FSSpan.vue';\nimport FSText from '@dative-gpi/foundation-shared-components/components/FSText.vue';\n</script>\n\n<template>\n  <FSCol>\n    <FSSpan font=\"text-h1\"> text-h1</FSSpan>\n    <FSSpan font=\"text-h2\"> text-h2 </FSSpan>\n    <FSSpan font=\"text-h3\"> text-h3 </FSSpan>\n    <FSSpan font=\"text-body\"> text-body </FSSpan>\n    <FSSpan font=\"text-button\"> text-button </FSSpan>\n    <FSSpan font=\"text-overline\"> text-overline </FSSpan>\n    <FSSpan font=\"text-formula\"> text-formula </FSSpan>\n    <FSText font=\"text-formula\"> f(x) = a * x + b </FSText>\n    <FSCol width=\"50px\">\n      <FSSpan font=\"text-h3\" \n      wordBreak=\"break-word\"\n      :ellipsis=\"false\"\n      > \n        longgg text Span\n      </FSSpan>\n    </FSCol>\n    <FSCol width=\"50px\">\n      <FSText font=\"text-body\"\n      wordBreak=\"break-word\"\n      :ellipsis=\"false\"\n      >\n        long textttttt Text\n      </FSText>\n    </FSCol>\n  </FSCol>\n</template>"
+          ]
+        },
+        "shared-components-global-texts--v-text-directive": {
+          "id": "shared-components-global-texts--v-text-directive",
+          "name": "V Text Directive",
+          "snippet": "<script lang=\"ts\" setup>\nimport FSCol from '@dative-gpi/foundation-shared-components/components/FSCol.vue';\nimport FSSpan from '@dative-gpi/foundation-shared-components/components/FSSpan.vue';\n</script>\n\n<template>\n        <FSCol>\n          <pre>&lt;FSSpan font=\"text-body\"&gt;\n    Jumped a line\n    Again Tabulated   3 Spaces\n  &lt;/FSSpan&gt;</pre>\n          <FSSpan style=\"border: 2px dotted black\" font=\"text-body\">\n            Jumped a line\n            Again Tabulated   3 Spaces\n          </FSSpan>\n          <div style=\"width: 100%; border-bottom: 2px dotted lightgrey\" />\n          <pre>&lt;FSSpan font=\"text-body\" v-text=\"'\\r\\nJumped a line\\r\\nAgain\\tTabulated   3 Spaces'\" /&gt;</pre>\n          <FSSpan style=\"border: 2px dotted black\" font=\"text-body\" v-text=\"'\\r\\nJumped a line\\r\\nAgain\\tTabulated   3 Spaces'\" />\n        </FSCol>\n</template>",
+          "template": [
+            "<script lang=\"ts\" setup>\nimport FSCol from '@dative-gpi/foundation-shared-components/components/FSCol.vue';\nimport FSSpan from '@dative-gpi/foundation-shared-components/components/FSSpan.vue';\n</script>\n\n<template>\n        <FSCol>\n          <pre>&lt;FSSpan font=\"text-body\"&gt;\n    Jumped a line\n    Again Tabulated   3 Spaces\n  &lt;/FSSpan&gt;</pre>\n          <FSSpan style=\"border: 2px dotted black\" font=\"text-body\">\n            Jumped a line\n            Again Tabulated   3 Spaces\n          </FSSpan>\n          <div style=\"width: 100%; border-bottom: 2px dotted lightgrey\" />\n          <pre>&lt;FSSpan font=\"text-body\" v-text=\"'\\r\\nJumped a line\\r\\nAgain\\tTabulated   3 Spaces'\" /&gt;</pre>\n          <FSSpan style=\"border: 2px dotted black\" font=\"text-body\" v-text=\"'\\r\\nJumped a line\\r\\nAgain\\tTabulated   3 Spaces'\" />\n        </FSCol>\n</template>"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

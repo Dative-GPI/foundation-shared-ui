@@ -1,0 +1,22 @@
+{
+  "components": {
+    "shared-components-input-fields-iconfield": {
+      "id": "shared-components-input-fields-iconfield",
+      "name": "FSIconField",
+      "path": "./src/stories/shared/inputFields/IconField.stories.ts",
+      "stories": {
+        "shared-components-input-fields-iconfield--variations": {
+          "id": "shared-components-input-fields-iconfield--variations",
+          "name": "Variations",
+          "warning": "No static snippet: the `render` function could not be resolved statically."
+        },
+        "shared-components-input-fields-iconfield--rules": {
+          "id": "shared-components-input-fields-iconfield--rules",
+          "name": "Rules",
+          "warning": "No static snippet: `args: {\n  valid: false,\n  value1: null,\n  rules: IconRules\n}` could not be resolved statically."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

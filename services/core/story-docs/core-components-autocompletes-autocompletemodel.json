@@ -1,0 +1,17 @@
+{
+  "components": {
+    "core-components-autocompletes-autocompletemodel": {
+      "id": "core-components-autocompletes-autocompletemodel",
+      "name": "FSAutocompleteModel",
+      "path": "./src/stories/core/autocompletes/AutocompleteModel.stories.ts",
+      "stories": {
+        "core-components-autocompletes-autocompletemodel--default": {
+          "id": "core-components-autocompletes-autocompletemodel--default",
+          "name": "Default",
+          "warning": "No static snippet: the story template could not be resolved statically."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

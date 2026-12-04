@@ -1,0 +1,1001 @@
+{
+  "components": {
+    "shared-components-chip": {
+      "id": "shared-components-chip",
+      "name": "FSChip",
+      "path": "./src/stories/shared/Chip.stories.ts",
+      "stories": {
+        "shared-components-chip--default": {
+          "id": "shared-components-chip--default",
+          "name": "Default",
+          "snippet": "<script lang=\"ts\" setup>\nimport FSChip from '@dative-gpi/foundation-shared-components/components/FSChip.vue';\n</script>\n\n<template>\n  <FSChip \n    :clickable=\"false\" color=\"primary\" label=\"I am a chip to dative-gpi\" variant=\"standard\"\n  />\n</template>",
+          "template": [
+            "<script lang=\"ts\" setup>\nimport FSChip from '@dative-gpi/foundation-shared-components/components/FSChip.vue';\n</script>\n\n<template>\n  <FSChip",
+            {
+              "kind": "attr",
+              "arg": "clickable",
+              "text": " \n    :clickable=\"false\"",
+              "space": " \n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "color",
+              "text": " color=\"primary\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": " label=\"I am a chip to dative-gpi\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": " variant=\"standard\"",
+              "space": " "
+            },
+            {
+              "kind": "props",
+              "except": [
+                "color",
+                "variant",
+                "label",
+                "clickable",
+                "prepend",
+                "default",
+                "append"
+              ],
+              "separator": " ",
+              "spread": true,
+              "text": "",
+              "space": " "
+            },
+            "\n  />\n</template>"
+          ]
+        },
+        "shared-components-chip--variations": {
+          "id": "shared-components-chip--variations",
+          "name": "Variations",
+          "snippet": "<script lang=\"ts\" setup>\nimport FSChip from '@dative-gpi/foundation-shared-components/components/FSChip.vue';\nimport FSIcon from '@dative-gpi/foundation-shared-components/components/FSIcon.vue';\nimport FSSpan from '@dative-gpi/foundation-shared-components/components/FSSpan.vue';\nimport FSText from '@dative-gpi/foundation-shared-components/components/FSText.vue';\n</script>\n\n<template>\n  <div style=\"display: flex; flex-direction: column; gap: 10px;\">\n    <FSText> With slots (default & button) </FSText>\n    <div style=\"display: flex; gap: 10px; flex-wrap: wrap;\">\n      <FSChip color=\"primary\" clickable>\n        <FSIcon size=\"s\"> mdi-emoticon-cool-outline </FSIcon>\n        <FSSpan font=\"text-overline\"> Primary, full</FSSpan>\n      </FSChip>\n      <FSChip color=\"success\" variant=\"standard\" clickable>\n        <FSSpan font=\"text-overline\"> Success, standard</FSSpan>\n      </FSChip>\n      <FSChip color=\"warning\" clickable>\n        <FSSpan font=\"text-overline\"> Warning, full</FSSpan>\n      </FSChip>\n      <FSChip color=\"error\" variant=\"standard\" clickable>\n        <FSIcon size=\"s\"> mdi-thermometer </FSIcon>\n        <FSSpan font=\"text-overline\"> Error, standard </FSSpan>\n      </FSChip>\n      <FSChip color=\"light\" clickable>\n        <FSSpan font=\"text-overline\"> Light, full </FSSpan>\n      </FSChip>\n      <FSChip color=\"dark\" variant=\"standard\" clickable>\n        <template #default=\"{ contentVariant }\">\n          <FSIcon\n            icon=\"mdi-check\"\n            :variant=\"contentVariant\"\n            color=\"error\"\n            size=\"16\"\n          />\n          <FSSpan font=\"text-button\">contentVariant slot passage</FSSpan>\n        </template>\n      </FSChip>\n    </div>\n    <div style=\"width: 100%; border-bottom: 2px dotted lightgrey\" />\n    <FSText> With props </FSText>\n    <div style=\"display: flex; gap: 10px;\">\n      <FSChip\n        color=\"primary\"\n        variant=\"standard\"\n        label=\"Primary, standard\"\n        clickable\n      />\n      <FSChip\n        color=\"success\"\n        prependIcon=\"mdi-check\"\n        label=\"Success, full\"\n        clickable\n      />\n      <FSChip\n        color=\"warning\"\n        variant=\"standard\"\n        label=\"Warning, standard\"\n        clickable\n      />\n      <FSChip\n        color=\"error\"\n        label=\"Error, full\"\n        appendIcon=\"mdi-close\"\n        clickable\n      />\n      <FSChip\n        color=\"light\"\n        variant=\"standard\"\n        label=\"Light, standard\"\n        clickable\n      />\n      <FSChip color=\"dark\" label=\"Dark, full\" clickable />\n    </div>\n    <div style=\"width: 100%; border-bottom: 2px dotted lightgrey\" />\n    <FSText>Variants</FSText>\n    <div style=\"display: flex; gap: 10px;\">\n      <FSChip\n        width=\"200px\"\n        color=\"primary\"\n        variant=\"standard\"\n        label=\"standard\"\n        clickable\n      />\n      <FSChip\n        width=\"200px\"\n        color=\"primary\"\n        variant=\"standard\"\n        :border=\"false\"\n        label=\"standard no border\"\n        clickable\n      />\n      <FSChip\n        width=\"200px\"\n        color=\"primary\"\n        variant=\"full\"\n        label=\"full (default)\"\n        clickable\n      />\n      <FSChip\n        width=\"200px\"\n        color=\"primary\"\n        variant=\"background\"\n        label=\"background\"\n        clickable\n      />\n      <FSChip\n        width=\"200px\"\n        :color=\"['primary', 'aqua']\"\n        variant=\"gradient\"\n        label=\"gradient\"\n        clickable\n      />\n      <FSChip\n        width=\"200px\"\n        :color=\"['primary', 'aqua']\"\n        variant=\"gradient\"\n        label=\"gradient no border\"\n        :border=\"false\"\n        clickable\n      />\n    </div>\n    <div style=\"width: 100%; border-bottom: 2px dotted lightgrey\" />\n    <FSText> Text align </FSText>\n    <div style=\"display: flex; gap: 10px;\">\n      <FSChip\n        width=\"200px\"\n        color=\"primary\"\n        variant=\"standard\"\n        label=\"200px with long labelllllllllllllllllllllllll\"\n        clickable\n      />\n      <FSChip\n        width=\"500px\"\n        align=\"center-center\"\n        color=\"primary\"\n        variant=\"standard\"\n        label=\"500px with align center-center\"\n        clickable\n      />\n    </div>\n    <div style=\"display: flex; gap: 10px;\">\n      <FSChip\n        width=\"100%\"\n        align=\"center-left\"\n        color=\"primary\"\n        variant=\"standard\"\n        label=\"100% with align center-left\"\n        clickable\n      />\n      <FSChip\n        width=\"100%\"\n        color=\"primary\"\n        variant=\"standard\"\n        label=\"100% without align center-left\"\n        clickable\n      />\n    </div>\n  </div>\n</template>",
+          "template": [
+            "<script lang=\"ts\" setup>\nimport FSChip from '@dative-gpi/foundation-shared-components/components/FSChip.vue';\nimport FSIcon from '@dative-gpi/foundation-shared-components/components/FSIcon.vue';\nimport FSSpan from '@dative-gpi/foundation-shared-components/components/FSSpan.vue';\nimport FSText from '@dative-gpi/foundation-shared-components/components/FSText.vue';\n</script>\n\n<template>\n  <div style=\"display: flex; flex-direction: column; gap: 10px;\">\n    <FSText> With slots (default & button) </FSText>\n    <div style=\"display: flex; gap: 10px; flex-wrap: wrap;\">\n      <FSChip",
+            {
+              "kind": "attr",
+              "arg": "color",
+              "text": " color=\"primary\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "clickable",
+              "text": " clickable",
+              "space": " "
+            },
+            {
+              "kind": "props",
+              "except": [
+                "color",
+                "clickable",
+                "prepend",
+                "default",
+                "append"
+              ],
+              "separator": " ",
+              "spread": true,
+              "text": "",
+              "space": " "
+            },
+            ">\n        <FSIcon size=\"s\"> mdi-emoticon-cool-outline </FSIcon>\n        <FSSpan font=\"text-overline\"> Primary, full</FSSpan>\n      </FSChip>\n      <FSChip",
+            {
+              "kind": "attr",
+              "arg": "color",
+              "text": " color=\"success\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": " variant=\"standard\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "clickable",
+              "text": " clickable",
+              "space": " "
+            },
+            {
+              "kind": "props",
+              "except": [
+                "color",
+                "variant",
+                "clickable",
+                "prepend",
+                "default",
+                "append"
+              ],
+              "separator": " ",
+              "spread": true,
+              "text": "",
+              "space": " "
+            },
+            ">\n        <FSSpan font=\"text-overline\"> Success, standard</FSSpan>\n      </FSChip>\n      <FSChip",
+            {
+              "kind": "attr",
+              "arg": "color",
+              "text": " color=\"warning\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "clickable",
+              "text": " clickable",
+              "space": " "
+            },
+            {
+              "kind": "props",
+              "except": [
+                "color",
+                "clickable",
+                "prepend",
+                "default",
+                "append"
+              ],
+              "separator": " ",
+              "spread": true,
+              "text": "",
+              "space": " "
+            },
+            ">\n        <FSSpan font=\"text-overline\"> Warning, full</FSSpan>\n      </FSChip>\n      <FSChip",
+            {
+              "kind": "attr",
+              "arg": "color",
+              "text": " color=\"error\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": " variant=\"standard\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "clickable",
+              "text": " clickable",
+              "space": " "
+            },
+            {
+              "kind": "props",
+              "except": [
+                "color",
+                "variant",
+                "clickable",
+                "prepend",
+                "default",
+                "append"
+              ],
+              "separator": " ",
+              "spread": true,
+              "text": "",
+              "space": " "
+            },
+            ">\n        <FSIcon size=\"s\"> mdi-thermometer </FSIcon>\n        <FSSpan font=\"text-overline\"> Error, standard </FSSpan>\n      </FSChip>\n      <FSChip",
+            {
+              "kind": "attr",
+              "arg": "color",
+              "text": " color=\"light\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "clickable",
+              "text": " clickable",
+              "space": " "
+            },
+            {
+              "kind": "props",
+              "except": [
+                "color",
+                "clickable",
+                "prepend",
+                "default",
+                "append"
+              ],
+              "separator": " ",
+              "spread": true,
+              "text": "",
+              "space": " "
+            },
+            ">\n        <FSSpan font=\"text-overline\"> Light, full </FSSpan>\n      </FSChip>\n      <FSChip",
+            {
+              "kind": "attr",
+              "arg": "color",
+              "text": " color=\"dark\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": " variant=\"standard\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "clickable",
+              "text": " clickable",
+              "space": " "
+            },
+            {
+              "kind": "props",
+              "except": [
+                "color",
+                "variant",
+                "clickable",
+                "prepend",
+                "default",
+                "append"
+              ],
+              "separator": " ",
+              "spread": true,
+              "text": "",
+              "space": " "
+            },
+            ">\n        <template #default=\"{ contentVariant }\">\n          <FSIcon\n            icon=\"mdi-check\"\n            :variant=\"contentVariant\"\n            color=\"error\"\n            size=\"16\"\n          />\n          <FSSpan font=\"text-button\">contentVariant slot passage</FSSpan>\n        </template>\n      </FSChip>\n    </div>\n    <div style=\"width: 100%; border-bottom: 2px dotted lightgrey\" />\n    <FSText> With props </FSText>\n    <div style=\"display: flex; gap: 10px;\">\n      <FSChip",
+            {
+              "kind": "attr",
+              "arg": "color",
+              "text": "\n        color=\"primary\"",
+              "space": "\n        "
+            },
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": "\n        variant=\"standard\"",
+              "space": "\n        "
+            },
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n        label=\"Primary, standard\"",
+              "space": "\n        "
+            },
+            {
+              "kind": "attr",
+              "arg": "clickable",
+              "text": "\n        clickable",
+              "space": "\n        "
+            },
+            {
+              "kind": "props",
+              "except": [
+                "color",
+                "variant",
+                "label",
+                "clickable",
+                "prepend",
+                "default",
+                "append"
+              ],
+              "separator": "\n        ",
+              "spread": true,
+              "text": "",
+              "space": "\n        "
+            },
+            "\n      />\n      <FSChip",
+            {
+              "kind": "attr",
+              "arg": "color",
+              "text": "\n        color=\"success\"",
+              "space": "\n        "
+            },
+            {
+              "kind": "attr",
+              "arg": "prependIcon",
+              "text": "\n        prependIcon=\"mdi-check\"",
+              "space": "\n        "
+            },
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n        label=\"Success, full\"",
+              "space": "\n        "
+            },
+            {
+              "kind": "attr",
+              "arg": "clickable",
+              "text": "\n        clickable",
+              "space": "\n        "
+            },
+            {
+              "kind": "props",
+              "except": [
+                "color",
+                "prependIcon",
+                "prepend-icon",
+                "label",
+                "clickable",
+                "prepend",
+                "default",
+                "append"
+              ],
+              "separator": "\n        ",
+              "spread": true,
+              "text": "",
+              "space": "\n        "
+            },
+            "\n      />\n      <FSChip",
+            {
+              "kind": "attr",
+              "arg": "color",
+              "text": "\n        color=\"warning\"",
+              "space": "\n        "
+            },
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": "\n        variant=\"standard\"",
+              "space": "\n        "
+            },
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n        label=\"Warning, standard\"",
+              "space": "\n        "
+            },
+            {
+              "kind": "attr",
+              "arg": "clickable",
+              "text": "\n        clickable",
+              "space": "\n        "
+            },
+            {
+              "kind": "props",
+              "except": [
+                "color",
+                "variant",
+                "label",
+                "clickable",
+                "prepend",
+                "default",
+                "append"
+              ],
+              "separator": "\n        ",
+              "spread": true,
+              "text": "",
+              "space": "\n        "
+            },
+            "\n      />\n      <FSChip",
+            {
+              "kind": "attr",
+              "arg": "color",
+              "text": "\n        color=\"error\"",
+              "space": "\n        "
+            },
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n        label=\"Error, full\"",
+              "space": "\n        "
+            },
+            {
+              "kind": "attr",
+              "arg": "appendIcon",
+              "text": "\n        appendIcon=\"mdi-close\"",
+              "space": "\n        "
+            },
+            {
+              "kind": "attr",
+              "arg": "clickable",
+              "text": "\n        clickable",
+              "space": "\n        "
+            },
+            {
+              "kind": "props",
+              "except": [
+                "color",
+                "label",
+                "appendIcon",
+                "append-icon",
+                "clickable",
+                "prepend",
+                "default",
+                "append"
+              ],
+              "separator": "\n        ",
+              "spread": true,
+              "text": "",
+              "space": "\n        "
+            },
+            "\n      />\n      <FSChip",
+            {
+              "kind": "attr",
+              "arg": "color",
+              "text": "\n        color=\"light\"",
+              "space": "\n        "
+            },
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": "\n        variant=\"standard\"",
+              "space": "\n        "
+            },
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n        label=\"Light, standard\"",
+              "space": "\n        "
+            },
+            {
+              "kind": "attr",
+              "arg": "clickable",
+              "text": "\n        clickable",
+              "space": "\n        "
+            },
+            {
+              "kind": "props",
+              "except": [
+                "color",
+                "variant",
+                "label",
+                "clickable",
+                "prepend",
+                "default",
+                "append"
+              ],
+              "separator": "\n        ",
+              "spread": true,
+              "text": "",
+              "space": "\n        "
+            },
+            "\n      />\n      <FSChip",
+            {
+              "kind": "attr",
+              "arg": "color",
+              "text": " color=\"dark\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": " label=\"Dark, full\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "clickable",
+              "text": " clickable",
+              "space": " "
+            },
+            {
+              "kind": "props",
+              "except": [
+                "color",
+                "label",
+                "clickable",
+                "prepend",
+                "default",
+                "append"
+              ],
+              "separator": " ",
+              "spread": true,
+              "text": "",
+              "space": " "
+            },
+            " />\n    </div>\n    <div style=\"width: 100%; border-bottom: 2px dotted lightgrey\" />\n    <FSText>Variants</FSText>\n    <div style=\"display: flex; gap: 10px;\">\n      <FSChip",
+            {
+              "kind": "attr",
+              "arg": "width",
+              "text": "\n        width=\"200px\"",
+              "space": "\n        "
+            },
+            {
+              "kind": "attr",
+              "arg": "color",
+              "text": "\n        color=\"primary\"",
+              "space": "\n        "
+            },
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": "\n        variant=\"standard\"",
+              "space": "\n        "
+            },
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n        label=\"standard\"",
+              "space": "\n        "
+            },
+            {
+              "kind": "attr",
+              "arg": "clickable",
+              "text": "\n        clickable",
+              "space": "\n        "
+            },
+            {
+              "kind": "props",
+              "except": [
+                "width",
+                "color",
+                "variant",
+                "label",
+                "clickable",
+                "prepend",
+                "default",
+                "append"
+              ],
+              "separator": "\n        ",
+              "spread": true,
+              "text": "",
+              "space": "\n        "
+            },
+            "\n      />\n      <FSChip",
+            {
+              "kind": "attr",
+              "arg": "width",
+              "text": "\n        width=\"200px\"",
+              "space": "\n        "
+            },
+            {
+              "kind": "attr",
+              "arg": "color",
+              "text": "\n        color=\"primary\"",
+              "space": "\n        "
+            },
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": "\n        variant=\"standard\"",
+              "space": "\n        "
+            },
+            {
+              "kind": "attr",
+              "arg": "border",
+              "text": "\n        :border=\"false\"",
+              "space": "\n        "
+            },
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n        label=\"standard no border\"",
+              "space": "\n        "
+            },
+            {
+              "kind": "attr",
+              "arg": "clickable",
+              "text": "\n        clickable",
+              "space": "\n        "
+            },
+            {
+              "kind": "props",
+              "except": [
+                "width",
+                "color",
+                "variant",
+                "border",
+                "label",
+                "clickable",
+                "prepend",
+                "default",
+                "append"
+              ],
+              "separator": "\n        ",
+              "spread": true,
+              "text": "",
+              "space": "\n        "
+            },
+            "\n      />\n      <FSChip",
+            {
+              "kind": "attr",
+              "arg": "width",
+              "text": "\n        width=\"200px\"",
+              "space": "\n        "
+            },
+            {
+              "kind": "attr",
+              "arg": "color",
+              "text": "\n        color=\"primary\"",
+              "space": "\n        "
+            },
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": "\n        variant=\"full\"",
+              "space": "\n        "
+            },
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n        label=\"full (default)\"",
+              "space": "\n        "
+            },
+            {
+              "kind": "attr",
+              "arg": "clickable",
+              "text": "\n        clickable",
+              "space": "\n        "
+            },
+            {
+              "kind": "props",
+              "except": [
+                "width",
+                "color",
+                "variant",
+                "label",
+                "clickable",
+                "prepend",
+                "default",
+                "append"
+              ],
+              "separator": "\n        ",
+              "spread": true,
+              "text": "",
+              "space": "\n        "
+            },
+            "\n      />\n      <FSChip",
+            {
+              "kind": "attr",
+              "arg": "width",
+              "text": "\n        width=\"200px\"",
+              "space": "\n        "
+            },
+            {
+              "kind": "attr",
+              "arg": "color",
+              "text": "\n        color=\"primary\"",
+              "space": "\n        "
+            },
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": "\n        variant=\"background\"",
+              "space": "\n        "
+            },
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n        label=\"background\"",
+              "space": "\n        "
+            },
+            {
+              "kind": "attr",
+              "arg": "clickable",
+              "text": "\n        clickable",
+              "space": "\n        "
+            },
+            {
+              "kind": "props",
+              "except": [
+                "width",
+                "color",
+                "variant",
+                "label",
+                "clickable",
+                "prepend",
+                "default",
+                "append"
+              ],
+              "separator": "\n        ",
+              "spread": true,
+              "text": "",
+              "space": "\n        "
+            },
+            "\n      />\n      <FSChip",
+            {
+              "kind": "attr",
+              "arg": "width",
+              "text": "\n        width=\"200px\"",
+              "space": "\n        "
+            },
+            {
+              "kind": "attr",
+              "arg": "color",
+              "text": "\n        :color=\"['primary', 'aqua']\"",
+              "space": "\n        "
+            },
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": "\n        variant=\"gradient\"",
+              "space": "\n        "
+            },
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n        label=\"gradient\"",
+              "space": "\n        "
+            },
+            {
+              "kind": "attr",
+              "arg": "clickable",
+              "text": "\n        clickable",
+              "space": "\n        "
+            },
+            {
+              "kind": "props",
+              "except": [
+                "width",
+                "color",
+                "variant",
+                "label",
+                "clickable",
+                "prepend",
+                "default",
+                "append"
+              ],
+              "separator": "\n        ",
+              "spread": true,
+              "text": "",
+              "space": "\n        "
+            },
+            "\n      />\n      <FSChip",
+            {
+              "kind": "attr",
+              "arg": "width",
+              "text": "\n        width=\"200px\"",
+              "space": "\n        "
+            },
+            {
+              "kind": "attr",
+              "arg": "color",
+              "text": "\n        :color=\"['primary', 'aqua']\"",
+              "space": "\n        "
+            },
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": "\n        variant=\"gradient\"",
+              "space": "\n        "
+            },
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n        label=\"gradient no border\"",
+              "space": "\n        "
+            },
+            {
+              "kind": "attr",
+              "arg": "border",
+              "text": "\n        :border=\"false\"",
+              "space": "\n        "
+            },
+            {
+              "kind": "attr",
+              "arg": "clickable",
+              "text": "\n        clickable",
+              "space": "\n        "
+            },
+            {
+              "kind": "props",
+              "except": [
+                "width",
+                "color",
+                "variant",
+                "label",
+                "border",
+                "clickable",
+                "prepend",
+                "default",
+                "append"
+              ],
+              "separator": "\n        ",
+              "spread": true,
+              "text": "",
+              "space": "\n        "
+            },
+            "\n      />\n    </div>\n    <div style=\"width: 100%; border-bottom: 2px dotted lightgrey\" />\n    <FSText> Text align </FSText>\n    <div style=\"display: flex; gap: 10px;\">\n      <FSChip",
+            {
+              "kind": "attr",
+              "arg": "width",
+              "text": "\n        width=\"200px\"",
+              "space": "\n        "
+            },
+            {
+              "kind": "attr",
+              "arg": "color",
+              "text": "\n        color=\"primary\"",
+              "space": "\n        "
+            },
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": "\n        variant=\"standard\"",
+              "space": "\n        "
+            },
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n        label=\"200px with long labelllllllllllllllllllllllll\"",
+              "space": "\n        "
+            },
+            {
+              "kind": "attr",
+              "arg": "clickable",
+              "text": "\n        clickable",
+              "space": "\n        "
+            },
+            {
+              "kind": "props",
+              "except": [
+                "width",
+                "color",
+                "variant",
+                "label",
+                "clickable",
+                "prepend",
+                "default",
+                "append"
+              ],
+              "separator": "\n        ",
+              "spread": true,
+              "text": "",
+              "space": "\n        "
+            },
+            "\n      />\n      <FSChip",
+            {
+              "kind": "attr",
+              "arg": "width",
+              "text": "\n        width=\"500px\"",
+              "space": "\n        "
+            },
+            {
+              "kind": "attr",
+              "arg": "align",
+              "text": "\n        align=\"center-center\"",
+              "space": "\n        "
+            },
+            {
+              "kind": "attr",
+              "arg": "color",
+              "text": "\n        color=\"primary\"",
+              "space": "\n        "
+            },
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": "\n        variant=\"standard\"",
+              "space": "\n        "
+            },
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n        label=\"500px with align center-center\"",
+              "space": "\n        "
+            },
+            {
+              "kind": "attr",
+              "arg": "clickable",
+              "text": "\n        clickable",
+              "space": "\n        "
+            },
+            {
+              "kind": "props",
+              "except": [
+                "width",
+                "align",
+                "color",
+                "variant",
+                "label",
+                "clickable",
+                "prepend",
+                "default",
+                "append"
+              ],
+              "separator": "\n        ",
+              "spread": true,
+              "text": "",
+              "space": "\n        "
+            },
+            "\n      />\n    </div>\n    <div style=\"display: flex; gap: 10px;\">\n      <FSChip",
+            {
+              "kind": "attr",
+              "arg": "width",
+              "text": "\n        width=\"100%\"",
+              "space": "\n        "
+            },
+            {
+              "kind": "attr",
+              "arg": "align",
+              "text": "\n        align=\"center-left\"",
+              "space": "\n        "
+            },
+            {
+              "kind": "attr",
+              "arg": "color",
+              "text": "\n        color=\"primary\"",
+              "space": "\n        "
+            },
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": "\n        variant=\"standard\"",
+              "space": "\n        "
+            },
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n        label=\"100% with align center-left\"",
+              "space": "\n        "
+            },
+            {
+              "kind": "attr",
+              "arg": "clickable",
+              "text": "\n        clickable",
+              "space": "\n        "
+            },
+            {
+              "kind": "props",
+              "except": [
+                "width",
+                "align",
+                "color",
+                "variant",
+                "label",
+                "clickable",
+                "prepend",
+                "default",
+                "append"
+              ],
+              "separator": "\n        ",
+              "spread": true,
+              "text": "",
+              "space": "\n        "
+            },
+            "\n      />\n      <FSChip",
+            {
+              "kind": "attr",
+              "arg": "width",
+              "text": "\n        width=\"100%\"",
+              "space": "\n        "
+            },
+            {
+              "kind": "attr",
+              "arg": "color",
+              "text": "\n        color=\"primary\"",
+              "space": "\n        "
+            },
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": "\n        variant=\"standard\"",
+              "space": "\n        "
+            },
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n        label=\"100% without align center-left\"",
+              "space": "\n        "
+            },
+            {
+              "kind": "attr",
+              "arg": "clickable",
+              "text": "\n        clickable",
+              "space": "\n        "
+            },
+            {
+              "kind": "props",
+              "except": [
+                "width",
+                "color",
+                "variant",
+                "label",
+                "clickable",
+                "prepend",
+                "default",
+                "append"
+              ],
+              "separator": "\n        ",
+              "spread": true,
+              "text": "",
+              "space": "\n        "
+            },
+            "\n      />\n    </div>\n  </div>\n</template>"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

@@ -1,0 +1,17 @@
+{
+  "components": {
+    "shared-components-input-fields-searchfield": {
+      "id": "shared-components-input-fields-searchfield",
+      "name": "FSSearchField",
+      "path": "./src/stories/shared/inputFields/SearchField.stories.ts",
+      "stories": {
+        "shared-components-input-fields-searchfield--variations": {
+          "id": "shared-components-input-fields-searchfield--variations",
+          "name": "Variations",
+          "warning": "No static snippet: the `render` function could not be resolved statically."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

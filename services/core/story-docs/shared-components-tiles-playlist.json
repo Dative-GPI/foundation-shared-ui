@@ -1,0 +1,198 @@
+{
+  "components": {
+    "shared-components-tiles-playlist": {
+      "id": "shared-components-tiles-playlist",
+      "name": "FSPlaylistTileUI",
+      "path": "./src/stories/shared/tiles/Playlist.stories.ts",
+      "stories": {
+        "shared-components-tiles-playlist--default": {
+          "id": "shared-components-tiles-playlist--default",
+          "name": "Default",
+          "snippet": "<script lang=\"ts\" setup>\nimport FSPlaylistTileUI from '@dative-gpi/foundation-shared-components/components/tiles/FSPlaylistTileUI.vue';\n</script>\n\n<template>\n  <FSPlaylistTileUI\n    :dashboardsCount=\"8\" :delay=\"5000\" label=\"Playlist test\" :looped=\"false\" :modelValue=\"false\"\n  />\n</template>",
+          "template": [
+            "<script lang=\"ts\" setup>\nimport FSPlaylistTileUI from '@dative-gpi/foundation-shared-components/components/tiles/FSPlaylistTileUI.vue';\n</script>\n\n<template>\n  <FSPlaylistTileUI",
+            {
+              "kind": "attr",
+              "arg": "dashboardsCount",
+              "text": "\n    :dashboardsCount=\"8\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "delay",
+              "text": " :delay=\"5000\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": " label=\"Playlist test\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "looped",
+              "text": " :looped=\"false\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "modelValue",
+              "text": " :modelValue=\"false\"",
+              "space": " "
+            },
+            {
+              "kind": "props",
+              "except": [
+                "modelValue",
+                "model-value",
+                "label",
+                "dashboardsCount",
+                "delay",
+                "looped",
+                "actions"
+              ],
+              "separator": " ",
+              "spread": true,
+              "text": "",
+              "space": " "
+            },
+            "\n  />\n</template>"
+          ]
+        },
+        "shared-components-tiles-playlist--selectable": {
+          "id": "shared-components-tiles-playlist--selectable",
+          "name": "Selectable",
+          "snippet": "<script lang=\"ts\" setup>\nimport FSPlaylistTileUI from '@dative-gpi/foundation-shared-components/components/tiles/FSPlaylistTileUI.vue';\n</script>\n\n<template>\n  <FSPlaylistTileUI\n    :dashboardsCount=\"5\" :delay=\"3000\" label=\"Playlist selectable\" looped :modelValue=\"false\" selectable\n  />\n</template>",
+          "template": [
+            "<script lang=\"ts\" setup>\nimport FSPlaylistTileUI from '@dative-gpi/foundation-shared-components/components/tiles/FSPlaylistTileUI.vue';\n</script>\n\n<template>\n  <FSPlaylistTileUI",
+            {
+              "kind": "attr",
+              "arg": "dashboardsCount",
+              "text": "\n    :dashboardsCount=\"5\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "delay",
+              "text": " :delay=\"3000\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": " label=\"Playlist selectable\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "looped",
+              "text": " looped",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "modelValue",
+              "text": " :modelValue=\"false\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "selectable",
+              "text": " selectable",
+              "space": " "
+            },
+            {
+              "kind": "props",
+              "except": [
+                "modelValue",
+                "model-value",
+                "label",
+                "dashboardsCount",
+                "delay",
+                "looped",
+                "selectable",
+                "actions"
+              ],
+              "separator": " ",
+              "spread": true,
+              "text": "",
+              "space": " "
+            },
+            "\n  />\n</template>"
+          ]
+        },
+        "shared-components-tiles-playlist--single-select": {
+          "id": "shared-components-tiles-playlist--single-select",
+          "name": "Single Select",
+          "snippet": "<script lang=\"ts\" setup>\nimport FSPlaylistTileUI from '@dative-gpi/foundation-shared-components/components/tiles/FSPlaylistTileUI.vue';\n</script>\n\n<template>\n  <FSPlaylistTileUI\n    :dashboardsCount=\"3\" :delay=\"10000\" label=\"Playlist single select\" looped modelValue selectable singleSelect\n  />\n</template>",
+          "template": [
+            "<script lang=\"ts\" setup>\nimport FSPlaylistTileUI from '@dative-gpi/foundation-shared-components/components/tiles/FSPlaylistTileUI.vue';\n</script>\n\n<template>\n  <FSPlaylistTileUI",
+            {
+              "kind": "attr",
+              "arg": "dashboardsCount",
+              "text": "\n    :dashboardsCount=\"3\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "delay",
+              "text": " :delay=\"10000\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": " label=\"Playlist single select\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "looped",
+              "text": " looped",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "modelValue",
+              "text": " modelValue",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "selectable",
+              "text": " selectable",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "singleSelect",
+              "text": " singleSelect",
+              "space": " "
+            },
+            {
+              "kind": "props",
+              "except": [
+                "modelValue",
+                "model-value",
+                "label",
+                "dashboardsCount",
+                "delay",
+                "looped",
+                "selectable",
+                "singleSelect",
+                "actions"
+              ],
+              "separator": " ",
+              "spread": true,
+              "text": "",
+              "space": " "
+            },
+            "\n  />\n</template>"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

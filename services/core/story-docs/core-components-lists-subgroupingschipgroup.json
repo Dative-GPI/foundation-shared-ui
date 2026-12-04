@@ -1,0 +1,22 @@
+{
+  "components": {
+    "core-components-lists-subgroupingschipgroup": {
+      "id": "core-components-lists-subgroupingschipgroup",
+      "name": "FSSubgroupingsChipGroup",
+      "path": "./src/stories/core/lists/SubgroupingsChipGroup.stories.ts",
+      "stories": {
+        "core-components-lists-subgroupingschipgroup--multiple": {
+          "id": "core-components-lists-subgroupingschipgroup--multiple",
+          "name": "Multiple",
+          "warning": "No static snippet: `subgroupings: [\n    new SubgroupingInfos({\n        id: \"subgrouping1\",\n        label: \"Bâtiment\",\n        code: \"batiment\",\n        groupingColor: \"#FF9800\",\n        groupingIcon: \"mdi-flash\",\n        groupingId: \"grouping1\",\n        groupingLabel: \"Usage énergétique\",\n        icon: \"mdi-office-building\",\n    }),\n    new SubgroupingInfos({\n        id: \"subgrouping2\",\n        label: \"Usage énergétique\",\n        code: \"usage-energetique\",\n        groupingColor: \"#FF9800\",\n        groupingIcon: \"mdi-office-building\",\n        groupingId: \"grouping1\",\n        groupingLabel: \"Bâtiment\",\n        icon: \"mdi-flash\",\n    }),\n    new SubgroupingInfos({\n        id: \"subgrouping3\",\n        label: \"Remontées mécaniques\",\n        code: \"remontees-mecaniques\",\n        groupingColor: \"#4CAF50\",\n        groupingIcon: \"mdi-snowflake\",\n        groupingId: \"grouping2\",\n        groupingLabel: \"Station de ski\",\n        icon: \"mdi-gondola\",\n    }),\n    new SubgroupingInfos({\n        id: \"subgrouping4\",\n        label: \"Parking\",\n        code: \"parking\",\n        groupingColor: \"#2196F3\",\n        groupingIcon: \"mdi-car\",\n        groupingId: \"grouping3\",\n        groupingLabel: \"Transport\",\n        icon: \"mdi-parking\",\n    }),\n]` could not be resolved statically."
+        },
+        "core-components-lists-subgroupingschipgroup--single": {
+          "id": "core-components-lists-subgroupingschipgroup--single",
+          "name": "Single",
+          "warning": "No static snippet: `subgroupings: [SUBGROUPINGS[0]]`, `SUBGROUPINGS` could not be resolved statically."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

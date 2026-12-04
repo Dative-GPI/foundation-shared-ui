@@ -1,0 +1,17 @@
+{
+  "components": {
+    "core-components-lists-base-lists-baseconnectivityscenarioslist": {
+      "id": "core-components-lists-base-lists-baseconnectivityscenarioslist",
+      "name": "FSBaseConnectivityScenariosList",
+      "path": "./src/stories/core/lists/baseLists/BaseConnectivityScenariosList.stories.ts",
+      "stories": {
+        "core-components-lists-base-lists-baseconnectivityscenarioslist--default": {
+          "id": "core-components-lists-base-lists-baseconnectivityscenarioslist--default",
+          "name": "Default",
+          "warning": "No static snippet: the story template could not be resolved statically."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

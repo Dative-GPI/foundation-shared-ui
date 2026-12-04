@@ -1,0 +1,17 @@
+{
+  "components": {
+    "core-components-lists-base-lists-basedashboardslist": {
+      "id": "core-components-lists-base-lists-basedashboardslist",
+      "name": "FSBaseDashboardsList",
+      "path": "./src/stories/core/lists/baseLists/BaseDashboardsList.stories.ts",
+      "stories": {
+        "core-components-lists-base-lists-basedashboardslist--default": {
+          "id": "core-components-lists-base-lists-basedashboardslist--default",
+          "name": "Default",
+          "warning": "No static snippet: the story template could not be resolved statically."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

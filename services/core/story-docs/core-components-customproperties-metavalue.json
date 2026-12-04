@@ -1,0 +1,17 @@
+{
+  "components": {
+    "core-components-customproperties-metavalue": {
+      "id": "core-components-customproperties-metavalue",
+      "name": "FSMetaValue",
+      "path": "./src/stories/core/customProperties/MetaValue.stories.ts",
+      "stories": {
+        "core-components-customproperties-metavalue--default": {
+          "id": "core-components-customproperties-metavalue--default",
+          "name": "Default",
+          "warning": "No static snippet: the `setup` return value could not be read statically."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

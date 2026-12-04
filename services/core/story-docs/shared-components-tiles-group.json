@@ -1,0 +1,22 @@
+{
+  "components": {
+    "shared-components-tiles-group": {
+      "id": "shared-components-tiles-group",
+      "name": "FSGroupTileUI",
+      "path": "./src/stories/shared/tiles/Group.stories.ts",
+      "stories": {
+        "shared-components-tiles-group--default": {
+          "id": "shared-components-tiles-group--default",
+          "name": "Default",
+          "warning": "No static snippet: the story template could not be resolved statically."
+        },
+        "shared-components-tiles-group--imageless": {
+          "id": "shared-components-tiles-group--imageless",
+          "name": "Imageless",
+          "warning": "No static snippet: `args: {\n  values: [{\n    id: \"1\",\n    label: \"Can't hold us\",\n    code: \"Macklemore & Ryan Lewis\",\n    recursiveGroupsIds: [],\n    recursiveDeviceOrganisationsIds: []\n  }, {\n    id: \"2\",\n    label: \"Paint the town red\",\n    code: \"Doja Cat\",\n    recursiveGroupsIds: Array.from(Array(4).keys()).map((i) => i.toString()),\n    recursiveDeviceOrganisationsIds: Array.from(Array(8).keys()).map((i) => i.toString()),\n  }, {\n    id: \"3\",\n    label: \"Who's ready for tomorrow\",\n    code: \"Rat Boy\",\n    recursiveGroupsIds: Array.from(Array(4).keys()).map((i) => i.toString()),\n    recursiveDeviceOrganisationsIds: Array.from(Array(16).keys()).map((i) => i.toString()),\n  }, {\n    id: \"4\",\n    label: \"Dynasties & Dystopia\",\n    code: \"Denzel Curry featuring Gizzle and Bren Joy\",\n    recursiveGroupsIds: Array.from(Array(100).keys()).map((i) => i.toString()),\n    recursiveDeviceOrganisationsIds: Array.from(Array(100).keys()).map((i) => i.toString()),\n  }],\n  selected: [\n    false,\n    false\n  ]\n}` could not be resolved statically."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

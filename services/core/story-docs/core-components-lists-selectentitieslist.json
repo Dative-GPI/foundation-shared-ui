@@ -1,0 +1,105 @@
+{
+  "components": {
+    "core-components-lists-selectentitieslist": {
+      "id": "core-components-lists-selectentitieslist",
+      "name": "FSSelectEntitiesList",
+      "path": "./src/stories/core/lists/SelectEntitiesList.stories.ts",
+      "stories": {
+        "core-components-lists-selectentitieslist--device-organisations": {
+          "id": "core-components-lists-selectentitieslist--device-organisations",
+          "name": "Device Organisations",
+          "warning": "No static snippet: the story template could not be resolved statically."
+        },
+        "core-components-lists-selectentitieslist--groups": {
+          "id": "core-components-lists-selectentitieslist--groups",
+          "name": "Groups",
+          "warning": "No static snippet: the story template could not be resolved statically."
+        },
+        "core-components-lists-selectentitieslist--dashboards": {
+          "id": "core-components-lists-selectentitieslist--dashboards",
+          "name": "Dashboards",
+          "warning": "No static snippet: the story template could not be resolved statically."
+        },
+        "core-components-lists-selectentitieslist--dashboards-single-select": {
+          "id": "core-components-lists-selectentitieslist--dashboards-single-select",
+          "name": "Dashboards Single Select",
+          "warning": "No static snippet: the story template could not be resolved statically."
+        },
+        "core-components-lists-selectentitieslist--dialog": {
+          "id": "core-components-lists-selectentitieslist--dialog",
+          "name": "Dialog",
+          "snippet": "<script lang=\"ts\" setup>\nimport { ref } from \"vue\";\nimport FSButton from '@dative-gpi/foundation-shared-components/components/FSButton.vue';\nimport FSDialogSelectEntities from '@dative-gpi/foundation-core-components/components/entities/FSDialogSelectEntities.vue';\n\nconst selecteds = [];\n\nconst dialogOpen = ref(false);\n</script>\n\n<template>\n  <FSButton\n    label=\"Open Dialog\"\n    @click=\"dialogOpen = true\"\n  />\n  <FSDialogSelectEntities\n    v-model=\"dialogOpen\"\n    :selecteds=\"selecteds\"\n  >\n    <template #base-list-toolbar>\n      <FSButton label=\"Non affecté\" />\n    </template>\n  </FSDialogSelectEntities>\n</template>",
+          "template": [
+            "<script lang=\"ts\" setup>\nimport { ref } from \"vue\";\nimport FSButton from '@dative-gpi/foundation-shared-components/components/FSButton.vue';\nimport FSDialogSelectEntities from '@dative-gpi/foundation-core-components/components/entities/FSDialogSelectEntities.vue';\n\nconst selecteds = ",
+            {
+              "kind": "value",
+              "in": "script",
+              "arg": "selecteds",
+              "text": "[]"
+            },
+            ";\n\nconst dialogOpen = ref(false);\n</script>\n\n<template>\n  <FSButton\n    label=\"Open Dialog\"\n    @click=\"dialogOpen = true\"\n  />\n  <FSDialogSelectEntities\n    v-model=\"dialogOpen\"\n    :selecteds=\"selecteds\"",
+            {
+              "kind": "props",
+              "except": [
+                "modelValue",
+                "model-value",
+                "selecteds"
+              ],
+              "separator": " ",
+              "spread": true,
+              "text": "",
+              "space": " "
+            },
+            "\n  >\n    <template #base-list-toolbar>\n      <FSButton label=\"Non affecté\" />\n    </template>\n  </FSDialogSelectEntities>\n</template>"
+          ],
+          "warning": "Incomplete snippet: `entityType: EntityType.Group` could not be resolved statically."
+        },
+        "core-components-lists-selectentitieslist--dialog-dashboards": {
+          "id": "core-components-lists-selectentitieslist--dialog-dashboards",
+          "name": "Dialog Dashboards",
+          "snippet": "<script lang=\"ts\" setup>\nimport { ref } from \"vue\";\nimport FSButton from '@dative-gpi/foundation-shared-components/components/FSButton.vue';\nimport FSDialogSelectEntities from '@dative-gpi/foundation-core-components/components/entities/FSDialogSelectEntities.vue';\n\nconst selecteds = [];\n\nconst dialogOpen = ref(false);\n</script>\n\n<template>\n  <FSButton\n    label=\"Open Dialog\"\n    @click=\"dialogOpen = true\"\n  />\n  <FSDialogSelectEntities\n    v-model=\"dialogOpen\"\n    :selecteds=\"selecteds\"\n  />\n</template>",
+          "template": [
+            "<script lang=\"ts\" setup>\nimport { ref } from \"vue\";\nimport FSButton from '@dative-gpi/foundation-shared-components/components/FSButton.vue';\nimport FSDialogSelectEntities from '@dative-gpi/foundation-core-components/components/entities/FSDialogSelectEntities.vue';\n\nconst selecteds = ",
+            {
+              "kind": "value",
+              "in": "script",
+              "arg": "selecteds",
+              "text": "[]"
+            },
+            ";\n\nconst dialogOpen = ref(false);\n</script>\n\n<template>\n  <FSButton\n    label=\"Open Dialog\"\n    @click=\"dialogOpen = true\"\n  />\n  <FSDialogSelectEntities\n    v-model=\"dialogOpen\"\n    :selecteds=\"selecteds\"",
+            {
+              "kind": "props",
+              "except": [
+                "modelValue",
+                "model-value",
+                "selecteds"
+              ],
+              "separator": " ",
+              "spread": true,
+              "text": "",
+              "space": " "
+            },
+            "\n  />\n</template>"
+          ],
+          "warning": "Incomplete snippet: `entityType: EntityType.Dashboard` could not be resolved statically."
+        },
+        "core-components-lists-selectentitieslist--groupings": {
+          "id": "core-components-lists-selectentitieslist--groupings",
+          "name": "Groupings",
+          "warning": "No static snippet: the story template could not be resolved statically."
+        },
+        "core-components-lists-selectentitieslist--subgroupings": {
+          "id": "core-components-lists-selectentitieslist--subgroupings",
+          "name": "Subgroupings",
+          "warning": "No static snippet: the story template could not be resolved statically."
+        },
+        "core-components-lists-selectentitieslist--dialog-subgroupings": {
+          "id": "core-components-lists-selectentitieslist--dialog-subgroupings",
+          "name": "Dialog Subgroupings",
+          "warning": "No static snippet: the story template could not be resolved statically."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

@@ -1,0 +1,22 @@
+{
+  "components": {
+    "core-components-widgetconfigurations-dateselectpresetconfiguration": {
+      "id": "core-components-widgetconfigurations-dateselectpresetconfiguration",
+      "name": "FSDateSelectPresetConfiguration",
+      "path": "./src/stories/core/widgetConfigurations/DateSelectPresetConfiguration.stories.ts",
+      "stories": {
+        "core-components-widgetconfigurations-dateselectpresetconfiguration--custom-date": {
+          "id": "core-components-widgetconfigurations-dateselectpresetconfiguration--custom-date",
+          "name": "Custom Date",
+          "warning": "No static snippet: the story template could not be resolved statically."
+        },
+        "core-components-widgetconfigurations-dateselectpresetconfiguration--use-preset": {
+          "id": "core-components-widgetconfigurations-dateselectpresetconfiguration--use-preset",
+          "name": "Use Preset",
+          "warning": "No static snippet: the story template could not be resolved statically."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

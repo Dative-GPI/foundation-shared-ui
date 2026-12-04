@@ -1,0 +1,16 @@
+{
+  "components": {
+    "shared-components-global-datetimes": {
+      "id": "shared-components-global-datetimes",
+      "name": "DateTimes",
+      "path": "./src/stories/shared/global/DateTimes.stories.ts",
+      "stories": {
+        "shared-components-global-datetimes--default-theme": {
+          "id": "shared-components-global-datetimes--default-theme",
+          "name": "Default Theme"
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

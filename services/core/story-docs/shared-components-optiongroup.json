@@ -1,0 +1,17 @@
+{
+  "components": {
+    "shared-components-optiongroup": {
+      "id": "shared-components-optiongroup",
+      "name": "FSOptionGroup",
+      "path": "./src/stories/shared/OptionGroup.stories.ts",
+      "stories": {
+        "shared-components-optiongroup--variations": {
+          "id": "shared-components-optiongroup--variations",
+          "name": "Variations",
+          "warning": "No static snippet: `args: {\n  values1: [...Array(10).keys()].map(i => ({\n    id: i.toString(),\n    icon: `mdi-numeric-${i + 1}`,\n  })),\n  value1: [],\n  values2: [...Array(6).keys()].map(i => ({\n    id: i.toString(),\n    icon: `mdi-dice-${i + 1}-outline`,\n  })),\n  value2: null,\n  values3: [...Array(6).keys()].map(i => ({\n    id: i.toString(),\n    icon: `mdi-hexagon-slice-${i + 1}`,\n  })),\n  value3: [0],\n  value4: \"0\",\n  values5: [\n    { id: 0, label: \"All notifications\" },\n    { id: 1, icon: \"mdi-alert-circle-outline\" },\n    { id: 2, icon: \"mdi-alert-outline\" },\n    { id: 3, icon: \"mdi-information-outline\" }\n  ],\n  value5: null\n}` could not be resolved statically."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

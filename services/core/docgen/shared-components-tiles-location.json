@@ -1,0 +1,1010 @@
+{
+  "components": {
+    "shared-components-tiles-location": {
+      "id": "shared-components-tiles-location",
+      "name": "FSLocationTileUI",
+      "path": "./src/stories/shared/tiles/Location.stories.ts",
+      "jsDocTags": {},
+      "vueComponentMeta": {
+        "exportName": "default",
+        "displayName": "FSLocationTileUI",
+        "name": "FSLocationTileUI",
+        "type": 1,
+        "props": [
+          {
+            "name": "label",
+            "global": false,
+            "default": "null",
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "string | null | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "string | null | undefined",
+              "schema": [
+                "undefined",
+                "null",
+                "string"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "width",
+            "global": false,
+            "default": "[352, 336]",
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "string | number | string[] | number[] | null | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "string | number | string[] | number[] | null | undefined",
+              "schema": [
+                "undefined",
+                "null",
+                "string",
+                "number",
+                {
+                  "kind": "array",
+                  "type": "string[]"
+                },
+                {
+                  "kind": "array",
+                  "type": "number[]"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "color",
+            "global": false,
+            "default": "ColorEnum.Primary",
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "string | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "string | undefined",
+              "schema": [
+                "undefined",
+                "string"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "icon",
+            "global": false,
+            "default": "\"mdi-map-marker\"",
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "string | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "string | undefined",
+              "schema": [
+                "undefined",
+                "string"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "modelValue",
+            "global": false,
+            "default": "false",
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "boolean | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "boolean | undefined",
+              "schema": [
+                "undefined",
+                "false",
+                "true"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "code",
+            "global": false,
+            "default": "null",
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "string | null | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "string | null | undefined",
+              "schema": [
+                "undefined",
+                "null",
+                "string"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "deviceCount",
+            "global": false,
+            "default": "0",
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "number | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "number | undefined",
+              "schema": [
+                "undefined",
+                "number"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "style",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "unknown",
+            "schema": "unknown",
+            "declarations": []
+          },
+          {
+            "name": "class",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "unknown",
+            "schema": "unknown",
+            "declarations": []
+          },
+          {
+            "name": "key",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "PropertyKey | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "PropertyKey | undefined",
+              "schema": [
+                "undefined",
+                "string",
+                "number",
+                "symbol"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "ref",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "VNodeRef | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "VNodeRef | undefined",
+              "schema": [
+                "undefined",
+                "string",
+                "Ref<any, any>",
+                {
+                  "kind": "event",
+                  "type": "(ref: Element | ComponentPublicInstance<{}, {}, {}, {}, {}, {}, {}, {}, false, ComponentOptionsBase<any, any, any, any, any, any, any, any, any, {}, {}, string, {}, {}, {}, string, ComponentProvideOptions>, ... 4 more ..., any> | null, refs: Record<...>): void"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "ref_for",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "boolean | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "boolean | undefined",
+              "schema": [
+                "undefined",
+                "false",
+                "true"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "ref_key",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "string | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "string | undefined",
+              "schema": [
+                "undefined",
+                "string"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "onVue:beforeMount",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "VNodeMountHook | VNodeMountHook[] | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "VNodeMountHook | VNodeMountHook[] | undefined",
+              "schema": [
+                "undefined",
+                {
+                  "kind": "event",
+                  "type": "(vnode: VNode<RendererNode, RendererElement, { [key: string]: any; }>): void"
+                },
+                {
+                  "kind": "array",
+                  "type": "VNodeMountHook[]"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "onVue:mounted",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "VNodeMountHook | VNodeMountHook[] | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "VNodeMountHook | VNodeMountHook[] | undefined",
+              "schema": [
+                "undefined",
+                {
+                  "kind": "event",
+                  "type": "(vnode: VNode<RendererNode, RendererElement, { [key: string]: any; }>): void"
+                },
+                {
+                  "kind": "array",
+                  "type": "VNodeMountHook[]"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "onVue:beforeUpdate",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "VNodeUpdateHook | VNodeUpdateHook[] | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "VNodeUpdateHook | VNodeUpdateHook[] | undefined",
+              "schema": [
+                "undefined",
+                {
+                  "kind": "event",
+                  "type": "(vnode: VNode<RendererNode, RendererElement, { [key: string]: any; }>, oldVNode: VNode<RendererNode, RendererElement, { ...; }>): void"
+                },
+                {
+                  "kind": "array",
+                  "type": "VNodeUpdateHook[]"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "onVue:updated",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "VNodeUpdateHook | VNodeUpdateHook[] | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "VNodeUpdateHook | VNodeUpdateHook[] | undefined",
+              "schema": [
+                "undefined",
+                {
+                  "kind": "event",
+                  "type": "(vnode: VNode<RendererNode, RendererElement, { [key: string]: any; }>, oldVNode: VNode<RendererNode, RendererElement, { ...; }>): void"
+                },
+                {
+                  "kind": "array",
+                  "type": "VNodeUpdateHook[]"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "onVue:beforeUnmount",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "VNodeMountHook | VNodeMountHook[] | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "VNodeMountHook | VNodeMountHook[] | undefined",
+              "schema": [
+                "undefined",
+                {
+                  "kind": "event",
+                  "type": "(vnode: VNode<RendererNode, RendererElement, { [key: string]: any; }>): void"
+                },
+                {
+                  "kind": "array",
+                  "type": "VNodeMountHook[]"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "onVue:unmounted",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "VNodeMountHook | VNodeMountHook[] | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "VNodeMountHook | VNodeMountHook[] | undefined",
+              "schema": [
+                "undefined",
+                {
+                  "kind": "event",
+                  "type": "(vnode: VNode<RendererNode, RendererElement, { [key: string]: any; }>): void"
+                },
+                {
+                  "kind": "array",
+                  "type": "VNodeMountHook[]"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "address",
+            "global": false,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "string | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "string | undefined",
+              "schema": [
+                "undefined",
+                "string"
+              ]
+            },
+            "declarations": []
+          }
+        ],
+        "events": [],
+        "slots": [],
+        "exposed": [
+          {
+            "name": "ColorEnum",
+            "type": "typeof ColorEnum",
+            "description": "",
+            "tags": [],
+            "schema": {
+              "kind": "object",
+              "type": "typeof ColorEnum"
+            },
+            "declarations": []
+          },
+          {
+            "name": "capNumberToString",
+            "type": "(value: number, maximum?: number) => string",
+            "description": "",
+            "tags": [],
+            "schema": {
+              "kind": "event",
+              "type": "(value: number, maximum?: number): string"
+            },
+            "declarations": []
+          }
+        ],
+        "sourceFiles": "../../src/shared/foundation-shared-components/components/tiles/FSLocationTileUI.vue"
+      },
+      "argTypes": {
+        "label": {
+          "name": "label",
+          "description": "",
+          "type": {
+            "name": "union",
+            "value": [
+              {
+                "name": "other",
+                "value": "null",
+                "required": false
+              },
+              {
+                "name": "string",
+                "required": false
+              }
+            ],
+            "required": false
+          },
+          "table": {
+            "type": {
+              "summary": "string | null"
+            },
+            "defaultValue": {
+              "summary": "null"
+            },
+            "category": "props"
+          }
+        },
+        "width": {
+          "name": "width",
+          "description": "",
+          "type": {
+            "name": "union",
+            "value": [
+              {
+                "name": "other",
+                "value": "null",
+                "required": false
+              },
+              {
+                "name": "string",
+                "required": false
+              },
+              {
+                "name": "number",
+                "required": false
+              },
+              {
+                "name": "other",
+                "value": "string[]",
+                "required": false
+              },
+              {
+                "name": "other",
+                "value": "number[]",
+                "required": false
+              }
+            ],
+            "required": false
+          },
+          "table": {
+            "type": {
+              "summary": "string | number | string[] | number[] | null"
+            },
+            "defaultValue": {
+              "summary": "[352, 336]"
+            },
+            "category": "props"
+          }
+        },
+        "color": {
+          "name": "color",
+          "description": "",
+          "type": {
+            "name": "string",
+            "required": false
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "ColorEnum.Primary"
+            },
+            "category": "props"
+          }
+        },
+        "icon": {
+          "name": "icon",
+          "description": "",
+          "type": {
+            "name": "string",
+            "required": false
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"mdi-map-marker\""
+            },
+            "category": "props"
+          }
+        },
+        "modelValue": {
+          "name": "modelValue",
+          "description": "",
+          "type": {
+            "name": "boolean",
+            "required": false
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "props"
+          }
+        },
+        "code": {
+          "name": "code",
+          "description": "",
+          "type": {
+            "name": "union",
+            "value": [
+              {
+                "name": "other",
+                "value": "null",
+                "required": false
+              },
+              {
+                "name": "string",
+                "required": false
+              }
+            ],
+            "required": false
+          },
+          "table": {
+            "type": {
+              "summary": "string | null"
+            },
+            "defaultValue": {
+              "summary": "null"
+            },
+            "category": "props"
+          }
+        },
+        "deviceCount": {
+          "name": "deviceCount",
+          "description": "",
+          "type": {
+            "name": "number",
+            "required": false
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "0"
+            },
+            "category": "props"
+          }
+        },
+        "address": {
+          "name": "address",
+          "description": "",
+          "type": {
+            "name": "string",
+            "required": false
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "category": "props"
+          }
+        },
+        "ColorEnum": {
+          "name": "ColorEnum",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "typeof ColorEnum"
+          },
+          "table": {
+            "type": {
+              "summary": "typeof ColorEnum"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "capNumberToString": {
+          "name": "capNumberToString",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "(value: number, maximum?: number) => string"
+          },
+          "table": {
+            "type": {
+              "summary": "(value: number, maximum?: number) => string"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        }
+      },
+      "apiDescription": "## Props\n\n```\nexport type FSLocationTileUIProps = {\n  /** @default null */\n  label?: string | null;\n  /** @default [352, 336] */\n  width?: string | number | string[] | number[] | null;\n  /** @default ColorEnum.Primary */\n  color?: string;\n  /** @default \"mdi-map-marker\" */\n  icon?: string;\n  /** @default false */\n  modelValue?: boolean;\n  /** @default null */\n  code?: string | null;\n  /** @default 0 */\n  deviceCount?: number;\n  address?: string;\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSLocationTileUIExposed = {\n  ColorEnum: typeof ColorEnum;\n  capNumberToString: (value: number, maximum?: number) => string;\n}\n```",
+      "renderer": "vue3",
+      "subcomponents": {
+        "FSTile": {
+          "name": "FSTile",
+          "path": "../../src/shared/foundation-shared-components/components/tiles/FSTile.vue",
+          "jsDocTags": {},
+          "argTypes": {
+            "height": {
+              "name": "height",
+              "description": "",
+              "type": {
+                "name": "union",
+                "value": [
+                  {
+                    "name": "other",
+                    "value": "null",
+                    "required": false
+                  },
+                  {
+                    "name": "string",
+                    "required": false
+                  },
+                  {
+                    "name": "number",
+                    "required": false
+                  },
+                  {
+                    "name": "other",
+                    "value": "string[]",
+                    "required": false
+                  },
+                  {
+                    "name": "other",
+                    "value": "number[]",
+                    "required": false
+                  }
+                ],
+                "required": false
+              },
+              "table": {
+                "type": {
+                  "summary": "string | number | string[] | number[] | null"
+                },
+                "defaultValue": {
+                  "summary": "[170, 156]"
+                },
+                "category": "props"
+              }
+            },
+            "width": {
+              "name": "width",
+              "description": "",
+              "type": {
+                "name": "union",
+                "value": [
+                  {
+                    "name": "other",
+                    "value": "null",
+                    "required": false
+                  },
+                  {
+                    "name": "string",
+                    "required": false
+                  },
+                  {
+                    "name": "number",
+                    "required": false
+                  },
+                  {
+                    "name": "other",
+                    "value": "string[]",
+                    "required": false
+                  },
+                  {
+                    "name": "other",
+                    "value": "number[]",
+                    "required": false
+                  }
+                ],
+                "required": false
+              },
+              "table": {
+                "type": {
+                  "summary": "string | number | string[] | number[] | null"
+                },
+                "defaultValue": {
+                  "summary": "null"
+                },
+                "category": "props"
+              }
+            },
+            "to": {
+              "name": "to",
+              "description": "",
+              "type": {
+                "name": "union",
+                "value": [
+                  {
+                    "name": "other",
+                    "value": "null",
+                    "required": false
+                  },
+                  {
+                    "name": "object",
+                    "value": {},
+                    "required": false
+                  }
+                ],
+                "required": false
+              },
+              "table": {
+                "type": {
+                  "summary": "RouteLocation | null"
+                },
+                "defaultValue": {
+                  "summary": "null"
+                },
+                "category": "props"
+              }
+            },
+            "href": {
+              "name": "href",
+              "description": "",
+              "type": {
+                "name": "union",
+                "value": [
+                  {
+                    "name": "other",
+                    "value": "null",
+                    "required": false
+                  },
+                  {
+                    "name": "string",
+                    "required": false
+                  }
+                ],
+                "required": false
+              },
+              "table": {
+                "type": {
+                  "summary": "string | null"
+                },
+                "defaultValue": {
+                  "summary": "null"
+                },
+                "category": "props"
+              }
+            },
+            "modelValue": {
+              "name": "modelValue",
+              "description": "",
+              "type": {
+                "name": "boolean",
+                "required": false
+              },
+              "table": {
+                "type": {
+                  "summary": "boolean"
+                },
+                "defaultValue": {
+                  "summary": "false"
+                },
+                "category": "props"
+              }
+            },
+            "activeColor": {
+              "name": "activeColor",
+              "description": "",
+              "type": {
+                "name": "string",
+                "required": false
+              },
+              "table": {
+                "type": {
+                  "summary": "string"
+                },
+                "defaultValue": {
+                  "summary": "ColorEnum.Primary"
+                },
+                "category": "props"
+              }
+            },
+            "bottomColor": {
+              "name": "bottomColor",
+              "description": "",
+              "type": {
+                "name": "union",
+                "value": [
+                  {
+                    "name": "other",
+                    "value": "null",
+                    "required": false
+                  },
+                  {
+                    "name": "string",
+                    "required": false
+                  },
+                  {
+                    "name": "other",
+                    "value": "string[]",
+                    "required": false
+                  }
+                ],
+                "required": false
+              },
+              "table": {
+                "type": {
+                  "summary": "string | string[] | null"
+                },
+                "defaultValue": {
+                  "summary": "null"
+                },
+                "category": "props"
+              }
+            },
+            "leftColor": {
+              "name": "leftColor",
+              "description": "",
+              "type": {
+                "name": "union",
+                "value": [
+                  {
+                    "name": "other",
+                    "value": "null",
+                    "required": false
+                  },
+                  {
+                    "name": "string",
+                    "required": false
+                  },
+                  {
+                    "name": "other",
+                    "value": "string[]",
+                    "required": false
+                  }
+                ],
+                "required": false
+              },
+              "table": {
+                "type": {
+                  "summary": "string | string[] | null"
+                },
+                "defaultValue": {
+                  "summary": "null"
+                },
+                "category": "props"
+              }
+            },
+            "selectable": {
+              "name": "selectable",
+              "description": "",
+              "type": {
+                "name": "boolean",
+                "required": false
+              },
+              "table": {
+                "type": {
+                  "summary": "boolean"
+                },
+                "defaultValue": {
+                  "summary": "false"
+                },
+                "category": "props"
+              }
+            },
+            "singleSelect": {
+              "name": "singleSelect",
+              "description": "",
+              "type": {
+                "name": "boolean",
+                "required": false
+              },
+              "table": {
+                "type": {
+                  "summary": "boolean"
+                },
+                "defaultValue": {
+                  "summary": "false"
+                },
+                "category": "props"
+              }
+            },
+            "update:modelValue": {
+              "name": "update:modelValue",
+              "description": "",
+              "type": {
+                "name": "other",
+                "value": "any[]"
+              },
+              "table": {
+                "type": {
+                  "summary": "any[]"
+                },
+                "category": "events"
+              },
+              "control": {
+                "disable": true
+              }
+            },
+            "default": {
+              "name": "default",
+              "description": "",
+              "type": {
+                "name": "other",
+                "value": "{}"
+              },
+              "table": {
+                "type": {
+                  "summary": "{}"
+                },
+                "category": "slots"
+              }
+            },
+            "selectionState": {
+              "name": "selectionState",
+              "description": "",
+              "type": {
+                "name": "other",
+                "value": "{ isSingleSelect: boolean; showCheckbox: boolean; variant: \"background\" | \"standard\"; color: string; listeners: Record<string, (...args: any[]) => void>; }"
+              },
+              "table": {
+                "type": {
+                  "summary": "{ isSingleSelect: boolean; showCheckbox: boolean; variant: \"background\" | \"standard\"; color: string; listeners: Record<string, (...args: any[]) => void>; }"
+                },
+                "category": "exposed"
+              },
+              "control": {
+                "disable": true
+              }
+            },
+            "ColorEnum": {
+              "name": "ColorEnum",
+              "description": "",
+              "type": {
+                "name": "other",
+                "value": "typeof ColorEnum"
+              },
+              "table": {
+                "type": {
+                  "summary": "typeof ColorEnum"
+                },
+                "category": "exposed"
+              },
+              "control": {
+                "disable": true
+              }
+            }
+          },
+          "apiDescription": "## Models\n\nTwo-way bindings. Bind each one with the `v-model` syntax shown next to it — do not pass the prop and listen to its `update:` event separately.\n\n```\nexport type FSTileModels = {\n  /** @default false */\n  modelValue?: boolean; // v-model=\"...\"\n}\n```\n\n## Props\n\n```\nexport type FSTileProps = {\n  /** @default [170, 156] */\n  height?: string | number | string[] | number[] | null;\n  /** @default null */\n  width?: string | number | string[] | number[] | null;\n  /** @default null */\n  to?: RouteLocation | null;\n  /** @default null */\n  href?: string | null;\n  /** @default ColorEnum.Primary */\n  activeColor?: string;\n  /** @default null */\n  bottomColor?: string | string[] | null;\n  /** @default null */\n  leftColor?: string | string[] | null;\n  /** @default false */\n  selectable?: boolean;\n  /** @default false */\n  singleSelect?: boolean;\n}\n```\n\n## Events\n\n```\nexport type FSTileEvents = {\n  \"update:modelValue\": any[];\n}\n```\n\n## Slots\n\nEach slot is typed with the props it passes to its content.\n\n```\nexport type FSTileSlots = {\n  default: {};\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSTileExposed = {\n  selectionState: { isSingleSelect: boolean; showCheckbox: boolean; variant: \"background\" | \"standard\"; color: string; listeners: Record<string, (...args: any[]) => void>; };\n  ColorEnum: typeof ColorEnum;\n}\n```",
+          "renderer": "vue3"
+        }
+      }
+    }
+  }
+}

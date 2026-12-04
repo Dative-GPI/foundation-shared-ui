@@ -1,0 +1,27 @@
+{
+  "components": {
+    "shared-components-autocompletes-autocompleteaddress": {
+      "id": "shared-components-autocompletes-autocompleteaddress",
+      "name": "FSAutocompleteAddress",
+      "path": "./src/stories/shared/autocompletes/AutocompleteAddress.stories.ts",
+      "stories": {
+        "shared-components-autocompletes-autocompleteaddress--default": {
+          "id": "shared-components-autocompletes-autocompleteaddress--default",
+          "name": "Default",
+          "warning": "No static snippet: `modelValue: new Address({\n  placeId: \"ChIJg7vu-43P9EcRRNrbyDxFMDY\",\n  placeLabel: 'Dative, Rue de Norvège, Colombier-Saugnieu, France',\n  formattedAddress: ' 100 Rue de Norvège, 69125 Colombier-Saugnieu',\n  locality: 'Colombier-Saugnieu',\n  country: 'France',\n  latitude: 45.711741,\n  longitude: 5.071675\n})` could not be resolved statically."
+        },
+        "shared-components-autocompletes-autocompleteaddress--variation-empty": {
+          "id": "shared-components-autocompletes-autocompleteaddress--variation-empty",
+          "name": "Variation Empty",
+          "warning": "No static snippet: the story template could not be resolved statically."
+        },
+        "shared-components-autocompletes-autocompleteaddress--reverse-search": {
+          "id": "shared-components-autocompletes-autocompleteaddress--reverse-search",
+          "name": "Reverse Search",
+          "warning": "No static snippet: the `setup` function could not be read statically."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

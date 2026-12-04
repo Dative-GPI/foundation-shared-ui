@@ -1,0 +1,340 @@
+{
+  "components": {
+    "shared-components-snackbar": {
+      "id": "shared-components-snackbar",
+      "name": "FSSnackbar",
+      "path": "./src/stories/shared/Snackbar.stories.ts",
+      "stories": {
+        "shared-components-snackbar--default": {
+          "id": "shared-components-snackbar--default",
+          "name": "Default",
+          "warning": "No static snippet: the story template could not be resolved statically."
+        },
+        "shared-components-snackbar--variations": {
+          "id": "shared-components-snackbar--variations",
+          "name": "Variations",
+          "snippet": "<script lang=\"ts\" setup>\nimport { ref } from \"vue\";\nimport FSButton from '@dative-gpi/foundation-shared-components/components/FSButton.vue';\nimport FSCol from '@dative-gpi/foundation-shared-components/components/FSCol.vue';\nimport FSSnackbar from '@dative-gpi/foundation-shared-components/components/FSSnackbar.vue';\n\nconst snackbar1 = ref(false);\nconst snackbar2 = ref(false);\nconst snackbar3 = ref(false);\nconst snackbar4 = ref(false);\n</script>\n\n<template>\n  <FSCol gap=\"16px\">\n    <FSButton\n      label=\"Success\"\n      color=\"success\"\n      @click=\"snackbar1 = true\"\n    />\n    <FSButton\n      label=\"Error\"\n      color=\"error\"\n      @click=\"snackbar2 = true\"\n    />\n    <FSButton\n      label=\"Warning\"\n      color=\"warning\"\n      @click=\"snackbar3 = true\"\n    />\n    <FSButton\n      label=\"Standard variant\"\n      color=\"primary\"\n      @click=\"snackbar4 = true\"\n    />\n\n    <FSSnackbar\n      v-model=\"snackbar1\"\n      closeButton :timeout=\"5000\"\n      text=\"Operation completed successfully!\"\n      icon=\"mdi-check-circle\"\n      color=\"success\"\n    />\n    <FSSnackbar\n      v-model=\"snackbar2\"\n      closeButton :timeout=\"5000\"\n      text=\"An error occurred. Please try again.\"\n      icon=\"mdi-alert-circle\"\n      color=\"error\"\n    />\n    <FSSnackbar\n      v-model=\"snackbar3\"\n      closeButton :timeout=\"5000\"\n      text=\"Warning: This action cannot be undone.\"\n      icon=\"mdi-alert\"\n      color=\"warning\"\n    />\n    <FSSnackbar\n      v-model=\"snackbar4\"\n      closeButton :timeout=\"5000\"\n      text=\"This is an informational message.\"\n      icon=\"mdi-information\"\n      color=\"primary\"\n      variant=\"standard\"\n    />\n  </FSCol>\n</template>",
+          "template": [
+            "<script lang=\"ts\" setup>\nimport { ref } from \"vue\";\nimport FSButton from '@dative-gpi/foundation-shared-components/components/FSButton.vue';\nimport FSCol from '@dative-gpi/foundation-shared-components/components/FSCol.vue';\nimport FSSnackbar from '@dative-gpi/foundation-shared-components/components/FSSnackbar.vue';\n\nconst snackbar1 = ref(false);\nconst snackbar2 = ref(false);\nconst snackbar3 = ref(false);\nconst snackbar4 = ref(false);\n</script>\n\n<template>\n  <FSCol gap=\"16px\">\n    <FSButton\n      label=\"Success\"\n      color=\"success\"\n      @click=\"snackbar1 = true\"\n    />\n    <FSButton\n      label=\"Error\"\n      color=\"error\"\n      @click=\"snackbar2 = true\"\n    />\n    <FSButton\n      label=\"Warning\"\n      color=\"warning\"\n      @click=\"snackbar3 = true\"\n    />\n    <FSButton\n      label=\"Standard variant\"\n      color=\"primary\"\n      @click=\"snackbar4 = true\"\n    />\n\n    <FSSnackbar\n      v-model=\"snackbar1\"",
+            {
+              "kind": "attr",
+              "arg": "closeButton",
+              "text": "\n      closeButton",
+              "space": "\n      "
+            },
+            {
+              "kind": "attr",
+              "arg": "timeout",
+              "text": " :timeout=\"5000\"",
+              "space": " "
+            },
+            {
+              "kind": "props",
+              "except": [
+                "modelValue",
+                "model-value",
+                "text",
+                "icon",
+                "color",
+                "closeButton",
+                "timeout",
+                "default",
+                "actions"
+              ],
+              "separator": " ",
+              "spread": true,
+              "text": "",
+              "space": " "
+            },
+            "\n      text=\"Operation completed successfully!\"\n      icon=\"mdi-check-circle\"\n      color=\"success\"\n    />\n    <FSSnackbar\n      v-model=\"snackbar2\"",
+            {
+              "kind": "attr",
+              "arg": "closeButton",
+              "text": "\n      closeButton",
+              "space": "\n      "
+            },
+            {
+              "kind": "attr",
+              "arg": "timeout",
+              "text": " :timeout=\"5000\"",
+              "space": " "
+            },
+            {
+              "kind": "props",
+              "except": [
+                "modelValue",
+                "model-value",
+                "text",
+                "icon",
+                "color",
+                "closeButton",
+                "timeout",
+                "default",
+                "actions"
+              ],
+              "separator": " ",
+              "spread": true,
+              "text": "",
+              "space": " "
+            },
+            "\n      text=\"An error occurred. Please try again.\"\n      icon=\"mdi-alert-circle\"\n      color=\"error\"\n    />\n    <FSSnackbar\n      v-model=\"snackbar3\"",
+            {
+              "kind": "attr",
+              "arg": "closeButton",
+              "text": "\n      closeButton",
+              "space": "\n      "
+            },
+            {
+              "kind": "attr",
+              "arg": "timeout",
+              "text": " :timeout=\"5000\"",
+              "space": " "
+            },
+            {
+              "kind": "props",
+              "except": [
+                "modelValue",
+                "model-value",
+                "text",
+                "icon",
+                "color",
+                "closeButton",
+                "timeout",
+                "default",
+                "actions"
+              ],
+              "separator": " ",
+              "spread": true,
+              "text": "",
+              "space": " "
+            },
+            "\n      text=\"Warning: This action cannot be undone.\"\n      icon=\"mdi-alert\"\n      color=\"warning\"\n    />\n    <FSSnackbar\n      v-model=\"snackbar4\"",
+            {
+              "kind": "attr",
+              "arg": "closeButton",
+              "text": "\n      closeButton",
+              "space": "\n      "
+            },
+            {
+              "kind": "attr",
+              "arg": "timeout",
+              "text": " :timeout=\"5000\"",
+              "space": " "
+            },
+            {
+              "kind": "props",
+              "except": [
+                "modelValue",
+                "model-value",
+                "text",
+                "icon",
+                "color",
+                "variant",
+                "closeButton",
+                "timeout",
+                "default",
+                "actions"
+              ],
+              "separator": " ",
+              "spread": true,
+              "text": "",
+              "space": " "
+            },
+            "\n      text=\"This is an informational message.\"\n      icon=\"mdi-information\"\n      color=\"primary\"\n      variant=\"standard\"\n    />\n  </FSCol>\n</template>"
+          ]
+        },
+        "shared-components-snackbar--positions": {
+          "id": "shared-components-snackbar--positions",
+          "name": "Positions",
+          "snippet": "<script lang=\"ts\" setup>\nimport { ref } from \"vue\";\nimport FSButton from '@dative-gpi/foundation-shared-components/components/FSButton.vue';\nimport FSCol from '@dative-gpi/foundation-shared-components/components/FSCol.vue';\nimport FSSnackbar from '@dative-gpi/foundation-shared-components/components/FSSnackbar.vue';\n\nconst snackbarTop = ref(false);\nconst snackbarBottom = ref(false);\nconst snackbarTopRight = ref(false);\nconst snackbarBottomLeft = ref(false);\n</script>\n\n<template>\n  <FSCol gap=\"16px\">\n    <FSButton label=\"Top\" @click=\"snackbarTop = true\" />\n    <FSButton label=\"Bottom\" @click=\"snackbarBottom = true\" />\n    <FSButton label=\"Top Right\" @click=\"snackbarTopRight = true\" />\n    <FSButton label=\"Bottom Left\" @click=\"snackbarBottomLeft = true\" />\n\n    <FSSnackbar\n      v-model=\"snackbarTop\"\n      closeButton :timeout=\"3000\"\n      text=\"Message at top\"\n      location=\"top\"\n    />\n    <FSSnackbar\n      v-model=\"snackbarBottom\"\n      closeButton :timeout=\"3000\"\n      text=\"Message at bottom\"\n      location=\"bottom\"\n    />\n    <FSSnackbar\n      v-model=\"snackbarTopRight\"\n      closeButton :timeout=\"3000\"\n      text=\"Message at top right\"\n      location=\"top right\"\n    />\n    <FSSnackbar\n      v-model=\"snackbarBottomLeft\"\n      closeButton :timeout=\"3000\"\n      text=\"Message at bottom left\"\n      location=\"bottom left\"\n    />\n  </FSCol>\n</template>",
+          "template": [
+            "<script lang=\"ts\" setup>\nimport { ref } from \"vue\";\nimport FSButton from '@dative-gpi/foundation-shared-components/components/FSButton.vue';\nimport FSCol from '@dative-gpi/foundation-shared-components/components/FSCol.vue';\nimport FSSnackbar from '@dative-gpi/foundation-shared-components/components/FSSnackbar.vue';\n\nconst snackbarTop = ref(false);\nconst snackbarBottom = ref(false);\nconst snackbarTopRight = ref(false);\nconst snackbarBottomLeft = ref(false);\n</script>\n\n<template>\n  <FSCol gap=\"16px\">\n    <FSButton label=\"Top\" @click=\"snackbarTop = true\" />\n    <FSButton label=\"Bottom\" @click=\"snackbarBottom = true\" />\n    <FSButton label=\"Top Right\" @click=\"snackbarTopRight = true\" />\n    <FSButton label=\"Bottom Left\" @click=\"snackbarBottomLeft = true\" />\n\n    <FSSnackbar\n      v-model=\"snackbarTop\"",
+            {
+              "kind": "attr",
+              "arg": "closeButton",
+              "text": "\n      closeButton",
+              "space": "\n      "
+            },
+            {
+              "kind": "attr",
+              "arg": "timeout",
+              "text": " :timeout=\"3000\"",
+              "space": " "
+            },
+            {
+              "kind": "props",
+              "except": [
+                "modelValue",
+                "model-value",
+                "text",
+                "location",
+                "closeButton",
+                "timeout",
+                "default",
+                "actions"
+              ],
+              "separator": " ",
+              "spread": true,
+              "text": "",
+              "space": " "
+            },
+            "\n      text=\"Message at top\"\n      location=\"top\"\n    />\n    <FSSnackbar\n      v-model=\"snackbarBottom\"",
+            {
+              "kind": "attr",
+              "arg": "closeButton",
+              "text": "\n      closeButton",
+              "space": "\n      "
+            },
+            {
+              "kind": "attr",
+              "arg": "timeout",
+              "text": " :timeout=\"3000\"",
+              "space": " "
+            },
+            {
+              "kind": "props",
+              "except": [
+                "modelValue",
+                "model-value",
+                "text",
+                "location",
+                "closeButton",
+                "timeout",
+                "default",
+                "actions"
+              ],
+              "separator": " ",
+              "spread": true,
+              "text": "",
+              "space": " "
+            },
+            "\n      text=\"Message at bottom\"\n      location=\"bottom\"\n    />\n    <FSSnackbar\n      v-model=\"snackbarTopRight\"",
+            {
+              "kind": "attr",
+              "arg": "closeButton",
+              "text": "\n      closeButton",
+              "space": "\n      "
+            },
+            {
+              "kind": "attr",
+              "arg": "timeout",
+              "text": " :timeout=\"3000\"",
+              "space": " "
+            },
+            {
+              "kind": "props",
+              "except": [
+                "modelValue",
+                "model-value",
+                "text",
+                "location",
+                "closeButton",
+                "timeout",
+                "default",
+                "actions"
+              ],
+              "separator": " ",
+              "spread": true,
+              "text": "",
+              "space": " "
+            },
+            "\n      text=\"Message at top right\"\n      location=\"top right\"\n    />\n    <FSSnackbar\n      v-model=\"snackbarBottomLeft\"",
+            {
+              "kind": "attr",
+              "arg": "closeButton",
+              "text": "\n      closeButton",
+              "space": "\n      "
+            },
+            {
+              "kind": "attr",
+              "arg": "timeout",
+              "text": " :timeout=\"3000\"",
+              "space": " "
+            },
+            {
+              "kind": "props",
+              "except": [
+                "modelValue",
+                "model-value",
+                "text",
+                "location",
+                "closeButton",
+                "timeout",
+                "default",
+                "actions"
+              ],
+              "separator": " ",
+              "spread": true,
+              "text": "",
+              "space": " "
+            },
+            "\n      text=\"Message at bottom left\"\n      location=\"bottom left\"\n    />\n  </FSCol>\n</template>"
+          ]
+        },
+        "shared-components-snackbar--with-custom-actions": {
+          "id": "shared-components-snackbar--with-custom-actions",
+          "name": "With Custom Actions",
+          "warning": "No static snippet: `setup` references `alert`, which the snippet cannot declare."
+        },
+        "shared-components-snackbar--multi-line": {
+          "id": "shared-components-snackbar--multi-line",
+          "name": "Multi Line",
+          "snippet": "<script lang=\"ts\" setup>\nimport { ref } from \"vue\";\nimport FSButton from '@dative-gpi/foundation-shared-components/components/FSButton.vue';\nimport FSCol from '@dative-gpi/foundation-shared-components/components/FSCol.vue';\nimport FSSnackbar from '@dative-gpi/foundation-shared-components/components/FSSnackbar.vue';\n\nconst snackbar = ref(false);\n</script>\n\n<template>\n  <FSCol gap=\"16px\">\n    <FSButton\n      label=\"Show multi-line\"\n      @click=\"snackbar = true\"\n    />\n\n    <FSSnackbar\n      v-model=\"snackbar\"\n      closeButton icon=\"mdi-information\" multiLine text=\"This is a longer message that might need multiple lines to display all the information properly. This is a longer message that might need multiple lines to display all the information properly.\" :timeout=\"7000\"\n    />\n  </FSCol>\n</template>",
+          "template": [
+            "<script lang=\"ts\" setup>\nimport { ref } from \"vue\";\nimport FSButton from '@dative-gpi/foundation-shared-components/components/FSButton.vue';\nimport FSCol from '@dative-gpi/foundation-shared-components/components/FSCol.vue';\nimport FSSnackbar from '@dative-gpi/foundation-shared-components/components/FSSnackbar.vue';\n\nconst snackbar = ref(false);\n</script>\n\n<template>\n  <FSCol gap=\"16px\">\n    <FSButton\n      label=\"Show multi-line\"\n      @click=\"snackbar = true\"\n    />\n\n    <FSSnackbar\n      v-model=\"snackbar\"",
+            {
+              "kind": "attr",
+              "arg": "closeButton",
+              "text": "\n      closeButton",
+              "space": "\n      "
+            },
+            {
+              "kind": "attr",
+              "arg": "icon",
+              "text": " icon=\"mdi-information\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "multiLine",
+              "text": " multiLine",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "text",
+              "text": " text=\"This is a longer message that might need multiple lines to display all the information properly. This is a longer message that might need multiple lines to display all the information properly.\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "timeout",
+              "text": " :timeout=\"7000\"",
+              "space": " "
+            },
+            {
+              "kind": "props",
+              "except": [
+                "modelValue",
+                "model-value",
+                "text",
+                "icon",
+                "multiLine",
+                "closeButton",
+                "timeout",
+                "default",
+                "actions"
+              ],
+              "separator": " ",
+              "spread": true,
+              "text": "",
+              "space": " "
+            },
+            "\n    />\n  </FSCol>\n</template>"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

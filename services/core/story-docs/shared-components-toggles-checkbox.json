@@ -1,0 +1,17 @@
+{
+  "components": {
+    "shared-components-toggles-checkbox": {
+      "id": "shared-components-toggles-checkbox",
+      "name": "FSCheckbox",
+      "path": "./src/stories/shared/toggles/Checkbox.stories.ts",
+      "stories": {
+        "shared-components-toggles-checkbox--variations": {
+          "id": "shared-components-toggles-checkbox--variations",
+          "name": "Variations",
+          "warning": "No static snippet: the `render` function could not be resolved statically."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

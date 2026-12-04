@@ -1,0 +1,47 @@
+{
+  "components": {
+    "shared-components-input-fields-richtextfield": {
+      "id": "shared-components-input-fields-richtextfield",
+      "name": "FSRichTextField",
+      "path": "./src/stories/shared/inputFields/RichTextField.stories.ts",
+      "stories": {
+        "shared-components-input-fields-richtextfield--default": {
+          "id": "shared-components-input-fields-richtextfield--default",
+          "name": "Default",
+          "warning": "No static snippet: the story template could not be resolved statically."
+        },
+        "shared-components-input-fields-richtextfield--markdown": {
+          "id": "shared-components-input-fields-richtextfield--markdown",
+          "name": "Markdown",
+          "warning": "No static snippet: the story template could not be resolved statically."
+        },
+        "shared-components-input-fields-richtextfield--empty": {
+          "id": "shared-components-input-fields-richtextfield--empty",
+          "name": "Empty",
+          "warning": "No static snippet: the story template could not be resolved statically."
+        },
+        "shared-components-input-fields-richtextfield--disabled": {
+          "id": "shared-components-input-fields-richtextfield--disabled",
+          "name": "Disabled",
+          "warning": "No static snippet: the story template could not be resolved statically."
+        },
+        "shared-components-input-fields-richtextfield--readonly": {
+          "id": "shared-components-input-fields-richtextfield--readonly",
+          "name": "Readonly",
+          "warning": "No static snippet: the story template could not be resolved statically."
+        },
+        "shared-components-input-fields-richtextfield--readonly-markdown": {
+          "id": "shared-components-input-fields-richtextfield--readonly-markdown",
+          "name": "Readonly Markdown",
+          "warning": "No static snippet: the story template could not be resolved statically."
+        },
+        "shared-components-input-fields-richtextfield--readonly-empty": {
+          "id": "shared-components-input-fields-richtextfield--readonly-empty",
+          "name": "Readonly Empty",
+          "warning": "No static snippet: the story template could not be resolved statically."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

@@ -1,0 +1,32 @@
+{
+  "components": {
+    "core-components-customproperties-metafield": {
+      "id": "core-components-customproperties-metafield",
+      "name": "FSMetaField",
+      "path": "./src/stories/core/customProperties/MetaField.stories.ts",
+      "stories": {
+        "core-components-customproperties-metafield--default": {
+          "id": "core-components-customproperties-metafield--default",
+          "name": "Default",
+          "warning": "No static snippet: the story template could not be resolved statically."
+        },
+        "core-components-customproperties-metafield--boolean": {
+          "id": "core-components-customproperties-metafield--boolean",
+          "name": "Boolean",
+          "warning": "No static snippet: the story template could not be resolved statically."
+        },
+        "core-components-customproperties-metafield--allowed-values": {
+          "id": "core-components-customproperties-metafield--allowed-values",
+          "name": "Allowed Values",
+          "warning": "No static snippet: the story template could not be resolved statically."
+        },
+        "core-components-customproperties-metafield--date": {
+          "id": "core-components-customproperties-metafield--date",
+          "name": "Date",
+          "warning": "No static snippet: the story template could not be resolved statically."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

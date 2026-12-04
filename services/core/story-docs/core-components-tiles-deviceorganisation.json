@@ -1,0 +1,17 @@
+{
+  "components": {
+    "core-components-tiles-deviceorganisation": {
+      "id": "core-components-tiles-deviceorganisation",
+      "name": "FSDeviceOrganisationTile",
+      "path": "./src/stories/core/tiles/DeviceOrganisation.stories.ts",
+      "stories": {
+        "core-components-tiles-deviceorganisation--variations": {
+          "id": "core-components-tiles-deviceorganisation--variations",
+          "name": "Variations",
+          "warning": "No static snippet: the `render` function could not be resolved statically."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

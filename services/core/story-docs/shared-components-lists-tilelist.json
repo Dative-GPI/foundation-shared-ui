@@ -1,0 +1,58 @@
+{
+  "components": {
+    "shared-components-lists-tilelist": {
+      "id": "shared-components-lists-tilelist",
+      "name": "FSTileList",
+      "path": "./src/stories/shared/lists/TileList.stories.ts",
+      "stories": {
+        "shared-components-lists-tilelist--default": {
+          "id": "shared-components-lists-tilelist--default",
+          "name": "Default",
+          "snippet": "<script lang=\"ts\" setup>\nimport { ColorEnum } from \"@dative-gpi/foundation-shared-components/models\";\nimport { ref } from \"vue\";\nimport FSTileList from '@dative-gpi/foundation-shared-components/components/lists/FSTileList.vue';\n\nconst items = [\n  {\n    id: \"1\",\n    imageId: \"1\",\n    label: \"Test 1\"\n  },\n  {\n    id: \"2\",\n    imageId: \"2\",\n    label: \"Test 2\"\n  },\n  {\n    id: \"3\",\n    icon: \"mdi-account\",\n    label: \"Test 3\",\n    code: \"Code 3\"\n  },\n  {\n    id: \"4\",\n    label: \"Test 4\"\n  },\n];\n\nconst selectedIds = ref<string[]>([]);\nconst getTileProps = (item: any) => ({\n  leftColor: item.id === \"1\" ? ColorEnum.Error : null,\n  bottomColor: item.id === \"3\" ? ColorEnum.Primary : null,\n});\n</script>\n\n<template>\n  <FSTileList\n    :items=\"items\" searchable selectable\n    v-model=\"selectedIds\"\n    :tileProps=\"getTileProps\"\n  />\n</template>",
+          "template": [
+            "<script lang=\"ts\" setup>\nimport { ColorEnum } from \"@dative-gpi/foundation-shared-components/models\";\nimport { ref } from \"vue\";\nimport FSTileList from '@dative-gpi/foundation-shared-components/components/lists/FSTileList.vue';\n\nconst items = ",
+            {
+              "kind": "value",
+              "in": "script",
+              "arg": "items",
+              "text": "[\n  {\n    id: \"1\",\n    imageId: \"1\",\n    label: \"Test 1\"\n  },\n  {\n    id: \"2\",\n    imageId: \"2\",\n    label: \"Test 2\"\n  },\n  {\n    id: \"3\",\n    icon: \"mdi-account\",\n    label: \"Test 3\",\n    code: \"Code 3\"\n  },\n  {\n    id: \"4\",\n    label: \"Test 4\"\n  },\n]"
+            },
+            ";\n\nconst selectedIds = ref<string[]>([]);\nconst getTileProps = (item: any) => ({\n  leftColor: item.id === \"1\" ? ColorEnum.Error : null,\n  bottomColor: item.id === \"3\" ? ColorEnum.Primary : null,\n});\n</script>\n\n<template>\n  <FSTileList\n    :items=\"items\"",
+            {
+              "kind": "attr",
+              "arg": "searchable",
+              "text": " searchable",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "selectable",
+              "text": " selectable",
+              "space": " "
+            },
+            {
+              "kind": "props",
+              "except": [
+                "modelValue",
+                "model-value",
+                "tileProps",
+                "tile-props",
+                "items",
+                "searchable",
+                "selectable",
+                "action",
+                "item.tile"
+              ],
+              "separator": " ",
+              "spread": true,
+              "text": "",
+              "space": " "
+            },
+            "\n    v-model=\"selectedIds\"\n    :tileProps=\"getTileProps\"\n  />\n</template>"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

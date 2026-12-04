@@ -1,0 +1,27 @@
+{
+  "components": {
+    "shared-components-editimage-editimageui": {
+      "id": "shared-components-editimage-editimageui",
+      "name": "FSEditImageUI",
+      "path": "./src/stories/shared/EditImageUI.stories.ts",
+      "stories": {
+        "shared-components-editimage-editimageui--default": {
+          "id": "shared-components-editimage-editimageui--default",
+          "name": "Default",
+          "warning": "No static snippet: the `render` function could not be resolved statically."
+        },
+        "shared-components-editimage-editimageui--variation-full": {
+          "id": "shared-components-editimage-editimageui--variation-full",
+          "name": "Variation Full",
+          "warning": "No static snippet: the `render` function could not be resolved statically."
+        },
+        "shared-components-editimage-editimageui--variation-full-source": {
+          "id": "shared-components-editimage-editimageui--variation-full-source",
+          "name": "Variation Full Source",
+          "warning": "No static snippet: the `render` function could not be resolved statically."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

@@ -1,0 +1,17 @@
+{
+  "components": {
+    "shared-components-lists-grid": {
+      "id": "shared-components-lists-grid",
+      "name": "FSGrid",
+      "path": "./src/stories/shared/Grid.stories.ts",
+      "stories": {
+        "shared-components-lists-grid--variations": {
+          "id": "shared-components-lists-grid--variations",
+          "name": "Variations",
+          "warning": "No static snippet: the `render` function could not be resolved statically."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

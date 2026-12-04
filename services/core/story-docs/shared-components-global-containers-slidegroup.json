@@ -1,0 +1,41 @@
+{
+  "components": {
+    "shared-components-global-containers-slidegroup": {
+      "id": "shared-components-global-containers-slidegroup",
+      "name": "FSSlideGroup",
+      "path": "./src/stories/shared/global/containers/SlideGroup.stories.ts",
+      "stories": {
+        "shared-components-global-containers-slidegroup--default": {
+          "id": "shared-components-global-containers-slidegroup--default",
+          "name": "Default",
+          "snippet": "<script lang=\"ts\" setup>\nimport FSRow from '@dative-gpi/foundation-shared-components/components/FSRow.vue';\nimport FSSlideGroup from '@dative-gpi/foundation-shared-components/components/FSSlideGroup.vue';\n</script>\n\n<template>\n  <div style=\"display: flex; flex-direction: column; border: 1px dotted black;\">\n    <FSSlideGroup \n      width=\"600px\"\n      height=\"fit-content\"\n    >\n      <FSRow width=\"fit-content\" style=\"background-color: palegreen; padding: 4px;\">\n        <div v-for=\"(item, index) in 10\" :key=\"index\" style=\"display: flex; width: 62px; height: 32px; padding: 4px; background-color: blanchedalmond;\">\n          item {{ index + 1 }}\n        </div>\n      </FSRow>\n    </FSSlideGroup>\n  </div>\n</template>",
+          "template": [
+            "<script lang=\"ts\" setup>\nimport FSRow from '@dative-gpi/foundation-shared-components/components/FSRow.vue';\nimport FSSlideGroup from '@dative-gpi/foundation-shared-components/components/FSSlideGroup.vue';\n</script>\n\n<template>\n  <div style=\"display: flex; flex-direction: column; border: 1px dotted black;\">\n    <FSSlideGroup",
+            {
+              "kind": "attr",
+              "arg": "width",
+              "text": " \n      width=\"600px\"",
+              "space": " \n      "
+            },
+            {
+              "kind": "attr",
+              "arg": "height",
+              "text": "\n      height=\"fit-content\"",
+              "space": "\n      "
+            },
+            "\n    >\n      <FSRow",
+            {
+              "kind": "attr",
+              "arg": "height",
+              "name": "width",
+              "text": " width=\"fit-content\"",
+              "space": " "
+            },
+            " style=\"background-color: palegreen; padding: 4px;\">\n        <div v-for=\"(item, index) in 10\" :key=\"index\" style=\"display: flex; width: 62px; height: 32px; padding: 4px; background-color: blanchedalmond;\">\n          item {{ index + 1 }}\n        </div>\n      </FSRow>\n    </FSSlideGroup>\n  </div>\n</template>"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

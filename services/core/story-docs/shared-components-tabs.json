@@ -1,0 +1,27 @@
+{
+  "components": {
+    "shared-components-tabs": {
+      "id": "shared-components-tabs",
+      "name": "FSTabs",
+      "path": "./src/stories/shared/Tabs.stories.ts",
+      "stories": {
+        "shared-components-tabs--scrolls": {
+          "id": "shared-components-tabs--scrolls",
+          "name": "Scrolls",
+          "warning": "No static snippet: the `render` function could not be resolved statically."
+        },
+        "shared-components-tabs--variations": {
+          "id": "shared-components-tabs--variations",
+          "name": "Variations",
+          "warning": "No static snippet: the `render` function could not be resolved statically."
+        },
+        "shared-components-tabs--errors": {
+          "id": "shared-components-tabs--errors",
+          "name": "Errors",
+          "warning": "No static snippet: the `render` function could not be resolved statically."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

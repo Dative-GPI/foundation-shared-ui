@@ -1,0 +1,17 @@
+{
+  "components": {
+    "core-components-lists-tile-lists-tiledashboardslist": {
+      "id": "core-components-lists-tile-lists-tiledashboardslist",
+      "name": "FSTileDashboardsList",
+      "path": "./src/stories/core/lists/tileLists/TileDashboardsList.stories.ts",
+      "stories": {
+        "core-components-lists-tile-lists-tiledashboardslist--default": {
+          "id": "core-components-lists-tile-lists-tiledashboardslist--default",
+          "name": "Default",
+          "warning": "No static snippet: the story template could not be resolved statically."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

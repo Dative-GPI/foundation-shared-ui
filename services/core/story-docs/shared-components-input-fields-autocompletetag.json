@@ -1,0 +1,17 @@
+{
+  "components": {
+    "shared-components-input-fields-autocompletetag": {
+      "id": "shared-components-input-fields-autocompletetag",
+      "name": "FSAutocompleteTag",
+      "path": "./src/stories/shared/autocompletes/AutocompleteTag.stories.ts",
+      "stories": {
+        "shared-components-input-fields-autocompletetag--variations": {
+          "id": "shared-components-input-fields-autocompletetag--variations",
+          "name": "Variations",
+          "warning": "No static snippet: the `render` function could not be resolved statically."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

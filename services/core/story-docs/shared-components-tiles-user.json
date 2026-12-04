@@ -1,0 +1,17 @@
+{
+  "components": {
+    "shared-components-tiles-user": {
+      "id": "shared-components-tiles-user",
+      "name": "FSUserTileUI",
+      "path": "./src/stories/shared/tiles/User.stories.ts",
+      "stories": {
+        "shared-components-tiles-user--default": {
+          "id": "shared-components-tiles-user--default",
+          "name": "Default",
+          "warning": "No static snippet: the story template could not be resolved statically."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

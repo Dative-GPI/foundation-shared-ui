@@ -1,0 +1,20 @@
+{
+  "components": {
+    "shared-animations-usecountup": {
+      "id": "shared-animations-usecountup",
+      "name": "useCountUp",
+      "path": "./src/stories/shared/animations/CountUpAnimation.stories.ts",
+      "stories": {
+        "shared-animations-usecountup--default": {
+          "id": "shared-animations-usecountup--default",
+          "name": "Default"
+        },
+        "shared-animations-usecountup--start-on-visible": {
+          "id": "shared-animations-usecountup--start-on-visible",
+          "name": "Start On Visible"
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

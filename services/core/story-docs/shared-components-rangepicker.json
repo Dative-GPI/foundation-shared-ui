@@ -1,0 +1,22 @@
+{
+  "components": {
+    "shared-components-rangepicker": {
+      "id": "shared-components-rangepicker",
+      "name": "FSRangePicker",
+      "path": "./src/stories/shared/RangePicker.stories.ts",
+      "stories": {
+        "shared-components-rangepicker--default": {
+          "id": "shared-components-rangepicker--default",
+          "name": "Default",
+          "warning": "No static snippet: the story template could not be resolved statically."
+        },
+        "shared-components-rangepicker--with-refresh": {
+          "id": "shared-components-rangepicker--with-refresh",
+          "name": "With Refresh",
+          "warning": "No static snippet: the `setup` function could not be read statically."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

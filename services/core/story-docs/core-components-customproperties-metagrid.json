@@ -1,0 +1,82 @@
+{
+  "components": {
+    "core-components-customproperties-metagrid": {
+      "id": "core-components-customproperties-metagrid",
+      "name": "FSMetaGrid",
+      "path": "./src/stories/core/customProperties/MetaGrid.stories.ts",
+      "stories": {
+        "core-components-customproperties-metagrid--default": {
+          "id": "core-components-customproperties-metagrid--default",
+          "name": "Default",
+          "snippet": "<script lang=\"ts\" setup>\nimport FSMetaGrid from '@dative-gpi/foundation-core-components/components/customProperties/FSMetaGrid.vue';\n\nconst items = [{\n    label: \"Permission 1\",\n    code: \"permission1\",\n    value: \"1\",\n    hideDefault: false\n  }, {\n    label: \"Permission 2\",\n    code: \"permission2\",\n    value: \"2\",\n    hideDefault: false\n  }, {\n    label: \"Permission 3\",\n    code: \"permission3\",\n    value: \"3\",\n    hideDefault: false\n  }, {\n    label: \"Permission 4\",\n    code: \"permission4\",\n    value: \"4\",\n    hideDefault: false\n  }, {\n    label: \"Permission 5\",\n    code: \"permission5\",\n    value: \"5\",\n    hideDefault: true\n  }, {\n    label: \"CustomString\",\n    code: \"meta.property1\",\n    value: \"\",\n    hideDefault: false\n  }, {\n    label: \"CustomIcon\",\n    code: \"meta.property2\",\n    value: \"\",\n    hideDefault: true\n  }, {\n    label: \"Dernière maintenance\",\n    code: \"meta.lastMaintenance\",\n    value: \"\",\n    hideDefault: true\n  }\n];\n\nconst meta = {\n  property1: \"meta1\",\n  property2: \"mdi-ab-testing\",\n  lastMaintenance: \"1704346065004\"\n};\n</script>\n\n<template>\n  <div style=\"display: flex; flex-direction: column; gap: 10px;\">\n    <div style=\"display: flex; gap: 10px;\">\n      <FSMetaGrid\n        :items=\"items\" :meta=\"meta\"\n      />\n    </div>\n  </div>\n</template>",
+          "template": [
+            "<script lang=\"ts\" setup>\nimport FSMetaGrid from '@dative-gpi/foundation-core-components/components/customProperties/FSMetaGrid.vue';\n\nconst items = ",
+            {
+              "kind": "value",
+              "in": "script",
+              "arg": "items",
+              "text": "[{\n    label: \"Permission 1\",\n    code: \"permission1\",\n    value: \"1\",\n    hideDefault: false\n  }, {\n    label: \"Permission 2\",\n    code: \"permission2\",\n    value: \"2\",\n    hideDefault: false\n  }, {\n    label: \"Permission 3\",\n    code: \"permission3\",\n    value: \"3\",\n    hideDefault: false\n  }, {\n    label: \"Permission 4\",\n    code: \"permission4\",\n    value: \"4\",\n    hideDefault: false\n  }, {\n    label: \"Permission 5\",\n    code: \"permission5\",\n    value: \"5\",\n    hideDefault: true\n  }, {\n    label: \"CustomString\",\n    code: \"meta.property1\",\n    value: \"\",\n    hideDefault: false\n  }, {\n    label: \"CustomIcon\",\n    code: \"meta.property2\",\n    value: \"\",\n    hideDefault: true\n  }, {\n    label: \"Dernière maintenance\",\n    code: \"meta.lastMaintenance\",\n    value: \"\",\n    hideDefault: true\n  }\n]"
+            },
+            ";\n\nconst meta = ",
+            {
+              "kind": "value",
+              "in": "script",
+              "arg": "meta",
+              "text": "{\n  property1: \"meta1\",\n  property2: \"mdi-ab-testing\",\n  lastMaintenance: \"1704346065004\"\n}"
+            },
+            ";\n</script>\n\n<template>\n  <div style=\"display: flex; flex-direction: column; gap: 10px;\">\n    <div style=\"display: flex; gap: 10px;\">\n      <FSMetaGrid\n        :items=\"items\" :meta=\"meta\"",
+            {
+              "kind": "props",
+              "except": [
+                "items",
+                "meta"
+              ],
+              "separator": " ",
+              "spread": true,
+              "text": "",
+              "space": " "
+            },
+            "\n      />\n    </div>\n  </div>\n</template>"
+          ],
+          "warning": "Incomplete snippet: `customProperties: [{\n  id: \"3\",\n  code: \"property1\",\n  label: \"CustomString\",\n  categoryLabel: \"Category\",\n  index: 0,\n  entity: 1,\n  dataType: PropertyDataType.String,\n  readOnlyCore: false,\n  readOnlyAdmin: false,\n  defaultValue: \"\",\n  history: false,\n  historySize: 0,\n  colorful: true,\n  colorMap: [{\n    priority: 2,\n    filterType: FilterType.Equal,\n    filterValues: [\"Bingo\"],\n    color: \"#00FF00\"\n  }, {\n    priority: 1,\n    filterType: FilterType.None,\n    filterValues: [],\n    color: \"#FF0000\"\n  }],\n  useOnlyAllowedValues: false,\n  allowedValues: {}\n}, {\n  id: \"2\",\n  code: \"property2\",\n  label: \"CustomIcon\",\n  categoryLabel: \"Category\",\n  index: 0,\n  entity: 1,\n  dataType: PropertyDataType.Icon,\n  readOnlyCore: false,\n  readOnlyAdmin: false,\n  defaultValue: \"\",\n  history: false,\n  historySize: 0,\n  colorful: true,\n  colorMap: [{\n    priority: 2,\n    filterType: FilterType.Equal,\n    filterValues: [\"Bingo\"],\n    color: \"#00FF00\"\n  }, {\n    priority: 1,\n    filterType: FilterType.None,\n    filterValues: [],\n    color: \"#FF0000\"\n  }],\n  useOnlyAllowedValues: false,\n  allowedValues: {}\n},\n{\n  id: \"1\",\n  allowedValues: {},\n  categoryLabel: \"Entretien\",\n  code: \"lastMaintenance\",\n  defaultValue: \"\",\n  colorMap: [\n    {\n        \"priority\": 2,\n        \"filterType\": FilterType.More,\n        \"filterValues\": [\n          \"now + 1M\"\n        ],\n        \"color\": \"#00FF00\"\n    },\n    {\n        \"priority\": 1,\n        \"filterType\": FilterType.More,\n        \"filterValues\": [\n          \"now + 4M\"\n        ],\n        \"color\": \"#00B0FF\"\n    },\n    {\n      \"priority\": 0,\n      \"filterType\": FilterType.LessOrEqual,\n      \"filterValues\": [\n        \"now + 4M\"\n      ],\n      \"color\": \"#FF0000\"\n  }\n  ],\n  colorful: true,\n  dataType: 3,\n  entity: PropertyEntity.Device,\n  history: false,\n  historySize: 10,\n  index: 5,\n  label: \"Dernière maintenance\",\n  readOnlyAdmin: false,\n  readOnlyCore: true,\n  useOnlyAllowedValues: false\n}]` could not be resolved statically."
+        },
+        "core-components-customproperties-metagrid--variations": {
+          "id": "core-components-customproperties-metagrid--variations",
+          "name": "Variations",
+          "snippet": "<script lang=\"ts\" setup>\nimport FSIcon from '@dative-gpi/foundation-shared-components/components/FSIcon.vue';\nimport FSMetaGrid from '@dative-gpi/foundation-core-components/components/customProperties/FSMetaGrid.vue';\n\nconst items = [{\n  label: \"Permission 1\",\n  code: \"permission1\",\n  value: \"1\",\n  hideDefault: false\n}, {\n  label: \"Permission 2\",\n  code: \"permission2\",\n  value: \"2\",\n  hideDefault: false\n}, {\n  label: \"Permission 3\",\n  code: \"permission3\",\n  value: \"3\",\n  hideDefault: false\n}, {\n  label: \"Permission 4\",\n  code: \"permission4\",\n  value: \"4\",\n  hideDefault: false\n}, {\n  label: \"Permission 5\",\n  code: \"permission5\",\n  value: \"5\",\n  hideDefault: true\n}, {\n  label: \"CustomString\",\n  code: \"meta.property1\",\n  value: \"\",\n  hideDefault: false\n}, {\n  label: \"CustomIcon\",\n  code: \"meta.property2\",\n  value: \"\",\n  hideDefault: true\n}];\n\nconst meta = {\n  property1: \"meta1\",\n  property2: \"mdi-ab-testing\"\n};\n</script>\n\n<template>\n  <div style=\"display: flex; flex-direction: column; gap: 10px;\">\n    <div style=\"display: flex; gap: 10px;\">\n      <FSMetaGrid\n        :items=\"items\" :meta=\"meta\"\n      >\n        <template #header=\"{ item }\">\n          {{ item.label }}\n        </template>\n        <template #item-end=\"{ item }\">\n          {{ item.value }}\n        </template>\n        <template #header.permission1=\"{ item }\">\n          <FSIcon>\n            mdi-check-circle\n          </FSIcon>\n        </template>\n        <template #item-end.permission1=\"{ item }\">\n          <FSIcon>\n            mdi-check-circle\n          </FSIcon>\n        </template>\n      </FSMetaGrid>\n    </div>\n  </div>\n</template>",
+          "template": [
+            "<script lang=\"ts\" setup>\nimport FSIcon from '@dative-gpi/foundation-shared-components/components/FSIcon.vue';\nimport FSMetaGrid from '@dative-gpi/foundation-core-components/components/customProperties/FSMetaGrid.vue';\n\nconst items = ",
+            {
+              "kind": "value",
+              "in": "script",
+              "arg": "items",
+              "text": "[{\n  label: \"Permission 1\",\n  code: \"permission1\",\n  value: \"1\",\n  hideDefault: false\n}, {\n  label: \"Permission 2\",\n  code: \"permission2\",\n  value: \"2\",\n  hideDefault: false\n}, {\n  label: \"Permission 3\",\n  code: \"permission3\",\n  value: \"3\",\n  hideDefault: false\n}, {\n  label: \"Permission 4\",\n  code: \"permission4\",\n  value: \"4\",\n  hideDefault: false\n}, {\n  label: \"Permission 5\",\n  code: \"permission5\",\n  value: \"5\",\n  hideDefault: true\n}, {\n  label: \"CustomString\",\n  code: \"meta.property1\",\n  value: \"\",\n  hideDefault: false\n}, {\n  label: \"CustomIcon\",\n  code: \"meta.property2\",\n  value: \"\",\n  hideDefault: true\n}]"
+            },
+            ";\n\nconst meta = ",
+            {
+              "kind": "value",
+              "in": "script",
+              "arg": "meta",
+              "text": "{\n  property1: \"meta1\",\n  property2: \"mdi-ab-testing\"\n}"
+            },
+            ";\n</script>\n\n<template>\n  <div style=\"display: flex; flex-direction: column; gap: 10px;\">\n    <div style=\"display: flex; gap: 10px;\">\n      <FSMetaGrid\n        :items=\"items\" :meta=\"meta\"",
+            {
+              "kind": "props",
+              "except": [
+                "items",
+                "meta"
+              ],
+              "separator": " ",
+              "spread": true,
+              "text": "",
+              "space": " "
+            },
+            "\n      >\n        <template #header=\"{ item }\">\n          {{ item.label }}\n        </template>\n        <template #item-end=\"{ item }\">\n          {{ item.value }}\n        </template>\n        <template #header.permission1=\"{ item }\">\n          <FSIcon>\n            mdi-check-circle\n          </FSIcon>\n        </template>\n        <template #item-end.permission1=\"{ item }\">\n          <FSIcon>\n            mdi-check-circle\n          </FSIcon>\n        </template>\n      </FSMetaGrid>\n    </div>\n  </div>\n</template>"
+          ],
+          "warning": "Incomplete snippet: `customProperties: [{\n  id: \"3\",\n  code: \"property1\",\n  label: \"CustomString\",\n  categoryLabel: \"Category\",\n  index: 0,\n  entity: 1,\n  dataType: PropertyDataType.String,\n  readOnlyCore: false,\n  readOnlyAdmin: false,\n  defaultValue: \"\",\n  history: false,\n  historySize: 0,\n  colorful: true,\n  colorMap: [{\n    priority: 2,\n    filterType: FilterType.Equal,\n    filterValues: [\"Bingo\"],\n    color: \"#00FF00\"\n  }, {\n    priority: 1,\n    filterType: FilterType.None,\n    filterValues: [],\n    color: \"#FF0000\"\n  }],\n  useOnlyAllowedValues: false,\n  allowedValues: {}\n}, {\n  id: \"2\",\n  code: \"property2\",\n  label: \"CustomIcon\",\n  categoryLabel: \"Category\",\n  index: 0,\n  entity: 1,\n  dataType: PropertyDataType.Icon,\n  readOnlyCore: false,\n  readOnlyAdmin: false,\n  defaultValue: \"\",\n  history: false,\n  historySize: 0,\n  colorful: true,\n  colorMap: [{\n    priority: 2,\n    filterType: FilterType.Equal,\n    filterValues: [\"Bingo\"],\n    color: \"#00FF00\"\n  }, {\n    priority: 1,\n    filterType: FilterType.None,\n    filterValues: [],\n    color: \"#FF0000\"\n  }],\n  useOnlyAllowedValues: false,\n  allowedValues: {}\n}]` could not be resolved statically."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

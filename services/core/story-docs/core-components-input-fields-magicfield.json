@@ -1,0 +1,22 @@
+{
+  "components": {
+    "core-components-input-fields-magicfield": {
+      "id": "core-components-input-fields-magicfield",
+      "name": "FSMagicField",
+      "path": "./src/stories/core/fields/MagicField.stories.ts",
+      "stories": {
+        "core-components-input-fields-magicfield--variations": {
+          "id": "core-components-input-fields-magicfield--variations",
+          "name": "Variations",
+          "warning": "No static snippet: the `render` function could not be resolved statically."
+        },
+        "core-components-input-fields-magicfield--selects": {
+          "id": "core-components-input-fields-magicfield--selects",
+          "name": "Selects",
+          "warning": "No static snippet: the `render` function could not be resolved statically."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

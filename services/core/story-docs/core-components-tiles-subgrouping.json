@@ -1,0 +1,22 @@
+{
+  "components": {
+    "core-components-tiles-subgrouping": {
+      "id": "core-components-tiles-subgrouping",
+      "name": "FSSubgroupingTile",
+      "path": "./src/stories/core/tiles/Subgrouping.stories.ts",
+      "stories": {
+        "core-components-tiles-subgrouping--default": {
+          "id": "core-components-tiles-subgrouping--default",
+          "name": "Default",
+          "warning": "No static snippet: the story template could not be resolved statically."
+        },
+        "core-components-tiles-subgrouping--selectable": {
+          "id": "core-components-tiles-subgrouping--selectable",
+          "name": "Selectable",
+          "warning": "No static snippet: the story template could not be resolved statically."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

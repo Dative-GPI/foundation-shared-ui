@@ -1,0 +1,17 @@
+{
+  "components": {
+    "shared-components-breadcrumbs": {
+      "id": "shared-components-breadcrumbs",
+      "name": "FSBreadcrumbs",
+      "path": "./src/stories/shared/Breadcrumbs.stories.ts",
+      "stories": {
+        "shared-components-breadcrumbs--standard": {
+          "id": "shared-components-breadcrumbs--standard",
+          "name": "Standard",
+          "warning": "No static snippet: the `render` function could not be resolved statically."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

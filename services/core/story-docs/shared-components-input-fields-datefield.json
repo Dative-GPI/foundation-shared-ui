@@ -1,0 +1,22 @@
+{
+  "components": {
+    "shared-components-input-fields-datefield": {
+      "id": "shared-components-input-fields-datefield",
+      "name": "FSDateField",
+      "path": "./src/stories/shared/inputFields/DateField.stories.ts",
+      "stories": {
+        "shared-components-input-fields-datefield--variations": {
+          "id": "shared-components-input-fields-datefield--variations",
+          "name": "Variations",
+          "warning": "No static snippet: `args: {\n  setTimeZone: useAppTimeZone().setAppTimeZone,\n  value1: null,\n  value2: 1701208800000,\n  value3: 1701208800000\n}` could not be resolved statically."
+        },
+        "shared-components-input-fields-datefield--rules": {
+          "id": "shared-components-input-fields-datefield--rules",
+          "name": "Rules",
+          "warning": "No static snippet: `args: {\n  valid: false,\n  value1: null,\n  value2: null,\n  value3: null,\n  rules: DateRules\n}` could not be resolved statically."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

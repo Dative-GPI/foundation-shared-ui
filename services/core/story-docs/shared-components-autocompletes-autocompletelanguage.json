@@ -1,0 +1,17 @@
+{
+  "components": {
+    "shared-components-autocompletes-autocompletelanguage": {
+      "id": "shared-components-autocompletes-autocompletelanguage",
+      "name": "FSAutocompleteLanguage",
+      "path": "./src/stories/shared/autocompletes/AutocompleteLanguage.stories.ts",
+      "stories": {
+        "shared-components-autocompletes-autocompletelanguage--variations": {
+          "id": "shared-components-autocompletes-autocompletelanguage--variations",
+          "name": "Variations",
+          "warning": "No static snippet: the `render` function could not be resolved statically."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

@@ -1,0 +1,37 @@
+{
+  "components": {
+    "core-components-entityfield": {
+      "id": "core-components-entityfield",
+      "name": "FSEntityField",
+      "path": "./src/stories/core/fields/EntityField.stories.ts",
+      "stories": {
+        "core-components-entityfield--empty": {
+          "id": "core-components-entityfield--empty",
+          "name": "Empty",
+          "warning": "No static snippet: the story template could not be resolved statically."
+        },
+        "core-components-entityfield--all-types": {
+          "id": "core-components-entityfield--all-types",
+          "name": "All Types",
+          "warning": "No static snippet: the story template could not be resolved statically."
+        },
+        "core-components-entityfield--one": {
+          "id": "core-components-entityfield--one",
+          "name": "One",
+          "warning": "No static snippet: the story template could not be resolved statically."
+        },
+        "core-components-entityfield--five": {
+          "id": "core-components-entityfield--five",
+          "name": "Five",
+          "warning": "No static snippet: the story template could not be resolved statically."
+        },
+        "core-components-entityfield--ten-no-list": {
+          "id": "core-components-entityfield--ten-no-list",
+          "name": "Ten No List",
+          "warning": "No static snippet: the story template could not be resolved statically."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

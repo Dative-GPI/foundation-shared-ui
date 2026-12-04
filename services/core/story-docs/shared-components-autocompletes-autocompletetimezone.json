@@ -1,0 +1,17 @@
+{
+  "components": {
+    "shared-components-autocompletes-autocompletetimezone": {
+      "id": "shared-components-autocompletes-autocompletetimezone",
+      "name": "FSAutocompleteTimeZone",
+      "path": "./src/stories/shared/autocompletes/AutocompleteTimeZone.stories.ts",
+      "stories": {
+        "shared-components-autocompletes-autocompletetimezone--variations": {
+          "id": "shared-components-autocompletes-autocompletetimezone--variations",
+          "name": "Variations",
+          "warning": "No static snippet: the `render` function could not be resolved statically."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

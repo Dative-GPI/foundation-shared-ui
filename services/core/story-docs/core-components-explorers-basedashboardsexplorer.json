@@ -1,0 +1,17 @@
+{
+  "components": {
+    "core-components-explorers-basedashboardsexplorer": {
+      "id": "core-components-explorers-basedashboardsexplorer",
+      "name": "FSBaseDashboardsExplorer",
+      "path": "./src/stories/core/explorers/BaseDashboardsExplorer.stories.ts",
+      "stories": {
+        "core-components-explorers-basedashboardsexplorer--default": {
+          "id": "core-components-explorers-basedashboardsexplorer--default",
+          "name": "Default",
+          "warning": "No static snippet: the story template could not be resolved statically."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

@@ -1,0 +1,230 @@
+{
+  "components": {
+    "shared-components-views-entityview": {
+      "id": "shared-components-views-entityview",
+      "name": "FSEntityView",
+      "path": "./src/stories/shared/views/EntityView.stories.ts",
+      "stories": {
+        "shared-components-views-entityview--default": {
+          "id": "shared-components-views-entityview--default",
+          "name": "Default",
+          "snippet": "<script lang=\"ts\" setup>\nimport FSEntityView from '@dative-gpi/foundation-shared-components/components/views/FSEntityView.vue';\n\nconst breadcrumbs = [\n  { title: 'Lorem', to: '/' },\n  { title: 'MIZAR CDC', disabled: true }\n];\n</script>\n\n<template>\n  <FSEntityView\n    :breadcrumbs=\"breadcrumbs\" subtitle=\"93000000000000128751\" title=\"MIZAR CDC\"\n  >\n    <template\n      v-for=\"n in 80\"\n      :key=\"n\"\n    >\n      <p>I am a simple text</p>\n    </template>\n  </FSEntityView>\n</template>",
+          "template": [
+            "<script lang=\"ts\" setup>\nimport FSEntityView from '@dative-gpi/foundation-shared-components/components/views/FSEntityView.vue';\n\nconst breadcrumbs = ",
+            {
+              "kind": "value",
+              "in": "script",
+              "arg": "breadcrumbs",
+              "text": "[\n  { title: 'Lorem', to: '/' },\n  { title: 'MIZAR CDC', disabled: true }\n]"
+            },
+            ";\n</script>\n\n<template>\n  <FSEntityView\n    :breadcrumbs=\"breadcrumbs\"",
+            {
+              "kind": "attr",
+              "arg": "subtitle",
+              "text": " subtitle=\"93000000000000128751\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": " title=\"MIZAR CDC\"",
+              "space": " "
+            },
+            {
+              "kind": "props",
+              "except": [
+                "title",
+                "subtitle",
+                "breadcrumbs"
+              ],
+              "separator": " ",
+              "spread": true,
+              "text": "",
+              "space": " "
+            },
+            "\n  >\n    <template\n      v-for=\"n in 80\"\n      :key=\"n\"\n    >\n      <p>I am a simple text</p>\n    </template>\n  </FSEntityView>\n</template>"
+          ]
+        },
+        "shared-components-views-entityview--variation-0": {
+          "id": "shared-components-views-entityview--variation-0",
+          "name": "Variation 0",
+          "snippet": "<script lang=\"ts\" setup>\nimport FSButtonEdit from '@dative-gpi/foundation-shared-components/components/buttons/FSButtonEdit.vue';\nimport FSButtonRemove from '@dative-gpi/foundation-shared-components/components/buttons/FSButtonRemove.vue';\nimport FSCol from '@dative-gpi/foundation-shared-components/components/FSCol.vue';\nimport FSEntityView from '@dative-gpi/foundation-shared-components/components/views/FSEntityView.vue';\nimport FSLoader from '@dative-gpi/foundation-shared-components/components/FSLoader.vue';\n\nconst breadcrumbs = [\n  { title: 'Lorem', to: '/' },\n  { title: 'MIZAR CDC', disabled: true }\n];\n\nconst iconBackgroundColors = ['#FF0000', '#0000FF'];\n</script>\n\n<template>\n  <FSEntityView\n    :breadcrumbs=\"breadcrumbs\"\n    description=\"Description d'un four Mizar sous Lorem Ipsum en maquettes.\"\n    icon=\"mdi-chemical-weapon\"\n    :iconBackgroundColors=\"iconBackgroundColors\"\n    iconBackgroundVariant=\"gradient\"\n    :iconBorder=\"false\"\n    imageCover\n    subtitle=\"93000000000000128751\"\n    title=\"MIZAR CDC\"\n  >\n    <template #toolbar>\n      <FSButtonEdit />\n      <FSButtonRemove />\n    </template>\n\n    <FSCol gap=\"32px\">\n      <template v-for=\"n in 5\" :key=\"n\">\n        <FSCol gap=\"16px\">\n          <FSLoader variant=\"text-h3\" />\n          <FSCol>\n            <FSLoader v-for=\"j in 4\" variant=\"text-body\" />\n          </FSCol>\n        </FSCol>\n      </template>\n    </FSCol>\n  </FSEntityView>\n</template>",
+          "template": [
+            "<script lang=\"ts\" setup>\nimport FSButtonEdit from '@dative-gpi/foundation-shared-components/components/buttons/FSButtonEdit.vue';\nimport FSButtonRemove from '@dative-gpi/foundation-shared-components/components/buttons/FSButtonRemove.vue';\nimport FSCol from '@dative-gpi/foundation-shared-components/components/FSCol.vue';\nimport FSEntityView from '@dative-gpi/foundation-shared-components/components/views/FSEntityView.vue';\nimport FSLoader from '@dative-gpi/foundation-shared-components/components/FSLoader.vue';\n\nconst breadcrumbs = ",
+            {
+              "kind": "value",
+              "in": "script",
+              "arg": "breadcrumbs",
+              "text": "[\n  { title: 'Lorem', to: '/' },\n  { title: 'MIZAR CDC', disabled: true }\n]"
+            },
+            ";\n\nconst iconBackgroundColors = ",
+            {
+              "kind": "value",
+              "in": "script",
+              "arg": "iconBackgroundColors",
+              "text": "['#FF0000', '#0000FF']"
+            },
+            ";\n</script>\n\n<template>\n  <FSEntityView\n    :breadcrumbs=\"breadcrumbs\"",
+            {
+              "kind": "attr",
+              "arg": "description",
+              "text": "\n    description=\"Description d'un four Mizar sous Lorem Ipsum en maquettes.\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "icon",
+              "text": "\n    icon=\"mdi-chemical-weapon\"",
+              "space": "\n    "
+            },
+            "\n    :iconBackgroundColors=\"iconBackgroundColors\"",
+            {
+              "kind": "attr",
+              "arg": "iconBackgroundVariant",
+              "text": "\n    iconBackgroundVariant=\"gradient\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "iconBorder",
+              "text": "\n    :iconBorder=\"false\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "imageCover",
+              "text": "\n    imageCover",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "subtitle",
+              "text": "\n    subtitle=\"93000000000000128751\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": "\n    title=\"MIZAR CDC\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "props",
+              "except": [
+                "title",
+                "subtitle",
+                "description",
+                "imageCover",
+                "icon",
+                "iconBackgroundColors",
+                "iconBackgroundVariant",
+                "iconBorder",
+                "breadcrumbs"
+              ],
+              "separator": "\n    ",
+              "spread": true,
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  >\n    <template #toolbar>\n      <FSButtonEdit />\n      <FSButtonRemove />\n    </template>\n\n    <FSCol gap=\"32px\">\n      <template v-for=\"n in 5\" :key=\"n\">\n        <FSCol gap=\"16px\">\n          <FSLoader variant=\"text-h3\" />\n          <FSCol>\n            <FSLoader v-for=\"j in 4\" variant=\"text-body\" />\n          </FSCol>\n        </FSCol>\n      </template>\n    </FSCol>\n  </FSEntityView>\n</template>"
+          ],
+          "warning": "Incomplete snippet: `iconColor: ColorEnum.Dark` could not be resolved statically."
+        },
+        "shared-components-views-entityview--variation-1": {
+          "id": "shared-components-views-entityview--variation-1",
+          "name": "Variation 1",
+          "warning": "No static snippet: the story template could not be resolved statically."
+        },
+        "shared-components-views-entityview--variation-2": {
+          "id": "shared-components-views-entityview--variation-2",
+          "name": "Variation 2",
+          "warning": "No static snippet: the story template could not be resolved statically."
+        },
+        "shared-components-views-entityview--extension-mock": {
+          "id": "shared-components-views-entityview--extension-mock",
+          "name": "Extension Mock",
+          "snippet": "<script lang=\"ts\" setup>\nimport FSButtonEdit from '@dative-gpi/foundation-shared-components/components/buttons/FSButtonEdit.vue';\nimport FSButtonRemove from '@dative-gpi/foundation-shared-components/components/buttons/FSButtonRemove.vue';\nimport FSCol from '@dative-gpi/foundation-shared-components/components/FSCol.vue';\nimport FSEntityView from '@dative-gpi/foundation-shared-components/components/views/FSEntityView.vue';\nimport FSImage from '@dative-gpi/foundation-shared-components/components/FSImage.vue';\nimport FSLoader from '@dative-gpi/foundation-shared-components/components/FSLoader.vue';\n\nconst breadcrumbs = [\n  { title: 'Lorem', to: '/' },\n  { title: 'MIZAR CDC', disabled: true }\n];\n</script>\n\n<template>\n  <FSEntityView\n    :breadcrumbs=\"breadcrumbs\"\n    description=\"Description d'une extension Lorem Ipsum en maquettes.\"\n    icon=\"mdi-chemical-weapon\"\n    imageCover\n    imageId=\"1\"\n    subtitle=\"subtitle extttttttttt\"\n    title=\"Extension\"\n  >\n    <template #toolbar>\n      <FSButtonEdit />\n      <FSButtonRemove />\n    </template>\n\n    <template \n      #image=\"{ actualImageSize }\"\n    >\n      <FSImage\n        imageId=\"1\"\n        cover\n        :height=\"actualImageSize\"\n        :width=\"actualImageSize\"\n      />\n    </template>\n\n    <FSCol gap=\"32px\">\n      <template v-for=\"n in 5\" :key=\"n\">\n        <FSCol gap=\"16px\">\n          <FSLoader variant=\"text-h3\" />\n          <FSCol>\n            <FSLoader v-for=\"j in 4\" variant=\"text-body\" />\n          </FSCol>\n        </FSCol>\n      </template>\n    </FSCol>\n  </FSEntityView>\n</template>",
+          "template": [
+            "<script lang=\"ts\" setup>\nimport FSButtonEdit from '@dative-gpi/foundation-shared-components/components/buttons/FSButtonEdit.vue';\nimport FSButtonRemove from '@dative-gpi/foundation-shared-components/components/buttons/FSButtonRemove.vue';\nimport FSCol from '@dative-gpi/foundation-shared-components/components/FSCol.vue';\nimport FSEntityView from '@dative-gpi/foundation-shared-components/components/views/FSEntityView.vue';\nimport FSImage from '@dative-gpi/foundation-shared-components/components/FSImage.vue';\nimport FSLoader from '@dative-gpi/foundation-shared-components/components/FSLoader.vue';\n\nconst breadcrumbs = ",
+            {
+              "kind": "value",
+              "in": "script",
+              "arg": "breadcrumbs",
+              "text": "[\n  { title: 'Lorem', to: '/' },\n  { title: 'MIZAR CDC', disabled: true }\n]"
+            },
+            ";\n</script>\n\n<template>\n  <FSEntityView\n    :breadcrumbs=\"breadcrumbs\"",
+            {
+              "kind": "attr",
+              "arg": "description",
+              "text": "\n    description=\"Description d'une extension Lorem Ipsum en maquettes.\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "icon",
+              "text": "\n    icon=\"mdi-chemical-weapon\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "imageCover",
+              "text": "\n    imageCover",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "imageId",
+              "text": "\n    imageId=\"1\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "subtitle",
+              "text": "\n    subtitle=\"subtitle extttttttttt\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": "\n    title=\"Extension\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "props",
+              "except": [
+                "title",
+                "subtitle",
+                "description",
+                "imageId",
+                "imageCover",
+                "icon",
+                "breadcrumbs"
+              ],
+              "separator": "\n    ",
+              "spread": true,
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  >\n    <template #toolbar>\n      <FSButtonEdit />\n      <FSButtonRemove />\n    </template>\n\n    <template \n      #image=\"{ actualImageSize }\"\n    >\n      <FSImage",
+            {
+              "kind": "attr",
+              "arg": "imageId",
+              "text": "\n        imageId=\"1\"",
+              "space": "\n        "
+            },
+            {
+              "kind": "attr",
+              "arg": "imageCover",
+              "name": "cover",
+              "text": "\n        cover",
+              "space": "\n        "
+            },
+            "\n        :height=\"actualImageSize\"\n        :width=\"actualImageSize\"\n      />\n    </template>\n\n    <FSCol gap=\"32px\">\n      <template v-for=\"n in 5\" :key=\"n\">\n        <FSCol gap=\"16px\">\n          <FSLoader variant=\"text-h3\" />\n          <FSCol>\n            <FSLoader v-for=\"j in 4\" variant=\"text-body\" />\n          </FSCol>\n        </FSCol>\n      </template>\n    </FSCol>\n  </FSEntityView>\n</template>"
+          ],
+          "warning": "Incomplete snippet: `color: ColorEnum.Primary` could not be resolved statically."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

@@ -1,0 +1,17 @@
+{
+  "components": {
+    "shared-components-input-fields-gradientfield": {
+      "id": "shared-components-input-fields-gradientfield",
+      "name": "FSGradientField",
+      "path": "./src/stories/shared/inputFields/GradientField.stories.ts",
+      "stories": {
+        "shared-components-input-fields-gradientfield--variations": {
+          "id": "shared-components-input-fields-gradientfield--variations",
+          "name": "Variations",
+          "warning": "No static snippet: the `render` function could not be resolved statically."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

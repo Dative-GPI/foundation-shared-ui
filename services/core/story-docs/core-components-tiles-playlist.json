@@ -1,0 +1,27 @@
+{
+  "components": {
+    "core-components-tiles-playlist": {
+      "id": "core-components-tiles-playlist",
+      "name": "FSPlaylistTile",
+      "path": "./src/stories/core/tiles/Playlist.stories.ts",
+      "stories": {
+        "core-components-tiles-playlist--default": {
+          "id": "core-components-tiles-playlist--default",
+          "name": "Default",
+          "warning": "No static snippet: the story template could not be resolved statically."
+        },
+        "core-components-tiles-playlist--selectable": {
+          "id": "core-components-tiles-playlist--selectable",
+          "name": "Selectable",
+          "warning": "No static snippet: the story template could not be resolved statically."
+        },
+        "core-components-tiles-playlist--single-select": {
+          "id": "core-components-tiles-playlist--single-select",
+          "name": "Single Select",
+          "warning": "No static snippet: the story template could not be resolved statically."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

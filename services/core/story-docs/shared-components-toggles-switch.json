@@ -1,0 +1,17 @@
+{
+  "components": {
+    "shared-components-toggles-switch": {
+      "id": "shared-components-toggles-switch",
+      "name": "FSSwitch",
+      "path": "./src/stories/shared/toggles/Switch.stories.ts",
+      "stories": {
+        "shared-components-toggles-switch--variations": {
+          "id": "shared-components-toggles-switch--variations",
+          "name": "Variations",
+          "warning": "No static snippet: the `render` function could not be resolved statically."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

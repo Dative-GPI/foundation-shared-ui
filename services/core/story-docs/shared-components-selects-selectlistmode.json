@@ -1,0 +1,17 @@
+{
+  "components": {
+    "shared-components-selects-selectlistmode": {
+      "id": "shared-components-selects-selectlistmode",
+      "name": "FSSelectListMode",
+      "path": "./src/stories/shared/selects/SelectListMode.stories.ts",
+      "stories": {
+        "shared-components-selects-selectlistmode--variations": {
+          "id": "shared-components-selects-selectlistmode--variations",
+          "name": "Variations",
+          "warning": "No static snippet: the `setup` function could not be read statically."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

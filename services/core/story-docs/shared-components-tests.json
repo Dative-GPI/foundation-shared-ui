@@ -1,0 +1,17 @@
+{
+  "components": {
+    "shared-components-tests": {
+      "id": "shared-components-tests",
+      "name": "FSTabs",
+      "path": "./src/stories/shared/Tests.stories.ts",
+      "stories": {
+        "shared-components-tests--variations": {
+          "id": "shared-components-tests--variations",
+          "name": "Variations",
+          "warning": "No static snippet: the `render` function could not be resolved statically."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

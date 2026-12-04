@@ -1,0 +1,17 @@
+{
+  "components": {
+    "core-components-autocompletes-autocompletegrouping": {
+      "id": "core-components-autocompletes-autocompletegrouping",
+      "name": "FSAutocompleteGrouping",
+      "path": "./src/stories/core/autocompletes/AutocompleteGrouping.stories.ts",
+      "stories": {
+        "core-components-autocompletes-autocompletegrouping--default": {
+          "id": "core-components-autocompletes-autocompletegrouping--default",
+          "name": "Default",
+          "warning": "No static snippet: the story template could not be resolved statically."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

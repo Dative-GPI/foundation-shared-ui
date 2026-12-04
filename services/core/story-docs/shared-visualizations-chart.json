@@ -1,0 +1,156 @@
+{
+  "components": {
+    "shared-visualizations-chart": {
+      "id": "shared-visualizations-chart",
+      "name": "FSChart",
+      "path": "./src/stories/shared/visualizations/Chart.stories.ts",
+      "stories": {
+        "shared-visualizations-chart--default": {
+          "id": "shared-visualizations-chart--default",
+          "name": "Default",
+          "snippet": "<script lang=\"ts\" setup>\nimport FSChart from '@dative-gpi/foundation-shared-visualization/components/FSChart.vue';\n\nconst option = {\n  xAxis: {\n    type: 'category',\n    data: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']\n  },\n  yAxis: {\n    type: 'value'\n  },\n  series: [\n    {\n      data: [120, 200, 150, 80, 70, 110, 130],\n      type: 'bar'\n    }\n  ]\n};\n</script>\n\n<template>\n  <FSChart :option=\"option\" />\n</template>",
+          "template": [
+            "<script lang=\"ts\" setup>\nimport FSChart from '@dative-gpi/foundation-shared-visualization/components/FSChart.vue';\n\nconst option = ",
+            {
+              "kind": "value",
+              "in": "script",
+              "arg": "option",
+              "text": "{\n  xAxis: {\n    type: 'category',\n    data: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']\n  },\n  yAxis: {\n    type: 'value'\n  },\n  series: [\n    {\n      data: [120, 200, 150, 80, 70, 110, 130],\n      type: 'bar'\n    }\n  ]\n}"
+            },
+            ";\n</script>\n\n<template>\n  <FSChart :option=\"option\"",
+            {
+              "kind": "props",
+              "except": [
+                "option",
+                "legend"
+              ],
+              "separator": " ",
+              "spread": true,
+              "text": "",
+              "space": " "
+            },
+            " />\n</template>"
+          ]
+        },
+        "shared-visualizations-chart--line-chart": {
+          "id": "shared-visualizations-chart--line-chart",
+          "name": "Line Chart",
+          "snippet": "<script lang=\"ts\" setup>\nimport FSChart from '@dative-gpi/foundation-shared-visualization/components/FSChart.vue';\n\nconst option = {\n  title: { text: 'Line Chart' },\n  xAxis: { type: 'category', data: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'] },\n  yAxis: { type: 'value' },\n  series: [{ data: [820, 932, 901, 934, 1290, 1330], type: 'line', smooth: true }]\n};\n</script>\n\n<template>\n  <FSChart :option=\"option\" />\n</template>",
+          "template": [
+            "<script lang=\"ts\" setup>\nimport FSChart from '@dative-gpi/foundation-shared-visualization/components/FSChart.vue';\n\nconst option = ",
+            {
+              "kind": "value",
+              "in": "script",
+              "arg": "option",
+              "text": "{\n  title: { text: 'Line Chart' },\n  xAxis: { type: 'category', data: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'] },\n  yAxis: { type: 'value' },\n  series: [{ data: [820, 932, 901, 934, 1290, 1330], type: 'line', smooth: true }]\n}"
+            },
+            ";\n</script>\n\n<template>\n  <FSChart :option=\"option\"",
+            {
+              "kind": "props",
+              "except": [
+                "option",
+                "legend"
+              ],
+              "separator": " ",
+              "spread": true,
+              "text": "",
+              "space": " "
+            },
+            " />\n</template>"
+          ]
+        },
+        "shared-visualizations-chart--pie-chart": {
+          "id": "shared-visualizations-chart--pie-chart",
+          "name": "Pie Chart",
+          "snippet": "<script lang=\"ts\" setup>\nimport FSChart from '@dative-gpi/foundation-shared-visualization/components/FSChart.vue';\n\nconst option = {\n  title: { text: 'Pie Chart', left: 'center' },\n  tooltip: { trigger: 'item' },\n  series: [{\n    type: 'pie',\n    radius: '50%',\n    data: [\n      { value: 1048, name: 'Search Engine' },\n      { value: 735, name: 'Direct' },\n      { value: 580, name: 'Email' },\n      { value: 484, name: 'Union Ads' },\n      { value: 300, name: 'Video Ads' }\n    ]\n  }]\n};\n</script>\n\n<template>\n  <FSChart :option=\"option\" />\n</template>",
+          "template": [
+            "<script lang=\"ts\" setup>\nimport FSChart from '@dative-gpi/foundation-shared-visualization/components/FSChart.vue';\n\nconst option = ",
+            {
+              "kind": "value",
+              "in": "script",
+              "arg": "option",
+              "text": "{\n  title: { text: 'Pie Chart', left: 'center' },\n  tooltip: { trigger: 'item' },\n  series: [{\n    type: 'pie',\n    radius: '50%',\n    data: [\n      { value: 1048, name: 'Search Engine' },\n      { value: 735, name: 'Direct' },\n      { value: 580, name: 'Email' },\n      { value: 484, name: 'Union Ads' },\n      { value: 300, name: 'Video Ads' }\n    ]\n  }]\n}"
+            },
+            ";\n</script>\n\n<template>\n  <FSChart :option=\"option\"",
+            {
+              "kind": "props",
+              "except": [
+                "option",
+                "legend"
+              ],
+              "separator": " ",
+              "spread": true,
+              "text": "",
+              "space": " "
+            },
+            " />\n</template>"
+          ]
+        },
+        "shared-visualizations-chart--multi-series": {
+          "id": "shared-visualizations-chart--multi-series",
+          "name": "Multi Series",
+          "snippet": "<script lang=\"ts\" setup>\nimport FSChart from '@dative-gpi/foundation-shared-visualization/components/FSChart.vue';\n\nconst option = {\n  title: { text: 'Multi-Series' },\n  tooltip: { trigger: 'axis' },\n  legend: { data: ['Email', 'Union Ads'] },\n  xAxis: { type: 'category', data: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'] },\n  yAxis: { type: 'value' },\n  series: [\n    { name: 'Email', type: 'line', data: [120, 132, 101, 134, 90, 230, 210] },\n    { name: 'Union Ads', type: 'line', data: [220, 182, 191, 234, 290, 330, 310] }\n  ]\n};\n</script>\n\n<template>\n  <FSChart :option=\"option\" />\n</template>",
+          "template": [
+            "<script lang=\"ts\" setup>\nimport FSChart from '@dative-gpi/foundation-shared-visualization/components/FSChart.vue';\n\nconst option = ",
+            {
+              "kind": "value",
+              "in": "script",
+              "arg": "option",
+              "text": "{\n  title: { text: 'Multi-Series' },\n  tooltip: { trigger: 'axis' },\n  legend: { data: ['Email', 'Union Ads'] },\n  xAxis: { type: 'category', data: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'] },\n  yAxis: { type: 'value' },\n  series: [\n    { name: 'Email', type: 'line', data: [120, 132, 101, 134, 90, 230, 210] },\n    { name: 'Union Ads', type: 'line', data: [220, 182, 191, 234, 290, 330, 310] }\n  ]\n}"
+            },
+            ";\n</script>\n\n<template>\n  <FSChart :option=\"option\"",
+            {
+              "kind": "props",
+              "except": [
+                "option",
+                "legend"
+              ],
+              "separator": " ",
+              "spread": true,
+              "text": "",
+              "space": " "
+            },
+            " />\n</template>"
+          ]
+        },
+        "shared-visualizations-chart--with-legend": {
+          "id": "shared-visualizations-chart--with-legend",
+          "name": "With Legend",
+          "snippet": "<script lang=\"ts\" setup>\nimport FSChart from '@dative-gpi/foundation-shared-visualization/components/FSChart.vue';\nimport FSCol from '@dative-gpi/foundation-shared-components/components/FSCol.vue';\nimport FSRow from '@dative-gpi/foundation-shared-components/components/FSRow.vue';\nimport FSText from '@dative-gpi/foundation-shared-components/components/FSText.vue';\n\nconst option = {\n  tooltip: { trigger: 'item' },\n  series: [{\n    type: 'pie',\n    radius: ['40%', '70%'],\n    data: [\n      { value: 1048, name: 'Search Engine' },\n      { value: 735, name: 'Direct' },\n      { value: 580, name: 'Email' },\n      { value: 484, name: 'Union Ads' },\n      { value: 300, name: 'Video Ads' }\n    ]\n  }]\n};\n\nconst legendItems = [\n  { color: '#5470c6', label: 'Search Engine', value: '1 048' },\n  { color: '#91cc75', label: 'Direct', value: '735'   },\n  { color: '#fac858', label: 'Email', value: '580'   },\n  { color: '#ee6666', label: 'Union Ads', value: '484'   },\n  { color: '#73c0de', label: 'Video Ads', value: '300'   }\n];\n</script>\n\n<template>\n  <FSChart :option=\"option\">\n    <template #legend>\n      <FSCol align=\"center-center\" gap=\"12px\">\n        <FSRow\n          v-for=\"item in legendItems\"\n          :key=\"item.label\"\n          align=\"center-left\"\n          gap=\"8px\"\n          width=\"hug\"\n        >\n          <div :style=\"{ width: '12px', height: '12px', borderRadius: '50%', background: item.color, flexShrink: '0' }\" />\n          <FSCol gap=\"0\" width=\"hug\">\n            <FSText font=\"text-overline\">{{ item.label }}</FSText>\n            <FSText font=\"text-body-2\">{{ item.value }}</FSText>\n          </FSCol>\n        </FSRow>\n      </FSCol>\n    </template>\n  </FSChart>\n</template>",
+          "template": [
+            "<script lang=\"ts\" setup>\nimport FSChart from '@dative-gpi/foundation-shared-visualization/components/FSChart.vue';\nimport FSCol from '@dative-gpi/foundation-shared-components/components/FSCol.vue';\nimport FSRow from '@dative-gpi/foundation-shared-components/components/FSRow.vue';\nimport FSText from '@dative-gpi/foundation-shared-components/components/FSText.vue';\n\nconst option = ",
+            {
+              "kind": "value",
+              "in": "script",
+              "arg": "option",
+              "text": "{\n  tooltip: { trigger: 'item' },\n  series: [{\n    type: 'pie',\n    radius: ['40%', '70%'],\n    data: [\n      { value: 1048, name: 'Search Engine' },\n      { value: 735, name: 'Direct' },\n      { value: 580, name: 'Email' },\n      { value: 484, name: 'Union Ads' },\n      { value: 300, name: 'Video Ads' }\n    ]\n  }]\n}"
+            },
+            ";\n\nconst legendItems = [\n  { color: '#5470c6', label: 'Search Engine', value: '1 048' },\n  { color: '#91cc75', label: 'Direct', value: '735'   },\n  { color: '#fac858', label: 'Email', value: '580'   },\n  { color: '#ee6666', label: 'Union Ads', value: '484'   },\n  { color: '#73c0de', label: 'Video Ads', value: '300'   }\n];\n</script>\n\n<template>\n  <FSChart :option=\"option\"",
+            {
+              "kind": "props",
+              "except": [
+                "option",
+                "legend"
+              ],
+              "separator": " ",
+              "spread": true,
+              "text": "",
+              "space": " "
+            },
+            ">\n    <template #legend>\n      <FSCol align=\"center-center\" gap=\"12px\">\n        <FSRow\n          v-for=\"item in legendItems\"\n          :key=\"item.label\"\n          align=\"center-left\"\n          gap=\"8px\"\n          width=\"hug\"\n        >\n          <div :style=\"{ width: '12px', height: '12px', borderRadius: '50%', background: item.color, flexShrink: '0' }\" />\n          <FSCol gap=\"0\" width=\"hug\">\n            <FSText font=\"text-overline\">{{ item.label }}</FSText>\n            <FSText font=\"text-body-2\">{{ item.value }}</FSText>\n          </FSCol>\n        </FSRow>\n      </FSCol>\n    </template>\n  </FSChart>\n</template>"
+          ],
+          "warning": "Incomplete snippet: `legendPosition: LegendPositions.Right` could not be resolved statically."
+        },
+        "shared-visualizations-chart--with-tooltip": {
+          "id": "shared-visualizations-chart--with-tooltip",
+          "name": "With Tooltip",
+          "snippet": "<script lang=\"ts\" setup>\nimport ChartWithTooltip from './ChartWithTooltip.vue';\n</script>\n\n<template>\n  <FSCol height=\"fill\"><ChartWithTooltip /></FSCol>\n</template>",
+          "template": [
+            "<script lang=\"ts\" setup>\nimport ChartWithTooltip from './ChartWithTooltip.vue';\n</script>\n\n<template>\n  <FSCol height=\"fill\"><ChartWithTooltip /></FSCol>\n</template>"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

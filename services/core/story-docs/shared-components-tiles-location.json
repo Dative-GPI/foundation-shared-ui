@@ -1,0 +1,17 @@
+{
+  "components": {
+    "shared-components-tiles-location": {
+      "id": "shared-components-tiles-location",
+      "name": "FSLocationTileUI",
+      "path": "./src/stories/shared/tiles/Location.stories.ts",
+      "stories": {
+        "shared-components-tiles-location--default": {
+          "id": "shared-components-tiles-location--default",
+          "name": "Default",
+          "warning": "No static snippet: the story template could not be resolved statically."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

@@ -1,0 +1,1640 @@
+{
+  "components": {
+    "shared-components-card": {
+      "id": "shared-components-card",
+      "name": "FSCard",
+      "path": "./src/stories/shared/Card.stories.ts",
+      "jsDocTags": {},
+      "vueComponentMeta": {
+        "exportName": "default",
+        "displayName": "FSCard",
+        "name": "FSCard",
+        "type": 1,
+        "props": [
+          {
+            "name": "type",
+            "global": false,
+            "default": "null",
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "\"button\" | \"submit\" | \"reset\" | null | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "\"button\" | \"submit\" | \"reset\" | null | undefined",
+              "schema": [
+                "undefined",
+                "null",
+                "\"button\"",
+                "\"submit\"",
+                "\"reset\""
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "height",
+            "global": false,
+            "default": "null",
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "string | number | string[] | number[] | null | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "string | number | string[] | number[] | null | undefined",
+              "schema": [
+                "undefined",
+                "null",
+                "string",
+                "number",
+                {
+                  "kind": "array",
+                  "type": "string[]"
+                },
+                {
+                  "kind": "array",
+                  "type": "number[]"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "width",
+            "global": false,
+            "default": "null",
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "string | number | string[] | number[] | null | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "string | number | string[] | number[] | null | undefined",
+              "schema": [
+                "undefined",
+                "null",
+                "string",
+                "number",
+                {
+                  "kind": "array",
+                  "type": "string[]"
+                },
+                {
+                  "kind": "array",
+                  "type": "number[]"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "maxWidth",
+            "global": false,
+            "default": "null",
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "string | number | string[] | number[] | null | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "string | number | string[] | number[] | null | undefined",
+              "schema": [
+                "undefined",
+                "null",
+                "string",
+                "number",
+                {
+                  "kind": "array",
+                  "type": "string[]"
+                },
+                {
+                  "kind": "array",
+                  "type": "number[]"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "padding",
+            "global": false,
+            "default": "\"0\"",
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "string | number | string[] | number[] | null | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "string | number | string[] | number[] | null | undefined",
+              "schema": [
+                "undefined",
+                "null",
+                "string",
+                "number",
+                {
+                  "kind": "array",
+                  "type": "string[]"
+                },
+                {
+                  "kind": "array",
+                  "type": "number[]"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "disabled",
+            "global": false,
+            "default": "false",
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "boolean | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "boolean | undefined",
+              "schema": [
+                "undefined",
+                "false",
+                "true"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "to",
+            "global": false,
+            "default": "null",
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "RouteLocation | null | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "RouteLocation | null | undefined",
+              "schema": [
+                "undefined",
+                "null",
+                {
+                  "kind": "object",
+                  "type": "RouteLocation"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "href",
+            "global": false,
+            "default": "null",
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "string | null | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "string | null | undefined",
+              "schema": [
+                "undefined",
+                "null",
+                "string"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "onClick",
+            "global": false,
+            "default": "null",
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "((event: MouseEvent) => void | null) | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "((event: MouseEvent) => void | null) | undefined",
+              "schema": [
+                "undefined",
+                {
+                  "kind": "event",
+                  "type": "(event: MouseEvent): void | null"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "class",
+            "global": false,
+            "default": "null",
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "string | string[] | Record<string, boolean | null | undefined> | null | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "string | string[] | Record<string, boolean | null | undefined> | null | undefined",
+              "schema": [
+                "undefined",
+                "null",
+                "string",
+                {
+                  "kind": "array",
+                  "type": "string[]"
+                },
+                "Record<string, boolean | null | undefined>"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "variant",
+            "global": false,
+            "default": "CardVariants.Background",
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "CardVariant | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "CardVariant | undefined",
+              "schema": [
+                "undefined",
+                "\"background\"",
+                "\"standard\"",
+                "\"full\"",
+                "\"gradient\""
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "clickable",
+            "global": false,
+            "default": "null",
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "boolean | null | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "boolean | null | undefined",
+              "schema": [
+                "undefined",
+                "null",
+                "false",
+                "true"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "color",
+            "global": false,
+            "default": "ColorEnum.Background",
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "string | string[] | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "string | string[] | undefined",
+              "schema": [
+                "undefined",
+                "string",
+                {
+                  "kind": "array",
+                  "type": "string[]"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "border",
+            "global": false,
+            "default": "true",
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "boolean | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "boolean | undefined",
+              "schema": [
+                "undefined",
+                "false",
+                "true"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "borderRadius",
+            "global": false,
+            "default": "\"4px\"",
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "string | number | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "string | number | undefined",
+              "schema": [
+                "undefined",
+                "string",
+                "number"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "borderStyle",
+            "global": false,
+            "default": "\"solid\"",
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "\"solid\" | \"dashed\" | \"dotted\" | \"double\" | \"groove\" | \"ridge\" | \"inset\" | \"outset\" | \"none\" | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "\"solid\" | \"dashed\" | \"dotted\" | \"double\" | \"groove\" | \"ridge\" | \"inset\" | \"outset\" | \"none\" | undefined",
+              "schema": [
+                "undefined",
+                "\"solid\"",
+                "\"dashed\"",
+                "\"dotted\"",
+                "\"double\"",
+                "\"groove\"",
+                "\"ridge\"",
+                "\"inset\"",
+                "\"outset\"",
+                "\"none\""
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "borderColor",
+            "global": false,
+            "default": "null",
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "string | null | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "string | null | undefined",
+              "schema": [
+                "undefined",
+                "null",
+                "string"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "elevation",
+            "global": false,
+            "default": "false",
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "boolean | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "boolean | undefined",
+              "schema": [
+                "undefined",
+                "false",
+                "true"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "topRightPadding",
+            "global": false,
+            "default": "\"4px\"",
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "string | number | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "string | number | undefined",
+              "schema": [
+                "undefined",
+                "string",
+                "number"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "load",
+            "global": false,
+            "default": "false",
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "boolean | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "boolean | undefined",
+              "schema": [
+                "undefined",
+                "false",
+                "true"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "disableHoverStyle",
+            "global": false,
+            "default": "false",
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "boolean | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "boolean | undefined",
+              "schema": [
+                "undefined",
+                "false",
+                "true"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "style",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "unknown",
+            "schema": "unknown",
+            "declarations": []
+          },
+          {
+            "name": "key",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "PropertyKey | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "PropertyKey | undefined",
+              "schema": [
+                "undefined",
+                "string",
+                "number",
+                "symbol"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "ref",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "VNodeRef | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "VNodeRef | undefined",
+              "schema": [
+                "undefined",
+                "string",
+                "Ref<any, any>",
+                {
+                  "kind": "event",
+                  "type": "(ref: Element | ComponentPublicInstance<{}, {}, {}, {}, {}, {}, {}, {}, false, ComponentOptionsBase<any, any, any, any, any, any, any, any, any, {}, {}, string, {}, {}, {}, string, ComponentProvideOptions>, ... 4 more ..., any> | null, refs: Record<...>): void"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "ref_for",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "boolean | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "boolean | undefined",
+              "schema": [
+                "undefined",
+                "false",
+                "true"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "ref_key",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "string | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "string | undefined",
+              "schema": [
+                "undefined",
+                "string"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "onVue:beforeMount",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "VNodeMountHook | VNodeMountHook[] | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "VNodeMountHook | VNodeMountHook[] | undefined",
+              "schema": [
+                "undefined",
+                {
+                  "kind": "event",
+                  "type": "(vnode: VNode<RendererNode, RendererElement, { [key: string]: any; }>): void"
+                },
+                {
+                  "kind": "array",
+                  "type": "VNodeMountHook[]"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "onVue:mounted",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "VNodeMountHook | VNodeMountHook[] | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "VNodeMountHook | VNodeMountHook[] | undefined",
+              "schema": [
+                "undefined",
+                {
+                  "kind": "event",
+                  "type": "(vnode: VNode<RendererNode, RendererElement, { [key: string]: any; }>): void"
+                },
+                {
+                  "kind": "array",
+                  "type": "VNodeMountHook[]"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "onVue:beforeUpdate",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "VNodeUpdateHook | VNodeUpdateHook[] | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "VNodeUpdateHook | VNodeUpdateHook[] | undefined",
+              "schema": [
+                "undefined",
+                {
+                  "kind": "event",
+                  "type": "(vnode: VNode<RendererNode, RendererElement, { [key: string]: any; }>, oldVNode: VNode<RendererNode, RendererElement, { ...; }>): void"
+                },
+                {
+                  "kind": "array",
+                  "type": "VNodeUpdateHook[]"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "onVue:updated",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "VNodeUpdateHook | VNodeUpdateHook[] | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "VNodeUpdateHook | VNodeUpdateHook[] | undefined",
+              "schema": [
+                "undefined",
+                {
+                  "kind": "event",
+                  "type": "(vnode: VNode<RendererNode, RendererElement, { [key: string]: any; }>, oldVNode: VNode<RendererNode, RendererElement, { ...; }>): void"
+                },
+                {
+                  "kind": "array",
+                  "type": "VNodeUpdateHook[]"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "onVue:beforeUnmount",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "VNodeMountHook | VNodeMountHook[] | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "VNodeMountHook | VNodeMountHook[] | undefined",
+              "schema": [
+                "undefined",
+                {
+                  "kind": "event",
+                  "type": "(vnode: VNode<RendererNode, RendererElement, { [key: string]: any; }>): void"
+                },
+                {
+                  "kind": "array",
+                  "type": "VNodeMountHook[]"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "onVue:unmounted",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "VNodeMountHook | VNodeMountHook[] | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "VNodeMountHook | VNodeMountHook[] | undefined",
+              "schema": [
+                "undefined",
+                {
+                  "kind": "event",
+                  "type": "(vnode: VNode<RendererNode, RendererElement, { [key: string]: any; }>): void"
+                },
+                {
+                  "kind": "array",
+                  "type": "VNodeMountHook[]"
+                }
+              ]
+            },
+            "declarations": []
+          }
+        ],
+        "events": [],
+        "slots": [
+          {
+            "name": "default",
+            "description": "",
+            "type": "{ contentVariant: unknown }",
+            "schema": "{ contentVariant: unknown }",
+            "tags": []
+          },
+          {
+            "name": "top-right",
+            "description": "",
+            "type": "{}",
+            "schema": "{}",
+            "tags": []
+          }
+        ],
+        "exposed": [
+          {
+            "name": "actualWrapperType",
+            "type": "\"button\" | \"submit\" | \"reset\"",
+            "description": "",
+            "tags": [],
+            "schema": {
+              "kind": "enum",
+              "type": "\"button\" | \"submit\" | \"reset\"",
+              "schema": [
+                "\"button\"",
+                "\"submit\"",
+                "\"reset\""
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "actualClickable",
+            "type": "boolean",
+            "description": "",
+            "tags": [],
+            "schema": {
+              "kind": "enum",
+              "type": "boolean",
+              "schema": [
+                "false",
+                "true"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "contentVariant",
+            "type": "ColorBaseVariations",
+            "description": "",
+            "tags": [],
+            "schema": {
+              "kind": "enum",
+              "type": "ColorBaseVariations",
+              "schema": [
+                "\"base\"",
+                "\"baseContrast\"",
+                "\"soft\"",
+                "\"softContrast\"",
+                "\"light\"",
+                "\"lightContrast\"",
+                "\"dark\"",
+                "\"darkContrast\""
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "FSRouterLink",
+            "type": "DefineComponent<ExtractPropTypes<{ to: { type: PropType<RouteLocation | null>; default: null; }; href: { type: PropType<string | null>; default: null; }; passive: { type: PropType<boolean | null>; default: null; }; type: { type: PropType<\"button\" | \"submit\" | \"reset\">; default: string; }; defaultWrapper: { type: PropType<\"button\" | \"div\" | \"a\">; default: string; }; passiveWrapper: { type: PropType<\"button\" | \"div\" | \"a\">; default: string; }; }>, { wrapperComponent: ComputedRef<\"button\" | \"div\" | \"a\" | _RouterLinkI>; mergedProps: ComputedRef<{ to: RouteLocation | null; href?: undefined; type?: undefined; } | { href: string | null; to?: undefined; type?: undefined; } | { type: \"button\" | \"submit\" | \"reset\"; to?: undefined; href?: undefined; } | { to?: undefined; href?: undefined; type?: undefined; }>; slots: Readonly<InternalSlots>; onClick: (event: MouseEvent) => void; onAuxClick: (event: MouseEvent) => void; }, {}, {}, {}, ComponentOptionsMixin, ComponentOptionsMixin, {}, string, PublicProps, ToResolvedProps<ExtractPropTypes<{ to: { type: PropType<RouteLocation | null>; default: null; }; href: { type: PropType<string | null>; default: null; }; passive: { type: PropType<boolean | null>; default: null; }; type: { type: PropType<\"button\" | \"submit\" | \"reset\">; default: string; }; defaultWrapper: { type: PropType<\"button\" | \"div\" | \"a\">; default: string; }; passiveWrapper: { type: PropType<\"button\" | \"div\" | \"a\">; default: string; }; }>, {}>, { type: \"button\" | \"submit\" | \"reset\"; to: RouteLocation | null; href: string | null; passive: boolean | null; defaultWrapper: \"button\" | \"div\" | \"a\"; passiveWrapper: \"button\" | \"div\" | \"a\"; }, {}, {}, {}, string, ComponentProvideOptions, true, {}, any>",
+            "description": "",
+            "tags": [],
+            "schema": {
+              "kind": "object",
+              "type": "DefineComponent<ExtractPropTypes<{ to: { type: PropType<RouteLocation | null>; default: null; }; href: { type: PropType<string | null>; default: null; }; passive: { type: PropType<boolean | null>; default: null; }; type: { type: PropType<\"button\" | \"submit\" | \"reset\">; default: string; }; defaultWrapper: { type: PropType<\"button\" | \"div\" | \"a\">; default: string; }; passiveWrapper: { type: PropType<\"button\" | \"div\" | \"a\">; default: string; }; }>, { wrapperComponent: ComputedRef<\"button\" | \"div\" | \"a\" | _RouterLinkI>; mergedProps: ComputedRef<{ to: RouteLocation | null; href?: undefined; type?: undefined; } | { href: string | null; to?: undefined; type?: undefined; } | { type: \"button\" | \"submit\" | \"reset\"; to?: undefined; href?: undefined; } | { to?: undefined; href?: undefined; type?: undefined; }>; slots: Readonly<InternalSlots>; onClick: (event: MouseEvent) => void; onAuxClick: (event: MouseEvent) => void; }, {}, {}, {}, ComponentOptionsMixin, ComponentOptionsMixin, {}, string, PublicProps, ToResolvedProps<ExtractPropTypes<{ to: { type: PropType<RouteLocation | null>; default: null; }; href: { type: PropType<string | null>; default: null; }; passive: { type: PropType<boolean | null>; default: null; }; type: { type: PropType<\"button\" | \"submit\" | \"reset\">; default: string; }; defaultWrapper: { type: PropType<\"button\" | \"div\" | \"a\">; default: string; }; passiveWrapper: { type: PropType<\"button\" | \"div\" | \"a\">; default: string; }; }>, {}>, { type: \"button\" | \"submit\" | \"reset\"; to: RouteLocation | null; href: string | null; passive: boolean | null; defaultWrapper: \"button\" | \"div\" | \"a\"; passiveWrapper: \"button\" | \"div\" | \"a\"; }, {}, {}, {}, string, ComponentProvideOptions, true, {}, any>"
+            },
+            "declarations": []
+          },
+          {
+            "name": "loadColor",
+            "type": "string",
+            "description": "",
+            "tags": [],
+            "schema": "string",
+            "declarations": []
+          },
+          {
+            "name": "classes",
+            "type": "string[]",
+            "description": "",
+            "tags": [],
+            "schema": {
+              "kind": "array",
+              "type": "string[]"
+            },
+            "declarations": []
+          },
+          {
+            "name": "active",
+            "type": "boolean",
+            "description": "",
+            "tags": [],
+            "schema": {
+              "kind": "enum",
+              "type": "boolean",
+              "schema": [
+                "false",
+                "true"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "hover",
+            "type": "boolean",
+            "description": "",
+            "tags": [],
+            "schema": {
+              "kind": "enum",
+              "type": "boolean",
+              "schema": [
+                "false",
+                "true"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "wrapperListeners",
+            "type": "{ mouseover: () => void; mouseleave: () => void; mousedown: () => void; mouseup: () => void; click: (event: MouseEvent) => void; } | { mouseover?: undefined; mouseleave?: undefined; mousedown?: undefined; mouseup?: undefined; click?: undefined; }",
+            "description": "",
+            "tags": [],
+            "schema": {
+              "kind": "enum",
+              "type": "{ mouseover: () => void; mouseleave: () => void; mousedown: () => void; mouseup: () => void; click: (event: MouseEvent) => void; } | { mouseover?: undefined; mouseleave?: undefined; mousedown?: undefined; mouseup?: undefined; click?: undefined; }",
+              "schema": [
+                {
+                  "kind": "object",
+                  "type": "{ mouseover: () => void; mouseleave: () => void; mousedown: () => void; mouseup: () => void; click: (event: MouseEvent) => void; }"
+                },
+                {
+                  "kind": "object",
+                  "type": "{ mouseover?: undefined; mouseleave?: undefined; mousedown?: undefined; mouseup?: undefined; click?: undefined; }"
+                }
+              ]
+            },
+            "declarations": []
+          }
+        ],
+        "sourceFiles": "../../src/shared/foundation-shared-components/components/FSCard.vue"
+      },
+      "argTypes": {
+        "type": {
+          "name": "type",
+          "description": "",
+          "type": {
+            "name": "union",
+            "value": [
+              {
+                "name": "other",
+                "value": "null",
+                "required": false
+              },
+              {
+                "name": "other",
+                "value": "\"button\"",
+                "required": false
+              },
+              {
+                "name": "other",
+                "value": "\"submit\"",
+                "required": false
+              },
+              {
+                "name": "other",
+                "value": "\"reset\"",
+                "required": false
+              }
+            ],
+            "required": false
+          },
+          "table": {
+            "type": {
+              "summary": "\"button\" | \"submit\" | \"reset\" | null"
+            },
+            "defaultValue": {
+              "summary": "null"
+            },
+            "category": "props"
+          }
+        },
+        "height": {
+          "name": "height",
+          "description": "",
+          "type": {
+            "name": "union",
+            "value": [
+              {
+                "name": "other",
+                "value": "null",
+                "required": false
+              },
+              {
+                "name": "string",
+                "required": false
+              },
+              {
+                "name": "number",
+                "required": false
+              },
+              {
+                "name": "other",
+                "value": "string[]",
+                "required": false
+              },
+              {
+                "name": "other",
+                "value": "number[]",
+                "required": false
+              }
+            ],
+            "required": false
+          },
+          "table": {
+            "type": {
+              "summary": "string | number | string[] | number[] | null"
+            },
+            "defaultValue": {
+              "summary": "null"
+            },
+            "category": "props"
+          }
+        },
+        "width": {
+          "name": "width",
+          "description": "",
+          "type": {
+            "name": "union",
+            "value": [
+              {
+                "name": "other",
+                "value": "null",
+                "required": false
+              },
+              {
+                "name": "string",
+                "required": false
+              },
+              {
+                "name": "number",
+                "required": false
+              },
+              {
+                "name": "other",
+                "value": "string[]",
+                "required": false
+              },
+              {
+                "name": "other",
+                "value": "number[]",
+                "required": false
+              }
+            ],
+            "required": false
+          },
+          "table": {
+            "type": {
+              "summary": "string | number | string[] | number[] | null"
+            },
+            "defaultValue": {
+              "summary": "null"
+            },
+            "category": "props"
+          }
+        },
+        "maxWidth": {
+          "name": "maxWidth",
+          "description": "",
+          "type": {
+            "name": "union",
+            "value": [
+              {
+                "name": "other",
+                "value": "null",
+                "required": false
+              },
+              {
+                "name": "string",
+                "required": false
+              },
+              {
+                "name": "number",
+                "required": false
+              },
+              {
+                "name": "other",
+                "value": "string[]",
+                "required": false
+              },
+              {
+                "name": "other",
+                "value": "number[]",
+                "required": false
+              }
+            ],
+            "required": false
+          },
+          "table": {
+            "type": {
+              "summary": "string | number | string[] | number[] | null"
+            },
+            "defaultValue": {
+              "summary": "null"
+            },
+            "category": "props"
+          }
+        },
+        "padding": {
+          "name": "padding",
+          "description": "",
+          "type": {
+            "name": "union",
+            "value": [
+              {
+                "name": "other",
+                "value": "null",
+                "required": false
+              },
+              {
+                "name": "string",
+                "required": false
+              },
+              {
+                "name": "number",
+                "required": false
+              },
+              {
+                "name": "other",
+                "value": "string[]",
+                "required": false
+              },
+              {
+                "name": "other",
+                "value": "number[]",
+                "required": false
+              }
+            ],
+            "required": false
+          },
+          "table": {
+            "type": {
+              "summary": "string | number | string[] | number[] | null"
+            },
+            "defaultValue": {
+              "summary": "\"0\""
+            },
+            "category": "props"
+          }
+        },
+        "disabled": {
+          "name": "disabled",
+          "description": "",
+          "type": {
+            "name": "boolean",
+            "required": false
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "props"
+          }
+        },
+        "to": {
+          "name": "to",
+          "description": "",
+          "type": {
+            "name": "union",
+            "value": [
+              {
+                "name": "other",
+                "value": "null",
+                "required": false
+              },
+              {
+                "name": "object",
+                "value": {},
+                "required": false
+              }
+            ],
+            "required": false
+          },
+          "table": {
+            "type": {
+              "summary": "RouteLocation | null"
+            },
+            "defaultValue": {
+              "summary": "null"
+            },
+            "category": "props"
+          }
+        },
+        "href": {
+          "name": "href",
+          "description": "",
+          "type": {
+            "name": "union",
+            "value": [
+              {
+                "name": "other",
+                "value": "null",
+                "required": false
+              },
+              {
+                "name": "string",
+                "required": false
+              }
+            ],
+            "required": false
+          },
+          "table": {
+            "type": {
+              "summary": "string | null"
+            },
+            "defaultValue": {
+              "summary": "null"
+            },
+            "category": "props"
+          }
+        },
+        "onClick": {
+          "name": "onClick",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "((event: MouseEvent) => void | null) | undefined",
+            "required": false
+          },
+          "table": {
+            "type": {
+              "summary": "((event: MouseEvent) => void | null)"
+            },
+            "defaultValue": {
+              "summary": "null"
+            },
+            "category": "props"
+          }
+        },
+        "class": {
+          "name": "class",
+          "description": "",
+          "type": {
+            "name": "union",
+            "value": [
+              {
+                "name": "other",
+                "value": "null",
+                "required": false
+              },
+              {
+                "name": "string",
+                "required": false
+              },
+              {
+                "name": "other",
+                "value": "string[]",
+                "required": false
+              },
+              {
+                "name": "other",
+                "value": "Record<string, boolean | null | undefined>",
+                "required": false
+              }
+            ],
+            "required": false
+          },
+          "table": {
+            "type": {
+              "summary": "string | string[] | Record<string, boolean | null> | null | undefined"
+            },
+            "defaultValue": {
+              "summary": "null"
+            },
+            "category": "props"
+          }
+        },
+        "variant": {
+          "name": "variant",
+          "description": "",
+          "type": {
+            "name": "enum",
+            "value": [
+              "background",
+              "standard",
+              "full",
+              "gradient"
+            ],
+            "required": false
+          },
+          "table": {
+            "type": {
+              "summary": "CardVariant"
+            },
+            "defaultValue": {
+              "summary": "CardVariants.Background"
+            },
+            "category": "props"
+          }
+        },
+        "clickable": {
+          "name": "clickable",
+          "description": "",
+          "type": {
+            "name": "union",
+            "value": [
+              {
+                "name": "other",
+                "value": "null",
+                "required": false
+              },
+              {
+                "name": "boolean",
+                "required": false
+              }
+            ],
+            "required": false
+          },
+          "table": {
+            "type": {
+              "summary": "boolean | null"
+            },
+            "defaultValue": {
+              "summary": "null"
+            },
+            "category": "props"
+          }
+        },
+        "color": {
+          "name": "color",
+          "description": "",
+          "type": {
+            "name": "union",
+            "value": [
+              {
+                "name": "string",
+                "required": false
+              },
+              {
+                "name": "other",
+                "value": "string[]",
+                "required": false
+              }
+            ],
+            "required": false
+          },
+          "table": {
+            "type": {
+              "summary": "string | string[]"
+            },
+            "defaultValue": {
+              "summary": "ColorEnum.Background"
+            },
+            "category": "props"
+          }
+        },
+        "border": {
+          "name": "border",
+          "description": "",
+          "type": {
+            "name": "boolean",
+            "required": false
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "true"
+            },
+            "category": "props"
+          }
+        },
+        "borderRadius": {
+          "name": "borderRadius",
+          "description": "",
+          "type": {
+            "name": "union",
+            "value": [
+              {
+                "name": "string",
+                "required": false
+              },
+              {
+                "name": "number",
+                "required": false
+              }
+            ],
+            "required": false
+          },
+          "table": {
+            "type": {
+              "summary": "string | number"
+            },
+            "defaultValue": {
+              "summary": "\"4px\""
+            },
+            "category": "props"
+          }
+        },
+        "borderStyle": {
+          "name": "borderStyle",
+          "description": "",
+          "type": {
+            "name": "enum",
+            "value": [
+              "solid",
+              "dashed",
+              "dotted",
+              "double",
+              "groove",
+              "ridge",
+              "inset",
+              "outset",
+              "none"
+            ],
+            "required": false
+          },
+          "table": {
+            "type": {
+              "summary": "\"solid\" | \"dashed\" | \"dotted\" | \"double\" | \"groove\" | \"ridge\" | \"inset\" | \"outset\" | \"none\""
+            },
+            "defaultValue": {
+              "summary": "\"solid\""
+            },
+            "category": "props"
+          }
+        },
+        "borderColor": {
+          "name": "borderColor",
+          "description": "",
+          "type": {
+            "name": "union",
+            "value": [
+              {
+                "name": "other",
+                "value": "null",
+                "required": false
+              },
+              {
+                "name": "string",
+                "required": false
+              }
+            ],
+            "required": false
+          },
+          "table": {
+            "type": {
+              "summary": "string | null"
+            },
+            "defaultValue": {
+              "summary": "null"
+            },
+            "category": "props"
+          }
+        },
+        "elevation": {
+          "name": "elevation",
+          "description": "",
+          "type": {
+            "name": "boolean",
+            "required": false
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "props"
+          }
+        },
+        "topRightPadding": {
+          "name": "topRightPadding",
+          "description": "",
+          "type": {
+            "name": "union",
+            "value": [
+              {
+                "name": "string",
+                "required": false
+              },
+              {
+                "name": "number",
+                "required": false
+              }
+            ],
+            "required": false
+          },
+          "table": {
+            "type": {
+              "summary": "string | number"
+            },
+            "defaultValue": {
+              "summary": "\"4px\""
+            },
+            "category": "props"
+          }
+        },
+        "load": {
+          "name": "load",
+          "description": "",
+          "type": {
+            "name": "boolean",
+            "required": false
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "props"
+          }
+        },
+        "disableHoverStyle": {
+          "name": "disableHoverStyle",
+          "description": "",
+          "type": {
+            "name": "boolean",
+            "required": false
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "props"
+          }
+        },
+        "default": {
+          "name": "default",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "{ contentVariant: unknown }"
+          },
+          "table": {
+            "type": {
+              "summary": "{ contentVariant: unknown }"
+            },
+            "category": "slots"
+          }
+        },
+        "top-right": {
+          "name": "top-right",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "{}"
+          },
+          "table": {
+            "type": {
+              "summary": "{}"
+            },
+            "category": "slots"
+          }
+        },
+        "actualWrapperType": {
+          "name": "actualWrapperType",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "\"button\" | \"submit\" | \"reset\""
+          },
+          "table": {
+            "type": {
+              "summary": "\"button\" | \"submit\" | \"reset\""
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "actualClickable": {
+          "name": "actualClickable",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "contentVariant": {
+          "name": "contentVariant",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "ColorBaseVariations"
+          },
+          "table": {
+            "type": {
+              "summary": "ColorBaseVariations"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "FSRouterLink": {
+          "name": "FSRouterLink",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "DefineComponent<ExtractPropTypes<{ to: { type: PropType<RouteLocation | null>; default: null; }; href: { type: PropType<string | null>; default: null; }; passive: { type: PropType<boolean | null>; default: null; }; type: { type: PropType<\"button\" | \"submit\" | \"reset\">; default: string; }; defaultWrapper: { type: PropType<\"button\" | \"div\" | \"a\">; default: string; }; passiveWrapper: { type: PropType<\"button\" | \"div\" | \"a\">; default: string; }; }>, { wrapperComponent: ComputedRef<\"button\" | \"div\" | \"a\" | _RouterLinkI>; mergedProps: ComputedRef<{ to: RouteLocation | null; href?: undefined; type?: undefined; } | { href: string | null; to?: undefined; type?: undefined; } | { type: \"button\" | \"submit\" | \"reset\"; to?: undefined; href?: undefined; } | { to?: undefined; href?: undefined; type?: undefined; }>; slots: Readonly<InternalSlots>; onClick: (event: MouseEvent) => void; onAuxClick: (event: MouseEvent) => void; }, {}, {}, {}, ComponentOptionsMixin, ComponentOptionsMixin, {}, string, PublicProps, ToResolvedProps<ExtractPropTypes<{ to: { type: PropType<RouteLocation | null>; default: null; }; href: { type: PropType<string | null>; default: null; }; passive: { type: PropType<boolean | null>; default: null; }; type: { type: PropType<\"button\" | \"submit\" | \"reset\">; default: string; }; defaultWrapper: { type: PropType<\"button\" | \"div\" | \"a\">; default: string; }; passiveWrapper: { type: PropType<\"button\" | \"div\" | \"a\">; default: string; }; }>, {}>, { type: \"button\" | \"submit\" | \"reset\"; to: RouteLocation | null; href: string | null; passive: boolean | null; defaultWrapper: \"button\" | \"div\" | \"a\"; passiveWrapper: \"button\" | \"div\" | \"a\"; }, {}, {}, {}, string, ComponentProvideOptions, true, {}, any>"
+          },
+          "table": {
+            "type": {
+              "summary": "DefineComponent<ExtractPropTypes<{ to: { type: PropType<RouteLocation | null>; default: null; }; href: { type: PropType<string | null>; default: null; }; passive: { type: PropType<boolean | null>; default: null; }; type: { type: PropType<\"button\" | \"submit\" | \"reset\">; default: string; }; defaultWrapper: { type: PropType<\"button\" | \"div\" | \"a\">; default: string; }; passiveWrapper: { type: PropType<\"button\" | \"div\" | \"a\">; default: string; }; }>, { wrapperComponent: ComputedRef<\"button\" | \"div\" | \"a\" | _RouterLinkI>; mergedProps: ComputedRef<{ to: RouteLocation | null; href?: undefined; type?: undefined; } | { href: string | null; to?: undefined; type?: undefined; } | { type: \"button\" | \"submit\" | \"reset\"; to?: undefined; href?: undefined; } | { to?: undefined; href?: undefined; type?: undefined; }>; slots: Readonly<InternalSlots>; onClick: (event: MouseEvent) => void; onAuxClick: (event: MouseEvent) => void; }, {}, {}, {}, ComponentOptionsMixin, ComponentOptionsMixin, {}, string, PublicProps, ToResolvedProps<ExtractPropTypes<{ to: { type: PropType<RouteLocation | null>; default: null; }; href: { type: PropType<string | null>; default: null; }; passive: { type: PropType<boolean | null>; default: null; }; type: { type: PropType<\"button\" | \"submit\" | \"reset\">; default: string; }; defaultWrapper: { type: PropType<\"button\" | \"div\" | \"a\">; default: string; }; passiveWrapper: { type: PropType<\"button\" | \"div\" | \"a\">; default: string; }; }>, {}>, { type: \"button\" | \"submit\" | \"reset\"; to: RouteLocation | null; href: string | null; passive: boolean | null; defaultWrapper: \"button\" | \"div\" | \"a\"; passiveWrapper: \"button\" | \"div\" | \"a\"; }, {}, {}, {}, string, ComponentProvideOptions, true, {}, any>"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "loadColor": {
+          "name": "loadColor",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "classes": {
+          "name": "classes",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "string[]"
+          },
+          "table": {
+            "type": {
+              "summary": "string[]"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "active": {
+          "name": "active",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "hover": {
+          "name": "hover",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "wrapperListeners": {
+          "name": "wrapperListeners",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "{ mouseover: () => void; mouseleave: () => void; mousedown: () => void; mouseup: () => void; click: (event: MouseEvent) => void; } | { mouseover?: undefined; mouseleave?: undefined; mousedown?: undefined; mouseup?: undefined; click?: undefined; }"
+          },
+          "table": {
+            "type": {
+              "summary": "{ mouseover: () => void; mouseleave: () => void; mousedown: () => void; mouseup: () => void; click: (event: MouseEvent) => void; } | { mouseover?: undefined; mouseleave?: undefined; mousedown?: undefined; mouseup?: undefined; click?: undefined; }"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        }
+      },
+      "apiDescription": "## Props\n\n```\nexport type FSCardProps = {\n  /** @default null */\n  type?: \"button\" | \"submit\" | \"reset\" | null;\n  /** @default null */\n  height?: string | number | string[] | number[] | null;\n  /** @default null */\n  width?: string | number | string[] | number[] | null;\n  /** @default null */\n  maxWidth?: string | number | string[] | number[] | null;\n  /** @default \"0\" */\n  padding?: string | number | string[] | number[] | null;\n  /** @default false */\n  disabled?: boolean;\n  /** @default null */\n  to?: RouteLocation | null;\n  /** @default null */\n  href?: string | null;\n  /** @default null */\n  onClick?: ((event: MouseEvent) => void | null);\n  /** @default null */\n  class?: string | string[] | Record<string, boolean | null> | null | undefined;\n  /** @default CardVariants.Background */\n  variant?: CardVariant;\n  /** @default null */\n  clickable?: boolean | null;\n  /** @default ColorEnum.Background */\n  color?: string | string[];\n  /** @default true */\n  border?: boolean;\n  /** @default \"4px\" */\n  borderRadius?: string | number;\n  /** @default \"solid\" */\n  borderStyle?: \"solid\" | \"dashed\" | \"dotted\" | \"double\" | \"groove\" | \"ridge\" | \"inset\" | \"outset\" | \"none\";\n  /** @default null */\n  borderColor?: string | null;\n  /** @default false */\n  elevation?: boolean;\n  /** @default \"4px\" */\n  topRightPadding?: string | number;\n  /** @default false */\n  load?: boolean;\n  /** @default false */\n  disableHoverStyle?: boolean;\n}\n```\n\n## Slots\n\nEach slot is typed with the props it passes to its content.\n\n```\nexport type FSCardSlots = {\n  default: { contentVariant: unknown };\n  \"top-right\": {};\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSCardExposed = {\n  actualWrapperType: \"button\" | \"submit\" | \"reset\";\n  actualClickable: boolean;\n  contentVariant: ColorBaseVariations;\n  FSRouterLink: DefineComponent<ExtractPropTypes<{ to: { type: PropType<RouteLocation | null>; default: null; }; href: { type: PropType<string | null>; default: null; }; passive: { type: PropType<boolean | null>; default: null; }; type: { type: PropType<\"button\" | \"submit\" | \"reset\">; default: string; }; defaultWrapper: { type: PropType<\"button\" | \"div\" | \"a\">; default: string; }; passiveWrapper: { type: PropType<\"button\" | \"div\" | \"a\">; default: string; }; }>, { wrapperComponent: ComputedRef<\"button\" | \"div\" | \"a\" | _RouterLinkI>; mergedProps: ComputedRef<{ to: RouteLocation | null; href?: undefined; type?: undefined; } | { href: string | null; to?: undefined; type?: undefined; } | { type: \"button\" | \"submit\" | \"reset\"; to?: undefined; href?: undefined; } | { to?: undefined; href?: undefined; type?: undefined; }>; slots: Readonly<InternalSlots>; onClick: (event: MouseEvent) => void; onAuxClick: (event: MouseEvent) => void; }, {}, {}, {}, ComponentOptionsMixin, ComponentOptionsMixin, {}, string, PublicProps, ToResolvedProps<ExtractPropTypes<{ to: { type: PropType<RouteLocation | null>; default: null; }; href: { type: PropType<string | null>; default: null; }; passive: { type: PropType<boolean | null>; default: null; }; type: { type: PropType<\"button\" | \"submit\" | \"reset\">; default: string; }; defaultWrapper: { type: PropType<\"button\" | \"div\" | \"a\">; default: string; }; passiveWrapper: { type: PropType<\"button\" | \"div\" | \"a\">; default: string; }; }>, {}>, { type: \"button\" | \"submit\" | \"reset\"; to: RouteLocation | null; href: string | null; passive: boolean | null; defaultWrapper: \"button\" | \"div\" | \"a\"; passiveWrapper: \"button\" | \"div\" | \"a\"; }, {}, {}, {}, string, ComponentProvideOptions, true, {}, any>;\n  loadColor: string;\n  classes: string[];\n  active: boolean;\n  hover: boolean;\n  wrapperListeners: { mouseover: () => void; mouseleave: () => void; mousedown: () => void; mouseup: () => void; click: (event: MouseEvent) => void; } | { mouseover?: undefined; mouseleave?: undefined; mousedown?: undefined; mouseup?: undefined; click?: undefined; };\n}\n```",
+      "renderer": "vue3"
+    }
+  }
+}

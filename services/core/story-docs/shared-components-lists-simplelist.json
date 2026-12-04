@@ -1,0 +1,39 @@
+{
+  "components": {
+    "shared-components-lists-simplelist": {
+      "id": "shared-components-lists-simplelist",
+      "name": "FSSimpleList",
+      "path": "./src/stories/shared/lists/SimpleList.stories.ts",
+      "stories": {
+        "shared-components-lists-simplelist--default": {
+          "id": "shared-components-lists-simplelist--default",
+          "name": "Default",
+          "snippet": "<script lang=\"ts\" setup>\nimport FSSimpleList from '@dative-gpi/foundation-shared-components/components/lists/FSSimpleList.vue';\n\nconst items = [\n  {\n    id: \"1\",\n    imageId: \"1\",\n    label: \"Test 1\"\n  },\n  {\n    id: \"2\",\n    imageId: \"2\",\n    label: \"Test 2\"\n  },\n  {\n    id: \"3\",\n    icon: \"mdi-account\",\n    label: \"Test 3\"\n  },\n  {\n    id: \"4\",\n    label: \"Test 4\"\n  },\n];\n</script>\n\n<template>\n  <div style=\"display: flex; flex-direction: column; gap: 10px; width: 400px;\">\n      <FSSimpleList :items=\"items\" />\n  </div>\n</template>",
+          "template": [
+            "<script lang=\"ts\" setup>\nimport FSSimpleList from '@dative-gpi/foundation-shared-components/components/lists/FSSimpleList.vue';\n\nconst items = ",
+            {
+              "kind": "value",
+              "in": "script",
+              "arg": "items",
+              "text": "[\n  {\n    id: \"1\",\n    imageId: \"1\",\n    label: \"Test 1\"\n  },\n  {\n    id: \"2\",\n    imageId: \"2\",\n    label: \"Test 2\"\n  },\n  {\n    id: \"3\",\n    icon: \"mdi-account\",\n    label: \"Test 3\"\n  },\n  {\n    id: \"4\",\n    label: \"Test 4\"\n  },\n]"
+            },
+            ";\n</script>\n\n<template>\n  <div style=\"display: flex; flex-direction: column; gap: 10px; width: 400px;\">\n      <FSSimpleList :items=\"items\"",
+            {
+              "kind": "props",
+              "except": [
+                "items"
+              ],
+              "separator": " ",
+              "spread": true,
+              "text": "",
+              "space": " "
+            },
+            " />\n  </div>\n</template>"
+          ],
+          "warning": "Incomplete snippet: `tileProps: (item) => ({\n  leftColor: item.id == \"1\" ? \"red\" : null,\n  bottomColor: item.id == \"3\" ? \"blue\" : null,\n})` could not be resolved statically."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

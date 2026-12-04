@@ -1,0 +1,17 @@
+{
+  "components": {
+    "shared-components-input-fields-timerangefield": {
+      "id": "shared-components-input-fields-timerangefield",
+      "name": "FSTimeRangeField",
+      "path": "./src/stories/shared/inputFields/TimeRangeField.stories.ts",
+      "stories": {
+        "shared-components-input-fields-timerangefield--variations": {
+          "id": "shared-components-input-fields-timerangefield--variations",
+          "name": "Variations",
+          "warning": "No static snippet: the `render` function could not be resolved statically."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

@@ -1,0 +1,34 @@
+{
+  "components": {
+    "core-components-lists-base-lists-basecommentslist": {
+      "id": "core-components-lists-base-lists-basecommentslist",
+      "name": "FSBaseCommentsList",
+      "path": "./src/stories/core/lists/baseLists/BaseCommentsList.stories.ts",
+      "stories": {
+        "core-components-lists-base-lists-basecommentslist--default": {
+          "id": "core-components-lists-base-lists-basecommentslist--default",
+          "name": "Default",
+          "snippet": "<script lang=\"ts\" setup>\nimport FSBaseCommentsList from '@dative-gpi/foundation-core-components/components/lists/comments/FSBaseCommentsList.vue';\n\nconst commentFilters = {\n  alertId: \"1\",\n};\n</script>\n\n<template>\n  <FSBaseCommentsList\n    allowAlertComment\n    :commentFilters=\"commentFilters\"\n  />\n</template>",
+          "template": [
+            "<script lang=\"ts\" setup>\nimport FSBaseCommentsList from '@dative-gpi/foundation-core-components/components/lists/comments/FSBaseCommentsList.vue';\n\nconst commentFilters = ",
+            {
+              "kind": "value",
+              "in": "script",
+              "arg": "commentFilters",
+              "text": "{\n  alertId: \"1\",\n}"
+            },
+            ";\n</script>\n\n<template>\n  <FSBaseCommentsList",
+            {
+              "kind": "attr",
+              "arg": "allowAlertComment",
+              "text": "\n    allowAlertComment",
+              "space": "\n    "
+            },
+            "\n    :commentFilters=\"commentFilters\"\n  />\n</template>"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

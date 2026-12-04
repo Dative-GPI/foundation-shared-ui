@@ -1,0 +1,17 @@
+{
+  "components": {
+    "core-components-lists-base-lists-basedeviceorganisationslist": {
+      "id": "core-components-lists-base-lists-basedeviceorganisationslist",
+      "name": "FSBaseDeviceOrganisationsList",
+      "path": "./src/stories/core/lists/baseLists/BaseDeviceOrganisationsList.stories.ts",
+      "stories": {
+        "core-components-lists-base-lists-basedeviceorganisationslist--default": {
+          "id": "core-components-lists-base-lists-basedeviceorganisationslist--default",
+          "name": "Default",
+          "warning": "No static snippet: the story template could not be resolved statically."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

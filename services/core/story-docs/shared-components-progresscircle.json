@@ -1,0 +1,230 @@
+{
+  "components": {
+    "shared-components-progresscircle": {
+      "id": "shared-components-progresscircle",
+      "name": "FSProgressCircle",
+      "path": "./src/stories/shared/ProgressCircle.stories.ts",
+      "stories": {
+        "shared-components-progresscircle--default": {
+          "id": "shared-components-progresscircle--default",
+          "name": "Default",
+          "snippet": "<script lang=\"ts\" setup>\nimport FSProgressCircle from '@dative-gpi/foundation-shared-components/components/FSProgressCircle.vue';\n</script>\n\n<template>\n  <FSProgressCircle\n    :modelValue=\"0.70\" showValue\n  />\n</template>",
+          "template": [
+            "<script lang=\"ts\" setup>\nimport FSProgressCircle from '@dative-gpi/foundation-shared-components/components/FSProgressCircle.vue';\n</script>\n\n<template>\n  <FSProgressCircle",
+            {
+              "kind": "attr",
+              "arg": "modelValue",
+              "text": "\n    :modelValue=\"0.70\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "showValue",
+              "text": " showValue",
+              "space": " "
+            },
+            {
+              "kind": "props",
+              "except": [
+                "modelValue",
+                "showValue"
+              ],
+              "separator": " ",
+              "spread": true,
+              "text": "",
+              "space": " "
+            },
+            "\n  />\n</template>"
+          ]
+        },
+        "shared-components-progresscircle--small-clickable": {
+          "id": "shared-components-progresscircle--small-clickable",
+          "name": "Small Clickable",
+          "snippet": "<script lang=\"ts\" setup>\nimport FSProgressCircle from '@dative-gpi/foundation-shared-components/components/FSProgressCircle.vue';\n</script>\n\n<template>\n  <FSProgressCircle\n    :modelValue=\"0.32\" :showValue=\"false\" size=\"20px\" thickness=\"2px\"\n    @click=\"() => {console.log('ProgressCircle clicked'); }\"\n  />\n</template>",
+          "template": [
+            "<script lang=\"ts\" setup>\nimport FSProgressCircle from '@dative-gpi/foundation-shared-components/components/FSProgressCircle.vue';\n</script>\n\n<template>\n  <FSProgressCircle",
+            {
+              "kind": "attr",
+              "arg": "modelValue",
+              "text": "\n    :modelValue=\"0.32\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "showValue",
+              "text": " :showValue=\"false\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": " size=\"20px\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "thickness",
+              "text": " thickness=\"2px\"",
+              "space": " "
+            },
+            {
+              "kind": "props",
+              "except": [
+                "click",
+                "modelValue",
+                "size",
+                "thickness",
+                "showValue"
+              ],
+              "separator": " ",
+              "spread": true,
+              "text": "",
+              "space": " "
+            },
+            "\n    @click=\"() => {console.log('ProgressCircle clicked'); }\"\n  />\n</template>"
+          ],
+          "warning": "Incomplete snippet: `startColor: ColorEnum.Primary`, `endColor: ColorEnum.Primary` could not be resolved statically."
+        },
+        "shared-components-progresscircle--interval": {
+          "id": "shared-components-progresscircle--interval",
+          "name": "Interval",
+          "snippet": "<script lang=\"ts\" setup>\nimport FSProgressCircle from '@dative-gpi/foundation-shared-components/components/FSProgressCircle.vue';\n\nconst labels = [{ value: -0.5 }, { value: 0 }, { value: 0.5 }];\n</script>\n\n<template>\n  <FSProgressCircle\n    :labels=\"labels\" :max=\"1\" :min=\"-1\" :modelValue=\"-0.6\" showValue size=\"120px\" valueFormat=\"raw\"\n  />\n</template>",
+          "template": [
+            "<script lang=\"ts\" setup>\nimport FSProgressCircle from '@dative-gpi/foundation-shared-components/components/FSProgressCircle.vue';\n\nconst labels = ",
+            {
+              "kind": "value",
+              "in": "script",
+              "arg": "labels",
+              "text": "[{ value: -0.5 }, { value: 0 }, { value: 0.5 }]"
+            },
+            ";\n</script>\n\n<template>\n  <FSProgressCircle\n    :labels=\"labels\"",
+            {
+              "kind": "attr",
+              "arg": "max",
+              "text": " :max=\"1\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "min",
+              "text": " :min=\"-1\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "modelValue",
+              "text": " :modelValue=\"-0.6\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "showValue",
+              "text": " showValue",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": " size=\"120px\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "valueFormat",
+              "text": " valueFormat=\"raw\"",
+              "space": " "
+            },
+            {
+              "kind": "props",
+              "except": [
+                "modelValue",
+                "min",
+                "max",
+                "size",
+                "valueFormat",
+                "showValue",
+                "labels"
+              ],
+              "separator": " ",
+              "spread": true,
+              "text": "",
+              "space": " "
+            },
+            "\n  />\n</template>"
+          ]
+        },
+        "shared-components-progresscircle--interval-cursor": {
+          "id": "shared-components-progresscircle--interval-cursor",
+          "name": "Interval Cursor",
+          "snippet": "<script lang=\"ts\" setup>\nimport FSProgressCircle from '@dative-gpi/foundation-shared-components/components/FSProgressCircle.vue';\n\nconst labels = [{ value: 0 }, { value: 5 }, { value: 10 }, { value: 15 }, { value: 20 }, { value: 25 }];\n</script>\n\n<template>\n  <FSProgressCircle\n    cursor :labels=\"labels\" :max=\"30\" :min=\"0\" :modelValue=\"5\" showValue size=\"120px\"\n  />\n</template>",
+          "template": [
+            "<script lang=\"ts\" setup>\nimport FSProgressCircle from '@dative-gpi/foundation-shared-components/components/FSProgressCircle.vue';\n\nconst labels = ",
+            {
+              "kind": "value",
+              "in": "script",
+              "arg": "labels",
+              "text": "[{ value: 0 }, { value: 5 }, { value: 10 }, { value: 15 }, { value: 20 }, { value: 25 }]"
+            },
+            ";\n</script>\n\n<template>\n  <FSProgressCircle",
+            {
+              "kind": "attr",
+              "arg": "cursor",
+              "text": "\n    cursor",
+              "space": "\n    "
+            },
+            " :labels=\"labels\"",
+            {
+              "kind": "attr",
+              "arg": "max",
+              "text": " :max=\"30\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "min",
+              "text": " :min=\"0\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "modelValue",
+              "text": " :modelValue=\"5\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "showValue",
+              "text": " showValue",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": " size=\"120px\"",
+              "space": " "
+            },
+            {
+              "kind": "props",
+              "except": [
+                "modelValue",
+                "min",
+                "max",
+                "size",
+                "cursor",
+                "showValue",
+                "labels"
+              ],
+              "separator": " ",
+              "spread": true,
+              "text": "",
+              "space": " "
+            },
+            "\n  />\n</template>"
+          ],
+          "warning": "Incomplete snippet: `startColor: ColorEnum.Primary`, `endColor: ColorEnum.Primary` could not be resolved statically."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

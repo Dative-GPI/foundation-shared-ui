@@ -1,0 +1,22 @@
+{
+  "components": {
+    "shared-components-input-fields-datetimerangefield": {
+      "id": "shared-components-input-fields-datetimerangefield",
+      "name": "FSDateTimeRangeField",
+      "path": "./src/stories/shared/inputFields/DateTimeRangeField.stories.ts",
+      "stories": {
+        "shared-components-input-fields-datetimerangefield--variations": {
+          "id": "shared-components-input-fields-datetimerangefield--variations",
+          "name": "Variations",
+          "warning": "No static snippet: `args: {\n  setTimeZone: useAppTimeZone().setAppTimeZone,\n  value1: null,\n  value2: [1704067200000, 1735603200000],\n  value3: [1704067200000, 1735603200000]\n}` could not be resolved statically."
+        },
+        "shared-components-input-fields-datetimerangefield--rules": {
+          "id": "shared-components-input-fields-datetimerangefield--rules",
+          "name": "Rules",
+          "warning": "No static snippet: `args: {\n  valid: false,\n  value1: null,\n  value2: null,\n  value3: null,\n  rules: DateRules\n}` could not be resolved statically."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

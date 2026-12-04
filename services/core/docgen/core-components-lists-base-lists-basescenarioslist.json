@@ -1,0 +1,1084 @@
+{
+  "components": {
+    "core-components-lists-base-lists-basescenarioslist": {
+      "id": "core-components-lists-base-lists-basescenarioslist",
+      "name": "FSBaseScenariosList",
+      "path": "./src/stories/core/lists/baseLists/BaseScenariosList.stories.ts",
+      "jsDocTags": {},
+      "vueComponentMeta": {
+        "exportName": "default",
+        "displayName": "FSBaseScenariosList",
+        "name": "FSBaseScenariosList",
+        "type": 1,
+        "props": [
+          {
+            "name": "modelValue",
+            "global": false,
+            "default": "[]",
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "string[] | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "string[] | undefined",
+              "schema": [
+                "undefined",
+                {
+                  "kind": "array",
+                  "type": "string[]"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "scope",
+            "global": false,
+            "default": "ApplicationScope.None",
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "ApplicationScope | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "ApplicationScope | undefined",
+              "schema": [
+                "undefined",
+                {
+                  "kind": "literal",
+                  "type": "ApplicationScope.None",
+                  "value": "0"
+                },
+                {
+                  "kind": "literal",
+                  "type": "ApplicationScope.OrganisationType",
+                  "value": "1"
+                },
+                {
+                  "kind": "literal",
+                  "type": "ApplicationScope.Organisation",
+                  "value": "2"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "tableCode",
+            "global": false,
+            "default": "null",
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "string | null | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "string | null | undefined",
+              "schema": [
+                "undefined",
+                "null",
+                "string"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "scenarioOrganisationTypeFilters",
+            "global": false,
+            "default": "null",
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "ScenarioOrganisationTypeFilters | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "ScenarioOrganisationTypeFilters | undefined",
+              "schema": [
+                "undefined",
+                {
+                  "kind": "object",
+                  "type": "ScenarioOrganisationTypeFilters"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "scenarioOrganisationFilters",
+            "global": false,
+            "default": "null",
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "ScenarioOrganisationFilters | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "ScenarioOrganisationFilters | undefined",
+              "schema": [
+                "undefined",
+                {
+                  "kind": "object",
+                  "type": "ScenarioOrganisationFilters"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "showAssociation",
+            "global": false,
+            "default": "true",
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "boolean | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "boolean | undefined",
+              "schema": [
+                "undefined",
+                "false",
+                "true"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "style",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "unknown",
+            "schema": "unknown",
+            "declarations": []
+          },
+          {
+            "name": "class",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "unknown",
+            "schema": "unknown",
+            "declarations": []
+          },
+          {
+            "name": "key",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "PropertyKey | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "PropertyKey | undefined",
+              "schema": [
+                "undefined",
+                "string",
+                "number",
+                "symbol"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "ref",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "VNodeRef | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "VNodeRef | undefined",
+              "schema": [
+                "undefined",
+                "string",
+                "Ref<any, any>",
+                {
+                  "kind": "event",
+                  "type": "(ref: Element | ComponentPublicInstance<{}, {}, {}, {}, {}, {}, {}, {}, false, ComponentOptionsBase<any, any, any, any, any, any, any, any, any, {}, {}, string, {}, {}, {}, string, ComponentProvideOptions>, ... 4 more ..., any> | null, refs: Record<...>): void"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "ref_for",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "boolean | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "boolean | undefined",
+              "schema": [
+                "undefined",
+                "false",
+                "true"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "ref_key",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "string | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "string | undefined",
+              "schema": [
+                "undefined",
+                "string"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "onVue:beforeMount",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "VNodeMountHook | VNodeMountHook[] | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "VNodeMountHook | VNodeMountHook[] | undefined",
+              "schema": [
+                "undefined",
+                {
+                  "kind": "event",
+                  "type": "(vnode: VNode<RendererNode, RendererElement, { [key: string]: any; }>): void"
+                },
+                {
+                  "kind": "array",
+                  "type": "VNodeMountHook[]"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "onVue:mounted",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "VNodeMountHook | VNodeMountHook[] | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "VNodeMountHook | VNodeMountHook[] | undefined",
+              "schema": [
+                "undefined",
+                {
+                  "kind": "event",
+                  "type": "(vnode: VNode<RendererNode, RendererElement, { [key: string]: any; }>): void"
+                },
+                {
+                  "kind": "array",
+                  "type": "VNodeMountHook[]"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "onVue:beforeUpdate",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "VNodeUpdateHook | VNodeUpdateHook[] | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "VNodeUpdateHook | VNodeUpdateHook[] | undefined",
+              "schema": [
+                "undefined",
+                {
+                  "kind": "event",
+                  "type": "(vnode: VNode<RendererNode, RendererElement, { [key: string]: any; }>, oldVNode: VNode<RendererNode, RendererElement, { ...; }>): void"
+                },
+                {
+                  "kind": "array",
+                  "type": "VNodeUpdateHook[]"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "onVue:updated",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "VNodeUpdateHook | VNodeUpdateHook[] | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "VNodeUpdateHook | VNodeUpdateHook[] | undefined",
+              "schema": [
+                "undefined",
+                {
+                  "kind": "event",
+                  "type": "(vnode: VNode<RendererNode, RendererElement, { [key: string]: any; }>, oldVNode: VNode<RendererNode, RendererElement, { ...; }>): void"
+                },
+                {
+                  "kind": "array",
+                  "type": "VNodeUpdateHook[]"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "onVue:beforeUnmount",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "VNodeMountHook | VNodeMountHook[] | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "VNodeMountHook | VNodeMountHook[] | undefined",
+              "schema": [
+                "undefined",
+                {
+                  "kind": "event",
+                  "type": "(vnode: VNode<RendererNode, RendererElement, { [key: string]: any; }>): void"
+                },
+                {
+                  "kind": "array",
+                  "type": "VNodeMountHook[]"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "onVue:unmounted",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "VNodeMountHook | VNodeMountHook[] | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "VNodeMountHook | VNodeMountHook[] | undefined",
+              "schema": [
+                "undefined",
+                {
+                  "kind": "event",
+                  "type": "(vnode: VNode<RendererNode, RendererElement, { [key: string]: any; }>): void"
+                },
+                {
+                  "kind": "array",
+                  "type": "VNodeMountHook[]"
+                }
+              ]
+            },
+            "declarations": []
+          }
+        ],
+        "events": [
+          {
+            "name": "update:modelValue",
+            "description": "",
+            "tags": [],
+            "type": "any[]",
+            "signature": "(event: \"update:modelValue\", ...args: any[]): void",
+            "schema": [
+              "any"
+            ],
+            "declarations": []
+          }
+        ],
+        "slots": [],
+        "exposed": [
+          {
+            "name": "fetchingScenarioOrganisationTypes",
+            "type": "boolean",
+            "description": "",
+            "tags": [],
+            "schema": {
+              "kind": "enum",
+              "type": "boolean",
+              "schema": [
+                "false",
+                "true"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "fetchingScenarioOrganisations",
+            "type": "boolean",
+            "description": "",
+            "tags": [],
+            "schema": {
+              "kind": "enum",
+              "type": "boolean",
+              "schema": [
+                "false",
+                "true"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "scenarioOrganisationTypes",
+            "type": "ScenarioOrganisationTypeInfos[]",
+            "description": "",
+            "tags": [],
+            "schema": {
+              "kind": "array",
+              "type": "ScenarioOrganisationTypeInfos[]"
+            },
+            "declarations": []
+          },
+          {
+            "name": "scenarioOrganisations",
+            "type": "ScenarioOrganisationInfos[]",
+            "description": "",
+            "tags": [],
+            "schema": {
+              "kind": "array",
+              "type": "ScenarioOrganisationInfos[]"
+            },
+            "declarations": []
+          },
+          {
+            "name": "headerAssociation",
+            "type": "{ columnId: string; text: string; value: string; sortable: boolean; filterable: boolean; index: number; hidden: boolean; }[] | undefined",
+            "description": "",
+            "tags": [],
+            "schema": {
+              "kind": "enum",
+              "type": "{ columnId: string; text: string; value: string; sortable: boolean; filterable: boolean; index: number; hidden: boolean; }[] | undefined",
+              "schema": [
+                "undefined",
+                {
+                  "kind": "array",
+                  "type": "{ columnId: string; text: string; value: string; sortable: boolean; filterable: boolean; index: number; hidden: boolean; }[]"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "ApplicationScope",
+            "type": "typeof ApplicationScope",
+            "description": "",
+            "tags": [],
+            "schema": {
+              "kind": "object",
+              "type": "typeof ApplicationScope"
+            },
+            "declarations": []
+          },
+          {
+            "name": "headersOptions",
+            "type": "{ criticity: { fixedFilters: { value: any; text: string; }[]; methodFilter: (value: Criticity, item: Criticity) => boolean; }; }",
+            "description": "",
+            "tags": [],
+            "schema": {
+              "kind": "object",
+              "type": "{ criticity: { fixedFilters: { value: any; text: string; }[]; methodFilter: (value: Criticity, item: Criticity) => boolean; }; }"
+            },
+            "declarations": []
+          },
+          {
+            "name": "AlertTools",
+            "type": "{ statusIcon(value: AlertStatus): string; statusLabel(value: AlertStatus): string; statusAlternativeColor(value: AlertStatus): string; statusAlternativeIcon(value: AlertStatus): string; criticityColor(value: Criticity): ColorEnum; criticityIcon(value: Criticity): string; criticityLabel(value: Criticity): string; statusColor(status: AlertStatus): ColorEnum; formatValue(value: string): string | number; }",
+            "description": "",
+            "tags": [],
+            "schema": {
+              "kind": "object",
+              "type": "{ statusIcon(value: AlertStatus): string; statusLabel(value: AlertStatus): string; statusAlternativeColor(value: AlertStatus): string; statusAlternativeIcon(value: AlertStatus): string; criticityColor(value: Criticity): ColorEnum; criticityIcon(value: Criticity): string; criticityLabel(value: Criticity): string; statusColor(status: AlertStatus): ColorEnum; formatValue(value: string): string | number; }"
+            },
+            "declarations": []
+          },
+          {
+            "name": "ColorEnum",
+            "type": "typeof ColorEnum",
+            "description": "",
+            "tags": [],
+            "schema": {
+              "kind": "object",
+              "type": "typeof ColorEnum"
+            },
+            "declarations": []
+          },
+          {
+            "name": "scenarios",
+            "type": "{ id: string; modelId: string | null; dataCategoryId: string | null; dataCategoryLabel: string; scenarioId: string; scope: ApplicationScope; label: string; modelLabel: string; code: string; icon: string; tags: string[]; criticity: Criticity; parameters: ScenarioParameter[]; }[]",
+            "description": "",
+            "tags": [],
+            "schema": {
+              "kind": "array",
+              "type": "{ id: string; modelId: string | null; dataCategoryId: string | null; dataCategoryLabel: string; scenarioId: string; scope: ApplicationScope; label: string; modelLabel: string; code: string; icon: string; tags: string[]; criticity: Criticity; parameters: ScenarioParameter[]; }[]"
+            },
+            "declarations": []
+          },
+          {
+            "name": "routerLink",
+            "type": "(item: any) => Partial<RouteLocation>",
+            "description": "",
+            "tags": [],
+            "schema": {
+              "kind": "event",
+              "type": "(item: any): Partial<RouteLocation>"
+            },
+            "declarations": []
+          }
+        ],
+        "sourceFiles": "../../src/core/foundation-core-components/components/lists/scenarios/FSBaseScenariosList.vue"
+      },
+      "argTypes": {
+        "modelValue": {
+          "name": "modelValue",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "string[] | undefined",
+            "required": false
+          },
+          "table": {
+            "type": {
+              "summary": "string[]"
+            },
+            "defaultValue": {
+              "summary": "[]"
+            },
+            "category": "props"
+          }
+        },
+        "scope": {
+          "name": "scope",
+          "description": "",
+          "type": {
+            "name": "enum",
+            "value": [
+              0,
+              1,
+              2
+            ],
+            "required": false
+          },
+          "options": [
+            0,
+            1,
+            2
+          ],
+          "control": {
+            "labels": {
+              "0": "ApplicationScope.None",
+              "1": "ApplicationScope.OrganisationType",
+              "2": "ApplicationScope.Organisation"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "ApplicationScope",
+              "detail": "ApplicationScope {\n  None = 0\n  OrganisationType = 1\n  Organisation = 2\n}"
+            },
+            "defaultValue": {
+              "summary": "ApplicationScope.None"
+            },
+            "category": "props"
+          }
+        },
+        "tableCode": {
+          "name": "tableCode",
+          "description": "",
+          "type": {
+            "name": "union",
+            "value": [
+              {
+                "name": "other",
+                "value": "null",
+                "required": false
+              },
+              {
+                "name": "string",
+                "required": false
+              }
+            ],
+            "required": false
+          },
+          "table": {
+            "type": {
+              "summary": "string | null"
+            },
+            "defaultValue": {
+              "summary": "null"
+            },
+            "category": "props"
+          }
+        },
+        "scenarioOrganisationTypeFilters": {
+          "name": "scenarioOrganisationTypeFilters",
+          "description": "",
+          "type": {
+            "name": "object",
+            "value": {},
+            "required": false
+          },
+          "table": {
+            "type": {
+              "summary": "ScenarioOrganisationTypeFilters",
+              "detail": "ScenarioOrganisationTypeFilters {\n  modelId?: string | null\n  draft?: boolean | null\n}"
+            },
+            "defaultValue": {
+              "summary": "null"
+            },
+            "category": "props"
+          }
+        },
+        "scenarioOrganisationFilters": {
+          "name": "scenarioOrganisationFilters",
+          "description": "",
+          "type": {
+            "name": "object",
+            "value": {},
+            "required": false
+          },
+          "table": {
+            "type": {
+              "summary": "ScenarioOrganisationFilters",
+              "detail": "ScenarioOrganisationFilters {\n  modelId?: string | null\n  draft?: boolean | null\n}"
+            },
+            "defaultValue": {
+              "summary": "null"
+            },
+            "category": "props"
+          }
+        },
+        "showAssociation": {
+          "name": "showAssociation",
+          "description": "",
+          "type": {
+            "name": "boolean",
+            "required": false
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "true"
+            },
+            "category": "props"
+          }
+        },
+        "update:modelValue": {
+          "name": "update:modelValue",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "any[]"
+          },
+          "table": {
+            "type": {
+              "summary": "any[]"
+            },
+            "category": "events"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "fetchingScenarioOrganisationTypes": {
+          "name": "fetchingScenarioOrganisationTypes",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "fetchingScenarioOrganisations": {
+          "name": "fetchingScenarioOrganisations",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "scenarioOrganisationTypes": {
+          "name": "scenarioOrganisationTypes",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "ScenarioOrganisationTypeInfos[]"
+          },
+          "table": {
+            "type": {
+              "summary": "ScenarioOrganisationTypeInfos[]"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "scenarioOrganisations": {
+          "name": "scenarioOrganisations",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "ScenarioOrganisationInfos[]"
+          },
+          "table": {
+            "type": {
+              "summary": "ScenarioOrganisationInfos[]"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "headerAssociation": {
+          "name": "headerAssociation",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "{ columnId: string; text: string; value: string; sortable: boolean; filterable: boolean; index: number; hidden: boolean; }[] | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "{ columnId: string; text: string; value: string; sortable: boolean; filterable: boolean; index: number; hidden: boolean; }[]"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "ApplicationScope": {
+          "name": "ApplicationScope",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "typeof ApplicationScope"
+          },
+          "table": {
+            "type": {
+              "summary": "typeof ApplicationScope"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "headersOptions": {
+          "name": "headersOptions",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "{ criticity: { fixedFilters: { value: any; text: string; }[]; methodFilter: (value: Criticity, item: Criticity) => boolean; }; }"
+          },
+          "table": {
+            "type": {
+              "summary": "{ criticity: { fixedFilters: { value: any; text: string; }[]; methodFilter: (value: Criticity, item: Criticity) => boolean; }; }"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "AlertTools": {
+          "name": "AlertTools",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "{ statusIcon(value: AlertStatus): string; statusLabel(value: AlertStatus): string; statusAlternativeColor(value: AlertStatus): string; statusAlternativeIcon(value: AlertStatus): string; criticityColor(value: Criticity): ColorEnum; criticityIcon(value: Criticity): string; criticityLabel(value: Criticity): string; statusColor(status: AlertStatus): ColorEnum; formatValue(value: string): string | number; }"
+          },
+          "table": {
+            "type": {
+              "summary": "{ statusIcon(value: AlertStatus): string; statusLabel(value: AlertStatus): string; statusAlternativeColor(value: AlertStatus): string; statusAlternativeIcon(value: AlertStatus): string; criticityColor(value: Criticity): ColorEnum; criticityIcon(value: Criticity): string; criticityLabel(value: Criticity): string; statusColor(status: AlertStatus): ColorEnum; formatValue(value: string): string | number; }"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "ColorEnum": {
+          "name": "ColorEnum",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "typeof ColorEnum"
+          },
+          "table": {
+            "type": {
+              "summary": "typeof ColorEnum"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "scenarios": {
+          "name": "scenarios",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "{ id: string; modelId: string | null; dataCategoryId: string | null; dataCategoryLabel: string; scenarioId: string; scope: ApplicationScope; label: string; modelLabel: string; code: string; icon: string; tags: string[]; criticity: Criticity; parameters: ScenarioParameter[]; }[]"
+          },
+          "table": {
+            "type": {
+              "summary": "{ id: string; modelId: string | null; dataCategoryId: string | null; dataCategoryLabel: string; scenarioId: string; scope: ApplicationScope; label: string; modelLabel: string; code: string; icon: string; tags: string[]; criticity: Criticity; parameters: ScenarioParameter[]; }[]"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "routerLink": {
+          "name": "routerLink",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "(item: any) => Partial<RouteLocation>"
+          },
+          "table": {
+            "type": {
+              "summary": "(item: any) => Partial<RouteLocation>"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        }
+      },
+      "apiDescription": "## Models\n\nTwo-way bindings. Bind each one with the `v-model` syntax shown next to it — do not pass the prop and listen to its `update:` event separately.\n\n```\nexport type FSBaseScenariosListModels = {\n  /** @default [] */\n  modelValue?: string[]; // v-model=\"...\"\n}\n```\n\n## Props\n\n```\nexport type FSBaseScenariosListProps = {\n  /** @default ApplicationScope.None */\n  scope?: ApplicationScope;\n  /** @default null */\n  tableCode?: string | null;\n  /** @default null */\n  scenarioOrganisationTypeFilters?: ScenarioOrganisationTypeFilters;\n  /** @default null */\n  scenarioOrganisationFilters?: ScenarioOrganisationFilters;\n  /** @default true */\n  showAssociation?: boolean;\n}\n```\n\n## Events\n\n```\nexport type FSBaseScenariosListEvents = {\n  \"update:modelValue\": any[];\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSBaseScenariosListExposed = {\n  fetchingScenarioOrganisationTypes: boolean;\n  fetchingScenarioOrganisations: boolean;\n  scenarioOrganisationTypes: ScenarioOrganisationTypeInfos[];\n  scenarioOrganisations: ScenarioOrganisationInfos[];\n  headerAssociation: { columnId: string; text: string; value: string; sortable: boolean; filterable: boolean; index: number; hidden: boolean; }[] | undefined;\n  ApplicationScope: typeof ApplicationScope;\n  headersOptions: { criticity: { fixedFilters: { value: any; text: string; }[]; methodFilter: (value: Criticity, item: Criticity) => boolean; }; };\n  AlertTools: { statusIcon(value: AlertStatus): string; statusLabel(value: AlertStatus): string; statusAlternativeColor(value: AlertStatus): string; statusAlternativeIcon(value: AlertStatus): string; criticityColor(value: Criticity): ColorEnum; criticityIcon(value: Criticity): string; criticityLabel(value: Criticity): string; statusColor(status: AlertStatus): ColorEnum; formatValue(value: string): string | number; };\n  ColorEnum: typeof ColorEnum;\n  scenarios: { id: string; modelId: string | null; dataCategoryId: string | null; dataCategoryLabel: string; scenarioId: string; scope: ApplicationScope; label: string; modelLabel: string; code: string; icon: string; tags: string[]; criticity: Criticity; parameters: ScenarioParameter[]; }[];\n  routerLink: (item: any) => Partial<RouteLocation>;\n}\n```",
+      "renderer": "vue3",
+      "subcomponents": {
+        "FSDataTable": {
+          "name": "FSDataTable",
+          "path": "../../src/core/foundation-core-components/components/lists/FSDataTable.vue",
+          "jsDocTags": {},
+          "argTypes": {
+            "extraHeaders": {
+              "name": "extraHeaders",
+              "description": "",
+              "type": {
+                "name": "other",
+                "value": "FSDataTableColumn[] | undefined",
+                "required": false
+              },
+              "table": {
+                "type": {
+                  "summary": "FSDataTableColumn[]"
+                },
+                "defaultValue": {
+                  "summary": "[]"
+                },
+                "category": "props"
+              }
+            },
+            "defaultMode": {
+              "name": "defaultMode",
+              "description": "",
+              "type": {
+                "name": "enum",
+                "value": [
+                  "table",
+                  "iterator"
+                ],
+                "required": false
+              },
+              "table": {
+                "type": {
+                  "summary": "\"table\" | \"iterator\""
+                },
+                "defaultValue": {
+                  "summary": "\"table\""
+                },
+                "category": "props"
+              }
+            },
+            "tableCode": {
+              "name": "tableCode",
+              "description": "",
+              "type": {
+                "name": "union",
+                "value": [
+                  {
+                    "name": "other",
+                    "value": "null",
+                    "required": false
+                  },
+                  {
+                    "name": "string",
+                    "required": false
+                  }
+                ],
+                "required": false
+              },
+              "table": {
+                "type": {
+                  "summary": "string | null"
+                },
+                "defaultValue": {
+                  "summary": "null"
+                },
+                "category": "props"
+              }
+            },
+            "debounceTime": {
+              "name": "debounceTime",
+              "description": "",
+              "type": {
+                "name": "number",
+                "required": false
+              },
+              "table": {
+                "type": {
+                  "summary": "number"
+                },
+                "defaultValue": {
+                  "summary": "1000"
+                },
+                "category": "props"
+              }
+            },
+            "headersOptions": {
+              "name": "headersOptions",
+              "description": "",
+              "type": {
+                "name": "object",
+                "value": {},
+                "required": false
+              },
+              "table": {
+                "type": {
+                  "summary": "{ [key: string]: Partial<FSDataTableColumn>; }"
+                },
+                "defaultValue": {
+                  "summary": "{}"
+                },
+                "category": "props"
+              }
+            },
+            "items": {
+              "name": "items",
+              "description": "",
+              "type": {
+                "name": "other",
+                "value": "any[]",
+                "required": true
+              },
+              "table": {
+                "type": {
+                  "summary": "any[]"
+                },
+                "category": "props"
+              }
+            },
+            "gettingUserOrganisationTable": {
+              "name": "gettingUserOrganisationTable",
+              "description": "",
+              "type": {
+                "name": "other",
+                "value": "boolean"
+              },
+              "table": {
+                "type": {
+                  "summary": "boolean"
+                },
+                "category": "exposed"
+              },
+              "control": {
+                "disable": true
+              }
+            },
+            "computedTable": {
+              "name": "computedTable",
+              "description": "",
+              "type": {
+                "name": "other",
+                "value": "{ mode: \"table\" | \"iterator\"; headers: any; sortBy?: { key: string | null; order: \"asc\" | \"desc\" | null; } | null | undefined; rowsPerPage?: -1 | 10 | 30 | undefined; showFilters?: boolean | undefined; filters?: { [key: string]: FSDataTableFilter[]; } | undefined; page?: number | undefined; }"
+              },
+              "table": {
+                "type": {
+                  "summary": "{ mode: \"table\" | \"iterator\"; headers: any; sortBy?: { key: string | null; order: \"asc\" | \"desc\" | null; } | null; rowsPerPage?: -1 | 10 | 30 | undefined; showFilters?: boolean | undefined; filters?: { [key: string]: FSDataTableFilter[]; } | undefined; page?: number | undefined; }"
+                },
+                "category": "exposed"
+              },
+              "control": {
+                "disable": true
+              }
+            },
+            "initialized": {
+              "name": "initialized",
+              "description": "",
+              "type": {
+                "name": "other",
+                "value": "boolean"
+              },
+              "table": {
+                "type": {
+                  "summary": "boolean"
+                },
+                "category": "exposed"
+              },
+              "control": {
+                "disable": true
+              }
+            },
+            "table": {
+              "name": "table",
+              "description": "",
+              "type": {
+                "name": "other",
+                "value": "{ headers: { [x: string]: any; text?: string | null | undefined; value?: string | null | undefined; index: number; hidden: boolean; width?: string | number | null | undefined; sortable?: boolean | null | undefined; sort?: ((a: any, b: any) => number) | null | undefined; sortRaw?: ((a: any, b: any) => number) | null | undefined; filterable?: boolean | null | undefined; fixedFilters?: { value: any; text: string; }[] | null | undefined; methodFilter?: ((value: any, property: any) => boolean) | null | undefined; methodFilterRaw?: ((value: any, item: any) => boolean) | null | undefined; filter?: ((value: any, search: string, item: any) => boolean) | null | undefined; innerValue?: ((value: any) => any) | null | undefined; slotName?: string | null | undefined; }[]; sortBy: { key: string | null; order: \"asc\" | \"desc\" | null; } | null; mode: \"table\" | \"iterator\" | null; rowsPerPage: -1 | 10 | 30; showFilters: boolean; filters: { [key: string]: FSDataTableFilter[]; }; page: number; } | null"
+              },
+              "table": {
+                "type": {
+                  "summary": "{ headers: { [x: string]: any; text?: string | null; value?: string | null | undefined; index: number; hidden: boolean; width?: string | number | null | undefined; sortable?: boolean | null | undefined; sort?: ((a: any, b: any) => number) | null | undefined; sortRaw?: ((a: any, b: any) => number) | null | undefined; filterable?: boolean | null | undefined; fixedFilters?: { value: any; text: string; }[] | null | undefined; methodFilter?: ((value: any, property: any) => boolean) | null | undefined; methodFilterRaw?: ((value: any, item: any) => boolean) | null | undefined; filter?: ((value: any, search: string, item: any) => boolean) | null | undefined; innerValue?: ((value: any) => any) | null | undefined; slotName?: string | null | undefined; }[]; sortBy: { key: string | null; order: \"asc\" | \"desc\" | null; } | null; mode: \"table\" | \"iterator\" | null; rowsPerPage: -1 | 10 | 30; showFilters: boolean; filters: { [key: string]: FSDataTableFilter[]; }; page: number; } | null"
+                },
+                "category": "exposed"
+              },
+              "control": {
+                "disable": true
+              }
+            }
+          },
+          "apiDescription": "## Props\n\n```\nexport type FSDataTableProps = {\n  /** @default [] */\n  extraHeaders?: FSDataTableColumn[];\n  /** @default \"table\" */\n  defaultMode?: \"table\" | \"iterator\";\n  /** @default null */\n  tableCode?: string | null;\n  /** @default 1000 */\n  debounceTime?: number;\n  /** @default {} */\n  headersOptions?: { [key: string]: Partial<FSDataTableColumn>; };\n  items: any[];\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSDataTableExposed = {\n  gettingUserOrganisationTable: boolean;\n  computedTable: { mode: \"table\" | \"iterator\"; headers: any; sortBy?: { key: string | null; order: \"asc\" | \"desc\" | null; } | null | undefined; rowsPerPage?: -1 | 10 | 30 | undefined; showFilters?: boolean | undefined; filters?: { [key: string]: FSDataTableFilter[]; } | undefined; page?: number | undefined; };\n  initialized: boolean;\n  table: { headers: { [x: string]: any; text?: string | null | undefined; value?: string | null | undefined; index: number; hidden: boolean; width?: string | number | null | undefined; sortable?: boolean | null | undefined; sort?: ((a: any, b: any) => number) | null | undefined; sortRaw?: ((a: any, b: any) => number) | null | undefined; filterable?: boolean | null | undefined; fixedFilters?: { value: any; text: string; }[] | null | undefined; methodFilter?: ((value: any, property: any) => boolean) | null | undefined; methodFilterRaw?: ((value: any, item: any) => boolean) | null | undefined; filter?: ((value: any, search: string, item: any) => boolean) | null | undefined; innerValue?: ((value: any) => any) | null | undefined; slotName?: string | null | undefined; }[]; sortBy: { key: string | null; order: \"asc\" | \"desc\" | null; } | null; mode: \"table\" | \"iterator\" | null; rowsPerPage: -1 | 10 | 30; showFilters: boolean; filters: { [key: string]: FSDataTableFilter[]; }; page: number; } | null;\n}\n```",
+          "renderer": "vue3"
+        }
+      }
+    }
+  }
+}
