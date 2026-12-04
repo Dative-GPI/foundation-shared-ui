@@ -33,6 +33,9 @@ jobs:
           cd dev/storybook
           yarn install --frozen-lockfile --prefer-offline && yarn build-storybook
 
+      - name: Check example snippets 🔎
+        run: node dev/storybook/scripts/check-example-snippets.mjs dev/storybook/storybook-static
+
   stories:
     # Chaque story est un test (rendu, fonction play, accessibilité en "todo"), exécuté par Vitest
     # dans Chromium. Le script lance l'image Docker Playwright qui correspond au paquet playwright

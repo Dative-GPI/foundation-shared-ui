@@ -17,5 +17,16 @@ Les bonnes pratiques générales viennent du skill `/write-stories` (géré par 
 - Chaque story est un test exécuté en CI (rendu dans Chromium, `play`, accessibilité) : une story qui plante ou laisse une promesse rejetée fait échouer la PR.
 - Un comportement se teste dans une `play` : `args` avec `fn()` (`import { expect, fn } from "storybook/test"`), action par le `userEvent` du contexte de `play`, requêtes sur `canvas` (par rôle ou libellé, sans `within`), puis `expect(args.onX).toHaveBeenCalledTimes(n)` ou une assertion sur le rendu.
 - `render: (args) => ({ props: Object.keys(args), setup() { return { args }; }, ... })` : jamais `argTypes` dans le contexte de `render` (retiré en Storybook 11).
+- Une story qui montre une **composition** (plusieurs composants, un état, un formulaire) est un exemple écrit dans un `.vue`, pas un `template` en chaîne : `<dossier de la story>/examples/<Composant><Cas>.vue`. L'exemple est du code comme celui d'une application : il suit `components.md` (`defineComponent`, `FSRow` / `FSCol`, `ColorEnum`, `$tr`, état en `ref`), sans importer les composants `FS*` (l'auto-import s'en charge, comme chez les consommateurs). La story le rend et affiche sa source :
+  ```ts
+  import ButtonVariations from "./examples/ButtonVariations.vue";
+  import ButtonVariationsSource from "./examples/ButtonVariations.vue?raw";
+
+  export const Variations: Story = {
+    render: () => h(ButtonVariations),
+    parameters: { controls: { disable: true }, docs: { source: { code: ButtonVariationsSource } } }
+  };
+  ```
+  Son extrait (doc des agents, panneau Code) devient la source du `.vue` (`.storybook/exampleSnippets.ts`). Une story qui montre **un** composant et ses props reste pilotée par `args`, sans `render` ou avec `<FSXxx v-bind="args" />` : son extrait suit les contrôles.
 - Une story qui n'est qu'un test (hors catalogue, titre `Tests/...`) porte `tags: ["!dev", "!autodocs", "!manifest"]` : `!manifest` la retire de la doc servie aux agents (MCP), qui la prendraient pour un composant.
 - Lancer les stories modifiées : `dev/storybook/scripts/test-stories.sh <fichiers…>` (Docker).

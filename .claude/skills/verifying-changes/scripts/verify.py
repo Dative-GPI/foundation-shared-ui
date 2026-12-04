@@ -80,6 +80,8 @@ def plan(files: List[str], args: argparse.Namespace, base: str) -> List[Step]:
     if not args.skip_build and (args.all or touches_src or touches_storybook or touches_config):
         steps.append(Step("storybook", ["npx", "storybook", "build", "--quiet", "-o", os.path.abspath(f"{LOG_DIR}/storybook-static")],
                           "composants ou stories modifiés", cwd="dev/storybook"))
+        steps.append(Step("snippets", ["node", "scripts/check-example-snippets.mjs", os.path.abspath(f"{LOG_DIR}/storybook-static")],
+                          "extraits des exemples .vue dans le build Storybook", cwd="dev/storybook"))
     return steps
 
 
