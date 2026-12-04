@@ -6771,14 +6771,14 @@ export type FSBaseDashboardOrganisationTypesListModels = {
 
 ```
 export type FSBaseDashboardOrganisationTypesListProps = {
-  /** @default undefined */
-  dashboardOrganisationTypeFilters?: DashboardOrganisationTypeFilters;
   /** @default true */
   selectable?: boolean;
   /** @default false */
   singleSelect?: boolean;
   /** @default null */
   tableCode?: string | null;
+  /** @default undefined */
+  dashboardOrganisationTypeFilters?: DashboardOrganisationTypeFilters;
   itemTo?: ((item: DashboardOrganisationTypeInfos) =&gt; Partial&lt;RouteLocation&gt;);
 }
 ```
@@ -6952,8 +6952,6 @@ export type FSBaseDashboardsExplorerModels = {
 
 ```
 export type FSBaseDashboardsExplorerProps = {
-  /** @default false */
-  root?: boolean;
   /** @default true */
   selectable?: boolean;
   /** @default false */
@@ -6973,6 +6971,8 @@ export type FSBaseDashboardsExplorerProps = {
   tableCode?: string | null;
   /** @default true */
   recursiveSearch?: boolean;
+  /** @default false */
+  root?: boolean;
   itemTo?: ((item: DashboardExplorerElementInfos) =&gt; Partial&lt;RouteLocation&gt;);
 }
 ```
@@ -7642,8 +7642,6 @@ export type FSBaseDevicesExplorerModels = {
 ```
 export type FSBaseDevicesExplorerProps = {
   /** @default true */
-  root?: boolean;
-  /** @default true */
   selectable?: boolean;
   /** @default false */
   singleSelect?: boolean;
@@ -7657,6 +7655,8 @@ export type FSBaseDevicesExplorerProps = {
   connectedOnly?: boolean;
   /** @default true */
   recursiveSearch?: boolean;
+  /** @default true */
+  root?: boolean;
   itemTo?: ((item: DeviceExplorerElementInfos) =&gt; Partial&lt;RouteLocation&gt;);
 }
 ```

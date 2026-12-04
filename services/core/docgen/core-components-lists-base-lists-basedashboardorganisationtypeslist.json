@@ -33,27 +33,6 @@
             "declarations": []
           },
           {
-            "name": "dashboardOrganisationTypeFilters",
-            "global": false,
-            "default": "undefined",
-            "description": "",
-            "tags": [],
-            "required": false,
-            "type": "DashboardOrganisationTypeFilters | undefined",
-            "schema": {
-              "kind": "enum",
-              "type": "DashboardOrganisationTypeFilters | undefined",
-              "schema": [
-                "undefined",
-                {
-                  "kind": "object",
-                  "type": "DashboardOrganisationTypeFilters"
-                }
-              ]
-            },
-            "declarations": []
-          },
-          {
             "name": "selectable",
             "global": false,
             "default": "true",
@@ -106,6 +85,27 @@
                 "undefined",
                 "null",
                 "string"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "dashboardOrganisationTypeFilters",
+            "global": false,
+            "default": "undefined",
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "DashboardOrganisationTypeFilters | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "DashboardOrganisationTypeFilters | undefined",
+              "schema": [
+                "undefined",
+                {
+                  "kind": "object",
+                  "type": "DashboardOrganisationTypeFilters"
+                }
               ]
             },
             "declarations": []
@@ -483,25 +483,6 @@
             "category": "props"
           }
         },
-        "dashboardOrganisationTypeFilters": {
-          "name": "dashboardOrganisationTypeFilters",
-          "description": "",
-          "type": {
-            "name": "object",
-            "value": {},
-            "required": false
-          },
-          "table": {
-            "type": {
-              "summary": "DashboardOrganisationTypeFilters",
-              "detail": "DashboardOrganisationTypeFilters {\n  dashboardOrganisationTypesIds?: string[] | null\n  search?: string | null\n  codes?: string[] | null\n}"
-            },
-            "defaultValue": {
-              "summary": "undefined"
-            },
-            "category": "props"
-          }
-        },
         "selectable": {
           "name": "selectable",
           "description": "",
@@ -560,6 +541,25 @@
             },
             "defaultValue": {
               "summary": "null"
+            },
+            "category": "props"
+          }
+        },
+        "dashboardOrganisationTypeFilters": {
+          "name": "dashboardOrganisationTypeFilters",
+          "description": "",
+          "type": {
+            "name": "object",
+            "value": {},
+            "required": false
+          },
+          "table": {
+            "type": {
+              "summary": "DashboardOrganisationTypeFilters",
+              "detail": "DashboardOrganisationTypeFilters {\n  dashboardOrganisationTypesIds?: string[] | null\n  search?: string | null\n  codes?: string[] | null\n}"
+            },
+            "defaultValue": {
+              "summary": "undefined"
             },
             "category": "props"
           }
@@ -699,7 +699,7 @@
           }
         }
       },
-      "apiDescription": "## Models\n\nTwo-way bindings. Bind each one with the `v-model` syntax shown next to it — do not pass the prop and listen to its `update:` event separately.\n\n```\nexport type FSBaseDashboardOrganisationTypesListModels = {\n  /** @default [] */\n  modelValue?: string[]; // v-model=\"...\"\n}\n```\n\n## Props\n\n```\nexport type FSBaseDashboardOrganisationTypesListProps = {\n  /** @default undefined */\n  dashboardOrganisationTypeFilters?: DashboardOrganisationTypeFilters;\n  /** @default true */\n  selectable?: boolean;\n  /** @default false */\n  singleSelect?: boolean;\n  /** @default null */\n  tableCode?: string | null;\n  itemTo?: ((item: DashboardOrganisationTypeInfos) => Partial<RouteLocation>);\n}\n```\n\n## Events\n\n```\nexport type FSBaseDashboardOrganisationTypesListEvents = {\n  \"update:modelValue\": any[];\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSBaseDashboardOrganisationTypesListExposed = {\n  props: LooseRequired<Readonly<ExtractPropTypes<{ tableCode: { type: PropType<string | null>; required: false; default: null; }; dashboardOrganisationTypeFilters: { type: PropType<DashboardOrganisationTypeFilters>; default: undefined; required: false; }; itemTo: { type: PropType<(item: DashboardOrganisationTypeInfos) => Partial<RouteLocation>>; required: false; }; modelValue: { type: PropType<string[]>; required: false; default: () => never[]; }; selectable: { type: BooleanConstructor; required: false; default: boolean; }; singleSelect: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>;\n  fetchingDashboardOrganisationTypes: boolean;\n  userOrganisationMainDashboardId: string | null;\n  organisationMainDashboardId: string | null;\n  dashboardOrganisationTypes: DashboardOrganisationTypeInfos[];\n  isSelected: (id: string) => boolean;\n}\n```",
+      "apiDescription": "## Models\n\nTwo-way bindings. Bind each one with the `v-model` syntax shown next to it — do not pass the prop and listen to its `update:` event separately.\n\n```\nexport type FSBaseDashboardOrganisationTypesListModels = {\n  /** @default [] */\n  modelValue?: string[]; // v-model=\"...\"\n}\n```\n\n## Props\n\n```\nexport type FSBaseDashboardOrganisationTypesListProps = {\n  /** @default true */\n  selectable?: boolean;\n  /** @default false */\n  singleSelect?: boolean;\n  /** @default null */\n  tableCode?: string | null;\n  /** @default undefined */\n  dashboardOrganisationTypeFilters?: DashboardOrganisationTypeFilters;\n  itemTo?: ((item: DashboardOrganisationTypeInfos) => Partial<RouteLocation>);\n}\n```\n\n## Events\n\n```\nexport type FSBaseDashboardOrganisationTypesListEvents = {\n  \"update:modelValue\": any[];\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSBaseDashboardOrganisationTypesListExposed = {\n  props: LooseRequired<Readonly<ExtractPropTypes<{ tableCode: { type: PropType<string | null>; required: false; default: null; }; dashboardOrganisationTypeFilters: { type: PropType<DashboardOrganisationTypeFilters>; default: undefined; required: false; }; itemTo: { type: PropType<(item: DashboardOrganisationTypeInfos) => Partial<RouteLocation>>; required: false; }; modelValue: { type: PropType<string[]>; required: false; default: () => never[]; }; selectable: { type: BooleanConstructor; required: false; default: boolean; }; singleSelect: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>;\n  fetchingDashboardOrganisationTypes: boolean;\n  userOrganisationMainDashboardId: string | null;\n  organisationMainDashboardId: string | null;\n  dashboardOrganisationTypes: DashboardOrganisationTypeInfos[];\n  isSelected: (id: string) => boolean;\n}\n```",
       "renderer": "vue3",
       "subcomponents": {
         "FSDataTable": {
