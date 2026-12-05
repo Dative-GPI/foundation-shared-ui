@@ -280,6 +280,27 @@ Also:
 - `FSMagicConfigField`: `0` and `false` are values, emitted alone. The field emitted `null` just before them (story
   `core-components-input-fields-magicconfigfield--zero-is-a-value`).
 
+### A value chosen in a dialog changes only when you validate it ([#PR](https://github.com/Dative-GPI/foundation-shared-ui/pull/PR))
+
+The fields that edit their value in a dialog or a menu, then validate it, now work on a copy taken each time it opens:
+nothing reaches the parent before "Validate", and what you cancel is forgotten.
+
+- `FSTranslateField`, `FSTranslateTextArea`, `FSTranslateRichTextField`: an edited, then cancelled, translation no
+  longer changes the parent's `translations` (the dialog edited the parent's array and objects in place, so cancelling
+  kept the edit). Stories `shared-components-input-fields-translatefield--cancel-keeps-translations`,
+  `…-translatetextarea--cancel-keeps-translations`, `…-translaterichtextfield--cancel-keeps-translations`.
+- `FSDateField`, `FSDateRangeField`, `FSDateTimeRangeField`: a date chosen, then cancelled (or the menu closed), no
+  longer comes back when it opens again; "Validate" sends the parent's value as it was. Stories
+  `…-datefield--cancel-keeps-date`, `…-daterangefield--cancel-keeps-range`, `…-datetimerangefield--cancel-keeps-range`.
+- `FSDateTimeField`: "Validate" is disabled until a date is chosen. Validating a time alone emitted a date in 1970
+  (story `…-datetimefield--validate-needs-date`).
+
+Nothing to do: every `FSTranslate*` usage in DAT-Foundation listens to `update:translations`, and the `FSDateTimeField`
+usages in X-Controls (`DialogLaunchScene`, `DialogUpdateSceneExecution`, `DialogUpdateSceneSchedule`) bind `v-model`. A
+component of your own that edits a value in a dialog can follow the same rule with `useTransaction`
+(`@dative-gpi/foundation-shared-components/composables`): `begin()` when it opens, `commit()` on "Validate", disabled
+with `!canCommit`.
+
 ### Other fixes
 
 - `0` and `false` are values, not an empty field ([#793](https://github.com/Dative-GPI/foundation-shared-ui/pull/793)):
