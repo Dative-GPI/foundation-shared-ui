@@ -5,10 +5,35 @@
       "name": "FSDashboardShallowTile",
       "path": "./src/stories/core/tiles/DashboardShallow.stories.ts",
       "stories": {
+        "core-components-tiles-dashboardshallow--default": {
+          "id": "core-components-tiles-dashboardshallow--default",
+          "name": "Default",
+          "snippet": "<script lang=\"ts\" setup>\nimport FSDashboardShallowTile from '@dative-gpi/foundation-core-components/components/tiles/FSDashboardShallowTile.vue';\n</script>\n\n<template>\n  <FSDashboardShallowTile dashboardShallowId=\"1\" />\n</template>",
+          "template": [
+            "<script lang=\"ts\" setup>\nimport FSDashboardShallowTile from '@dative-gpi/foundation-core-components/components/tiles/FSDashboardShallowTile.vue';\n</script>\n\n<template>\n  <FSDashboardShallowTile",
+            {
+              "kind": "attr",
+              "arg": "dashboardShallowId",
+              "text": " dashboardShallowId=\"1\"",
+              "space": " "
+            },
+            {
+              "kind": "props",
+              "except": [
+                "dashboardShallowId"
+              ],
+              "separator": " ",
+              "spread": true,
+              "text": "",
+              "space": " "
+            },
+            " />\n</template>"
+          ]
+        },
         "core-components-tiles-dashboardshallow--variations": {
           "id": "core-components-tiles-dashboardshallow--variations",
           "name": "Variations",
-          "warning": "No static snippet: the `render` function could not be resolved statically."
+          "snippet": "<template>\n  <FSRow\n    gap=\"10px\"\n  >\n    <FSDashboardShallowTile\n      v-for=\"(dashboardShallowId, index) in dashboardShallowIds\"\n      :key=\"dashboardShallowId\"\n      :dashboardShallowId=\"dashboardShallowId\"\n      v-model=\"selected[index]\"\n    />\n  </FSRow>\n</template>\n\n<script lang=\"ts\">\nimport { defineComponent, ref } from \"vue\";\n\nconst dashboardShallowIds = [\"1\", \"2\", \"3\"];\n\nexport default defineComponent({\n  name: \"DashboardShallowVariations\",\n  setup() {\n    const selected = ref(dashboardShallowIds.map(() => false));\n\n    return {\n      dashboardShallowIds,\n      selected\n    };\n  }\n});\n</script>\n"
         },
         "core-components-tiles-dashboardshallow--selection-emits-once": {
           "id": "core-components-tiles-dashboardshallow--selection-emits-once",

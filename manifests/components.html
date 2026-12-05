@@ -620,13 +620,13 @@
 <header>
   <div class="wrap">
     <h1>Manifest Debugger</h1>
-    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">4/206 API errors</a><a class="filter-pill info" data-k="infos" href="#filter-infos">206/206 infos</a><a class="filter-pill" data-k="no-api" href="#filter-no-api">3/206 without API description</a><span class="filter-pill ok" aria-disabled="true">448 stories ok</span><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">194/448 incomplete snippets</a><a class="filter-pill ok" data-k="docs" href="#filter-docs">1 doc ok</a></div>
+    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">4/206 API errors</a><a class="filter-pill info" data-k="infos" href="#filter-infos">206/206 infos</a><a class="filter-pill" data-k="no-api" href="#filter-no-api">3/206 without API description</a><span class="filter-pill ok" aria-disabled="true">459 stories ok</span><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">181/459 incomplete snippets</a><a class="filter-pill ok" data-k="docs" href="#filter-docs">1 doc ok</a></div>
   </div>
 </header>
 <main>
   <div class="wrap">
     <div class="note ok" style="margin-bottom: 16px;">
-              Using <code>vue-component-meta</code>. Generation took <strong>0.0s</strong>.
+              Using <code>vue-component-meta</code>. Generation took <strong>0.1s</strong>.
             </div>
     <h2 class="section-title">Components</h2>
     <div class="grid" role="list">
@@ -14676,7 +14676,7 @@ export default defineComponent({
       <div class="badges">
         <label for="c-71-core-components-tiles-dashboardorganisation-props" class="badge ok as-toggle">API description</label>
         <label for="c-71-core-components-tiles-dashboardorganisation-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-71-core-components-tiles-dashboardorganisation-stories" class="badge ok as-toggle">2 stories · 2 incomplete</label>
+        <label for="c-71-core-components-tiles-dashboardorganisation-stories" class="badge ok as-toggle">3 stories · 1 incomplete</label>
         
         
       </div>
@@ -14768,13 +14768,60 @@ export type FSDashboardOrganisationTileExposed = {
           
             <div class="note ok">
               <div class="row">
-                <span class="ex-name">Variations</span>
-                <span class="badge info">incomplete example</span>
+                <span class="ex-name">Default</span>
+                <span class="badge ok">story ok</span>
               </div>
               
               
+              <pre><code>&lt;script lang=&quot;ts&quot; setup&gt;
+import FSDashboardOrganisationTile from &#39;@dative-gpi/foundation-core-components/components/tiles/FSDashboardOrganisationTile.vue&#39;;
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;FSDashboardOrganisationTile dashboardOrganisationId=&quot;1&quot; /&gt;
+&lt;/template&gt;</code></pre>
               
-              <div class="snippet-warning">No static snippet: the `render` function could not be resolved statically.</div>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Variations</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>&lt;template&gt;
+  &lt;FSRow
+    gap=&quot;10px&quot;
+  &gt;
+    &lt;FSDashboardOrganisationTile
+      v-for=&quot;(dashboardOrganisationId, index) in dashboardOrganisationIds&quot;
+      :key=&quot;dashboardOrganisationId&quot;
+      :dashboardOrganisationId=&quot;dashboardOrganisationId&quot;
+      href=&quot;/&quot;
+      v-model=&quot;selected[index]&quot;
+    /&gt;
+  &lt;/FSRow&gt;
+&lt;/template&gt;
+
+&lt;script lang=&quot;ts&quot;&gt;
+import { defineComponent, ref } from &quot;vue&quot;;
+
+const dashboardOrganisationIds = [&quot;1&quot;, &quot;2&quot;, &quot;3&quot;];
+
+export default defineComponent({
+  name: &quot;DashboardOrganisationVariations&quot;,
+  setup() {
+    const selected = ref(dashboardOrganisationIds.map(() =&gt; false));
+
+    return {
+      dashboardOrganisationIds,
+      selected
+    };
+  }
+});
+&lt;/script&gt;
+</code></pre>
+              
             </div>
             <div class="note ok">
               <div class="row">
@@ -14821,7 +14868,7 @@ const modelValue = ref(false);
       <div class="badges">
         <label for="c-72-core-components-tiles-dashboardorganisationtype-props" class="badge ok as-toggle">API description</label>
         <label for="c-72-core-components-tiles-dashboardorganisationtype-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-72-core-components-tiles-dashboardorganisationtype-stories" class="badge ok as-toggle">2 stories · 2 incomplete</label>
+        <label for="c-72-core-components-tiles-dashboardorganisationtype-stories" class="badge ok as-toggle">3 stories · 1 incomplete</label>
         
         
       </div>
@@ -14913,13 +14960,59 @@ export type FSDashboardOrganisationTypeTileExposed = {
           
             <div class="note ok">
               <div class="row">
-                <span class="ex-name">Variations</span>
-                <span class="badge info">incomplete example</span>
+                <span class="ex-name">Default</span>
+                <span class="badge ok">story ok</span>
               </div>
               
               
+              <pre><code>&lt;script lang=&quot;ts&quot; setup&gt;
+import FSDashboardOrganisationTypeTile from &#39;@dative-gpi/foundation-core-components/components/tiles/FSDashboardOrganisationTypeTile.vue&#39;;
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;FSDashboardOrganisationTypeTile dashboardOrganisationTypeId=&quot;1&quot; /&gt;
+&lt;/template&gt;</code></pre>
               
-              <div class="snippet-warning">No static snippet: the `render` function could not be resolved statically.</div>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Variations</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>&lt;template&gt;
+  &lt;FSRow
+    gap=&quot;10px&quot;
+  &gt;
+    &lt;FSDashboardOrganisationTypeTile
+      v-for=&quot;(dashboardOrganisationTypeId, index) in dashboardOrganisationTypeIds&quot;
+      :key=&quot;dashboardOrganisationTypeId&quot;
+      :dashboardOrganisationTypeId=&quot;dashboardOrganisationTypeId&quot;
+      v-model=&quot;selected[index]&quot;
+    /&gt;
+  &lt;/FSRow&gt;
+&lt;/template&gt;
+
+&lt;script lang=&quot;ts&quot;&gt;
+import { defineComponent, ref } from &quot;vue&quot;;
+
+const dashboardOrganisationTypeIds = [&quot;1&quot;, &quot;2&quot;, &quot;3&quot;];
+
+export default defineComponent({
+  name: &quot;DashboardOrganisationTypeVariations&quot;,
+  setup() {
+    const selected = ref(dashboardOrganisationTypeIds.map(() =&gt; false));
+
+    return {
+      dashboardOrganisationTypeIds,
+      selected
+    };
+  }
+});
+&lt;/script&gt;
+</code></pre>
+              
             </div>
             <div class="note ok">
               <div class="row">
@@ -14966,7 +15059,7 @@ const modelValue = ref(false);
       <div class="badges">
         <label for="c-73-core-components-tiles-dashboardshallow-props" class="badge ok as-toggle">API description</label>
         <label for="c-73-core-components-tiles-dashboardshallow-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-73-core-components-tiles-dashboardshallow-stories" class="badge ok as-toggle">2 stories · 2 incomplete</label>
+        <label for="c-73-core-components-tiles-dashboardshallow-stories" class="badge ok as-toggle">3 stories · 1 incomplete</label>
         
         
       </div>
@@ -15058,13 +15151,59 @@ export type FSDashboardShallowTileExposed = {
           
             <div class="note ok">
               <div class="row">
-                <span class="ex-name">Variations</span>
-                <span class="badge info">incomplete example</span>
+                <span class="ex-name">Default</span>
+                <span class="badge ok">story ok</span>
               </div>
               
               
+              <pre><code>&lt;script lang=&quot;ts&quot; setup&gt;
+import FSDashboardShallowTile from &#39;@dative-gpi/foundation-core-components/components/tiles/FSDashboardShallowTile.vue&#39;;
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;FSDashboardShallowTile dashboardShallowId=&quot;1&quot; /&gt;
+&lt;/template&gt;</code></pre>
               
-              <div class="snippet-warning">No static snippet: the `render` function could not be resolved statically.</div>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Variations</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>&lt;template&gt;
+  &lt;FSRow
+    gap=&quot;10px&quot;
+  &gt;
+    &lt;FSDashboardShallowTile
+      v-for=&quot;(dashboardShallowId, index) in dashboardShallowIds&quot;
+      :key=&quot;dashboardShallowId&quot;
+      :dashboardShallowId=&quot;dashboardShallowId&quot;
+      v-model=&quot;selected[index]&quot;
+    /&gt;
+  &lt;/FSRow&gt;
+&lt;/template&gt;
+
+&lt;script lang=&quot;ts&quot;&gt;
+import { defineComponent, ref } from &quot;vue&quot;;
+
+const dashboardShallowIds = [&quot;1&quot;, &quot;2&quot;, &quot;3&quot;];
+
+export default defineComponent({
+  name: &quot;DashboardShallowVariations&quot;,
+  setup() {
+    const selected = ref(dashboardShallowIds.map(() =&gt; false));
+
+    return {
+      dashboardShallowIds,
+      selected
+    };
+  }
+});
+&lt;/script&gt;
+</code></pre>
+              
             </div>
             <div class="note ok">
               <div class="row">
@@ -17313,7 +17452,7 @@ export default defineComponent({
       <div class="badges">
         <label for="c-80-core-components-tiles-deviceorganisation-props" class="badge ok as-toggle">API description</label>
         <label for="c-80-core-components-tiles-deviceorganisation-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-80-core-components-tiles-deviceorganisation-stories" class="badge ok as-toggle">2 stories · 2 incomplete</label>
+        <label for="c-80-core-components-tiles-deviceorganisation-stories" class="badge ok as-toggle">3 stories · 1 incomplete</label>
         
         
       </div>
@@ -17407,13 +17546,59 @@ export type FSDeviceOrganisationTileExposed = {
           
             <div class="note ok">
               <div class="row">
-                <span class="ex-name">Variations</span>
-                <span class="badge info">incomplete example</span>
+                <span class="ex-name">Default</span>
+                <span class="badge ok">story ok</span>
               </div>
               
               
+              <pre><code>&lt;script lang=&quot;ts&quot; setup&gt;
+import FSDeviceOrganisationTile from &#39;@dative-gpi/foundation-core-components/components/tiles/FSDeviceOrganisationTile.vue&#39;;
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;FSDeviceOrganisationTile deviceOrganisationId=&quot;1&quot; /&gt;
+&lt;/template&gt;</code></pre>
               
-              <div class="snippet-warning">No static snippet: the `render` function could not be resolved statically.</div>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Variations</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>&lt;template&gt;
+  &lt;FSRow
+    gap=&quot;10px&quot;
+  &gt;
+    &lt;FSDeviceOrganisationTile
+      v-for=&quot;(deviceOrganisationId, index) in deviceOrganisationIds&quot;
+      :key=&quot;deviceOrganisationId&quot;
+      :deviceOrganisationId=&quot;deviceOrganisationId&quot;
+      v-model=&quot;selected[index]&quot;
+    /&gt;
+  &lt;/FSRow&gt;
+&lt;/template&gt;
+
+&lt;script lang=&quot;ts&quot;&gt;
+import { defineComponent, ref } from &quot;vue&quot;;
+
+const deviceOrganisationIds = [&quot;1&quot;, &quot;2&quot;, &quot;3&quot;];
+
+export default defineComponent({
+  name: &quot;DeviceOrganisationVariations&quot;,
+  setup() {
+    const selected = ref(deviceOrganisationIds.map(() =&gt; false));
+
+    return {
+      deviceOrganisationIds,
+      selected
+    };
+  }
+});
+&lt;/script&gt;
+</code></pre>
+              
             </div>
             <div class="note ok">
               <div class="row">
@@ -21176,7 +21361,7 @@ export default defineComponent({
       <div class="badges">
         <label for="c-93-core-components-tiles-folder-props" class="badge ok as-toggle">API description</label>
         <label for="c-93-core-components-tiles-folder-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-93-core-components-tiles-folder-stories" class="badge ok as-toggle">2 stories · 2 incomplete</label>
+        <label for="c-93-core-components-tiles-folder-stories" class="badge ok as-toggle">3 stories · 1 incomplete</label>
         
         
       </div>
@@ -21268,13 +21453,59 @@ export type FSFolderTileExposed = {
           
             <div class="note ok">
               <div class="row">
-                <span class="ex-name">Variations</span>
-                <span class="badge info">incomplete example</span>
+                <span class="ex-name">Default</span>
+                <span class="badge ok">story ok</span>
               </div>
               
               
+              <pre><code>&lt;script lang=&quot;ts&quot; setup&gt;
+import FSFolderTile from &#39;@dative-gpi/foundation-core-components/components/tiles/FSFolderTile.vue&#39;;
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;FSFolderTile folderId=&quot;1&quot; /&gt;
+&lt;/template&gt;</code></pre>
               
-              <div class="snippet-warning">No static snippet: the `render` function could not be resolved statically.</div>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Variations</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>&lt;template&gt;
+  &lt;FSRow
+    gap=&quot;10px&quot;
+  &gt;
+    &lt;FSFolderTile
+      v-for=&quot;(folderId, index) in folderIds&quot;
+      :key=&quot;folderId&quot;
+      :folderId=&quot;folderId&quot;
+      v-model=&quot;selected[index]&quot;
+    /&gt;
+  &lt;/FSRow&gt;
+&lt;/template&gt;
+
+&lt;script lang=&quot;ts&quot;&gt;
+import { defineComponent, ref } from &quot;vue&quot;;
+
+const folderIds = [&quot;1&quot;, &quot;2&quot;, &quot;3&quot;, &quot;6&quot;, &quot;7&quot;];
+
+export default defineComponent({
+  name: &quot;FolderVariations&quot;,
+  setup() {
+    const selected = ref(folderIds.map(() =&gt; false));
+
+    return {
+      folderIds,
+      selected
+    };
+  }
+});
+&lt;/script&gt;
+</code></pre>
+              
             </div>
             <div class="note ok">
               <div class="row">
@@ -21988,7 +22219,7 @@ export default defineComponent({
       <div class="badges">
         <label for="c-98-core-components-tiles-group-props" class="badge ok as-toggle">API description</label>
         <label for="c-98-core-components-tiles-group-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-98-core-components-tiles-group-stories" class="badge ok as-toggle">2 stories · 2 incomplete</label>
+        <label for="c-98-core-components-tiles-group-stories" class="badge ok as-toggle">3 stories · 1 incomplete</label>
         
         
       </div>
@@ -22080,13 +22311,59 @@ export type FSGroupTileExposed = {
           
             <div class="note ok">
               <div class="row">
-                <span class="ex-name">Variations</span>
-                <span class="badge info">incomplete example</span>
+                <span class="ex-name">Default</span>
+                <span class="badge ok">story ok</span>
               </div>
               
               
+              <pre><code>&lt;script lang=&quot;ts&quot; setup&gt;
+import FSGroupTile from &#39;@dative-gpi/foundation-core-components/components/tiles/FSGroupTile.vue&#39;;
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;FSGroupTile groupId=&quot;1&quot; /&gt;
+&lt;/template&gt;</code></pre>
               
-              <div class="snippet-warning">No static snippet: the `render` function could not be resolved statically.</div>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Variations</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>&lt;template&gt;
+  &lt;FSRow
+    gap=&quot;10px&quot;
+  &gt;
+    &lt;FSGroupTile
+      v-for=&quot;(groupId, index) in groupIds&quot;
+      :key=&quot;groupId&quot;
+      :groupId=&quot;groupId&quot;
+      v-model=&quot;selected[index]&quot;
+    /&gt;
+  &lt;/FSRow&gt;
+&lt;/template&gt;
+
+&lt;script lang=&quot;ts&quot;&gt;
+import { defineComponent, ref } from &quot;vue&quot;;
+
+const groupIds = [&quot;1&quot;, &quot;2&quot;];
+
+export default defineComponent({
+  name: &quot;GroupVariations&quot;,
+  setup() {
+    const selected = ref(groupIds.map(() =&gt; false));
+
+    return {
+      groupIds,
+      selected
+    };
+  }
+});
+&lt;/script&gt;
+</code></pre>
+              
             </div>
             <div class="note ok">
               <div class="row">
@@ -24100,7 +24377,7 @@ export type FSTileExposed = {
       <div class="badges">
         <label for="c-109-core-components-input-fields-magicconfigfield-props" class="badge ok as-toggle">API description</label>
         <label for="c-109-core-components-input-fields-magicconfigfield-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-109-core-components-input-fields-magicconfigfield-stories" class="badge ok as-toggle">1 story · 1 incomplete</label>
+        <label for="c-109-core-components-input-fields-magicconfigfield-stories" class="badge ok as-toggle">2 stories · 1 incomplete</label>
         
         
       </div>
@@ -24204,13 +24481,87 @@ export type FSMagicConfigFieldExposed = {
           
             <div class="note ok">
               <div class="row">
-                <span class="ex-name">Variations</span>
+                <span class="ex-name">Default</span>
                 <span class="badge info">incomplete example</span>
               </div>
               
               
+              <pre><code>&lt;script lang=&quot;ts&quot; setup&gt;
+import FSMagicConfigField from &#39;@dative-gpi/foundation-core-components/components/fields/FSMagicConfigField.vue&#39;;
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;FSMagicConfigField label=&quot;Number field&quot; /&gt;
+&lt;/template&gt;</code></pre>
+              <div class="snippet-warning">Incomplete snippet: `type: MagicFieldType.NumberField` could not be resolved statically.</div>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Variations</span>
+                <span class="badge ok">story ok</span>
+              </div>
               
-              <div class="snippet-warning">No static snippet: the `render` function could not be resolved statically.</div>
+              
+              <pre><code>&lt;template&gt;
+  &lt;FSCol&gt;
+    &lt;template
+      v-for=&quot;(field, index) in fields&quot;
+      :key=&quot;field.type&quot;
+    &gt;
+      &lt;FSDivider
+        v-if=&quot;index &gt; 0&quot;
+      /&gt;
+      &lt;FSMagicConfigField
+        :label=&quot;field.label&quot;
+        :type=&quot;field.type&quot;
+        v-model:translations=&quot;configs[index].translations&quot;
+        v-model:labelDefault=&quot;configs[index].labelDefault&quot;
+        v-model=&quot;configs[index].value&quot;
+      /&gt;
+    &lt;/template&gt;
+  &lt;/FSCol&gt;
+&lt;/template&gt;
+
+&lt;script lang=&quot;ts&quot;&gt;
+import { defineComponent, ref } from &quot;vue&quot;;
+
+import { MagicFieldType, PlotPer } from &quot;@dative-gpi/foundation-shared-domain/enums&quot;;
+
+interface MagicFieldConfig {
+  labelDefault: string | null;
+  translations: { languageCode: string; label: string }[];
+  value: string | null;
+}
+
+const fields = [
+  { type: MagicFieldType.NumberField, label: &quot;Number field&quot;, value: null },
+  { type: MagicFieldType.Switch, label: &quot;Switch&quot;, value: null },
+  { type: MagicFieldType.TextField, label: &quot;Text field&quot;, value: null },
+  { type: MagicFieldType.DateTimeField, label: &quot;Date time field&quot;, value: null },
+  { type: MagicFieldType.IconField, label: &quot;Icon field&quot;, value: null },
+  { type: MagicFieldType.TimeField, label: &quot;Time field&quot;, value: null },
+  { type: MagicFieldType.TimeStepField, label: &quot;Time step field&quot;, value: null },
+  { type: MagicFieldType.PlotPerField, label: &quot;Plot per field&quot;, value: JSON.stringify({ plotPer: PlotPer.Group, groupingId: null }) }
+];
+
+export default defineComponent({
+  name: &quot;MagicConfigFieldVariations&quot;,
+  setup() {
+    const configs = ref&lt;MagicFieldConfig[]&gt;(fields.map((field) =&gt; ({
+      labelDefault: field.label,
+      translations: [],
+      value: field.value
+    })));
+
+    return {
+      configs,
+      fields
+    };
+  }
+});
+&lt;/script&gt;
+</code></pre>
+              
             </div>
         </div>
     
@@ -24234,7 +24585,7 @@ export type FSMagicConfigFieldExposed = {
       <div class="badges">
         <label for="c-110-core-components-input-fields-magicfield-props" class="badge ok as-toggle">API description</label>
         <label for="c-110-core-components-input-fields-magicfield-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-110-core-components-input-fields-magicfield-stories" class="badge ok as-toggle">2 stories · 2 incomplete</label>
+        <label for="c-110-core-components-input-fields-magicfield-stories" class="badge ok as-toggle">3 stories · 1 incomplete</label>
         
         
       </div>
@@ -24335,23 +24686,186 @@ export type FSMagicFieldExposed = {
           
             <div class="note ok">
               <div class="row">
-                <span class="ex-name">Variations</span>
+                <span class="ex-name">Default</span>
                 <span class="badge info">incomplete example</span>
               </div>
               
               
+              <pre><code>&lt;script lang=&quot;ts&quot; setup&gt;
+import FSMagicField from &#39;@dative-gpi/foundation-core-components/components/fields/FSMagicField.vue&#39;;
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;FSMagicField label=&quot;Number field&quot; /&gt;
+&lt;/template&gt;</code></pre>
+              <div class="snippet-warning">Incomplete snippet: `type: MagicFieldType.NumberField` could not be resolved statically.</div>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Variations</span>
+                <span class="badge ok">story ok</span>
+              </div>
               
-              <div class="snippet-warning">No static snippet: the `render` function could not be resolved statically.</div>
+              
+              <pre><code>&lt;template&gt;
+  &lt;FSCol&gt;
+    &lt;template
+      v-for=&quot;(field, index) in fields&quot;
+      :key=&quot;field.type&quot;
+    &gt;
+      &lt;FSDivider
+        v-if=&quot;index &gt; 0&quot;
+      /&gt;
+      &lt;FSMagicField
+        :label=&quot;field.label&quot;
+        :type=&quot;field.type&quot;
+        v-model=&quot;values[index]&quot;
+      /&gt;
+      &lt;FSText
+        v-if=&quot;values[index] != null&quot;
+      &gt;
+        {{ $tr(&quot;ui.examples.stored-value&quot;, &quot;Stored value: {0}&quot;, values[index]) }}
+      &lt;/FSText&gt;
+    &lt;/template&gt;
+    &lt;FSDivider /&gt;
+    &lt;FSMagicField
+      :label=&quot;$tr(&#39;ui.examples.plot-per-field-without-selector&#39;, &#39;Plot per field without selector&#39;)&quot;
+      :type=&quot;MagicFieldType.PlotPerField&quot;
+      :meta=&quot;{ showSelector: false }&quot;
+      v-model=&quot;plotPerValue&quot;
+    /&gt;
+  &lt;/FSCol&gt;
+&lt;/template&gt;
+
+&lt;script lang=&quot;ts&quot;&gt;
+import { defineComponent, ref } from &quot;vue&quot;;
+
+import { MagicFieldType } from &quot;@dative-gpi/foundation-shared-domain/enums&quot;;
+
+const fields = [
+  { type: MagicFieldType.NumberField, label: &quot;Number field&quot; },
+  { type: MagicFieldType.Switch, label: &quot;Switch&quot; },
+  { type: MagicFieldType.TextField, label: &quot;Text field&quot; },
+  { type: MagicFieldType.DateTimeField, label: &quot;Date time field&quot; },
+  { type: MagicFieldType.IconField, label: &quot;Icon field&quot; },
+  { type: MagicFieldType.TimeField, label: &quot;Time field&quot; },
+  { type: MagicFieldType.TimeStepField, label: &quot;Time step field&quot; },
+  { type: MagicFieldType.PlotPerField, label: &quot;Plot per field&quot; }
+];
+
+export default defineComponent({
+  name: &quot;MagicFieldVariations&quot;,
+  setup() {
+    const values = ref&lt;(string | null)[]&gt;(fields.map(() =&gt; null));
+    const plotPerValue = ref&lt;string | null&gt;(null);
+
+    return {
+      fields,
+      MagicFieldType,
+      plotPerValue,
+      values
+    };
+  }
+});
+&lt;/script&gt;
+</code></pre>
+              
             </div>
             <div class="note ok">
               <div class="row">
                 <span class="ex-name">Selects</span>
-                <span class="badge info">incomplete example</span>
+                <span class="badge ok">story ok</span>
               </div>
               
               
+              <pre><code>&lt;template&gt;
+  &lt;FSCol&gt;
+    &lt;template
+      v-for=&quot;(field, index) in fields&quot;
+      :key=&quot;field.type&quot;
+    &gt;
+      &lt;FSDivider
+        v-if=&quot;index &gt; 0&quot;
+      /&gt;
+      &lt;FSMagicField
+        :label=&quot;field.label&quot;
+        :type=&quot;field.type&quot;
+        :useOnlyAllowedValues=&quot;true&quot;
+        :allowedValues=&quot;field.allowedValues&quot;
+        v-model=&quot;values[index]&quot;
+      /&gt;
+    &lt;/template&gt;
+  &lt;/FSCol&gt;
+&lt;/template&gt;
+
+&lt;script lang=&quot;ts&quot;&gt;
+import { defineComponent, ref } from &quot;vue&quot;;
+
+import { MagicFieldType } from &quot;@dative-gpi/foundation-shared-domain/enums&quot;;
+
+// Values are stored as strings, like DashboardVariableValue.value; an empty label falls back to the formatted value.
+const fields = [{
+  type: MagicFieldType.NumberField,
+  label: &quot;Number field&quot;,
+  allowedValues: [
+    { value: &quot;1&quot;, label: &quot;One&quot; },
+    { value: &quot;2&quot;, label: &quot;Two&quot; },
+    { value: &quot;3&quot;, label: &quot;&quot; }
+  ]
+}, {
+  type: MagicFieldType.Switch,
+  label: &quot;Switch&quot;,
+  allowedValues: [
+    { value: &quot;false&quot;, label: &quot;I don&#39;t think so&quot; },
+    { value: &quot;true&quot;, label: &quot;&quot; }
+  ]
+}, {
+  type: MagicFieldType.TextField,
+  label: &quot;Text field&quot;,
+  allowedValues: [
+    { value: &quot;value a&quot;, label: &quot;Label A&quot; },
+    { value: &quot;value b&quot;, label: &quot;Label B&quot; },
+    { value: &quot;value c&quot;, label: &quot;&quot; }
+  ]
+}, {
+  type: MagicFieldType.DateTimeField,
+  label: &quot;Date time field&quot;,
+  allowedValues: [
+    { value: &quot;1704067200000&quot;, label: &quot;First of January 2024&quot; },
+    { value: &quot;567993600000&quot;, label: &quot;A long time ago&quot; },
+    { value: &quot;1735689600000&quot;, label: &quot;&quot; }
+  ]
+}, {
+  type: MagicFieldType.IconField,
+  label: &quot;Icon field&quot;,
+  allowedValues: [
+    { value: &quot;mdi-account&quot;, label: &quot;Account icon&quot; },
+    { value: &quot;mdi-account-circle&quot;, label: &quot;&quot; }
+  ]
+}, {
+  type: MagicFieldType.TimeField,
+  label: &quot;Time field&quot;,
+  allowedValues: [
+    { value: &quot;900&quot;, label: &quot;Quarter hour&quot; },
+    { value: &quot;1800&quot;, label: &quot;&quot; },
+    { value: &quot;7200&quot;, label: &quot;&quot; }
+  ]
+}];
+
+export default defineComponent({
+  name: &quot;MagicFieldSelects&quot;,
+  setup() {
+    const values = ref&lt;(string | null)[]&gt;(fields.map(() =&gt; null));
+
+    return {
+      fields,
+      values
+    };
+  }
+});
+&lt;/script&gt;
+</code></pre>
               
-              <div class="snippet-warning">No static snippet: the `render` function could not be resolved statically.</div>
             </div>
         </div>
     
@@ -25537,7 +26051,7 @@ export type FSMetaFormContentExposed = {
       <div class="badges">
         <label for="c-116-core-components-customproperties-metagrid-props" class="badge ok as-toggle">API description</label>
         <label for="c-116-core-components-customproperties-metagrid-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-116-core-components-customproperties-metagrid-stories" class="badge ok as-toggle">2 stories · 2 incomplete</label>
+        <label for="c-116-core-components-customproperties-metagrid-stories" class="badge ok as-toggle">2 stories · 1 incomplete</label>
         
         
       </div>
@@ -25780,138 +26294,119 @@ const meta = {
             <div class="note ok">
               <div class="row">
                 <span class="ex-name">Variations</span>
-                <span class="badge info">incomplete example</span>
+                <span class="badge ok">story ok</span>
               </div>
               
               
-              <pre><code>&lt;script lang=&quot;ts&quot; setup&gt;
-import FSIcon from &#39;@dative-gpi/foundation-shared-components/components/FSIcon.vue&#39;;
-import FSMetaGrid from &#39;@dative-gpi/foundation-core-components/components/customProperties/FSMetaGrid.vue&#39;;
+              <pre><code>&lt;template&gt;
+  &lt;FSMetaGrid
+    :items=&quot;items&quot;
+    :customProperties=&quot;customProperties&quot;
+    :meta=&quot;meta&quot;
+  &gt;
+    &lt;template
+      #header=&quot;{ item }&quot;
+    &gt;
+      &lt;FSText&gt;
+        {{ item.label }}
+      &lt;/FSText&gt;
+    &lt;/template&gt;
+    &lt;template
+      #item-end=&quot;{ item }&quot;
+    &gt;
+      &lt;FSText&gt;
+        {{ item.value }}
+      &lt;/FSText&gt;
+    &lt;/template&gt;
+    &lt;template
+      #header.permission1
+    &gt;
+      &lt;FSIcon&gt;
+        mdi-check-circle
+      &lt;/FSIcon&gt;
+    &lt;/template&gt;
+    &lt;template
+      #item-end.permission1
+    &gt;
+      &lt;FSIcon&gt;
+        mdi-check-circle
+      &lt;/FSIcon&gt;
+    &lt;/template&gt;
+  &lt;/FSMetaGrid&gt;
+&lt;/template&gt;
 
-const items = [{
-  label: &quot;Permission 1&quot;,
-  code: &quot;permission1&quot;,
-  value: &quot;1&quot;,
-  hideDefault: false
+&lt;script lang=&quot;ts&quot;&gt;
+import { defineComponent } from &quot;vue&quot;;
+
+import { FilterType, PropertyDataType, PropertyEntity } from &quot;@dative-gpi/foundation-shared-domain/enums&quot;;
+import { CustomPropertyInfos } from &quot;@dative-gpi/foundation-core-domain/models&quot;;
+
+const items = [
+  { label: &quot;Permission 1&quot;, code: &quot;permission1&quot;, value: &quot;1&quot;, hideDefault: false },
+  { label: &quot;Permission 2&quot;, code: &quot;permission2&quot;, value: &quot;2&quot;, hideDefault: false },
+  { label: &quot;Permission 3&quot;, code: &quot;permission3&quot;, value: &quot;3&quot;, hideDefault: false },
+  { label: &quot;Permission 4&quot;, code: &quot;permission4&quot;, value: &quot;4&quot;, hideDefault: false },
+  { label: &quot;Permission 5&quot;, code: &quot;permission5&quot;, value: &quot;5&quot;, hideDefault: true },
+  { label: &quot;CustomString&quot;, code: &quot;meta.property1&quot;, value: &quot;&quot;, hideDefault: false },
+  { label: &quot;CustomIcon&quot;, code: &quot;meta.property2&quot;, value: &quot;&quot;, hideDefault: true }
+];
+
+const colorMap = [{
+  priority: 2,
+  filterType: FilterType.Equal,
+  filterValues: [&quot;Bingo&quot;],
+  color: &quot;#00FF00&quot;
 }, {
-  label: &quot;Permission 2&quot;,
-  code: &quot;permission2&quot;,
-  value: &quot;2&quot;,
-  hideDefault: false
-}, {
-  label: &quot;Permission 3&quot;,
-  code: &quot;permission3&quot;,
-  value: &quot;3&quot;,
-  hideDefault: false
-}, {
-  label: &quot;Permission 4&quot;,
-  code: &quot;permission4&quot;,
-  value: &quot;4&quot;,
-  hideDefault: false
-}, {
-  label: &quot;Permission 5&quot;,
-  code: &quot;permission5&quot;,
-  value: &quot;5&quot;,
-  hideDefault: true
-}, {
-  label: &quot;CustomString&quot;,
-  code: &quot;meta.property1&quot;,
-  value: &quot;&quot;,
-  hideDefault: false
-}, {
-  label: &quot;CustomIcon&quot;,
-  code: &quot;meta.property2&quot;,
-  value: &quot;&quot;,
-  hideDefault: true
+  priority: 1,
+  filterType: FilterType.None,
+  filterValues: [],
+  color: &quot;#FF0000&quot;
 }];
+
+const customProperties = [{
+  id: &quot;3&quot;,
+  code: &quot;property1&quot;,
+  label: &quot;CustomString&quot;,
+  dataType: PropertyDataType.String
+}, {
+  id: &quot;2&quot;,
+  code: &quot;property2&quot;,
+  label: &quot;CustomIcon&quot;,
+  dataType: PropertyDataType.Icon
+}].map((property) =&gt; new CustomPropertyInfos({
+  ...property,
+  categoryLabel: &quot;Category&quot;,
+  index: 0,
+  entity: PropertyEntity.DeviceOrganisation,
+  readOnlyCore: false,
+  readOnlyAdmin: false,
+  defaultValue: &quot;&quot;,
+  history: false,
+  historySize: 0,
+  colorful: true,
+  colorMap,
+  useOnlyAllowedValues: false,
+  allowedValues: {}
+}));
 
 const meta = {
   property1: &quot;meta1&quot;,
   property2: &quot;mdi-ab-testing&quot;
 };
-&lt;/script&gt;
 
-&lt;template&gt;
-  &lt;div style=&quot;display: flex; flex-direction: column; gap: 10px;&quot;&gt;
-    &lt;div style=&quot;display: flex; gap: 10px;&quot;&gt;
-      &lt;FSMetaGrid
-        :items=&quot;items&quot; :meta=&quot;meta&quot;
-      &gt;
-        &lt;template #header=&quot;{ item }&quot;&gt;
-          {{ item.label }}
-        &lt;/template&gt;
-        &lt;template #item-end=&quot;{ item }&quot;&gt;
-          {{ item.value }}
-        &lt;/template&gt;
-        &lt;template #header.permission1=&quot;{ item }&quot;&gt;
-          &lt;FSIcon&gt;
-            mdi-check-circle
-          &lt;/FSIcon&gt;
-        &lt;/template&gt;
-        &lt;template #item-end.permission1=&quot;{ item }&quot;&gt;
-          &lt;FSIcon&gt;
-            mdi-check-circle
-          &lt;/FSIcon&gt;
-        &lt;/template&gt;
-      &lt;/FSMetaGrid&gt;
-    &lt;/div&gt;
-  &lt;/div&gt;
-&lt;/template&gt;</code></pre>
-              <div class="snippet-warning">Incomplete snippet: `customProperties: [{
-  id: &quot;3&quot;,
-  code: &quot;property1&quot;,
-  label: &quot;CustomString&quot;,
-  categoryLabel: &quot;Category&quot;,
-  index: 0,
-  entity: 1,
-  dataType: PropertyDataType.String,
-  readOnlyCore: false,
-  readOnlyAdmin: false,
-  defaultValue: &quot;&quot;,
-  history: false,
-  historySize: 0,
-  colorful: true,
-  colorMap: [{
-    priority: 2,
-    filterType: FilterType.Equal,
-    filterValues: [&quot;Bingo&quot;],
-    color: &quot;#00FF00&quot;
-  }, {
-    priority: 1,
-    filterType: FilterType.None,
-    filterValues: [],
-    color: &quot;#FF0000&quot;
-  }],
-  useOnlyAllowedValues: false,
-  allowedValues: {}
-}, {
-  id: &quot;2&quot;,
-  code: &quot;property2&quot;,
-  label: &quot;CustomIcon&quot;,
-  categoryLabel: &quot;Category&quot;,
-  index: 0,
-  entity: 1,
-  dataType: PropertyDataType.Icon,
-  readOnlyCore: false,
-  readOnlyAdmin: false,
-  defaultValue: &quot;&quot;,
-  history: false,
-  historySize: 0,
-  colorful: true,
-  colorMap: [{
-    priority: 2,
-    filterType: FilterType.Equal,
-    filterValues: [&quot;Bingo&quot;],
-    color: &quot;#00FF00&quot;
-  }, {
-    priority: 1,
-    filterType: FilterType.None,
-    filterValues: [],
-    color: &quot;#FF0000&quot;
-  }],
-  useOnlyAllowedValues: false,
-  allowedValues: {}
-}]` could not be resolved statically.</div>
+export default defineComponent({
+  name: &quot;MetaGridVariations&quot;,
+  setup() {
+    return {
+      customProperties,
+      items,
+      meta
+    };
+  }
+});
+&lt;/script&gt;
+</code></pre>
+              
             </div>
         </div>
     
@@ -30036,7 +30531,7 @@ export type FSSelectEntitiesFieldExposed = {
       <div class="badges">
         <label for="c-141-core-components-lists-selectentitieslist-props" class="badge ok as-toggle">API description</label>
         <label for="c-141-core-components-lists-selectentitieslist-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-141-core-components-lists-selectentitieslist-stories" class="badge ok as-toggle">9 stories · 9 incomplete</label>
+        <label for="c-141-core-components-lists-selectentitieslist-stories" class="badge ok as-toggle">10 stories · 6 incomplete</label>
         
         
       </div>
@@ -30135,13 +30630,65 @@ export type FSSelectEntitiesListExposed = {
           
             <div class="note ok">
               <div class="row">
-                <span class="ex-name">Device Organisations</span>
+                <span class="ex-name">Default</span>
                 <span class="badge info">incomplete example</span>
               </div>
               
               
+              <pre><code>&lt;script lang=&quot;ts&quot; setup&gt;
+import { ref } from &quot;vue&quot;;
+import FSSelectEntitiesList from &#39;@dative-gpi/foundation-core-components/components/entities/FSSelectEntitiesList.vue&#39;;
+
+const modelValue = ref([]);
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;FSSelectEntitiesList v-model=&quot;modelValue&quot; /&gt;
+&lt;/template&gt;</code></pre>
+              <div class="snippet-warning">Incomplete snippet: `entityType: EntityType.Device` could not be resolved statically.</div>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Device Organisations</span>
+                <span class="badge ok">story ok</span>
+              </div>
               
-              <div class="snippet-warning">No static snippet: the story template could not be resolved statically.</div>
+              
+              <pre><code>&lt;template&gt;
+  &lt;FSSelectEntitiesList
+    v-model=&quot;modelValue&quot;
+    :entityType=&quot;EntityType.Device&quot;
+    :showRemove=&quot;true&quot;
+  &gt;
+    &lt;template
+      #base-list-toolbar
+    &gt;
+      &lt;FSButton
+        :label=&quot;$tr(&#39;ui.examples.unassigned&#39;, &#39;Unassigned&#39;)&quot;
+      /&gt;
+    &lt;/template&gt;
+  &lt;/FSSelectEntitiesList&gt;
+&lt;/template&gt;
+
+&lt;script lang=&quot;ts&quot;&gt;
+import { defineComponent, ref } from &quot;vue&quot;;
+
+import { EntityType } from &quot;@dative-gpi/foundation-shared-domain/enums&quot;;
+
+export default defineComponent({
+  name: &quot;SelectEntitiesListDeviceOrganisations&quot;,
+  setup() {
+    const modelValue = ref&lt;string[]&gt;([&quot;1&quot;]);
+
+    return {
+      EntityType,
+      modelValue
+    };
+  }
+});
+&lt;/script&gt;
+</code></pre>
+              
             </div>
             <div class="note ok">
               <div class="row">
@@ -30176,64 +30723,110 @@ export type FSSelectEntitiesListExposed = {
             <div class="note ok">
               <div class="row">
                 <span class="ex-name">Dialog</span>
-                <span class="badge info">incomplete example</span>
+                <span class="badge ok">story ok</span>
               </div>
               
               
-              <pre><code>&lt;script lang=&quot;ts&quot; setup&gt;
-import { ref } from &quot;vue&quot;;
-import FSButton from &#39;@dative-gpi/foundation-shared-components/components/FSButton.vue&#39;;
-import FSDialogSelectEntities from &#39;@dative-gpi/foundation-core-components/components/entities/FSDialogSelectEntities.vue&#39;;
+              <pre><code>&lt;template&gt;
+  &lt;FSCol&gt;
+    &lt;FSRow
+      align=&quot;center-left&quot;
+    &gt;
+      &lt;FSButton
+        :label=&quot;$tr(&#39;ui.examples.open-dialog&#39;, &#39;Open dialog&#39;)&quot;
+        @click=&quot;dialog = true&quot;
+      /&gt;
+      &lt;FSText&gt;
+        {{ $tr(&quot;ui.examples.selected-count&quot;, &quot;{0} selected&quot;, selecteds.length) }}
+      &lt;/FSText&gt;
+    &lt;/FSRow&gt;
+    &lt;FSDialogSelectEntities
+      :entityType=&quot;EntityType.Group&quot;
+      v-model:selecteds=&quot;selecteds&quot;
+      v-model=&quot;dialog&quot;
+    &gt;
+      &lt;template
+        #base-list-toolbar
+      &gt;
+        &lt;FSButton
+          :label=&quot;$tr(&#39;ui.examples.unassigned&#39;, &#39;Unassigned&#39;)&quot;
+        /&gt;
+      &lt;/template&gt;
+    &lt;/FSDialogSelectEntities&gt;
+  &lt;/FSCol&gt;
+&lt;/template&gt;
 
-const selecteds = [];
+&lt;script lang=&quot;ts&quot;&gt;
+import { defineComponent, ref } from &quot;vue&quot;;
 
-const dialogOpen = ref(false);
+import { EntityType } from &quot;@dative-gpi/foundation-shared-domain/enums&quot;;
+
+export default defineComponent({
+  name: &quot;SelectEntitiesListDialog&quot;,
+  setup() {
+    const dialog = ref(false);
+    const selecteds = ref&lt;string[]&gt;([]);
+
+    return {
+      dialog,
+      EntityType,
+      selecteds
+    };
+  }
+});
 &lt;/script&gt;
-
-&lt;template&gt;
-  &lt;FSButton
-    label=&quot;Open Dialog&quot;
-    @click=&quot;dialogOpen = true&quot;
-  /&gt;
-  &lt;FSDialogSelectEntities
-    v-model=&quot;dialogOpen&quot;
-    :selecteds=&quot;selecteds&quot;
-  &gt;
-    &lt;template #base-list-toolbar&gt;
-      &lt;FSButton label=&quot;Non affecté&quot; /&gt;
-    &lt;/template&gt;
-  &lt;/FSDialogSelectEntities&gt;
-&lt;/template&gt;</code></pre>
-              <div class="snippet-warning">Incomplete snippet: `entityType: EntityType.Group` could not be resolved statically.</div>
+</code></pre>
+              
             </div>
             <div class="note ok">
               <div class="row">
                 <span class="ex-name">Dialog Dashboards</span>
-                <span class="badge info">incomplete example</span>
+                <span class="badge ok">story ok</span>
               </div>
               
               
-              <pre><code>&lt;script lang=&quot;ts&quot; setup&gt;
-import { ref } from &quot;vue&quot;;
-import FSButton from &#39;@dative-gpi/foundation-shared-components/components/FSButton.vue&#39;;
-import FSDialogSelectEntities from &#39;@dative-gpi/foundation-core-components/components/entities/FSDialogSelectEntities.vue&#39;;
+              <pre><code>&lt;template&gt;
+  &lt;FSCol&gt;
+    &lt;FSRow
+      align=&quot;center-left&quot;
+    &gt;
+      &lt;FSButton
+        :label=&quot;$tr(&#39;ui.examples.open-dialog&#39;, &#39;Open dialog&#39;)&quot;
+        @click=&quot;dialog = true&quot;
+      /&gt;
+      &lt;FSText&gt;
+        {{ $tr(&quot;ui.examples.selected-count&quot;, &quot;{0} selected&quot;, selecteds.length) }}
+      &lt;/FSText&gt;
+    &lt;/FSRow&gt;
+    &lt;FSDialogSelectEntities
+      :entityType=&quot;EntityType.Dashboard&quot;
+      v-model:selecteds=&quot;selecteds&quot;
+      v-model=&quot;dialog&quot;
+    /&gt;
+  &lt;/FSCol&gt;
+&lt;/template&gt;
 
-const selecteds = [];
+&lt;script lang=&quot;ts&quot;&gt;
+import { defineComponent, ref } from &quot;vue&quot;;
 
-const dialogOpen = ref(false);
+import { EntityType } from &quot;@dative-gpi/foundation-shared-domain/enums&quot;;
+
+export default defineComponent({
+  name: &quot;SelectEntitiesListDialogDashboards&quot;,
+  setup() {
+    const dialog = ref(false);
+    const selecteds = ref&lt;string[]&gt;([]);
+
+    return {
+      dialog,
+      EntityType,
+      selecteds
+    };
+  }
+});
 &lt;/script&gt;
-
-&lt;template&gt;
-  &lt;FSButton
-    label=&quot;Open Dialog&quot;
-    @click=&quot;dialogOpen = true&quot;
-  /&gt;
-  &lt;FSDialogSelectEntities
-    v-model=&quot;dialogOpen&quot;
-    :selecteds=&quot;selecteds&quot;
-  /&gt;
-&lt;/template&gt;</code></pre>
-              <div class="snippet-warning">Incomplete snippet: `entityType: EntityType.Dashboard` could not be resolved statically.</div>
+</code></pre>
+              
             </div>
             <div class="note ok">
               <div class="row">
@@ -30258,12 +30851,52 @@ const dialogOpen = ref(false);
             <div class="note ok">
               <div class="row">
                 <span class="ex-name">Dialog Subgroupings</span>
-                <span class="badge info">incomplete example</span>
+                <span class="badge ok">story ok</span>
               </div>
               
               
+              <pre><code>&lt;template&gt;
+  &lt;FSCol&gt;
+    &lt;FSRow
+      align=&quot;center-left&quot;
+    &gt;
+      &lt;FSButton
+        :label=&quot;$tr(&#39;ui.examples.open-dialog&#39;, &#39;Open dialog&#39;)&quot;
+        @click=&quot;dialog = true&quot;
+      /&gt;
+      &lt;FSText&gt;
+        {{ $tr(&quot;ui.examples.selected-count&quot;, &quot;{0} selected&quot;, selecteds.length) }}
+      &lt;/FSText&gt;
+    &lt;/FSRow&gt;
+    &lt;FSDialogSelectEntities
+      :entityType=&quot;EntityType.Subgrouping&quot;
+      v-model:selecteds=&quot;selecteds&quot;
+      v-model=&quot;dialog&quot;
+    /&gt;
+  &lt;/FSCol&gt;
+&lt;/template&gt;
+
+&lt;script lang=&quot;ts&quot;&gt;
+import { defineComponent, ref } from &quot;vue&quot;;
+
+import { EntityType } from &quot;@dative-gpi/foundation-shared-domain/enums&quot;;
+
+export default defineComponent({
+  name: &quot;SelectEntitiesListDialogSubgroupings&quot;,
+  setup() {
+    const dialog = ref(false);
+    const selecteds = ref&lt;string[]&gt;([]);
+
+    return {
+      dialog,
+      EntityType,
+      selecteds
+    };
+  }
+});
+&lt;/script&gt;
+</code></pre>
               
-              <div class="snippet-warning">No static snippet: the story template could not be resolved statically.</div>
             </div>
         </div>
     
@@ -42434,7 +43067,7 @@ export default defineComponent({
   no-error
   has-info
   no-story-error
-  has-story-warning
+  no-story-warning
   
   no-doc-error"
   role="listitem"
@@ -42445,7 +43078,7 @@ export default defineComponent({
       <div class="badges">
         <label for="c-196-core-components-treeviews-treeviewfolder-props" class="badge ok as-toggle">API description</label>
         <label for="c-196-core-components-treeviews-treeviewfolder-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-196-core-components-treeviews-treeviewfolder-stories" class="badge ok as-toggle">1 story · 1 incomplete</label>
+        <label for="c-196-core-components-treeviews-treeviewfolder-stories" class="badge ok as-toggle">2 stories</label>
         
         
       </div>
@@ -42541,13 +43174,68 @@ export type FSTreeViewFolderExposed = {
           
             <div class="note ok">
               <div class="row">
-                <span class="ex-name">Variations</span>
-                <span class="badge info">incomplete example</span>
+                <span class="ex-name">Default</span>
+                <span class="badge ok">story ok</span>
               </div>
               
               
+              <pre><code>&lt;script lang=&quot;ts&quot; setup&gt;
+import FSTreeViewFolder from &#39;@dative-gpi/foundation-core-components/components/treeviews/FSTreeViewFolder.vue&#39;;
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;FSTreeViewFolder label=&quot;Folder&quot; /&gt;
+&lt;/template&gt;</code></pre>
               
-              <div class="snippet-warning">No static snippet: the `render` function could not be resolved statically.</div>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Variations</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>&lt;template&gt;
+  &lt;FSCol&gt;
+    &lt;FSTreeViewFolder
+      :label=&quot;$tr(&#39;ui.examples.folder&#39;, &#39;Folder&#39;)&quot;
+      v-model=&quot;value1&quot;
+    /&gt;
+    &lt;FSDivider /&gt;
+    &lt;FSTreeViewFolder
+      :label=&quot;$tr(&#39;ui.examples.folder-with-multiple-selection&#39;, &#39;Folder with multiple selection&#39;)&quot;
+      :multiple=&quot;true&quot;
+      v-model=&quot;value2&quot;
+    /&gt;
+    &lt;FSDivider /&gt;
+    &lt;FSTreeViewFolder
+      :label=&quot;$tr(&#39;ui.examples.folder-with-sawn-branch&#39;, &#39;Folder with sawn branch&#39;)&quot;
+      exclude=&quot;1&quot;
+      v-model=&quot;value3&quot;
+    /&gt;
+  &lt;/FSCol&gt;
+&lt;/template&gt;
+
+&lt;script lang=&quot;ts&quot;&gt;
+import { defineComponent, ref } from &quot;vue&quot;;
+
+export default defineComponent({
+  name: &quot;TreeViewFolderVariations&quot;,
+  setup() {
+    const value1 = ref&lt;string | null&gt;(null);
+    const value2 = ref&lt;string[]&gt;([]);
+    const value3 = ref&lt;string | null&gt;(null);
+
+    return {
+      value1,
+      value2,
+      value3
+    };
+  }
+});
+&lt;/script&gt;
+</code></pre>
+              
             </div>
         </div>
     
@@ -42560,7 +43248,7 @@ export type FSTreeViewFolderExposed = {
   no-error
   has-info
   no-story-error
-  has-story-warning
+  no-story-warning
   
   no-doc-error"
   role="listitem"
@@ -42571,7 +43259,7 @@ export type FSTreeViewFolderExposed = {
       <div class="badges">
         <label for="c-197-core-components-treeviews-treeviewgroup-props" class="badge ok as-toggle">API description</label>
         <label for="c-197-core-components-treeviews-treeviewgroup-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-197-core-components-treeviews-treeviewgroup-stories" class="badge ok as-toggle">1 story · 1 incomplete</label>
+        <label for="c-197-core-components-treeviews-treeviewgroup-stories" class="badge ok as-toggle">2 stories</label>
         
         
       </div>
@@ -42669,13 +43357,68 @@ export type FSTreeViewGroupExposed = {
           
             <div class="note ok">
               <div class="row">
-                <span class="ex-name">Variations</span>
-                <span class="badge info">incomplete example</span>
+                <span class="ex-name">Default</span>
+                <span class="badge ok">story ok</span>
               </div>
               
               
+              <pre><code>&lt;script lang=&quot;ts&quot; setup&gt;
+import FSTreeViewGroup from &#39;@dative-gpi/foundation-core-components/components/treeviews/FSTreeViewGroup.vue&#39;;
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;FSTreeViewGroup label=&quot;Group&quot; /&gt;
+&lt;/template&gt;</code></pre>
               
-              <div class="snippet-warning">No static snippet: the `render` function could not be resolved statically.</div>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Variations</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>&lt;template&gt;
+  &lt;FSCol&gt;
+    &lt;FSTreeViewGroup
+      :label=&quot;$tr(&#39;ui.examples.group&#39;, &#39;Group&#39;)&quot;
+      v-model=&quot;value1&quot;
+    /&gt;
+    &lt;FSDivider /&gt;
+    &lt;FSTreeViewGroup
+      :label=&quot;$tr(&#39;ui.examples.group-with-multiple-selection&#39;, &#39;Group with multiple selection&#39;)&quot;
+      :multiple=&quot;true&quot;
+      v-model=&quot;value2&quot;
+    /&gt;
+    &lt;FSDivider /&gt;
+    &lt;FSTreeViewGroup
+      :label=&quot;$tr(&#39;ui.examples.group-with-sawn-branch&#39;, &#39;Group with sawn branch&#39;)&quot;
+      exclude=&quot;12&quot;
+      v-model=&quot;value3&quot;
+    /&gt;
+  &lt;/FSCol&gt;
+&lt;/template&gt;
+
+&lt;script lang=&quot;ts&quot;&gt;
+import { defineComponent, ref } from &quot;vue&quot;;
+
+export default defineComponent({
+  name: &quot;TreeViewGroupVariations&quot;,
+  setup() {
+    const value1 = ref&lt;string | null&gt;(null);
+    const value2 = ref&lt;string[]&gt;([]);
+    const value3 = ref&lt;string | null&gt;(null);
+
+    return {
+      value1,
+      value2,
+      value3
+    };
+  }
+});
+&lt;/script&gt;
+</code></pre>
+              
             </div>
         </div>
     

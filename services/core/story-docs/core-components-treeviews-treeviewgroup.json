@@ -5,10 +5,35 @@
       "name": "FSTreeViewGroup",
       "path": "./src/stories/core/treeviews/TreeViewGroup.stories.ts",
       "stories": {
+        "core-components-treeviews-treeviewgroup--default": {
+          "id": "core-components-treeviews-treeviewgroup--default",
+          "name": "Default",
+          "snippet": "<script lang=\"ts\" setup>\nimport FSTreeViewGroup from '@dative-gpi/foundation-core-components/components/treeviews/FSTreeViewGroup.vue';\n</script>\n\n<template>\n  <FSTreeViewGroup label=\"Group\" />\n</template>",
+          "template": [
+            "<script lang=\"ts\" setup>\nimport FSTreeViewGroup from '@dative-gpi/foundation-core-components/components/treeviews/FSTreeViewGroup.vue';\n</script>\n\n<template>\n  <FSTreeViewGroup",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": " label=\"Group\"",
+              "space": " "
+            },
+            {
+              "kind": "props",
+              "except": [
+                "label"
+              ],
+              "separator": " ",
+              "spread": true,
+              "text": "",
+              "space": " "
+            },
+            " />\n</template>"
+          ]
+        },
         "core-components-treeviews-treeviewgroup--variations": {
           "id": "core-components-treeviews-treeviewgroup--variations",
           "name": "Variations",
-          "warning": "No static snippet: the `render` function could not be resolved statically."
+          "snippet": "<template>\n  <FSCol>\n    <FSTreeViewGroup\n      :label=\"$tr('ui.examples.group', 'Group')\"\n      v-model=\"value1\"\n    />\n    <FSDivider />\n    <FSTreeViewGroup\n      :label=\"$tr('ui.examples.group-with-multiple-selection', 'Group with multiple selection')\"\n      :multiple=\"true\"\n      v-model=\"value2\"\n    />\n    <FSDivider />\n    <FSTreeViewGroup\n      :label=\"$tr('ui.examples.group-with-sawn-branch', 'Group with sawn branch')\"\n      exclude=\"12\"\n      v-model=\"value3\"\n    />\n  </FSCol>\n</template>\n\n<script lang=\"ts\">\nimport { defineComponent, ref } from \"vue\";\n\nexport default defineComponent({\n  name: \"TreeViewGroupVariations\",\n  setup() {\n    const value1 = ref<string | null>(null);\n    const value2 = ref<string[]>([]);\n    const value3 = ref<string | null>(null);\n\n    return {\n      value1,\n      value2,\n      value3\n    };\n  }\n});\n</script>\n"
         }
       }
     }

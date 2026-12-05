@@ -5,10 +5,35 @@
       "name": "FSDashboardOrganisationTile",
       "path": "./src/stories/core/tiles/DashboardOrganisation.stories.ts",
       "stories": {
+        "core-components-tiles-dashboardorganisation--default": {
+          "id": "core-components-tiles-dashboardorganisation--default",
+          "name": "Default",
+          "snippet": "<script lang=\"ts\" setup>\nimport FSDashboardOrganisationTile from '@dative-gpi/foundation-core-components/components/tiles/FSDashboardOrganisationTile.vue';\n</script>\n\n<template>\n  <FSDashboardOrganisationTile dashboardOrganisationId=\"1\" />\n</template>",
+          "template": [
+            "<script lang=\"ts\" setup>\nimport FSDashboardOrganisationTile from '@dative-gpi/foundation-core-components/components/tiles/FSDashboardOrganisationTile.vue';\n</script>\n\n<template>\n  <FSDashboardOrganisationTile",
+            {
+              "kind": "attr",
+              "arg": "dashboardOrganisationId",
+              "text": " dashboardOrganisationId=\"1\"",
+              "space": " "
+            },
+            {
+              "kind": "props",
+              "except": [
+                "dashboardOrganisationId"
+              ],
+              "separator": " ",
+              "spread": true,
+              "text": "",
+              "space": " "
+            },
+            " />\n</template>"
+          ]
+        },
         "core-components-tiles-dashboardorganisation--variations": {
           "id": "core-components-tiles-dashboardorganisation--variations",
           "name": "Variations",
-          "warning": "No static snippet: the `render` function could not be resolved statically."
+          "snippet": "<template>\n  <FSRow\n    gap=\"10px\"\n  >\n    <FSDashboardOrganisationTile\n      v-for=\"(dashboardOrganisationId, index) in dashboardOrganisationIds\"\n      :key=\"dashboardOrganisationId\"\n      :dashboardOrganisationId=\"dashboardOrganisationId\"\n      href=\"/\"\n      v-model=\"selected[index]\"\n    />\n  </FSRow>\n</template>\n\n<script lang=\"ts\">\nimport { defineComponent, ref } from \"vue\";\n\nconst dashboardOrganisationIds = [\"1\", \"2\", \"3\"];\n\nexport default defineComponent({\n  name: \"DashboardOrganisationVariations\",\n  setup() {\n    const selected = ref(dashboardOrganisationIds.map(() => false));\n\n    return {\n      dashboardOrganisationIds,\n      selected\n    };\n  }\n});\n</script>\n"
         },
         "core-components-tiles-dashboardorganisation--selection-emits-once": {
           "id": "core-components-tiles-dashboardorganisation--selection-emits-once",

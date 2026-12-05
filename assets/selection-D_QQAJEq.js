@@ -1,0 +1,1 @@
+import{a7 as t}from"./iframe-D-Lm1ZSB.js";t();const{expect:c,waitFor:r}=__STORYBOOK_MODULE_TEST__,n=o=>r(()=>{const e=o.querySelector(".fs-tile .fs-checkbox");return c(e).not.toBeNull(),e});export{n as f};

@@ -5,10 +5,35 @@
       "name": "FSGroupTile",
       "path": "./src/stories/core/tiles/Group.stories.ts",
       "stories": {
+        "core-components-tiles-group--default": {
+          "id": "core-components-tiles-group--default",
+          "name": "Default",
+          "snippet": "<script lang=\"ts\" setup>\nimport FSGroupTile from '@dative-gpi/foundation-core-components/components/tiles/FSGroupTile.vue';\n</script>\n\n<template>\n  <FSGroupTile groupId=\"1\" />\n</template>",
+          "template": [
+            "<script lang=\"ts\" setup>\nimport FSGroupTile from '@dative-gpi/foundation-core-components/components/tiles/FSGroupTile.vue';\n</script>\n\n<template>\n  <FSGroupTile",
+            {
+              "kind": "attr",
+              "arg": "groupId",
+              "text": " groupId=\"1\"",
+              "space": " "
+            },
+            {
+              "kind": "props",
+              "except": [
+                "groupId"
+              ],
+              "separator": " ",
+              "spread": true,
+              "text": "",
+              "space": " "
+            },
+            " />\n</template>"
+          ]
+        },
         "core-components-tiles-group--variations": {
           "id": "core-components-tiles-group--variations",
           "name": "Variations",
-          "warning": "No static snippet: the `render` function could not be resolved statically."
+          "snippet": "<template>\n  <FSRow\n    gap=\"10px\"\n  >\n    <FSGroupTile\n      v-for=\"(groupId, index) in groupIds\"\n      :key=\"groupId\"\n      :groupId=\"groupId\"\n      v-model=\"selected[index]\"\n    />\n  </FSRow>\n</template>\n\n<script lang=\"ts\">\nimport { defineComponent, ref } from \"vue\";\n\nconst groupIds = [\"1\", \"2\"];\n\nexport default defineComponent({\n  name: \"GroupVariations\",\n  setup() {\n    const selected = ref(groupIds.map(() => false));\n\n    return {\n      groupIds,\n      selected\n    };\n  }\n});\n</script>\n"
         },
         "core-components-tiles-group--selection-emits-once": {
           "id": "core-components-tiles-group--selection-emits-once",

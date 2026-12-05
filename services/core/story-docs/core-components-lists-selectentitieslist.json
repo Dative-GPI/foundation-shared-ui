@@ -5,10 +5,37 @@
       "name": "FSSelectEntitiesList",
       "path": "./src/stories/core/lists/SelectEntitiesList.stories.ts",
       "stories": {
+        "core-components-lists-selectentitieslist--default": {
+          "id": "core-components-lists-selectentitieslist--default",
+          "name": "Default",
+          "snippet": "<script lang=\"ts\" setup>\nimport { ref } from \"vue\";\nimport FSSelectEntitiesList from '@dative-gpi/foundation-core-components/components/entities/FSSelectEntitiesList.vue';\n\nconst modelValue = ref([]);\n</script>\n\n<template>\n  <FSSelectEntitiesList v-model=\"modelValue\" />\n</template>",
+          "template": [
+            "<script lang=\"ts\" setup>\nimport { ref } from \"vue\";\nimport FSSelectEntitiesList from '@dative-gpi/foundation-core-components/components/entities/FSSelectEntitiesList.vue';\n\nconst modelValue = ref(",
+            {
+              "kind": "value",
+              "in": "script",
+              "arg": "modelValue",
+              "text": "[]"
+            },
+            ");\n</script>\n\n<template>\n  <FSSelectEntitiesList v-model=\"modelValue\"",
+            {
+              "kind": "props",
+              "except": [
+                "modelValue"
+              ],
+              "separator": " ",
+              "spread": true,
+              "text": "",
+              "space": " "
+            },
+            " />\n</template>"
+          ],
+          "warning": "Incomplete snippet: `entityType: EntityType.Device` could not be resolved statically."
+        },
         "core-components-lists-selectentitieslist--device-organisations": {
           "id": "core-components-lists-selectentitieslist--device-organisations",
           "name": "Device Organisations",
-          "warning": "No static snippet: the story template could not be resolved statically."
+          "snippet": "<template>\n  <FSSelectEntitiesList\n    v-model=\"modelValue\"\n    :entityType=\"EntityType.Device\"\n    :showRemove=\"true\"\n  >\n    <template\n      #base-list-toolbar\n    >\n      <FSButton\n        :label=\"$tr('ui.examples.unassigned', 'Unassigned')\"\n      />\n    </template>\n  </FSSelectEntitiesList>\n</template>\n\n<script lang=\"ts\">\nimport { defineComponent, ref } from \"vue\";\n\nimport { EntityType } from \"@dative-gpi/foundation-shared-domain/enums\";\n\nexport default defineComponent({\n  name: \"SelectEntitiesListDeviceOrganisations\",\n  setup() {\n    const modelValue = ref<string[]>([\"1\"]);\n\n    return {\n      EntityType,\n      modelValue\n    };\n  }\n});\n</script>\n"
         },
         "core-components-lists-selectentitieslist--groups": {
           "id": "core-components-lists-selectentitieslist--groups",
@@ -28,60 +55,12 @@
         "core-components-lists-selectentitieslist--dialog": {
           "id": "core-components-lists-selectentitieslist--dialog",
           "name": "Dialog",
-          "snippet": "<script lang=\"ts\" setup>\nimport { ref } from \"vue\";\nimport FSButton from '@dative-gpi/foundation-shared-components/components/FSButton.vue';\nimport FSDialogSelectEntities from '@dative-gpi/foundation-core-components/components/entities/FSDialogSelectEntities.vue';\n\nconst selecteds = [];\n\nconst dialogOpen = ref(false);\n</script>\n\n<template>\n  <FSButton\n    label=\"Open Dialog\"\n    @click=\"dialogOpen = true\"\n  />\n  <FSDialogSelectEntities\n    v-model=\"dialogOpen\"\n    :selecteds=\"selecteds\"\n  >\n    <template #base-list-toolbar>\n      <FSButton label=\"Non affecté\" />\n    </template>\n  </FSDialogSelectEntities>\n</template>",
-          "template": [
-            "<script lang=\"ts\" setup>\nimport { ref } from \"vue\";\nimport FSButton from '@dative-gpi/foundation-shared-components/components/FSButton.vue';\nimport FSDialogSelectEntities from '@dative-gpi/foundation-core-components/components/entities/FSDialogSelectEntities.vue';\n\nconst selecteds = ",
-            {
-              "kind": "value",
-              "in": "script",
-              "arg": "selecteds",
-              "text": "[]"
-            },
-            ";\n\nconst dialogOpen = ref(false);\n</script>\n\n<template>\n  <FSButton\n    label=\"Open Dialog\"\n    @click=\"dialogOpen = true\"\n  />\n  <FSDialogSelectEntities\n    v-model=\"dialogOpen\"\n    :selecteds=\"selecteds\"",
-            {
-              "kind": "props",
-              "except": [
-                "modelValue",
-                "model-value",
-                "selecteds"
-              ],
-              "separator": " ",
-              "spread": true,
-              "text": "",
-              "space": " "
-            },
-            "\n  >\n    <template #base-list-toolbar>\n      <FSButton label=\"Non affecté\" />\n    </template>\n  </FSDialogSelectEntities>\n</template>"
-          ],
-          "warning": "Incomplete snippet: `entityType: EntityType.Group` could not be resolved statically."
+          "snippet": "<template>\n  <FSCol>\n    <FSRow\n      align=\"center-left\"\n    >\n      <FSButton\n        :label=\"$tr('ui.examples.open-dialog', 'Open dialog')\"\n        @click=\"dialog = true\"\n      />\n      <FSText>\n        {{ $tr(\"ui.examples.selected-count\", \"{0} selected\", selecteds.length) }}\n      </FSText>\n    </FSRow>\n    <FSDialogSelectEntities\n      :entityType=\"EntityType.Group\"\n      v-model:selecteds=\"selecteds\"\n      v-model=\"dialog\"\n    >\n      <template\n        #base-list-toolbar\n      >\n        <FSButton\n          :label=\"$tr('ui.examples.unassigned', 'Unassigned')\"\n        />\n      </template>\n    </FSDialogSelectEntities>\n  </FSCol>\n</template>\n\n<script lang=\"ts\">\nimport { defineComponent, ref } from \"vue\";\n\nimport { EntityType } from \"@dative-gpi/foundation-shared-domain/enums\";\n\nexport default defineComponent({\n  name: \"SelectEntitiesListDialog\",\n  setup() {\n    const dialog = ref(false);\n    const selecteds = ref<string[]>([]);\n\n    return {\n      dialog,\n      EntityType,\n      selecteds\n    };\n  }\n});\n</script>\n"
         },
         "core-components-lists-selectentitieslist--dialog-dashboards": {
           "id": "core-components-lists-selectentitieslist--dialog-dashboards",
           "name": "Dialog Dashboards",
-          "snippet": "<script lang=\"ts\" setup>\nimport { ref } from \"vue\";\nimport FSButton from '@dative-gpi/foundation-shared-components/components/FSButton.vue';\nimport FSDialogSelectEntities from '@dative-gpi/foundation-core-components/components/entities/FSDialogSelectEntities.vue';\n\nconst selecteds = [];\n\nconst dialogOpen = ref(false);\n</script>\n\n<template>\n  <FSButton\n    label=\"Open Dialog\"\n    @click=\"dialogOpen = true\"\n  />\n  <FSDialogSelectEntities\n    v-model=\"dialogOpen\"\n    :selecteds=\"selecteds\"\n  />\n</template>",
-          "template": [
-            "<script lang=\"ts\" setup>\nimport { ref } from \"vue\";\nimport FSButton from '@dative-gpi/foundation-shared-components/components/FSButton.vue';\nimport FSDialogSelectEntities from '@dative-gpi/foundation-core-components/components/entities/FSDialogSelectEntities.vue';\n\nconst selecteds = ",
-            {
-              "kind": "value",
-              "in": "script",
-              "arg": "selecteds",
-              "text": "[]"
-            },
-            ";\n\nconst dialogOpen = ref(false);\n</script>\n\n<template>\n  <FSButton\n    label=\"Open Dialog\"\n    @click=\"dialogOpen = true\"\n  />\n  <FSDialogSelectEntities\n    v-model=\"dialogOpen\"\n    :selecteds=\"selecteds\"",
-            {
-              "kind": "props",
-              "except": [
-                "modelValue",
-                "model-value",
-                "selecteds"
-              ],
-              "separator": " ",
-              "spread": true,
-              "text": "",
-              "space": " "
-            },
-            "\n  />\n</template>"
-          ],
-          "warning": "Incomplete snippet: `entityType: EntityType.Dashboard` could not be resolved statically."
+          "snippet": "<template>\n  <FSCol>\n    <FSRow\n      align=\"center-left\"\n    >\n      <FSButton\n        :label=\"$tr('ui.examples.open-dialog', 'Open dialog')\"\n        @click=\"dialog = true\"\n      />\n      <FSText>\n        {{ $tr(\"ui.examples.selected-count\", \"{0} selected\", selecteds.length) }}\n      </FSText>\n    </FSRow>\n    <FSDialogSelectEntities\n      :entityType=\"EntityType.Dashboard\"\n      v-model:selecteds=\"selecteds\"\n      v-model=\"dialog\"\n    />\n  </FSCol>\n</template>\n\n<script lang=\"ts\">\nimport { defineComponent, ref } from \"vue\";\n\nimport { EntityType } from \"@dative-gpi/foundation-shared-domain/enums\";\n\nexport default defineComponent({\n  name: \"SelectEntitiesListDialogDashboards\",\n  setup() {\n    const dialog = ref(false);\n    const selecteds = ref<string[]>([]);\n\n    return {\n      dialog,\n      EntityType,\n      selecteds\n    };\n  }\n});\n</script>\n"
         },
         "core-components-lists-selectentitieslist--groupings": {
           "id": "core-components-lists-selectentitieslist--groupings",
@@ -96,7 +75,7 @@
         "core-components-lists-selectentitieslist--dialog-subgroupings": {
           "id": "core-components-lists-selectentitieslist--dialog-subgroupings",
           "name": "Dialog Subgroupings",
-          "warning": "No static snippet: the story template could not be resolved statically."
+          "snippet": "<template>\n  <FSCol>\n    <FSRow\n      align=\"center-left\"\n    >\n      <FSButton\n        :label=\"$tr('ui.examples.open-dialog', 'Open dialog')\"\n        @click=\"dialog = true\"\n      />\n      <FSText>\n        {{ $tr(\"ui.examples.selected-count\", \"{0} selected\", selecteds.length) }}\n      </FSText>\n    </FSRow>\n    <FSDialogSelectEntities\n      :entityType=\"EntityType.Subgrouping\"\n      v-model:selecteds=\"selecteds\"\n      v-model=\"dialog\"\n    />\n  </FSCol>\n</template>\n\n<script lang=\"ts\">\nimport { defineComponent, ref } from \"vue\";\n\nimport { EntityType } from \"@dative-gpi/foundation-shared-domain/enums\";\n\nexport default defineComponent({\n  name: \"SelectEntitiesListDialogSubgroupings\",\n  setup() {\n    const dialog = ref(false);\n    const selecteds = ref<string[]>([]);\n\n    return {\n      dialog,\n      EntityType,\n      selecteds\n    };\n  }\n});\n</script>\n"
         }
       }
     }

@@ -5,10 +5,35 @@
       "name": "FSFolderTile",
       "path": "./src/stories/core/tiles/Folder.stories.ts",
       "stories": {
+        "core-components-tiles-folder--default": {
+          "id": "core-components-tiles-folder--default",
+          "name": "Default",
+          "snippet": "<script lang=\"ts\" setup>\nimport FSFolderTile from '@dative-gpi/foundation-core-components/components/tiles/FSFolderTile.vue';\n</script>\n\n<template>\n  <FSFolderTile folderId=\"1\" />\n</template>",
+          "template": [
+            "<script lang=\"ts\" setup>\nimport FSFolderTile from '@dative-gpi/foundation-core-components/components/tiles/FSFolderTile.vue';\n</script>\n\n<template>\n  <FSFolderTile",
+            {
+              "kind": "attr",
+              "arg": "folderId",
+              "text": " folderId=\"1\"",
+              "space": " "
+            },
+            {
+              "kind": "props",
+              "except": [
+                "folderId"
+              ],
+              "separator": " ",
+              "spread": true,
+              "text": "",
+              "space": " "
+            },
+            " />\n</template>"
+          ]
+        },
         "core-components-tiles-folder--variations": {
           "id": "core-components-tiles-folder--variations",
           "name": "Variations",
-          "warning": "No static snippet: the `render` function could not be resolved statically."
+          "snippet": "<template>\n  <FSRow\n    gap=\"10px\"\n  >\n    <FSFolderTile\n      v-for=\"(folderId, index) in folderIds\"\n      :key=\"folderId\"\n      :folderId=\"folderId\"\n      v-model=\"selected[index]\"\n    />\n  </FSRow>\n</template>\n\n<script lang=\"ts\">\nimport { defineComponent, ref } from \"vue\";\n\nconst folderIds = [\"1\", \"2\", \"3\", \"6\", \"7\"];\n\nexport default defineComponent({\n  name: \"FolderVariations\",\n  setup() {\n    const selected = ref(folderIds.map(() => false));\n\n    return {\n      folderIds,\n      selected\n    };\n  }\n});\n</script>\n"
         },
         "core-components-tiles-folder--selection-emits-once": {
           "id": "core-components-tiles-folder--selection-emits-once",
