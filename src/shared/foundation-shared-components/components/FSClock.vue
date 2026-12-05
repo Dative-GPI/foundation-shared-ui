@@ -12,7 +12,7 @@
         :style="style"
         :disabled="props.disabled"
         :readonly="props.readonly"
-        :modelValue="actualHours.toString().padStart(2, '0')"
+        :modelValue="hours.toString().padStart(2, '0')"
         @update:modelValue="onChangeHours"
       />
       :
@@ -24,7 +24,7 @@
         :style="style"
         :disabled="props.disabled"
         :readonly="props.readonly"
-        :modelValue="actualMinutes.toString().padStart(2, '0')"
+        :modelValue="minutes.toString().padStart(2, '0')"
         @update:modelValue="onChangeMinutes"
       />
     </FSRow>
@@ -39,7 +39,8 @@
         :step="1"
         :max="23"
         :min="0"
-        v-model="actualHours"
+        :modelValue="hours"
+        @update:modelValue="onUpdateHours"
       />
       <FSSlider
         :label="$tr('ui.common.minutes', 'Minutes')"
@@ -49,14 +50,15 @@
         :step="1"
         :max="59"
         :min="0"
-        v-model="actualMinutes"
+        :modelValue="minutes"
+        @update:modelValue="onUpdateMinutes"
       />
     </FSCol>
   </FSCol>
 </template>
 
 <script lang="ts">
-import { computed, defineComponent, type PropType, ref, type StyleValue, watch } from "vue";
+import { computed, defineComponent, type PropType, type StyleValue } from "vue";
 
 import { useBreakpoints, useColors } from "@dative-gpi/foundation-shared-components/composables";
 import { type ColorBase, ColorEnum } from "@dative-gpi/foundation-shared-components/models";
@@ -65,6 +67,9 @@ import { useDateFormat } from "@dative-gpi/foundation-shared-services/composable
 import FSSlider from "./FSSlider.vue";
 import FSCol from "./FSCol.vue";
 import FSRow from "./FSRow.vue";
+
+const MS_PER_MINUTE = 60 * 1000;
+const MS_PER_HOUR = 60 * MS_PER_MINUTE;
 
 export default defineComponent({
   name: "FSClock",
@@ -116,8 +121,10 @@ export default defineComponent({
     const lights = getColors(ColorEnum.Light);
     const darks = getColors(ColorEnum.Dark);
 
-    const actualHours = ref(0);
-    const actualMinutes = ref(0);
+    // Heures et minutes ont toujours une valeur : rien à garder localement, elles se lisent dans la valeur et chaque
+    // changement émet la nouvelle valeur.
+    const hours = computed((): number => props.modelValue ? Math.floor(props.modelValue / MS_PER_HOUR) : 0);
+    const minutes = computed((): number => props.modelValue ? Math.floor((props.modelValue % MS_PER_HOUR) / MS_PER_MINUTE) : 0);
 
     const style = computed((): StyleValue => {
       if (props.disabled) {
@@ -146,49 +153,38 @@ export default defineComponent({
       };
     });
 
+    const onUpdateHours = (value: number): void => {
+      emit("update:modelValue", value * MS_PER_HOUR + minutes.value * MS_PER_MINUTE);
+    };
+
+    const onUpdateMinutes = (value: number): void => {
+      emit("update:modelValue", hours.value * MS_PER_HOUR + value * MS_PER_MINUTE);
+    };
+
+    // Texte saisi : ignoré s'il n'est pas un nombre, borné sinon.
     const onChangeHours = (value: string): void => {
-      let number = parseInt(value);
-      if (isNaN(number) || !isFinite(number)) {
-        return;
+      const number = parseInt(value);
+      if (!isNaN(number)) {
+        onUpdateHours(Math.min(23, Math.max(0, number)));
       }
-      number = Math.min(23, Math.max(0, number));
-      actualHours.value = number;
     };
 
     const onChangeMinutes = (value: string): void => {
-      let number = parseInt(value);
-      if (isNaN(number) || !isFinite(number)) {
-        return;
+      const number = parseInt(value);
+      if (!isNaN(number)) {
+        onUpdateMinutes(Math.min(59, Math.max(0, number)));
       }
-      number = Math.min(59, Math.max(0, number));
-      actualMinutes.value = number;
     };
-
-    const reset = (): void => {
-      actualHours.value = props.modelValue ? Math.floor(props.modelValue / (60 * 60 * 1000)) : 0;
-      actualMinutes.value = props.modelValue ? Math.floor((props.modelValue % (60 * 60 * 1000)) / (60 * 1000)) : 0;
-    };
-
-    watch(() => props.modelValue, () => {
-      if (
-        actualHours.value !== (props.modelValue ? Math.floor(props.modelValue / (60 * 60 * 1000)) : 0) ||
-        actualMinutes.value !== (props.modelValue ? Math.floor((props.modelValue % (60 * 60 * 1000)) / (60 * 1000)) : 0)
-      ) {
-        reset();
-      }
-    }, { immediate: true });
-
-    watch([actualHours, actualMinutes], () => {
-      emit("update:modelValue", (actualHours.value * 60 * 60 * 1000) + (actualMinutes.value * 60 * 1000));
-    });
 
     return {
       props,
       style,
-      actualHours,
-      actualMinutes,
+      hours,
+      minutes,
       onChangeHours,
       onChangeMinutes,
+      onUpdateHours,
+      onUpdateMinutes,
       epochToLongDateFormat
     };
   }
