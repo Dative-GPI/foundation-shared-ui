@@ -97,16 +97,21 @@
             "description": "",
             "tags": [],
             "required": false,
-            "type": "RouteLocation | null | undefined",
+            "type": "RouteLocationRaw | null | undefined",
             "schema": {
               "kind": "enum",
-              "type": "RouteLocation | null | undefined",
+              "type": "RouteLocationRaw | null | undefined",
               "schema": [
                 "undefined",
                 "null",
+                "string",
                 {
                   "kind": "object",
-                  "type": "RouteLocation"
+                  "type": "RouteLocationPathRaw"
+                },
+                {
+                  "kind": "object",
+                  "type": "RouteLocationNamedRaw"
                 }
               ]
             },
@@ -423,10 +428,10 @@
         "exposed": [
           {
             "name": "props",
-            "type": "LooseRequired<Readonly<ExtractPropTypes<{ label: { type: PropType<string | null>; required: false; default: null; }; to: { type: PropType<RouteLocation | null>; required: false; default: null; }; href: { type: PropType<string | null>; required: false; default: null; }; font: { type: PropType<\"text-h1\" | \"text-h2\" | \"text-h3\" | \"text-body\" | \"text-button\" | \"text-overline\">; required: false; default: string; }; lineClamp: { type: NumberConstructor; required: false; default: number; }; ellipsis: { type: BooleanConstructor; required: false; default: boolean; }; color: { type: PropType<string>; required: false; default: ColorEnum; }; variant: { type: PropType<\"base\" | \"light\" | \"dark\">; required: false; default: string; }; }>> & Readonly<{}> & {}>",
+            "type": "LooseRequired<Readonly<ExtractPropTypes<{ label: { type: PropType<string | null>; required: false; default: null; }; to: { type: PropType<RouteLocationRaw | null>; required: false; default: null; }; href: { type: PropType<string | null>; required: false; default: null; }; font: { type: PropType<\"text-h1\" | \"text-h2\" | \"text-h3\" | \"text-body\" | \"text-button\" | \"text-overline\">; required: false; default: string; }; lineClamp: { type: NumberConstructor; required: false; default: number; }; ellipsis: { type: BooleanConstructor; required: false; default: boolean; }; color: { type: PropType<string>; required: false; default: ColorEnum; }; variant: { type: PropType<\"base\" | \"light\" | \"dark\">; required: false; default: string; }; }>> & Readonly<{}> & {}>",
             "description": "",
             "tags": [],
-            "schema": "LooseRequired<Readonly<ExtractPropTypes<{ label: { type: PropType<string | null>; required: false; default: null; }; to: { type: PropType<RouteLocation | null>; required: false; default: null; }; href: { type: PropType<string | null>; required: false; default: null; }; font: { type: PropType<\"text-h1\" | \"text-h2\" | \"text-h3\" | \"text-body\" | \"text-button\" | \"text-overline\">; required: false; default: string; }; lineClamp: { type: NumberConstructor; required: false; default: number; }; ellipsis: { type: BooleanConstructor; required: false; default: boolean; }; color: { type: PropType<string>; required: false; default: ColorEnum; }; variant: { type: PropType<\"base\" | \"light\" | \"dark\">; required: false; default: string; }; }>> & Readonly<{}> & {}>",
+            "schema": "LooseRequired<Readonly<ExtractPropTypes<{ label: { type: PropType<string | null>; required: false; default: null; }; to: { type: PropType<RouteLocationRaw | null>; required: false; default: null; }; href: { type: PropType<string | null>; required: false; default: null; }; font: { type: PropType<\"text-h1\" | \"text-h2\" | \"text-h3\" | \"text-body\" | \"text-button\" | \"text-overline\">; required: false; default: string; }; lineClamp: { type: NumberConstructor; required: false; default: number; }; ellipsis: { type: BooleanConstructor; required: false; default: boolean; }; color: { type: PropType<string>; required: false; default: ColorEnum; }; variant: { type: PropType<\"base\" | \"light\" | \"dark\">; required: false; default: string; }; }>> & Readonly<{}> & {}>",
             "declarations": []
           },
           {
@@ -543,6 +548,15 @@
                 "required": false
               },
               {
+                "name": "string",
+                "required": false
+              },
+              {
+                "name": "object",
+                "value": {},
+                "required": false
+              },
+              {
                 "name": "object",
                 "value": {},
                 "required": false
@@ -552,7 +566,7 @@
           },
           "table": {
             "type": {
-              "summary": "RouteLocation | null"
+              "summary": "RouteLocationRaw | null"
             },
             "defaultValue": {
               "summary": "null"
@@ -646,11 +660,11 @@
           "description": "",
           "type": {
             "name": "other",
-            "value": "LooseRequired<Readonly<ExtractPropTypes<{ label: { type: PropType<string | null>; required: false; default: null; }; to: { type: PropType<RouteLocation | null>; required: false; default: null; }; href: { type: PropType<string | null>; required: false; default: null; }; font: { type: PropType<\"text-h1\" | \"text-h2\" | \"text-h3\" | \"text-body\" | \"text-button\" | \"text-overline\">; required: false; default: string; }; lineClamp: { type: NumberConstructor; required: false; default: number; }; ellipsis: { type: BooleanConstructor; required: false; default: boolean; }; color: { type: PropType<string>; required: false; default: ColorEnum; }; variant: { type: PropType<\"base\" | \"light\" | \"dark\">; required: false; default: string; }; }>> & Readonly<{}> & {}>"
+            "value": "LooseRequired<Readonly<ExtractPropTypes<{ label: { type: PropType<string | null>; required: false; default: null; }; to: { type: PropType<RouteLocationRaw | null>; required: false; default: null; }; href: { type: PropType<string | null>; required: false; default: null; }; font: { type: PropType<\"text-h1\" | \"text-h2\" | \"text-h3\" | \"text-body\" | \"text-button\" | \"text-overline\">; required: false; default: string; }; lineClamp: { type: NumberConstructor; required: false; default: number; }; ellipsis: { type: BooleanConstructor; required: false; default: boolean; }; color: { type: PropType<string>; required: false; default: ColorEnum; }; variant: { type: PropType<\"base\" | \"light\" | \"dark\">; required: false; default: string; }; }>> & Readonly<{}> & {}>"
           },
           "table": {
             "type": {
-              "summary": "LooseRequired<Readonly<ExtractPropTypes<{ label: { type: PropType<string | null>; required: false; default: null; }; to: { type: PropType<RouteLocation | null>; required: false; default: null; }; href: { type: PropType<string | null>; required: false; default: null; }; font: { type: PropType<\"text-h1\" | \"text-h2\" | \"text-h3\" | \"text-body\" | \"text-button\" | \"text-overline\">; required: false; default: string; }; lineClamp: { type: NumberConstructor; required: false; default: number; }; ellipsis: { type: BooleanConstructor; required: false; default: boolean; }; color: { type: PropType<string>; required: false; default: ColorEnum; }; variant: { type: PropType<\"base\" | \"light\" | \"dark\">; required: false; default: string; }; }>> & Readonly<{}> & {}>"
+              "summary": "LooseRequired<Readonly<ExtractPropTypes<{ label: { type: PropType<string | null>; required: false; default: null; }; to: { type: PropType<RouteLocationRaw | null>; required: false; default: null; }; href: { type: PropType<string | null>; required: false; default: null; }; font: { type: PropType<\"text-h1\" | \"text-h2\" | \"text-h3\" | \"text-body\" | \"text-button\" | \"text-overline\">; required: false; default: string; }; lineClamp: { type: NumberConstructor; required: false; default: number; }; ellipsis: { type: BooleanConstructor; required: false; default: boolean; }; color: { type: PropType<string>; required: false; default: ColorEnum; }; variant: { type: PropType<\"base\" | \"light\" | \"dark\">; required: false; default: string; }; }>> & Readonly<{}> & {}>"
             },
             "category": "exposed"
           },
@@ -676,7 +690,7 @@
           }
         }
       },
-      "apiDescription": "## Props\n\n```\nexport type FSLinkProps = {\n  /** @default null */\n  label?: string | null;\n  /** @default \"text-body\" */\n  font?: \"text-h1\" | \"text-h2\" | \"text-h3\" | \"text-body\" | \"text-button\" | \"text-overline\";\n  /** @default 1 */\n  lineClamp?: number;\n  /** @default true */\n  ellipsis?: boolean;\n  /** @default null */\n  to?: RouteLocation | null;\n  /** @default null */\n  href?: string | null;\n  /** @default \"dark\" */\n  variant?: \"base\" | \"light\" | \"dark\";\n  /** @default ColorEnum.Primary */\n  color?: string;\n}\n```\n\n## Slots\n\nEach slot is typed with the props it passes to its content.\n\n```\nexport type FSLinkSlots = {\n  default: {};\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSLinkExposed = {\n  props: LooseRequired<Readonly<ExtractPropTypes<{ label: { type: PropType<string | null>; required: false; default: null; }; to: { type: PropType<RouteLocation | null>; required: false; default: null; }; href: { type: PropType<string | null>; required: false; default: null; }; font: { type: PropType<\"text-h1\" | \"text-h2\" | \"text-h3\" | \"text-body\" | \"text-button\" | \"text-overline\">; required: false; default: string; }; lineClamp: { type: NumberConstructor; required: false; default: number; }; ellipsis: { type: BooleanConstructor; required: false; default: boolean; }; color: { type: PropType<string>; required: false; default: ColorEnum; }; variant: { type: PropType<\"base\" | \"light\" | \"dark\">; required: false; default: string; }; }>> & Readonly<{}> & {}>;\n  classes: string[];\n}\n```",
+      "apiDescription": "## Props\n\n```\nexport type FSLinkProps = {\n  /** @default null */\n  label?: string | null;\n  /** @default \"text-body\" */\n  font?: \"text-h1\" | \"text-h2\" | \"text-h3\" | \"text-body\" | \"text-button\" | \"text-overline\";\n  /** @default 1 */\n  lineClamp?: number;\n  /** @default true */\n  ellipsis?: boolean;\n  /** @default null */\n  to?: RouteLocationRaw | null;\n  /** @default null */\n  href?: string | null;\n  /** @default \"dark\" */\n  variant?: \"base\" | \"light\" | \"dark\";\n  /** @default ColorEnum.Primary */\n  color?: string;\n}\n```\n\n## Slots\n\nEach slot is typed with the props it passes to its content.\n\n```\nexport type FSLinkSlots = {\n  default: {};\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSLinkExposed = {\n  props: LooseRequired<Readonly<ExtractPropTypes<{ label: { type: PropType<string | null>; required: false; default: null; }; to: { type: PropType<RouteLocationRaw | null>; required: false; default: null; }; href: { type: PropType<string | null>; required: false; default: null; }; font: { type: PropType<\"text-h1\" | \"text-h2\" | \"text-h3\" | \"text-body\" | \"text-button\" | \"text-overline\">; required: false; default: string; }; lineClamp: { type: NumberConstructor; required: false; default: number; }; ellipsis: { type: BooleanConstructor; required: false; default: boolean; }; color: { type: PropType<string>; required: false; default: ColorEnum; }; variant: { type: PropType<\"base\" | \"light\" | \"dark\">; required: false; default: string; }; }>> & Readonly<{}> & {}>;\n  classes: string[];\n}\n```",
       "renderer": "vue3"
     }
   }

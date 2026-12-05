@@ -74,24 +74,6 @@
             "declarations": []
           },
           {
-            "name": "meta",
-            "global": false,
-            "default": "{}",
-            "description": "",
-            "tags": [],
-            "required": false,
-            "type": "Record<string, any> | undefined",
-            "schema": {
-              "kind": "enum",
-              "type": "Record<string, any> | undefined",
-              "schema": [
-                "undefined",
-                "Record<string, any>"
-              ]
-            },
-            "declarations": []
-          },
-          {
             "name": "modelValue",
             "global": false,
             "default": "null",
@@ -106,6 +88,24 @@
                 "undefined",
                 "null",
                 "string"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "meta",
+            "global": false,
+            "default": "{}",
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "Record<string, any> | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "Record<string, any> | undefined",
+              "schema": [
+                "undefined",
+                "Record<string, any>"
               ]
             },
             "declarations": []
@@ -544,24 +544,6 @@
             "category": "props"
           }
         },
-        "meta": {
-          "name": "meta",
-          "description": "",
-          "type": {
-            "name": "other",
-            "value": "Record<string, any> | undefined",
-            "required": false
-          },
-          "table": {
-            "type": {
-              "summary": "Record<string, any>"
-            },
-            "defaultValue": {
-              "summary": "{}"
-            },
-            "category": "props"
-          }
-        },
         "modelValue": {
           "name": "modelValue",
           "description": "",
@@ -586,6 +568,24 @@
             },
             "defaultValue": {
               "summary": "null"
+            },
+            "category": "props"
+          }
+        },
+        "meta": {
+          "name": "meta",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "Record<string, any> | undefined",
+            "required": false
+          },
+          "table": {
+            "type": {
+              "summary": "Record<string, any>"
+            },
+            "defaultValue": {
+              "summary": "{}"
             },
             "category": "props"
           }

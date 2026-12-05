@@ -41,19 +41,6 @@
             "declarations": []
           },
           {
-            "name": "meta",
-            "global": false,
-            "description": "",
-            "tags": [],
-            "required": true,
-            "type": "{ [key: string]: string; }",
-            "schema": {
-              "kind": "object",
-              "type": "{ [key: string]: string; }"
-            },
-            "declarations": []
-          },
-          {
             "name": "class",
             "global": true,
             "description": "",
@@ -73,6 +60,19 @@
             "schema": {
               "kind": "object",
               "type": "CustomPropertyInfos"
+            },
+            "declarations": []
+          },
+          {
+            "name": "meta",
+            "global": false,
+            "description": "",
+            "tags": [],
+            "required": true,
+            "type": "{ [key: string]: string; }",
+            "schema": {
+              "kind": "object",
+              "type": "{ [key: string]: string; }"
             },
             "declarations": []
           },
@@ -363,21 +363,6 @@
             "category": "props"
           }
         },
-        "meta": {
-          "name": "meta",
-          "description": "",
-          "type": {
-            "name": "object",
-            "value": {},
-            "required": true
-          },
-          "table": {
-            "type": {
-              "summary": "{ [key: string]: string; }"
-            },
-            "category": "props"
-          }
-        },
         "customProperty": {
           "name": "customProperty",
           "description": "",
@@ -389,6 +374,21 @@
           "table": {
             "type": {
               "summary": "CustomPropertyInfos"
+            },
+            "category": "props"
+          }
+        },
+        "meta": {
+          "name": "meta",
+          "description": "",
+          "type": {
+            "name": "object",
+            "value": {},
+            "required": true
+          },
+          "table": {
+            "type": {
+              "summary": "{ [key: string]: string; }"
             },
             "category": "props"
           }
@@ -462,7 +462,7 @@
           }
         }
       },
-      "apiDescription": "## Props\n\n```\nexport type FSMetaValueProps = {\n  /** @default \"standard\" */\n  variant?: \"standard\" | \"colorless\";\n  meta: { [key: string]: string; };\n  customProperty: CustomPropertyInfos;\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSMetaValueExposed = {\n  props: LooseRequired<Readonly<ExtractPropTypes<{ variant: { type: PropType<\"standard\" | \"colorless\">; required: false; default: string; }; customProperty: { type: PropType<CustomPropertyInfos>; required: true; }; meta: { type: PropType<{ [key: string]: string; }>; required: true; }; }>> & Readonly<{}> & {}>;\n  PropertyDataType: typeof PropertyDataType;\n  value: string;\n  getColor: (property: CustomPropertyInfos, value: string) => string | undefined;\n}\n```",
+      "apiDescription": "## Props\n\n```\nexport type FSMetaValueProps = {\n  /** @default \"standard\" */\n  variant?: \"standard\" | \"colorless\";\n  customProperty: CustomPropertyInfos;\n  meta: { [key: string]: string; };\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSMetaValueExposed = {\n  props: LooseRequired<Readonly<ExtractPropTypes<{ variant: { type: PropType<\"standard\" | \"colorless\">; required: false; default: string; }; customProperty: { type: PropType<CustomPropertyInfos>; required: true; }; meta: { type: PropType<{ [key: string]: string; }>; required: true; }; }>> & Readonly<{}> & {}>;\n  PropertyDataType: typeof PropertyDataType;\n  value: string;\n  getColor: (property: CustomPropertyInfos, value: string) => string | undefined;\n}\n```",
       "renderer": "vue3"
     }
   }

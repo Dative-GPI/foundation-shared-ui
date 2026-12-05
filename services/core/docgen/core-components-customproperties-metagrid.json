@@ -64,6 +64,16 @@
             "declarations": []
           },
           {
+            "name": "class",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "unknown",
+            "schema": "unknown",
+            "declarations": []
+          },
+          {
             "name": "meta",
             "global": false,
             "description": "",
@@ -74,16 +84,6 @@
               "kind": "object",
               "type": "{ [key: string]: string; }"
             },
-            "declarations": []
-          },
-          {
-            "name": "class",
-            "global": true,
-            "description": "",
-            "tags": [],
-            "required": false,
-            "type": "unknown",
-            "schema": "unknown",
             "declarations": []
           },
           {

@@ -309,15 +309,15 @@
             "description": "",
             "tags": [],
             "required": false,
-            "type": "((item: SubgroupingInfos) => Partial<RouteLocation>) | undefined",
+            "type": "((item: SubgroupingInfos) => RouteLocationRaw) | undefined",
             "schema": {
               "kind": "enum",
-              "type": "((item: SubgroupingInfos) => Partial<RouteLocation>) | undefined",
+              "type": "((item: SubgroupingInfos) => RouteLocationRaw) | undefined",
               "schema": [
                 "undefined",
                 {
                   "kind": "event",
-                  "type": "(item: SubgroupingInfos): Partial<RouteLocation>"
+                  "type": "(item: SubgroupingInfos): RouteLocationRaw"
                 }
               ]
             },
@@ -329,10 +329,10 @@
         "exposed": [
           {
             "name": "props",
-            "type": "LooseRequired<Readonly<ExtractPropTypes<{ subgroupings: { type: PropType<SubgroupingInfos[]>; required: true; }; itemTo: { type: PropType<(item: SubgroupingInfos) => Partial<RouteLocation>>; required: false; }; maxItems: { type: PropType<number | null>; required: false; default: number; }; variant: { type: PropType<ChipGroupVariant>; required: false; default: ChipGroupVariants; }; }>> & Readonly<{}> & {}>",
+            "type": "LooseRequired<Readonly<ExtractPropTypes<{ subgroupings: { type: PropType<SubgroupingInfos[]>; required: true; }; itemTo: { type: PropType<(item: SubgroupingInfos) => RouteLocationRaw>; required: false; }; maxItems: { type: PropType<number | null>; required: false; default: number; }; variant: { type: PropType<ChipGroupVariant>; required: false; default: ChipGroupVariants; }; }>> & Readonly<{}> & {}>",
             "description": "",
             "tags": [],
-            "schema": "LooseRequired<Readonly<ExtractPropTypes<{ subgroupings: { type: PropType<SubgroupingInfos[]>; required: true; }; itemTo: { type: PropType<(item: SubgroupingInfos) => Partial<RouteLocation>>; required: false; }; maxItems: { type: PropType<number | null>; required: false; default: number; }; variant: { type: PropType<ChipGroupVariant>; required: false; default: ChipGroupVariants; }; }>> & Readonly<{}> & {}>",
+            "schema": "LooseRequired<Readonly<ExtractPropTypes<{ subgroupings: { type: PropType<SubgroupingInfos[]>; required: true; }; itemTo: { type: PropType<(item: SubgroupingInfos) => RouteLocationRaw>; required: false; }; maxItems: { type: PropType<number | null>; required: false; default: number; }; variant: { type: PropType<ChipGroupVariant>; required: false; default: ChipGroupVariants; }; }>> & Readonly<{}> & {}>",
             "declarations": []
           }
         ],
@@ -409,12 +409,12 @@
           "description": "",
           "type": {
             "name": "other",
-            "value": "((item: SubgroupingInfos) => Partial<RouteLocation>) | undefined",
+            "value": "((item: SubgroupingInfos) => RouteLocationRaw) | undefined",
             "required": false
           },
           "table": {
             "type": {
-              "summary": "((item: SubgroupingInfos) => Partial<RouteLocation>)"
+              "summary": "((item: SubgroupingInfos) => RouteLocationRaw)"
             },
             "category": "props"
           }
@@ -424,11 +424,11 @@
           "description": "",
           "type": {
             "name": "other",
-            "value": "LooseRequired<Readonly<ExtractPropTypes<{ subgroupings: { type: PropType<SubgroupingInfos[]>; required: true; }; itemTo: { type: PropType<(item: SubgroupingInfos) => Partial<RouteLocation>>; required: false; }; maxItems: { type: PropType<number | null>; required: false; default: number; }; variant: { type: PropType<ChipGroupVariant>; required: false; default: ChipGroupVariants; }; }>> & Readonly<{}> & {}>"
+            "value": "LooseRequired<Readonly<ExtractPropTypes<{ subgroupings: { type: PropType<SubgroupingInfos[]>; required: true; }; itemTo: { type: PropType<(item: SubgroupingInfos) => RouteLocationRaw>; required: false; }; maxItems: { type: PropType<number | null>; required: false; default: number; }; variant: { type: PropType<ChipGroupVariant>; required: false; default: ChipGroupVariants; }; }>> & Readonly<{}> & {}>"
           },
           "table": {
             "type": {
-              "summary": "LooseRequired<Readonly<ExtractPropTypes<{ subgroupings: { type: PropType<SubgroupingInfos[]>; required: true; }; itemTo: { type: PropType<(item: SubgroupingInfos) => Partial<RouteLocation>>; required: false; }; maxItems: { type: PropType<number | null>; required: false; default: number; }; variant: { type: PropType<ChipGroupVariant>; required: false; default: ChipGroupVariants; }; }>> & Readonly<{}> & {}>"
+              "summary": "LooseRequired<Readonly<ExtractPropTypes<{ subgroupings: { type: PropType<SubgroupingInfos[]>; required: true; }; itemTo: { type: PropType<(item: SubgroupingInfos) => RouteLocationRaw>; required: false; }; maxItems: { type: PropType<number | null>; required: false; default: number; }; variant: { type: PropType<ChipGroupVariant>; required: false; default: ChipGroupVariants; }; }>> & Readonly<{}> & {}>"
             },
             "category": "exposed"
           },
@@ -437,7 +437,7 @@
           }
         }
       },
-      "apiDescription": "## Props\n\n```\nexport type FSSubgroupingsChipGroupProps = {\n  /** @default ChipGroupVariants.Menu */\n  variant?: ChipGroupVariant;\n  /** @default 1 */\n  maxItems?: number | null;\n  subgroupings: SubgroupingInfos[];\n  itemTo?: ((item: SubgroupingInfos) => Partial<RouteLocation>);\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSSubgroupingsChipGroupExposed = {\n  props: LooseRequired<Readonly<ExtractPropTypes<{ subgroupings: { type: PropType<SubgroupingInfos[]>; required: true; }; itemTo: { type: PropType<(item: SubgroupingInfos) => Partial<RouteLocation>>; required: false; }; maxItems: { type: PropType<number | null>; required: false; default: number; }; variant: { type: PropType<ChipGroupVariant>; required: false; default: ChipGroupVariants; }; }>> & Readonly<{}> & {}>;\n}\n```",
+      "apiDescription": "## Props\n\n```\nexport type FSSubgroupingsChipGroupProps = {\n  /** @default ChipGroupVariants.Menu */\n  variant?: ChipGroupVariant;\n  /** @default 1 */\n  maxItems?: number | null;\n  subgroupings: SubgroupingInfos[];\n  itemTo?: ((item: SubgroupingInfos) => RouteLocationRaw);\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSSubgroupingsChipGroupExposed = {\n  props: LooseRequired<Readonly<ExtractPropTypes<{ subgroupings: { type: PropType<SubgroupingInfos[]>; required: true; }; itemTo: { type: PropType<(item: SubgroupingInfos) => RouteLocationRaw>; required: false; }; maxItems: { type: PropType<number | null>; required: false; default: number; }; variant: { type: PropType<ChipGroupVariant>; required: false; default: ChipGroupVariants; }; }>> & Readonly<{}> & {}>;\n}\n```",
       "renderer": "vue3",
       "subcomponents": {
         "FSChipGroup": {

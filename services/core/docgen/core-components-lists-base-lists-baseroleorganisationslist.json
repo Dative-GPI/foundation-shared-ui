@@ -338,15 +338,15 @@
             "description": "",
             "tags": [],
             "required": false,
-            "type": "((item: RoleOrganisationInfos) => Partial<RouteLocation>) | undefined",
+            "type": "((item: RoleOrganisationInfos) => RouteLocationRaw) | undefined",
             "schema": {
               "kind": "enum",
-              "type": "((item: RoleOrganisationInfos) => Partial<RouteLocation>) | undefined",
+              "type": "((item: RoleOrganisationInfos) => RouteLocationRaw) | undefined",
               "schema": [
                 "undefined",
                 {
                   "kind": "event",
-                  "type": "(item: RoleOrganisationInfos): Partial<RouteLocation>"
+                  "type": "(item: RoleOrganisationInfos): RouteLocationRaw"
                 }
               ]
             },
@@ -370,10 +370,10 @@
         "exposed": [
           {
             "name": "props",
-            "type": "LooseRequired<Readonly<ExtractPropTypes<{ tableCode: { type: PropType<string | null>; required: false; default: null; }; roleOrganisationsFilters: { type: PropType<RoleOrganisationFilters | null>; required: false; default: null; }; itemTo: { type: PropType<(item: RoleOrganisationInfos) => Partial<RouteLocation>>; required: false; }; selectable: { type: BooleanConstructor; required: false; default: boolean; }; modelValue: { type: PropType<string[]>; required: false; default: () => never[]; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>",
+            "type": "LooseRequired<Readonly<ExtractPropTypes<{ tableCode: { type: PropType<string | null>; required: false; default: null; }; roleOrganisationsFilters: { type: PropType<RoleOrganisationFilters | null>; required: false; default: null; }; itemTo: { type: PropType<(item: RoleOrganisationInfos) => RouteLocationRaw>; required: false; }; selectable: { type: BooleanConstructor; required: false; default: boolean; }; modelValue: { type: PropType<string[]>; required: false; default: () => never[]; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>",
             "description": "",
             "tags": [],
-            "schema": "LooseRequired<Readonly<ExtractPropTypes<{ tableCode: { type: PropType<string | null>; required: false; default: null; }; roleOrganisationsFilters: { type: PropType<RoleOrganisationFilters | null>; required: false; default: null; }; itemTo: { type: PropType<(item: RoleOrganisationInfos) => Partial<RouteLocation>>; required: false; }; selectable: { type: BooleanConstructor; required: false; default: boolean; }; modelValue: { type: PropType<string[]>; required: false; default: () => never[]; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>",
+            "schema": "LooseRequired<Readonly<ExtractPropTypes<{ tableCode: { type: PropType<string | null>; required: false; default: null; }; roleOrganisationsFilters: { type: PropType<RoleOrganisationFilters | null>; required: false; default: null; }; itemTo: { type: PropType<(item: RoleOrganisationInfos) => RouteLocationRaw>; required: false; }; selectable: { type: BooleanConstructor; required: false; default: boolean; }; modelValue: { type: PropType<string[]>; required: false; default: () => never[]; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>",
             "declarations": []
           },
           {
@@ -536,12 +536,12 @@
           "description": "",
           "type": {
             "name": "other",
-            "value": "((item: RoleOrganisationInfos) => Partial<RouteLocation>) | undefined",
+            "value": "((item: RoleOrganisationInfos) => RouteLocationRaw) | undefined",
             "required": false
           },
           "table": {
             "type": {
-              "summary": "((item: RoleOrganisationInfos) => Partial<RouteLocation>)"
+              "summary": "((item: RoleOrganisationInfos) => RouteLocationRaw)"
             },
             "category": "props"
           }
@@ -568,11 +568,11 @@
           "description": "",
           "type": {
             "name": "other",
-            "value": "LooseRequired<Readonly<ExtractPropTypes<{ tableCode: { type: PropType<string | null>; required: false; default: null; }; roleOrganisationsFilters: { type: PropType<RoleOrganisationFilters | null>; required: false; default: null; }; itemTo: { type: PropType<(item: RoleOrganisationInfos) => Partial<RouteLocation>>; required: false; }; selectable: { type: BooleanConstructor; required: false; default: boolean; }; modelValue: { type: PropType<string[]>; required: false; default: () => never[]; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>"
+            "value": "LooseRequired<Readonly<ExtractPropTypes<{ tableCode: { type: PropType<string | null>; required: false; default: null; }; roleOrganisationsFilters: { type: PropType<RoleOrganisationFilters | null>; required: false; default: null; }; itemTo: { type: PropType<(item: RoleOrganisationInfos) => RouteLocationRaw>; required: false; }; selectable: { type: BooleanConstructor; required: false; default: boolean; }; modelValue: { type: PropType<string[]>; required: false; default: () => never[]; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>"
           },
           "table": {
             "type": {
-              "summary": "LooseRequired<Readonly<ExtractPropTypes<{ tableCode: { type: PropType<string | null>; required: false; default: null; }; roleOrganisationsFilters: { type: PropType<RoleOrganisationFilters | null>; required: false; default: null; }; itemTo: { type: PropType<(item: RoleOrganisationInfos) => Partial<RouteLocation>>; required: false; }; selectable: { type: BooleanConstructor; required: false; default: boolean; }; modelValue: { type: PropType<string[]>; required: false; default: () => never[]; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any); }> & {}>"
+              "summary": "LooseRequired<Readonly<ExtractPropTypes<{ tableCode: { type: PropType<string | null>; required: false; default: null; }; roleOrganisationsFilters: { type: PropType<RoleOrganisationFilters | null>; required: false; default: null; }; itemTo: { type: PropType<(item: RoleOrganisationInfos) => RouteLocationRaw>; required: false; }; selectable: { type: BooleanConstructor; required: false; default: boolean; }; modelValue: { type: PropType<string[]>; required: false; default: () => never[]; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any); }> & {}>"
             },
             "category": "exposed"
           },
@@ -666,7 +666,7 @@
           }
         }
       },
-      "apiDescription": "## Models\n\nTwo-way bindings. Bind each one with the `v-model` syntax shown next to it — do not pass the prop and listen to its `update:` event separately.\n\n```\nexport type FSBaseRoleOrganisationsListModels = {\n  /** @default [] */\n  modelValue?: string[]; // v-model=\"...\"\n}\n```\n\n## Props\n\n```\nexport type FSBaseRoleOrganisationsListProps = {\n  /** @default true */\n  selectable?: boolean;\n  /** @default null */\n  tableCode?: string | null;\n  /** @default null */\n  roleOrganisationsFilters?: RoleOrganisationFilters | null;\n  itemTo?: ((item: RoleOrganisationInfos) => Partial<RouteLocation>);\n}\n```\n\n## Events\n\n```\nexport type FSBaseRoleOrganisationsListEvents = {\n  \"update:modelValue\": any[];\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSBaseRoleOrganisationsListExposed = {\n  props: LooseRequired<Readonly<ExtractPropTypes<{ tableCode: { type: PropType<string | null>; required: false; default: null; }; roleOrganisationsFilters: { type: PropType<RoleOrganisationFilters | null>; required: false; default: null; }; itemTo: { type: PropType<(item: RoleOrganisationInfos) => Partial<RouteLocation>>; required: false; }; selectable: { type: BooleanConstructor; required: false; default: boolean; }; modelValue: { type: PropType<string[]>; required: false; default: () => never[]; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>;\n  fetchingRoleOrganisations: boolean;\n  roleOrganisations: RoleOrganisationInfos[];\n  userTypeLabel: (type: UserType) => string;\n  userTypeIcon: (type: UserType) => string;\n  isSelected: (id: string) => boolean;\n}\n```",
+      "apiDescription": "## Models\n\nTwo-way bindings. Bind each one with the `v-model` syntax shown next to it — do not pass the prop and listen to its `update:` event separately.\n\n```\nexport type FSBaseRoleOrganisationsListModels = {\n  /** @default [] */\n  modelValue?: string[]; // v-model=\"...\"\n}\n```\n\n## Props\n\n```\nexport type FSBaseRoleOrganisationsListProps = {\n  /** @default true */\n  selectable?: boolean;\n  /** @default null */\n  tableCode?: string | null;\n  /** @default null */\n  roleOrganisationsFilters?: RoleOrganisationFilters | null;\n  itemTo?: ((item: RoleOrganisationInfos) => RouteLocationRaw);\n}\n```\n\n## Events\n\n```\nexport type FSBaseRoleOrganisationsListEvents = {\n  \"update:modelValue\": any[];\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSBaseRoleOrganisationsListExposed = {\n  props: LooseRequired<Readonly<ExtractPropTypes<{ tableCode: { type: PropType<string | null>; required: false; default: null; }; roleOrganisationsFilters: { type: PropType<RoleOrganisationFilters | null>; required: false; default: null; }; itemTo: { type: PropType<(item: RoleOrganisationInfos) => RouteLocationRaw>; required: false; }; selectable: { type: BooleanConstructor; required: false; default: boolean; }; modelValue: { type: PropType<string[]>; required: false; default: () => never[]; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>;\n  fetchingRoleOrganisations: boolean;\n  roleOrganisations: RoleOrganisationInfos[];\n  userTypeLabel: (type: UserType) => string;\n  userTypeIcon: (type: UserType) => string;\n  isSelected: (id: string) => boolean;\n}\n```",
       "renderer": "vue3",
       "subcomponents": {
         "FSDataTable": {

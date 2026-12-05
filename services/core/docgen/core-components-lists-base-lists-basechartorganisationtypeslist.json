@@ -356,15 +356,15 @@
             "description": "",
             "tags": [],
             "required": false,
-            "type": "((item: ChartOrganisationTypeInfos) => Partial<RouteLocation>) | undefined",
+            "type": "((item: ChartOrganisationTypeInfos) => RouteLocationRaw) | undefined",
             "schema": {
               "kind": "enum",
-              "type": "((item: ChartOrganisationTypeInfos) => Partial<RouteLocation>) | undefined",
+              "type": "((item: ChartOrganisationTypeInfos) => RouteLocationRaw) | undefined",
               "schema": [
                 "undefined",
                 {
                   "kind": "event",
-                  "type": "(item: ChartOrganisationTypeInfos): Partial<RouteLocation>"
+                  "type": "(item: ChartOrganisationTypeInfos): RouteLocationRaw"
                 }
               ]
             },
@@ -388,10 +388,10 @@
         "exposed": [
           {
             "name": "props",
-            "type": "LooseRequired<Readonly<ExtractPropTypes<{ tableCode: { type: PropType<string | null>; required: false; default: null; }; chartOrganisationTypeFilters: { type: PropType<ChartOrganisationTypeFilters>; required: false; default: null; }; itemTo: { type: PropType<(item: ChartOrganisationTypeInfos) => Partial<RouteLocation>>; required: false; }; modelValue: { type: PropType<string[]>; default: () => never[]; required: false; }; selectable: { type: BooleanConstructor; required: false; default: boolean; }; singleSelect: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>",
+            "type": "LooseRequired<Readonly<ExtractPropTypes<{ tableCode: { type: PropType<string | null>; required: false; default: null; }; chartOrganisationTypeFilters: { type: PropType<ChartOrganisationTypeFilters>; required: false; default: null; }; itemTo: { type: PropType<(item: ChartOrganisationTypeInfos) => RouteLocationRaw>; required: false; }; modelValue: { type: PropType<string[]>; default: () => never[]; required: false; }; selectable: { type: BooleanConstructor; required: false; default: boolean; }; singleSelect: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>",
             "description": "",
             "tags": [],
-            "schema": "LooseRequired<Readonly<ExtractPropTypes<{ tableCode: { type: PropType<string | null>; required: false; default: null; }; chartOrganisationTypeFilters: { type: PropType<ChartOrganisationTypeFilters>; required: false; default: null; }; itemTo: { type: PropType<(item: ChartOrganisationTypeInfos) => Partial<RouteLocation>>; required: false; }; modelValue: { type: PropType<string[]>; default: () => never[]; required: false; }; selectable: { type: BooleanConstructor; required: false; default: boolean; }; singleSelect: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>",
+            "schema": "LooseRequired<Readonly<ExtractPropTypes<{ tableCode: { type: PropType<string | null>; required: false; default: null; }; chartOrganisationTypeFilters: { type: PropType<ChartOrganisationTypeFilters>; required: false; default: null; }; itemTo: { type: PropType<(item: ChartOrganisationTypeInfos) => RouteLocationRaw>; required: false; }; modelValue: { type: PropType<string[]>; default: () => never[]; required: false; }; selectable: { type: BooleanConstructor; required: false; default: boolean; }; singleSelect: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>",
             "declarations": []
           },
           {
@@ -583,12 +583,12 @@
           "description": "",
           "type": {
             "name": "other",
-            "value": "((item: ChartOrganisationTypeInfos) => Partial<RouteLocation>) | undefined",
+            "value": "((item: ChartOrganisationTypeInfos) => RouteLocationRaw) | undefined",
             "required": false
           },
           "table": {
             "type": {
-              "summary": "((item: ChartOrganisationTypeInfos) => Partial<RouteLocation>)"
+              "summary": "((item: ChartOrganisationTypeInfos) => RouteLocationRaw)"
             },
             "category": "props"
           }
@@ -615,11 +615,11 @@
           "description": "",
           "type": {
             "name": "other",
-            "value": "LooseRequired<Readonly<ExtractPropTypes<{ tableCode: { type: PropType<string | null>; required: false; default: null; }; chartOrganisationTypeFilters: { type: PropType<ChartOrganisationTypeFilters>; required: false; default: null; }; itemTo: { type: PropType<(item: ChartOrganisationTypeInfos) => Partial<RouteLocation>>; required: false; }; modelValue: { type: PropType<string[]>; default: () => never[]; required: false; }; selectable: { type: BooleanConstructor; required: false; default: boolean; }; singleSelect: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>"
+            "value": "LooseRequired<Readonly<ExtractPropTypes<{ tableCode: { type: PropType<string | null>; required: false; default: null; }; chartOrganisationTypeFilters: { type: PropType<ChartOrganisationTypeFilters>; required: false; default: null; }; itemTo: { type: PropType<(item: ChartOrganisationTypeInfos) => RouteLocationRaw>; required: false; }; modelValue: { type: PropType<string[]>; default: () => never[]; required: false; }; selectable: { type: BooleanConstructor; required: false; default: boolean; }; singleSelect: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>"
           },
           "table": {
             "type": {
-              "summary": "LooseRequired<Readonly<ExtractPropTypes<{ tableCode: { type: PropType<string | null>; required: false; default: null; }; chartOrganisationTypeFilters: { type: PropType<ChartOrganisationTypeFilters>; required: false; default: null; }; itemTo: { type: PropType<(item: ChartOrganisationTypeInfos) => Partial<RouteLocation>>; required: false; }; modelValue: { type: PropType<string[]>; default: () => never[]; required: false; }; selectable: { type: BooleanConstructor; required: false; default: boolean; }; singleSelect: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any); }> & {}>"
+              "summary": "LooseRequired<Readonly<ExtractPropTypes<{ tableCode: { type: PropType<string | null>; required: false; default: null; }; chartOrganisationTypeFilters: { type: PropType<ChartOrganisationTypeFilters>; required: false; default: null; }; itemTo: { type: PropType<(item: ChartOrganisationTypeInfos) => RouteLocationRaw>; required: false; }; modelValue: { type: PropType<string[]>; default: () => never[]; required: false; }; selectable: { type: BooleanConstructor; required: false; default: boolean; }; singleSelect: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any); }> & {}>"
             },
             "category": "exposed"
           },
@@ -747,7 +747,7 @@
           }
         }
       },
-      "apiDescription": "## Models\n\nTwo-way bindings. Bind each one with the `v-model` syntax shown next to it — do not pass the prop and listen to its `update:` event separately.\n\n```\nexport type FSBaseChartOrganisationTypesListModels = {\n  /** @default [] */\n  modelValue?: string[]; // v-model=\"...\"\n}\n```\n\n## Props\n\n```\nexport type FSBaseChartOrganisationTypesListProps = {\n  /** @default null */\n  chartOrganisationTypeFilters?: ChartOrganisationTypeFilters;\n  /** @default true */\n  selectable?: boolean;\n  /** @default false */\n  singleSelect?: boolean;\n  /** @default null */\n  tableCode?: string | null;\n  itemTo?: ((item: ChartOrganisationTypeInfos) => Partial<RouteLocation>);\n}\n```\n\n## Events\n\n```\nexport type FSBaseChartOrganisationTypesListEvents = {\n  \"update:modelValue\": any[];\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSBaseChartOrganisationTypesListExposed = {\n  props: LooseRequired<Readonly<ExtractPropTypes<{ tableCode: { type: PropType<string | null>; required: false; default: null; }; chartOrganisationTypeFilters: { type: PropType<ChartOrganisationTypeFilters>; required: false; default: null; }; itemTo: { type: PropType<(item: ChartOrganisationTypeInfos) => Partial<RouteLocation>>; required: false; }; modelValue: { type: PropType<string[]>; default: () => never[]; required: false; }; selectable: { type: BooleanConstructor; required: false; default: boolean; }; singleSelect: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>;\n  fetchingChartOrganisationTypes: boolean;\n  chartOrganisationTypes: ChartOrganisationTypeInfos[];\n  headersOptions: { models: { fixedFilters: { value: string; text: string; }[]; methodFilter: (value: string, items: ModelInfos[]) => boolean; }; chartType: { fixedFilters: { value: any; text: string; }[]; methodFilter: (value: ChartType, item: ChartType) => boolean; }; };\n  ColorEnum: typeof ColorEnum;\n  chartTypeLabel: (value: ChartType) => string;\n  isSelected: (id: string) => boolean;\n  chartIcon: (value: ChartType) => string;\n}\n```",
+      "apiDescription": "## Models\n\nTwo-way bindings. Bind each one with the `v-model` syntax shown next to it — do not pass the prop and listen to its `update:` event separately.\n\n```\nexport type FSBaseChartOrganisationTypesListModels = {\n  /** @default [] */\n  modelValue?: string[]; // v-model=\"...\"\n}\n```\n\n## Props\n\n```\nexport type FSBaseChartOrganisationTypesListProps = {\n  /** @default null */\n  chartOrganisationTypeFilters?: ChartOrganisationTypeFilters;\n  /** @default true */\n  selectable?: boolean;\n  /** @default false */\n  singleSelect?: boolean;\n  /** @default null */\n  tableCode?: string | null;\n  itemTo?: ((item: ChartOrganisationTypeInfos) => RouteLocationRaw);\n}\n```\n\n## Events\n\n```\nexport type FSBaseChartOrganisationTypesListEvents = {\n  \"update:modelValue\": any[];\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSBaseChartOrganisationTypesListExposed = {\n  props: LooseRequired<Readonly<ExtractPropTypes<{ tableCode: { type: PropType<string | null>; required: false; default: null; }; chartOrganisationTypeFilters: { type: PropType<ChartOrganisationTypeFilters>; required: false; default: null; }; itemTo: { type: PropType<(item: ChartOrganisationTypeInfos) => RouteLocationRaw>; required: false; }; modelValue: { type: PropType<string[]>; default: () => never[]; required: false; }; selectable: { type: BooleanConstructor; required: false; default: boolean; }; singleSelect: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>;\n  fetchingChartOrganisationTypes: boolean;\n  chartOrganisationTypes: ChartOrganisationTypeInfos[];\n  headersOptions: { models: { fixedFilters: { value: string; text: string; }[]; methodFilter: (value: string, items: ModelInfos[]) => boolean; }; chartType: { fixedFilters: { value: any; text: string; }[]; methodFilter: (value: ChartType, item: ChartType) => boolean; }; };\n  ColorEnum: typeof ColorEnum;\n  chartTypeLabel: (value: ChartType) => string;\n  isSelected: (id: string) => boolean;\n  chartIcon: (value: ChartType) => string;\n}\n```",
       "renderer": "vue3",
       "subcomponents": {
         "FSDataTable": {

@@ -375,15 +375,15 @@
             "description": "",
             "tags": [],
             "required": false,
-            "type": "((item: SubgroupingInfos) => Partial<RouteLocation>) | undefined",
+            "type": "((item: SubgroupingInfos) => RouteLocationRaw) | undefined",
             "schema": {
               "kind": "enum",
-              "type": "((item: SubgroupingInfos) => Partial<RouteLocation>) | undefined",
+              "type": "((item: SubgroupingInfos) => RouteLocationRaw) | undefined",
               "schema": [
                 "undefined",
                 {
                   "kind": "event",
-                  "type": "(item: SubgroupingInfos): Partial<RouteLocation>"
+                  "type": "(item: SubgroupingInfos): RouteLocationRaw"
                 }
               ]
             },
@@ -407,10 +407,10 @@
         "exposed": [
           {
             "name": "props",
-            "type": "LooseRequired<Readonly<ExtractPropTypes<{ tableCode: { type: PropType<string | null>; required: false; default: null; }; itemTo: { type: PropType<(item: SubgroupingInfos) => Partial<RouteLocation>>; required: false; }; subgroupingFilters: { type: PropType<SubgroupingFilters>; required: false; default: null; }; selectable: { type: BooleanConstructor; required: false; default: boolean; }; singleSelect: { type: BooleanConstructor; required: false; default: boolean; }; showSearch: { type: BooleanConstructor; required: false; default: boolean; }; modelValue: { type: PropType<string[]>; required: false; default: () => never[]; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>",
+            "type": "LooseRequired<Readonly<ExtractPropTypes<{ tableCode: { type: PropType<string | null>; required: false; default: null; }; itemTo: { type: PropType<(item: SubgroupingInfos) => RouteLocationRaw>; required: false; }; subgroupingFilters: { type: PropType<SubgroupingFilters>; required: false; default: null; }; selectable: { type: BooleanConstructor; required: false; default: boolean; }; singleSelect: { type: BooleanConstructor; required: false; default: boolean; }; showSearch: { type: BooleanConstructor; required: false; default: boolean; }; modelValue: { type: PropType<string[]>; required: false; default: () => never[]; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>",
             "description": "",
             "tags": [],
-            "schema": "LooseRequired<Readonly<ExtractPropTypes<{ tableCode: { type: PropType<string | null>; required: false; default: null; }; itemTo: { type: PropType<(item: SubgroupingInfos) => Partial<RouteLocation>>; required: false; }; subgroupingFilters: { type: PropType<SubgroupingFilters>; required: false; default: null; }; selectable: { type: BooleanConstructor; required: false; default: boolean; }; singleSelect: { type: BooleanConstructor; required: false; default: boolean; }; showSearch: { type: BooleanConstructor; required: false; default: boolean; }; modelValue: { type: PropType<string[]>; required: false; default: () => never[]; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>",
+            "schema": "LooseRequired<Readonly<ExtractPropTypes<{ tableCode: { type: PropType<string | null>; required: false; default: null; }; itemTo: { type: PropType<(item: SubgroupingInfos) => RouteLocationRaw>; required: false; }; subgroupingFilters: { type: PropType<SubgroupingFilters>; required: false; default: null; }; selectable: { type: BooleanConstructor; required: false; default: boolean; }; singleSelect: { type: BooleanConstructor; required: false; default: boolean; }; showSearch: { type: BooleanConstructor; required: false; default: boolean; }; modelValue: { type: PropType<string[]>; required: false; default: () => never[]; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>",
             "declarations": []
           },
           {
@@ -652,12 +652,12 @@
           "description": "",
           "type": {
             "name": "other",
-            "value": "((item: SubgroupingInfos) => Partial<RouteLocation>) | undefined",
+            "value": "((item: SubgroupingInfos) => RouteLocationRaw) | undefined",
             "required": false
           },
           "table": {
             "type": {
-              "summary": "((item: SubgroupingInfos) => Partial<RouteLocation>)"
+              "summary": "((item: SubgroupingInfos) => RouteLocationRaw)"
             },
             "category": "props"
           }
@@ -684,11 +684,11 @@
           "description": "",
           "type": {
             "name": "other",
-            "value": "LooseRequired<Readonly<ExtractPropTypes<{ tableCode: { type: PropType<string | null>; required: false; default: null; }; itemTo: { type: PropType<(item: SubgroupingInfos) => Partial<RouteLocation>>; required: false; }; subgroupingFilters: { type: PropType<SubgroupingFilters>; required: false; default: null; }; selectable: { type: BooleanConstructor; required: false; default: boolean; }; singleSelect: { type: BooleanConstructor; required: false; default: boolean; }; showSearch: { type: BooleanConstructor; required: false; default: boolean; }; modelValue: { type: PropType<string[]>; required: false; default: () => never[]; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>"
+            "value": "LooseRequired<Readonly<ExtractPropTypes<{ tableCode: { type: PropType<string | null>; required: false; default: null; }; itemTo: { type: PropType<(item: SubgroupingInfos) => RouteLocationRaw>; required: false; }; subgroupingFilters: { type: PropType<SubgroupingFilters>; required: false; default: null; }; selectable: { type: BooleanConstructor; required: false; default: boolean; }; singleSelect: { type: BooleanConstructor; required: false; default: boolean; }; showSearch: { type: BooleanConstructor; required: false; default: boolean; }; modelValue: { type: PropType<string[]>; required: false; default: () => never[]; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>"
           },
           "table": {
             "type": {
-              "summary": "LooseRequired<Readonly<ExtractPropTypes<{ tableCode: { type: PropType<string | null>; required: false; default: null; }; itemTo: { type: PropType<(item: SubgroupingInfos) => Partial<RouteLocation>>; required: false; }; subgroupingFilters: { type: PropType<SubgroupingFilters>; required: false; default: null; }; selectable: { type: BooleanConstructor; required: false; default: boolean; }; singleSelect: { type: BooleanConstructor; required: false; default: boolean; }; showSearch: { type: BooleanConstructor; required: false; default: boolean; }; modelValue: { type: PropType<string[]>; required: false; default: () => never[]; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any); }> & {}>"
+              "summary": "LooseRequired<Readonly<ExtractPropTypes<{ tableCode: { type: PropType<string | null>; required: false; default: null; }; itemTo: { type: PropType<(item: SubgroupingInfos) => RouteLocationRaw>; required: false; }; subgroupingFilters: { type: PropType<SubgroupingFilters>; required: false; default: null; }; selectable: { type: BooleanConstructor; required: false; default: boolean; }; singleSelect: { type: BooleanConstructor; required: false; default: boolean; }; showSearch: { type: BooleanConstructor; required: false; default: boolean; }; modelValue: { type: PropType<string[]>; required: false; default: () => never[]; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any); }> & {}>"
             },
             "category": "exposed"
           },
@@ -867,7 +867,7 @@
           }
         }
       },
-      "apiDescription": "## Models\n\nTwo-way bindings. Bind each one with the `v-model` syntax shown next to it — do not pass the prop and listen to its `update:` event separately.\n\n```\nexport type FSBaseSubgroupingsListModels = {\n  /** @default [] */\n  modelValue?: string[]; // v-model=\"...\"\n}\n```\n\n## Props\n\n```\nexport type FSBaseSubgroupingsListProps = {\n  /** @default true */\n  showSearch?: boolean;\n  /** @default true */\n  selectable?: boolean;\n  /** @default false */\n  singleSelect?: boolean;\n  /** @default null */\n  subgroupingFilters?: SubgroupingFilters;\n  /** @default null */\n  tableCode?: string | null;\n  itemTo?: ((item: SubgroupingInfos) => Partial<RouteLocation>);\n}\n```\n\n## Events\n\n```\nexport type FSBaseSubgroupingsListEvents = {\n  \"update:modelValue\": any[];\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSBaseSubgroupingsListExposed = {\n  props: LooseRequired<Readonly<ExtractPropTypes<{ tableCode: { type: PropType<string | null>; required: false; default: null; }; itemTo: { type: PropType<(item: SubgroupingInfos) => Partial<RouteLocation>>; required: false; }; subgroupingFilters: { type: PropType<SubgroupingFilters>; required: false; default: null; }; selectable: { type: BooleanConstructor; required: false; default: boolean; }; singleSelect: { type: BooleanConstructor; required: false; default: boolean; }; showSearch: { type: BooleanConstructor; required: false; default: boolean; }; modelValue: { type: PropType<string[]>; required: false; default: () => never[]; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>;\n  fetchingSubgroupings: boolean;\n  getGroupingLabel: (groupingId: string) => string;\n  getGroupingColor: (groupingId: string) => string;\n  getGroupingIcon: (groupingId: string) => string;\n  subgroupings: SubgroupingInfos[];\n  CardVariants: typeof CardVariants;\n  isSelected: (id: string) => boolean;\n  getColors: (color: string) => ColorVariations;\n  ColorEnum: typeof ColorEnum;\n  groupBy: { key: string; order: \"asc\"; };\n}\n```",
+      "apiDescription": "## Models\n\nTwo-way bindings. Bind each one with the `v-model` syntax shown next to it — do not pass the prop and listen to its `update:` event separately.\n\n```\nexport type FSBaseSubgroupingsListModels = {\n  /** @default [] */\n  modelValue?: string[]; // v-model=\"...\"\n}\n```\n\n## Props\n\n```\nexport type FSBaseSubgroupingsListProps = {\n  /** @default true */\n  showSearch?: boolean;\n  /** @default true */\n  selectable?: boolean;\n  /** @default false */\n  singleSelect?: boolean;\n  /** @default null */\n  subgroupingFilters?: SubgroupingFilters;\n  /** @default null */\n  tableCode?: string | null;\n  itemTo?: ((item: SubgroupingInfos) => RouteLocationRaw);\n}\n```\n\n## Events\n\n```\nexport type FSBaseSubgroupingsListEvents = {\n  \"update:modelValue\": any[];\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSBaseSubgroupingsListExposed = {\n  props: LooseRequired<Readonly<ExtractPropTypes<{ tableCode: { type: PropType<string | null>; required: false; default: null; }; itemTo: { type: PropType<(item: SubgroupingInfos) => RouteLocationRaw>; required: false; }; subgroupingFilters: { type: PropType<SubgroupingFilters>; required: false; default: null; }; selectable: { type: BooleanConstructor; required: false; default: boolean; }; singleSelect: { type: BooleanConstructor; required: false; default: boolean; }; showSearch: { type: BooleanConstructor; required: false; default: boolean; }; modelValue: { type: PropType<string[]>; required: false; default: () => never[]; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>;\n  fetchingSubgroupings: boolean;\n  getGroupingLabel: (groupingId: string) => string;\n  getGroupingColor: (groupingId: string) => string;\n  getGroupingIcon: (groupingId: string) => string;\n  subgroupings: SubgroupingInfos[];\n  CardVariants: typeof CardVariants;\n  isSelected: (id: string) => boolean;\n  getColors: (color: string) => ColorVariations;\n  ColorEnum: typeof ColorEnum;\n  groupBy: { key: string; order: \"asc\"; };\n}\n```",
       "renderer": "vue3",
       "subcomponents": {
         "FSDataTable": {

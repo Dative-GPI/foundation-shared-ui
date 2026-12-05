@@ -337,15 +337,15 @@
             "description": "",
             "tags": [],
             "required": false,
-            "type": "((item: ScenarioOrganisationInfos) => Partial<RouteLocation>) | undefined",
+            "type": "((item: ScenarioOrganisationInfos) => RouteLocationRaw) | undefined",
             "schema": {
               "kind": "enum",
-              "type": "((item: ScenarioOrganisationInfos) => Partial<RouteLocation>) | undefined",
+              "type": "((item: ScenarioOrganisationInfos) => RouteLocationRaw) | undefined",
               "schema": [
                 "undefined",
                 {
                   "kind": "event",
-                  "type": "(item: ScenarioOrganisationInfos): Partial<RouteLocation>"
+                  "type": "(item: ScenarioOrganisationInfos): RouteLocationRaw"
                 }
               ]
             },
@@ -369,10 +369,10 @@
         "exposed": [
           {
             "name": "props",
-            "type": "LooseRequired<Readonly<ExtractPropTypes<{ tableCode: { type: PropType<string | null>; required: false; default: null; }; scenarioOrganisationFilters: { type: PropType<ScenarioOrganisationFilters>; required: false; default: null; }; itemTo: { type: PropType<(item: ScenarioOrganisationInfos) => Partial<RouteLocation>>; required: false; }; selectable: { type: BooleanConstructor; required: false; default: boolean; }; modelValue: { type: PropType<string[]>; default: () => never[]; required: false; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>",
+            "type": "LooseRequired<Readonly<ExtractPropTypes<{ tableCode: { type: PropType<string | null>; required: false; default: null; }; scenarioOrganisationFilters: { type: PropType<ScenarioOrganisationFilters>; required: false; default: null; }; itemTo: { type: PropType<(item: ScenarioOrganisationInfos) => RouteLocationRaw>; required: false; }; selectable: { type: BooleanConstructor; required: false; default: boolean; }; modelValue: { type: PropType<string[]>; default: () => never[]; required: false; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>",
             "description": "",
             "tags": [],
-            "schema": "LooseRequired<Readonly<ExtractPropTypes<{ tableCode: { type: PropType<string | null>; required: false; default: null; }; scenarioOrganisationFilters: { type: PropType<ScenarioOrganisationFilters>; required: false; default: null; }; itemTo: { type: PropType<(item: ScenarioOrganisationInfos) => Partial<RouteLocation>>; required: false; }; selectable: { type: BooleanConstructor; required: false; default: boolean; }; modelValue: { type: PropType<string[]>; default: () => never[]; required: false; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>",
+            "schema": "LooseRequired<Readonly<ExtractPropTypes<{ tableCode: { type: PropType<string | null>; required: false; default: null; }; scenarioOrganisationFilters: { type: PropType<ScenarioOrganisationFilters>; required: false; default: null; }; itemTo: { type: PropType<(item: ScenarioOrganisationInfos) => RouteLocationRaw>; required: false; }; selectable: { type: BooleanConstructor; required: false; default: boolean; }; modelValue: { type: PropType<string[]>; default: () => never[]; required: false; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>",
             "declarations": []
           },
           {
@@ -525,12 +525,12 @@
           "description": "",
           "type": {
             "name": "other",
-            "value": "((item: ScenarioOrganisationInfos) => Partial<RouteLocation>) | undefined",
+            "value": "((item: ScenarioOrganisationInfos) => RouteLocationRaw) | undefined",
             "required": false
           },
           "table": {
             "type": {
-              "summary": "((item: ScenarioOrganisationInfos) => Partial<RouteLocation>)"
+              "summary": "((item: ScenarioOrganisationInfos) => RouteLocationRaw)"
             },
             "category": "props"
           }
@@ -557,11 +557,11 @@
           "description": "",
           "type": {
             "name": "other",
-            "value": "LooseRequired<Readonly<ExtractPropTypes<{ tableCode: { type: PropType<string | null>; required: false; default: null; }; scenarioOrganisationFilters: { type: PropType<ScenarioOrganisationFilters>; required: false; default: null; }; itemTo: { type: PropType<(item: ScenarioOrganisationInfos) => Partial<RouteLocation>>; required: false; }; selectable: { type: BooleanConstructor; required: false; default: boolean; }; modelValue: { type: PropType<string[]>; default: () => never[]; required: false; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>"
+            "value": "LooseRequired<Readonly<ExtractPropTypes<{ tableCode: { type: PropType<string | null>; required: false; default: null; }; scenarioOrganisationFilters: { type: PropType<ScenarioOrganisationFilters>; required: false; default: null; }; itemTo: { type: PropType<(item: ScenarioOrganisationInfos) => RouteLocationRaw>; required: false; }; selectable: { type: BooleanConstructor; required: false; default: boolean; }; modelValue: { type: PropType<string[]>; default: () => never[]; required: false; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>"
           },
           "table": {
             "type": {
-              "summary": "LooseRequired<Readonly<ExtractPropTypes<{ tableCode: { type: PropType<string | null>; required: false; default: null; }; scenarioOrganisationFilters: { type: PropType<ScenarioOrganisationFilters>; required: false; default: null; }; itemTo: { type: PropType<(item: ScenarioOrganisationInfos) => Partial<RouteLocation>>; required: false; }; selectable: { type: BooleanConstructor; required: false; default: boolean; }; modelValue: { type: PropType<string[]>; default: () => never[]; required: false; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any); }> & {}>"
+              "summary": "LooseRequired<Readonly<ExtractPropTypes<{ tableCode: { type: PropType<string | null>; required: false; default: null; }; scenarioOrganisationFilters: { type: PropType<ScenarioOrganisationFilters>; required: false; default: null; }; itemTo: { type: PropType<(item: ScenarioOrganisationInfos) => RouteLocationRaw>; required: false; }; selectable: { type: BooleanConstructor; required: false; default: boolean; }; modelValue: { type: PropType<string[]>; default: () => never[]; required: false; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any); }> & {}>"
             },
             "category": "exposed"
           },
@@ -655,7 +655,7 @@
           }
         }
       },
-      "apiDescription": "## Models\n\nTwo-way bindings. Bind each one with the `v-model` syntax shown next to it — do not pass the prop and listen to its `update:` event separately.\n\n```\nexport type FSBaseScenarioOrganisationsListModels = {\n  /** @default [] */\n  modelValue?: string[]; // v-model=\"...\"\n}\n```\n\n## Props\n\n```\nexport type FSBaseScenarioOrganisationsListProps = {\n  /** @default true */\n  selectable?: boolean;\n  /** @default null */\n  tableCode?: string | null;\n  /** @default null */\n  scenarioOrganisationFilters?: ScenarioOrganisationFilters;\n  itemTo?: ((item: ScenarioOrganisationInfos) => Partial<RouteLocation>);\n}\n```\n\n## Events\n\n```\nexport type FSBaseScenarioOrganisationsListEvents = {\n  \"update:modelValue\": any[];\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSBaseScenarioOrganisationsListExposed = {\n  props: LooseRequired<Readonly<ExtractPropTypes<{ tableCode: { type: PropType<string | null>; required: false; default: null; }; scenarioOrganisationFilters: { type: PropType<ScenarioOrganisationFilters>; required: false; default: null; }; itemTo: { type: PropType<(item: ScenarioOrganisationInfos) => Partial<RouteLocation>>; required: false; }; selectable: { type: BooleanConstructor; required: false; default: boolean; }; modelValue: { type: PropType<string[]>; default: () => never[]; required: false; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>;\n  fetchingScenarioOrganisations: boolean;\n  scenarioOrganisations: ScenarioOrganisationInfos[];\n  headersOptions: { criticity: { fixedFilters: { value: any; text: string; }[]; methodFilter: (value: Criticity, item: Criticity) => boolean; }; };\n  AlertTools: { statusIcon(value: AlertStatus): string; statusLabel(value: AlertStatus): string; statusAlternativeColor(value: AlertStatus): string; statusAlternativeIcon(value: AlertStatus): string; criticityColor(value: Criticity): ColorEnum; criticityIcon(value: Criticity): string; criticityLabel(value: Criticity): string; statusColor(status: AlertStatus): ColorEnum; formatValue(value: string): string | number; };\n  isSelected: (id: string) => boolean;\n}\n```",
+      "apiDescription": "## Models\n\nTwo-way bindings. Bind each one with the `v-model` syntax shown next to it — do not pass the prop and listen to its `update:` event separately.\n\n```\nexport type FSBaseScenarioOrganisationsListModels = {\n  /** @default [] */\n  modelValue?: string[]; // v-model=\"...\"\n}\n```\n\n## Props\n\n```\nexport type FSBaseScenarioOrganisationsListProps = {\n  /** @default true */\n  selectable?: boolean;\n  /** @default null */\n  tableCode?: string | null;\n  /** @default null */\n  scenarioOrganisationFilters?: ScenarioOrganisationFilters;\n  itemTo?: ((item: ScenarioOrganisationInfos) => RouteLocationRaw);\n}\n```\n\n## Events\n\n```\nexport type FSBaseScenarioOrganisationsListEvents = {\n  \"update:modelValue\": any[];\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSBaseScenarioOrganisationsListExposed = {\n  props: LooseRequired<Readonly<ExtractPropTypes<{ tableCode: { type: PropType<string | null>; required: false; default: null; }; scenarioOrganisationFilters: { type: PropType<ScenarioOrganisationFilters>; required: false; default: null; }; itemTo: { type: PropType<(item: ScenarioOrganisationInfos) => RouteLocationRaw>; required: false; }; selectable: { type: BooleanConstructor; required: false; default: boolean; }; modelValue: { type: PropType<string[]>; default: () => never[]; required: false; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>;\n  fetchingScenarioOrganisations: boolean;\n  scenarioOrganisations: ScenarioOrganisationInfos[];\n  headersOptions: { criticity: { fixedFilters: { value: any; text: string; }[]; methodFilter: (value: Criticity, item: Criticity) => boolean; }; };\n  AlertTools: { statusIcon(value: AlertStatus): string; statusLabel(value: AlertStatus): string; statusAlternativeColor(value: AlertStatus): string; statusAlternativeIcon(value: AlertStatus): string; criticityColor(value: Criticity): ColorEnum; criticityIcon(value: Criticity): string; criticityLabel(value: Criticity): string; statusColor(status: AlertStatus): ColorEnum; formatValue(value: string): string | number; };\n  isSelected: (id: string) => boolean;\n}\n```",
       "renderer": "vue3",
       "subcomponents": {
         "FSDataTable": {

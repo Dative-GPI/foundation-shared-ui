@@ -33,25 +33,6 @@
             "declarations": []
           },
           {
-            "name": "root",
-            "global": false,
-            "default": "false",
-            "description": "",
-            "tags": [],
-            "required": false,
-            "type": "boolean | undefined",
-            "schema": {
-              "kind": "enum",
-              "type": "boolean | undefined",
-              "schema": [
-                "undefined",
-                "false",
-                "true"
-              ]
-            },
-            "declarations": []
-          },
-          {
             "name": "selectable",
             "global": false,
             "default": "true",
@@ -173,6 +154,25 @@
             "name": "recursiveSearch",
             "global": false,
             "default": "true",
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "boolean | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "boolean | undefined",
+              "schema": [
+                "undefined",
+                "false",
+                "true"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "root",
+            "global": false,
+            "default": "false",
             "description": "",
             "tags": [],
             "required": false,
@@ -434,15 +434,15 @@
             "description": "",
             "tags": [],
             "required": false,
-            "type": "((item: DashboardExplorerElementInfos) => Partial<RouteLocation>) | undefined",
+            "type": "((item: DashboardExplorerElementInfos) => RouteLocationRaw) | undefined",
             "schema": {
               "kind": "enum",
-              "type": "((item: DashboardExplorerElementInfos) => Partial<RouteLocation>) | undefined",
+              "type": "((item: DashboardExplorerElementInfos) => RouteLocationRaw) | undefined",
               "schema": [
                 "undefined",
                 {
                   "kind": "event",
-                  "type": "(item: DashboardExplorerElementInfos): Partial<RouteLocation>"
+                  "type": "(item: DashboardExplorerElementInfos): RouteLocationRaw"
                 }
               ]
             },
@@ -477,10 +477,10 @@
         "exposed": [
           {
             "name": "props",
-            "type": "LooseRequired<Readonly<ExtractPropTypes<{ tableCode: { type: PropType<string | null>; required: false; default: null; }; recursiveSearch: { type: BooleanConstructor; required: false; default: boolean; }; parentId: { type: PropType<string | null>; required: false; default: null; }; root: { type: BooleanConstructor; required: false; default: boolean; }; allowedTypes: { type: PropType<DashboardExplorerElementType[]>; required: false; default: () => DashboardExplorerElementType[]; }; itemTo: { type: PropType<(item: DashboardExplorerElementInfos) => Partial<RouteLocation>>; required: false; }; selectable: { type: BooleanConstructor; required: false; default: boolean; }; singleSelect: { type: BooleanConstructor; required: false; default: boolean; }; modelValue: { type: PropType<string[]>; default: () => never[]; required: false; }; dashboardExplorerElementsFilters: { type: PropType<DashboardExplorerElementFilters>; required: false; default: () => {}; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; \"onUpdate:types\"?: ((...args: any[]) => any) | undefined; }> & {}>",
+            "type": "LooseRequired<Readonly<ExtractPropTypes<{ tableCode: { type: PropType<string | null>; required: false; default: null; }; recursiveSearch: { type: BooleanConstructor; required: false; default: boolean; }; parentId: { type: PropType<string | null>; required: false; default: null; }; root: { type: BooleanConstructor; required: false; default: boolean; }; allowedTypes: { type: PropType<DashboardExplorerElementType[]>; required: false; default: () => DashboardExplorerElementType[]; }; itemTo: { type: PropType<(item: DashboardExplorerElementInfos) => RouteLocationRaw>; required: false; }; selectable: { type: BooleanConstructor; required: false; default: boolean; }; singleSelect: { type: BooleanConstructor; required: false; default: boolean; }; modelValue: { type: PropType<string[]>; default: () => never[]; required: false; }; dashboardExplorerElementsFilters: { type: PropType<DashboardExplorerElementFilters>; required: false; default: () => {}; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; \"onUpdate:types\"?: ((...args: any[]) => any) | undefined; }> & {}>",
             "description": "",
             "tags": [],
-            "schema": "LooseRequired<Readonly<ExtractPropTypes<{ tableCode: { type: PropType<string | null>; required: false; default: null; }; recursiveSearch: { type: BooleanConstructor; required: false; default: boolean; }; parentId: { type: PropType<string | null>; required: false; default: null; }; root: { type: BooleanConstructor; required: false; default: boolean; }; allowedTypes: { type: PropType<DashboardExplorerElementType[]>; required: false; default: () => DashboardExplorerElementType[]; }; itemTo: { type: PropType<(item: DashboardExplorerElementInfos) => Partial<RouteLocation>>; required: false; }; selectable: { type: BooleanConstructor; required: false; default: boolean; }; singleSelect: { type: BooleanConstructor; required: false; default: boolean; }; modelValue: { type: PropType<string[]>; default: () => never[]; required: false; }; dashboardExplorerElementsFilters: { type: PropType<DashboardExplorerElementFilters>; required: false; default: () => {}; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; \"onUpdate:types\"?: ((...args: any[]) => any) | undefined; }> & {}>",
+            "schema": "LooseRequired<Readonly<ExtractPropTypes<{ tableCode: { type: PropType<string | null>; required: false; default: null; }; recursiveSearch: { type: BooleanConstructor; required: false; default: boolean; }; parentId: { type: PropType<string | null>; required: false; default: null; }; root: { type: BooleanConstructor; required: false; default: boolean; }; allowedTypes: { type: PropType<DashboardExplorerElementType[]>; required: false; default: () => DashboardExplorerElementType[]; }; itemTo: { type: PropType<(item: DashboardExplorerElementInfos) => RouteLocationRaw>; required: false; }; selectable: { type: BooleanConstructor; required: false; default: boolean; }; singleSelect: { type: BooleanConstructor; required: false; default: boolean; }; modelValue: { type: PropType<string[]>; default: () => never[]; required: false; }; dashboardExplorerElementsFilters: { type: PropType<DashboardExplorerElementFilters>; required: false; default: () => {}; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; \"onUpdate:types\"?: ((...args: any[]) => any) | undefined; }> & {}>",
             "declarations": []
           },
           {
@@ -579,23 +579,6 @@
             },
             "defaultValue": {
               "summary": "[]"
-            },
-            "category": "props"
-          }
-        },
-        "root": {
-          "name": "root",
-          "description": "",
-          "type": {
-            "name": "boolean",
-            "required": false
-          },
-          "table": {
-            "type": {
-              "summary": "boolean"
-            },
-            "defaultValue": {
-              "summary": "false"
             },
             "category": "props"
           }
@@ -744,17 +727,34 @@
             "category": "props"
           }
         },
+        "root": {
+          "name": "root",
+          "description": "",
+          "type": {
+            "name": "boolean",
+            "required": false
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "props"
+          }
+        },
         "itemTo": {
           "name": "itemTo",
           "description": "",
           "type": {
             "name": "other",
-            "value": "((item: DashboardExplorerElementInfos) => Partial<RouteLocation>) | undefined",
+            "value": "((item: DashboardExplorerElementInfos) => RouteLocationRaw) | undefined",
             "required": false
           },
           "table": {
             "type": {
-              "summary": "((item: DashboardExplorerElementInfos) => Partial<RouteLocation>)"
+              "summary": "((item: DashboardExplorerElementInfos) => RouteLocationRaw)"
             },
             "category": "props"
           }
@@ -798,11 +798,11 @@
           "description": "",
           "type": {
             "name": "other",
-            "value": "LooseRequired<Readonly<ExtractPropTypes<{ tableCode: { type: PropType<string | null>; required: false; default: null; }; recursiveSearch: { type: BooleanConstructor; required: false; default: boolean; }; parentId: { type: PropType<string | null>; required: false; default: null; }; root: { type: BooleanConstructor; required: false; default: boolean; }; allowedTypes: { type: PropType<DashboardExplorerElementType[]>; required: false; default: () => DashboardExplorerElementType[]; }; itemTo: { type: PropType<(item: DashboardExplorerElementInfos) => Partial<RouteLocation>>; required: false; }; selectable: { type: BooleanConstructor; required: false; default: boolean; }; singleSelect: { type: BooleanConstructor; required: false; default: boolean; }; modelValue: { type: PropType<string[]>; default: () => never[]; required: false; }; dashboardExplorerElementsFilters: { type: PropType<DashboardExplorerElementFilters>; required: false; default: () => {}; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; \"onUpdate:types\"?: ((...args: any[]) => any) | undefined; }> & {}>"
+            "value": "LooseRequired<Readonly<ExtractPropTypes<{ tableCode: { type: PropType<string | null>; required: false; default: null; }; recursiveSearch: { type: BooleanConstructor; required: false; default: boolean; }; parentId: { type: PropType<string | null>; required: false; default: null; }; root: { type: BooleanConstructor; required: false; default: boolean; }; allowedTypes: { type: PropType<DashboardExplorerElementType[]>; required: false; default: () => DashboardExplorerElementType[]; }; itemTo: { type: PropType<(item: DashboardExplorerElementInfos) => RouteLocationRaw>; required: false; }; selectable: { type: BooleanConstructor; required: false; default: boolean; }; singleSelect: { type: BooleanConstructor; required: false; default: boolean; }; modelValue: { type: PropType<string[]>; default: () => never[]; required: false; }; dashboardExplorerElementsFilters: { type: PropType<DashboardExplorerElementFilters>; required: false; default: () => {}; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; \"onUpdate:types\"?: ((...args: any[]) => any) | undefined; }> & {}>"
           },
           "table": {
             "type": {
-              "summary": "LooseRequired<Readonly<ExtractPropTypes<{ tableCode: { type: PropType<string | null>; required: false; default: null; }; recursiveSearch: { type: BooleanConstructor; required: false; default: boolean; }; parentId: { type: PropType<string | null>; required: false; default: null; }; root: { type: BooleanConstructor; required: false; default: boolean; }; allowedTypes: { type: PropType<DashboardExplorerElementType[]>; required: false; default: () => DashboardExplorerElementType[]; }; itemTo: { type: PropType<(item: DashboardExplorerElementInfos) => Partial<RouteLocation>>; required: false; }; selectable: { type: BooleanConstructor; required: false; default: boolean; }; singleSelect: { type: BooleanConstructor; required: false; default: boolean; }; modelValue: { type: PropType<string[]>; default: () => never[]; required: false; }; dashboardExplorerElementsFilters: { type: PropType<DashboardExplorerElementFilters>; required: false; default: () => {}; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any); \"onUpdate:types\"?: ((...args: any[]) => any) | undefined; }> & {}>"
+              "summary": "LooseRequired<Readonly<ExtractPropTypes<{ tableCode: { type: PropType<string | null>; required: false; default: null; }; recursiveSearch: { type: BooleanConstructor; required: false; default: boolean; }; parentId: { type: PropType<string | null>; required: false; default: null; }; root: { type: BooleanConstructor; required: false; default: boolean; }; allowedTypes: { type: PropType<DashboardExplorerElementType[]>; required: false; default: () => DashboardExplorerElementType[]; }; itemTo: { type: PropType<(item: DashboardExplorerElementInfos) => RouteLocationRaw>; required: false; }; selectable: { type: BooleanConstructor; required: false; default: boolean; }; singleSelect: { type: BooleanConstructor; required: false; default: boolean; }; modelValue: { type: PropType<string[]>; default: () => never[]; required: false; }; dashboardExplorerElementsFilters: { type: PropType<DashboardExplorerElementFilters>; required: false; default: () => {}; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any); \"onUpdate:types\"?: ((...args: any[]) => any) | undefined; }> & {}>"
             },
             "category": "exposed"
           },
@@ -930,7 +930,7 @@
           }
         }
       },
-      "apiDescription": "## Models\n\nTwo-way bindings. Bind each one with the `v-model` syntax shown next to it — do not pass the prop and listen to its `update:` event separately.\n\n```\nexport type FSBaseDashboardsExplorerModels = {\n  /** @default [] */\n  modelValue?: string[]; // v-model=\"...\"\n}\n```\n\n## Props\n\n```\nexport type FSBaseDashboardsExplorerProps = {\n  /** @default false */\n  root?: boolean;\n  /** @default true */\n  selectable?: boolean;\n  /** @default false */\n  singleSelect?: boolean;\n  /** @default [\n      DashboardExplorerElementType.Folder,\n      DashboardExplorerElementType.DashboardOrganisation,\n      DashboardExplorerElementType.DashboardShallow,\n      DashboardExplorerElementType.DashboardOrganisationType\n  ] */\n  allowedTypes?: DashboardExplorerElementType[];\n  /** @default {} */\n  dashboardExplorerElementsFilters?: DashboardExplorerElementFilters;\n  /** @default null */\n  parentId?: string | null;\n  /** @default null */\n  tableCode?: string | null;\n  /** @default true */\n  recursiveSearch?: boolean;\n  itemTo?: ((item: DashboardExplorerElementInfos) => Partial<RouteLocation>);\n}\n```\n\n## Events\n\n```\nexport type FSBaseDashboardsExplorerEvents = {\n  \"update:modelValue\": any[];\n  \"update:types\": any[];\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSBaseDashboardsExplorerExposed = {\n  props: LooseRequired<Readonly<ExtractPropTypes<{ tableCode: { type: PropType<string | null>; required: false; default: null; }; recursiveSearch: { type: BooleanConstructor; required: false; default: boolean; }; parentId: { type: PropType<string | null>; required: false; default: null; }; root: { type: BooleanConstructor; required: false; default: boolean; }; allowedTypes: { type: PropType<DashboardExplorerElementType[]>; required: false; default: () => DashboardExplorerElementType[]; }; itemTo: { type: PropType<(item: DashboardExplorerElementInfos) => Partial<RouteLocation>>; required: false; }; selectable: { type: BooleanConstructor; required: false; default: boolean; }; singleSelect: { type: BooleanConstructor; required: false; default: boolean; }; modelValue: { type: PropType<string[]>; default: () => never[]; required: false; }; dashboardExplorerElementsFilters: { type: PropType<DashboardExplorerElementFilters>; required: false; default: () => {}; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; \"onUpdate:types\"?: ((...args: any[]) => any) | undefined; }> & {}>;\n  fetchingDashboardExplorerElements: boolean;\n  DashboardExplorerElementType: typeof DashboardExplorerElementType;\n  dashboardExplorerElements: DashboardExplorerElementInfos[];\n  headersOptions: { type: { fixedFilters: { value: DashboardExplorerElementType; text: string; }[]; methodFilter: (value: DashboardExplorerElementType, type: DashboardExplorerElementType) => boolean; }; };\n  search: string;\n  isSelected: (id: string) => boolean;\n  onUpdate: (value: string[]) => void;\n}\n```",
+      "apiDescription": "## Models\n\nTwo-way bindings. Bind each one with the `v-model` syntax shown next to it — do not pass the prop and listen to its `update:` event separately.\n\n```\nexport type FSBaseDashboardsExplorerModels = {\n  /** @default [] */\n  modelValue?: string[]; // v-model=\"...\"\n}\n```\n\n## Props\n\n```\nexport type FSBaseDashboardsExplorerProps = {\n  /** @default true */\n  selectable?: boolean;\n  /** @default false */\n  singleSelect?: boolean;\n  /** @default [\n      DashboardExplorerElementType.Folder,\n      DashboardExplorerElementType.DashboardOrganisation,\n      DashboardExplorerElementType.DashboardShallow,\n      DashboardExplorerElementType.DashboardOrganisationType\n  ] */\n  allowedTypes?: DashboardExplorerElementType[];\n  /** @default {} */\n  dashboardExplorerElementsFilters?: DashboardExplorerElementFilters;\n  /** @default null */\n  parentId?: string | null;\n  /** @default null */\n  tableCode?: string | null;\n  /** @default true */\n  recursiveSearch?: boolean;\n  /** @default false */\n  root?: boolean;\n  itemTo?: ((item: DashboardExplorerElementInfos) => RouteLocationRaw);\n}\n```\n\n## Events\n\n```\nexport type FSBaseDashboardsExplorerEvents = {\n  \"update:modelValue\": any[];\n  \"update:types\": any[];\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSBaseDashboardsExplorerExposed = {\n  props: LooseRequired<Readonly<ExtractPropTypes<{ tableCode: { type: PropType<string | null>; required: false; default: null; }; recursiveSearch: { type: BooleanConstructor; required: false; default: boolean; }; parentId: { type: PropType<string | null>; required: false; default: null; }; root: { type: BooleanConstructor; required: false; default: boolean; }; allowedTypes: { type: PropType<DashboardExplorerElementType[]>; required: false; default: () => DashboardExplorerElementType[]; }; itemTo: { type: PropType<(item: DashboardExplorerElementInfos) => RouteLocationRaw>; required: false; }; selectable: { type: BooleanConstructor; required: false; default: boolean; }; singleSelect: { type: BooleanConstructor; required: false; default: boolean; }; modelValue: { type: PropType<string[]>; default: () => never[]; required: false; }; dashboardExplorerElementsFilters: { type: PropType<DashboardExplorerElementFilters>; required: false; default: () => {}; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; \"onUpdate:types\"?: ((...args: any[]) => any) | undefined; }> & {}>;\n  fetchingDashboardExplorerElements: boolean;\n  DashboardExplorerElementType: typeof DashboardExplorerElementType;\n  dashboardExplorerElements: DashboardExplorerElementInfos[];\n  headersOptions: { type: { fixedFilters: { value: DashboardExplorerElementType; text: string; }[]; methodFilter: (value: DashboardExplorerElementType, type: DashboardExplorerElementType) => boolean; }; };\n  search: string;\n  isSelected: (id: string) => boolean;\n  onUpdate: (value: string[]) => void;\n}\n```",
       "renderer": "vue3"
     }
   }

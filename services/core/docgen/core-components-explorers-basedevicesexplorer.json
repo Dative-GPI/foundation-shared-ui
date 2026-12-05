@@ -33,25 +33,6 @@
             "declarations": []
           },
           {
-            "name": "root",
-            "global": false,
-            "default": "true",
-            "description": "",
-            "tags": [],
-            "required": false,
-            "type": "boolean | undefined",
-            "schema": {
-              "kind": "enum",
-              "type": "boolean | undefined",
-              "schema": [
-                "undefined",
-                "false",
-                "true"
-              ]
-            },
-            "declarations": []
-          },
-          {
             "name": "selectable",
             "global": false,
             "default": "true",
@@ -169,6 +150,25 @@
           },
           {
             "name": "recursiveSearch",
+            "global": false,
+            "default": "true",
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "boolean | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "boolean | undefined",
+              "schema": [
+                "undefined",
+                "false",
+                "true"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "root",
             "global": false,
             "default": "true",
             "description": "",
@@ -432,15 +432,15 @@
             "description": "",
             "tags": [],
             "required": false,
-            "type": "((item: DeviceExplorerElementInfos) => Partial<RouteLocation>) | undefined",
+            "type": "((item: DeviceExplorerElementInfos) => RouteLocationRaw) | undefined",
             "schema": {
               "kind": "enum",
-              "type": "((item: DeviceExplorerElementInfos) => Partial<RouteLocation>) | undefined",
+              "type": "((item: DeviceExplorerElementInfos) => RouteLocationRaw) | undefined",
               "schema": [
                 "undefined",
                 {
                   "kind": "event",
-                  "type": "(item: DeviceExplorerElementInfos): Partial<RouteLocation>"
+                  "type": "(item: DeviceExplorerElementInfos): RouteLocationRaw"
                 }
               ]
             },
@@ -475,10 +475,10 @@
         "exposed": [
           {
             "name": "props",
-            "type": "LooseRequired<Readonly<ExtractPropTypes<{ tableCode: { type: PropType<string | null>; required: false; default: null; }; recursiveSearch: { type: BooleanConstructor; required: false; default: boolean; }; parentId: { type: PropType<string | null>; required: false; default: null; }; root: { type: BooleanConstructor; required: false; default: boolean; }; connectedOnly: { type: BooleanConstructor; required: false; default: boolean; }; itemTo: { type: PropType<(item: DeviceExplorerElementInfos) => Partial<RouteLocation>>; required: false; }; alertTo: { type: FunctionConstructor; required: false; default: null; }; selectable: { type: BooleanConstructor; required: false; default: boolean; }; singleSelect: { type: BooleanConstructor; required: false; default: boolean; }; modelValue: { type: PropType<string[]>; default: () => never[]; required: false; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; \"onUpdate:types\"?: ((...args: any[]) => any) | undefined; }> & {}>",
+            "type": "LooseRequired<Readonly<ExtractPropTypes<{ tableCode: { type: PropType<string | null>; required: false; default: null; }; recursiveSearch: { type: BooleanConstructor; required: false; default: boolean; }; parentId: { type: PropType<string | null>; required: false; default: null; }; root: { type: BooleanConstructor; required: false; default: boolean; }; connectedOnly: { type: BooleanConstructor; required: false; default: boolean; }; itemTo: { type: PropType<(item: DeviceExplorerElementInfos) => RouteLocationRaw>; required: false; }; alertTo: { type: FunctionConstructor; required: false; default: null; }; selectable: { type: BooleanConstructor; required: false; default: boolean; }; singleSelect: { type: BooleanConstructor; required: false; default: boolean; }; modelValue: { type: PropType<string[]>; default: () => never[]; required: false; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; \"onUpdate:types\"?: ((...args: any[]) => any) | undefined; }> & {}>",
             "description": "",
             "tags": [],
-            "schema": "LooseRequired<Readonly<ExtractPropTypes<{ tableCode: { type: PropType<string | null>; required: false; default: null; }; recursiveSearch: { type: BooleanConstructor; required: false; default: boolean; }; parentId: { type: PropType<string | null>; required: false; default: null; }; root: { type: BooleanConstructor; required: false; default: boolean; }; connectedOnly: { type: BooleanConstructor; required: false; default: boolean; }; itemTo: { type: PropType<(item: DeviceExplorerElementInfos) => Partial<RouteLocation>>; required: false; }; alertTo: { type: FunctionConstructor; required: false; default: null; }; selectable: { type: BooleanConstructor; required: false; default: boolean; }; singleSelect: { type: BooleanConstructor; required: false; default: boolean; }; modelValue: { type: PropType<string[]>; default: () => never[]; required: false; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; \"onUpdate:types\"?: ((...args: any[]) => any) | undefined; }> & {}>",
+            "schema": "LooseRequired<Readonly<ExtractPropTypes<{ tableCode: { type: PropType<string | null>; required: false; default: null; }; recursiveSearch: { type: BooleanConstructor; required: false; default: boolean; }; parentId: { type: PropType<string | null>; required: false; default: null; }; root: { type: BooleanConstructor; required: false; default: boolean; }; connectedOnly: { type: BooleanConstructor; required: false; default: boolean; }; itemTo: { type: PropType<(item: DeviceExplorerElementInfos) => RouteLocationRaw>; required: false; }; alertTo: { type: FunctionConstructor; required: false; default: null; }; selectable: { type: BooleanConstructor; required: false; default: boolean; }; singleSelect: { type: BooleanConstructor; required: false; default: boolean; }; modelValue: { type: PropType<string[]>; default: () => never[]; required: false; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; \"onUpdate:types\"?: ((...args: any[]) => any) | undefined; }> & {}>",
             "declarations": []
           },
           {
@@ -577,23 +577,6 @@
             },
             "defaultValue": {
               "summary": "[]"
-            },
-            "category": "props"
-          }
-        },
-        "root": {
-          "name": "root",
-          "description": "",
-          "type": {
-            "name": "boolean",
-            "required": false
-          },
-          "table": {
-            "type": {
-              "summary": "boolean"
-            },
-            "defaultValue": {
-              "summary": "true"
             },
             "category": "props"
           }
@@ -740,17 +723,34 @@
             "category": "props"
           }
         },
+        "root": {
+          "name": "root",
+          "description": "",
+          "type": {
+            "name": "boolean",
+            "required": false
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "true"
+            },
+            "category": "props"
+          }
+        },
         "itemTo": {
           "name": "itemTo",
           "description": "",
           "type": {
             "name": "other",
-            "value": "((item: DeviceExplorerElementInfos) => Partial<RouteLocation>) | undefined",
+            "value": "((item: DeviceExplorerElementInfos) => RouteLocationRaw) | undefined",
             "required": false
           },
           "table": {
             "type": {
-              "summary": "((item: DeviceExplorerElementInfos) => Partial<RouteLocation>)"
+              "summary": "((item: DeviceExplorerElementInfos) => RouteLocationRaw)"
             },
             "category": "props"
           }
@@ -794,11 +794,11 @@
           "description": "",
           "type": {
             "name": "other",
-            "value": "LooseRequired<Readonly<ExtractPropTypes<{ tableCode: { type: PropType<string | null>; required: false; default: null; }; recursiveSearch: { type: BooleanConstructor; required: false; default: boolean; }; parentId: { type: PropType<string | null>; required: false; default: null; }; root: { type: BooleanConstructor; required: false; default: boolean; }; connectedOnly: { type: BooleanConstructor; required: false; default: boolean; }; itemTo: { type: PropType<(item: DeviceExplorerElementInfos) => Partial<RouteLocation>>; required: false; }; alertTo: { type: FunctionConstructor; required: false; default: null; }; selectable: { type: BooleanConstructor; required: false; default: boolean; }; singleSelect: { type: BooleanConstructor; required: false; default: boolean; }; modelValue: { type: PropType<string[]>; default: () => never[]; required: false; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; \"onUpdate:types\"?: ((...args: any[]) => any) | undefined; }> & {}>"
+            "value": "LooseRequired<Readonly<ExtractPropTypes<{ tableCode: { type: PropType<string | null>; required: false; default: null; }; recursiveSearch: { type: BooleanConstructor; required: false; default: boolean; }; parentId: { type: PropType<string | null>; required: false; default: null; }; root: { type: BooleanConstructor; required: false; default: boolean; }; connectedOnly: { type: BooleanConstructor; required: false; default: boolean; }; itemTo: { type: PropType<(item: DeviceExplorerElementInfos) => RouteLocationRaw>; required: false; }; alertTo: { type: FunctionConstructor; required: false; default: null; }; selectable: { type: BooleanConstructor; required: false; default: boolean; }; singleSelect: { type: BooleanConstructor; required: false; default: boolean; }; modelValue: { type: PropType<string[]>; default: () => never[]; required: false; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; \"onUpdate:types\"?: ((...args: any[]) => any) | undefined; }> & {}>"
           },
           "table": {
             "type": {
-              "summary": "LooseRequired<Readonly<ExtractPropTypes<{ tableCode: { type: PropType<string | null>; required: false; default: null; }; recursiveSearch: { type: BooleanConstructor; required: false; default: boolean; }; parentId: { type: PropType<string | null>; required: false; default: null; }; root: { type: BooleanConstructor; required: false; default: boolean; }; connectedOnly: { type: BooleanConstructor; required: false; default: boolean; }; itemTo: { type: PropType<(item: DeviceExplorerElementInfos) => Partial<RouteLocation>>; required: false; }; alertTo: { type: FunctionConstructor; required: false; default: null; }; selectable: { type: BooleanConstructor; required: false; default: boolean; }; singleSelect: { type: BooleanConstructor; required: false; default: boolean; }; modelValue: { type: PropType<string[]>; default: () => never[]; required: false; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any); \"onUpdate:types\"?: ((...args: any[]) => any) | undefined; }> & {}>"
+              "summary": "LooseRequired<Readonly<ExtractPropTypes<{ tableCode: { type: PropType<string | null>; required: false; default: null; }; recursiveSearch: { type: BooleanConstructor; required: false; default: boolean; }; parentId: { type: PropType<string | null>; required: false; default: null; }; root: { type: BooleanConstructor; required: false; default: boolean; }; connectedOnly: { type: BooleanConstructor; required: false; default: boolean; }; itemTo: { type: PropType<(item: DeviceExplorerElementInfos) => RouteLocationRaw>; required: false; }; alertTo: { type: FunctionConstructor; required: false; default: null; }; selectable: { type: BooleanConstructor; required: false; default: boolean; }; singleSelect: { type: BooleanConstructor; required: false; default: boolean; }; modelValue: { type: PropType<string[]>; default: () => never[]; required: false; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any); \"onUpdate:types\"?: ((...args: any[]) => any) | undefined; }> & {}>"
             },
             "category": "exposed"
           },
@@ -926,7 +926,7 @@
           }
         }
       },
-      "apiDescription": "## Models\n\nTwo-way bindings. Bind each one with the `v-model` syntax shown next to it — do not pass the prop and listen to its `update:` event separately.\n\n```\nexport type FSBaseDevicesExplorerModels = {\n  /** @default [] */\n  modelValue?: string[]; // v-model=\"...\"\n}\n```\n\n## Props\n\n```\nexport type FSBaseDevicesExplorerProps = {\n  /** @default true */\n  root?: boolean;\n  /** @default true */\n  selectable?: boolean;\n  /** @default false */\n  singleSelect?: boolean;\n  /** @default null */\n  parentId?: string | null;\n  /** @default null */\n  alertTo?: Function;\n  /** @default null */\n  tableCode?: string | null;\n  /** @default false */\n  connectedOnly?: boolean;\n  /** @default true */\n  recursiveSearch?: boolean;\n  itemTo?: ((item: DeviceExplorerElementInfos) => Partial<RouteLocation>);\n}\n```\n\n## Events\n\n```\nexport type FSBaseDevicesExplorerEvents = {\n  \"update:modelValue\": any[];\n  \"update:types\": any[];\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSBaseDevicesExplorerExposed = {\n  props: LooseRequired<Readonly<ExtractPropTypes<{ tableCode: { type: PropType<string | null>; required: false; default: null; }; recursiveSearch: { type: BooleanConstructor; required: false; default: boolean; }; parentId: { type: PropType<string | null>; required: false; default: null; }; root: { type: BooleanConstructor; required: false; default: boolean; }; connectedOnly: { type: BooleanConstructor; required: false; default: boolean; }; itemTo: { type: PropType<(item: DeviceExplorerElementInfos) => Partial<RouteLocation>>; required: false; }; alertTo: { type: FunctionConstructor; required: false; default: null; }; selectable: { type: BooleanConstructor; required: false; default: boolean; }; singleSelect: { type: BooleanConstructor; required: false; default: boolean; }; modelValue: { type: PropType<string[]>; default: () => never[]; required: false; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; \"onUpdate:types\"?: ((...args: any[]) => any) | undefined; }> & {}>;\n  fetchingDeviceExplorerElements: boolean;\n  DeviceExplorerElementType: typeof DeviceExplorerElementType;\n  deviceExplorerElements: DeviceExplorerElementInfos[];\n  ConnectivityStatus: typeof ConnectivityStatus;\n  search: string;\n  isSelected: (id: string) => boolean;\n  onUpdate: (value: string[]) => void;\n}\n```",
+      "apiDescription": "## Models\n\nTwo-way bindings. Bind each one with the `v-model` syntax shown next to it — do not pass the prop and listen to its `update:` event separately.\n\n```\nexport type FSBaseDevicesExplorerModels = {\n  /** @default [] */\n  modelValue?: string[]; // v-model=\"...\"\n}\n```\n\n## Props\n\n```\nexport type FSBaseDevicesExplorerProps = {\n  /** @default true */\n  selectable?: boolean;\n  /** @default false */\n  singleSelect?: boolean;\n  /** @default null */\n  parentId?: string | null;\n  /** @default null */\n  alertTo?: Function;\n  /** @default null */\n  tableCode?: string | null;\n  /** @default false */\n  connectedOnly?: boolean;\n  /** @default true */\n  recursiveSearch?: boolean;\n  /** @default true */\n  root?: boolean;\n  itemTo?: ((item: DeviceExplorerElementInfos) => RouteLocationRaw);\n}\n```\n\n## Events\n\n```\nexport type FSBaseDevicesExplorerEvents = {\n  \"update:modelValue\": any[];\n  \"update:types\": any[];\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSBaseDevicesExplorerExposed = {\n  props: LooseRequired<Readonly<ExtractPropTypes<{ tableCode: { type: PropType<string | null>; required: false; default: null; }; recursiveSearch: { type: BooleanConstructor; required: false; default: boolean; }; parentId: { type: PropType<string | null>; required: false; default: null; }; root: { type: BooleanConstructor; required: false; default: boolean; }; connectedOnly: { type: BooleanConstructor; required: false; default: boolean; }; itemTo: { type: PropType<(item: DeviceExplorerElementInfos) => RouteLocationRaw>; required: false; }; alertTo: { type: FunctionConstructor; required: false; default: null; }; selectable: { type: BooleanConstructor; required: false; default: boolean; }; singleSelect: { type: BooleanConstructor; required: false; default: boolean; }; modelValue: { type: PropType<string[]>; default: () => never[]; required: false; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; \"onUpdate:types\"?: ((...args: any[]) => any) | undefined; }> & {}>;\n  fetchingDeviceExplorerElements: boolean;\n  DeviceExplorerElementType: typeof DeviceExplorerElementType;\n  deviceExplorerElements: DeviceExplorerElementInfos[];\n  ConnectivityStatus: typeof ConnectivityStatus;\n  search: string;\n  isSelected: (id: string) => boolean;\n  onUpdate: (value: string[]) => void;\n}\n```",
       "renderer": "vue3"
     }
   }
