@@ -1,11 +1,13 @@
+import { h } from "vue";
 import type { Meta, StoryObj } from '@storybook/vue3-vite';
-import { ref } from 'vue';
 
 import { addComponentEmits, addSubcomponentsArgTypes } from '@/utils/properties';
 
 import FSDurationField from "@dative-gpi/foundation-shared-components/components/fields/FSDurationField.vue";
 import FSNumberField from "@dative-gpi/foundation-shared-components/components/fields/FSNumberField.vue";
-import FSCol from "@dative-gpi/foundation-shared-components/components/FSCol.vue";
+
+import DurationFieldVariations from "./examples/DurationFieldVariations.vue";
+import DurationFieldVariationsSource from "./examples/DurationFieldVariations.vue?raw";
 
 const meta = {
   title: 'Shared/Components/Input fields/DurationField',
@@ -80,40 +82,6 @@ export const WithConstraints: Story = {
 };
 
 export const Variations: Story = {
-  args: {
-    modelValue: 0
-  },
-  render: (args) => ({
-    components: { FSDurationField, FSCol },
-    setup() {
-      const value1 = ref(0);
-      const value2 = ref(5400000);
-      const value3 = ref(9000000);
-      const value4 = ref(28800000);
-      return { args, value1, value2, value3, value4 };
-    },
-    template: `
-      <FSCol gap="20px">
-        <FSDurationField
-          v-model="value1"
-        />
-        <div style="width: 100%; border-bottom: 2px dotted lightgrey" />
-        <FSDurationField
-          :required="true"
-          v-model="value2"
-        />
-        <div style="width: 100%; border-bottom: 2px dotted lightgrey" />
-        <FSDurationField
-          :disabled="true"
-          v-model="value3"
-        />
-        <div style="width: 100%; border-bottom: 2px dotted lightgrey" />
-        <FSDurationField
-          :minDuration="3600000"
-          :maxDuration="36000000"
-          v-model="value4"
-        />
-      </FSCol>
-    `
-  }),
+  render: () => h(DurationFieldVariations),
+  parameters: { controls: { disable: true }, docs: { source: { code: DurationFieldVariationsSource } } }
 };

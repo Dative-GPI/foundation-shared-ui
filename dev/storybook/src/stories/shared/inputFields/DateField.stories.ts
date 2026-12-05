@@ -1,13 +1,12 @@
+import { h } from "vue";
 import type { Meta, StoryObj } from '@storybook/vue3-vite';
 
 import FSDateField from "@dative-gpi/foundation-shared-components/components/fields/FSDateField.vue";
-import FSButton from "@dative-gpi/foundation-shared-components/components/FSButton.vue";
-import FSForm from "@dative-gpi/foundation-shared-components/components/FSForm.vue";
-import FSCol from "@dative-gpi/foundation-shared-components/components/FSCol.vue";
-import FSRow from "@dative-gpi/foundation-shared-components/components/FSRow.vue";
 
-import { useAppTimeZone } from "@dative-gpi/foundation-shared-services/composables";
-import { DateRules } from "@dative-gpi/foundation-shared-components/models";
+import DateFieldVariations from "./examples/DateFieldVariations.vue";
+import DateFieldVariationsSource from "./examples/DateFieldVariations.vue?raw";
+import DateFieldRules from "./examples/DateFieldRules.vue";
+import DateFieldRulesSource from "./examples/DateFieldRules.vue?raw";
 
 const meta = {
   title: 'Shared/Components/Input fields/DateField',
@@ -20,110 +19,18 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Variations: Story = {
+export const Default: Story = {
   args: {
-    args: {
-      setTimeZone: useAppTimeZone().setAppTimeZone,
-      value1: null,
-      value2: 1701208800000,
-      value3: 1701208800000
-    }
-  },
-  render: (args) => ({
-    components: { FSDateField, FSButton, FSCol, FSRow },
-    props: Object.keys(args),
-    setup() {
-      return { ...args };
-    },
-    template: `
-    <FSCol>
-      <FSRow>
-        <FSButton
-          label="Africa/Abidjan"
-          @click="args.setTimeZone('Africa/Abidjan')"
-        />
-        <FSButton
-          label="Europe/Paris"
-          @click="args.setTimeZone('Europe/Paris')"
-        />
-        <FSButton
-          label="America/Guatemala"
-          @click="args.setTimeZone('America/Guatemala')"
-        />
-        <FSButton
-          label="Asia/Kamchatka"
-          @click="args.setTimeZone('Asia/Kamchatka')"
-        />
-      </FSRow>
-      <FSDateField
-        label="Date, primary color"
-        v-model="args.value1"
-      />
-      <div style="width: 100%; border-bottom: 2px dotted lightgrey" />
-      <FSDateField
-        label="Required date, warning color, with description"
-        description="Description for this field"
-        color="warning"
-        :required="true"
-        v-model="args.value2"
-      />
-      <div style="width: 100%; border-bottom: 2px dotted lightgrey" />
-      <FSDateField
-        label="Disabled date, error color, with description"
-        color="error"
-        :disabled="true"
-        v-model="args.value3"
-      />
-    </FSCol>`
-  })
+    label: "Date"
+  }
+};
+
+export const Variations: Story = {
+  render: () => h(DateFieldVariations),
+  parameters: { controls: { disable: true }, docs: { source: { code: DateFieldVariationsSource } } }
 }
 
 export const Rules: Story = {
-  args: {
-    args: {
-      valid: false,
-      value1: null,
-      value2: null,
-      value3: null,
-      rules: DateRules
-    }
-  },
-  render: (args) => ({
-    components: { FSForm, FSDateField, FSCol, FSRow },
-    props: Object.keys(args),
-    setup() {
-      return { ...args };
-    },
-    template: `
-    <FSForm v-model="args.valid" variant="standard">
-      <FSCol>
-        <FSRow>
-          <div class="text-body">
-            Form validity: {{ args.valid ?? "false" }}
-          </div>
-        </FSRow>
-        <div style="width: 100%; border-bottom: 2px dotted lightgrey" />
-        <FSDateField
-          label="Rules: required"
-          :rules="[args.rules.required()]"
-          :required="true"
-          v-model="args.value1"
-        />
-        <div style="width: 100%; border-bottom: 2px dotted lightgrey" />
-        <FSDateField
-          label="Rules: before 2024-01-31 00:00"
-          :rules="[args.rules.max(1706738400000)]"
-          :required="true"
-          v-model="args.value2"
-        />
-        <div style="width: 100%; border-bottom: 2px dotted lightgrey" />
-        <FSDateField
-          label="Rules: required & before 2024-01-31 00:00 & after 2024-01-02 00:00"
-          :rules="[args.rules.required(), args.rules.max(1706738400000), args.rules.min(1704146400000)]"
-          :required="true"
-          v-model="args.value3"
-        />
-      </FSCol>
-    </FSForm>`
-  })
+  render: () => h(DateFieldRules),
+  parameters: { controls: { disable: true }, docs: { source: { code: DateFieldRulesSource } } }
 }

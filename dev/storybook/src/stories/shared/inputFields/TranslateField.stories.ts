@@ -1,11 +1,13 @@
+import { h } from "vue";
 import type { Meta, StoryObj } from '@storybook/vue3-vite';
 
 import FSTranslateField from "@dative-gpi/foundation-shared-components/components/fields/FSTranslateField.vue";
-import FSForm from "@dative-gpi/foundation-shared-components/components/FSForm.vue";
-import FSCol from "@dative-gpi/foundation-shared-components/components/FSCol.vue";
-import FSRow from "@dative-gpi/foundation-shared-components/components/FSRow.vue";
 
-import { TextRules } from "@dative-gpi/foundation-shared-components/models";
+import TranslateFieldVariations from "./examples/TranslateFieldVariations.vue";
+import TranslateFieldVariationsSource from "./examples/TranslateFieldVariations.vue?raw";
+
+import TranslateFieldRules from "./examples/TranslateFieldRules.vue";
+import TranslateFieldRulesSource from "./examples/TranslateFieldRules.vue?raw";
 
 const meta = {
   title: 'Shared/Components/Input fields/TranslateField',
@@ -19,92 +21,19 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Variations: Story = {
+export const Default: Story = {
   args: {
-    args: {
-      value1: null,
-      translations1: null,
-      value2: "Hello there",
-      translations2: [{ languageCode: "fr-FR", label: "Bonjour ici" }],
-      value3: "General Kenobi",
-      translations3: []
-    }
-  },
-  render: (args) => ({
-    components: { FSTranslateField, FSCol },
-    props: Object.keys(args),
-    setup() {
-      return { ...args };
-    },
-    template: `
-    <FSCol>
-      <FSTranslateField
-        label="Translation"
-        v-model="args.value1"
-        v-model:translations="args.translations1"
-      />
-      <div style="width: 100%; border-bottom: 2px dotted lightgrey" />
-      <FSTranslateField
-        label="Required translation, with description"
-        description="Description for this field"
-        :required="true"
-        v-model="args.value2"
-        v-model:translations="args.translations2"
-      />
-      <div style="width: 100%; border-bottom: 2px dotted lightgrey" />
-      <FSTranslateField
-        label="Disabled translation, with description"
-        description=" description"
-        :disabled="true"
-        v-model="args.value3"
-        v-model:translations="args.translations3"
-      />
-    </FSCol>`
-  })
+    label: "Translated text",
+    modelValue: "Hello there"
+  }
+};
+
+export const Variations: Story = {
+  render: () => h(TranslateFieldVariations),
+  parameters: { controls: { disable: true }, docs: { source: { code: TranslateFieldVariationsSource } } }
 }
 
 export const Rules: Story = {
-  args: {
-    args: {
-      valid: false,
-      value1: "",
-      translations1: null,
-      value2: "",
-      translations2: null,
-      rules: TextRules
-    }
-  },
-  render: (args) => ({
-    components: { FSForm, FSTranslateField, FSCol, FSRow },
-    props: Object.keys(args),
-    setup() {
-      return { ...args };
-    },
-    template: `
-    <FSForm v-model="args.valid">
-      <FSCol>
-        <FSRow>
-          <div class="text-body">
-            Form validity: {{ args.valid ?? "false" }}
-          </div>
-        </FSRow>
-        <div style="width: 100%; border-bottom: 2px dotted lightgrey" />
-        <FSTranslateField
-          label="Rules: required & min 10 characters"
-          :rules="[args.rules.required(), args.rules.min(10)]"
-          :required="true"
-          v-model="args.value1"
-          v-model="args.translations1"
-        />
-        <div style="width: 100%; border-bottom: 2px dotted lightgrey" />
-        <FSTranslateField
-          label="Rules: max 10 characters"
-          :rules="[args.rules.max(10)]"
-          :required="true"
-          v-model="args.value2"
-          v-model="args.translations2"
-        />
-      </FSCol>
-    </FSForm>`
-  })
+  render: () => h(TranslateFieldRules),
+  parameters: { controls: { disable: true }, docs: { source: { code: TranslateFieldRulesSource } } }
 }
