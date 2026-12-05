@@ -117,8 +117,10 @@ Stories that check it: `core-components-tiles-folder--selection-emits-once`, `sh
   cast written to get past the types can go.
 - `font="text-h4"` is removed from `FSText`, `FSLabel` and `FSDivider`, as from the design system: use another font.
 - `useRouting` also accepts any `RouteLocationRaw`. Nothing to do.
-- `FSStatusRichCard` `statusGroup` is optional (default `null`): a card shows its model status alone without a Vue
-  warning (story `shared-components-statusrichcard--clickable`). Nothing to do.
+- `FSStatusRichCard` `statusGroup` and `modelStatus` are optional (default `null`): a card shows its model status alone
+  without a Vue warning (story `shared-components-statusrichcard--clickable`), and renders nothing without a model status,
+  as when the device is not loaded yet (story `shared-components-statusrichcard--without-model-status`). Nothing to do; a
+  `| undefined` written in your code for these props can become `| null`.
 - Props that hold an optional value accept `null`, the library's "no value": `FSAggregationSelector` `modelValue`
   (default `null`), `FSRadioGroup` `modelValue`, `FSDeviceOrganisationTileUI` `deviceConnectivity`, and
   `FSTimeStepField` `modelValue`, which is no longer required (default `null`, story
