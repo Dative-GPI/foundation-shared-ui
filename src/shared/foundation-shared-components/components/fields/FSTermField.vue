@@ -211,8 +211,9 @@ export default defineComponent({
         getMessages(props.startDate, props.rules).concat(getMessages(props.endDate, props.rules));
     });
 
-    const innerStartDateChange = (value: string) => {
-      debouncedStartDate(value);
+    // `null` : champ effacé, ce que `clearable: false` exclut ; traité comme vide.
+    const innerStartDateChange = (value: string | null) => {
+      debouncedStartDate(value ?? "");
     };
 
     const onStartDateChange = (value: string) => {
@@ -225,8 +226,8 @@ export default defineComponent({
 
     const debouncedStartDate = _.debounce(onStartDateChange, 1000);
 
-    const innerEndDateChange = (value: string) => {
-      debouncedEndDate(value);
+    const innerEndDateChange = (value: string | null) => {
+      debouncedEndDate(value ?? "");
     };
 
     const onEndDateChange = (value: string) => {
@@ -371,7 +372,7 @@ export default defineComponent({
       emit("update", { startDate: innerStartDate.value, endDate: innerEndDate.value });
     };
 
-    const innerDateValueChange = (value: number) => {
+    const innerDateValueChange = (value: number | null) => {
       innerDateValue.value = value ? value : 1;
 
       switch (innerDateSetting.value) {

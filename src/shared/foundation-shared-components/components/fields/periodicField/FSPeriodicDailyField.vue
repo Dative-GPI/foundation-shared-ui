@@ -42,7 +42,7 @@
 </template>
 
 <script lang="ts">
-import { ref, defineComponent, computed } from "vue";
+import { ref, defineComponent, computed, type PropType } from "vue";
 
 import { ColorEnum } from "@dative-gpi/foundation-shared-components/models";
 
@@ -62,9 +62,11 @@ export default defineComponent({
     FSRow
   },
   props: {
+    // `null` : pas de périodicité, le nombre est vide.
     modelValue: {
-      type: Array<string>,
-      required: true
+      type: Array as PropType<string[] | null>,
+      required: false,
+      default: null
     },
     disabled: {
       type: Boolean,
@@ -80,21 +82,24 @@ export default defineComponent({
 
     const selectedConfiguration = ref("custom");
 
-    const days = computed((): number => {
-      if (isNaN(parseInt(props.modelValue[2].replace("*/", "")))) {
-        return 0
-      }
-      return parseInt(props.modelValue[2].replace("*/", ""));
+    const days = computed((): number | null => {
+      const value = parseInt((props.modelValue?.[2] ?? "").replace("*/", ""));
+      return isNaN(value) ? null : value;
     });
 
     const time = computed((): number => {
-      if (isNaN(parseInt(props.modelValue[0])) || isNaN(parseInt(props.modelValue[1]))) {
+      if (props.modelValue == null || isNaN(parseInt(props.modelValue[0])) || isNaN(parseInt(props.modelValue[1]))) {
         return 0;
       }
       return ((parseInt(props.modelValue[0])) + (parseInt(props.modelValue[1]) * 60)) * 60 * 1000;
     });
 
-    const onUpdateDays = (value: number): void => {
+    // Nombre de jours vidé (`null`) : pas de périodicité.
+    const onUpdateDays = (value: number | null): void => {
+      if (value == null) {
+        emit("update:modelValue", null);
+        return;
+      }
       const hours = Math.floor(value / (60 * 60 * 1000));
       const minutes = Math.floor(value / (60 * 1000) % 60);
       emit("update:modelValue", [`${minutes}`, `${hours}`, `*/${value}`, "*", "*"]);
@@ -103,7 +108,7 @@ export default defineComponent({
     const onUpdateHours = (value: number): void => {
       const hours = Math.floor(value / (60 * 60 * 1000));
       const minutes = Math.floor(value / (60 * 1000) % 60);
-      emit("update:modelValue", [`${minutes}`, `${hours}`, `*/${days.value}`, "*", "*"]);
+      emit("update:modelValue", days.value == null ? null : [`${minutes}`, `${hours}`, `*/${days.value}`, "*", "*"]);
     };
 
     return {

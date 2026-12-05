@@ -129,7 +129,7 @@ export default defineComponent({
     const lights = getColors(ColorEnum.Light);
     const darks = getColors(ColorEnum.Dark);
     
-    const innerTime = ref(0);
+    const innerTime = ref<number | null>(0);
     const selectedUnit = ref(timeScale[0]);
 
     const style = computed((): StyleValue => {
@@ -167,9 +167,10 @@ export default defineComponent({
 
     const messages = computed((): string[] => props.messages ?? getMessages(props.modelValue, props.rules));
 
-    const onSubmitValue = (value: number): void => {
+    // Vidé (`null`) : pas de durée.
+    const onSubmitValue = (value: number | null): void => {
       innerTime.value = value;
-      emit("update:modelValue", innerTime.value * selectedUnit.value.id);
+      emit("update:modelValue", value == null ? null : value * selectedUnit.value.id);
     };
 
     const onSubmitTimeScale = (value: number): void => {
@@ -178,7 +179,7 @@ export default defineComponent({
         return;
       }
       selectedUnit.value = newUnit;
-      emit("update:modelValue", innerTime.value * selectedUnit.value.id);
+      emit("update:modelValue", innerTime.value == null ? null : innerTime.value * selectedUnit.value.id);
     };
 
     const reset = (): void => {

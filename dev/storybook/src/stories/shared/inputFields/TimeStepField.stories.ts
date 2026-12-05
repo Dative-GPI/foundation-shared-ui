@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/vue3-vite';
+import { expect, fn } from "storybook/test";
 
 import FSTimeStepField from "@dative-gpi/foundation-shared-components/components/fields/FSTimeStepField.vue";
 
@@ -43,5 +44,18 @@ export const Empty: Story = {
   args: {
     label: "Time step",
     modelValue: null
+  }
+};
+
+// Vidé, le champ n'a plus de pas de temps : il émet `null` (pas `{ value: 0, unit }`).
+export const EmptiedEmitsNull: Story = {
+  args: {
+    label: "Time step",
+    modelValue: { unit: 4, value: 5 },
+    "onUpdate:modelValue": fn()
+  },
+  play: async ({ canvas, userEvent, args }) => {
+    await userEvent.clear(await canvas.findByDisplayValue("5"));
+    await expect(args["onUpdate:modelValue"]).toHaveBeenLastCalledWith(null);
   }
 };

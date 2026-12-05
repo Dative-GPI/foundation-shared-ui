@@ -49,7 +49,7 @@
 </template>
 
 <script lang="ts">
-import { ref, defineComponent, computed } from "vue";
+import { ref, defineComponent, computed, type PropType } from "vue";
 
 import { ColorEnum } from "@dative-gpi/foundation-shared-components/models";
 
@@ -71,9 +71,11 @@ export default defineComponent({
     FSRow
   },
   props: {
+    // `null` : pas de périodicité, le nombre est vide.
     modelValue: {
-      type: Array<string>,
-      required: true
+      type: Array as PropType<string[] | null>,
+      required: false,
+      default: null
     },
     disabled: {
       type: Boolean,
@@ -89,28 +91,31 @@ export default defineComponent({
 
     const selectedConfiguration = ref("custom");
 
-    const day = computed((): number => {
-      if (isNaN(parseInt(props.modelValue[2]))) {
-        return 0;
-      }
-      return parseInt(props.modelValue[2]);
+    const day = computed((): number | null => {
+      const value = parseInt(props.modelValue?.[2] ?? "");
+      return isNaN(value) ? null : value;
     });
 
     const month = computed((): number => {
-      if (isNaN(parseInt(props.modelValue[3]))) {
+      if (props.modelValue == null || isNaN(parseInt(props.modelValue[3]))) {
         return 0;
       }
       return parseInt(props.modelValue[3]);
     });
 
     const time = computed((): number => {
-      if (isNaN(parseInt(props.modelValue[0])) || isNaN(parseInt(props.modelValue[1]))) {
+      if (props.modelValue == null || isNaN(parseInt(props.modelValue[0])) || isNaN(parseInt(props.modelValue[1]))) {
         return 0;
       }
       return ((parseInt(props.modelValue[0])) + (parseInt(props.modelValue[1]) * 60)) * 60 * 1000;
     });
 
-    const onUpdateDay = (value: number): void => {
+    // Jour vidé (`null`) : pas de périodicité.
+    const onUpdateDay = (value: number | null): void => {
+      if (value == null) {
+        emit("update:modelValue", null);
+        return;
+      }
       const hours = Math.floor(value / (60 * 60 * 1000));
       const minutes = Math.floor(value / (60 * 1000) % 60);
       emit("update:modelValue", [`${minutes}`, `${hours}`, `${value}`, `${month.value}`, "*"]);
@@ -119,13 +124,13 @@ export default defineComponent({
     const onUpdateHours = (value: number): void => {
       const hours = Math.floor(value / (60 * 60 * 1000));
       const minutes = Math.floor(value / (60 * 1000) % 60);
-      emit("update:modelValue", [`${minutes}`, `${hours}`, `${day.value}`, `${month.value}`, "*"]);
+      emit("update:modelValue", day.value == null ? null : [`${minutes}`, `${hours}`, `${day.value}`, `${month.value}`, "*"]);
     };
 
     const onUpdateMonth = (value: number): void => {
       const hours = Math.floor(value / (60 * 60 * 1000));
       const minutes = Math.floor(value / (60 * 1000) % 60);
-      emit("update:modelValue", [`${minutes}`, `${hours}`, `${day.value}`, `${value}`, "*"]);
+      emit("update:modelValue", day.value == null ? null : [`${minutes}`, `${hours}`, `${day.value}`, `${value}`, "*"]);
     };
 
     return {

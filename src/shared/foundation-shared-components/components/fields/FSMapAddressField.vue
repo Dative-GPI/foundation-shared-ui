@@ -32,14 +32,14 @@
           :modelValue="actualLatitude"
           :clearable="false"
           :rules="[NumberRules.max(90), NumberRules.min(-90), NumberRules.required()]"
-          @update:modelValue="onNewLatLng($event, actualLongitude ?? 0, true)"
+          @update:modelValue="onNewLatLng($event, actualLongitude, true)"
         />
         <FSNumberField
           :label="$tr('ui.location.longitude', 'Longitude')"
           :modelValue="actualLongitude"
           :clearable="false"
           :rules="[NumberRules.max(180), NumberRules.min(-180), NumberRules.required()]"
-          @update:modelValue="onNewLatLng(actualLatitude ?? 0, $event, true)"
+          @update:modelValue="onNewLatLng(actualLatitude, $event, true)"
         />
       </FSRow>
     </FSCol>
@@ -131,7 +131,14 @@ export default defineComponent({
 
     const reverseSearchDebounced = debounceAsync(reverseSearch, 500);
     
-    const onNewLatLng = async (lat: number|string, lng: number|string, debounced: boolean) => {
+    const onNewLatLng = async (lat: number | string | null, lng: number | string | null, debounced: boolean) => {
+      // Une coordonnée vidée : pas d'adresse. Les champs gardent l'autre coordonnée.
+      if (lat == null || lng == null) {
+        actualLatitude.value = typeof lat === "string" ? parseFloat(lat) : lat;
+        actualLongitude.value = typeof lng === "string" ? parseFloat(lng) : lng;
+        emit("update:modelValue", null);
+        return;
+      }
       if(typeof lat === "string") {
         lat = parseFloat(lat);
         if(isNaN(lat)) {
