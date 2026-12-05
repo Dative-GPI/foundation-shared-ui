@@ -60,12 +60,13 @@
             >
               <FSCalendar
                 :color="props.color"
-                v-model="actualDate"
+                v-model="actualParts.date"
               />
               <FSButton
                 width="100%"
                 :color="props.color"
                 :label="$tr('ui.common.validate', 'Validate')"
+                :disabled="!canCommit"
                 @click="tabs++"
               />
             </FSCol>
@@ -75,12 +76,13 @@
             >
               <FSClock
                 :color="props.color"
-                v-model="actualTime"
+                v-model="actualParts.time"
               />
               <FSButton
                 width="100%"
                 :color="props.color"
                 :label="$tr('ui.common.validate', 'Validate')"
+                :disabled="!canCommit"
                 @click="onSubmit"
               />
             </FSCol>
@@ -156,12 +158,13 @@
             >
               <FSCalendar
                 :color="props.color"
-                v-model="actualDate"
+                v-model="actualParts.date"
               />
               <FSButton
                 width="100%"
                 :color="props.color"
                 :label="$tr('ui.common.validate', 'Validate')"
+                :disabled="!canCommit"
                 @click="tabs++"
               />
             </FSCol>
@@ -177,12 +180,13 @@
             >
               <FSClock
                 :color="props.color"
-                v-model="actualTime"
+                v-model="actualParts.time"
               />
               <FSButton
                 width="100%"
                 :color="props.color"
                 :label="$tr('ui.common.validate', 'Validate')"
+                :disabled="!canCommit"
                 @click="onSubmit"
               />
             </FSCol>
@@ -196,7 +200,7 @@
 <script lang="ts">
 import { computed, defineComponent, type PropType, ref, watch } from "vue";
 
-import { useBreakpoints, useRules } from "@dative-gpi/foundation-shared-components/composables";
+import { useBreakpoints, useRules, useTransaction } from "@dative-gpi/foundation-shared-components/composables";
 import { type ColorBase, ColorEnum } from "@dative-gpi/foundation-shared-components/models";
 import { useAppTimeZone, useDateFormat } from "@dative-gpi/foundation-shared-services/composables";
 
@@ -276,8 +280,22 @@ export default defineComponent({
     const menu = ref(false);
     const tabs = ref(0);
 
-    const actualDate = ref<number | null>(null);
-    const actualTime = ref(0);
+    // Transaction : la date puis l'heure se choisissent dans le menu (ou le dialog sur mobile) sur une copie, reprise de
+    // la valeur à chaque ouverture ; le parent ne reçoit rien avant « Validate », désactivé tant qu'aucune date n'est
+    // choisie (l'heure seule ne donne pas de date).
+    const { actualParts, canCommit, begin, commit } = useTransaction<number, { date: number | null, time: number }>({
+      modelValue: () => props.modelValue,
+      fromValue: (value) => {
+        if (value == null) {
+          return { date: null, time: 0 };
+        }
+        // FSClock donne des heures et minutes sans fuseau : l'heure est celle du fuseau de l'utilisateur.
+        const time = Math.floor((value + getUserOffset(value)) % (24 * 60 * 60 * 1000));
+        return { date: value - time, time };
+      },
+      toValue: (parts) => parts.date == null ? null : parts.date + parts.time,
+      emit: (value) => emit("update:modelValue", value)
+    });
 
     const messages = computed((): string[] => getMessages(props.modelValue, props.rules));
 
@@ -290,37 +308,21 @@ export default defineComponent({
 
     const onClear = (): void => {
       emit("update:modelValue", null);
-      actualDate.value = null;
-      actualTime.value = 0;
     };
 
     const onSubmit = (): void => {
-      emit("update:modelValue", (actualDate.value ?? 0) + actualTime.value);
-      dialog.value = false;
-      menu.value = false;
-    };
-
-    const reset = (): void => {
-      if (props.modelValue) {
-        // FSClock just gives two numbers without consideration for the time zone
-        // We must adjust the time to the user's time zone
-        actualTime.value = Math.floor((props.modelValue + getUserOffset(props.modelValue)) % (24 * 60 * 60 * 1000));
-        actualDate.value = props.modelValue - actualTime.value;
-      }
-      else {
-        actualDate.value = null;
-        actualTime.value = 0;
+      if (commit()) {
+        dialog.value = false;
+        menu.value = false;
       }
     };
-
-    watch(() => props.modelValue, () => {
-      reset();
-    }, { immediate: true });
 
     watch([menu, dialog], (): void => {
-      if (!menu.value && !dialog.value) {
-        setTimeout(() => tabs.value = 0, 290);
+      if (menu.value || dialog.value) {
+        begin();
+        return;
       }
+      setTimeout(() => tabs.value = 0, 290);
     });
 
     return {
@@ -328,8 +330,8 @@ export default defineComponent({
       isExtraSmall,
       validateOn,
       ColorEnum,
-      actualDate,
-      actualTime,
+      actualParts,
+      canCommit,
       messages,
       dialog,
       menu,
