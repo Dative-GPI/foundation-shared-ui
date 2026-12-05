@@ -27,7 +27,7 @@ Les dépendances entre paquets ne remontent jamais : shared n'importe rien de co
 ## Commandes
 
 - Vérifier (lint, types, tests unitaires, tests de stories, build Storybook, comme la CI) : `python3 .claude/skills/verifying-changes/scripts/verify.py`
-- Séparément : `npm run lint`, `npm run type-check`, `npm test` (unitaires), `npm run test:stories [fichiers…]` (stories, dans Docker)
+- Séparément : `npm run lint`, `npm run type-check` (lib, tests et exemples Storybook ; les exemples seuls : `npm run type-check:examples`), `npm test` (unitaires), `npm run test:stories [fichiers…]` (stories, dans Docker)
 - Storybook local : `npm run storybook -w foundation-storybook`
 
 ## Flux de travail

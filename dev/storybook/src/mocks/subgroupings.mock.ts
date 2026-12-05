@@ -43,6 +43,7 @@ export const SUBGROUPINGS: SubgroupingInfosDTO[] = [
         groupingId: "grouping2",
         groupingLabel: "Usage production",
         icon: "mdi-snowflake",
+        deviceOrganisationsCount: 7
     },
     {
         id: "subgrouping5",
@@ -53,6 +54,7 @@ export const SUBGROUPINGS: SubgroupingInfosDTO[] = [
         groupingId: "grouping2",
         groupingLabel: "Usage production",
         icon: "mdi-flash-outline",
+        deviceOrganisationsCount: 8
     },
     {
         id: "subgrouping6",
@@ -63,6 +65,7 @@ export const SUBGROUPINGS: SubgroupingInfosDTO[] = [
         groupingId: "grouping3",
         groupingLabel: "Usage remontées mécaniques",
         icon: "mdi-engine",
+        deviceOrganisationsCount: 9
     },
     {
         id: "subgrouping7",
@@ -73,6 +76,7 @@ export const SUBGROUPINGS: SubgroupingInfosDTO[] = [
         groupingId: "grouping3",
         groupingLabel: "Usage remontées mécaniques",
         icon: "mdi-undo",
+        deviceOrganisationsCount: 10
     },
     {
         id: "subgrouping8",
@@ -83,6 +87,7 @@ export const SUBGROUPINGS: SubgroupingInfosDTO[] = [
         groupingId: "grouping3",
         groupingLabel: "Usage remontées mécaniques",
         icon: "mdi-transmission-tower",
+        deviceOrganisationsCount: 11
     },
     {
         id: "subgrouping9",
@@ -93,6 +98,7 @@ export const SUBGROUPINGS: SubgroupingInfosDTO[] = [
         groupingId: "grouping3",
         groupingLabel: "Usage remontées mécaniques",
         icon: "mdi-cog",
+        deviceOrganisationsCount: 12
     },
     {
         id: "subgrouping10",
@@ -103,6 +109,7 @@ export const SUBGROUPINGS: SubgroupingInfosDTO[] = [
         groupingId: "grouping3",
         groupingLabel: "Usage remontées mécaniques",
         icon: "mdi-shield-check",
+        deviceOrganisationsCount: 13
     },
     {
         id: "subgrouping11",
@@ -113,5 +120,6 @@ export const SUBGROUPINGS: SubgroupingInfosDTO[] = [
         groupingId: "grouping3",
         groupingLabel: "Usage remontées mécaniques",
         icon: "mdi-wrench",
+        deviceOrganisationsCount: 14
     }
 ];
