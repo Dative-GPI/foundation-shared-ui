@@ -66,7 +66,7 @@ export function debounceAsync<T, U extends any[]>(
   callback: (...args: U) => Promise<T>,
   wait: number,
 ): (...args: U) => Promise<T> {
-  let timeoutId: number | null = null;
+  let timeoutId: ReturnType<typeof setTimeout> | null = null;
   let rejectPromise: (((reason?: any) => void) | null) = null;
 
   return (...args: U) => {
