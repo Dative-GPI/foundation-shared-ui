@@ -64,7 +64,8 @@ export const AutocompleteRules = {
 };
 
 export const TimeRules = {
-    required: (message: string | undefined = undefined) => (value: number) => !!value || (message ?? $tr("ui.rules.required", "Required")),
+    // Une durée de 0 est une valeur ; seul un champ vide (`null`) manque.
+    required: (message: string | undefined = undefined) => (value: number | null) => value != null || (message ?? $tr("ui.rules.required", "Required")),
     min: (min: number, message: string | undefined = undefined) => (value: number) => value >= min || (message ?? $tr("ui.rules.time-min", "Must be more than {0}", getTimeBestString(min))),
     max: (max: number, message: string | undefined = undefined) => (value: number) => value <= max || (message ?? $tr("ui.rules.time-max", "Must be less than {0}", getTimeBestString(max)))
 };
