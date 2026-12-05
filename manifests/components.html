@@ -626,7 +626,7 @@
 <main>
   <div class="wrap">
     <div class="note ok" style="margin-bottom: 16px;">
-              Using <code>vue-component-meta</code>. Generation took <strong>0.0s</strong>.
+              Using <code>vue-component-meta</code>. Generation took <strong>0.1s</strong>.
             </div>
     <h2 class="section-title">Components</h2>
     <div class="grid" role="list">
@@ -45219,8 +45219,8 @@ export const Compositions: Story = {
     <div class="note err">
       <div class="note-title">API error</div>
       <div class="note-body"><pre><code>We could not detect the component from your story file. Specify meta.component.
-src/stories/shared/animations/CountUpAnimation.stories.ts: (12:0)
-&gt; 12 | const meta: Meta&lt;typeof CountUpDemo&gt; = {
+src/stories/shared/animations/CountUpAnimation.stories.ts: (10:0)
+&gt; 10 | const meta: Meta&lt;typeof CountUpDemo&gt; = {
      | ^
 
 ./src/stories/shared/animations/CountUpAnimation.stories.ts:
@@ -45232,8 +45232,6 @@ import { useCountUp } from &quot;@dative-gpi/foundation-shared-components/compos
 import { useElementVisibility } from &quot;@dative-gpi/foundation-shared-components/composables&quot;;
 import FSCol from &quot;@dative-gpi/foundation-shared-components/components/FSCol.vue&quot;;
 import FSText from &quot;@dative-gpi/foundation-shared-components/components/FSText.vue&quot;;
-
-import { captureVueWarnings } from &quot;../../utils/vueWarnings&quot;;
 
 const meta: Meta&lt;typeof CountUpDemo&gt; = {
   title: &quot;Shared/Animations/useCountUp&quot;,
@@ -45330,7 +45328,6 @@ export const Default: Story = {
 
 // useElementVisibility observe l&#39;élément sans rien écrire dans la console : un console.log de l&#39;instance de
 // composant faisait énumérer ses clés (&quot;Avoid app logic that relies on enumerating keys&quot;).
-let visibleWarnings: ReturnType&lt;typeof captureVueWarnings&gt;;
 let visibleLog: ReturnType&lt;typeof spyOn&gt;;
 export const StartOnVisible: Story = {
   args: {
@@ -45340,16 +45337,13 @@ export const StartOnVisible: Story = {
     startOnVisible: true,
   },
   beforeEach: () =&gt; {
-    visibleWarnings = captureVueWarnings();
     visibleLog = spyOn(console, &quot;log&quot;);
     return () =&gt; {
-      visibleWarnings.restore();
       visibleLog.mockRestore();
     };
   },
   play: async () =&gt; {
     await expect(visibleLog).not.toHaveBeenCalled();
-    await expect(visibleWarnings.messages()).toEqual([]);
   },
   render: (args) =&gt; ({
     components: { FSCol, FSText },
@@ -46633,8 +46627,8 @@ export const Compositions: Story = {
     <div class="note err">
       <div class="note-title">API error</div>
       <div class="note-body"><pre><code>We could not detect the component from your story file. Specify meta.component.
-src/stories/shared/animations/CountUpAnimation.stories.ts: (12:0)
-&gt; 12 | const meta: Meta&lt;typeof CountUpDemo&gt; = {
+src/stories/shared/animations/CountUpAnimation.stories.ts: (10:0)
+&gt; 10 | const meta: Meta&lt;typeof CountUpDemo&gt; = {
      | ^
 
 ./src/stories/shared/animations/CountUpAnimation.stories.ts:
@@ -46646,8 +46640,6 @@ import { useCountUp } from &quot;@dative-gpi/foundation-shared-components/compos
 import { useElementVisibility } from &quot;@dative-gpi/foundation-shared-components/composables&quot;;
 import FSCol from &quot;@dative-gpi/foundation-shared-components/components/FSCol.vue&quot;;
 import FSText from &quot;@dative-gpi/foundation-shared-components/components/FSText.vue&quot;;
-
-import { captureVueWarnings } from &quot;../../utils/vueWarnings&quot;;
 
 const meta: Meta&lt;typeof CountUpDemo&gt; = {
   title: &quot;Shared/Animations/useCountUp&quot;,
@@ -46744,7 +46736,6 @@ export const Default: Story = {
 
 // useElementVisibility observe l&#39;élément sans rien écrire dans la console : un console.log de l&#39;instance de
 // composant faisait énumérer ses clés (&quot;Avoid app logic that relies on enumerating keys&quot;).
-let visibleWarnings: ReturnType&lt;typeof captureVueWarnings&gt;;
 let visibleLog: ReturnType&lt;typeof spyOn&gt;;
 export const StartOnVisible: Story = {
   args: {
@@ -46754,16 +46745,13 @@ export const StartOnVisible: Story = {
     startOnVisible: true,
   },
   beforeEach: () =&gt; {
-    visibleWarnings = captureVueWarnings();
     visibleLog = spyOn(console, &quot;log&quot;);
     return () =&gt; {
-      visibleWarnings.restore();
       visibleLog.mockRestore();
     };
   },
   play: async () =&gt; {
     await expect(visibleLog).not.toHaveBeenCalled();
-    await expect(visibleWarnings.messages()).toEqual([]);
   },
   render: (args) =&gt; ({
     components: { FSCol, FSText },
