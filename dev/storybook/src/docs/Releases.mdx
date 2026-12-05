@@ -211,13 +211,11 @@ export default defineComponent({
 
 Also, with nothing to do:
 
-- `FSClock` and `FSPlotPerSelector` no longer emit back a value your application sets; `FSPlotPerSelector` emits
-  "Personalized" without a grouping as `{ plotPer: PlotPer.Grouping, groupingId: null }`, as before.
+- `FSClock` no longer emits back a value your application sets.
 - `FSColorField` follows an `opacityValue` changed alone (it waited for a `modelValue` change).
 
 Stories that check it: the `emptied-part` story of `shared-components-input-fields-durationfield` and
-`shared-components-input-fields-termfield`, `shared-components-clock--emits-only-on-change`,
-`core-components-selects-plotperselector--emits-only-on-change`.
+`shared-components-input-fields-termfield`, and `shared-components-clock--emits-only-on-change`.
 
 ### Other fixes
 

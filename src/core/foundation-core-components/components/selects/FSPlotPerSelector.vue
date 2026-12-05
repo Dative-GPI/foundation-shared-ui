@@ -9,23 +9,21 @@
       :label="props.label ?? $tr('ui.common.plot-per','Plot per')"
       :items="plotPerItems"
       v-bind="props.plotPerSelectorProps"
-      :modelValue="plotPer"
-      @update:modelValue="onUpdatePlotPer"
+      v-model="actualPlotPer"
     />
     <FSAutocompleteGrouping
-      v-if="plotPer === PlotPer.Grouping && showGroupingAutocomplete"
+      v-if="actualPlotPer === PlotPer.Grouping && showGroupingAutocomplete"
       :hideHeader="props.hideHeader"
       :clearable="props.clearable"
       :toggleSetDisabled="true"
       v-bind="props.groupingAutocompleteProps"
-      :modelValue="groupingId"
-      @update:modelValue="onUpdateGroupingId"
+      v-model="actualGroupingId"
     />
   </FSRow>
 </template>
 
 <script lang="ts">
-import { computed, defineComponent, type PropType } from "vue";
+import { computed, defineComponent, ref, watch, type PropType } from "vue";
 
 import { PlotPer } from "@dative-gpi/foundation-shared-domain/enums";
 
@@ -89,6 +87,8 @@ export default defineComponent({
   },
   emits: ["update:modelValue"],
   setup(props, { emit }) {
+    const actualPlotPer = ref(PlotPer.None);
+    const actualGroupingId = ref<string | null>(null)
     
     const plotPerItems = computed(()=>{
       if (props.allowedPlotPers != null) {
@@ -107,25 +107,22 @@ export default defineComponent({
       });
     });
 
-    // Le mode et le groupement se lisent dans la valeur : « par groupement » sans groupement est une valeur à part
-    // entière (un modèle de tableau de bord dont le groupement est choisi ensuite), le composant n'a rien à garder.
-    const plotPer = computed((): PlotPer => props.modelValue?.plotPer ?? plotPerItems.value[0].id);
-    const groupingId = computed((): string | null => props.modelValue?.groupingId ?? null);
+    watch(() => props.modelValue, (newVal) => {
+      actualPlotPer.value = newVal?.plotPer ?? plotPerItems.value[0].id;
+      actualGroupingId.value = newVal?.groupingId ?? null;
+    }, { immediate: true });
 
-    const onUpdatePlotPer = (value: PlotPer): void => {
-      emit("update:modelValue", { plotPer: value, groupingId: groupingId.value });
-    };
-
-    const onUpdateGroupingId = (value: string | null): void => {
-      emit("update:modelValue", { plotPer: plotPer.value, groupingId: value });
-    };
+    watch([actualPlotPer, actualGroupingId], () => {
+      emit("update:modelValue", {
+        plotPer: actualPlotPer.value,
+        groupingId: actualGroupingId.value
+      });
+    });
 
     return {
       props,
-      groupingId,
-      plotPer,
-      onUpdateGroupingId,
-      onUpdatePlotPer,
+      actualGroupingId,
+      actualPlotPer,
       plotPerItems,
       PlotPer
     }
