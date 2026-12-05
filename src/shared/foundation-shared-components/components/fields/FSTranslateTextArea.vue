@@ -92,7 +92,7 @@ import { type ColorBase, ColorEnum } from "@dative-gpi/foundation-shared-compone
 import { useAppLanguages } from "@dative-gpi/foundation-shared-services/composables";
 import type { Translation } from "@dative-gpi/foundation-shared-components/models";
 
-import { useColors } from "../../composables";
+import { useColors, useTransaction } from "../../composables";
 
 import FSDialogSubmit from "../FSDialogSubmit.vue";
 import FSTextArea from "./FSTextArea.vue";
@@ -165,7 +165,14 @@ export default defineComponent({
     
     const dialog = ref(false);
 
-    const actualTranslations = ref<Translation[]>(props.translations);
+    // Transaction : les traductions se modifient dans le dialog sur une copie, recopiée à chaque ouverture ; le parent ne
+    // reçoit rien avant « Validate ».
+    const { actualParts: actualTranslations, begin, commit } = useTransaction<Translation[], Translation[]>({
+      modelValue: () => props.translations,
+      fromValue: (value) => value ?? [],
+      toValue: (parts) => parts,
+      emit: (value) => emit("update:translations", value)
+    });
 
     const lights = getColors(ColorEnum.Light);
     const darks = getColors(ColorEnum.Dark);
@@ -215,13 +222,15 @@ export default defineComponent({
     const onSubmit = (): void => {
       dialog.value = false;
       if (!props.disabled) {
-        emit("update:translations", actualTranslations.value);
+        commit();
       }
     };
 
-    watch(() => props.translations, (newVal) => {
-      actualTranslations.value = newVal;
-    }, { immediate: true, deep: true });
+    watch(dialog, (open) => {
+      if (open) {
+        begin();
+      }
+    });
 
     return {
       props,

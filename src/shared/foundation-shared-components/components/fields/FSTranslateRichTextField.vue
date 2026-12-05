@@ -79,10 +79,11 @@
 </template>
 
 <script lang="ts">
-import { defineComponent, type PropType, ref, watch } from "vue";
+import { defineComponent, type PropType, watch } from "vue";
 
 import { useAppLanguages } from "@dative-gpi/foundation-shared-services/composables";
 
+import { useTransaction } from "../../composables";
 import { emptyLexicalState } from "../../utils";
 
 import FSButtonCancelLabel from "../buttons/FSButtonCancelLabel.vue";
@@ -92,6 +93,11 @@ import FSIcon from "../FSIcon.vue";
 import FSSpan from "../FSSpan.vue";
 import FSCol from "../FSCol.vue";
 import FSRow from "../FSRow.vue";
+
+interface RichTextTranslation {
+  languageCode: string;
+  [key: string]: string | object | null;
+}
 
 export default defineComponent({
   name: "FSTranslateRichTextField",
@@ -119,10 +125,7 @@ export default defineComponent({
       default: null
     },
     translations: {
-      type: Array as PropType<{
-        languageCode: string;
-        [key: string]: string | object | null;
-      }[]>,
+      type: Array as PropType<RichTextTranslation[]>,
       required: false,
       default: () => []
     },
@@ -136,10 +139,18 @@ export default defineComponent({
   setup(props, { emit }) {
     const { languages } = useAppLanguages();
 
-    const actualTranslations = ref<{
-      languageCode: string;
-      [key: string]: string | object | null;
-    }[]>([]);
+    // Transaction : les traductions se modifient sur une copie, reprise des traductions du parent à chaque ouverture
+    // (`translationsExpanded`) ; le parent ne reçoit rien avant « Validate translations ». Un texte reçu en objet
+    // (état Lexical) est édité en chaîne.
+    const { actualParts: actualTranslations, begin, commit } = useTransaction<RichTextTranslation[], RichTextTranslation[]>({
+      modelValue: () => props.translations,
+      fromValue: (value) => (value ?? []).map((translation) => {
+        const text = translation[props.property];
+        return text == null || typeof text === "string" ? translation : { ...translation, [props.property]: JSON.stringify(text) };
+      }),
+      toValue: (parts) => parts,
+      emit: (value) => emit("update:translations", value)
+    });
 
     const getTranslation = (languageCode: string): string | object => {
       if (!actualTranslations.value) {
@@ -174,7 +185,7 @@ export default defineComponent({
 
     const onSubmitTranslations = (): void => {
       if (!props.disabled) {
-        emit("update:translations", actualTranslations.value);
+        commit();
       }
       emit("update:translationsExpanded", false);
     };
@@ -183,17 +194,11 @@ export default defineComponent({
       emit("update:translationsExpanded", false);
     };
 
-    watch(() => props.translations, (newTranslations) => {
-      actualTranslations.value = newTranslations.map((translation) => {
-        if(translation[props.property] == null || typeof translation[props.property] === "string"){
-          return translation;
-        }
-        return {
-          ...translation,
-          [props.property]: JSON.stringify(translation[props.property])
-        }
-      });
-    }, { immediate: true, deep: true });
+    watch(() => props.translationsExpanded, (expanded) => {
+      if (expanded) {
+        begin();
+      }
+    });
 
     return {
       props,
