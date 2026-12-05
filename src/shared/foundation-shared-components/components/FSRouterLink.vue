@@ -19,14 +19,14 @@
 
 <script lang="ts">
 import { computed, defineComponent, type PropType } from "vue";
-import { RouterLink, type RouteLocation } from "vue-router";
+import { RouterLink, type RouteLocationRaw } from "vue-router";
 import { useRouting } from "@dative-gpi/foundation-shared-services/composables";
 
 export default defineComponent({
   name: "FSRouterLink",
   props: {
     to: {
-      type: Object as PropType<RouteLocation | null>,
+      type: [String, Object] as PropType<RouteLocationRaw | null>,
       default: null
     },
     href: {

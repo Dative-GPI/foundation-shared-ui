@@ -78,7 +78,7 @@
 
 <script lang="ts">
 import _ from "lodash";
-import type { RouteLocation } from "vue-router";
+import type { RouteLocationRaw } from "vue-router";
 import { defineComponent, type PropType, watch } from "vue";
 
 import {ColorEnum} from "@dative-gpi/foundation-shared-components/models";
@@ -113,7 +113,7 @@ export default defineComponent({
       default: null
     },
     itemTo: {
-      type: Function as PropType<(item: ModelInfos) => Partial<RouteLocation>>,
+      type: Function as PropType<(item: ModelInfos) => RouteLocationRaw>,
       required: false
     },
     selectable: {

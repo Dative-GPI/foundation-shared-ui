@@ -46,7 +46,7 @@
 
 <script lang="ts">
 import _ from "lodash";
-import type { RouteLocation } from "vue-router";
+import type { RouteLocationRaw } from "vue-router";
 import { defineComponent, type PropType, watch } from "vue";
 
 import { useLocations } from "@dative-gpi/foundation-core-services/composables";
@@ -81,7 +81,7 @@ export default defineComponent({
       default: true
     },
     itemTo: {
-      type: Function as PropType<(item: LocationInfos) => Partial<RouteLocation>>,
+      type: Function as PropType<(item: LocationInfos) => RouteLocationRaw>,
       required: false
     },
     singleSelect: {

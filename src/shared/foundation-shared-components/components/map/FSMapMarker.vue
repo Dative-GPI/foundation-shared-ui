@@ -4,7 +4,7 @@
 
 <script lang="ts">
 import { inject, type PropType, type Ref, watch, ref, onUnmounted, computed } from "vue";
-import { type RouteLocation } from "vue-router";
+import { type RouteLocationRaw } from "vue-router";
 
 import { type Map, divIcon, type LatLng, marker, type Marker, type MarkerClusterGroup } from "leaflet";
 
@@ -46,7 +46,7 @@ export default {
       required: false
     },
     to: {
-      type: Object as PropType<RouteLocation | null>,
+      type: [String, Object] as PropType<RouteLocationRaw | null>,
       required: false
     }
   },

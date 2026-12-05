@@ -135,7 +135,7 @@
 
 <script lang="ts">
 import { computed, defineComponent, type PropType, useSlots } from "vue";
-import { type RouteLocation } from "vue-router";
+import { type RouteLocationRaw } from "vue-router";
 
 import { type ColorBase, ColorEnum } from "@dative-gpi/foundation-shared-components/models";
 import { innerAttrs, rootAttrs } from "@dative-gpi/foundation-shared-components/utils";
@@ -174,7 +174,7 @@ export default defineComponent({
       default: DEFAULT_PADDING
     },
     to: {
-      type: Object as PropType<RouteLocation | null>,
+      type: [String, Object] as PropType<RouteLocationRaw | null>,
       required: false,
       default: null
     },

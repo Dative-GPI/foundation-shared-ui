@@ -23,7 +23,7 @@
 <script lang="ts">
 import type { PropType} from "vue";
 import { defineComponent } from "vue";
-import { type RouteLocation } from "vue-router";
+import { type RouteLocationRaw } from "vue-router";
 
 import type { SubgroupingInfos } from "@dative-gpi/foundation-core-domain/models";
 
@@ -43,7 +43,7 @@ export default defineComponent({
       required: true
     },
     itemTo: {
-      type: Function as PropType<(item: SubgroupingInfos) => Partial<RouteLocation>>,
+      type: Function as PropType<(item: SubgroupingInfos) => RouteLocationRaw>,
       required: false
     },
     maxItems: {

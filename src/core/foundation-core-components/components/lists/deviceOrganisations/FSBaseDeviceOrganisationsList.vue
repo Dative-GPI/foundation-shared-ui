@@ -218,7 +218,7 @@
 
 <script lang="ts">
 import { computed, defineComponent, onMounted, type PropType, watch } from "vue";
-import { type RouteLocation } from "vue-router";
+import { type RouteLocationRaw } from "vue-router";
 import _ from "lodash";
 
 import { useTranslations as useTranslationsProvider } from "@dative-gpi/bones-ui";
@@ -282,7 +282,7 @@ export default defineComponent({
       default: false
     },
     itemTo: {
-      type: Function as PropType<(item: DeviceOrganisationInfos) => Partial<RouteLocation>>,
+      type: Function as PropType<(item: DeviceOrganisationInfos) => RouteLocationRaw>,
       required: false
     },
     alertTo: {

@@ -47,7 +47,7 @@
 
 <script lang="ts">
 import { defineComponent, watch } from "vue";
-import { type RouteLocation } from "vue-router";
+import { type RouteLocationRaw } from "vue-router";
 import type { PropType} from "vue";
 import _ from "lodash";
 
@@ -69,7 +69,7 @@ export default defineComponent({
   },
   props: {
     itemTo: {
-      type: Function as PropType<(item: GroupingInfos) => Partial<RouteLocation>>,
+      type: Function as PropType<(item: GroupingInfos) => RouteLocationRaw>,
       required: false
     },
     groupingFilters: {
