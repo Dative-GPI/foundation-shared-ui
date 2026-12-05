@@ -43,7 +43,7 @@ export const Default: Story = {
   render: (args) => ({
     components: { FSMetaValue },
     setup() {
-      return { ...args };
+      return { args };
     },
     template: `
     <FSMetaValue

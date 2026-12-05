@@ -5,10 +5,7 @@ import FSCol from "@dative-gpi/foundation-shared-components/components/FSCol.vue
 
 const meta = {
   title: 'Shared/Components/Global/Layout',
-  tags: ['autodocs'],
-  argTypes: {
-    onClick: { action: 'clicked' }
-  }
+  tags: ['autodocs']
 };
 
 export default meta;
