@@ -282,7 +282,7 @@ Also:
 
 ### Other fixes
 
-- `0` and `false` are values, not an empty field ([#PR](https://github.com/Dative-GPI/foundation-shared-ui/pull/PR)):
+- `0` and `false` are values, not an empty field ([#793](https://github.com/Dative-GPI/foundation-shared-ui/pull/793)):
   `FSMetaField` saves a number custom property set to `0` as `"0"` and a boolean one turned off as `"false"` (both were
   saved as `null`, stories `core-components-customproperties-metafield--number-zero-is-a-value` and
   `--boolean-false-is-a-value`); `TimeRules.required()` accepts a duration of `0` (it answered "Required"). Nothing to do.
