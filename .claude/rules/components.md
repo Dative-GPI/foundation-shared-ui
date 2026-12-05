@@ -27,7 +27,8 @@ paths:
 
 ## Affichage
 - Aucun `<style>` dans un composant : le SCSS vit dans `styles/`, avec des classes `fs-*`. Pas de `style="..."` littéral : une classe. `:style` seulement pour une valeur calculée (variable CSS).
-- Mise en page avec `FSRow` / `FSCol`, pas de `<div>`. Couleurs par `ColorEnum`, jamais par une chaîne.
+- Mise en page avec `FSRow` / `FSCol`, pas de `<div>`. Une couleur écrite dans notre code passe par `ColorEnum`, jamais par une chaîne littérale.
+- Une prop qui reçoit une couleur se type `ColorBase` (`string | ColorEnum`), ou `ColorBase[]` pour un dégradé, jamais `ColorEnum` seul : une entité (statut, alerte, catégorie…) porte souvent une couleur hors enum (`"#33FF33"`), qu'elle doit pouvoir passer telle quelle.
 - `core-components` n'utilise pas Vuetify directement (`<v-…>`) : il passe par les composants `FS*` de `shared-components`, dont c'est le rôle d'envelopper Vuetify.
 - Textes affichés : `$tr("clé.en-kebab-case", "Fallback anglais", ...paramètres)`, toujours avec le fallback anglais (règle ESLint `tr-kebab-case`).
 
