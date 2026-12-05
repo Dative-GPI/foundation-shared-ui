@@ -192,7 +192,7 @@
 
 <script lang="ts">
 import type { PropType} from "vue";
-import type { RouteLocation } from "vue-router";
+import type { RouteLocationRaw } from "vue-router";
 import { computed, defineComponent, watch } from "vue";
 import _ from "lodash";
 
@@ -260,7 +260,7 @@ export default defineComponent({
       default: false
     },
     itemTo: {
-      type: Function as PropType<(item: AlertInfos) => Partial<RouteLocation>>,
+      type: Function as PropType<(item: AlertInfos) => RouteLocationRaw>,
       required: false
     },
     selectable: {

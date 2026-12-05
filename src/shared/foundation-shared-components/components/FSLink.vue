@@ -19,7 +19,7 @@
 
 <script lang="ts">
 import { computed, defineComponent, type PropType, type StyleValue } from "vue";
-import { type RouteLocation } from "vue-router";
+import { type RouteLocationRaw } from "vue-router";
 
 import { useBreakpoints, useColors, useSlots } from "@dative-gpi/foundation-shared-components/composables";
 import { type ColorBase, ColorEnum } from "@dative-gpi/foundation-shared-components/models";
@@ -40,7 +40,7 @@ export default defineComponent({
       default: null
     },
     to: {
-      type: Object as PropType<RouteLocation | null>,
+      type: [String, Object] as PropType<RouteLocationRaw | null>,
       required: false,
       default: null
     },

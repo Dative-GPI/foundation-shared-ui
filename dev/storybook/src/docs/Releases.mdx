@@ -98,6 +98,11 @@ Stories that check it: `core-components-tiles-folder--selection-emits-once`, `sh
 - `FSEditImageUI` `aspectRatio` is a `number`.
 - `FSMenu` `scrollStrategy` takes Vuetify's values only.
 - `FSDataTable` `items` is declared and required.
+- Router targets take a `RouteLocationRaw`, like `<RouterLink :to>` and `router.push`: a path string, a named route with
+  params or a location object. `to` of `FSButton`, `FSCard`, `FSLink`, `FSRouterLink`, `FSMapMarker`, `FSTile` (a string
+  used to raise a Vue warning, story `shared-components-link--to-path`), and `itemTo` of the `FSBase*List`,
+  `FSBase*Explorer` and `FSSubgroupingsChipGroup` components (it returned a `Partial<RouteLocation>`). Nothing to do: a
+  cast written to get past the types can go.
 - `font="text-h4"` is removed from `FSText`, `FSLabel` and `FSDivider`, as from the design system: use another font.
 - `useRouting` also accepts any `RouteLocationRaw`. Nothing to do.
 

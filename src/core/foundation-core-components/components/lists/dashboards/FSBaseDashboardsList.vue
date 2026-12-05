@@ -25,7 +25,7 @@
 
 <script lang="ts">
 import { defineComponent, type PropType } from "vue";
-import type { RouteLocation } from "vue-router";
+import type { RouteLocationRaw } from "vue-router";
 
 import { DashboardExplorerElementType, DashboardType } from "@dative-gpi/foundation-shared-domain/enums";
 import type { DashboardExplorerElementFilters, DashboardExplorerElementInfos } from "@dative-gpi/foundation-core-domain/models";
@@ -53,7 +53,7 @@ export default defineComponent({
       ]
     },
     itemTo: {
-      type: Function as PropType<(item: DashboardExplorerElementInfos) => Partial<RouteLocation>>,
+      type: Function as PropType<(item: DashboardExplorerElementInfos) => RouteLocationRaw>,
       required: false
     },
     modelValue: {

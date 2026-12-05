@@ -73,7 +73,7 @@
 
 <script lang="ts">
 import { computed, defineComponent, type PropType, watch } from "vue";
-import { type RouteLocation } from "vue-router";
+import { type RouteLocationRaw } from "vue-router";
 import _ from "lodash";
 
 import type { SubgroupingFilters, SubgroupingInfos } from "@dative-gpi/foundation-core-domain/models";
@@ -107,7 +107,7 @@ export default defineComponent({
       default: null
     },
     itemTo: {
-      type: Function as PropType<(item: SubgroupingInfos) => Partial<RouteLocation>>,
+      type: Function as PropType<(item: SubgroupingInfos) => RouteLocationRaw>,
       required: false
     },
     subgroupingFilters: {

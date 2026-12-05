@@ -136,7 +136,7 @@
   
 <script lang="ts">
 import { computed, defineComponent, type PropType, ref, watch } from "vue";
-import { type RouteLocation } from "vue-router";
+import { type RouteLocationRaw } from "vue-router";
 import _ from "lodash";
   
 import { DashboardExplorerElementType } from "@dative-gpi/foundation-shared-domain/enums";
@@ -203,7 +203,7 @@ export default defineComponent({
       ]
     },
     itemTo: {
-      type: Function as PropType<(item: DashboardExplorerElementInfos) => Partial<RouteLocation>>,
+      type: Function as PropType<(item: DashboardExplorerElementInfos) => RouteLocationRaw>,
       required: false
     },
     selectable: {
