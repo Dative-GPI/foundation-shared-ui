@@ -1,9 +1,13 @@
+import { h } from "vue";
 import type { Meta, StoryObj } from '@storybook/vue3-vite';
 import { expect, fn } from "storybook/test";
 
 import { findTileCheckbox } from "../../utils/selection";
 
 import FSDashboardOrganisationTypeTile from "@dative-gpi/foundation-core-components/components/tiles/FSDashboardOrganisationTypeTile.vue";
+
+import DashboardOrganisationTypeVariations from "./examples/DashboardOrganisationTypeVariations.vue";
+import DashboardOrganisationTypeVariationsSource from "./examples/DashboardOrganisationTypeVariations.vue?raw";
 
 const meta = {
   title: 'Core/Components/Tiles/DashboardOrganisationType',
@@ -17,38 +21,15 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Variations: Story = {
+export const Default: Story = {
   args: {
-    args: {
-      values: [
-          "1",
-          "2",
-          "3"
-      ],
-      selected: [
-        false,
-        false,
-        false
-      ]
-    }
-  },
-  render: (args) => ({
-    components: { FSDashboardOrganisationTypeTile },
-    props: Object.keys(args),
-    setup() {
-      return { ...args };
-    },
-    template: `
-    <div style="display: flex; gap: 10px; flex-wrap: wrap; width: 100vw;">
-      <FSDashboardOrganisationTypeTile
-        v-for="(dashboardOrganisationTypeId, index) in args.values"
-        :key="index"
-        :dashboardOrganisationTypeId="dashboardOrganisationTypeId"
-        @auxclick="args.values.pop()"
-        v-model="args.selected[index]"
-      />
-    </div>`
-  })
+    dashboardOrganisationTypeId: "1"
+  }
+};
+
+export const Variations: Story = {
+  render: () => h(DashboardOrganisationTypeVariations),
+  parameters: { controls: { disable: true }, docs: { source: { code: DashboardOrganisationTypeVariationsSource } } }
 }
 
 // Le parent reçoit un seul update:modelValue par clic (relais sans `emits` = deux appels).

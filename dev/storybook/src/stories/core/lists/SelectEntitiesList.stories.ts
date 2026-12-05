@@ -1,13 +1,20 @@
+import { h } from "vue";
 import type { Meta, StoryObj } from '@storybook/vue3-vite';
-import { ref } from 'vue';
 import { addComponentEmits, addSubcomponentsArgTypes } from '@/utils/properties';
 
 import { EntityType } from '@dative-gpi/foundation-shared-domain/enums';
 
 import FSBaseEntitiesList from '@dative-gpi/foundation-core-components/components/entities/FSBaseEntitiesList.vue';
 import FSSelectEntitiesList from "@dative-gpi/foundation-core-components/components/entities/FSSelectEntitiesList.vue";
-import FSDialogSelectEntities from '@dative-gpi/foundation-core-components/components/entities/FSDialogSelectEntities.vue';
-import FSButton from '@dative-gpi/foundation-shared-components/components/FSButton.vue';
+
+import SelectEntitiesListDeviceOrganisations from "./examples/SelectEntitiesListDeviceOrganisations.vue";
+import SelectEntitiesListDeviceOrganisationsSource from "./examples/SelectEntitiesListDeviceOrganisations.vue?raw";
+import SelectEntitiesListDialog from "./examples/SelectEntitiesListDialog.vue";
+import SelectEntitiesListDialogSource from "./examples/SelectEntitiesListDialog.vue?raw";
+import SelectEntitiesListDialogDashboards from "./examples/SelectEntitiesListDialogDashboards.vue";
+import SelectEntitiesListDialogDashboardsSource from "./examples/SelectEntitiesListDialogDashboards.vue?raw";
+import SelectEntitiesListDialogSubgroupings from "./examples/SelectEntitiesListDialogSubgroupings.vue";
+import SelectEntitiesListDialogSubgroupingsSource from "./examples/SelectEntitiesListDialogSubgroupings.vue?raw";
 
 const meta: Meta<typeof FSSelectEntitiesList> = {
   title: 'Core/Components/Lists/SelectEntitiesList',
@@ -22,28 +29,16 @@ const meta: Meta<typeof FSSelectEntitiesList> = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const DeviceOrganisations: Story = {
-  render: (args) => ({
-    components: { FSSelectEntitiesList, FSButton },
-    setup() {
-      return { args };
-    },
-    template: `
-      <FSSelectEntitiesList
-        v-model="args.modelValue"
-        v-bind="args"
-      >
-        <template #base-list-toolbar>
-          <FSButton label="Non affecté" />
-        </template>
-      </FSSelectEntitiesList>
-    `,
-  }),
+export const Default: Story = {
   args: {
-    modelValue: ["1"],
     entityType: EntityType.Device,
-    showRemove: true,
-  },
+    modelValue: []
+  }
+};
+
+export const DeviceOrganisations: Story = {
+  render: () => h(SelectEntitiesListDeviceOrganisations),
+  parameters: { controls: { disable: true }, docs: { source: { code: SelectEntitiesListDeviceOrganisationsSource } } }
 };
 
 export const Groups: Story = {
@@ -106,57 +101,13 @@ export const DashboardsSingleSelect: Story = {
 };
 
 export const Dialog: Story = {
-  render: (args) => ({
-    components: { FSDialogSelectEntities, FSButton },
-    setup() {
-      const dialogOpen = ref(false);
-      return { args, dialogOpen };
-    },
-    template: `
-      <FSButton
-        label="Open Dialog"
-        @click="dialogOpen = true"
-      />
-      <FSDialogSelectEntities
-        v-model="dialogOpen"
-        v-model:selecteds="args.selecteds"
-        v-bind="args"
-      >
-        <template #base-list-toolbar>
-          <FSButton label="Non affecté" />
-        </template>
-      </FSDialogSelectEntities>
-    `,
-  }),
-  args: {
-    entityType: EntityType.Group,
-    selecteds: [],
-  },
+  render: () => h(SelectEntitiesListDialog),
+  parameters: { controls: { disable: true }, docs: { source: { code: SelectEntitiesListDialogSource } } }
 };
 
 export const DialogDashboards: Story = {
-  render: (args) => ({
-    components: { FSDialogSelectEntities, FSButton },
-    setup() {
-      const dialogOpen = ref(false);
-      return { args, dialogOpen };
-    },
-    template: `
-      <FSButton
-        label="Open Dialog"
-        @click="dialogOpen = true"
-      />
-      <FSDialogSelectEntities
-        v-model="dialogOpen"
-        v-model:selecteds="args.selecteds"
-        v-bind="args"
-      />
-    `,
-  }),
-  args: {
-    entityType: EntityType.Dashboard,
-    selecteds: [],
-  },
+  render: () => h(SelectEntitiesListDialogDashboards),
+  parameters: { controls: { disable: true }, docs: { source: { code: SelectEntitiesListDialogDashboardsSource } } }
 };
 
 export const Groupings: Story = {
@@ -200,28 +151,6 @@ export const Subgroupings: Story = {
 };
 
 export const DialogSubgroupings: Story = {
-  render: (args) => ({
-    components: { FSDialogSelectEntities, FSButton },
-    setup() {
-      return { args };
-    },
-    template: `
-      <FSDialogSelectEntities
-        :entityType="args.entityType"
-        v-model:selecteds="args.selecteds"
-        v-model:modelValue="args.modelValue"
-        @update:selecteds="args['onUpdate:selecteds']"
-        @update:modelValue="args['onUpdate:modelValue']"
-      />
-      <FSButton
-        @click="args.modelValue = true"
-        label="Open Dialog"
-      />
-    `,
-  }),
-  args: {
-    entityType: EntityType.Subgrouping,
-    selecteds: [],
-    modelValue: false
-  },
+  render: () => h(SelectEntitiesListDialogSubgroupings),
+  parameters: { controls: { disable: true }, docs: { source: { code: SelectEntitiesListDialogSubgroupingsSource } } }
 };
