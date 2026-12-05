@@ -21,6 +21,7 @@
         @update:endDate="$emit('update:endDate', $event)"
       />
       <FSRow
+        v-if="bounds"
         padding="0 0 2px 0"
         align="center-center"
       >
@@ -34,8 +35,8 @@
             :trackSize="8"
             thumb-label="always"
             :step="props.stepTime"
-            :min="startTimestamp"
-            :max="endTimestamp"
+            :min="bounds.start"
+            :max="bounds.end"
             :hideHeader="true"
             :maxWidth="null"
             :ticks="ticks"
@@ -124,12 +125,14 @@ export default defineComponent({
       required: true
     },
     startDate: {
-      type: String,
-      required: true
+      type: String as PropType<string | null>,
+      required: false,
+      default: null
     },
     endDate: {
-      type: String,
-      required: true
+      type: String as PropType<string | null>,
+      required: false,
+      default: null
     },
     description: {
       type: String,
@@ -182,8 +185,11 @@ export default defineComponent({
     const lightColors = getColors(ColorEnum.Light);
     const playing = ref(false);
     const playingInterval = ref();
-    const startTimestamp = ref(convertTermToEpoch(props.startDate));
-    const endTimestamp = ref(convertTermToEpoch(props.endDate));
+    // Les bornes du curseur ; `null` sans période (période vidée dans le champ), le curseur est alors masqué.
+    const boundsOf = (): { start: number, end: number } | null => props.startDate == null || props.endDate == null
+      ? null
+      : { start: convertTermToEpoch(props.startDate), end: convertTermToEpoch(props.endDate) };
+    const bounds = ref(boundsOf());
 
     const tickCount = computed(() => {
       if (isExtraSmall.value) { return 3; }
@@ -192,23 +198,22 @@ export default defineComponent({
     });
 
     const tickPrecision = computed(() => {
-      const rangeDuration = endTimestamp.value - startTimestamp.value;
+      const rangeDuration = bounds.value == null ? 0 : bounds.value.end - bounds.value.start;
       if (rangeDuration <= 86400000 * tickCount.value) { return TimePrecision.Hours; }
       if (rangeDuration <= 2592000000 * tickCount.value) { return TimePrecision.Days; }
       return TimePrecision.Months;
     });
 
     // Génération des ticks via la fonction utilitaire
-    const ticks = computed(() => computeTicks({
-      start: startTimestamp.value,
-      end: endTimestamp.value,
+    const ticks = computed(() => bounds.value == null ? [] : computeTicks({
+      start: bounds.value.start,
+      end: bounds.value.end,
       tickCount: tickCount.value,
       precision: tickPrecision.value
     }));
 
     const refresh = () => {
-      startTimestamp.value = convertTermToEpoch(props.startDate);
-      endTimestamp.value = convertTermToEpoch(props.endDate);
+      bounds.value = boundsOf();
     };
 
     const onPlayingChange = (value: boolean) => {
@@ -217,17 +222,22 @@ export default defineComponent({
 
     const onClickBackward = () => {
       const modelValueDuration = props.modelValue[1] - props.modelValue[0];
-      emit("update:modelValue", [startTimestamp.value, startTimestamp.value + modelValueDuration]);
+      if (bounds.value != null) {
+        emit("update:modelValue", [bounds.value.start, bounds.value.start + modelValueDuration]);
+      }
     };
 
     const onClickForward = () => {
       const modelValueDuration = props.modelValue[1] - props.modelValue[0];
-      emit("update:modelValue", [endTimestamp.value - modelValueDuration, endTimestamp.value]);
+      if (bounds.value != null) {
+        emit("update:modelValue", [bounds.value.end - modelValueDuration, bounds.value.end]);
+      }
     };
 
     watch([() => props.startDate, () => props.endDate, () => props.modelValue], () => {
-      if((props.modelValue[0] < startTimestamp.value || props.modelValue[1] > endTimestamp.value)) {
-        emit("update:modelValue", [startTimestamp.value, endTimestamp.value]);
+      // Sans période, rien où ramener la plage.
+      if (bounds.value != null && (props.modelValue[0] < bounds.value.start || props.modelValue[1] > bounds.value.end)) {
+        emit("update:modelValue", [bounds.value.start, bounds.value.end]);
       }
     }, { immediate: true });
 
@@ -242,7 +252,7 @@ export default defineComponent({
       }
 
       playingInterval.value = setInterval(() => {
-        if(props.modelValue[0] + props.stepTime <= endTimestamp.value && props.modelValue[1] + props.stepTime <= endTimestamp.value) {
+        if (bounds.value != null && props.modelValue[0] + props.stepTime <= bounds.value.end && props.modelValue[1] + props.stepTime <= bounds.value.end) {
           emit("update:modelValue", [props.modelValue[0] + props.stepTime, props.modelValue[1] + props.stepTime]);
         } else {
           playing.value = false;
@@ -264,10 +274,9 @@ export default defineComponent({
       playing,
       ColorEnum,
       lightColors,
-      endTimestamp,
+      bounds,
       TimePrecision,
       tickPrecision,
-      startTimestamp,
       epochToISO,
       onPlayingChange,
       onClickForward,

@@ -29,7 +29,7 @@ export default defineComponent({
       default: "default"
     },
     modelValue: {
-      type: Number as PropType<DateSetting>,
+      type: Number as PropType<DateSetting | null>,
       required: false,
       default: DateSetting.LastDay
     },
