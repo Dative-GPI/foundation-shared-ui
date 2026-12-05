@@ -1,7 +1,10 @@
+import { h } from "vue";
 import type { Meta, StoryObj } from '@storybook/vue3-vite';
 
 import FSAutocompleteTimeZone from "@dative-gpi/foundation-shared-components/components/autocompletes/FSAutocompleteTimeZone.vue";
-import FSCol from "@dative-gpi/foundation-shared-components/components/FSCol.vue";
+
+import AutocompleteTimeZoneVariations from "./examples/AutocompleteTimeZoneVariations.vue";
+import AutocompleteTimeZoneVariationsSource from "./examples/AutocompleteTimeZoneVariations.vue?raw";
 
 const meta = {
   title: 'Shared/Components/Autocompletes/AutocompleteTimeZone',
@@ -15,46 +18,13 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Variations: Story = {
+export const Default: Story = {
   args: {
-    args: {
-      value1: null,
-      value2: null,
-      value3: null,
-      value4: null
-    }
-  },
-  render: (args) => ({
-    components: { FSAutocompleteTimeZone, FSCol },
-    props: Object.keys(args),
-    setup() {
-      return { ...args };
-    },
-    template: `
-    <FSCol>
-      <FSAutocompleteTimeZone
-        label="TimeZone"
-        v-model="args.value1"
-      />
-      <div style="width: 100%; border-bottom: 2px dotted lightgrey" />
-      <FSAutocompleteTimeZone
-        label="TimeZone with toggleset disabled"
-        :toggleSetDisabled="true"
-        v-model="args.value2"
-      />
-      <div style="width: 100%; border-bottom: 2px dotted lightgrey" />
-      <FSAutocompleteTimeZone
-        label="TimeZone with multiple"
-        :multiple="true"
-        v-model="args.value3"
-      />
-      <div style="width: 100%; border-bottom: 2px dotted lightgrey" />
-      <FSAutocompleteTimeZone
-        label="TimeZone with multiple and toggleSet disabled"
-        :multiple="true"
-        :toggleSetDisabled="true"
-        v-model="args.value4"
-      />
-    </FSCol>`
-  })
+    label: "TimeZone"
+  }
+};
+
+export const Variations: Story = {
+  render: () => h(AutocompleteTimeZoneVariations),
+  parameters: { controls: { disable: true }, docs: { source: { code: AutocompleteTimeZoneVariationsSource } } }
 }

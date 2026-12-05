@@ -1,5 +1,7 @@
 <template>
-  <FSChart :option="chartOption" />
+  <FSChart
+    :option="chartOption"
+  />
 </template>
 
 <script lang="ts">
@@ -7,9 +9,15 @@ import { computed, defineComponent, ref } from "vue";
 import { useDomRenderer } from "@dative-gpi/bones-ui";
 import type { EChartsOption, TooltipComponentFormatterCallbackParams } from "echarts";
 
-import FSChart from "@dative-gpi/foundation-shared-visualization/components/FSChart.vue";
-
 import ChartTooltip from "./ChartTooltip.vue";
+
+interface TooltipProps {
+  label: string;
+  value: number;
+  unit: string;
+  color: string;
+  percentage: number;
+}
 
 const DATA = [
   { day: "Mon", value: 120, color: "#5470c6" },
@@ -25,10 +33,11 @@ const MAX_VALUE = Math.max(...DATA.map(d => d.value));
 
 export default defineComponent({
   name: "ChartWithTooltip",
-  components: { FSChart },
   setup() {
+    // useDomRenderer (bones-ui) takes a DefineComponent typed by its props record, which a component declared
+    // with defineComponent({ props }) does not match: the cast is needed until bones-ui widens its signature.
     const renderer = useDomRenderer(ChartTooltip as any);
-    const tooltipProps = ref<InstanceType<typeof ChartTooltip>["$props"]>({
+    const tooltipProps = ref<TooltipProps>({
       label: "",
       value: 0,
       unit: "",

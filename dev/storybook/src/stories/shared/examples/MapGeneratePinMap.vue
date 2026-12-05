@@ -13,7 +13,7 @@
         {{ $tr("ui.examples.add-random-pin", "Add Random Pin") }}
       </FSButton>
       <FSButton
-        @click="removePin(pins[0]?.id)"
+        @click="removeFirstPin"
       >
         {{ $tr("ui.examples.remove-first-pin", "Remove First Pin") }}
       </FSButton>
@@ -73,8 +73,12 @@ export default defineComponent({
       });
     };
 
-    const removePin = (id: string | undefined): void => {
+    const removePin = (id: string): void => {
       pins.value = pins.value.filter((pin) => pin.id !== id);
+    };
+
+    const removeFirstPin = (): void => {
+      pins.value = pins.value.slice(1);
     };
 
     return {
@@ -83,6 +87,7 @@ export default defineComponent({
       currentLayer,
       pins,
       addRandomPin,
+      removeFirstPin,
       removePin
     };
   }
