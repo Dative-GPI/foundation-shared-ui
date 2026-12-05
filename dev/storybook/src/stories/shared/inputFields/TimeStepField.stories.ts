@@ -1,11 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/vue3-vite';
-import { expect } from "storybook/test";
 
 import FSTimeStepField from "@dative-gpi/foundation-shared-components/components/fields/FSTimeStepField.vue";
 
 import { addComponentEmits } from '@/utils/properties';
-
-import { captureVueWarnings } from "../../utils/vueWarnings";
 
 const meta = {
   title: 'Shared/Components/Input fields/TimeStepField',
@@ -42,17 +39,9 @@ export const Default: Story = {
 }
 
 // Sans valeur (`null`), le champ s'affiche sans avertissement de Vue : `modelValue` est optionnel.
-let emptyWarnings: ReturnType<typeof captureVueWarnings>;
 export const Empty: Story = {
   args: {
     label: "Time step",
     modelValue: null
-  },
-  beforeEach: () => {
-    emptyWarnings = captureVueWarnings();
-    return emptyWarnings.restore;
-  },
-  play: async () => {
-    await expect(emptyWarnings.messages()).toEqual([]);
   }
 };

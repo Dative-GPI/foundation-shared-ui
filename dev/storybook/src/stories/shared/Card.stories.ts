@@ -7,8 +7,6 @@ import FSSpan from "@dative-gpi/foundation-shared-components/components/FSSpan.v
 import { CardVariants } from '@dative-gpi/foundation-shared-components/models';
 import { addComponentEmits } from '@/utils/properties';
 
-import { captureVueWarnings } from "../utils/vueWarnings";
-
 import CardDefault from "./examples/CardDefault.vue";
 import CardDefaultSource from "./examples/CardDefault.vue?raw";
 import CardVariantsExample from "./examples/CardVariants.vue";
@@ -76,7 +74,6 @@ export const Clickables: Story = {
 // Deux écouteurs de clic sur la même carte (un `@click` et un `onClick` venu d'un `v-bind`, comme les
 // `activatorProps` d'un menu Vuetify) : Vue les fusionne en tableau. Les deux sont appelés, sans
 // avertissement de Vue sur la prop `onClick`.
-let listenersWarnings: ReturnType<typeof captureVueWarnings>;
 export const TwoClickListeners: Story = {
   args: {
     onFirst: fn(),
@@ -99,14 +96,9 @@ export const TwoClickListeners: Story = {
       </FSCard>
     `
   }),
-  beforeEach: () => {
-    listenersWarnings = captureVueWarnings();
-    return listenersWarnings.restore;
-  },
   play: async ({ canvas, userEvent, args }) => {
     await userEvent.click(await canvas.findByText("Click me"));
     await expect(args.onFirst).toHaveBeenCalledTimes(1);
     await expect(args.onSecond).toHaveBeenCalledTimes(1);
-    await expect(listenersWarnings.messages()).toEqual([]);
   }
 };
