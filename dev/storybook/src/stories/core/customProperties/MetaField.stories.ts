@@ -28,7 +28,6 @@ export const Default: Story = {
     template: `
     <FSMetaField
       v-model="args.modelValue"
-      v-model:type="args.type"
       v-bind="args"
     />`
   }),
@@ -65,7 +64,6 @@ export const Boolean: Story = {
     template: `
     <FSMetaField
       v-model="args.modelValue"
-      v-model:type="args.type"
       v-bind="args"
     />`
   }),
@@ -103,7 +101,6 @@ export const AllowedValues: Story = {
     template: `
     <FSMetaField
       v-model="args.modelValue"
-      v-model:type="args.type"
       v-bind="args"
     />`
   }),
@@ -140,7 +137,6 @@ export const Date: Story = {
     template: `
     <FSMetaField
       v-model="args.modelValue"
-      v-model:type="args.type"
       v-bind="args"
     />`
   }),

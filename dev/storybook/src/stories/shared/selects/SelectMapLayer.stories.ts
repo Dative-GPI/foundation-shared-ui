@@ -12,7 +12,7 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Variations: Story = {
+export const Default: Story = {
   args: {
     modelValue: MapLayers.Map,
     multiple: false,
@@ -23,11 +23,9 @@ export const Variations: Story = {
       return { args };
     },
     template: `
-    <FSCol>
-      <FSSelectedMapLayer
-        v-model="args.modelValue"
-        v-bind="args"
-      />
-    </FSCol>`
+    <FSSelectedMapLayer
+      v-model="args.modelValue"
+      v-bind="args"
+    />`
   })
 }

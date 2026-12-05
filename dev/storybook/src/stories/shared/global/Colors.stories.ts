@@ -6,10 +6,7 @@ import FSSpan from '@dative-gpi/foundation-shared-components/components/FSSpan.v
 
 const meta = {
   title: 'Shared/Components/Global/Colors',
-  tags: ['autodocs'],
-  argTypes: {
-    onClick: { action: 'clicked' }
-  }
+  tags: ['autodocs']
 };
 
 export default meta;

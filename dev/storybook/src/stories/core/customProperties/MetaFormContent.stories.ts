@@ -130,11 +130,9 @@ export const Default: Story = {
       return { args };
     },
     template: `
-    <FSCol>
-      <FSMetaFormContent
-        v-model="args.modelValue"
-        v-bind="args"
-      />
-    </FSCol>`
+    <FSMetaFormContent
+      v-model="args.modelValue"
+      v-bind="args"
+    />`
   })
 }
