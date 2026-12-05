@@ -1,0 +1,23 @@
+import{a as F,b as g}from"./properties-Qw-O9fbT.js";import{F as s}from"./FSTileList-_yKw5ri0.js";import{aa as b,Q as V,af as v,ag as L,ai as T,m as I,am as h,b as S}from"./iframe-BEjr9Jrn.js";import{_ as n}from"./FSFolderTileUI-ByAVirtC.js";import{L as C}from"./lists-Dmp0D7yf.js";import{u as y}from"./useFolders-BMQXHWgu.js";import"./FSCol-MXFGcN6y.js";import"./css-9XU4WNqn.js";import"./useBreakpoints-B1Speyhg.js";import"./FSLoader-DWQaxJ45.js";import"./useColors-DF2cp--9.js";import"./color-DkzM4BZK.js";import"./elevation-EwNqkIlJ.js";import"./FSFadeOut-CK84LcnF.js";import"./FSSlideGroup-CtrjymAw.js";import"./FSButtonNextIcon-BSkvsezw.js";import"./FSButton-Et_c61wd.js";import"./FSRouterLink-BHz7LGRE.js";import"./FSText-Dbmnhgod.js";import"./useSlots-CjlgMs9k.js";import"./FSSpan-bth_NFrE.js";import"./FSIcon-CsSYTmlT.js";import"./VIcon-C5DkFJ4b.js";import"./size-BgQefr7L.js";import"./FSCard-BqR5Ikmn.js";import"./FSRow-CidnvX9G.js";import"./VProgressCircular-CjyVkpo2.js";import"./intersectionObserver-ChXYUXMg.js";import"./attrs-MHE5gvkP.js";import"./VSlideGroup-CnRGMFk-.js";import"./index-DjJH9mRB.js";import"./group-byemQkqw.js";import"./VSlideGroupItem-CVzPEJqN.js";import"./FSSearchField-D0cvsTY4.js";import"./FSTextField-DMUzqt8O.js";import"./FSBaseField-D1HAAoFt.js";import"./useRules-ChP5bpfu.js";import"./VTextField-DfKRKLn0.js";import"./VField-gPc2gkku.js";import"./transition-D5tC_p1s.js";import"./VLabel-zgAdmLbW.js";import"./VInput-CUHRP9Kg.js";import"./density-B6Tx7dh6.js";import"./loader-rJH24BLz.js";import"./VProgressLinear-AdVgEZq7.js";import"./anchor-C-uNoFhf.js";import"./rounded-kbkWuFJ2.js";import"./easing-DY7PVvcf.js";import"./VDefaultsProvider-CrejH4xE.js";import"./forwardRefs-C-GTDzx5.js";import"./index-IKzGsZbb.js";import"./preload-helper-Dp1pzeXC.js";import"./FSSimpleTileUI-DNlg6rDd.js";import"./FSIconCard-DEFzVYNo.js";import"./FSImage-BwBpNEE0.js";import"./FSImageUI-CDE9tAFa.js";import"./VImg-5iBLpJQd.js";import"./useImages-DbH4yEpM.js";import"./composableFactory-C0v9t0oI.js";import"./base-CmdGny12.js";import"./useAppAuthToken-ut9LZDA3.js";import"./FSTile-CVgqEW_4.js";import"./FSCheckbox-1S03vbaH.js";import"./VCheckboxBtn-k4W9JFIp.js";import"./VSelectionControl-C1V2iIuP.js";import"./index-CUDh5PNa.js";import"./filter-Cb9QXRIV.js";import"./searchTools-BJkFNaqN.js";import"./FSEntityCountBadge-DpWN-7ie.js";import"./FSColor-BnWwaaaf.js";import"./badge-D9p4Oj7n.js";import"./pathCrumb-Db-cq5HI.js";import"./base-BSGOteAu.js";const D=b({name:"FSTileFoldersList",components:{FSTileList:s,FSFolderTileUI:n},props:{folderFilters:{type:Object,required:!1,default:()=>({})},modelValue:{type:Array,required:!1,default:()=>[]},selectable:{type:Boolean,required:!1,default:!1}},emits:["update:modelValue"],setup(e){const{entities:r,getMany:m,fetching:l}=y();return V(()=>e.folderFilters,()=>{m(e.folderFilters)},{immediate:!0}),{props:e,folders:r,fetching:l,ListDirections:C}}});function $(e,r,m,l,u,U){return h(),L(s,I({items:e.folders,loading:e.fetching,selectable:e.props.selectable,modelValue:e.props.modelValue,"onUpdate:modelValue":r[0]||(r[0]=o=>e.$emit("update:modelValue",o))},e.$attrs),{"item.tile":T(({item:o,toggleSelect:c,direction:f})=>[S(n,{code:o.code,icon:o.icon,label:o.label,imageId:o.imageId,bottomColor:o.colors,recursiveFoldersIds:o.recursiveFoldersIds,recursiveDashboardsIds:o.recursiveDashboardsIds,width:f===e.ListDirections.Column?"fill":void 0,selectable:e.props.selectable,modelValue:(e.props.modelValue??[]).includes(o.id),"onUpdate:modelValue":w=>c(o)},null,8,["code","icon","label","imageId","bottomColor","recursiveFoldersIds","recursiveDashboardsIds","width","selectable","modelValue","onUpdate:modelValue"])]),_:1},16,["items","loading","selectable","modelValue"])}const i=v(D,[["render",$]]),Xe={title:"Core/Components/Lists/Tile Lists/TileFoldersList",component:i,tags:["autodocs"],argTypes:{...g([s],i),...F(i)}},t={render:e=>({components:{FSTileFoldersList:i},setup(){return{args:e}},template:`
+      <FSTileFoldersList
+        v-model:modelValue="args.modelValue"
+        v-bind="args"
+      />
+    `}),args:{modelValue:[],folderFilters:{}}},Ye=["Default"];var p,a,d;t.parameters={...t.parameters,docs:{...(p=t.parameters)==null?void 0:p.docs,source:{originalSource:`{
+  render: (args) => ({
+    components: { FSTileFoldersList },
+    setup() {
+      return { args };
+    },
+    template: \`
+      <FSTileFoldersList
+        v-model:modelValue="args.modelValue"
+        v-bind="args"
+      />
+    \`,
+  }),
+  args: {
+    modelValue: [],
+    folderFilters: {}
+  },
+}`,...(d=(a=t.parameters)==null?void 0:a.docs)==null?void 0:d.source}}};export{t as Default,Ye as __namedExportsOrder,Xe as default};

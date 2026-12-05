@@ -1,1 +1,0 @@
-import{H as n,c as o,p as e}from"./iframe-m08o5kpZ.js";const i=["static","relative","fixed","absolute","sticky"],u=e({position:{type:String,validator:t=>i.includes(t)}},"position");function p(t){let s=arguments.length>1&&arguments[1]!==void 0?arguments[1]:n();return{positionClasses:o(()=>t.position?`${s}--${t.position}`:void 0)}}export{u as m,p as u};
