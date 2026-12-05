@@ -1,0 +1,250 @@
+import{aa as R,r as p,af as k,am as r,ag as a,ai as t,b as o,aj as c,ah as s,an as d,ao as u,al as b,A as I}from"./iframe-CqaQTXhi.js";import{F as m}from"./FSSelectField-DiZl7a02.js";import{_ as g}from"./FSButton-DCNW1ZiI.js";import{_ as i}from"./FSChip-kcyIS3CE.js";import{F as w}from"./FSCol-Cwu5D1SH.js";import{_ as v}from"./FSDivider-BcLxpHxi.js";import{_ as h}from"./FSIcon-BsqnJI98.js";import"./preload-helper-Dp1pzeXC.js";import"./FSDialogMenu-B_4ssB9X.js";import"./FSCard-DJEuwrFk.js";import"./FSRow-KyG-G4t4.js";import"./css-CTi5GDz8.js";import"./useBreakpoints-7I0ayDPc.js";import"./FSRouterLink-Bcec8x0Q.js";import"./useColors-CW83VpO0.js";import"./VProgressCircular-Bj1JBNa6.js";import"./color-uQlCN3pX.js";import"./intersectionObserver-BbWUxd57.js";import"./size-DyCck3zO.js";import"./VDialog-B-DsH36Q.js";import"./VOverlay-BQLULMKj.js";import"./easing-DY7PVvcf.js";import"./anchor-ubzqal2j.js";import"./lazy-C8epJqyf.js";import"./router-D6I3ueXX.js";import"./scopeId-DjJhUbGJ.js";import"./transition-cZksfqAw.js";import"./forwardRefs-C-GTDzx5.js";import"./dialog-transition-BSLxIYEQ.js";import"./VDefaultsProvider-WTYbr8Xj.js";import"./FSSlideGroup-DFA1sMf8.js";import"./FSButtonNextIcon-DG0PNbIs.js";import"./useSlots-j8gPBmhn.js";import"./VSlideGroup-BwcSqDQX.js";import"./index-GbsXjlHU.js";import"./group-CV58SCwO.js";import"./VIcon-DOwf5xO9.js";import"./VSlideGroupItem-BrIPr7cD.js";import"./FSToggleSet-BXxMcn-N.js";import"./FSWrapGroup-BX7fND-5.js";import"./VInput-CUxohOSp.js";import"./density-HjwagAH_.js";import"./FSBaseField-DvrmTAzk.js";import"./FSSpan-Cigt6HQ5.js";import"./FSTextField-CyLMPtJU.js";import"./useRules-GoBI7Ym2.js";import"./attrs-MHE5gvkP.js";import"./VTextField-BY6wN4kB.js";import"./VField-2tInPkDC.js";import"./VLabel-B1MvBBM5.js";import"./loader-C-V43v27.js";import"./VProgressLinear-DHTzBir_.js";import"./rounded-DuTI7A7b.js";import"./index-Cqbt-H4n.js";import"./FSText-D37cMHUP.js";import"./FSCheckbox-rhLLa7bD.js";import"./VCheckboxBtn-CK1eLeOJ.js";import"./VSelectionControl-BuX0H___.js";import"./index-CMGC8Mb5.js";import"./FSFadeOut-TuKQc4Tg.js";import"./FSLoader-Cn4ADndb.js";import"./elevation-DTU_jagA.js";import"./FSRadio-BO3CpRHs.js";import"./VSelect-Cms6cEl2.js";import"./VList-CtI1gibM.js";import"./border-BjmTW0h-.js";import"./variant-CpBki0WJ.js";import"./VImg-Cp6dxyK8.js";import"./VMenu-Rxocd_tY.js";const B=R({name:"SelectRoleVariations",setup(){const l=[{id:"01",icon:"mdi-account",label:"Role 1",chipColor:"warning",chipLabel:"Custom",type:1},{id:"02",icon:"mdi-account-outline",label:"Role 2",chipColor:"warning",chipLabel:"Custom",type:1},{id:"11",icon:"mdi-account-circle",label:"Role 11",chipColor:"primary",chipLabel:"Shared",type:2},{id:"12",icon:"mdi-account-circle-outline",label:"Role 12",chipColor:"primary",chipLabel:"Shared",type:2}],n=p(null),F=p(null),f=p([]),V=p([]);return{items:l,value1:n,value2:F,value3:f,value4:V}}});function O(l,n,F,f,V,U){return r(),a(w,null,{default:t(()=>[o(m,{label:l.$tr("ui.examples.role","Role"),placeholder:l.$tr("ui.examples.one-or-more-roles-selected","One or more roles selected"),toggleSet:!0,items:l.items,modelValue:l.value1,"onUpdate:modelValue":n[0]||(n[0]=e=>l.value1=e)},{"item-prepend":t(({item:e})=>[e.icon?(r(),a(h,{key:0},{default:t(()=>[d(u(e.icon),1)]),_:2},1024)):b("",!0)]),"item-append":t(({item:e})=>[o(i,{color:e.chipColor,label:e.chipLabel},null,8,["color","label"])]),"toggle-set-item":t(e=>[o(g,{prependIcon:e.item.icon,variant:e.getVariant(e.item),color:e.getColor(e.item),class:c(e.getClass(e.item)),label:e.item.label,onClick:C=>e.toggle(e.item)},s({_:2},[e.item.type?{name:"append",fn:t(()=>[o(i,{color:e.item.chipColor,label:e.item.chipLabel},null,8,["color","label"])]),key:"0"}:void 0]),1032,["prependIcon","variant","color","class","label","onClick"])]),_:1},8,["label","placeholder","items","modelValue"]),o(v),o(m,{label:l.$tr("ui.examples.role-with-toggleset-disabled","Role with toggleset disabled"),placeholder:l.$tr("ui.examples.one-or-more-roles-selected","One or more roles selected"),items:l.items,modelValue:l.value2,"onUpdate:modelValue":n[1]||(n[1]=e=>l.value2=e)},{"item-prepend":t(({item:e})=>[e.icon?(r(),a(h,{key:0},{default:t(()=>[d(u(e.icon),1)]),_:2},1024)):b("",!0)]),"item-append":t(({item:e})=>[o(i,{color:e.chipColor,label:e.chipLabel},null,8,["color","label"])]),"toggle-set-item":t(e=>[o(g,{prependIcon:e.item.icon,variant:e.getVariant(e.item),color:e.getColor(e.item),class:c(e.getClass(e.item)),label:e.item.label,onClick:C=>e.toggle(e.item)},s({_:2},[e.item.type?{name:"append",fn:t(()=>[o(i,{color:e.item.chipColor,label:e.item.chipLabel},null,8,["color","label"])]),key:"0"}:void 0]),1032,["prependIcon","variant","color","class","label","onClick"])]),_:1},8,["label","placeholder","items","modelValue"]),o(v),o(m,{label:l.$tr("ui.examples.role-with-multiple","Role with multiple"),placeholder:l.$tr("ui.examples.one-or-more-roles-selected","One or more roles selected"),toggleSet:!0,multiple:!0,items:l.items,modelValue:l.value3,"onUpdate:modelValue":n[2]||(n[2]=e=>l.value3=e)},{"item-prepend":t(({item:e})=>[e.icon?(r(),a(h,{key:0},{default:t(()=>[d(u(e.icon),1)]),_:2},1024)):b("",!0)]),"item-append":t(({item:e})=>[o(i,{color:e.chipColor,label:e.chipLabel},null,8,["color","label"])]),"toggle-set-item":t(e=>[o(g,{prependIcon:e.item.icon,variant:e.getVariant(e.item),color:e.getColor(e.item),class:c(e.getClass(e.item)),label:e.item.label,onClick:C=>e.toggle(e.item)},s({_:2},[e.item.type?{name:"append",fn:t(()=>[o(i,{color:e.item.chipColor,label:e.item.chipLabel},null,8,["color","label"])]),key:"0"}:void 0]),1032,["prependIcon","variant","color","class","label","onClick"])]),_:1},8,["label","placeholder","items","modelValue"]),o(v),o(m,{label:l.$tr("ui.examples.role-with-multiple-and-toggleset-disabled","Role with multiple and toggleSet disabled"),placeholder:l.$tr("ui.examples.one-or-more-roles-selected","One or more roles selected"),multiple:!0,items:l.items,modelValue:l.value4,"onUpdate:modelValue":n[3]||(n[3]=e=>l.value4=e)},{"item-prepend":t(({item:e})=>[e.icon?(r(),a(h,{key:0},{default:t(()=>[d(u(e.icon),1)]),_:2},1024)):b("",!0)]),"item-append":t(({item:e})=>[o(i,{color:e.chipColor,label:e.chipLabel},null,8,["color","label"])]),"toggle-set-item":t(e=>[o(g,{prependIcon:e.item.icon,variant:e.getVariant(e.item),color:e.getColor(e.item),class:c(e.getClass(e.item)),label:e.item.label,onClick:C=>e.toggle(e.item)},s({_:2},[e.item.type?{name:"append",fn:t(()=>[o(i,{color:e.item.chipColor,label:e.item.chipLabel},null,8,["color","label"])]),key:"0"}:void 0]),1032,["prependIcon","variant","color","class","label","onClick"])]),_:1},8,["label","placeholder","items","modelValue"])]),_:1})}const _=k(B,[["render",O]]),D=`<template>
+  <FSCol>
+    <FSSelectField
+      :label="$tr('ui.examples.role', 'Role')"
+      :placeholder="$tr('ui.examples.one-or-more-roles-selected', 'One or more roles selected')"
+      :toggleSet="true"
+      :items="items"
+      v-model="value1"
+    >
+      <template
+        #item-prepend="{ item }"
+      >
+        <FSIcon
+          v-if="item.icon"
+        >
+          {{ item.icon }}
+        </FSIcon>
+      </template>
+      <template
+        #item-append="{ item }"
+      >
+        <FSChip
+          :color="item.chipColor"
+          :label="item.chipLabel"
+        />
+      </template>
+      <template
+        #toggle-set-item="props"
+      >
+        <FSButton
+          :prependIcon="props.item.icon"
+          :variant="props.getVariant(props.item)"
+          :color="props.getColor(props.item)"
+          :class="props.getClass(props.item)"
+          :label="props.item.label"
+          @click="props.toggle(props.item)"
+        >
+          <template
+            v-if="props.item.type"
+            #append
+          >
+            <FSChip
+              :color="props.item.chipColor"
+              :label="props.item.chipLabel"
+            />
+          </template>
+        </FSButton>
+      </template>
+    </FSSelectField>
+    <FSDivider />
+    <FSSelectField
+      :label="$tr('ui.examples.role-with-toggleset-disabled', 'Role with toggleset disabled')"
+      :placeholder="$tr('ui.examples.one-or-more-roles-selected', 'One or more roles selected')"
+      :items="items"
+      v-model="value2"
+    >
+      <template
+        #item-prepend="{ item }"
+      >
+        <FSIcon
+          v-if="item.icon"
+        >
+          {{ item.icon }}
+        </FSIcon>
+      </template>
+      <template
+        #item-append="{ item }"
+      >
+        <FSChip
+          :color="item.chipColor"
+          :label="item.chipLabel"
+        />
+      </template>
+      <template
+        #toggle-set-item="props"
+      >
+        <FSButton
+          :prependIcon="props.item.icon"
+          :variant="props.getVariant(props.item)"
+          :color="props.getColor(props.item)"
+          :class="props.getClass(props.item)"
+          :label="props.item.label"
+          @click="props.toggle(props.item)"
+        >
+          <template
+            v-if="props.item.type"
+            #append
+          >
+            <FSChip
+              :color="props.item.chipColor"
+              :label="props.item.chipLabel"
+            />
+          </template>
+        </FSButton>
+      </template>
+    </FSSelectField>
+    <FSDivider />
+    <FSSelectField
+      :label="$tr('ui.examples.role-with-multiple', 'Role with multiple')"
+      :placeholder="$tr('ui.examples.one-or-more-roles-selected', 'One or more roles selected')"
+      :toggleSet="true"
+      :multiple="true"
+      :items="items"
+      v-model="value3"
+    >
+      <template
+        #item-prepend="{ item }"
+      >
+        <FSIcon
+          v-if="item.icon"
+        >
+          {{ item.icon }}
+        </FSIcon>
+      </template>
+      <template
+        #item-append="{ item }"
+      >
+        <FSChip
+          :color="item.chipColor"
+          :label="item.chipLabel"
+        />
+      </template>
+      <template
+        #toggle-set-item="props"
+      >
+        <FSButton
+          :prependIcon="props.item.icon"
+          :variant="props.getVariant(props.item)"
+          :color="props.getColor(props.item)"
+          :class="props.getClass(props.item)"
+          :label="props.item.label"
+          @click="props.toggle(props.item)"
+        >
+          <template
+            v-if="props.item.type"
+            #append
+          >
+            <FSChip
+              :color="props.item.chipColor"
+              :label="props.item.chipLabel"
+            />
+          </template>
+        </FSButton>
+      </template>
+    </FSSelectField>
+    <FSDivider />
+    <FSSelectField
+      :label="$tr('ui.examples.role-with-multiple-and-toggleset-disabled', 'Role with multiple and toggleSet disabled')"
+      :placeholder="$tr('ui.examples.one-or-more-roles-selected', 'One or more roles selected')"
+      :multiple="true"
+      :items="items"
+      v-model="value4"
+    >
+      <template
+        #item-prepend="{ item }"
+      >
+        <FSIcon
+          v-if="item.icon"
+        >
+          {{ item.icon }}
+        </FSIcon>
+      </template>
+      <template
+        #item-append="{ item }"
+      >
+        <FSChip
+          :color="item.chipColor"
+          :label="item.chipLabel"
+        />
+      </template>
+      <template
+        #toggle-set-item="props"
+      >
+        <FSButton
+          :prependIcon="props.item.icon"
+          :variant="props.getVariant(props.item)"
+          :color="props.getColor(props.item)"
+          :class="props.getClass(props.item)"
+          :label="props.item.label"
+          @click="props.toggle(props.item)"
+        >
+          <template
+            v-if="props.item.type"
+            #append
+          >
+            <FSChip
+              :color="props.item.chipColor"
+              :label="props.item.chipLabel"
+            />
+          </template>
+        </FSButton>
+      </template>
+    </FSSelectField>
+  </FSCol>
+</template>
+
+<script lang="ts">
+import { defineComponent, ref } from "vue";
+
+export default defineComponent({
+  name: "SelectRoleVariations",
+  setup() {
+    const items = [{
+      id: "01",
+      icon: "mdi-account",
+      label: "Role 1",
+      chipColor: "warning",
+      chipLabel: "Custom",
+      type: 1
+    }, {
+      id: "02",
+      icon: "mdi-account-outline",
+      label: "Role 2",
+      chipColor: "warning",
+      chipLabel: "Custom",
+      type: 1
+    }, {
+      id: "11",
+      icon: "mdi-account-circle",
+      label: "Role 11",
+      chipColor: "primary",
+      chipLabel: "Shared",
+      type: 2
+    }, {
+      id: "12",
+      icon: "mdi-account-circle-outline",
+      label: "Role 12",
+      chipColor: "primary",
+      chipLabel: "Shared",
+      type: 2
+    }];
+    const value1 = ref<string | null>(null);
+    const value2 = ref<string | null>(null);
+    const value3 = ref<string[]>([]);
+    const value4 = ref<string[]>([]);
+
+    return {
+      items,
+      value1,
+      value2,
+      value3,
+      value4
+    };
+  }
+});
+<\/script>
+`,We={title:"Shared/Components/Selects/SelectRole",component:m,tags:["autodocs"],argTypes:{}},S={render:()=>I(_),parameters:{controls:{disable:!0},docs:{source:{code:D}}}},Xe=["Variations"];var y,L,$;S.parameters={...S.parameters,docs:{...(y=S.parameters)==null?void 0:y.docs,source:{originalSource:`{
+  render: () => h(SelectRoleVariations),
+  parameters: { controls: { disable: true }, docs: { source: { code: SelectRoleVariationsSource } } }
+}`,...($=(L=S.parameters)==null?void 0:L.docs)==null?void 0:$.source}}};export{S as Variations,Xe as __namedExportsOrder,We as default};
