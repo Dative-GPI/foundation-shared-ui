@@ -136,8 +136,10 @@ export default defineComponent({
     });
 
     const inputToValue = (value: any) => {
-      if (!value) {
+      // `null` seul : `0` et `false` sont des valeurs.
+      if (value == null) {
         emit("update:modelValue", null);
+        return;
       }
 
       switch (props.type) {
