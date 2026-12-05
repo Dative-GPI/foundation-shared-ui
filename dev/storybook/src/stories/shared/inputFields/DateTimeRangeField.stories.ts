@@ -58,9 +58,9 @@ export const CancelKeepsRange: Story = {
   }
 };
 
-// Les règles du champ se vérifient dans le dialog : une période qu'elles refusent y affiche leur message, et « Validate »
-// reste désactivé, le formulaire parent ne la reçoit pas.
-export const RulesCheckedBeforeSaving: Story = {
+// Le dialog est un formulaire, que « Validate » soumet : une période que les règles du champ refusent y affiche leur
+// message, et le dialog reste ouvert sans rien émettre. Rouvert, il repart de la valeur du parent, sans message.
+export const RulesCheckedOnValidate: Story = {
   args: {
     label: "Date time range",
     modelValue: [new Date(2024, 0, 15, 9, 30).getTime(), new Date(2024, 0, 20, 18, 0).getTime()],
@@ -70,9 +70,15 @@ export const RulesCheckedBeforeSaving: Story = {
   play: async ({ canvas, userEvent, args }) => {
     await userEvent.click(canvas.getByRole("textbox"));
     await userEvent.click(await screen.findByRole("button", { name: "Today" }));
+    // Rien avant la soumission : le formulaire vérifie ses règles quand on valide.
+    await expect(screen.queryByText("Too late")).toBeNull();
+    await userEvent.click(screen.getByRole("button", { name: "Validate" }));
     await expect(await screen.findByText("Too late")).toBeVisible();
-    // Un FSButton désactivé n'a plus le rôle `button` (FSCard le rend passif) : on le cherche par son texte.
-    await expect((await screen.findByText("Validate")).closest(".fs-card-disabled")).not.toBeNull();
     await expect(args["onUpdate:modelValue"]).not.toHaveBeenCalled();
+    await userEvent.click(screen.getByRole("button", { name: "Cancel" }));
+    await userEvent.click(canvas.getByRole("textbox"));
+    await waitFor(() => expect(screen.queryByText("Too late")).toBeNull());
+    await userEvent.click(await screen.findByRole("button", { name: "Validate" }));
+    await expect(args["onUpdate:modelValue"]).toHaveBeenLastCalledWith([new Date(2024, 0, 15, 9, 30).getTime(), new Date(2024, 0, 20, 18, 0).getTime()]);
   }
 };

@@ -58,9 +58,9 @@ export const CancelKeepsDate: Story = {
   }
 };
 
-// Les règles du champ se vérifient dans le menu : une date qu'elles refusent y affiche leur message, et « Validate »
-// reste désactivé, le formulaire parent ne la reçoit pas.
-export const RulesCheckedBeforeSaving: Story = {
+// Le menu est un formulaire, que « Validate » soumet : une date que les règles du champ refusent y affiche leur message, et
+// le menu reste ouvert sans rien émettre. Rouvert, il repart de la valeur du parent, sans message.
+export const RulesCheckedOnValidate: Story = {
   args: {
     label: "Date",
     modelValue: new Date(2024, 0, 15).getTime(),
@@ -70,9 +70,15 @@ export const RulesCheckedBeforeSaving: Story = {
   play: async ({ canvas, userEvent, args }) => {
     await userEvent.click(canvas.getByRole("textbox"));
     await waitFor(async () => userEvent.click(await screen.findByRole("button", { name: "Today" })));
+    // Rien avant la soumission : le formulaire vérifie ses règles quand on valide.
+    await expect(screen.queryByText("Too late")).toBeNull();
+    await userEvent.click(screen.getByRole("button", { name: "Validate" }));
     await expect(await screen.findByText("Too late")).toBeVisible();
-    // Un FSButton désactivé n'a plus le rôle `button` (FSCard le rend passif) : on le cherche par son texte.
-    await expect((await screen.findByText("Validate")).closest(".fs-card-disabled")).not.toBeNull();
     await expect(args["onUpdate:modelValue"]).not.toHaveBeenCalled();
+    await userEvent.keyboard("{Escape}");
+    await userEvent.click(canvas.getByRole("textbox"));
+    await waitFor(() => expect(screen.queryByText("Too late")).toBeNull());
+    await waitFor(async () => userEvent.click(await screen.findByRole("button", { name: "Validate" })));
+    await expect(args["onUpdate:modelValue"]).toHaveBeenLastCalledWith(new Date(2024, 0, 15).getTime());
   }
 };

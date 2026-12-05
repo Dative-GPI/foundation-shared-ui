@@ -41,8 +41,10 @@
       />
     </template>
   </FSTextField>
-  <FSDialogSubmit
+  <FSDialogForm
+    ref="dialogFormRef"
     :title="props.label"
+    :submitButtonLabel="$tr('ui.common.validate', 'Validate')"
     :submitButtonColor="props.color"
     :disabled="!canSave"
     @click:submitButton="onSubmit"
@@ -52,7 +54,8 @@
       #body
     >
       <FSBaseField
-        :messages="editMessages"
+        :rules="rangeRules"
+        :validationValue="actualValue"
       >
         <FSCalendarTwin
           :color="props.color"
@@ -60,7 +63,7 @@
         />
       </FSBaseField>
     </template>
-  </FSDialogSubmit>
+  </FSDialogForm>
 </template>
 
 <script lang="ts">
@@ -70,7 +73,7 @@ import { type ColorBase, ColorEnum } from "@dative-gpi/foundation-shared-compone
 import { useDateFormat } from "@dative-gpi/foundation-shared-services/composables";
 import { useRules, useConfirmEdit } from "@dative-gpi/foundation-shared-components/composables";
 
-import FSDialogSubmit from "../FSDialogSubmit.vue";
+import FSDialogForm from "../FSDialogForm.vue";
 import FSCalendarTwin from "../FSCalendarTwin.vue";
 import FSBaseField from "./FSBaseField.vue";
 import FSTextField from "./FSTextField.vue";
@@ -80,7 +83,7 @@ export default defineComponent({
   name: "FSDateRangeField",
   components: {
     FSBaseField,
-    FSDialogSubmit,
+    FSDialogForm,
     FSCalendarTwin,
     FSTextField,
     FSButton
@@ -129,20 +132,24 @@ export default defineComponent({
   },
   emits: ["update:modelValue"],
   setup(props, { emit }) {
-    const { validateOn, getMessages, getRuleMessages } = useRules();
+    const { validateOn, getMessages } = useRules();
     const { epochToShortDateFormat } = useDateFormat();
 
+    const dialogFormRef = ref<InstanceType<typeof FSDialogForm> | null>(null);
     const dialog = ref(false);
 
     // Modification confirmée : la période se choisit dans le dialog sur une copie, reprise de la valeur à chaque ouverture ; le
-    // parent ne reçoit rien avant « Validate ».
-    const { actualParts, messages: editMessages, canSave, edit, save } = useConfirmEdit<number[], { range: number[] | null }>({
+    // parent ne reçoit rien avant « Validate », qui soumet le formulaire du dialog.
+    const { actualParts, actualValue, canSave, edit, save } = useConfirmEdit<number[], { range: number[] | null }>({
       modelValue: () => props.modelValue,
       fromValue: (value) => ({ range: value }),
       toValue: (parts) => parts.range,
-      getMessages: (value) => getRuleMessages(value, props.rules, true),
       emit: (value) => emit("update:modelValue", value)
     });
+
+    // Les règles du champ portent sur chacune des dates de la période.
+    const rangeRules = computed(() => props.rules.map((rule) => (range: number[] | null) =>
+      (range ?? []).map((date) => rule(date)).find((result) => result !== true) ?? true));
 
     const toShortDateFormat = computed((): string => {
       if (!props.modelValue || !Array.isArray(props.modelValue) || !props.modelValue.length) {
@@ -172,6 +179,7 @@ export default defineComponent({
     watch(dialog, (open) => {
       if (open) {
         edit();
+        dialogFormRef.value?.resetFormValidation();
       }
     });
 
@@ -179,8 +187,10 @@ export default defineComponent({
       props,
       toShortDateFormat,
       actualParts,
-      editMessages,
+      actualValue,
+      rangeRules,
       canSave,
+      dialogFormRef,
       validateOn,
       ColorEnum,
       messages,

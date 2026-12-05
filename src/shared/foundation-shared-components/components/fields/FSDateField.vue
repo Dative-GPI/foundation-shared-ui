@@ -51,27 +51,33 @@
         <template
           #body
         >
-          <FSCol
-            width="hug"
+          <FSForm
+            ref="formRef"
+            @submit="onSubmit"
           >
-            <FSBaseField
-              :label="props.label"
-              :required="props.required"
-              :messages="editMessages"
+            <FSCol
+              width="hug"
             >
-              <FSCalendar
+              <FSBaseField
+                :label="props.label"
+                :required="props.required"
+                :rules="props.rules"
+                :validationValue="actualValue"
+              >
+                <FSCalendar
+                  :color="props.color"
+                  v-model="actualParts.date"
+                />
+              </FSBaseField>
+              <FSButton
+                type="submit"
+                width="100%"
                 :color="props.color"
-                v-model="actualParts.date"
+                :label="$tr('ui.common.validate', 'Validate')"
+                :disabled="!canSave"
               />
-            </FSBaseField>
-            <FSButton
-              width="100%"
-              :color="props.color"
-              :label="$tr('ui.common.validate', 'Validate')"
-              :disabled="!canSave"
-              @click="onSubmit"
-            />
-          </FSCol>
+            </FSCol>
+          </FSForm>
         </template>
       </FSDialogMenu>
     </template>
@@ -134,27 +140,33 @@
           :elevation="true"
           :border="false"
         >
-          <FSCol
-            width="hug"
+          <FSForm
+            ref="formRef"
+            @submit="onSubmit"
           >
-            <FSBaseField
-              :label="props.label"
-              :required="props.required"
-              :messages="editMessages"
+            <FSCol
+              width="hug"
             >
-              <FSCalendar
+              <FSBaseField
+                :label="props.label"
+                :required="props.required"
+                :rules="props.rules"
+                :validationValue="actualValue"
+              >
+                <FSCalendar
+                  :color="props.color"
+                  v-model="actualParts.date"
+                />
+              </FSBaseField>
+              <FSButton
+                type="submit"
+                width="100%"
                 :color="props.color"
-                v-model="actualParts.date"
+                :label="$tr('ui.common.validate', 'Validate')"
+                :disabled="!canSave"
               />
-            </FSBaseField>
-            <FSButton
-              width="100%"
-              :color="props.color"
-              :label="$tr('ui.common.validate', 'Validate')"
-              :disabled="!canSave"
-              @click="onSubmit"
-            />
-          </FSCol>
+            </FSCol>
+          </FSForm>
         </FSCard>
       </FSMenu>
     </template>
@@ -169,6 +181,7 @@ import { type ColorBase, ColorEnum } from "@dative-gpi/foundation-shared-compone
 import { useDateFormat } from "@dative-gpi/foundation-shared-services/composables";
 
 import FSDialogMenu from "../FSDialogMenu.vue";
+import FSForm from "../FSForm.vue";
 import FSBaseField from "./FSBaseField.vue";
 import FSTextField from "./FSTextField.vue";
 import FSCalendar from "../FSCalendar.vue";
@@ -183,6 +196,7 @@ export default defineComponent({
     FSBaseField,
     FSDialogMenu,
     FSTextField,
+    FSForm,
     FSCalendar,
     FSButton,
     FSCard,
@@ -234,19 +248,19 @@ export default defineComponent({
   emits: ["update:modelValue"],
   setup(props, { emit }) {
     const { epochToLongDateFormat } = useDateFormat();
-    const { validateOn, getMessages, getRuleMessages } = useRules();
+    const { validateOn, getMessages } = useRules();
     const { isExtraSmall } = useBreakpoints();
 
+    const formRef = ref<InstanceType<typeof FSForm> | null>(null);
     const dialog = ref(false);
     const menu = ref(false);
 
     // Modification confirmée : la date se choisit dans le menu (ou le dialog sur mobile) sur une copie, reprise de la valeur à chaque
-    // ouverture ; le parent ne reçoit rien avant « Validate ».
-    const { actualParts, messages: editMessages, canSave, edit, save } = useConfirmEdit<number, { date: number | null }>({
+    // ouverture ; le parent ne reçoit rien avant « Validate », qui soumet le formulaire du menu.
+    const { actualParts, actualValue, canSave, edit, save } = useConfirmEdit<number, { date: number | null }>({
       modelValue: () => props.modelValue,
       fromValue: (value) => ({ date: value }),
       toValue: (parts) => parts.date,
-      getMessages: (value) => getRuleMessages(value, props.rules),
       emit: (value) => emit("update:modelValue", value)
     });
 
@@ -263,8 +277,8 @@ export default defineComponent({
       emit("update:modelValue", null);
     };
 
-    const onSubmit = (): void => {
-      if (save()) {
+    const onSubmit = (valid: boolean): void => {
+      if (valid && save()) {
         dialog.value = false;
         menu.value = false;
       }
@@ -273,6 +287,7 @@ export default defineComponent({
     watch([menu, dialog], (): void => {
       if (menu.value || dialog.value) {
         edit();
+        formRef.value?.resetValidation();
       }
     });
 
@@ -282,8 +297,9 @@ export default defineComponent({
       validateOn,
       ColorEnum,
       actualParts,
-      editMessages,
+      actualValue,
       canSave,
+      formRef,
       messages,
       dialog,
       menu,

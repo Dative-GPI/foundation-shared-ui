@@ -72,9 +72,10 @@ export const ValidateKeepsValue: Story = {
   }
 };
 
-// Les règles du champ se vérifient à l'heure, qui complète la date : une date-heure qu'elles refusent y affiche leur
-// message, et « Validate » reste désactivé, le formulaire parent ne la reçoit pas.
-export const RulesCheckedBeforeSaving: Story = {
+// Le menu est un formulaire, que le « Validate » de l'heure soumet : les règles portent sur la date et l'heure ensemble. Une
+// date-heure qu'elles refusent y affiche leur message, et le menu reste ouvert sans rien émettre. Rouvert, il repart de la
+// valeur du parent, sans message.
+export const RulesCheckedOnValidate: Story = {
   args: {
     label: "Date & time",
     modelValue: new Date(2024, 0, 15, 9, 30).getTime(),
@@ -84,11 +85,20 @@ export const RulesCheckedBeforeSaving: Story = {
   play: async ({ canvas, userEvent, args }) => {
     await userEvent.click(canvas.getByRole("textbox"));
     await waitFor(async () => userEvent.click(await screen.findByRole("button", { name: "Today" })));
+    // Le passage à l'heure s'anime : pendant la transition, elle ne reçoit pas les clics.
     await waitFor(async () => userEvent.click(await screen.findByRole("button", { name: "Validate" })));
+    // Rien avant la soumission : le formulaire vérifie ses règles quand on valide.
+    await expect(screen.queryByText("Too late")).toBeNull();
+    await waitFor(async () => userEvent.click((await screen.findAllByRole("button", { name: "Validate" })).at(-1)!));
     await expect(await screen.findByText("Too late")).toBeVisible();
-    // Un FSButton désactivé n'a plus le rôle `button` (FSCard le rend passif) : on le cherche par son texte.
-    // Celui de l'heure, la seconde étape.
-    await expect((await screen.findAllByText("Validate")).at(-1)!.closest(".fs-card-disabled")).not.toBeNull();
     await expect(args["onUpdate:modelValue"]).not.toHaveBeenCalled();
+    await userEvent.keyboard("{Escape}");
+    await userEvent.click(canvas.getByRole("textbox"));
+    await waitFor(() => expect(screen.queryByText("Too late")).toBeNull());
+    await waitFor(async () => userEvent.click(await screen.findByRole("button", { name: "Validate" })));
+    await waitFor(async () => {
+      await userEvent.click((await screen.findAllByRole("button", { name: "Validate" })).at(-1)!);
+      await expect(args["onUpdate:modelValue"]).toHaveBeenLastCalledWith(new Date(2024, 0, 15, 9, 30).getTime());
+    });
   }
 };
