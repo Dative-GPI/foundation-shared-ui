@@ -165,7 +165,7 @@ export default defineComponent({
     
     const dialog = ref(false);
 
-    const innerTranslations = ref<Translation[]>(props.translations);
+    const actualTranslations = ref<Translation[]>(props.translations);
 
     const lights = getColors(ColorEnum.Light);
     const darks = getColors(ColorEnum.Dark);
@@ -182,10 +182,10 @@ export default defineComponent({
     });
 
     const getTranslation = (languageCode: string): string => {
-      if (!innerTranslations.value) {
+      if (!actualTranslations.value) {
         return "";
       }
-      const translation = innerTranslations.value.find((t) => t.languageCode === languageCode);
+      const translation = actualTranslations.value.find((t) => t.languageCode === languageCode);
       if (!translation || !translation[props.property]) {
         return "";
       }
@@ -193,19 +193,19 @@ export default defineComponent({
     };
 
     const setTranslation = (languageCode: string, value: string): void => {
-      if (!innerTranslations.value) {
-        innerTranslations.value = [{
+      if (!actualTranslations.value) {
+        actualTranslations.value = [{
           languageCode,
           [props.property]: value
         }]
         return;
       }
-      const translation = innerTranslations.value.find((t) => t.languageCode === languageCode);
+      const translation = actualTranslations.value.find((t) => t.languageCode === languageCode);
       if (translation) {
         translation[props.property] = value;
       }
       else {
-        innerTranslations.value.push({
+        actualTranslations.value.push({
           languageCode,
           [props.property]: value
         });
@@ -215,17 +215,17 @@ export default defineComponent({
     const onSubmit = (): void => {
       dialog.value = false;
       if (!props.disabled) {
-        emit("update:translations", innerTranslations.value);
+        emit("update:translations", actualTranslations.value);
       }
     };
 
     watch(() => props.translations, (newVal) => {
-      innerTranslations.value = newVal;
+      actualTranslations.value = newVal;
     }, { immediate: true, deep: true });
 
     return {
       props,
-      innerTranslations,
+      actualTranslations,
       ColorEnum,
       languages,
       dialog,

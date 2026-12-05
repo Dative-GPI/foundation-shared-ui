@@ -2,10 +2,10 @@ import { type Slot, useSlots as useVueSlots } from "vue"
 
 export const useSlots = () => {
   const getChildren = (name: string | undefined = undefined): any => {
-    const innerSlots = { ...useVueSlots() };
-    const innerName = name ?? "default";
-    if (innerSlots[innerName] != null) {
-      return recursiveGetChildren(innerSlots[innerName]!());
+    const vueSlots = { ...useVueSlots() };
+    const slotName = name ?? "default";
+    if (vueSlots[slotName] != null) {
+      return recursiveGetChildren(vueSlots[slotName]!());
     }
     return null;
   };

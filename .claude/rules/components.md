@@ -45,6 +45,7 @@ paths:
 - Textes affichés : `$tr("clé.en-kebab-case", "Fallback anglais", ...paramètres)`, toujours avec le fallback anglais (règle ESLint `tr-kebab-case`).
 
 ## Nommage et emplacement
+- Une copie locale d'une valeur, modifiable avant d'être émise (traductions éditées dans un dialog, page d'une table, parties d'un champ composé), s'appelle `actualX`. Un état d'affichage qui n'est pas une valeur se nomme par ce qu'il est (`displayedMonth`), une valeur calculée par ce qu'elle contient (`visibleHeaders`, `filteredItems`). Jamais `innerX`, qui ne dit rien (ESLint `no-restricted-syntax`) ; seule exception, `innerAttrs` (les attributs de l'élément intérieur, pendant de `rootAttrs`).
 - Composant exporté : préfixe `FS` et nom de fichier **unique dans tout le dépôt** (l'auto-import des consommateurs indexe par nom de fichier). Vérifier avec `find src -name "<Nom>.vue"` avant de créer.
 - Dans la lib, un composant en importe un autre explicitement, par son chemin de paquet (`@dative-gpi/foundation-shared-components/components/...`), et le déclare dans `components`. Jamais de chemin relatif qui traverse un paquet.
 - Séparation présentation / données :

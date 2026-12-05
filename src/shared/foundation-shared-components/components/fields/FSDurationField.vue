@@ -14,7 +14,7 @@
       <FSNumberField
         suffix="h"
         :hideHeader="true"
-        :modelValue="innerHours"
+        :modelValue="actualHours"
         :disabled="props.disabled"
         :rules="[() => messages.length === 0 || '']"
         @update:modelValue="onChangeHours"
@@ -25,7 +25,7 @@
         :hideHeader="true"
         :disabled="props.disabled"
         :rules="[() => messages.length === 0 || '']"
-        :modelValue="innerMinutes"
+        :modelValue="actualMinutes"
         @update:modelValue="onChangeMinutes"
       />
     </FSRow>
@@ -109,8 +109,8 @@ export default defineComponent({
     const MS_PER_MINUTE = 60 * 1000;
     const MS_PER_HOUR = 60 * MS_PER_MINUTE;
 
-    const innerHours = ref<number | null>(null);
-    const innerMinutes = ref<number | null>(null);
+    const actualHours = ref<number | null>(null);
+    const actualMinutes = ref<number | null>(null);
 
     const durationRules = computed(() => {
       const rules: any[] = [...props.rules];
@@ -136,34 +136,34 @@ export default defineComponent({
 
     const reset = (): void => {
       if (props.modelValue == null) {
-        innerHours.value = null;
-        innerMinutes.value = null;
+        actualHours.value = null;
+        actualMinutes.value = null;
         return;
       }
-      innerHours.value = Math.floor(props.modelValue / MS_PER_HOUR);
-      innerMinutes.value = Math.floor((props.modelValue % MS_PER_HOUR) / MS_PER_MINUTE);
+      actualHours.value = Math.floor(props.modelValue / MS_PER_HOUR);
+      actualMinutes.value = Math.floor((props.modelValue % MS_PER_HOUR) / MS_PER_MINUTE);
     };
 
     const emitValue = (): void => {
-      const hours = innerHours.value ?? 0;
-      const minutes = innerMinutes.value ?? 0;
+      const hours = actualHours.value ?? 0;
+      const minutes = actualMinutes.value ?? 0;
       emit("update:modelValue", (hours * MS_PER_HOUR) + (minutes * MS_PER_MINUTE));
     };
 
     const onChangeHours = (value: number | null): void => {
-      innerHours.value = value;
+      actualHours.value = value;
       emitValue();
     };
 
     const onChangeMinutes = (value: number | null): void => {
       value = Math.min(59, Math.max(0, value ?? 0));
-      innerMinutes.value = value;
+      actualMinutes.value = value;
       emitValue();
     };
 
     watch(() => props.modelValue, () => {
-      const currentHours = innerHours.value ?? 0;
-      const currentMinutes = innerMinutes.value ?? 0;
+      const currentHours = actualHours.value ?? 0;
+      const currentMinutes = actualMinutes.value ?? 0;
       const currentTotal = (currentHours * MS_PER_HOUR) + (currentMinutes * MS_PER_MINUTE);
       if (currentTotal !== (props.modelValue ?? 0)) {
         reset();
@@ -173,8 +173,8 @@ export default defineComponent({
     return {
       props,
       NumberRules,
-      innerHours,
-      innerMinutes,
+      actualHours,
+      actualMinutes,
       durationRules,
       messages,
       onChangeHours,

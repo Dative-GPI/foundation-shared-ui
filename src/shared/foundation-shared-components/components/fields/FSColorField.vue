@@ -8,7 +8,7 @@
     :label="props.label"
     :width="props.width"
     :style="style"
-    :modelValue="innerColor"
+    :modelValue="actualColor"
     v-bind="$attrs"
   >
     <FSCard
@@ -23,12 +23,12 @@
         <FSIcon
           icon="mdi-circle-half"
           size="20px"
-          :color="innerColor"
+          :color="actualColor"
         />
         <FSText
           font="text-overline"
         >
-          {{ innerColor }}
+          {{ actualColor }}
         </FSText>
       </FSRow>
     </FSCard>
@@ -166,8 +166,8 @@ export default defineComponent({
 
     const menu = ref(false);
 
-    const innerColor = ref("#000000");
-    const innerOpacity = ref("00");
+    const actualColor = ref("#000000");
+    const actualOpacity = ref("00");
     const fullColor = ref("#00000000");
 
     const style = computed((): StyleValue => {
@@ -188,23 +188,23 @@ export default defineComponent({
     });
 
     const onSubmit = (value: string) => {
-      innerColor.value = value.substring(0, 7);
-      innerOpacity.value = value.length === 9 ? value.substring(7, 9) : "FF";
-      fullColor.value = innerColor.value + innerOpacity.value;
-      emit("update:modelValue", innerColor.value);
-      emit("update:opacity", getPercentageFromHex(innerOpacity.value));
-      emit("update", { modelValue: innerColor.value, opacity: getPercentageFromHex(innerOpacity.value) });
+      actualColor.value = value.substring(0, 7);
+      actualOpacity.value = value.length === 9 ? value.substring(7, 9) : "FF";
+      fullColor.value = actualColor.value + actualOpacity.value;
+      emit("update:modelValue", actualColor.value);
+      emit("update:opacity", getPercentageFromHex(actualOpacity.value));
+      emit("update", { modelValue: actualColor.value, opacity: getPercentageFromHex(actualOpacity.value) });
     };
 
     const reset = (): void => {
       if (props.modelValue) {
-        innerColor.value = getColors(props.modelValue)["base"];
-        innerOpacity.value = getHexFromPercentage(props.opacityValue);
-        fullColor.value = innerColor.value + innerOpacity.value;
+        actualColor.value = getColors(props.modelValue)["base"];
+        actualOpacity.value = getHexFromPercentage(props.opacityValue);
+        fullColor.value = actualColor.value + actualOpacity.value;
       }
       else {
-        innerColor.value = "#000000";
-        innerOpacity.value = "00";
+        actualColor.value = "#000000";
+        actualOpacity.value = "00";
         fullColor.value = "#00000000";
       }
     };
@@ -217,9 +217,9 @@ export default defineComponent({
       props,
       getPercentageFromHex,
       getBasePaletteColors,
-      innerOpacity,
+      actualOpacity,
       activatorId,
-      innerColor,
+      actualColor,
       fullColor,
       ColorEnum,
       onSubmit,

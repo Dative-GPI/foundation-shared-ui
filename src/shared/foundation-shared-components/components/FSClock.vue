@@ -12,7 +12,7 @@
         :style="style"
         :disabled="props.disabled"
         :readonly="props.readonly"
-        :modelValue="innerHours.toString().padStart(2, '0')"
+        :modelValue="actualHours.toString().padStart(2, '0')"
         @update:modelValue="onChangeHours"
       />
       :
@@ -24,7 +24,7 @@
         :style="style"
         :disabled="props.disabled"
         :readonly="props.readonly"
-        :modelValue="innerMinutes.toString().padStart(2, '0')"
+        :modelValue="actualMinutes.toString().padStart(2, '0')"
         @update:modelValue="onChangeMinutes"
       />
     </FSRow>
@@ -39,7 +39,7 @@
         :step="1"
         :max="23"
         :min="0"
-        v-model="innerHours"
+        v-model="actualHours"
       />
       <FSSlider
         :label="$tr('ui.common.minutes', 'Minutes')"
@@ -49,7 +49,7 @@
         :step="1"
         :max="59"
         :min="0"
-        v-model="innerMinutes"
+        v-model="actualMinutes"
       />
     </FSCol>
   </FSCol>
@@ -116,8 +116,8 @@ export default defineComponent({
     const lights = getColors(ColorEnum.Light);
     const darks = getColors(ColorEnum.Dark);
 
-    const innerHours = ref(0);
-    const innerMinutes = ref(0);
+    const actualHours = ref(0);
+    const actualMinutes = ref(0);
 
     const style = computed((): StyleValue => {
       if (props.disabled) {
@@ -152,7 +152,7 @@ export default defineComponent({
         return;
       }
       number = Math.min(23, Math.max(0, number));
-      innerHours.value = number;
+      actualHours.value = number;
     };
 
     const onChangeMinutes = (value: string): void => {
@@ -161,32 +161,32 @@ export default defineComponent({
         return;
       }
       number = Math.min(59, Math.max(0, number));
-      innerMinutes.value = number;
+      actualMinutes.value = number;
     };
 
     const reset = (): void => {
-      innerHours.value = props.modelValue ? Math.floor(props.modelValue / (60 * 60 * 1000)) : 0;
-      innerMinutes.value = props.modelValue ? Math.floor((props.modelValue % (60 * 60 * 1000)) / (60 * 1000)) : 0;
+      actualHours.value = props.modelValue ? Math.floor(props.modelValue / (60 * 60 * 1000)) : 0;
+      actualMinutes.value = props.modelValue ? Math.floor((props.modelValue % (60 * 60 * 1000)) / (60 * 1000)) : 0;
     };
 
     watch(() => props.modelValue, () => {
       if (
-        innerHours.value !== (props.modelValue ? Math.floor(props.modelValue / (60 * 60 * 1000)) : 0) ||
-        innerMinutes.value !== (props.modelValue ? Math.floor((props.modelValue % (60 * 60 * 1000)) / (60 * 1000)) : 0)
+        actualHours.value !== (props.modelValue ? Math.floor(props.modelValue / (60 * 60 * 1000)) : 0) ||
+        actualMinutes.value !== (props.modelValue ? Math.floor((props.modelValue % (60 * 60 * 1000)) / (60 * 1000)) : 0)
       ) {
         reset();
       }
     }, { immediate: true });
 
-    watch([innerHours, innerMinutes], () => {
-      emit("update:modelValue", (innerHours.value * 60 * 60 * 1000) + (innerMinutes.value * 60 * 1000));
+    watch([actualHours, actualMinutes], () => {
+      emit("update:modelValue", (actualHours.value * 60 * 60 * 1000) + (actualMinutes.value * 60 * 1000));
     });
 
     return {
       props,
       style,
-      innerHours,
-      innerMinutes,
+      actualHours,
+      actualMinutes,
       onChangeHours,
       onChangeMinutes,
       epochToLongDateFormat

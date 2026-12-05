@@ -19,21 +19,21 @@
           :disabled="props.disabled"
           :variant="props.variant"
           :hideHeader="true"
-          :modelValue="innerDateSetting"
-          @update:modelValue="innerDateSettingChange"
+          :modelValue="actualDateSetting"
+          @update:modelValue="onDateSettingInput"
         />
         <FSNumberField
           minWidth="60px"
-          v-if="pastSettings.includes(innerDateSetting)"
+          v-if="pastSettings.includes(actualDateSetting)"
           :rules="[NumberRules.required(), NumberRules.min(0)]"
           :disabled="props.disabled"
           :hideHeader="true"
           :clearable="false"
-          :modelValue="innerDateValue"
-          @update:modelValue="innerDateValueChange"
+          :modelValue="actualDateValue"
+          @update:modelValue="onDateValueInput"
         />
         <template
-          v-else-if="innerDateSetting === DateSetting.Expression"
+          v-else-if="actualDateSetting === DateSetting.Expression"
         >
           <FSRow
             align="center-left"
@@ -47,8 +47,8 @@
               :disabled="props.disabled"
               :hideHeader="true"
               :clearable="false"
-              :modelValue="innerStartDate"
-              @update:modelValue="innerStartDateChange"
+              :modelValue="actualStartDate"
+              @update:modelValue="onStartDateInput"
             />
           </FSRow>
           <FSRow
@@ -63,13 +63,13 @@
               :disabled="props.disabled"
               :hideHeader="true"
               :clearable="false"
-              :modelValue="innerEndDate"
-              @update:modelValue="innerEndDateChange"
+              :modelValue="actualEndDate"
+              @update:modelValue="onEndDateInput"
             />
           </FSRow>
         </template>
         <template
-          v-else-if="innerDateSetting === DateSetting.Pick"
+          v-else-if="actualDateSetting === DateSetting.Pick"
         >
           <FSDateTimeRangeField
             :width="['350px', '310px']"
@@ -182,10 +182,10 @@ export default defineComponent({
     const { parseForPicker, epochToISO } = useDateFormat();
     const { getMessages } = useRules();
 
-    const innerDateSetting = ref<DateSetting>(DateSetting.PastDays);
-    const innerDateValue = ref<number>(1);
-    const innerStartDate = ref<string>("now - 1d");
-    const innerEndDate = ref<string>("now");
+    const actualDateSetting = ref<DateSetting>(DateSetting.PastDays);
+    const actualDateValue = ref<number>(1);
+    const actualStartDate = ref<string>("now - 1d");
+    const actualEndDate = ref<string>("now");
     const dateTimeRangeDialog = ref(false);
 
     const valid = ref<boolean>(false);
@@ -199,7 +199,7 @@ export default defineComponent({
     });
 
     const actualValue = computed(() => {
-      const dates = [parseForPicker(innerStartDate.value), parseForPicker(innerEndDate.value)];
+      const dates = [parseForPicker(actualStartDate.value), parseForPicker(actualEndDate.value)];
       if (dates.some(d => d == null)) {
         return null;
       }
@@ -212,228 +212,228 @@ export default defineComponent({
     });
 
     // `null` : champ effacé, ce que `clearable: false` exclut ; traité comme vide.
-    const innerStartDateChange = (value: string | null) => {
+    const onStartDateInput = (value: string | null) => {
       debouncedStartDate(value ?? "");
     };
 
     const onStartDateChange = (value: string) => {
-      innerStartDate.value = value;
+      actualStartDate.value = value;
       if (valid.value) {
         emit("update:startDate", value);
-        emit("update", { startDate: innerStartDate.value, endDate: props.endDate });
+        emit("update", { startDate: actualStartDate.value, endDate: props.endDate });
       }
     };
 
     const debouncedStartDate = _.debounce(onStartDateChange, 1000);
 
-    const innerEndDateChange = (value: string | null) => {
+    const onEndDateInput = (value: string | null) => {
       debouncedEndDate(value ?? "");
     };
 
     const onEndDateChange = (value: string) => {
-      innerEndDate.value = value;
+      actualEndDate.value = value;
       if (valid.value) {
         emit("update:endDate", value);
-        emit("update", { startDate: props.startDate, endDate: innerEndDate.value });
+        emit("update", { startDate: props.startDate, endDate: actualEndDate.value });
       }
     };
 
     const debouncedEndDate = _.debounce(onEndDateChange, 1000);
 
-    const innerDateSettingChange = (value: DateSetting) => {
-      innerDateSetting.value = value;
+    const onDateSettingInput = (value: DateSetting) => {
+      actualDateSetting.value = value;
       switch (value) {
         case DateSetting.None:
           return;
         case DateSetting.PastHours:
-          innerStartDate.value = `now - ${innerDateValue.value}h`;
-          innerEndDate.value = "now";
+          actualStartDate.value = `now - ${actualDateValue.value}h`;
+          actualEndDate.value = "now";
           break;
         case DateSetting.PastDays:
-          innerStartDate.value = `now - ${innerDateValue.value}d`;
-          innerEndDate.value = "now";
+          actualStartDate.value = `now - ${actualDateValue.value}d`;
+          actualEndDate.value = "now";
           break;
         case DateSetting.PastWeeks:
-          innerStartDate.value = `now - ${innerDateValue.value}w`;
-          innerEndDate.value = "now";
+          actualStartDate.value = `now - ${actualDateValue.value}w`;
+          actualEndDate.value = "now";
           break;
         case DateSetting.PastMonths:
-          innerStartDate.value = `now - ${innerDateValue.value}M`;
-          innerEndDate.value = "now";
+          actualStartDate.value = `now - ${actualDateValue.value}M`;
+          actualEndDate.value = "now";
           break;
         case DateSetting.PastYears:
-          innerStartDate.value = `now - ${innerDateValue.value}y`;
-          innerEndDate.value = "now";
+          actualStartDate.value = `now - ${actualDateValue.value}y`;
+          actualEndDate.value = "now";
           break;
         case DateSetting.CurrentHour:
-          innerStartDate.value = "now/h";
-          innerEndDate.value = "now";
+          actualStartDate.value = "now/h";
+          actualEndDate.value = "now";
           break;
         case DateSetting.CurrentDay:
-          innerStartDate.value = "now/d";
-          innerEndDate.value = "now";
+          actualStartDate.value = "now/d";
+          actualEndDate.value = "now";
           break;
         case DateSetting.CurrentWeek:
-          innerStartDate.value = "now/w";
-          innerEndDate.value = "now";
+          actualStartDate.value = "now/w";
+          actualEndDate.value = "now";
           break;
         case DateSetting.CurrentMonth:
-          innerStartDate.value = "now/M";
-          innerEndDate.value = "now";
+          actualStartDate.value = "now/M";
+          actualEndDate.value = "now";
           break;
         case DateSetting.CurrentYear:
-          innerStartDate.value = "now/y";
-          innerEndDate.value = "now";
+          actualStartDate.value = "now/y";
+          actualEndDate.value = "now";
           break;
         case DateSetting.LastDay:
-          innerStartDate.value = "now - 1d/d";
-          innerEndDate.value = "now/d";
+          actualStartDate.value = "now - 1d/d";
+          actualEndDate.value = "now/d";
           break;
         case DateSetting.LastWeek:
-          innerStartDate.value = "now - 1w/w";
-          innerEndDate.value = "now/w";
+          actualStartDate.value = "now - 1w/w";
+          actualEndDate.value = "now/w";
           break;
         case DateSetting.LastMonth:
-          innerStartDate.value = "now - 1M/M";
-          innerEndDate.value = "now/M";
+          actualStartDate.value = "now - 1M/M";
+          actualEndDate.value = "now/M";
           break;
         case DateSetting.LastYear:
-          innerStartDate.value = "now - 1y/y";
-          innerEndDate.value = "now/y";
+          actualStartDate.value = "now - 1y/y";
+          actualEndDate.value = "now/y";
           break;
         case DateSetting.SinceLastDay:
-          innerStartDate.value = "now - 1d/d";
-          innerEndDate.value = "now";
+          actualStartDate.value = "now - 1d/d";
+          actualEndDate.value = "now";
           break;
         case DateSetting.SinceLastWeek:
-          innerStartDate.value = "now - 1w/w";
-          innerEndDate.value = "now";
+          actualStartDate.value = "now - 1w/w";
+          actualEndDate.value = "now";
           break;
         case DateSetting.SinceLastMonth:
-          innerStartDate.value = "now - 1M/M";
-          innerEndDate.value = "now";
+          actualStartDate.value = "now - 1M/M";
+          actualEndDate.value = "now";
           break;
         case DateSetting.SinceLastYear:
-          innerStartDate.value = "now - 1y/y";
-          innerEndDate.value = "now";
+          actualStartDate.value = "now - 1y/y";
+          actualEndDate.value = "now";
           break;
         case DateSetting.LastPeriod:
-          innerStartDate.value = "from - to + from";
-          innerEndDate.value = "from";
+          actualStartDate.value = "from - to + from";
+          actualEndDate.value = "from";
           break;
         case DateSetting.MinutesBeforeAfter:
-          innerStartDate.value = `alertstart - ${innerDateValue.value}m`;
-          innerEndDate.value = `alertend + ${innerDateValue.value}m`;
+          actualStartDate.value = `alertstart - ${actualDateValue.value}m`;
+          actualEndDate.value = `alertend + ${actualDateValue.value}m`;
           break;
         case DateSetting.HoursBeforeAfter:
-          innerStartDate.value = `alertstart - ${innerDateValue.value}h`;
-          innerEndDate.value = `alertend + ${innerDateValue.value}h`;
+          actualStartDate.value = `alertstart - ${actualDateValue.value}h`;
+          actualEndDate.value = `alertend + ${actualDateValue.value}h`;
           break;
         case DateSetting.DaysBeforeAfter:
-          innerStartDate.value = `alertstart - ${innerDateValue.value}d`;
-          innerEndDate.value = `alertend + ${innerDateValue.value}d`;
+          actualStartDate.value = `alertstart - ${actualDateValue.value}d`;
+          actualEndDate.value = `alertend + ${actualDateValue.value}d`;
           break;
         case DateSetting.WeeksBeforeAfter:
-          innerStartDate.value = `alertstart - ${innerDateValue.value}w`;
-          innerEndDate.value = `alertend + ${innerDateValue.value}w`;
+          actualStartDate.value = `alertstart - ${actualDateValue.value}w`;
+          actualEndDate.value = `alertend + ${actualDateValue.value}w`;
           break;
         case DateSetting.MinutesBefore:
-          innerStartDate.value = `alertstart - ${innerDateValue.value}m`;
-          innerEndDate.value = "alertend";
+          actualStartDate.value = `alertstart - ${actualDateValue.value}m`;
+          actualEndDate.value = "alertend";
           break;
         case DateSetting.HoursBefore:
-          innerStartDate.value = `alertstart - ${innerDateValue.value}h`;
-          innerEndDate.value = "alertend";
+          actualStartDate.value = `alertstart - ${actualDateValue.value}h`;
+          actualEndDate.value = "alertend";
           break;
         case DateSetting.DaysBefore:
-          innerStartDate.value = `alertstart - ${innerDateValue.value}d`;
-          innerEndDate.value = "alertend";
+          actualStartDate.value = `alertstart - ${actualDateValue.value}d`;
+          actualEndDate.value = "alertend";
           break;
         case DateSetting.WeeksBefore:
-          innerStartDate.value = `alertstart - ${innerDateValue.value}w`;
-          innerEndDate.value = "alertend";
+          actualStartDate.value = `alertstart - ${actualDateValue.value}w`;
+          actualEndDate.value = "alertend";
           break;
         case DateSetting.Expression:
           if (props.variant === "before-after") {
-            innerStartDate.value = `alertstart - ${innerDateValue.value}d`;
-            innerEndDate.value = "alertend";
+            actualStartDate.value = `alertstart - ${actualDateValue.value}d`;
+            actualEndDate.value = "alertend";
           }
           else {
-            innerStartDate.value = `now - ${innerDateValue.value}d`;
-            innerEndDate.value = "now";
+            actualStartDate.value = `now - ${actualDateValue.value}d`;
+            actualEndDate.value = "now";
           }
           break;
         case DateSetting.Pick:
           dateTimeRangeDialog.value = true;
           return;
       }
-      emit("update:startDate", innerStartDate.value);
-      emit("update:endDate", innerEndDate.value);
-      emit("update", { startDate: innerStartDate.value, endDate: innerEndDate.value });
+      emit("update:startDate", actualStartDate.value);
+      emit("update:endDate", actualEndDate.value);
+      emit("update", { startDate: actualStartDate.value, endDate: actualEndDate.value });
     };
 
-    const innerDateValueChange = (value: number | null) => {
-      innerDateValue.value = value ? value : 1;
+    const onDateValueInput = (value: number | null) => {
+      actualDateValue.value = value ? value : 1;
 
-      switch (innerDateSetting.value) {
+      switch (actualDateSetting.value) {
         case DateSetting.None:
           return;
         case DateSetting.PastHours:
-          innerStartDate.value = `now - ${innerDateValue.value}h`;
-          innerEndDate.value = "now";
+          actualStartDate.value = `now - ${actualDateValue.value}h`;
+          actualEndDate.value = "now";
           break;
         case DateSetting.PastDays:
-          innerStartDate.value = `now - ${innerDateValue.value}d`;
-          innerEndDate.value = "now";
+          actualStartDate.value = `now - ${actualDateValue.value}d`;
+          actualEndDate.value = "now";
           break;
         case DateSetting.PastWeeks:
-          innerStartDate.value = `now - ${innerDateValue.value}w`;
-          innerEndDate.value = "now";
+          actualStartDate.value = `now - ${actualDateValue.value}w`;
+          actualEndDate.value = "now";
           break;
         case DateSetting.PastMonths:
-          innerStartDate.value = `now - ${innerDateValue.value}M`;
-          innerEndDate.value = "now";
+          actualStartDate.value = `now - ${actualDateValue.value}M`;
+          actualEndDate.value = "now";
           break;
         case DateSetting.PastYears:
-          innerStartDate.value = `now - ${innerDateValue.value}y`;
-          innerEndDate.value = "now";
+          actualStartDate.value = `now - ${actualDateValue.value}y`;
+          actualEndDate.value = "now";
           break;
         case DateSetting.MinutesBeforeAfter:
-          innerStartDate.value = `alertstart - ${innerDateValue.value}m`;
-          innerEndDate.value = `alertend + ${innerDateValue.value}m`;
+          actualStartDate.value = `alertstart - ${actualDateValue.value}m`;
+          actualEndDate.value = `alertend + ${actualDateValue.value}m`;
           break;
         case DateSetting.HoursBeforeAfter:
-          innerStartDate.value = `alertstart - ${innerDateValue.value}h`;
-          innerEndDate.value = `alertend + ${innerDateValue.value}h`;
+          actualStartDate.value = `alertstart - ${actualDateValue.value}h`;
+          actualEndDate.value = `alertend + ${actualDateValue.value}h`;
           break;
         case DateSetting.DaysBeforeAfter:
-          innerStartDate.value = `alertstart - ${innerDateValue.value}d`;
-          innerEndDate.value = `alertend + ${innerDateValue.value}d`;
+          actualStartDate.value = `alertstart - ${actualDateValue.value}d`;
+          actualEndDate.value = `alertend + ${actualDateValue.value}d`;
           break;
         case DateSetting.WeeksBeforeAfter:
-          innerStartDate.value = `alertstart - ${innerDateValue.value}w`;
-          innerEndDate.value = `alertend + ${innerDateValue.value}w`;
+          actualStartDate.value = `alertstart - ${actualDateValue.value}w`;
+          actualEndDate.value = `alertend + ${actualDateValue.value}w`;
           break;
         case DateSetting.MinutesBefore:
-          innerStartDate.value = `alertstart - ${innerDateValue.value}m`;
-          innerEndDate.value = "alertend";
+          actualStartDate.value = `alertstart - ${actualDateValue.value}m`;
+          actualEndDate.value = "alertend";
           break;
         case DateSetting.HoursBefore:
-          innerStartDate.value = `alertstart - ${innerDateValue.value}h`;
-          innerEndDate.value = "alertend";
+          actualStartDate.value = `alertstart - ${actualDateValue.value}h`;
+          actualEndDate.value = "alertend";
           break;
         case DateSetting.DaysBefore:
-          innerStartDate.value = `alertstart - ${innerDateValue.value}d`;
-          innerEndDate.value = "alertend";
+          actualStartDate.value = `alertstart - ${actualDateValue.value}d`;
+          actualEndDate.value = "alertend";
           break;
         case DateSetting.WeeksBefore:
-          innerStartDate.value = `alertstart - ${innerDateValue.value}w`;
-          innerEndDate.value = "alertend";
+          actualStartDate.value = `alertstart - ${actualDateValue.value}w`;
+          actualEndDate.value = "alertend";
           break;
       }
-      emit("update:startDate", innerStartDate.value);
-      emit("update:endDate", innerEndDate.value);
-      emit("update", { startDate: innerStartDate.value, endDate: innerEndDate.value });
+      emit("update:startDate", actualStartDate.value);
+      emit("update:endDate", actualEndDate.value);
+      emit("update", { startDate: actualStartDate.value, endDate: actualEndDate.value });
     };
 
     const onPickDates = (value: number[]) => {
@@ -443,17 +443,17 @@ export default defineComponent({
         return;
       }
 
-      innerStartDate.value = epochToISO(value[0]);
-      innerEndDate.value = epochToISO(value[1]);
+      actualStartDate.value = epochToISO(value[0]);
+      actualEndDate.value = epochToISO(value[1]);
 
       if (valid.value !== false) {
-        if(props.startDate !== innerStartDate.value) {
-          emit("update:startDate", innerStartDate.value);
+        if(props.startDate !== actualStartDate.value) {
+          emit("update:startDate", actualStartDate.value);
         }
-        if (props.endDate !== innerEndDate.value) {
-          emit("update:endDate", innerEndDate.value);
+        if (props.endDate !== actualEndDate.value) {
+          emit("update:endDate", actualEndDate.value);
         }
-        emit("update", { startDate: innerStartDate.value, endDate: innerEndDate.value });
+        emit("update", { startDate: actualStartDate.value, endDate: actualEndDate.value });
       }
     };
 
@@ -463,34 +463,34 @@ export default defineComponent({
     };
 
     const reset = (): void => {
-      innerStartDate.value = props.startDate;
-      innerEndDate.value = props.endDate;
+      actualStartDate.value = props.startDate;
+      actualEndDate.value = props.endDate;
 
       if (props.variant === "before-after") {
         if (props.endDate === "alertend") {
           let match = /^alertstart-([\d]+)([mhdw])$/g.exec(props.startDate.replaceAll(" ", ""));
           if (match != null) {
-            innerDateValue.value = parseInt(match[1]);
+            actualDateValue.value = parseInt(match[1]);
             switch (match[2]) {
               case "m": {
-                innerDateSetting.value = DateSetting.MinutesBefore;
+                actualDateSetting.value = DateSetting.MinutesBefore;
                 return;
               }
               case "h": {
-                innerDateSetting.value = DateSetting.HoursBefore;
+                actualDateSetting.value = DateSetting.HoursBefore;
                 return;
               }
               case "d": {
-                innerDateSetting.value = DateSetting.DaysBefore;
+                actualDateSetting.value = DateSetting.DaysBefore;
                 return;
               }
               case "w": {
-                innerDateSetting.value = DateSetting.WeeksBefore;
+                actualDateSetting.value = DateSetting.WeeksBefore;
                 return;
               }
               default: {
-                innerDateSetting.value = DateSetting.Expression;
-                innerDateValue.value = 1;
+                actualDateSetting.value = DateSetting.Expression;
+                actualDateValue.value = 1;
                 return;
               }
             }
@@ -504,113 +504,113 @@ export default defineComponent({
           let startMatch = /^alertstart-([\d]+)([mhdw])$/g.exec(props.startDate.replaceAll(" ", ""));
           let endMatch = /^alertend\+([\d]+)([mhdw])$/g.exec(props.endDate.replaceAll(" ", ""));
           if (startMatch != null && endMatch != null && startMatch[1] === endMatch[1] && startMatch[2] === endMatch[2]) {
-            innerDateValue.value = parseInt(startMatch[1]);
+            actualDateValue.value = parseInt(startMatch[1]);
             switch(startMatch[2]) {
               case "m": {
-                innerDateSetting.value = DateSetting.MinutesBeforeAfter;
+                actualDateSetting.value = DateSetting.MinutesBeforeAfter;
                 return;
               }
               case "h": {
-                innerDateSetting.value = DateSetting.HoursBeforeAfter;
+                actualDateSetting.value = DateSetting.HoursBeforeAfter;
                 return;
               }
               case "d": {
-                innerDateSetting.value = DateSetting.DaysBeforeAfter;
+                actualDateSetting.value = DateSetting.DaysBeforeAfter;
                 return;
               }
               case "w": {
-                innerDateSetting.value = DateSetting.WeeksBeforeAfter;
+                actualDateSetting.value = DateSetting.WeeksBeforeAfter;
                 return;
               }
               default: {
-                innerDateSetting.value = DateSetting.Expression;
-                innerDateValue.value = 1;
+                actualDateSetting.value = DateSetting.Expression;
+                actualDateValue.value = 1;
                 return;
               }
             }
           }
         }
 
-        innerDateSetting.value = DateSetting.Expression;
-        innerDateValue.value = 1;
+        actualDateSetting.value = DateSetting.Expression;
+        actualDateValue.value = 1;
         return;
       }
 
       if (props.lastPeriod && props.endDate === "from" && props.startDate === "from - to + from") {
-        innerDateSetting.value = DateSetting.LastPeriod;
+        actualDateSetting.value = DateSetting.LastPeriod;
         return;
       }
       if (props.endDate === "now/d" && props.startDate === "now - 1d/d") {
-        innerDateSetting.value = DateSetting.LastDay;
+        actualDateSetting.value = DateSetting.LastDay;
         return;
       }
       if (props.endDate === "now/w" && props.startDate === "now - 1w/w") {
-        innerDateSetting.value = DateSetting.LastWeek;
+        actualDateSetting.value = DateSetting.LastWeek;
         return;
       }
       if (props.endDate === "now/M" && props.startDate === "now - 1M/M") {
-        innerDateSetting.value = DateSetting.LastMonth;
+        actualDateSetting.value = DateSetting.LastMonth;
         return;
       }
       if (props.endDate === "now/y" && props.startDate === "now - 1y/y") {
-        innerDateSetting.value = DateSetting.LastYear;
+        actualDateSetting.value = DateSetting.LastYear;
         return;
       }
 
       if (props.endDate === "now") {
         let match = /^now-1([dwMy])\/([dwMy])$/g.exec(props.startDate.replaceAll(" ", ""));
         if (match != null) {
-          innerDateValue.value = 1;
+          actualDateValue.value = 1;
           switch (match[1]) {
             case "d": {
-              innerDateSetting.value = DateSetting.SinceLastDay;
+              actualDateSetting.value = DateSetting.SinceLastDay;
               return;
             }
             case "w": {
-              innerDateSetting.value = DateSetting.SinceLastWeek;
+              actualDateSetting.value = DateSetting.SinceLastWeek;
               return;
             }
             case "M": {
-              innerDateSetting.value = DateSetting.SinceLastMonth;
+              actualDateSetting.value = DateSetting.SinceLastMonth;
               return;
             }
             case "y": {
-              innerDateSetting.value = DateSetting.SinceLastYear;
+              actualDateSetting.value = DateSetting.SinceLastYear;
               return;
             }
             default: {
-              innerDateSetting.value = DateSetting.Expression;
+              actualDateSetting.value = DateSetting.Expression;
               return;
             }
           }
         }
         match = /^now-([\d]+)([hdwMy])$/g.exec(props.startDate.replaceAll(" ", ""));
         if (match != null) {
-          innerDateValue.value = parseInt(match[1]);
+          actualDateValue.value = parseInt(match[1]);
           switch (match[2]) {
             case "h": {
-              innerDateSetting.value = DateSetting.PastHours;
+              actualDateSetting.value = DateSetting.PastHours;
               return;
             }
             case "d": {
-              innerDateSetting.value = DateSetting.PastDays;
+              actualDateSetting.value = DateSetting.PastDays;
               return;
             }
             case "w": {
-              innerDateSetting.value = DateSetting.PastWeeks;
+              actualDateSetting.value = DateSetting.PastWeeks;
               return;
             }
             case "M": {
-              innerDateSetting.value = DateSetting.PastMonths;
+              actualDateSetting.value = DateSetting.PastMonths;
               return;
             }
             case "y": {
-              innerDateSetting.value = DateSetting.PastYears;
+              actualDateSetting.value = DateSetting.PastYears;
               return;
             }
             default: {
-              innerDateSetting.value = DateSetting.Expression;
-              innerDateValue.value = 1;
+              actualDateSetting.value = DateSetting.Expression;
+              actualDateValue.value = 1;
               return;
             }
           }
@@ -618,30 +618,30 @@ export default defineComponent({
 
         match = /^now\/([hdwMy])$/g.exec(props.startDate.replaceAll(" ", ""));
         if (match != null) {
-          innerDateValue.value = 1;
+          actualDateValue.value = 1;
           switch (match[1]) {
             case "h": {
-              innerDateSetting.value = DateSetting.CurrentHour;
+              actualDateSetting.value = DateSetting.CurrentHour;
               return;
             }
             case "d": {
-              innerDateSetting.value = DateSetting.CurrentDay;
+              actualDateSetting.value = DateSetting.CurrentDay;
               return;
             }
             case "w": {
-              innerDateSetting.value = DateSetting.CurrentWeek;
+              actualDateSetting.value = DateSetting.CurrentWeek;
               return;
             }
             case "M": {
-              innerDateSetting.value = DateSetting.CurrentMonth;
+              actualDateSetting.value = DateSetting.CurrentMonth;
               return;
             }
             case "y": {
-              innerDateSetting.value = DateSetting.CurrentYear;
+              actualDateSetting.value = DateSetting.CurrentYear;
               return;
             }
             default: {
-              innerDateSetting.value = DateSetting.Expression;
+              actualDateSetting.value = DateSetting.Expression;
               return;
             }
           }
@@ -649,19 +649,19 @@ export default defineComponent({
       }
 
       if (props.endDate && parseForPicker(props.endDate) != null && props.startDate && parseForPicker(props.startDate) != null) {
-        innerDateSetting.value = DateSetting.Pick;
-        innerDateValue.value = 1;
+        actualDateSetting.value = DateSetting.Pick;
+        actualDateValue.value = 1;
         return;
       }
 
-      innerDateSetting.value = DateSetting.Expression;
-      innerDateValue.value = 1;
+      actualDateSetting.value = DateSetting.Expression;
+      actualDateValue.value = 1;
     };
 
     // This watcher is called once even if both value are set at the same time
     watch([() => props.startDate, () => props.endDate], () => {
       // Having one of those different from the inner value means something up the chain is updating
-      if (props.startDate !== innerStartDate.value || props.endDate !== innerEndDate.value) {
+      if (props.startDate !== actualStartDate.value || props.endDate !== actualEndDate.value) {
         reset();
       }
     });
@@ -673,10 +673,10 @@ export default defineComponent({
     return {
       props,
       dateTimeRangeDialog,
-      innerDateSetting,
-      innerDateValue,
-      innerStartDate,
-      innerEndDate,
+      actualDateSetting,
+      actualDateValue,
+      actualStartDate,
+      actualEndDate,
       actualValue,
       pastSettings,
       DateSetting,
@@ -685,10 +685,10 @@ export default defineComponent({
       TextRules,
       messages,
       valid,
-      innerDateSettingChange,
-      innerDateValueChange,
-      innerStartDateChange,
-      innerEndDateChange,
+      onDateSettingInput,
+      onDateValueInput,
+      onStartDateInput,
+      onEndDateInput,
       onCancelPickDates,
       parseForPicker,
       onPickDates

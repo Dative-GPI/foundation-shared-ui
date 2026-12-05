@@ -7,7 +7,7 @@
         :hideHeader="true"
         :clearable="false"
         :items="years"
-        v-model="innerYear"
+        v-model="displayedYear"
       />
       <FSRow
         align="center-right"
@@ -56,8 +56,8 @@
         :locale="languageCode"
       >
         <v-date-picker-month
-          :month="innerMonth"
-          :year="innerYear"
+          :month="displayedMonth"
+          :year="displayedYear"
           :multiple="false"
           :showAdjacentMonths="true"
           :allowedDates="allowedDates"
@@ -116,8 +116,8 @@ export default defineComponent({
     const { languageCode } = useAppLanguageCode();
     const { getColors } = useColors();
     
-    const innerMonth = ref(new Date().getMonth());
-    const innerYear = ref(new Date().getFullYear());
+    const displayedMonth = ref(new Date().getMonth());
+    const displayedYear = ref(new Date().getFullYear());
 
     const colors = computed(() => getColors(props.color));
     const backgrounds = getColors(ColorEnum.Background);
@@ -138,8 +138,8 @@ export default defineComponent({
 
     const text = computed((): string => {
       const date = new Date(0);
-      date.setMonth(innerMonth.value);
-      date.setFullYear(innerYear.value);
+      date.setMonth(displayedMonth.value);
+      date.setFullYear(displayedYear.value);
       return new Intl.DateTimeFormat(languageCode.value, { month: "long", year: "numeric" }).format(date);
     });
 
@@ -166,22 +166,22 @@ export default defineComponent({
     });
 
     const onClickPrevious = (): void => {
-      if (innerMonth.value > 0) {
-        innerMonth.value--;
+      if (displayedMonth.value > 0) {
+        displayedMonth.value--;
       }
       else {
-        innerYear.value--;
-        innerMonth.value = 11;
+        displayedYear.value--;
+        displayedMonth.value = 11;
       }
     };
 
     const onClickNext = (): void => {
-      if (innerMonth.value < 11) {
-        innerMonth.value++;
+      if (displayedMonth.value < 11) {
+        displayedMonth.value++;
       }
       else {
-        innerYear.value++;
-        innerMonth.value = 0;
+        displayedYear.value++;
+        displayedMonth.value = 0;
       }
     };
 
@@ -194,8 +194,8 @@ export default defineComponent({
 
     const onClickToday = (): void => {
       const today = new Date();
-      innerMonth.value = today.getMonth();
-      innerYear.value = today.getFullYear();
+      displayedMonth.value = today.getMonth();
+      displayedYear.value = today.getFullYear();
 
       today.setHours(0, 0, 0, 0);
       emit("update:modelValue", pickerToEpoch(today));
@@ -214,8 +214,8 @@ export default defineComponent({
 
     onMounted(() => {
       if (props.modelValue) {
-        innerMonth.value = epochToPicker(props.modelValue).getMonth();
-        innerYear.value = epochToPicker(props.modelValue).getFullYear();
+        displayedMonth.value = epochToPicker(props.modelValue).getMonth();
+        displayedYear.value = epochToPicker(props.modelValue).getFullYear();
       }
     });
 
@@ -225,8 +225,8 @@ export default defineComponent({
       languageCode,
       style,
       text,
-      innerMonth,
-      innerYear,
+      displayedMonth,
+      displayedYear,
       years,
       epochToPicker,
       pickerToEpoch,

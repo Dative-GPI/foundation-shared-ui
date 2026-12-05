@@ -14,7 +14,7 @@
       :validateOn="validateOn"
       :validationValue="props.modelValue"
       :maxWidth="null"
-      v-model="innerValue"
+      v-model="search"
       v-bind="innerAttrs($attrs)"
     >
       <template
@@ -145,7 +145,7 @@ export default defineComponent({
     const darks = getColors(ColorEnum.Dark);
 
     const toggleSetRef = ref<HTMLElement | null>(null);
-    const innerValue = ref<string | null>(null);
+    const search = ref<string | null>(null);
 
     const style = computed((): StyleValue => {
       if (props.disabled) {
@@ -160,16 +160,16 @@ export default defineComponent({
     });
 
     const icons = computed((): FSToggle[] => {
-      const innerIcons: FSToggle[] = [];
-      if (!innerValue.value || innerValue.value.length < 3) {
+      const result: FSToggle[] = [];
+      if (!search.value || search.value.length < 3) {
         if (props.preSelection && props.preSelection.length) {
-          innerIcons.push(...props.preSelection.map((icon: string) => ({
+          result.push(...props.preSelection.map((icon: string) => ({
             id: icon,
             prependIcon: icon
           })));
         }
         else {
-          innerIcons.push(...Icons.slice(0, 32).map((icon) => ({
+          result.push(...Icons.slice(0, 32).map((icon) => ({
             id: icon.name,
             prependIcon: icon.name
           })));
@@ -177,27 +177,27 @@ export default defineComponent({
       }
       else {
         const matchingIcons = Icons.filter((icon) => {
-          return icon.fullText.toLowerCase().includes(innerValue.value!.toLowerCase());
-        }).sort((a, b) => sortByLevenshteinDistance(a.name, b.name, innerValue.value!));
-        innerIcons.push(...matchingIcons.slice(0, Math.min(32, matchingIcons.length)).map((icon) => ({
+          return icon.fullText.toLowerCase().includes(search.value!.toLowerCase());
+        }).sort((a, b) => sortByLevenshteinDistance(a.name, b.name, search.value!));
+        result.push(...matchingIcons.slice(0, Math.min(32, matchingIcons.length)).map((icon) => ({
           id: icon.name,
           prependIcon: icon.name
         })));
       }
       if (props.modelValue) {
-        const selectedIcon = innerIcons.find((icon) => icon.id === props.modelValue);
+        const selectedIcon = result.find((icon) => icon.id === props.modelValue);
         if (selectedIcon) {
-          innerIcons.splice(innerIcons.indexOf(selectedIcon), 1);
-          innerIcons.unshift(selectedIcon);
+          result.splice(result.indexOf(selectedIcon), 1);
+          result.unshift(selectedIcon);
         }
         else {
-          innerIcons.unshift({
+          result.unshift({
             id: props.modelValue,
             prependIcon: props.modelValue
           });
         }
       }
-      return innerIcons;
+      return result;
     });
 
     const messages = computed((): string[] => getMessages(props.modelValue, props.rules));
@@ -213,7 +213,7 @@ export default defineComponent({
       rootAttrs,
       props,
       toggleSetRef,
-      innerValue,
+      search,
       validateOn,
       messages,
       style,
