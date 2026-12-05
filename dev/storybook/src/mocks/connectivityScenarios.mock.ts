@@ -1,14 +1,11 @@
-import type { ConnectivityScenarioInfos } from "@dative-gpi/foundation-core-domain/models";
+import type { ConnectivityScenarioInfosDTO } from "@dative-gpi/foundation-core-domain/models";
 
-export const CONNECTIVITYSCENARIOS: ConnectivityScenarioInfos[] = [
+export const CONNECTIVITYSCENARIOS: ConnectivityScenarioInfosDTO[] = [
   {
     "id": "c4353430-75fe-4574-88b9-a2ff3e360fb3",
     "organisationId": "7419eb59-d1a8-4c8e-8091-b0710b0e1e23",
     "deviceOrganisationId": "50f9dd40-d9ae-46d7-bfa5-7c85b94cd45e",
     "deviceOrganisationImageId": "ab3ba4ad-bab1-416a-8101-29ed5da0c469",
-    "deviceOrganisationImageBlurHash": "LrO3|QWB_Na~jYofa}Rj.8ofM{oe",
-    "deviceOrganisationImageHeight": 400,
-    "deviceOrganisationImageWidth": 400,
     "deviceOrganisationCode": "9300000000124077",
     "deviceOrganisationLabel": "Orion oven EVO 801/4-160  BLACK CDC",
     "deviceOrganisationConnectivity": {
@@ -56,11 +53,9 @@ export const CONNECTIVITYSCENARIOS: ConnectivityScenarioInfos[] = [
     "organisationId": "7419eb59-d1a8-4c8e-8091-b0710b0e1e23",
     "deviceOrganisationId": "f650e5a8-aff5-46c5-9f3a-4a42eba53606",
     "deviceOrganisationImageId": "ab3ba4ad-bab1-416a-8101-29ed5da0c469",
-    "deviceOrganisationImageBlurHash": "LrO3|QWB_Na~jYofa}Rj.8ofM{oe",
-    "deviceOrganisationImageHeight": 400,
-    "deviceOrganisationImageWidth": 400,
     "deviceOrganisationCode": "9300000000108337",
     "deviceOrganisationLabel": "Orion Oven EVO 801/4-120 (**)",
+    "deviceOrganisationConnectivity": null,
     "time": 25,
     "warnDeviceManager": true,
     "warnOnReconnection": true,
@@ -91,10 +86,9 @@ export const CONNECTIVITYSCENARIOS: ConnectivityScenarioInfos[] = [
     "organisationId": "7419eb59-d1a8-4c8e-8091-b0710b0e1e23",
     "deviceOrganisationId": "0618c63f-7943-4008-930b-0f680933f6c9",
     "deviceOrganisationImageId": "7668ea54-e2f1-498b-828d-9136e269efd1",
-    "deviceOrganisationImageHeight": 400,
-    "deviceOrganisationImageWidth": 400,
     "deviceOrganisationCode": "9300000000112036",
     "deviceOrganisationLabel": "Orion EVO Oven 602/5-120",
+    "deviceOrganisationConnectivity": null,
     "time": 44,
     "warnDeviceManager": true,
     "warnOnReconnection": false,
@@ -113,10 +107,9 @@ export const CONNECTIVITYSCENARIOS: ConnectivityScenarioInfos[] = [
     "organisationId": "7419eb59-d1a8-4c8e-8091-b0710b0e1e23",
     "deviceOrganisationId": "00d3dfa6-65b4-476f-9bb2-4a637f431799",
     "deviceOrganisationImageId": "bd3bbe4c-dfa2-44af-8f02-c9365b01d3e2",
-    "deviceOrganisationImageHeight": 400,
-    "deviceOrganisationImageWidth": 400,
     "deviceOrganisationCode": "9300000000110430",
     "deviceOrganisationLabel": "Orion EVO Oven - NARDINELLI",
+    "deviceOrganisationConnectivity": null,
     "time": 44,
     "warnDeviceManager": true,
     "warnOnReconnection": false,

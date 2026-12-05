@@ -19,7 +19,8 @@ export const MODELSTATUSES: ModelStatusInfosDTO[] = [{
     timeToLive: 7 * 24 * 3600,
     showDefault: true,
     iconDefault: "mdi-power-standby",
-    colorDefault: "#E3E3E3"
+    colorDefault: "#E3E3E3",
+    visible: true
 }, {
     id: "2",
     modelId: MODELS[0].id,
@@ -35,7 +36,8 @@ export const MODELSTATUSES: ModelStatusInfosDTO[] = [{
     timeToLive: 7 * 24 * 3600,
     showDefault: false,
     iconDefault: null,
-    colorDefault: null
+    colorDefault: null,
+    visible: true
 }, {
     id: "3",
     modelId: MODELS[0].id,
@@ -51,5 +53,6 @@ export const MODELSTATUSES: ModelStatusInfosDTO[] = [{
     timeToLive: 7 * 24 * 3600,
     showDefault: true,
     iconDefault: "mdi-power-plug",
-    colorDefault: "#E3E3E3"
+    colorDefault: "#E3E3E3",
+    visible: true
 }];
