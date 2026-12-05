@@ -1,1 +1,0 @@
-import{r as i,a2 as c,U as a,Z as f,Q as u}from"./iframe-ExwPJFd7.js";function l(v,o){const t=i(),n=c(!1);if(a){const r=new IntersectionObserver(e=>{n.value=!!e.find(s=>s.isIntersecting)},o);f(()=>{r.disconnect()}),u(t,(e,s)=>{s&&(r.unobserve(s),n.value=!1),e&&r.observe(e)},{flush:"post"})}return{intersectionRef:t,isIntersecting:n}}export{l as u};

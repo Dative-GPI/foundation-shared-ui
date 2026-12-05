@@ -28,7 +28,8 @@
               "space": " "
             },
             " />\n</template>"
-          ]
+          ],
+          "warning": "Incomplete snippet: `onClick: fn()` could not be resolved statically."
         },
         "shared-components-input-fields-numberfield--variations": {
           "id": "shared-components-input-fields-numberfield--variations",
@@ -39,6 +40,41 @@
           "id": "shared-components-input-fields-numberfield--rules",
           "name": "Rules",
           "snippet": "<template>\n  <FSForm\n    v-model=\"valid\"\n  >\n    <FSCol>\n      <FSRow>\n        <FSText>\n          Form validity: {{ valid ?? \"false\" }}\n        </FSText>\n      </FSRow>\n      <FSDivider />\n      <FSNumberField\n        :label=\"$tr('ui.examples.rules-required-min-10', 'Rules: required & min 10')\"\n        :rules=\"[NumberRules.required(), NumberRules.min(10)]\"\n        :required=\"true\"\n        v-model=\"value1\"\n      />\n      <FSDivider />\n      <FSNumberField\n        :label=\"$tr('ui.examples.rules-max-10', 'Rules: max 10')\"\n        :rules=\"[NumberRules.max(10)]\"\n        :required=\"true\"\n        v-model=\"value2\"\n      />\n      <FSDivider />\n      <FSNumberField\n        :label=\"$tr('ui.examples.rules-required-min-10-integer', 'Rules: required & min 10 & integer')\"\n        :rules=\"[NumberRules.required(), NumberRules.min(10), NumberRules.integer()]\"\n        :required=\"true\"\n        v-model=\"value3\"\n      />\n    </FSCol>\n  </FSForm>\n</template>\n\n<script lang=\"ts\">\nimport { defineComponent, ref } from \"vue\";\n\nimport { NumberRules } from \"@dative-gpi/foundation-shared-components/models\";\n\nexport default defineComponent({\n  name: \"NumberFieldRules\",\n  setup() {\n    const valid = ref(false);\n    const value1 = ref(0);\n    const value2 = ref(500);\n    const value3 = ref(1500);\n\n    return {\n      NumberRules,\n      valid,\n      value1,\n      value2,\n      value3\n    };\n  }\n});\n</script>\n"
+        },
+        "shared-components-input-fields-numberfield--emptied-emits-null": {
+          "id": "shared-components-input-fields-numberfield--emptied-emits-null",
+          "name": "Emptied Emits Null",
+          "snippet": "<script lang=\"ts\" setup>\nimport { ref } from \"vue\";\nimport FSNumberField from '@dative-gpi/foundation-shared-components/components/fields/FSNumberField.vue';\n\nconst modelValue = ref(12);\n</script>\n\n<template>\n  <FSNumberField label=\"Number\" v-model=\"modelValue\" />\n</template>",
+          "template": [
+            "<script lang=\"ts\" setup>\nimport { ref } from \"vue\";\nimport FSNumberField from '@dative-gpi/foundation-shared-components/components/fields/FSNumberField.vue';\n\nconst modelValue = ref(",
+            {
+              "kind": "value",
+              "in": "script",
+              "arg": "modelValue",
+              "text": "12"
+            },
+            ");\n</script>\n\n<template>\n  <FSNumberField",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": " label=\"Number\"",
+              "space": " "
+            },
+            " v-model=\"modelValue\"",
+            {
+              "kind": "props",
+              "except": [
+                "label",
+                "modelValue"
+              ],
+              "separator": " ",
+              "spread": true,
+              "text": "",
+              "space": " "
+            },
+            " />\n</template>"
+          ],
+          "warning": "Incomplete snippet: `onUpdate:modelValue: fn()` could not be resolved statically."
         }
       }
     }

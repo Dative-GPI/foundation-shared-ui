@@ -448,6 +448,28 @@
         "slots": [],
         "exposed": [
           {
+            "name": "actualParts",
+            "type": "{ value: number | null; unit: TimeUnit; }",
+            "description": "",
+            "tags": [],
+            "schema": {
+              "kind": "object",
+              "type": "{ value: number | null; unit: TimeUnit; }"
+            },
+            "declarations": []
+          },
+          {
+            "name": "update",
+            "type": "(changes: Partial<{ value: number | null; unit: TimeUnit; }>, context: void) => Promise<void>",
+            "description": "",
+            "tags": [],
+            "schema": {
+              "kind": "event",
+              "type": "(changes: Partial<{ value: number | null; unit: TimeUnit; }>, context: void): Promise<void>"
+            },
+            "declarations": []
+          },
+          {
             "name": "innerAttrs",
             "type": "(attrs: Record<string, unknown>) => Record<string, unknown>",
             "description": "",
@@ -730,6 +752,40 @@
             "disable": true
           }
         },
+        "actualParts": {
+          "name": "actualParts",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "{ value: number | null; unit: TimeUnit; }"
+          },
+          "table": {
+            "type": {
+              "summary": "{ value: number | null; unit: TimeUnit; }"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "update": {
+          "name": "update",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "(changes: Partial<{ value: number | null; unit: TimeUnit; }>, context: void) => Promise<void>"
+          },
+          "table": {
+            "type": {
+              "summary": "(changes: Partial<{ value: number | null; unit: TimeUnit; }>, context: void) => Promise<void>"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
         "innerAttrs": {
           "name": "innerAttrs",
           "description": "",
@@ -850,7 +906,7 @@
           }
         }
       },
-      "apiDescription": "## Models\n\nTwo-way bindings. Bind each one with the `v-model` syntax shown next to it — do not pass the prop and listen to its `update:` event separately.\n\n```\nexport type FSTimeStepFieldModels = {\n  /** @default null */\n  modelValue?: { value: number; unit: TimeUnit; } | null; // v-model=\"...\"\n}\n```\n\n## Props\n\n```\nexport type FSTimeStepFieldProps = {\n  /** @default null */\n  label?: string | null;\n  /** @default false */\n  required?: boolean;\n  /** @default null */\n  description?: string | null;\n  /** @default false */\n  hideHeader?: boolean;\n  /** @default null */\n  messages?: string[];\n  /** @default false */\n  disabled?: boolean;\n  /** @default [] */\n  rules?: any[];\n  /** @default [] */\n  allowedUnits?: TimeUnit[];\n}\n```\n\n## Events\n\n```\nexport type FSTimeStepFieldEvents = {\n  \"update:modelValue\": any[];\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSTimeStepFieldExposed = {\n  innerAttrs: (attrs: Record<string, unknown>) => Record<string, unknown>;\n  rootAttrs: (attrs: Record<string, unknown>) => Record<string, unknown>;\n  props: LooseRequired<Readonly<ExtractPropTypes<{ label: { type: PropType<string | null>; required: false; default: null; }; description: { type: PropType<string | null>; required: false; default: null; }; modelValue: { type: PropType<{ value: number; unit: TimeUnit; } | null>; required: false; default: null; }; allowedUnits: { type: PropType<TimeUnit[]>; required: false; default: () => never[]; }; hideHeader: { type: BooleanConstructor; required: false; default: boolean; }; required: { type: BooleanConstructor; required: false; default: boolean; }; rules: { type: PropType<any[]>; required: false; default: () => never[]; }; messages: { type: PropType<string[]>; required: false; default: null; }; disabled: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>;\n  numberSlots: any;\n  selectSlots: any;\n  validateOn: \"submit\" | \"input\";\n  units: { id: TimeUnit; readonly label: string; readonly plural: string; }[];\n}\n```",
+      "apiDescription": "## Models\n\nTwo-way bindings. Bind each one with the `v-model` syntax shown next to it — do not pass the prop and listen to its `update:` event separately.\n\n```\nexport type FSTimeStepFieldModels = {\n  /** @default null */\n  modelValue?: { value: number; unit: TimeUnit; } | null; // v-model=\"...\"\n}\n```\n\n## Props\n\n```\nexport type FSTimeStepFieldProps = {\n  /** @default null */\n  label?: string | null;\n  /** @default false */\n  required?: boolean;\n  /** @default null */\n  description?: string | null;\n  /** @default false */\n  hideHeader?: boolean;\n  /** @default null */\n  messages?: string[];\n  /** @default false */\n  disabled?: boolean;\n  /** @default [] */\n  rules?: any[];\n  /** @default [] */\n  allowedUnits?: TimeUnit[];\n}\n```\n\n## Events\n\n```\nexport type FSTimeStepFieldEvents = {\n  \"update:modelValue\": any[];\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSTimeStepFieldExposed = {\n  actualParts: { value: number | null; unit: TimeUnit; };\n  update: (changes: Partial<{ value: number | null; unit: TimeUnit; }>, context: void) => Promise<void>;\n  innerAttrs: (attrs: Record<string, unknown>) => Record<string, unknown>;\n  rootAttrs: (attrs: Record<string, unknown>) => Record<string, unknown>;\n  props: LooseRequired<Readonly<ExtractPropTypes<{ label: { type: PropType<string | null>; required: false; default: null; }; description: { type: PropType<string | null>; required: false; default: null; }; modelValue: { type: PropType<{ value: number; unit: TimeUnit; } | null>; required: false; default: null; }; allowedUnits: { type: PropType<TimeUnit[]>; required: false; default: () => never[]; }; hideHeader: { type: BooleanConstructor; required: false; default: boolean; }; required: { type: BooleanConstructor; required: false; default: boolean; }; rules: { type: PropType<any[]>; required: false; default: () => never[]; }; messages: { type: PropType<string[]>; required: false; default: null; }; disabled: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>;\n  numberSlots: any;\n  selectSlots: any;\n  validateOn: \"submit\" | \"input\";\n  units: { id: TimeUnit; readonly label: string; readonly plural: string; }[];\n}\n```",
       "renderer": "vue3"
     }
   }

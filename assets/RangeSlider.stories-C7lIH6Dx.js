@@ -1,0 +1,23 @@
+import{F as e,V as s}from"./FSRangeSlider-CWe3UjDP.js";import{F as i}from"./FSCol-Fo5HCwXK.js";import{b as m,a as p}from"./properties-Bh9z9y1n.js";import"./iframe-oAv8dEFM.js";import"./preload-helper-Dp1pzeXC.js";import"./FSRow-CRUcO92-.js";import"./css-igWhbTIH.js";import"./useBreakpoints-6lQKgfvh.js";import"./FSBaseField-BPmuipAs.js";import"./FSSpan-CYzsXPBG.js";import"./useSlots-ouNS1fsA.js";import"./useColors-eGSZYKOI.js";import"./attrs-MHE5gvkP.js";import"./VSliderTrack-CNHxlCa5.js";import"./index-CAsRS_M4.js";import"./color-LjPVRfow.js";import"./elevation-BULy9RU2.js";import"./index-DsnIUS7s.js";import"./rounded-BiragKcv.js";import"./VInput-CsYHE2C6.js";import"./VIcon-BJBJIl9v.js";import"./size-U9D4Kv4N.js";import"./transition-COAzpLhB.js";import"./density-DpSC4mCc.js";import"./VLabel-DExzdbov.js";const z={title:"Shared/Components/RangeSlider",component:e,tags:["autodocs"],argTypes:{...p(e),...m([s],e)}},r={args:{modelValue:[0,50],label:"Range Slider",description:"This is a range slider component that allows users to select a range of values.",color:"#FF5722"},render:n=>({components:{FSRangeSlider:e,FSCol:i},setup(){return{args:n}},template:`
+    <FSRangeSlider
+      v-bind="args"
+      v-model="args.modelValue"
+    />`})},B=["Variations"];var o,t,a;r.parameters={...r.parameters,docs:{...(o=r.parameters)==null?void 0:o.docs,source:{originalSource:`{
+  args: {
+    modelValue: [0, 50],
+    label: 'Range Slider',
+    description: 'This is a range slider component that allows users to select a range of values.',
+    color: '#FF5722',
+  },
+  render: (args) => ({
+    components: { FSRangeSlider, FSCol },
+    setup() {
+      return { args };
+    },
+    template: \`
+    <FSRangeSlider
+      v-bind="args"
+      v-model="args.modelValue"
+    />\`
+  })
+}`,...(a=(t=r.parameters)==null?void 0:t.docs)==null?void 0:a.source}}};export{r as Variations,B as __namedExportsOrder,z as default};

@@ -795,34 +795,34 @@
           },
           {
             "name": "innerDateValueChange",
-            "type": "(value: number) => void",
+            "type": "(value: number | null) => void",
             "description": "",
             "tags": [],
             "schema": {
               "kind": "event",
-              "type": "(value: number): void"
+              "type": "(value: number | null): void"
             },
             "declarations": []
           },
           {
             "name": "innerStartDateChange",
-            "type": "(value: string) => void",
+            "type": "(value: string | null) => void",
             "description": "",
             "tags": [],
             "schema": {
               "kind": "event",
-              "type": "(value: string): void"
+              "type": "(value: string | null): void"
             },
             "declarations": []
           },
           {
             "name": "innerEndDateChange",
-            "type": "(value: string) => void",
+            "type": "(value: string | null) => void",
             "description": "",
             "tags": [],
             "schema": {
               "kind": "event",
-              "type": "(value: string): void"
+              "type": "(value: string | null): void"
             },
             "declarations": []
           },
@@ -1366,11 +1366,11 @@
           "description": "",
           "type": {
             "name": "other",
-            "value": "(value: number) => void"
+            "value": "(value: number | null) => void"
           },
           "table": {
             "type": {
-              "summary": "(value: number) => void"
+              "summary": "(value: number | null) => void"
             },
             "category": "exposed"
           },
@@ -1383,11 +1383,11 @@
           "description": "",
           "type": {
             "name": "other",
-            "value": "(value: string) => void"
+            "value": "(value: string | null) => void"
           },
           "table": {
             "type": {
-              "summary": "(value: string) => void"
+              "summary": "(value: string | null) => void"
             },
             "category": "exposed"
           },
@@ -1400,11 +1400,11 @@
           "description": "",
           "type": {
             "name": "other",
-            "value": "(value: string) => void"
+            "value": "(value: string | null) => void"
           },
           "table": {
             "type": {
-              "summary": "(value: string) => void"
+              "summary": "(value: string | null) => void"
             },
             "category": "exposed"
           },
@@ -1464,7 +1464,7 @@
           }
         }
       },
-      "apiDescription": "## Models\n\nTwo-way bindings. Bind each one with the `v-model` syntax shown next to it — do not pass the prop and listen to its `update:` event separately.\n\n```\nexport type FSTermFieldModels = {\n  startDate: string; // v-model:startDate=\"...\"\n  endDate: string; // v-model:endDate=\"...\"\n}\n```\n\n## Props\n\n```\nexport type FSTermFieldProps = {\n  /** @default null */\n  label?: string | null;\n  /** @default false */\n  required?: boolean;\n  /** @default null */\n  description?: string | null;\n  /** @default false */\n  hideHeader?: boolean;\n  /** @default null */\n  messages?: string[];\n  /** @default false */\n  disabled?: boolean;\n  /** @default \"default\" */\n  variant?: \"default\" | \"before-after\";\n  /** @default [] */\n  rules?: any[];\n  /** @default false */\n  lastPeriod?: boolean;\n}\n```\n\n## Events\n\n```\nexport type FSTermFieldEvents = {\n  update: any[];\n  \"update:startDate\": any[];\n  \"update:endDate\": any[];\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSTermFieldExposed = {\n  props: LooseRequired<Readonly<ExtractPropTypes<{ label: { type: PropType<string | null>; required: false; default: null; }; description: { type: PropType<string | null>; required: false; default: null; }; startDate: { type: StringConstructor; required: true; }; endDate: { type: StringConstructor; required: true; }; variant: { type: PropType<\"default\" | \"before-after\">; required: false; default: string; }; hideHeader: { type: BooleanConstructor; required: false; default: boolean; }; lastPeriod: { type: BooleanConstructor; required: false; default: boolean; }; required: { type: BooleanConstructor; required: false; default: boolean; }; rules: { type: PropType<any[]>; required: false; default: () => never[]; }; messages: { type: PropType<string[]>; required: false; default: null; }; disabled: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ onUpdate?: ((...args: any[]) => any) | undefined; \"onUpdate:startDate\"?: ((...args: any[]) => any) | undefined; \"onUpdate:endDate\"?: ((...args: any[]) => any) | undefined; }> & {}>;\n  dateTimeRangeDialog: boolean;\n  innerDateSetting: DateSetting;\n  innerDateValue: number;\n  innerStartDate: string;\n  innerEndDate: string;\n  actualValue: [number, number] | null;\n  pastSettings: DateSetting[];\n  DateSetting: typeof DateSetting;\n  NumberRules: { required: (message?: string | undefined) => (value: string) => string | true; min: (min: number, message?: string | undefined) => (value: string) => string | true; max: (max: number, message?: string | undefined) => (value: string) => string | true; integer: (message?: string | undefined) => (value: string) => string | true; };\n  DateRules: { required: (message?: string | undefined) => (value: string) => string | true; min: (min: number, message?: string | undefined) => (value: number) => string | true; max: (max: number, message?: string | undefined) => (value: number) => string | true; validateExpression: (variant?: \"default\" | \"before-after\" | undefined) => (value: string) => boolean; };\n  TextRules: { required: (message?: string | undefined) => (value: string) => string | true; copy: (original: string, message?: string | undefined) => (value: string) => string | true; min: (min: number, message?: string | undefined) => (value: string) => string | true; max: (max: number, message?: string | undefined) => (value: string) => string | true; email: (message?: string | undefined) => (value: string) => string | true; phone: (message?: string | undefined) => (value: string) => string | true; digit: (message?: string | undefined) => (value: string) => string | true; uppercase: (message?: string | undefined) => (value: string) => string | true; lowercase: (message?: string | undefined) => (value: string) => string | true; special: (message?: string | undefined) => (value: string) => string | true; different: (original: string, message?: string | undefined) => (value: string) => string | true; outside: (values: string[], message?: string | undefined) => (value: string) => string | true; inside: (values: string[], message?: string | undefined) => (value: string) => string | true; operation: (operands: string[], variables: string[], message?: string | undefined) => (value: string) => string | true; singleWord: (message?: string | undefined) => (value: string) => string | true; };\n  valid: boolean;\n  innerDateSettingChange: (value: DateSetting) => void;\n  innerDateValueChange: (value: number) => void;\n  innerStartDateChange: (value: string) => void;\n  innerEndDateChange: (value: string) => void;\n  onCancelPickDates: () => void;\n  parseForPicker: (value: string, dateFormat?: string) => number | null;\n  onPickDates: (value: number[]) => void;\n}\n```",
+      "apiDescription": "## Models\n\nTwo-way bindings. Bind each one with the `v-model` syntax shown next to it — do not pass the prop and listen to its `update:` event separately.\n\n```\nexport type FSTermFieldModels = {\n  startDate: string; // v-model:startDate=\"...\"\n  endDate: string; // v-model:endDate=\"...\"\n}\n```\n\n## Props\n\n```\nexport type FSTermFieldProps = {\n  /** @default null */\n  label?: string | null;\n  /** @default false */\n  required?: boolean;\n  /** @default null */\n  description?: string | null;\n  /** @default false */\n  hideHeader?: boolean;\n  /** @default null */\n  messages?: string[];\n  /** @default false */\n  disabled?: boolean;\n  /** @default \"default\" */\n  variant?: \"default\" | \"before-after\";\n  /** @default [] */\n  rules?: any[];\n  /** @default false */\n  lastPeriod?: boolean;\n}\n```\n\n## Events\n\n```\nexport type FSTermFieldEvents = {\n  update: any[];\n  \"update:startDate\": any[];\n  \"update:endDate\": any[];\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSTermFieldExposed = {\n  props: LooseRequired<Readonly<ExtractPropTypes<{ label: { type: PropType<string | null>; required: false; default: null; }; description: { type: PropType<string | null>; required: false; default: null; }; startDate: { type: StringConstructor; required: true; }; endDate: { type: StringConstructor; required: true; }; variant: { type: PropType<\"default\" | \"before-after\">; required: false; default: string; }; hideHeader: { type: BooleanConstructor; required: false; default: boolean; }; lastPeriod: { type: BooleanConstructor; required: false; default: boolean; }; required: { type: BooleanConstructor; required: false; default: boolean; }; rules: { type: PropType<any[]>; required: false; default: () => never[]; }; messages: { type: PropType<string[]>; required: false; default: null; }; disabled: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ onUpdate?: ((...args: any[]) => any) | undefined; \"onUpdate:startDate\"?: ((...args: any[]) => any) | undefined; \"onUpdate:endDate\"?: ((...args: any[]) => any) | undefined; }> & {}>;\n  dateTimeRangeDialog: boolean;\n  innerDateSetting: DateSetting;\n  innerDateValue: number;\n  innerStartDate: string;\n  innerEndDate: string;\n  actualValue: [number, number] | null;\n  pastSettings: DateSetting[];\n  DateSetting: typeof DateSetting;\n  NumberRules: { required: (message?: string | undefined) => (value: string) => string | true; min: (min: number, message?: string | undefined) => (value: string) => string | true; max: (max: number, message?: string | undefined) => (value: string) => string | true; integer: (message?: string | undefined) => (value: string) => string | true; };\n  DateRules: { required: (message?: string | undefined) => (value: string) => string | true; min: (min: number, message?: string | undefined) => (value: number) => string | true; max: (max: number, message?: string | undefined) => (value: number) => string | true; validateExpression: (variant?: \"default\" | \"before-after\" | undefined) => (value: string) => boolean; };\n  TextRules: { required: (message?: string | undefined) => (value: string) => string | true; copy: (original: string, message?: string | undefined) => (value: string) => string | true; min: (min: number, message?: string | undefined) => (value: string) => string | true; max: (max: number, message?: string | undefined) => (value: string) => string | true; email: (message?: string | undefined) => (value: string) => string | true; phone: (message?: string | undefined) => (value: string) => string | true; digit: (message?: string | undefined) => (value: string) => string | true; uppercase: (message?: string | undefined) => (value: string) => string | true; lowercase: (message?: string | undefined) => (value: string) => string | true; special: (message?: string | undefined) => (value: string) => string | true; different: (original: string, message?: string | undefined) => (value: string) => string | true; outside: (values: string[], message?: string | undefined) => (value: string) => string | true; inside: (values: string[], message?: string | undefined) => (value: string) => string | true; operation: (operands: string[], variables: string[], message?: string | undefined) => (value: string) => string | true; singleWord: (message?: string | undefined) => (value: string) => string | true; };\n  valid: boolean;\n  innerDateSettingChange: (value: DateSetting) => void;\n  innerDateValueChange: (value: number | null) => void;\n  innerStartDateChange: (value: string | null) => void;\n  innerEndDateChange: (value: string | null) => void;\n  onCancelPickDates: () => void;\n  parseForPicker: (value: string, dateFormat?: string) => number | null;\n  onPickDates: (value: number[]) => void;\n}\n```",
       "renderer": "vue3"
     }
   }

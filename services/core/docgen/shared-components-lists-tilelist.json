@@ -580,12 +580,12 @@
           },
           {
             "name": "onSearch",
-            "type": "(value: string) => void",
+            "type": "(value: string | null) => void",
             "description": "",
             "tags": [],
             "schema": {
               "kind": "event",
-              "type": "(value: string): void"
+              "type": "(value: string | null): void"
             },
             "declarations": []
           },
@@ -991,11 +991,11 @@
           "description": "",
           "type": {
             "name": "other",
-            "value": "(value: string) => void"
+            "value": "(value: string | null) => void"
           },
           "table": {
             "type": {
-              "summary": "(value: string) => void"
+              "summary": "(value: string | null) => void"
             },
             "category": "exposed"
           },
@@ -1038,7 +1038,7 @@
           }
         }
       },
-      "apiDescription": "## Models\n\nTwo-way bindings. Bind each one with the `v-model` syntax shown next to it — do not pass the prop and listen to its `update:` event separately.\n\n```\nexport type FSTileListModels = {\n  /** @default \"\" */\n  search?: string; // v-model:search=\"...\"\n  /** @default [] */\n  modelValue?: string[]; // v-model=\"...\"\n}\n```\n\n## Props\n\n```\nexport type FSTileListProps = {\n  /** @default ListDirections.Column */\n  direction?: ListDirections;\n  /** @default undefined */\n  maxHeight?: string | number | string[] | number[] | null;\n  /** @default \"id\" */\n  itemValue?: string;\n  /** @default false */\n  loading?: boolean;\n  /** @default false */\n  selectable?: boolean;\n  /** @default false */\n  singleSelect?: boolean;\n  /** @default false */\n  searchable?: boolean;\n  /** @default false */\n  disableFilter?: boolean;\n  items: { [index: string]: any; id: string; label?: string; icon?: string | undefined; imageId?: string | null | undefined; }[];\n  tileProps?: ((item: any) => Record<string, any>);\n}\n```\n\n## Events\n\n```\nexport type FSTileListEvents = {\n  \"update:search\": any[];\n  \"update:modelValue\": any[];\n}\n```\n\n## Slots\n\nEach slot is typed with the props it passes to its content.\n\n```\nexport type FSTileListSlots = {\n  action: {};\n  \"item.tile\": { index: unknown; item: unknown; direction: unknown; toggleSelect: unknown };\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSTileListExposed = {\n  props: LooseRequired<Readonly<ExtractPropTypes<{ items: { type: PropType<{ [index: string]: any; id: string; label?: string | undefined; icon?: string | undefined; imageId?: string | null | undefined; }[]>; required: true; }; tileProps: { type: PropType<(item: any) => Record<string, any>>; required: false; }; searchable: { type: BooleanConstructor; required: false; default: boolean; }; search: { type: StringConstructor; required: false; default: string; }; disableFilter: { type: BooleanConstructor; required: false; default: boolean; }; maxHeight: { type: PropType<string | number | string[] | number[] | null | undefined>; required: false; default: undefined; }; direction: { type: PropType<ListDirections | undefined>; required: false; default: ListDirections; }; loading: { type: BooleanConstructor; required: false; default: boolean; }; selectable: { type: BooleanConstructor; required: false; default: boolean; }; singleSelect: { type: BooleanConstructor; required: false; default: boolean; }; itemValue: { type: StringConstructor; required: false; default: string; }; modelValue: { type: PropType<string[]>; default: () => never[]; required: false; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; \"onUpdate:search\"?: ((...args: any[]) => any) | undefined; }> & {}>;\n  actualSearch: string | null;\n  filteredItems: { [index: string]: any; id: string; label?: string | undefined; icon?: string | undefined; imageId?: string | null | undefined; }[];\n  ListDirections: typeof ListDirections;\n  onSearch: (value: string) => void;\n  isSelected: (id: string) => boolean;\n  toggleSelect: (item: any) => void;\n}\n```",
+      "apiDescription": "## Models\n\nTwo-way bindings. Bind each one with the `v-model` syntax shown next to it — do not pass the prop and listen to its `update:` event separately.\n\n```\nexport type FSTileListModels = {\n  /** @default \"\" */\n  search?: string; // v-model:search=\"...\"\n  /** @default [] */\n  modelValue?: string[]; // v-model=\"...\"\n}\n```\n\n## Props\n\n```\nexport type FSTileListProps = {\n  /** @default ListDirections.Column */\n  direction?: ListDirections;\n  /** @default undefined */\n  maxHeight?: string | number | string[] | number[] | null;\n  /** @default \"id\" */\n  itemValue?: string;\n  /** @default false */\n  loading?: boolean;\n  /** @default false */\n  selectable?: boolean;\n  /** @default false */\n  singleSelect?: boolean;\n  /** @default false */\n  searchable?: boolean;\n  /** @default false */\n  disableFilter?: boolean;\n  items: { [index: string]: any; id: string; label?: string; icon?: string | undefined; imageId?: string | null | undefined; }[];\n  tileProps?: ((item: any) => Record<string, any>);\n}\n```\n\n## Events\n\n```\nexport type FSTileListEvents = {\n  \"update:search\": any[];\n  \"update:modelValue\": any[];\n}\n```\n\n## Slots\n\nEach slot is typed with the props it passes to its content.\n\n```\nexport type FSTileListSlots = {\n  action: {};\n  \"item.tile\": { index: unknown; item: unknown; direction: unknown; toggleSelect: unknown };\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSTileListExposed = {\n  props: LooseRequired<Readonly<ExtractPropTypes<{ items: { type: PropType<{ [index: string]: any; id: string; label?: string | undefined; icon?: string | undefined; imageId?: string | null | undefined; }[]>; required: true; }; tileProps: { type: PropType<(item: any) => Record<string, any>>; required: false; }; searchable: { type: BooleanConstructor; required: false; default: boolean; }; search: { type: StringConstructor; required: false; default: string; }; disableFilter: { type: BooleanConstructor; required: false; default: boolean; }; maxHeight: { type: PropType<string | number | string[] | number[] | null | undefined>; required: false; default: undefined; }; direction: { type: PropType<ListDirections | undefined>; required: false; default: ListDirections; }; loading: { type: BooleanConstructor; required: false; default: boolean; }; selectable: { type: BooleanConstructor; required: false; default: boolean; }; singleSelect: { type: BooleanConstructor; required: false; default: boolean; }; itemValue: { type: StringConstructor; required: false; default: string; }; modelValue: { type: PropType<string[]>; default: () => never[]; required: false; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; \"onUpdate:search\"?: ((...args: any[]) => any) | undefined; }> & {}>;\n  actualSearch: string | null;\n  filteredItems: { [index: string]: any; id: string; label?: string | undefined; icon?: string | undefined; imageId?: string | null | undefined; }[];\n  ListDirections: typeof ListDirections;\n  onSearch: (value: string | null) => void;\n  isSelected: (id: string) => boolean;\n  toggleSelect: (item: any) => void;\n}\n```",
       "renderer": "vue3"
     }
   }

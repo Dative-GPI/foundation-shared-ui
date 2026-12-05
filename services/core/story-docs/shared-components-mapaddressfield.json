@@ -9,6 +9,11 @@
           "id": "shared-components-mapaddressfield--map-address-field",
           "name": "Map Address Field",
           "warning": "No static snippet: the `render` function could not be resolved statically."
+        },
+        "shared-components-mapaddressfield--emptied-part": {
+          "id": "shared-components-mapaddressfield--emptied-part",
+          "name": "Emptied Part",
+          "snippet": "<template>\n  <FSCol>\n    <FSMapAddressField\n      :label=\"$tr('ui.examples.address', 'Address')\"\n      icon=\"mdi-map-marker\"\n      v-model=\"address\"\n    />\n    <FSText>\n      {{ $tr(\"ui.examples.value\", \"Value: {0}\", valueLabel) }}\n    </FSText>\n    <FSButton\n      :label=\"$tr('ui.examples.reset', 'Reset')\"\n      @click=\"onReset\"\n    />\n  </FSCol>\n</template>\n\n<script lang=\"ts\">\nimport { computed, defineComponent, ref } from \"vue\";\n\nimport { Address } from \"@dative-gpi/foundation-shared-domain/models\";\n\n// Champ composé : vider une partie émet `null` et garde les autres affichées ; « Reset » (`null` venu du parent) vide\n// tout le champ.\nexport default defineComponent({\n  name: \"MapAddressFieldEmptiedPart\",\n  setup() {\n    const address = ref<Address | null>(new Address({\n      placeId: \"1\",\n      placeLabel: \"Lyon\",\n      formattedAddress: \"Lyon, France\",\n      locality: \"Lyon\",\n      country: \"France\",\n      latitude: 45.75,\n      longitude: 4.85\n    }));\n\n    const valueLabel = computed((): string => address.value == null ? \"null\" : `${address.value.latitude}, ${address.value.longitude}`);\n\n    const onReset = (): void => {\n      address.value = null;\n    };\n\n    return {\n      address,\n      valueLabel,\n      onReset\n    };\n  }\n});\n</script>\n"
         }
       }
     }

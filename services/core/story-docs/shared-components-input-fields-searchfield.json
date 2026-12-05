@@ -5,10 +5,31 @@
       "name": "FSSearchField",
       "path": "./src/stories/shared/inputFields/SearchField.stories.ts",
       "stories": {
-        "shared-components-input-fields-searchfield--variations": {
-          "id": "shared-components-input-fields-searchfield--variations",
-          "name": "Variations",
-          "warning": "No static snippet: the `render` function could not be resolved statically."
+        "shared-components-input-fields-searchfield--default": {
+          "id": "shared-components-input-fields-searchfield--default",
+          "name": "Default",
+          "snippet": "<script lang=\"ts\" setup>\nimport FSSearchField from '@dative-gpi/foundation-shared-components/components/fields/FSSearchField.vue';\n</script>\n\n<template>\n  <FSSearchField label=\"Search\" />\n</template>",
+          "template": [
+            "<script lang=\"ts\" setup>\nimport FSSearchField from '@dative-gpi/foundation-shared-components/components/fields/FSSearchField.vue';\n</script>\n\n<template>\n  <FSSearchField",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": " label=\"Search\"",
+              "space": " "
+            },
+            {
+              "kind": "props",
+              "except": [
+                "label"
+              ],
+              "separator": " ",
+              "spread": true,
+              "text": "",
+              "space": " "
+            },
+            " />\n</template>"
+          ],
+          "warning": "Incomplete snippet: `onClick: fn()` could not be resolved statically."
         }
       }
     }

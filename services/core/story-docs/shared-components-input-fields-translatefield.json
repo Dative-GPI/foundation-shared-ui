@@ -49,7 +49,8 @@
               "text": " />"
             },
             "\n</template>"
-          ]
+          ],
+          "warning": "Incomplete snippet: `onClick: fn()` could not be resolved statically."
         },
         "shared-components-input-fields-translatefield--variations": {
           "id": "shared-components-input-fields-translatefield--variations",
@@ -60,6 +61,62 @@
           "id": "shared-components-input-fields-translatefield--rules",
           "name": "Rules",
           "snippet": "<template>\n  <FSForm\n    v-model=\"valid\"\n  >\n    <FSCol>\n      <FSRow>\n        <FSText>\n          Form validity: {{ valid ?? \"false\" }}\n        </FSText>\n      </FSRow>\n      <FSDivider />\n      <FSTranslateField\n        :label=\"$tr('ui.examples.rules-required-min-10-characters', 'Rules: required & min 10 characters')\"\n        :rules=\"[TextRules.required(), TextRules.min(10)]\"\n        :required=\"true\"\n        v-model=\"value1\"\n        v-model:translations=\"translations1\"\n      />\n      <FSDivider />\n      <FSTranslateField\n        :label=\"$tr('ui.examples.rules-max-10-characters', 'Rules: max 10 characters')\"\n        :rules=\"[TextRules.max(10)]\"\n        :required=\"true\"\n        v-model=\"value2\"\n        v-model:translations=\"translations2\"\n      />\n    </FSCol>\n  </FSForm>\n</template>\n\n<script lang=\"ts\">\nimport { defineComponent, ref } from \"vue\";\n\nimport { TextRules, type Translation } from \"@dative-gpi/foundation-shared-components/models\";\n\nexport default defineComponent({\n  name: \"TranslateFieldRules\",\n  setup() {\n    const valid = ref(false);\n    const value1 = ref(\"\");\n    const translations1 = ref<Translation[]>([]);\n    const value2 = ref(\"\");\n    const translations2 = ref<Translation[]>([]);\n\n    return {\n      TextRules,\n      translations1,\n      translations2,\n      valid,\n      value1,\n      value2\n    };\n  }\n});\n</script>\n"
+        },
+        "shared-components-input-fields-translatefield--clear-translation": {
+          "id": "shared-components-input-fields-translatefield--clear-translation",
+          "name": "Clear Translation",
+          "snippet": "<script lang=\"ts\" setup>\nimport { ref } from \"vue\";\nimport FSTranslateField from '@dative-gpi/foundation-shared-components/components/fields/FSTranslateField.vue';\n\nconst modelValue = ref(\"Hello\");\n\nconst translations = ref([{ languageCode: \"fr-FR\", label: \"Bonjour\" }]);\n</script>\n\n<template>\n  <FSTranslateField\n    label=\"Translated text\"\n    v-model=\"modelValue\"\n    v-model:translations=\"translations\"\n  />\n</template>",
+          "template": [
+            "<script lang=\"ts\" setup>\nimport { ref } from \"vue\";\nimport FSTranslateField from '@dative-gpi/foundation-shared-components/components/fields/FSTranslateField.vue';\n\nconst modelValue = ref(",
+            {
+              "kind": "value",
+              "in": "script",
+              "arg": "modelValue",
+              "text": "\"Hello\""
+            },
+            ");\n\nconst translations = ref(",
+            {
+              "kind": "value",
+              "in": "script",
+              "arg": "translations",
+              "text": "[{ languageCode: \"fr-FR\", label: \"Bonjour\" }]"
+            },
+            ");\n</script>\n\n<template>\n  <FSTranslateField",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n    label=\"Translated text\"",
+              "space": "\n    "
+            },
+            "\n    v-model=\"modelValue\"\n    v-model:translations=\"translations\"",
+            {
+              "kind": "props",
+              "except": [
+                "label",
+                "modelValue",
+                "translations",
+                "append"
+              ],
+              "separator": "\n    ",
+              "spread": true,
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  ",
+            {
+              "kind": "slots",
+              "slots": [
+                "append"
+              ],
+              "indent": "    ",
+              "spread": true,
+              "tag": "FSTranslateField",
+              "closing": "/>",
+              "text": "/>"
+            },
+            "\n</template>"
+          ],
+          "warning": "Incomplete snippet: `onUpdate:translations: fn()` could not be resolved statically."
         }
       }
     }

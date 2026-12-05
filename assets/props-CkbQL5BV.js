@@ -1,0 +1,1 @@
+const r=(t,e)=>Object.fromEntries(Object.entries(t).filter(([s])=>!e.includes(s))),c=(t,e)=>Object.fromEntries(Object.keys(e).map(s=>[s,t[s]])),i=r,m=(t,e)=>Object.fromEntries(Object.keys(e).map(s=>[s,(...o)=>t(s,...o)]));export{r as a,i as o,c as p,m as r};

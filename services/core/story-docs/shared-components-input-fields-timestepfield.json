@@ -43,6 +43,11 @@
             },
             " />\n</template>"
           ]
+        },
+        "shared-components-input-fields-timestepfield--emptied-part": {
+          "id": "shared-components-input-fields-timestepfield--emptied-part",
+          "name": "Emptied Part",
+          "snippet": "<template>\n  <FSCol>\n    <FSTimeStepField\n      :label=\"$tr('ui.examples.time-step', 'Time step')\"\n      v-model=\"timeStep\"\n    />\n    <FSText>\n      {{ $tr(\"ui.examples.value\", \"Value: {0}\", valueLabel) }}\n    </FSText>\n    <FSButton\n      :label=\"$tr('ui.examples.reset', 'Reset')\"\n      @click=\"onReset\"\n    />\n  </FSCol>\n</template>\n\n<script lang=\"ts\">\nimport { computed, defineComponent, ref } from \"vue\";\n\nimport { TimeUnit } from \"@dative-gpi/foundation-shared-domain/enums\";\n\n// Champ composé : vider une partie émet `null` et garde les autres affichées ; « Reset » (`null` venu du parent) vide\n// tout le champ.\nexport default defineComponent({\n  name: \"TimeStepFieldEmptiedPart\",\n  setup() {\n    const timeStep = ref<{ value: number, unit: TimeUnit } | null>({ value: 3, unit: TimeUnit.Day });\n\n    const valueLabel = computed((): string => JSON.stringify(timeStep.value));\n\n    const onReset = (): void => {\n      timeStep.value = null;\n    };\n\n    return {\n      timeStep,\n      valueLabel,\n      onReset\n    };\n  }\n});\n</script>\n"
         }
       }
     }

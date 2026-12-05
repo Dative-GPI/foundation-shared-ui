@@ -449,13 +449,76 @@
         ],
         "events": [
           {
+            "name": "click",
+            "description": "",
+            "tags": [],
+            "type": "[event: MouseEvent]",
+            "signature": "(event: \"click\", event: MouseEvent): void",
+            "schema": [
+              {
+                "kind": "object",
+                "type": "MouseEvent"
+              }
+            ],
+            "declarations": []
+          },
+          {
             "name": "update:modelValue",
             "description": "",
             "tags": [],
-            "type": "any[]",
-            "signature": "(event: \"update:modelValue\", ...args: any[]): void",
+            "type": "[value: string | null]",
+            "signature": "(event: \"update:modelValue\", value: string | null): void",
             "schema": [
-              "any"
+              {
+                "kind": "enum",
+                "type": "string | null",
+                "schema": [
+                  "null",
+                  "string"
+                ]
+              }
+            ],
+            "declarations": []
+          },
+          {
+            "name": "keydown",
+            "description": "",
+            "tags": [],
+            "type": "[event: KeyboardEvent]",
+            "signature": "(event: \"keydown\", event: KeyboardEvent): void",
+            "schema": [
+              {
+                "kind": "object",
+                "type": "KeyboardEvent"
+              }
+            ],
+            "declarations": []
+          },
+          {
+            "name": "keypress",
+            "description": "",
+            "tags": [],
+            "type": "[event: KeyboardEvent]",
+            "signature": "(event: \"keypress\", event: KeyboardEvent): void",
+            "schema": [
+              {
+                "kind": "object",
+                "type": "KeyboardEvent"
+              }
+            ],
+            "declarations": []
+          },
+          {
+            "name": "click:appendInner",
+            "description": "",
+            "tags": [],
+            "type": "[event: MouseEvent]",
+            "signature": "(event: \"click:appendInner\", event: MouseEvent): void",
+            "schema": [
+              {
+                "kind": "object",
+                "type": "MouseEvent"
+              }
             ],
             "declarations": []
           }
@@ -508,10 +571,10 @@
           },
           {
             "name": "props",
-            "type": "LooseRequired<Readonly<ExtractPropTypes<{ label: { type: PropType<string | null>; required: false; default: null; }; description: { type: PropType<string | null>; required: false; default: null; }; type: { type: PropType<\"number\" | \"text\" | \"password\">; required: false; default: string; }; modelValue: { type: PropType<string | null>; required: false; default: null; }; hideHeader: { type: BooleanConstructor; required: false; default: boolean; }; required: { type: BooleanConstructor; required: false; default: boolean; }; rules: { type: PropType<any[]>; required: false; default: () => never[]; }; messages: { type: PropType<string[]>; required: false; default: null; }; clearable: { type: BooleanConstructor; required: false; default: boolean; }; disabled: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>",
+            "type": "LooseRequired<Readonly<ExtractPropTypes<{ label: { type: PropType<string | null>; required: boolean; default: null; }; description: { type: PropType<string | null>; required: boolean; default: null; }; type: { type: PropType<\"number\" | \"text\" | \"password\">; required: boolean; default: string; }; modelValue: { type: PropType<string | null>; required: boolean; default: null; }; hideHeader: { type: BooleanConstructor; required: boolean; default: boolean; }; required: { type: BooleanConstructor; required: boolean; default: boolean; }; rules: { type: PropType<any[]>; required: boolean; default: () => never[]; }; messages: { type: PropType<string[]>; required: boolean; default: null; }; clearable: { type: BooleanConstructor; required: boolean; default: boolean; }; disabled: { type: BooleanConstructor; required: boolean; default: boolean; }; }>> & Readonly<{ onClick?: ((event: MouseEvent) => any) | undefined; \"onUpdate:modelValue\"?: ((value: string | null) => any) | undefined; onKeydown?: ((event: KeyboardEvent) => any) | undefined; onKeypress?: ((event: KeyboardEvent) => any) | undefined; \"onClick:appendInner\"?: ((event: MouseEvent) => any) | undefined; }> & {}>",
             "description": "",
             "tags": [],
-            "schema": "LooseRequired<Readonly<ExtractPropTypes<{ label: { type: PropType<string | null>; required: false; default: null; }; description: { type: PropType<string | null>; required: false; default: null; }; type: { type: PropType<\"number\" | \"text\" | \"password\">; required: false; default: string; }; modelValue: { type: PropType<string | null>; required: false; default: null; }; hideHeader: { type: BooleanConstructor; required: false; default: boolean; }; required: { type: BooleanConstructor; required: false; default: boolean; }; rules: { type: PropType<any[]>; required: false; default: () => never[]; }; messages: { type: PropType<string[]>; required: false; default: null; }; clearable: { type: BooleanConstructor; required: false; default: boolean; }; disabled: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>",
+            "schema": "LooseRequired<Readonly<ExtractPropTypes<{ label: { type: PropType<string | null>; required: boolean; default: null; }; description: { type: PropType<string | null>; required: boolean; default: null; }; type: { type: PropType<\"number\" | \"text\" | \"password\">; required: boolean; default: string; }; modelValue: { type: PropType<string | null>; required: boolean; default: null; }; hideHeader: { type: BooleanConstructor; required: boolean; default: boolean; }; required: { type: BooleanConstructor; required: boolean; default: boolean; }; rules: { type: PropType<any[]>; required: boolean; default: () => never[]; }; messages: { type: PropType<string[]>; required: boolean; default: null; }; clearable: { type: BooleanConstructor; required: boolean; default: boolean; }; disabled: { type: BooleanConstructor; required: boolean; default: boolean; }; }>> & Readonly<{ onClick?: ((event: MouseEvent) => any) | undefined; \"onUpdate:modelValue\"?: ((value: string | null) => any) | undefined; onKeydown?: ((event: KeyboardEvent) => any) | undefined; onKeypress?: ((event: KeyboardEvent) => any) | undefined; \"onClick:appendInner\"?: ((event: MouseEvent) => any) | undefined; }> & {}>",
             "declarations": []
           },
           {
@@ -765,16 +828,84 @@
             "category": "props"
           }
         },
+        "click": {
+          "name": "click",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "[event: MouseEvent]"
+          },
+          "table": {
+            "type": {
+              "summary": "[event: MouseEvent]"
+            },
+            "category": "events"
+          },
+          "control": {
+            "disable": true
+          }
+        },
         "update:modelValue": {
           "name": "update:modelValue",
           "description": "",
           "type": {
             "name": "other",
-            "value": "any[]"
+            "value": "[value: string | null]"
           },
           "table": {
             "type": {
-              "summary": "any[]"
+              "summary": "[value: string | null]"
+            },
+            "category": "events"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "keydown": {
+          "name": "keydown",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "[event: KeyboardEvent]"
+          },
+          "table": {
+            "type": {
+              "summary": "[event: KeyboardEvent]"
+            },
+            "category": "events"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "keypress": {
+          "name": "keypress",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "[event: KeyboardEvent]"
+          },
+          "table": {
+            "type": {
+              "summary": "[event: KeyboardEvent]"
+            },
+            "category": "events"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "click:appendInner": {
+          "name": "click:appendInner",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "[event: MouseEvent]"
+          },
+          "table": {
+            "type": {
+              "summary": "[event: MouseEvent]"
             },
             "category": "events"
           },
@@ -835,11 +966,11 @@
           "description": "",
           "type": {
             "name": "other",
-            "value": "LooseRequired<Readonly<ExtractPropTypes<{ label: { type: PropType<string | null>; required: false; default: null; }; description: { type: PropType<string | null>; required: false; default: null; }; type: { type: PropType<\"number\" | \"text\" | \"password\">; required: false; default: string; }; modelValue: { type: PropType<string | null>; required: false; default: null; }; hideHeader: { type: BooleanConstructor; required: false; default: boolean; }; required: { type: BooleanConstructor; required: false; default: boolean; }; rules: { type: PropType<any[]>; required: false; default: () => never[]; }; messages: { type: PropType<string[]>; required: false; default: null; }; clearable: { type: BooleanConstructor; required: false; default: boolean; }; disabled: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>"
+            "value": "LooseRequired<Readonly<ExtractPropTypes<{ label: { type: PropType<string | null>; required: boolean; default: null; }; description: { type: PropType<string | null>; required: boolean; default: null; }; type: { type: PropType<\"number\" | \"text\" | \"password\">; required: boolean; default: string; }; modelValue: { type: PropType<string | null>; required: boolean; default: null; }; hideHeader: { type: BooleanConstructor; required: boolean; default: boolean; }; required: { type: BooleanConstructor; required: boolean; default: boolean; }; rules: { type: PropType<any[]>; required: boolean; default: () => never[]; }; messages: { type: PropType<string[]>; required: boolean; default: null; }; clearable: { type: BooleanConstructor; required: boolean; default: boolean; }; disabled: { type: BooleanConstructor; required: boolean; default: boolean; }; }>> & Readonly<{ onClick?: ((event: MouseEvent) => any) | undefined; \"onUpdate:modelValue\"?: ((value: string | null) => any) | undefined; onKeydown?: ((event: KeyboardEvent) => any) | undefined; onKeypress?: ((event: KeyboardEvent) => any) | undefined; \"onClick:appendInner\"?: ((event: MouseEvent) => any) | undefined; }> & {}>"
           },
           "table": {
             "type": {
-              "summary": "LooseRequired<Readonly<ExtractPropTypes<{ label: { type: PropType<string | null>; required: false; default: null; }; description: { type: PropType<string | null>; required: false; default: null; }; type: { type: PropType<\"number\" | \"text\" | \"password\">; required: false; default: string; }; modelValue: { type: PropType<string | null>; required: false; default: null; }; hideHeader: { type: BooleanConstructor; required: false; default: boolean; }; required: { type: BooleanConstructor; required: false; default: boolean; }; rules: { type: PropType<any[]>; required: false; default: () => never[]; }; messages: { type: PropType<string[]>; required: false; default: null; }; clearable: { type: BooleanConstructor; required: false; default: boolean; }; disabled: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any); }> & {}>"
+              "summary": "LooseRequired<Readonly<ExtractPropTypes<{ label: { type: PropType<string | null>; required: boolean; default: null; }; description: { type: PropType<string | null>; required: boolean; default: null; }; type: { type: PropType<\"number\" | \"text\" | \"password\">; required: boolean; default: string; }; modelValue: { type: PropType<string | null>; required: boolean; default: null; }; hideHeader: { type: BooleanConstructor; required: boolean; default: boolean; }; required: { type: BooleanConstructor; required: boolean; default: boolean; }; rules: { type: PropType<any[]>; required: boolean; default: () => never[]; }; messages: { type: PropType<string[]>; required: boolean; default: null; }; clearable: { type: BooleanConstructor; required: boolean; default: boolean; }; disabled: { type: BooleanConstructor; required: boolean; default: boolean; }; }>> & Readonly<{ onClick?: ((event: MouseEvent) => any); \"onUpdate:modelValue\"?: ((value: string | null) => any) | undefined; onKeydown?: ((event: KeyboardEvent) => any) | undefined; onKeypress?: ((event: KeyboardEvent) => any) | undefined; \"onClick:appendInner\"?: ((event: MouseEvent) => any) | undefined; }> & {}>"
             },
             "category": "exposed"
           },
@@ -899,7 +1030,7 @@
           }
         }
       },
-      "apiDescription": "## Models\n\nTwo-way bindings. Bind each one with the `v-model` syntax shown next to it — do not pass the prop and listen to its `update:` event separately.\n\n```\nexport type FSTextFieldModels = {\n  /** @default null */\n  modelValue?: string | null; // v-model=\"...\"\n}\n```\n\n## Props\n\n```\nexport type FSTextFieldProps = {\n  /** @default null */\n  label?: string | null;\n  /** @default false */\n  required?: boolean;\n  /** @default \"text\" */\n  type?: \"number\" | \"text\" | \"password\";\n  /** @default null */\n  description?: string | null;\n  /** @default false */\n  hideHeader?: boolean;\n  /** @default null */\n  messages?: string[];\n  /** @default false */\n  disabled?: boolean;\n  /** @default [] */\n  rules?: any[];\n  /** @default true */\n  clearable?: boolean;\n}\n```\n\n## Events\n\n```\nexport type FSTextFieldEvents = {\n  \"update:modelValue\": any[];\n}\n```\n\n## Slots\n\nEach slot is typed with the props it passes to its content.\n\n```\nexport type FSTextFieldSlots = {\n  label: {};\n  description: {};\n  clear: {};\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSTextFieldExposed = {\n  innerAttrs: (attrs: Record<string, unknown>) => Record<string, unknown>;\n  rootAttrs: (attrs: Record<string, unknown>) => Record<string, unknown>;\n  props: LooseRequired<Readonly<ExtractPropTypes<{ label: { type: PropType<string | null>; required: false; default: null; }; description: { type: PropType<string | null>; required: false; default: null; }; type: { type: PropType<\"number\" | \"text\" | \"password\">; required: false; default: string; }; modelValue: { type: PropType<string | null>; required: false; default: null; }; hideHeader: { type: BooleanConstructor; required: false; default: boolean; }; required: { type: BooleanConstructor; required: false; default: boolean; }; rules: { type: PropType<any[]>; required: false; default: () => never[]; }; messages: { type: PropType<string[]>; required: false; default: null; }; clearable: { type: BooleanConstructor; required: false; default: boolean; }; disabled: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>;\n  validateOn: \"submit\" | \"input\";\n  ColorEnum: typeof ColorEnum;\n  slots: { [label: string]: Slot<any>; };\n}\n```",
+      "apiDescription": "## Models\n\nTwo-way bindings. Bind each one with the `v-model` syntax shown next to it — do not pass the prop and listen to its `update:` event separately.\n\n```\nexport type FSTextFieldModels = {\n  /** @default null */\n  modelValue?: string | null; // v-model=\"...\"\n}\n```\n\n## Props\n\n```\nexport type FSTextFieldProps = {\n  /** @default null */\n  label?: string | null;\n  /** @default false */\n  required?: boolean;\n  /** @default \"text\" */\n  type?: \"number\" | \"text\" | \"password\";\n  /** @default null */\n  description?: string | null;\n  /** @default false */\n  hideHeader?: boolean;\n  /** @default null */\n  messages?: string[];\n  /** @default false */\n  disabled?: boolean;\n  /** @default [] */\n  rules?: any[];\n  /** @default true */\n  clearable?: boolean;\n}\n```\n\n## Events\n\n```\nexport type FSTextFieldEvents = {\n  click: [event: MouseEvent];\n  \"update:modelValue\": [value: string | null];\n  keydown: [event: KeyboardEvent];\n  keypress: [event: KeyboardEvent];\n  \"click:appendInner\": [event: MouseEvent];\n}\n```\n\n## Slots\n\nEach slot is typed with the props it passes to its content.\n\n```\nexport type FSTextFieldSlots = {\n  label: {};\n  description: {};\n  clear: {};\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSTextFieldExposed = {\n  innerAttrs: (attrs: Record<string, unknown>) => Record<string, unknown>;\n  rootAttrs: (attrs: Record<string, unknown>) => Record<string, unknown>;\n  props: LooseRequired<Readonly<ExtractPropTypes<{ label: { type: PropType<string | null>; required: boolean; default: null; }; description: { type: PropType<string | null>; required: boolean; default: null; }; type: { type: PropType<\"number\" | \"text\" | \"password\">; required: boolean; default: string; }; modelValue: { type: PropType<string | null>; required: boolean; default: null; }; hideHeader: { type: BooleanConstructor; required: boolean; default: boolean; }; required: { type: BooleanConstructor; required: boolean; default: boolean; }; rules: { type: PropType<any[]>; required: boolean; default: () => never[]; }; messages: { type: PropType<string[]>; required: boolean; default: null; }; clearable: { type: BooleanConstructor; required: boolean; default: boolean; }; disabled: { type: BooleanConstructor; required: boolean; default: boolean; }; }>> & Readonly<{ onClick?: ((event: MouseEvent) => any) | undefined; \"onUpdate:modelValue\"?: ((value: string | null) => any) | undefined; onKeydown?: ((event: KeyboardEvent) => any) | undefined; onKeypress?: ((event: KeyboardEvent) => any) | undefined; \"onClick:appendInner\"?: ((event: MouseEvent) => any) | undefined; }> & {}>;\n  validateOn: \"submit\" | \"input\";\n  ColorEnum: typeof ColorEnum;\n  slots: { [label: string]: Slot<any>; };\n}\n```",
       "renderer": "vue3"
     }
   }

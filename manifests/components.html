@@ -620,7 +620,7 @@
 <header>
   <div class="wrap">
     <h1>Manifest Debugger</h1>
-    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">4/206 API errors</a><a class="filter-pill info" data-k="infos" href="#filter-infos">206/206 infos</a><a class="filter-pill" data-k="no-api" href="#filter-no-api">3/206 without API description</a><span class="filter-pill ok" aria-disabled="true">465 stories ok</span><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">189/465 incomplete snippets</a><a class="filter-pill ok" data-k="docs" href="#filter-docs">1 doc ok</a></div>
+    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">4/206 API errors</a><a class="filter-pill info" data-k="infos" href="#filter-infos">206/206 infos</a><a class="filter-pill" data-k="no-api" href="#filter-no-api">3/206 without API description</a><span class="filter-pill ok" aria-disabled="true">472 stories ok</span><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">195/472 incomplete snippets</a><a class="filter-pill ok" data-k="docs" href="#filter-docs">1 doc ok</a></div>
   </div>
 </header>
 <main>
@@ -12776,7 +12776,7 @@ Available on the component instance through a template ref.
 
 ```
 export type FSChatBotExposed = {
-  props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ title: { type: StringConstructor; required: true; }; subtitle: { type: StringConstructor; required: true; }; placeholder: { type: StringConstructor; required: true; }; modelValue: { type: StringConstructor; required: false; }; }&gt;&gt; &amp; Readonly&lt;{ &quot;onUpdate:modelValue&quot;?: ((...args: any[]) =&gt; any) | undefined; onSubmit?: ((...args: any[]) =&gt; any) | undefined; &quot;onClick:askForAuthorization&quot;?: ((...args: any[]) =&gt; any) | undefined; }&gt; &amp; {}&gt;;
+  props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ title: { type: StringConstructor; required: true; }; subtitle: { type: StringConstructor; required: true; }; placeholder: { type: StringConstructor; required: true; }; modelValue: { type: StringConstructor; required: false; }; }&gt;&gt; &amp; Readonly&lt;{ &quot;onUpdate:modelValue&quot;?: ((...args: any[]) =&gt; any) | undefined; &quot;onClick:askForAuthorization&quot;?: ((...args: any[]) =&gt; any) | undefined; onSubmit?: ((...args: any[]) =&gt; any) | undefined; }&gt; &amp; {}&gt;;
   ColorEnum: typeof ColorEnum;
   chatBudget: ChatBudgetInfos | null;
   budgetDialog: boolean;
@@ -25550,7 +25550,7 @@ export default defineComponent({
       <div class="badges">
         <label for="c-112-shared-components-mapaddressfield-props" class="badge ok as-toggle">API description</label>
         <label for="c-112-shared-components-mapaddressfield-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-112-shared-components-mapaddressfield-stories" class="badge ok as-toggle">1 story · 1 incomplete</label>
+        <label for="c-112-shared-components-mapaddressfield-stories" class="badge ok as-toggle">2 stories · 1 incomplete</label>
         
         
       </div>
@@ -25596,6 +25596,7 @@ Two-way bindings. Bind each one with the `v-model` syntax shown next to it — d
 
 ```
 export type FSMapAddressFieldModels = {
+  /** @default null */
   modelValue?: Address | null; // v-model=&quot;...&quot;
 }
 ```
@@ -25625,13 +25626,12 @@ Available on the component instance through a template ref.
 export type FSMapAddressFieldExposed = {
   innerAttrs: (attrs: Record&lt;string, unknown&gt;) =&gt; Record&lt;string, unknown&gt;;
   rootAttrs: (attrs: Record&lt;string, unknown&gt;) =&gt; Record&lt;string, unknown&gt;;
-  props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ label: { type: StringConstructor; required: true; }; icon: { type: StringConstructor; required: true; }; modelValue: { type: PropType&lt;Address | null&gt;; required: false; }; }&gt;&gt; &amp; Readonly&lt;{ &quot;onUpdate:modelValue&quot;?: ((...args: any[]) =&gt; any) | undefined; }&gt; &amp; {}&gt;;
+  props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ label: { type: StringConstructor; required: true; }; icon: { type: StringConstructor; required: true; }; modelValue: { type: PropType&lt;Address | null&gt;; required: false; default: null; }; }&gt;&gt; &amp; Readonly&lt;{ &quot;onUpdate:modelValue&quot;?: ((...args: any[]) =&gt; any) | undefined; }&gt; &amp; {}&gt;;
   center: number[] | null;
   mapLayer: MapLayers;
   NumberRules: { required: (message?: string | undefined) =&gt; (value: string) =&gt; string | true; min: (min: number, message?: string | undefined) =&gt; (value: string) =&gt; string | true; max: (max: number, message?: string | undefined) =&gt; (value: string) =&gt; string | true; integer: (message?: string | undefined) =&gt; (value: string) =&gt; string | true; };
-  actualLatitude: number | null;
-  actualLongitude: number | null;
-  onNewLatLng: (lat: string | number, lng: string | number, debounced: boolean) =&gt; Promise&lt;void&gt;;
+  actualParts: { latitude: number | null; longitude: number | null; };
+  update: (changes: Partial&lt;{ latitude: number | null; longitude: number | null; }&gt;, context: boolean) =&gt; Promise&lt;void&gt;;
 }
 ```</code></pre>
           </div>
@@ -25653,6 +25653,67 @@ export type FSMapAddressFieldExposed = {
               
               
               <div class="snippet-warning">No static snippet: the `render` function could not be resolved statically.</div>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Emptied Part</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>&lt;template&gt;
+  &lt;FSCol&gt;
+    &lt;FSMapAddressField
+      :label=&quot;$tr(&#39;ui.examples.address&#39;, &#39;Address&#39;)&quot;
+      icon=&quot;mdi-map-marker&quot;
+      v-model=&quot;address&quot;
+    /&gt;
+    &lt;FSText&gt;
+      {{ $tr(&quot;ui.examples.value&quot;, &quot;Value: {0}&quot;, valueLabel) }}
+    &lt;/FSText&gt;
+    &lt;FSButton
+      :label=&quot;$tr(&#39;ui.examples.reset&#39;, &#39;Reset&#39;)&quot;
+      @click=&quot;onReset&quot;
+    /&gt;
+  &lt;/FSCol&gt;
+&lt;/template&gt;
+
+&lt;script lang=&quot;ts&quot;&gt;
+import { computed, defineComponent, ref } from &quot;vue&quot;;
+
+import { Address } from &quot;@dative-gpi/foundation-shared-domain/models&quot;;
+
+// Champ composé : vider une partie émet `null` et garde les autres affichées ; « Reset » (`null` venu du parent) vide
+// tout le champ.
+export default defineComponent({
+  name: &quot;MapAddressFieldEmptiedPart&quot;,
+  setup() {
+    const address = ref&lt;Address | null&gt;(new Address({
+      placeId: &quot;1&quot;,
+      placeLabel: &quot;Lyon&quot;,
+      formattedAddress: &quot;Lyon, France&quot;,
+      locality: &quot;Lyon&quot;,
+      country: &quot;France&quot;,
+      latitude: 45.75,
+      longitude: 4.85
+    }));
+
+    const valueLabel = computed((): string =&gt; address.value == null ? &quot;null&quot; : `${address.value.latitude}, ${address.value.longitude}`);
+
+    const onReset = (): void =&gt; {
+      address.value = null;
+    };
+
+    return {
+      address,
+      valueLabel,
+      onReset
+    };
+  }
+});
+&lt;/script&gt;
+</code></pre>
+              
             </div>
         </div>
     
@@ -26894,7 +26955,7 @@ export type FSModelTileExposed = {
   no-error
   has-info
   no-story-error
-  no-story-warning
+  has-story-warning
   
   no-doc-error"
   role="listitem"
@@ -26905,7 +26966,7 @@ export type FSModelTileExposed = {
       <div class="badges">
         <label for="c-120-shared-components-input-fields-numberfield-props" class="badge ok as-toggle">API description</label>
         <label for="c-120-shared-components-input-fields-numberfield-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-120-shared-components-input-fields-numberfield-stories" class="badge ok as-toggle">3 stories</label>
+        <label for="c-120-shared-components-input-fields-numberfield-stories" class="badge ok as-toggle">4 stories · 2 incomplete</label>
         
         
       </div>
@@ -26960,8 +27021,24 @@ export type FSNumberFieldModels = {
 
 ```
 export type FSNumberFieldProps = {
+  /** @default null */
+  label?: string | null;
+  /** @default false */
+  required?: boolean;
+  /** @default &quot;text&quot; */
+  type?: &quot;number&quot; | &quot;text&quot; | &quot;password&quot;;
+  /** @default null */
+  description?: string | null;
+  /** @default false */
+  hideHeader?: boolean;
+  /** @default null */
+  messages?: string[];
   /** @default false */
   disabled?: boolean;
+  /** @default [] */
+  rules?: any[];
+  /** @default true */
+  clearable?: boolean;
 }
 ```
 
@@ -26969,7 +27046,11 @@ export type FSNumberFieldProps = {
 
 ```
 export type FSNumberFieldEvents = {
-  &quot;update:modelValue&quot;: any[];
+  click: [event: MouseEvent];
+  &quot;update:modelValue&quot;: [value: number | null];
+  keydown: [event: KeyboardEvent];
+  keypress: [event: KeyboardEvent];
+  &quot;click:appendInner&quot;: [event: MouseEvent];
 }
 ```
 
@@ -26979,8 +27060,11 @@ Available on the component instance through a template ref.
 
 ```
 export type FSNumberFieldExposed = {
-  props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ modelValue: { type: PropType&lt;number | null&gt;; required: false; default: null; }; disabled: { type: BooleanConstructor; required: false; default: boolean; }; }&gt;&gt; &amp; Readonly&lt;{ &quot;onUpdate:modelValue&quot;?: ((...args: any[]) =&gt; any) | undefined; }&gt; &amp; {}&gt;;
-  onUpdate: (value: string | null | undefined) =&gt; void;
+  props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ modelValue: { type: PropType&lt;number | null&gt;; required: false; default: null; }; label: { type: PropType&lt;string | null&gt;; required: boolean; default: null; }; required: { type: BooleanConstructor; required: boolean; default: boolean; }; type: { type: PropType&lt;&quot;number&quot; | &quot;text&quot; | &quot;password&quot;&gt;; required: boolean; default: string; }; description: { type: PropType&lt;string | null&gt;; required: boolean; default: null; }; hideHeader: { type: BooleanConstructor; required: boolean; default: boolean; }; messages: { type: PropType&lt;string[]&gt;; required: boolean; default: null; }; disabled: { type: BooleanConstructor; required: boolean; default: boolean; }; rules: { type: PropType&lt;any[]&gt;; required: boolean; default: () =&gt; never[]; }; clearable: { type: BooleanConstructor; required: boolean; default: boolean; }; }&gt;&gt; &amp; Readonly&lt;{ onClick?: ((event: MouseEvent) =&gt; any) | undefined; &quot;onUpdate:modelValue&quot;?: ((value: number | null) =&gt; any) | undefined; onKeydown?: ((event: KeyboardEvent) =&gt; any) | undefined; onKeypress?: ((event: KeyboardEvent) =&gt; any) | undefined; &quot;onClick:appendInner&quot;?: ((event: MouseEvent) =&gt; any) | undefined; }&gt; &amp; {}&gt;;
+  textFieldProps: Record&lt;string, unknown&gt;;
+  actualParts: { text: string | null; };
+  update: (changes: Partial&lt;{ text: string | null; }&gt;, context: void) =&gt; Promise&lt;void&gt;;
+  textFieldListeners: Record&lt;string, (...args: unknown[]) =&gt; void&gt;;
 }
 ```</code></pre>
           </div>
@@ -26996,7 +27080,7 @@ export type FSNumberFieldExposed = {
             <div class="note ok">
               <div class="row">
                 <span class="ex-name">Default</span>
-                <span class="badge ok">story ok</span>
+                <span class="badge info">incomplete example</span>
               </div>
               
               
@@ -27007,7 +27091,7 @@ import FSNumberField from &#39;@dative-gpi/foundation-shared-components/componen
 &lt;template&gt;
   &lt;FSNumberField label=&quot;Number&quot; /&gt;
 &lt;/template&gt;</code></pre>
-              
+              <div class="snippet-warning">Incomplete snippet: `onClick: fn()` could not be resolved statically.</div>
             </div>
             <div class="note ok">
               <div class="row">
@@ -27126,6 +27210,25 @@ export default defineComponent({
 &lt;/script&gt;
 </code></pre>
               
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Emptied Emits Null</span>
+                <span class="badge info">incomplete example</span>
+              </div>
+              
+              
+              <pre><code>&lt;script lang=&quot;ts&quot; setup&gt;
+import { ref } from &quot;vue&quot;;
+import FSNumberField from &#39;@dative-gpi/foundation-shared-components/components/fields/FSNumberField.vue&#39;;
+
+const modelValue = ref(12);
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;FSNumberField label=&quot;Number&quot; v-model=&quot;modelValue&quot; /&gt;
+&lt;/template&gt;</code></pre>
+              <div class="snippet-warning">Incomplete snippet: `onUpdate:modelValue: fn()` could not be resolved statically.</div>
             </div>
         </div>
     
@@ -27828,7 +27931,7 @@ export default defineComponent({
   no-error
   has-info
   no-story-error
-  no-story-warning
+  has-story-warning
   
   no-doc-error"
   role="listitem"
@@ -27839,7 +27942,7 @@ export default defineComponent({
       <div class="badges">
         <label for="c-124-shared-components-input-fields-passwordfield-props" class="badge ok as-toggle">API description</label>
         <label for="c-124-shared-components-input-fields-passwordfield-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-124-shared-components-input-fields-passwordfield-stories" class="badge ok as-toggle">3 stories</label>
+        <label for="c-124-shared-components-input-fields-passwordfield-stories" class="badge ok as-toggle">3 stories · 1 incomplete</label>
         
         
       </div>
@@ -27894,8 +27997,22 @@ export type FSPasswordFieldModels = {
 
 ```
 export type FSPasswordFieldProps = {
+  /** @default null */
+  label?: string | null;
+  /** @default false */
+  required?: boolean;
+  /** @default null */
+  description?: string | null;
+  /** @default false */
+  hideHeader?: boolean;
+  /** @default null */
+  messages?: string[];
   /** @default false */
   disabled?: boolean;
+  /** @default [] */
+  rules?: any[];
+  /** @default true */
+  clearable?: boolean;
 }
 ```
 
@@ -27903,7 +28020,11 @@ export type FSPasswordFieldProps = {
 
 ```
 export type FSPasswordFieldEvents = {
-  &quot;update:modelValue&quot;: any[];
+  click: [event: MouseEvent];
+  &quot;update:modelValue&quot;: [value: string | null];
+  keydown: [event: KeyboardEvent];
+  keypress: [event: KeyboardEvent];
+  &quot;click:appendInner&quot;: [event: MouseEvent];
 }
 ```
 
@@ -27923,9 +28044,11 @@ Available on the component instance through a template ref.
 
 ```
 export type FSPasswordFieldExposed = {
-  props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ modelValue: { type: PropType&lt;string | null&gt;; required: false; default: null; }; disabled: { type: BooleanConstructor; required: false; default: boolean; }; }&gt;&gt; &amp; Readonly&lt;{ &quot;onUpdate:modelValue&quot;?: ((...args: any[]) =&gt; any) | undefined; }&gt; &amp; {}&gt;;
+  props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;Omit&lt;{ label: { type: PropType&lt;string | null&gt;; required: boolean; default: null; }; description: { type: PropType&lt;string | null&gt;; required: boolean; default: null; }; type: { type: PropType&lt;&quot;number&quot; | &quot;text&quot; | &quot;password&quot;&gt;; required: boolean; default: string; }; modelValue: { type: PropType&lt;string | null&gt;; required: boolean; default: null; }; hideHeader: { type: BooleanConstructor; required: boolean; default: boolean; }; required: { type: BooleanConstructor; required: boolean; default: boolean; }; rules: { type: PropType&lt;any[]&gt;; required: boolean; default: () =&gt; never[]; }; messages: { type: PropType&lt;string[]&gt;; required: boolean; default: null; }; clearable: { type: BooleanConstructor; required: boolean; default: boolean; }; disabled: { type: BooleanConstructor; required: boolean; default: boolean; }; }, &quot;type&quot;&gt;&gt;&gt; &amp; Readonly&lt;{ onClick?: ((event: MouseEvent) =&gt; any) | undefined; &quot;onUpdate:modelValue&quot;?: ((value: string | null) =&gt; any) | undefined; onKeydown?: ((event: KeyboardEvent) =&gt; any) | undefined; onKeypress?: ((event: KeyboardEvent) =&gt; any) | undefined; &quot;onClick:appendInner&quot;?: ((event: MouseEvent) =&gt; any) | undefined; }&gt; &amp; {}&gt;;
   ColorEnum: typeof ColorEnum;
   type: &quot;text&quot; | &quot;password&quot;;
+  textFieldProps: Record&lt;string, unknown&gt;;
+  textFieldListeners: Record&lt;string, (...args: unknown[]) =&gt; void&gt;;
   icon: string;
   onToggle: () =&gt; void;
 }
@@ -27943,7 +28066,7 @@ export type FSPasswordFieldExposed = {
             <div class="note ok">
               <div class="row">
                 <span class="ex-name">Default</span>
-                <span class="badge ok">story ok</span>
+                <span class="badge info">incomplete example</span>
               </div>
               
               
@@ -27954,7 +28077,7 @@ import FSPasswordField from &#39;@dative-gpi/foundation-shared-components/compon
 &lt;template&gt;
   &lt;FSPasswordField label=&quot;Password&quot; /&gt;
 &lt;/template&gt;</code></pre>
-              
+              <div class="snippet-warning">Incomplete snippet: `onClick: fn()` could not be resolved statically.</div>
             </div>
             <div class="note ok">
               <div class="row">
@@ -28097,7 +28220,7 @@ export default defineComponent({
       <div class="badges">
         <label for="c-125-shared-components-input-fields-periodicfield-props" class="badge ok as-toggle">API description</label>
         <label for="c-125-shared-components-input-fields-periodicfield-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-125-shared-components-input-fields-periodicfield-stories" class="badge ok as-toggle">1 story · 1 incomplete</label>
+        <label for="c-125-shared-components-input-fields-periodicfield-stories" class="badge ok as-toggle">3 stories · 1 incomplete</label>
         
         
       </div>
@@ -28143,7 +28266,8 @@ Two-way bindings. Bind each one with the `v-model` syntax shown next to it — d
 
 ```
 export type FSPeriodicFieldModels = {
-  modelValue: string; // v-model=&quot;...&quot;
+  /** @default null */
+  modelValue?: string | null; // v-model=&quot;...&quot;
 }
 ```
 
@@ -28170,10 +28294,13 @@ Available on the component instance through a template ref.
 
 ```
 export type FSPeriodicFieldExposed = {
-  props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ modelValue: { type: PropType&lt;string&gt;; required: true; }; disabled: { type: BooleanConstructor; required: false; default: boolean; }; }&gt;&gt; &amp; Readonly&lt;{ &quot;onUpdate:modelValue&quot;?: ((...args: any[]) =&gt; any) | undefined; }&gt; &amp; {}&gt;;
+  props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ modelValue: { type: PropType&lt;string | null&gt;; required: false; default: null; }; disabled: { type: BooleanConstructor; required: false; default: boolean; }; }&gt;&gt; &amp; Readonly&lt;{ &quot;onUpdate:modelValue&quot;?: ((...args: any[]) =&gt; any) | undefined; }&gt; &amp; {}&gt;;
+  actualParts: { period: CronPeriod; cron: string | null; };
+  cronParts: string[] | null;
   availablePeriods: { label: string; value: CronPeriod; item: { default: string; }; }[];
-  selectedPeriod: CronPeriod;
   CronPeriod: typeof CronPeriod;
+  onSelectPeriod: (period: CronPeriod) =&gt; void;
+  update: (changes: Partial&lt;{ period: CronPeriod; cron: string | null; }&gt;, context: void) =&gt; Promise&lt;void&gt;;
 }
 ```</code></pre>
           </div>
@@ -28195,6 +28322,75 @@ export type FSPeriodicFieldExposed = {
               
               
               <div class="snippet-warning">No static snippet: the `render` function could not be resolved statically.</div>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Empty</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>&lt;script lang=&quot;ts&quot; setup&gt;
+import { ref } from &quot;vue&quot;;
+import FSPeriodicField from &#39;@dative-gpi/foundation-shared-components/components/fields/periodicField/FSPeriodicField.vue&#39;;
+
+const modelValue = ref(null);
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;FSPeriodicField v-model=&quot;modelValue&quot; /&gt;
+&lt;/template&gt;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Emptied Part</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>&lt;template&gt;
+  &lt;FSCol&gt;
+    &lt;FSPeriodicField
+      v-model=&quot;cron&quot;
+    /&gt;
+    &lt;FSText&gt;
+      {{ $tr(&quot;ui.examples.value&quot;, &quot;Value: {0}&quot;, valueLabel) }}
+    &lt;/FSText&gt;
+    &lt;FSButton
+      :label=&quot;$tr(&#39;ui.examples.reset&#39;, &#39;Reset&#39;)&quot;
+      @click=&quot;onReset&quot;
+    /&gt;
+  &lt;/FSCol&gt;
+&lt;/template&gt;
+
+&lt;script lang=&quot;ts&quot;&gt;
+import { computed, defineComponent, ref } from &quot;vue&quot;;
+
+
+// Champ composé : vider une partie émet `null` et garde les autres affichées ; « Reset » (`null` venu du parent) vide
+// tout le champ.
+export default defineComponent({
+  name: &quot;PeriodicFieldEmptiedPart&quot;,
+  setup() {
+    const cron = ref&lt;string | null&gt;(&quot;30 8 */3 * *&quot;);
+
+    const valueLabel = computed((): string =&gt; JSON.stringify(cron.value));
+
+    const onReset = (): void =&gt; {
+      cron.value = null;
+    };
+
+    return {
+      cron,
+      valueLabel,
+      onReset
+    };
+  }
+});
+&lt;/script&gt;
+</code></pre>
+              
             </div>
         </div>
     
@@ -29907,7 +30103,7 @@ export type FSRichTextFieldExposed = {
         <label for="c-136-shared-components-input-fields-searchfield-info" class="badge info as-toggle">2 infos</label>
         <label for="c-136-shared-components-input-fields-searchfield-stories" class="badge ok as-toggle">1 story · 1 incomplete</label>
         
-        <label for="c-136-shared-components-input-fields-searchfield-subcomponents" class="badge ok as-toggle">1 subcomponent</label>
+        
       </div>
     </div>
     <div class="meta" title="./src/stories/shared/inputFields/SearchField.stories.ts">shared-components-input-fields-searchfield · ./src/stories/shared/inputFields/SearchField.stories.ts</div>
@@ -29921,7 +30117,7 @@ export type FSRichTextFieldExposed = {
   <input id="c-136-shared-components-input-fields-searchfield-info" class="tg tg-info" type="checkbox" hidden />
   <input id="c-136-shared-components-input-fields-searchfield-stories" class="tg tg-stories" type="checkbox" hidden />
   
-  <input id="c-136-shared-components-input-fields-searchfield-subcomponents" class="tg tg-subcomponents" type="checkbox" hidden />
+  
   <input id="c-136-shared-components-input-fields-searchfield-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
@@ -29961,81 +30157,6 @@ export type FSSearchFieldModels = {
 ```
 export type FSSearchFieldProps = {
   /** @default null */
-  placeholder?: string | null;
-}
-```
-
-## Events
-
-```
-export type FSSearchFieldEvents = {
-  &quot;update:modelValue&quot;: any[];
-}
-```
-
-## Exposed
-
-Available on the component instance through a template ref.
-
-```
-export type FSSearchFieldExposed = {
-  props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ placeholder: { type: PropType&lt;string | null&gt;; required: false; default: null; }; modelValue: { type: PropType&lt;string | null&gt;; required: false; default: null; }; }&gt;&gt; &amp; Readonly&lt;{ &quot;onUpdate:modelValue&quot;?: ((...args: any[]) =&gt; any) | undefined; }&gt; &amp; {}&gt;;
-}
-```</code></pre>
-          </div>
-        </div>
-    
-        <div class="panel panel-stories">
-          
-          
-          
-          
-          
-          
-            <div class="note ok">
-              <div class="row">
-                <span class="ex-name">Variations</span>
-                <span class="badge info">incomplete example</span>
-              </div>
-              
-              
-              
-              <div class="snippet-warning">No static snippet: the `render` function could not be resolved statically.</div>
-            </div>
-        </div>
-    
-    
-        <div class="panel panel-subcomponents">
-          
-    <div class="note ok">
-      <div class="row">
-        <span class="ex-name">FSTextField</span>
-        <span class="badge ok">
-          API description
-        </span>
-      </div>
-      <div class="hint">../../src/shared/foundation-shared-components/components/fields/FSTextField.vue</div>
-      
-      
-      
-      
-      
-      <pre><code>## Models
-
-Two-way bindings. Bind each one with the `v-model` syntax shown next to it — do not pass the prop and listen to its `update:` event separately.
-
-```
-export type FSTextFieldModels = {
-  /** @default null */
-  modelValue?: string | null; // v-model=&quot;...&quot;
-}
-```
-
-## Props
-
-```
-export type FSTextFieldProps = {
-  /** @default null */
   label?: string | null;
   /** @default false */
   required?: boolean;
@@ -30053,26 +30174,20 @@ export type FSTextFieldProps = {
   rules?: any[];
   /** @default true */
   clearable?: boolean;
+  /** @default null */
+  placeholder?: string | null;
 }
 ```
 
 ## Events
 
 ```
-export type FSTextFieldEvents = {
-  &quot;update:modelValue&quot;: any[];
-}
-```
-
-## Slots
-
-Each slot is typed with the props it passes to its content.
-
-```
-export type FSTextFieldSlots = {
-  label: {};
-  description: {};
-  clear: {};
+export type FSSearchFieldEvents = {
+  click: [event: MouseEvent];
+  &quot;update:modelValue&quot;: [value: string | null];
+  keydown: [event: KeyboardEvent];
+  keypress: [event: KeyboardEvent];
+  &quot;click:appendInner&quot;: [event: MouseEvent];
 }
 ```
 
@@ -30081,19 +30196,41 @@ export type FSTextFieldSlots = {
 Available on the component instance through a template ref.
 
 ```
-export type FSTextFieldExposed = {
-  innerAttrs: (attrs: Record&lt;string, unknown&gt;) =&gt; Record&lt;string, unknown&gt;;
-  rootAttrs: (attrs: Record&lt;string, unknown&gt;) =&gt; Record&lt;string, unknown&gt;;
-  props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ label: { type: PropType&lt;string | null&gt;; required: false; default: null; }; description: { type: PropType&lt;string | null&gt;; required: false; default: null; }; type: { type: PropType&lt;&quot;number&quot; | &quot;text&quot; | &quot;password&quot;&gt;; required: false; default: string; }; modelValue: { type: PropType&lt;string | null&gt;; required: false; default: null; }; hideHeader: { type: BooleanConstructor; required: false; default: boolean; }; required: { type: BooleanConstructor; required: false; default: boolean; }; rules: { type: PropType&lt;any[]&gt;; required: false; default: () =&gt; never[]; }; messages: { type: PropType&lt;string[]&gt;; required: false; default: null; }; clearable: { type: BooleanConstructor; required: false; default: boolean; }; disabled: { type: BooleanConstructor; required: false; default: boolean; }; }&gt;&gt; &amp; Readonly&lt;{ &quot;onUpdate:modelValue&quot;?: ((...args: any[]) =&gt; any) | undefined; }&gt; &amp; {}&gt;;
-  validateOn: &quot;submit&quot; | &quot;input&quot;;
-  ColorEnum: typeof ColorEnum;
-  slots: { [label: string]: Slot&lt;any&gt;; };
+export type FSSearchFieldExposed = {
+  props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ placeholder: { type: PropType&lt;string | null&gt;; required: false; default: null; }; label: { type: PropType&lt;string | null&gt;; required: boolean; default: null; }; description: { type: PropType&lt;string | null&gt;; required: boolean; default: null; }; type: { type: PropType&lt;&quot;number&quot; | &quot;text&quot; | &quot;password&quot;&gt;; required: boolean; default: string; }; modelValue: { type: PropType&lt;string | null&gt;; required: boolean; default: null; }; hideHeader: { type: BooleanConstructor; required: boolean; default: boolean; }; required: { type: BooleanConstructor; required: boolean; default: boolean; }; rules: { type: PropType&lt;any[]&gt;; required: boolean; default: () =&gt; never[]; }; messages: { type: PropType&lt;string[]&gt;; required: boolean; default: null; }; clearable: { type: BooleanConstructor; required: boolean; default: boolean; }; disabled: { type: BooleanConstructor; required: boolean; default: boolean; }; }&gt;&gt; &amp; Readonly&lt;{ onClick?: ((event: MouseEvent) =&gt; any) | undefined; &quot;onUpdate:modelValue&quot;?: ((value: string | null) =&gt; any) | undefined; onKeydown?: ((event: KeyboardEvent) =&gt; any) | undefined; onKeypress?: ((event: KeyboardEvent) =&gt; any) | undefined; &quot;onClick:appendInner&quot;?: ((event: MouseEvent) =&gt; any) | undefined; }&gt; &amp; {}&gt;;
+  textFieldProps: Record&lt;string, unknown&gt;;
+  textFieldListeners: Record&lt;string, (...args: unknown[]) =&gt; void&gt;;
 }
 ```</code></pre>
-      
-    </div>
-  
+          </div>
         </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Default</span>
+                <span class="badge info">incomplete example</span>
+              </div>
+              
+              
+              <pre><code>&lt;script lang=&quot;ts&quot; setup&gt;
+import FSSearchField from &#39;@dative-gpi/foundation-shared-components/components/fields/FSSearchField.vue&#39;;
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;FSSearchField label=&quot;Search&quot; /&gt;
+&lt;/template&gt;</code></pre>
+              <div class="snippet-warning">Incomplete snippet: `onClick: fn()` could not be resolved statically.</div>
+            </div>
+        </div>
+    
+    
   </div>
 </article>
 <article
@@ -33334,7 +33471,7 @@ export type FSSimpleListExposed = {
   actualSearch: string | null;
   filteredItems: { [index: string]: any; id: string; label?: string | undefined; icon?: string | undefined; imageId?: string | null | undefined; }[];
   ColorEnum: typeof ColorEnum;
-  onSearch: (value: string) =&gt; void;
+  onSearch: (value: string | null) =&gt; void;
 }
 ```</code></pre>
       
@@ -33539,7 +33676,7 @@ export type FSSimpleListExposed = {
   actualSearch: string | null;
   filteredItems: { [index: string]: any; id: string; label?: string | undefined; icon?: string | undefined; imageId?: string | null | undefined; }[];
   ColorEnum: typeof ColorEnum;
-  onSearch: (value: string) =&gt; void;
+  onSearch: (value: string | null) =&gt; void;
 }
 ```</code></pre>
           </div>
@@ -34201,7 +34338,7 @@ export type FSSimpleListExposed = {
   actualSearch: string | null;
   filteredItems: { [index: string]: any; id: string; label?: string | undefined; icon?: string | undefined; imageId?: string | null | undefined; }[];
   ColorEnum: typeof ColorEnum;
-  onSearch: (value: string) =&gt; void;
+  onSearch: (value: string | null) =&gt; void;
 }
 ```</code></pre>
       
@@ -38523,9 +38660,9 @@ export type FSTermFieldExposed = {
   TextRules: { required: (message?: string | undefined) =&gt; (value: string) =&gt; string | true; copy: (original: string, message?: string | undefined) =&gt; (value: string) =&gt; string | true; min: (min: number, message?: string | undefined) =&gt; (value: string) =&gt; string | true; max: (max: number, message?: string | undefined) =&gt; (value: string) =&gt; string | true; email: (message?: string | undefined) =&gt; (value: string) =&gt; string | true; phone: (message?: string | undefined) =&gt; (value: string) =&gt; string | true; digit: (message?: string | undefined) =&gt; (value: string) =&gt; string | true; uppercase: (message?: string | undefined) =&gt; (value: string) =&gt; string | true; lowercase: (message?: string | undefined) =&gt; (value: string) =&gt; string | true; special: (message?: string | undefined) =&gt; (value: string) =&gt; string | true; different: (original: string, message?: string | undefined) =&gt; (value: string) =&gt; string | true; outside: (values: string[], message?: string | undefined) =&gt; (value: string) =&gt; string | true; inside: (values: string[], message?: string | undefined) =&gt; (value: string) =&gt; string | true; operation: (operands: string[], variables: string[], message?: string | undefined) =&gt; (value: string) =&gt; string | true; singleWord: (message?: string | undefined) =&gt; (value: string) =&gt; string | true; };
   valid: boolean;
   innerDateSettingChange: (value: DateSetting) =&gt; void;
-  innerDateValueChange: (value: number) =&gt; void;
-  innerStartDateChange: (value: string) =&gt; void;
-  innerEndDateChange: (value: string) =&gt; void;
+  innerDateValueChange: (value: number | null) =&gt; void;
+  innerStartDateChange: (value: string | null) =&gt; void;
+  innerEndDateChange: (value: string | null) =&gt; void;
   onCancelPickDates: () =&gt; void;
   parseForPicker: (value: string, dateFormat?: string) =&gt; number | null;
   onPickDates: (value: number[]) =&gt; void;
@@ -38941,7 +39078,7 @@ export default defineComponent({
   no-error
   has-info
   no-story-error
-  no-story-warning
+  has-story-warning
   
   no-doc-error"
   role="listitem"
@@ -38952,7 +39089,7 @@ export default defineComponent({
       <div class="badges">
         <label for="c-174-shared-components-input-fields-textfield-props" class="badge ok as-toggle">API description</label>
         <label for="c-174-shared-components-input-fields-textfield-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-174-shared-components-input-fields-textfield-stories" class="badge ok as-toggle">3 stories</label>
+        <label for="c-174-shared-components-input-fields-textfield-stories" class="badge ok as-toggle">3 stories · 1 incomplete</label>
         
         
       </div>
@@ -39032,7 +39169,11 @@ export type FSTextFieldProps = {
 
 ```
 export type FSTextFieldEvents = {
-  &quot;update:modelValue&quot;: any[];
+  click: [event: MouseEvent];
+  &quot;update:modelValue&quot;: [value: string | null];
+  keydown: [event: KeyboardEvent];
+  keypress: [event: KeyboardEvent];
+  &quot;click:appendInner&quot;: [event: MouseEvent];
 }
 ```
 
@@ -39056,7 +39197,7 @@ Available on the component instance through a template ref.
 export type FSTextFieldExposed = {
   innerAttrs: (attrs: Record&lt;string, unknown&gt;) =&gt; Record&lt;string, unknown&gt;;
   rootAttrs: (attrs: Record&lt;string, unknown&gt;) =&gt; Record&lt;string, unknown&gt;;
-  props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ label: { type: PropType&lt;string | null&gt;; required: false; default: null; }; description: { type: PropType&lt;string | null&gt;; required: false; default: null; }; type: { type: PropType&lt;&quot;number&quot; | &quot;text&quot; | &quot;password&quot;&gt;; required: false; default: string; }; modelValue: { type: PropType&lt;string | null&gt;; required: false; default: null; }; hideHeader: { type: BooleanConstructor; required: false; default: boolean; }; required: { type: BooleanConstructor; required: false; default: boolean; }; rules: { type: PropType&lt;any[]&gt;; required: false; default: () =&gt; never[]; }; messages: { type: PropType&lt;string[]&gt;; required: false; default: null; }; clearable: { type: BooleanConstructor; required: false; default: boolean; }; disabled: { type: BooleanConstructor; required: false; default: boolean; }; }&gt;&gt; &amp; Readonly&lt;{ &quot;onUpdate:modelValue&quot;?: ((...args: any[]) =&gt; any) | undefined; }&gt; &amp; {}&gt;;
+  props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ label: { type: PropType&lt;string | null&gt;; required: boolean; default: null; }; description: { type: PropType&lt;string | null&gt;; required: boolean; default: null; }; type: { type: PropType&lt;&quot;number&quot; | &quot;text&quot; | &quot;password&quot;&gt;; required: boolean; default: string; }; modelValue: { type: PropType&lt;string | null&gt;; required: boolean; default: null; }; hideHeader: { type: BooleanConstructor; required: boolean; default: boolean; }; required: { type: BooleanConstructor; required: boolean; default: boolean; }; rules: { type: PropType&lt;any[]&gt;; required: boolean; default: () =&gt; never[]; }; messages: { type: PropType&lt;string[]&gt;; required: boolean; default: null; }; clearable: { type: BooleanConstructor; required: boolean; default: boolean; }; disabled: { type: BooleanConstructor; required: boolean; default: boolean; }; }&gt;&gt; &amp; Readonly&lt;{ onClick?: ((event: MouseEvent) =&gt; any) | undefined; &quot;onUpdate:modelValue&quot;?: ((value: string | null) =&gt; any) | undefined; onKeydown?: ((event: KeyboardEvent) =&gt; any) | undefined; onKeypress?: ((event: KeyboardEvent) =&gt; any) | undefined; &quot;onClick:appendInner&quot;?: ((event: MouseEvent) =&gt; any) | undefined; }&gt; &amp; {}&gt;;
   validateOn: &quot;submit&quot; | &quot;input&quot;;
   ColorEnum: typeof ColorEnum;
   slots: { [label: string]: Slot&lt;any&gt;; };
@@ -39075,7 +39216,7 @@ export type FSTextFieldExposed = {
             <div class="note ok">
               <div class="row">
                 <span class="ex-name">Default</span>
-                <span class="badge ok">story ok</span>
+                <span class="badge info">incomplete example</span>
               </div>
               
               
@@ -39086,7 +39227,7 @@ import FSTextField from &#39;@dative-gpi/foundation-shared-components/components
 &lt;template&gt;
   &lt;FSTextField label=&quot;Text&quot; /&gt;
 &lt;/template&gt;</code></pre>
-              
+              <div class="snippet-warning">Incomplete snippet: `onClick: fn()` could not be resolved statically.</div>
             </div>
             <div class="note ok">
               <div class="row">
@@ -39973,7 +40114,7 @@ export type FSTileListExposed = {
   actualSearch: string | null;
   filteredItems: { [index: string]: any; id: string; label?: string | undefined; icon?: string | undefined; imageId?: string | null | undefined; }[];
   ListDirections: typeof ListDirections;
-  onSearch: (value: string) =&gt; void;
+  onSearch: (value: string | null) =&gt; void;
   isSelected: (id: string) =&gt; boolean;
   toggleSelect: (item: any) =&gt; void;
 }
@@ -40752,7 +40893,7 @@ const userOrganisationFilters = {};
       <div class="badges">
         <label for="c-186-shared-components-input-fields-timefield-props" class="badge ok as-toggle">API description</label>
         <label for="c-186-shared-components-input-fields-timefield-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-186-shared-components-input-fields-timefield-stories" class="badge ok as-toggle">3 stories</label>
+        <label for="c-186-shared-components-input-fields-timefield-stories" class="badge ok as-toggle">4 stories</label>
         
         
       </div>
@@ -40841,14 +40982,12 @@ export type FSTimeFieldExposed = {
   innerAttrs: (attrs: Record&lt;string, unknown&gt;) =&gt; Record&lt;string, unknown&gt;;
   rootAttrs: (attrs: Record&lt;string, unknown&gt;) =&gt; Record&lt;string, unknown&gt;;
   props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ label: { type: PropType&lt;string | null&gt;; required: false; default: null; }; description: { type: PropType&lt;string | null&gt;; required: false; default: null; }; modelValue: { type: PropType&lt;number | null&gt;; required: false; default: null; }; hideHeader: { type: BooleanConstructor; required: false; default: boolean; }; required: { type: BooleanConstructor; required: false; default: boolean; }; rules: { type: PropType&lt;any[]&gt;; required: false; default: () =&gt; never[]; }; messages: { type: PropType&lt;string[]&gt;; required: false; default: null; }; disabled: { type: BooleanConstructor; required: false; default: boolean; }; }&gt;&gt; &amp; Readonly&lt;{ &quot;onUpdate:modelValue&quot;?: ((...args: any[]) =&gt; any) | undefined; }&gt; &amp; {}&gt;;
-  selectedUnit: { id: number; readonly label: string; readonly plural: string; };
+  actualParts: { time: number | null; unit: number; };
   numberSlots: any;
   selectSlots: any;
   validateOn: &quot;submit&quot; | &quot;input&quot;;
-  innerTime: number;
+  update: (changes: Partial&lt;{ time: number | null; unit: number; }&gt;, context: void) =&gt; Promise&lt;void&gt;;
   timeScale: { id: number; readonly label: string; readonly plural: string; }[];
-  onSubmitTimeScale: (value: number) =&gt; void;
-  onSubmitValue: (value: number) =&gt; void;
 }
 ```</code></pre>
           </div>
@@ -40997,6 +41136,57 @@ export default defineComponent({
       value1,
       value2,
       value3
+    };
+  }
+});
+&lt;/script&gt;
+</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Emptied Part</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>&lt;template&gt;
+  &lt;FSCol&gt;
+    &lt;FSTimeField
+      :label=&quot;$tr(&#39;ui.examples.duration&#39;, &#39;Duration&#39;)&quot;
+      v-model=&quot;seconds&quot;
+    /&gt;
+    &lt;FSText&gt;
+      {{ $tr(&quot;ui.examples.value&quot;, &quot;Value: {0}&quot;, valueLabel) }}
+    &lt;/FSText&gt;
+    &lt;FSButton
+      :label=&quot;$tr(&#39;ui.examples.reset&#39;, &#39;Reset&#39;)&quot;
+      @click=&quot;onReset&quot;
+    /&gt;
+  &lt;/FSCol&gt;
+&lt;/template&gt;
+
+&lt;script lang=&quot;ts&quot;&gt;
+import { computed, defineComponent, ref } from &quot;vue&quot;;
+
+
+// Champ composé : vider une partie émet `null` et garde les autres affichées ; « Reset » (`null` venu du parent) vide
+// tout le champ.
+export default defineComponent({
+  name: &quot;TimeFieldEmptiedPart&quot;,
+  setup() {
+    const seconds = ref&lt;number | null&gt;(3 * 86400);
+
+    const valueLabel = computed((): string =&gt; JSON.stringify(seconds.value));
+
+    const onReset = (): void =&gt; {
+      seconds.value = null;
+    };
+
+    return {
+      seconds,
+      valueLabel,
+      onReset
     };
   }
 });
@@ -41431,7 +41621,7 @@ export default defineComponent({
       <div class="badges">
         <label for="c-189-shared-components-input-fields-timestepfield-props" class="badge ok as-toggle">API description</label>
         <label for="c-189-shared-components-input-fields-timestepfield-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-189-shared-components-input-fields-timestepfield-stories" class="badge ok as-toggle">2 stories · 1 incomplete</label>
+        <label for="c-189-shared-components-input-fields-timestepfield-stories" class="badge ok as-toggle">3 stories · 1 incomplete</label>
         
         
       </div>
@@ -41519,6 +41709,8 @@ Available on the component instance through a template ref.
 
 ```
 export type FSTimeStepFieldExposed = {
+  actualParts: { value: number | null; unit: TimeUnit; };
+  update: (changes: Partial&lt;{ value: number | null; unit: TimeUnit; }&gt;, context: void) =&gt; Promise&lt;void&gt;;
   innerAttrs: (attrs: Record&lt;string, unknown&gt;) =&gt; Record&lt;string, unknown&gt;;
   rootAttrs: (attrs: Record&lt;string, unknown&gt;) =&gt; Record&lt;string, unknown&gt;;
   props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ label: { type: PropType&lt;string | null&gt;; required: false; default: null; }; description: { type: PropType&lt;string | null&gt;; required: false; default: null; }; modelValue: { type: PropType&lt;{ value: number; unit: TimeUnit; } | null&gt;; required: false; default: null; }; allowedUnits: { type: PropType&lt;TimeUnit[]&gt;; required: false; default: () =&gt; never[]; }; hideHeader: { type: BooleanConstructor; required: false; default: boolean; }; required: { type: BooleanConstructor; required: false; default: boolean; }; rules: { type: PropType&lt;any[]&gt;; required: false; default: () =&gt; never[]; }; messages: { type: PropType&lt;string[]&gt;; required: false; default: null; }; disabled: { type: BooleanConstructor; required: false; default: boolean; }; }&gt;&gt; &amp; Readonly&lt;{ &quot;onUpdate:modelValue&quot;?: ((...args: any[]) =&gt; any) | undefined; }&gt; &amp; {}&gt;;
@@ -41565,6 +41757,58 @@ const modelValue = ref(null);
 &lt;template&gt;
   &lt;FSTimeStepField label=&quot;Time step&quot; v-model=&quot;modelValue&quot; /&gt;
 &lt;/template&gt;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Emptied Part</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>&lt;template&gt;
+  &lt;FSCol&gt;
+    &lt;FSTimeStepField
+      :label=&quot;$tr(&#39;ui.examples.time-step&#39;, &#39;Time step&#39;)&quot;
+      v-model=&quot;timeStep&quot;
+    /&gt;
+    &lt;FSText&gt;
+      {{ $tr(&quot;ui.examples.value&quot;, &quot;Value: {0}&quot;, valueLabel) }}
+    &lt;/FSText&gt;
+    &lt;FSButton
+      :label=&quot;$tr(&#39;ui.examples.reset&#39;, &#39;Reset&#39;)&quot;
+      @click=&quot;onReset&quot;
+    /&gt;
+  &lt;/FSCol&gt;
+&lt;/template&gt;
+
+&lt;script lang=&quot;ts&quot;&gt;
+import { computed, defineComponent, ref } from &quot;vue&quot;;
+
+import { TimeUnit } from &quot;@dative-gpi/foundation-shared-domain/enums&quot;;
+
+// Champ composé : vider une partie émet `null` et garde les autres affichées ; « Reset » (`null` venu du parent) vide
+// tout le champ.
+export default defineComponent({
+  name: &quot;TimeStepFieldEmptiedPart&quot;,
+  setup() {
+    const timeStep = ref&lt;{ value: number, unit: TimeUnit } | null&gt;({ value: 3, unit: TimeUnit.Day });
+
+    const valueLabel = computed((): string =&gt; JSON.stringify(timeStep.value));
+
+    const onReset = (): void =&gt; {
+      timeStep.value = null;
+    };
+
+    return {
+      timeStep,
+      valueLabel,
+      onReset
+    };
+  }
+});
+&lt;/script&gt;
+</code></pre>
               
             </div>
         </div>
@@ -41924,7 +42168,7 @@ export default defineComponent({
   no-error
   has-info
   no-story-error
-  no-story-warning
+  has-story-warning
   
   no-doc-error"
   role="listitem"
@@ -41935,7 +42179,7 @@ export default defineComponent({
       <div class="badges">
         <label for="c-191-shared-components-input-fields-translatefield-props" class="badge ok as-toggle">API description</label>
         <label for="c-191-shared-components-input-fields-translatefield-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-191-shared-components-input-fields-translatefield-stories" class="badge ok as-toggle">3 stories</label>
+        <label for="c-191-shared-components-input-fields-translatefield-stories" class="badge ok as-toggle">4 stories · 2 incomplete</label>
         
         
       </div>
@@ -41992,8 +42236,24 @@ export type FSTranslateFieldModels = {
 
 ```
 export type FSTranslateFieldProps = {
+  /** @default null */
+  label?: string | null;
+  /** @default false */
+  required?: boolean;
+  /** @default &quot;text&quot; */
+  type?: &quot;number&quot; | &quot;text&quot; | &quot;password&quot;;
+  /** @default null */
+  description?: string | null;
+  /** @default false */
+  hideHeader?: boolean;
+  /** @default null */
+  messages?: string[];
   /** @default false */
   disabled?: boolean;
+  /** @default [] */
+  rules?: any[];
+  /** @default true */
+  clearable?: boolean;
   /** @default &quot;standard&quot; */
   buttonVariant?: &quot;standard&quot; | &quot;full&quot; | &quot;icon&quot;;
   /** @default ColorEnum.Primary */
@@ -42013,8 +42273,12 @@ export type FSTranslateFieldProps = {
 
 ```
 export type FSTranslateFieldEvents = {
-  &quot;update:modelValue&quot;: any[];
-  &quot;update:translations&quot;: any[];
+  click: [event: MouseEvent];
+  &quot;update:modelValue&quot;: [value: string | null];
+  keydown: [event: KeyboardEvent];
+  keypress: [event: KeyboardEvent];
+  &quot;click:appendInner&quot;: [event: MouseEvent];
+  &quot;update:translations&quot;: [value: Translation[]];
 }
 ```
 
@@ -42034,14 +42298,16 @@ Available on the component instance through a template ref.
 
 ```
 export type FSTranslateFieldExposed = {
-  props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ buttonPrependIcon: { type: PropType&lt;string | null&gt;; required: false; default: string; }; buttonLabel: { type: PropType&lt;string | null&gt;; required: false; default: null; }; buttonAppendIcon: { type: PropType&lt;string | null&gt;; required: false; default: null; }; buttonVariant: { type: PropType&lt;&quot;standard&quot; | &quot;full&quot; | &quot;icon&quot;&gt;; required: false; default: string; }; modelValue: { type: PropType&lt;string | null&gt;; required: false; default: null; }; property: { type: PropType&lt;string&gt;; required: false; default: string; }; translations: { type: PropType&lt;Translation[]&gt;; required: false; default: () =&gt; never[]; }; buttonColor: { type: PropType&lt;string&gt;; required: false; default: ColorEnum; }; disabled: { type: BooleanConstructor; required: false; default: boolean; }; }&gt;&gt; &amp; Readonly&lt;{ &quot;onUpdate:modelValue&quot;?: ((...args: any[]) =&gt; any) | undefined; &quot;onUpdate:translations&quot;?: ((...args: any[]) =&gt; any) | undefined; }&gt; &amp; {}&gt;;
+  textFieldProps: Record&lt;string, unknown&gt;;
+  textFieldListeners: Record&lt;string, (...args: unknown[]) =&gt; void&gt;;
+  props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ buttonPrependIcon: { type: PropType&lt;string | null&gt;; required: false; default: string; }; buttonLabel: { type: PropType&lt;string | null&gt;; required: false; default: null; }; buttonAppendIcon: { type: PropType&lt;string | null&gt;; required: false; default: null; }; buttonVariant: { type: PropType&lt;&quot;standard&quot; | &quot;full&quot; | &quot;icon&quot;&gt;; required: false; default: string; }; property: { type: PropType&lt;string&gt;; required: false; default: string; }; translations: { type: PropType&lt;Translation[]&gt;; required: false; default: () =&gt; never[]; }; buttonColor: { type: PropType&lt;string&gt;; required: false; default: ColorEnum; }; label: { type: PropType&lt;string | null&gt;; required: boolean; default: null; }; description: { type: PropType&lt;string | null&gt;; required: boolean; default: null; }; type: { type: PropType&lt;&quot;number&quot; | &quot;text&quot; | &quot;password&quot;&gt;; required: boolean; default: string; }; modelValue: { type: PropType&lt;string | null&gt;; required: boolean; default: null; }; hideHeader: { type: BooleanConstructor; required: boolean; default: boolean; }; required: { type: BooleanConstructor; required: boolean; default: boolean; }; rules: { type: PropType&lt;any[]&gt;; required: boolean; default: () =&gt; never[]; }; messages: { type: PropType&lt;string[]&gt;; required: boolean; default: null; }; clearable: { type: BooleanConstructor; required: boolean; default: boolean; }; disabled: { type: BooleanConstructor; required: boolean; default: boolean; }; }&gt;&gt; &amp; Readonly&lt;{ onClick?: ((event: MouseEvent) =&gt; any) | undefined; &quot;onUpdate:modelValue&quot;?: ((value: string | null) =&gt; any) | undefined; onKeydown?: ((event: KeyboardEvent) =&gt; any) | undefined; onKeypress?: ((event: KeyboardEvent) =&gt; any) | undefined; &quot;onClick:appendInner&quot;?: ((event: MouseEvent) =&gt; any) | undefined; &quot;onUpdate:translations&quot;?: ((value: Translation[]) =&gt; any) | undefined; }&gt; &amp; {}&gt;;
   innerTranslations: { [x: string]: string; languageCode: string; }[];
   ColorEnum: typeof ColorEnum;
   languages: { id: string; icon: string; code: string; label: string; }[] | undefined;
   dialog: boolean;
   slots: { [label: string]: Slot&lt;any&gt;; };
   getTranslation: (languageCode: string) =&gt; string;
-  setTranslation: (languageCode: string, value: string) =&gt; void;
+  setTranslation: (languageCode: string, newValue: string | null) =&gt; void;
   onSubmit: () =&gt; void;
 }
 ```</code></pre>
@@ -42058,7 +42324,7 @@ export type FSTranslateFieldExposed = {
             <div class="note ok">
               <div class="row">
                 <span class="ex-name">Default</span>
-                <span class="badge ok">story ok</span>
+                <span class="badge info">incomplete example</span>
               </div>
               
               
@@ -42072,7 +42338,7 @@ const modelValue = ref(&quot;Hello there&quot;);
 &lt;template&gt;
   &lt;FSTranslateField label=&quot;Translated text&quot; v-model=&quot;modelValue&quot; /&gt;
 &lt;/template&gt;</code></pre>
-              
+              <div class="snippet-warning">Incomplete snippet: `onClick: fn()` could not be resolved statically.</div>
             </div>
             <div class="note ok">
               <div class="row">
@@ -42200,6 +42466,31 @@ export default defineComponent({
 &lt;/script&gt;
 </code></pre>
               
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Clear Translation</span>
+                <span class="badge info">incomplete example</span>
+              </div>
+              
+              
+              <pre><code>&lt;script lang=&quot;ts&quot; setup&gt;
+import { ref } from &quot;vue&quot;;
+import FSTranslateField from &#39;@dative-gpi/foundation-shared-components/components/fields/FSTranslateField.vue&#39;;
+
+const modelValue = ref(&quot;Hello&quot;);
+
+const translations = ref([{ languageCode: &quot;fr-FR&quot;, label: &quot;Bonjour&quot; }]);
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;FSTranslateField
+    label=&quot;Translated text&quot;
+    v-model=&quot;modelValue&quot;
+    v-model:translations=&quot;translations&quot;
+  /&gt;
+&lt;/template&gt;</code></pre>
+              <div class="snippet-warning">Incomplete snippet: `onUpdate:translations: fn()` could not be resolved statically.</div>
             </div>
         </div>
     
@@ -46965,11 +47256,78 @@ export default defineComponent({
 Stories that check it: `core-components-tiles-folder--selection-emits-once`, `shared-components-slider--change-emits-once`,
 `shared-components-imageui--load-error-emits-once`.
 
+### An emptied field emits `null`, and keeps what else you entered ([#789](https://github.com/Dative-GPI/foundation-shared-ui/pull/789))
+
+`null` is the library&#39;s &quot;no value&quot;. An emptied field now emits it, whether with its clear button or the keyboard, and the
+fields built on it pass it on instead of another value:
+
+| Component | Emptied, it emitted | It emits |
+|---|---|---|
+| `FSNumberField` (keyboard, or a text with no number such as `-`) | `0` | `null` |
+| `FSTimeField` | `0` | `null` |
+| `FSTimeStepField` | `{ value: 0, unit }` | `null` |
+| `FSPeriodicField` (number of days, day of the year) | a cron with `*/0` or `0` | `null` |
+| `FSMapAddressField` (latitude or longitude) | the address at coordinate `0` | `null` |
+
+These fields are built from several parts (a number and a unit, a latitude and a longitude, a number of days and a
+time). The parts you entered stay on screen while the value is `null`: empty the number of a `FSTimeStepField` set to
+&quot;Day&quot;, and &quot;Day&quot; stays selected; type a number again, and the field emits it in days. A `null` your application sets
+itself (a form reset) empties the whole field. Also:
+
+- `FSNumberField` keeps the text you type (`45.` while you type `45.7`, `1,5`): a decimal point no longer disappears
+  when the page re-renders during typing;
+- `FSTimeField` and `FSTimeStepField` with no value show an empty number, not `0`;
+- `FSPeriodicField`: changing the number of days or the day of the year keeps the time you chose (it went back to 00:00).
+  Its `modelValue` is no longer required (default `null`, story `shared-components-input-fields-periodicfield--empty`);
+- `FSMapAddressField`: typing coordinates no longer raises unhandled promise rejections in the console, and its
+  `modelValue` defaults to `null`.
+
+The `update:modelValue` of `FSTextField` and of the fields built on it is typed with `| null`: a handler that does not
+expect it no longer compiles. To check in your application:
+
+- a handler of these fields&#39; `update:modelValue` that calls a method on the value (`$event.toString()`) or declares
+  `(value: number)`: handle `null`. In DAT-Foundation: `ScenarioValueSelector` (`$event.toString()`, which threw when the
+  field was cleared), `GraphVariable`, `ChartVariablesTable`, `MapEditLocationAddress`;
+- a value bound with `v-model` to a number field can now be `null` after the user empties it.
+
+```vue
+&lt;template&gt;
+  &lt;FSNumberField
+    :modelValue=&quot;threshold&quot;
+    @update:modelValue=&quot;onUpdateThreshold&quot;
+  /&gt;
+&lt;/template&gt;
+
+&lt;script lang=&quot;ts&quot;&gt;
+import { defineComponent, ref } from &quot;vue&quot;;
+
+export default defineComponent({
+  name: &quot;ThresholdField&quot;,
+  setup() {
+    const threshold = ref&lt;number | null&gt;(null);
+
+    // An emptied field: no threshold.
+    const onUpdateThreshold = (value: number | null): void =&gt; {
+      threshold.value = value;
+    };
+
+    return { threshold, onUpdateThreshold };
+  }
+});
+&lt;/script&gt;
+```
+
+Stories that check it: `shared-components-input-fields-numberfield--emptied-emits-null`, and the `emptied-part` story
+of `shared-components-input-fields-timefield`, `shared-components-input-fields-timestepfield`,
+`shared-components-input-fields-periodicfield` and `shared-components-mapaddressfield`.
+
 ### Other fixes
 
 - `FSInstantPicker`, `FSRangePicker`: the playback timer stops when the picker is unmounted (stories
   `shared-components-instantpicker--stops-playing-when-unmounted`, `shared-components-rangepicker--stops-playing-when-unmounted`).
 - `FSFolderTile` shows its number of dashboards (it always showed 0).
+- `FSTranslateField`: a translation cleared with the clear button is saved as an empty string, not `null` (story
+  `shared-components-input-fields-translatefield--clear-translation`).
 - `FSDialog` applies a responsive width given as an array.
 - `FSCard` (and the components built on it: `FSTile`, `FSColorIcon`, `FSChip`…) takes two click listeners without a Vue
   warning, as when a Vuetify menu activator binds its props next to an `@click` (`FSConnectivity`, `FSStatus`,
@@ -46997,6 +47355,11 @@ Stories that check it: `core-components-tiles-folder--selection-emits-once`, `sh
   `ColorEnum` still works (story `shared-components-chip--gradient`). The `color` its slots receive has the same type.
   Nothing to do, unless a slot passes that `color` on to a prop that only takes one color.
 - `FSDataTable` `items` is declared and required.
+- `FSNumberField`, `FSPasswordField`, `FSSearchField` and `FSTranslateField` declare the props of `FSTextField` they pass
+  on (`label`, `description`, `hideHeader`, `required`, `rules`, `messages`, `clearable`, `disabled`; `FSPasswordField`
+  keeps its own `type`) and, like `FSTextField`, its events (`click`, `keydown`, `keypress`, `click:appendInner`). They
+  already worked as attributes: they are now typed and listed in the documentation, take the same defaults, and each
+  event reaches the parent once (story `shared-components-input-fields-numberfield--default`). Nothing to do.
 - Router targets take a `RouteLocationRaw`, like `&lt;RouterLink :to&gt;` and `router.push`: a path string, a named route with
   params or a location object. `to` of `FSButton`, `FSCard`, `FSLink`, `FSRouterLink`, `FSMapMarker`, `FSTile` (a string
   used to raise a Vue warning, story `shared-components-link--to-path`), and `itemTo` of the `FSBase*List`,

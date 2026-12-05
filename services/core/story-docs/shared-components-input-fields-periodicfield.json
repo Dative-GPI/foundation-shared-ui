@@ -9,6 +9,37 @@
           "id": "shared-components-input-fields-periodicfield--variations",
           "name": "Variations",
           "warning": "No static snippet: the `render` function could not be resolved statically."
+        },
+        "shared-components-input-fields-periodicfield--empty": {
+          "id": "shared-components-input-fields-periodicfield--empty",
+          "name": "Empty",
+          "snippet": "<script lang=\"ts\" setup>\nimport { ref } from \"vue\";\nimport FSPeriodicField from '@dative-gpi/foundation-shared-components/components/fields/periodicField/FSPeriodicField.vue';\n\nconst modelValue = ref(null);\n</script>\n\n<template>\n  <FSPeriodicField v-model=\"modelValue\" />\n</template>",
+          "template": [
+            "<script lang=\"ts\" setup>\nimport { ref } from \"vue\";\nimport FSPeriodicField from '@dative-gpi/foundation-shared-components/components/fields/periodicField/FSPeriodicField.vue';\n\nconst modelValue = ref(",
+            {
+              "kind": "value",
+              "in": "script",
+              "arg": "modelValue",
+              "text": "null"
+            },
+            ");\n</script>\n\n<template>\n  <FSPeriodicField v-model=\"modelValue\"",
+            {
+              "kind": "props",
+              "except": [
+                "modelValue"
+              ],
+              "separator": " ",
+              "spread": true,
+              "text": "",
+              "space": " "
+            },
+            " />\n</template>"
+          ]
+        },
+        "shared-components-input-fields-periodicfield--emptied-part": {
+          "id": "shared-components-input-fields-periodicfield--emptied-part",
+          "name": "Emptied Part",
+          "snippet": "<template>\n  <FSCol>\n    <FSPeriodicField\n      v-model=\"cron\"\n    />\n    <FSText>\n      {{ $tr(\"ui.examples.value\", \"Value: {0}\", valueLabel) }}\n    </FSText>\n    <FSButton\n      :label=\"$tr('ui.examples.reset', 'Reset')\"\n      @click=\"onReset\"\n    />\n  </FSCol>\n</template>\n\n<script lang=\"ts\">\nimport { computed, defineComponent, ref } from \"vue\";\n\n\n// Champ composé : vider une partie émet `null` et garde les autres affichées ; « Reset » (`null` venu du parent) vide\n// tout le champ.\nexport default defineComponent({\n  name: \"PeriodicFieldEmptiedPart\",\n  setup() {\n    const cron = ref<string | null>(\"30 8 */3 * *\");\n\n    const valueLabel = computed((): string => JSON.stringify(cron.value));\n\n    const onReset = (): void => {\n      cron.value = null;\n    };\n\n    return {\n      cron,\n      valueLabel,\n      onReset\n    };\n  }\n});\n</script>\n"
         }
       }
     }

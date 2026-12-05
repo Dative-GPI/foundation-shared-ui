@@ -31,6 +31,25 @@
             "declarations": []
           },
           {
+            "name": "modelValue",
+            "global": false,
+            "default": "null",
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "string | null | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "string | null | undefined",
+              "schema": [
+                "undefined",
+                "null",
+                "string"
+              ]
+            },
+            "declarations": []
+          },
+          {
             "name": "style",
             "global": true,
             "description": "",
@@ -48,16 +67,6 @@
             "required": false,
             "type": "unknown",
             "schema": "unknown",
-            "declarations": []
-          },
-          {
-            "name": "modelValue",
-            "global": false,
-            "description": "",
-            "tags": [],
-            "required": true,
-            "type": "string",
-            "schema": "string",
             "declarations": []
           },
           {
@@ -298,10 +307,39 @@
         "exposed": [
           {
             "name": "props",
-            "type": "LooseRequired<Readonly<ExtractPropTypes<{ modelValue: { type: PropType<string>; required: true; }; disabled: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>",
+            "type": "LooseRequired<Readonly<ExtractPropTypes<{ modelValue: { type: PropType<string | null>; required: false; default: null; }; disabled: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>",
             "description": "",
             "tags": [],
-            "schema": "LooseRequired<Readonly<ExtractPropTypes<{ modelValue: { type: PropType<string>; required: true; }; disabled: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>",
+            "schema": "LooseRequired<Readonly<ExtractPropTypes<{ modelValue: { type: PropType<string | null>; required: false; default: null; }; disabled: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>",
+            "declarations": []
+          },
+          {
+            "name": "actualParts",
+            "type": "{ period: CronPeriod; cron: string | null; }",
+            "description": "",
+            "tags": [],
+            "schema": {
+              "kind": "object",
+              "type": "{ period: CronPeriod; cron: string | null; }"
+            },
+            "declarations": []
+          },
+          {
+            "name": "cronParts",
+            "type": "string[] | null",
+            "description": "",
+            "tags": [],
+            "schema": {
+              "kind": "enum",
+              "type": "string[] | null",
+              "schema": [
+                "null",
+                {
+                  "kind": "array",
+                  "type": "string[]"
+                }
+              ]
+            },
             "declarations": []
           },
           {
@@ -316,44 +354,6 @@
             "declarations": []
           },
           {
-            "name": "selectedPeriod",
-            "type": "CronPeriod",
-            "description": "",
-            "tags": [],
-            "schema": {
-              "kind": "enum",
-              "type": "CronPeriod",
-              "schema": [
-                {
-                  "kind": "literal",
-                  "type": "CronPeriod.None",
-                  "value": "0"
-                },
-                {
-                  "kind": "literal",
-                  "type": "CronPeriod.Daily",
-                  "value": "1"
-                },
-                {
-                  "kind": "literal",
-                  "type": "CronPeriod.Weekly",
-                  "value": "2"
-                },
-                {
-                  "kind": "literal",
-                  "type": "CronPeriod.Monthly",
-                  "value": "3"
-                },
-                {
-                  "kind": "literal",
-                  "type": "CronPeriod.Yearly",
-                  "value": "4"
-                }
-              ]
-            },
-            "declarations": []
-          },
-          {
             "name": "CronPeriod",
             "type": "typeof CronPeriod",
             "description": "",
@@ -361,6 +361,28 @@
             "schema": {
               "kind": "object",
               "type": "typeof CronPeriod"
+            },
+            "declarations": []
+          },
+          {
+            "name": "onSelectPeriod",
+            "type": "(period: CronPeriod) => void",
+            "description": "",
+            "tags": [],
+            "schema": {
+              "kind": "event",
+              "type": "(period: CronPeriod): void"
+            },
+            "declarations": []
+          },
+          {
+            "name": "update",
+            "type": "(changes: Partial<{ period: CronPeriod; cron: string | null; }>, context: void) => Promise<void>",
+            "description": "",
+            "tags": [],
+            "schema": {
+              "kind": "event",
+              "type": "(changes: Partial<{ period: CronPeriod; cron: string | null; }>, context: void): Promise<void>"
             },
             "declarations": []
           }
@@ -389,12 +411,26 @@
           "name": "modelValue",
           "description": "",
           "type": {
-            "name": "string",
-            "required": true
+            "name": "union",
+            "value": [
+              {
+                "name": "other",
+                "value": "null",
+                "required": false
+              },
+              {
+                "name": "string",
+                "required": false
+              }
+            ],
+            "required": false
           },
           "table": {
             "type": {
-              "summary": "string"
+              "summary": "string | null"
+            },
+            "defaultValue": {
+              "summary": "null"
             },
             "category": "props"
           }
@@ -421,11 +457,45 @@
           "description": "",
           "type": {
             "name": "other",
-            "value": "LooseRequired<Readonly<ExtractPropTypes<{ modelValue: { type: PropType<string>; required: true; }; disabled: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>"
+            "value": "LooseRequired<Readonly<ExtractPropTypes<{ modelValue: { type: PropType<string | null>; required: false; default: null; }; disabled: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>"
           },
           "table": {
             "type": {
-              "summary": "LooseRequired<Readonly<ExtractPropTypes<{ modelValue: { type: PropType<string>; required: true; }; disabled: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any); }> & {}>"
+              "summary": "LooseRequired<Readonly<ExtractPropTypes<{ modelValue: { type: PropType<string | null>; required: false; default: null; }; disabled: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any); }> & {}>"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "actualParts": {
+          "name": "actualParts",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "{ period: CronPeriod; cron: string | null; }"
+          },
+          "table": {
+            "type": {
+              "summary": "{ period: CronPeriod; cron: string | null; }"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "cronParts": {
+          "name": "cronParts",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "string[] | null"
+          },
+          "table": {
+            "type": {
+              "summary": "string[] | null"
             },
             "category": "exposed"
           },
@@ -450,23 +520,6 @@
             "disable": true
           }
         },
-        "selectedPeriod": {
-          "name": "selectedPeriod",
-          "description": "",
-          "type": {
-            "name": "other",
-            "value": "CronPeriod"
-          },
-          "table": {
-            "type": {
-              "summary": "CronPeriod"
-            },
-            "category": "exposed"
-          },
-          "control": {
-            "disable": true
-          }
-        },
         "CronPeriod": {
           "name": "CronPeriod",
           "description": "",
@@ -483,9 +536,43 @@
           "control": {
             "disable": true
           }
+        },
+        "onSelectPeriod": {
+          "name": "onSelectPeriod",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "(period: CronPeriod) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(period: CronPeriod) => void"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "update": {
+          "name": "update",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "(changes: Partial<{ period: CronPeriod; cron: string | null; }>, context: void) => Promise<void>"
+          },
+          "table": {
+            "type": {
+              "summary": "(changes: Partial<{ period: CronPeriod; cron: string | null; }>, context: void) => Promise<void>"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
         }
       },
-      "apiDescription": "## Models\n\nTwo-way bindings. Bind each one with the `v-model` syntax shown next to it — do not pass the prop and listen to its `update:` event separately.\n\n```\nexport type FSPeriodicFieldModels = {\n  modelValue: string; // v-model=\"...\"\n}\n```\n\n## Props\n\n```\nexport type FSPeriodicFieldProps = {\n  /** @default false */\n  disabled?: boolean;\n}\n```\n\n## Events\n\n```\nexport type FSPeriodicFieldEvents = {\n  \"update:modelValue\": any[];\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSPeriodicFieldExposed = {\n  props: LooseRequired<Readonly<ExtractPropTypes<{ modelValue: { type: PropType<string>; required: true; }; disabled: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>;\n  availablePeriods: { label: string; value: CronPeriod; item: { default: string; }; }[];\n  selectedPeriod: CronPeriod;\n  CronPeriod: typeof CronPeriod;\n}\n```",
+      "apiDescription": "## Models\n\nTwo-way bindings. Bind each one with the `v-model` syntax shown next to it — do not pass the prop and listen to its `update:` event separately.\n\n```\nexport type FSPeriodicFieldModels = {\n  /** @default null */\n  modelValue?: string | null; // v-model=\"...\"\n}\n```\n\n## Props\n\n```\nexport type FSPeriodicFieldProps = {\n  /** @default false */\n  disabled?: boolean;\n}\n```\n\n## Events\n\n```\nexport type FSPeriodicFieldEvents = {\n  \"update:modelValue\": any[];\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSPeriodicFieldExposed = {\n  props: LooseRequired<Readonly<ExtractPropTypes<{ modelValue: { type: PropType<string | null>; required: false; default: null; }; disabled: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>;\n  actualParts: { period: CronPeriod; cron: string | null; };\n  cronParts: string[] | null;\n  availablePeriods: { label: string; value: CronPeriod; item: { default: string; }; }[];\n  CronPeriod: typeof CronPeriod;\n  onSelectPeriod: (period: CronPeriod) => void;\n  update: (changes: Partial<{ period: CronPeriod; cron: string | null; }>, context: void) => Promise<void>;\n}\n```",
       "renderer": "vue3"
     }
   }
