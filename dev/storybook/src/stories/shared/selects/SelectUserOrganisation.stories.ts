@@ -9,6 +9,9 @@ import SelectUserOrganisationVariationsSource from "./examples/SelectUserOrganis
 const meta = {
   title: 'Shared/Components/Selects/SelectUserOrganisation',
   component: FSSelectField,
+  args: {
+    items: []
+  },
   tags: ['autodocs'],
   argTypes: {
     onClick: { action: 'clicked' }

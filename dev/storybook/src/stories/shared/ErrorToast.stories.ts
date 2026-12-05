@@ -9,17 +9,16 @@ import ErrorToastVariationsSource from "./examples/ErrorToastVariations.vue?raw"
 const meta = {
   title: 'Shared/Components/ErrorToast',
   component: FSErrorToast,
+  args: {
+    errorCode: "errors.missingorganisation"
+  },
   tags: ['autodocs'],
 } satisfies Meta<typeof FSErrorToast>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Default: Story = {
-  args: {
-    errorCode: "errors.missingorganisation"
-  }
-};
+export const Default: Story = {};
 
 export const Variations: Story = {
   render: () => h(ErrorToastVariations),

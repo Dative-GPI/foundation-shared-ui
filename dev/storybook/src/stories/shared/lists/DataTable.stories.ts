@@ -16,19 +16,6 @@ import DataTableDragAndDropSource from "./examples/DataTableDragAndDrop.vue?raw"
 import DataTableCarousel from "./examples/DataTableCarousel.vue";
 import DataTableCarouselSource from "./examples/DataTableCarousel.vue?raw";
 
-const meta = {
-  title: 'Shared/Components/Lists/DataTable',
-  component: FSDataTableUI,
-  tags: ['autodocs'],
-  argTypes: {
-    ...addSubcomponentsArgTypes([VDataTable], FSDataTableUI),
-    ...addComponentEmits(FSDataTableUI)
-  },
-} satisfies Meta<typeof FSDataTableUI>;
-
-export default meta;
-type Story = StoryObj<typeof meta>;
-
 const headers1 = [{
   text: "Column 1 - sortable",
   value: "column1",
@@ -109,10 +96,25 @@ const groupBy = {
   order: "asc" as const
 };
 
-export const Default: Story = {
+const meta = {
+  title: 'Shared/Components/Lists/DataTable',
+  component: FSDataTableUI,
   args: {
     headers: headers1,
-    items: items1,
+    items: items1
+  },
+  tags: ['autodocs'],
+  argTypes: {
+    ...addSubcomponentsArgTypes([VDataTable], FSDataTableUI),
+    ...addComponentEmits(FSDataTableUI)
+  },
+} satisfies Meta<typeof FSDataTableUI>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Default: Story = {
+  args: {
     modelValue: value1
   }
 };

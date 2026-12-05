@@ -11,6 +11,13 @@ import MetaGridVariationsSource from "./examples/MetaGridVariations.vue?raw";
 const meta = {
   title: 'Core/Components/CustomProperties/MetaGrid',
   component: FSMetaGrid,
+  args: {
+    meta: {
+      property1: "meta1",
+      property2: "mdi-ab-testing",
+      lastMaintenance: "1704346065004"
+    }
+  },
   tags: ['autodocs'],
   argTypes: {
   },
@@ -160,12 +167,7 @@ export const Default: Story = {
       readOnlyAdmin: false,
       readOnlyCore: true,
       useOnlyAllowedValues: false
-    }],
-    meta: {
-      property1: "meta1",
-      property2: "mdi-ab-testing",
-      lastMaintenance: "1704346065004"
-    }
+    }]
   },
   render: (args) => ({
     components: { FSMetaGrid, FSIcon },
