@@ -446,11 +446,11 @@ export default defineComponent({
     });
 
     const classes = computed((): string[] => {
-      const innerClasses = ["fs-rich-text-field"];
+      const classNames = ["fs-rich-text-field"];
       if (!readonly.value) {
-        innerClasses.push("fs-rich-text-field-readonly");
+        classNames.push("fs-rich-text-field-readonly");
       }
-      return innerClasses;
+      return classNames;
     });
 
     const toolbarColors = computed((): { [code: string]: string } => {

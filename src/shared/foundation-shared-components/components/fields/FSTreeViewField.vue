@@ -39,7 +39,7 @@
           :messages="messages"
           :readonly="true"
           :style="style"
-          :modelValue="innerValue"
+          :modelValue="selectedLabel"
           @update:modelValue="$emit('update:modelValue', $event)"
           @click="openMobileOverlay"
           v-bind="innerAttrs($attrs)"
@@ -157,7 +157,7 @@
               :messages="messages"
               :readonly="true"
               :style="style"
-              :modelValue="innerValue"
+              :modelValue="selectedLabel"
               @update:modelValue="$emit('update:modelValue', $event)"
               v-bind="{ ...innerAttrs($attrs), ...activatorProps }"
             >
@@ -408,7 +408,7 @@ export default defineComponent({
       }, {} as Record<string, Slot | undefined>);
     });
 
-    const innerValue = computed((): string | null => {
+    const selectedLabel = computed((): string | null => {
       if (props.multiple) {
         if (Array.isArray(props.modelValue)) {
           return props.modelValue.map((value: any) => {
@@ -513,7 +513,7 @@ export default defineComponent({
       rootAttrs,
       props,
       isExtraSmall,
-      innerValue,
+      selectedLabel,
       fieldSlots,
       validateOn,
       maxHeight,

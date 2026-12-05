@@ -52,7 +52,7 @@
     >
       <FSCalendarTwin
         :color="props.color"
-        v-model="innerDateRange"
+        v-model="actualDateRange"
       />
     </template>
   </FSDialogSubmit>
@@ -128,7 +128,7 @@ export default defineComponent({
 
     const dialog = ref(false);
     
-    const innerDateRange = ref<number[] | null>(props.modelValue);
+    const actualDateRange = ref<number[] | null>(props.modelValue);
 
     const toShortDateFormat = computed((): string => {
       if (!props.modelValue || !Array.isArray(props.modelValue) || !props.modelValue.length) {
@@ -147,24 +147,24 @@ export default defineComponent({
 
     const onClear = (): void => {
       emit("update:modelValue", null);
-      innerDateRange.value = null;
+      actualDateRange.value = null;
     };
 
     const onSubmit = (): void => {
-      emit("update:modelValue", innerDateRange.value);
+      emit("update:modelValue", actualDateRange.value);
       dialog.value = false;
     };
 
     watch(() => props.modelValue, () => {
-      if (!_.isEqual(innerDateRange.value, props.modelValue)) {
-        innerDateRange.value = props.modelValue;
+      if (!_.isEqual(actualDateRange.value, props.modelValue)) {
+        actualDateRange.value = props.modelValue;
       }
     });
 
     return {
       props,
       toShortDateFormat,
-      innerDateRange,
+      actualDateRange,
       validateOn,
       ColorEnum,
       messages,

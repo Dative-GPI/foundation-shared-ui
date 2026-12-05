@@ -136,16 +136,16 @@ export default defineComponent({
   setup(props, { emit }) {
     const { languages } = useAppLanguages();
 
-    const innerTranslations = ref<{
+    const actualTranslations = ref<{
       languageCode: string;
       [key: string]: string | object | null;
     }[]>([]);
 
     const getTranslation = (languageCode: string): string | object => {
-      if (!innerTranslations.value) {
+      if (!actualTranslations.value) {
         return emptyLexicalState;
       }
-      const translation = innerTranslations.value.find((t) => t.languageCode === languageCode);
+      const translation = actualTranslations.value.find((t) => t.languageCode === languageCode);
       if (!translation || !translation[props.property]) {
         return emptyLexicalState;
       }
@@ -153,19 +153,19 @@ export default defineComponent({
     };
 
     const setTranslation = (languageCode: string, value: string | null): void => {
-      if (!innerTranslations.value) {
-        innerTranslations.value = [{
+      if (!actualTranslations.value) {
+        actualTranslations.value = [{
           languageCode,
           [props.property]: value
         }]
         return;
       }
-      const translation = innerTranslations.value.find((t) => t.languageCode === languageCode);
+      const translation = actualTranslations.value.find((t) => t.languageCode === languageCode);
       if (translation) {
         translation[props.property] = value;
       }
       else {
-        innerTranslations.value.push({
+        actualTranslations.value.push({
           languageCode,
           [props.property]: value
         });
@@ -174,7 +174,7 @@ export default defineComponent({
 
     const onSubmitTranslations = (): void => {
       if (!props.disabled) {
-        emit("update:translations", innerTranslations.value);
+        emit("update:translations", actualTranslations.value);
       }
       emit("update:translationsExpanded", false);
     };
@@ -184,7 +184,7 @@ export default defineComponent({
     };
 
     watch(() => props.translations, (newTranslations) => {
-      innerTranslations.value = newTranslations.map((translation) => {
+      actualTranslations.value = newTranslations.map((translation) => {
         if(translation[props.property] == null || typeof translation[props.property] === "string"){
           return translation;
         }

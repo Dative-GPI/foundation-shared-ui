@@ -13,7 +13,7 @@
       :validateOn="validateOn"
       :validationValue="props.modelValue"
       @keydown.enter="onAdd"
-      v-model="innerValue"
+      v-model="newTag"
       v-bind="innerAttrs($attrs)"
     >
       <template
@@ -130,7 +130,7 @@ export default defineComponent({
     const lights = getColors(ColorEnum.Light);
     const darks = getColors(ColorEnum.Dark);
 
-    const innerValue = ref("");
+    const newTag = ref("");
 
     const style = computed((): StyleValue => {
       if (props.disabled) {
@@ -153,11 +153,11 @@ export default defineComponent({
         return;
       }
       const tags = props.modelValue ?? [];
-      if (!innerValue.value.length || tags.includes(innerValue.value)) {
+      if (!newTag.value.length || tags.includes(newTag.value)) {
         return;
       }
-      emit("update:modelValue", tags.concat(innerValue.value));
-      innerValue.value = "";
+      emit("update:modelValue", tags.concat(newTag.value));
+      newTag.value = "";
     }
 
     const onRemove = (label: string): void => {
@@ -175,7 +175,7 @@ export default defineComponent({
       innerAttrs,
       rootAttrs,
       props,
-      innerValue,
+      newTag,
       validateOn,
       ColorEnum,
       messages,

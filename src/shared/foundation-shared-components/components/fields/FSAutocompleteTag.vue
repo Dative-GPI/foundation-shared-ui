@@ -1,7 +1,7 @@
 <template>
   <FSAutocompleteField
-    :placeholder="innerPlaceholder"
-    :items="innerItems"
+    :placeholder="selectionPlaceholder"
+    :items="itemsWithTags"
     :showSearch="true"
     :multiple="true"
     :modelValue="modelValue?.map(m => m.id)"
@@ -57,9 +57,9 @@ export default defineComponent({
 
     const tagValues = ref<{id : string, label : string, isCustom : boolean}[]>([]);
 
-    const innerItems = computed(() => props.items.concat(tagValues.value));
+    const itemsWithTags = computed(() => props.items.concat(tagValues.value));
 
-    const innerPlaceholder = computed((): string | null => {
+    const selectionPlaceholder = computed((): string | null => {
       if (!props.modelValue || props.modelValue.length === 0) {
         return null;
       }
@@ -67,7 +67,7 @@ export default defineComponent({
     });
 
     const onUpdateModelValue = (value: string[] | null): void => {
-      emit("update:modelValue", value?.map((v) => innerItems.value.find((i) => i.id === v)));
+      emit("update:modelValue", value?.map((v) => itemsWithTags.value.find((i) => i.id === v)));
     };
 
     const onAddItem = (value: string): void => {
@@ -90,8 +90,8 @@ export default defineComponent({
     }, {immediate: true});
 
     return {
-      innerPlaceholder,
-      innerItems,
+      selectionPlaceholder,
+      itemsWithTags,
       onUpdateModelValue,
       onAddItem,
       onKeydown

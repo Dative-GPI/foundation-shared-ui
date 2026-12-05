@@ -63,6 +63,11 @@ export default tseslint.config(
       "eqeqeq": ["error", "always", { "null": "ignore" }],
       // La lib tourne chez les consommateurs : pas de console.log de mise au point (warn et error restent permis).
       "no-console": ["error", { "allow": ["warn", "error"] }],
+      // « inner » ne dit rien : une copie locale d'une valeur s'appelle actualX, un état d'affichage par ce qu'il est
+      // (displayedMonth). `innerAttrs`, les attributs de l'élément intérieur (pendant de `rootAttrs`), reste.
+      "no-restricted-syntax": ["error",
+        { selector: "VariableDeclarator[id.name=/^inner(?!Attrs$)[A-Z]/], FunctionDeclaration[id.name=/^inner(?!Attrs$)[A-Z]/]", message: "Pas de nom inner… : actualX pour une copie locale d'une valeur, ou un nom qui dit ce que c'est (displayedMonth)." }
+      ],
       // Les props se lisent par props.x (props renvoyé par setup) : typé avec les défauts appliqués, contrairement à $props.
       "vue/no-restricted-syntax": ["error",
         { selector: "Identifier[name='$props']", message: "Lire une prop par props.x (setup renvoie props), pas $props.x." },

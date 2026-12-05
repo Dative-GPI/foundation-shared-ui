@@ -13,21 +13,21 @@
       <FSCol>
         <FSCalendarTwin
           :color="props.color"
-          v-model="innerDateRange"
+          v-model="actualDateRange"
         />
         <FSRow>
           <FSCol>
             <FSClock
               :color="props.color"
-              :date="innerDateLeft"
-              v-model="innerTimeLeft"
+              :date="leftDate"
+              v-model="actualTimeLeft"
             />
           </FSCol>
           <FSCol>
             <FSClock
               :color="props.color"
-              :date="innerDateRight"
-              v-model="innerTimeRight"
+              :date="rightDate"
+              v-model="actualTimeRight"
             />
           </FSCol>
         </FSRow>
@@ -83,27 +83,27 @@ export default defineComponent({
   setup(props, { emit }) {
     const { getUserOffset } = useAppTimeZone();
 
-    const innerDateRange = ref<number[] | null>(null);
-    const innerTimeRight = ref(0);
-    const innerTimeLeft = ref(0);
+    const actualDateRange = ref<number[] | null>(null);
+    const actualTimeRight = ref(0);
+    const actualTimeLeft = ref(0);
 
-    const innerDateLeft = computed((): number | null => {
-      if (innerDateRange.value && Array.isArray(innerDateRange.value) && innerDateRange.value.length) {
-        return innerDateRange.value[0];
+    const leftDate = computed((): number | null => {
+      if (actualDateRange.value && Array.isArray(actualDateRange.value) && actualDateRange.value.length) {
+        return actualDateRange.value[0];
       }
       return null;
     });
 
-    const innerDateRight= computed((): number | null => {
-      if (innerDateRange.value && Array.isArray(innerDateRange.value) && innerDateRange.value.length > 1) {
-        return innerDateRange.value[1];
+    const rightDate= computed((): number | null => {
+      if (actualDateRange.value && Array.isArray(actualDateRange.value) && actualDateRange.value.length > 1) {
+        return actualDateRange.value[1];
       }
       return null;
     });
 
     const valid = computed((): boolean => {
-      return !!innerDateRange.value && Array.isArray(innerDateRange.value) && innerDateRange.value.length > 1 &&
-        innerDateRange.value[0] + innerTimeLeft.value < innerDateRange.value[1] + innerTimeRight.value;
+      return !!actualDateRange.value && Array.isArray(actualDateRange.value) && actualDateRange.value.length > 1 &&
+        actualDateRange.value[0] + actualTimeLeft.value < actualDateRange.value[1] + actualTimeRight.value;
     });
 
     const reset = (): void => {
@@ -115,22 +115,22 @@ export default defineComponent({
             break;
           }
           case 1: {
-            innerTimeLeft.value = Math.floor((props.modelValue[0] + getUserOffset(props.modelValue[0])) % (24 * 60 * 60 * 1000));
-            innerDateRange.value = [props.modelValue[0] - innerTimeLeft.value];
+            actualTimeLeft.value = Math.floor((props.modelValue[0] + getUserOffset(props.modelValue[0])) % (24 * 60 * 60 * 1000));
+            actualDateRange.value = [props.modelValue[0] - actualTimeLeft.value];
             break;
           }
           default: {
-            innerTimeLeft.value = Math.floor((props.modelValue[0] + getUserOffset(props.modelValue[0])) % (24 * 60 * 60 * 1000));
-            innerTimeRight.value = Math.floor((props.modelValue[1] + getUserOffset(props.modelValue[1])) % (24 * 60 * 60 * 1000));
-            innerDateRange.value = [props.modelValue[0] - innerTimeLeft.value, props.modelValue[1] - innerTimeRight.value];
+            actualTimeLeft.value = Math.floor((props.modelValue[0] + getUserOffset(props.modelValue[0])) % (24 * 60 * 60 * 1000));
+            actualTimeRight.value = Math.floor((props.modelValue[1] + getUserOffset(props.modelValue[1])) % (24 * 60 * 60 * 1000));
+            actualDateRange.value = [props.modelValue[0] - actualTimeLeft.value, props.modelValue[1] - actualTimeRight.value];
             break;
           }
         }
       }
       else {
-        innerDateRange.value = null;
-        innerTimeLeft.value = 0;
-        innerTimeRight.value = 0;
+        actualDateRange.value = null;
+        actualTimeLeft.value = 0;
+        actualTimeRight.value = 0;
       }
     };
 
@@ -140,7 +140,7 @@ export default defineComponent({
 
     const onSubmit = (): void => {
       if (valid.value) {
-        emit("update:modelValue", [innerDateRange.value![0] + innerTimeLeft.value, innerDateRange.value![1] + innerTimeRight.value]);
+        emit("update:modelValue", [actualDateRange.value![0] + actualTimeLeft.value, actualDateRange.value![1] + actualTimeRight.value]);
         return;
       }
     };
@@ -148,11 +148,11 @@ export default defineComponent({
     return {
       props,
       valid,
-      innerDateLeft,
-      innerTimeLeft,
-      innerDateRight,
-      innerTimeRight,
-      innerDateRange,
+      leftDate,
+      actualTimeLeft,
+      rightDate,
+      actualTimeRight,
+      actualDateRange,
       ColorEnum,
       onSubmit
     };

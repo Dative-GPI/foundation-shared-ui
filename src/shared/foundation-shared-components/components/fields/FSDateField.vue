@@ -56,7 +56,7 @@
           >
             <FSCalendar
               :color="props.color"
-              v-model="innerDate"
+              v-model="actualDate"
             />
             <FSButton
               width="100%"
@@ -132,7 +132,7 @@
           >
             <FSCalendar
               :color="props.color"
-              v-model="innerDate"
+              v-model="actualDate"
             />
             <FSButton
               width="100%"
@@ -225,7 +225,7 @@ export default defineComponent({
     const dialog = ref(false);
     const menu = ref(false);
     
-    const innerDate = ref<number | null>(props.modelValue);
+    const actualDate = ref<number | null>(props.modelValue);
 
     const messages = computed((): string[] => getMessages(props.modelValue, props.rules));
 
@@ -238,18 +238,18 @@ export default defineComponent({
 
     const onClear = (): void => {
       emit("update:modelValue", null);
-      innerDate.value = null;
+      actualDate.value = null;
     };
 
     const onSubmit = (): void => {
-      emit("update:modelValue", innerDate.value);
+      emit("update:modelValue", actualDate.value);
       dialog.value = false;
       menu.value = false;
     };
 
     watch(() => props.modelValue, () => {
-      if (!_.isEqual(innerDate.value, props.modelValue)) {
-        innerDate.value = props.modelValue;
+      if (!_.isEqual(actualDate.value, props.modelValue)) {
+        actualDate.value = props.modelValue;
       }
     });
 
@@ -258,7 +258,7 @@ export default defineComponent({
       isExtraSmall,
       validateOn,
       ColorEnum,
-      innerDate,
+      actualDate,
       messages,
       dialog,
       menu,

@@ -60,7 +60,7 @@
             >
               <FSCalendar
                 :color="props.color"
-                v-model="innerDate"
+                v-model="actualDate"
               />
               <FSButton
                 width="100%"
@@ -75,7 +75,7 @@
             >
               <FSClock
                 :color="props.color"
-                v-model="innerTime"
+                v-model="actualTime"
               />
               <FSButton
                 width="100%"
@@ -156,7 +156,7 @@
             >
               <FSCalendar
                 :color="props.color"
-                v-model="innerDate"
+                v-model="actualDate"
               />
               <FSButton
                 width="100%"
@@ -177,7 +177,7 @@
             >
               <FSClock
                 :color="props.color"
-                v-model="innerTime"
+                v-model="actualTime"
               />
               <FSButton
                 width="100%"
@@ -276,8 +276,8 @@ export default defineComponent({
     const menu = ref(false);
     const tabs = ref(0);
 
-    const innerDate = ref<number | null>(null);
-    const innerTime = ref(0);
+    const actualDate = ref<number | null>(null);
+    const actualTime = ref(0);
 
     const messages = computed((): string[] => getMessages(props.modelValue, props.rules));
 
@@ -290,12 +290,12 @@ export default defineComponent({
 
     const onClear = (): void => {
       emit("update:modelValue", null);
-      innerDate.value = null;
-      innerTime.value = 0;
+      actualDate.value = null;
+      actualTime.value = 0;
     };
 
     const onSubmit = (): void => {
-      emit("update:modelValue", (innerDate.value ?? 0) + innerTime.value);
+      emit("update:modelValue", (actualDate.value ?? 0) + actualTime.value);
       dialog.value = false;
       menu.value = false;
     };
@@ -304,12 +304,12 @@ export default defineComponent({
       if (props.modelValue) {
         // FSClock just gives two numbers without consideration for the time zone
         // We must adjust the time to the user's time zone
-        innerTime.value = Math.floor((props.modelValue + getUserOffset(props.modelValue)) % (24 * 60 * 60 * 1000));
-        innerDate.value = props.modelValue - innerTime.value;
+        actualTime.value = Math.floor((props.modelValue + getUserOffset(props.modelValue)) % (24 * 60 * 60 * 1000));
+        actualDate.value = props.modelValue - actualTime.value;
       }
       else {
-        innerDate.value = null;
-        innerTime.value = 0;
+        actualDate.value = null;
+        actualTime.value = 0;
       }
     };
 
@@ -328,8 +328,8 @@ export default defineComponent({
       isExtraSmall,
       validateOn,
       ColorEnum,
-      innerDate,
-      innerTime,
+      actualDate,
+      actualTime,
       messages,
       dialog,
       menu,

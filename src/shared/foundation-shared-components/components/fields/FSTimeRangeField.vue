@@ -215,12 +215,12 @@ export default defineComponent({
 
 
     const onChangeHourStart = (value: number) => {
-      const innerHours = value ? Math.floor(value / (60 * 60 * 1000)) : 0;
-      const innerMinutes = value ? Math.floor((value % (60 * 60 * 1000)) / (60 * 1000)) : 0;
+      const hours = value ? Math.floor(value / (60 * 60 * 1000)) : 0;
+      const minutes = value ? Math.floor((value % (60 * 60 * 1000)) / (60 * 1000)) : 0;
       const t = {
         startDay: realTime.value.startDay,
-        startHour: innerHours,
-        startMinute: innerMinutes,
+        startHour: hours,
+        startMinute: minutes,
         endDay: realTime.value.endDay,
         endHour: realTime.value.endHour,
         endMinute: realTime.value.endMinute,
@@ -259,16 +259,16 @@ export default defineComponent({
     };
 
     const onChangeHourEnd = (value: number) => {
-      const innerHours = value ? Math.floor(value / (60 * 60 * 1000)) : 0;
-      const innerMinutes = value ? Math.floor((value % (60 * 60 * 1000)) / (60 * 1000)) : 0;
+      const hours = value ? Math.floor(value / (60 * 60 * 1000)) : 0;
+      const minutes = value ? Math.floor((value % (60 * 60 * 1000)) / (60 * 1000)) : 0;
       if (realTime.value) {
         const t = {
           startDay: realTime.value.startDay,
           startHour: realTime.value.startHour,
           startMinute: realTime.value.startMinute,
           endDay: realTime.value.endDay,
-          endHour: innerHours,
-          endMinute: innerMinutes,
+          endHour: hours,
+          endMinute: minutes,
           variant: realTime.value.variant
         };
         const newTime = applyOffset(t, true);
