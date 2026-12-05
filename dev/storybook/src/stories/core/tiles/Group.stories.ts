@@ -12,6 +12,9 @@ import GroupVariationsSource from "./examples/GroupVariations.vue?raw";
 const meta = {
   title: 'Core/Components/Tiles/Group',
   component: FSGroupTile,
+  args: {
+    groupId: "1"
+  },
   tags: ['autodocs'],
   argTypes: {
     onClick: { action: 'clicked' }
@@ -21,11 +24,7 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Default: Story = {
-  args: {
-    groupId: "1"
-  }
-};
+export const Default: Story = {};
 
 export const Variations: Story = {
   render: () => h(GroupVariations),

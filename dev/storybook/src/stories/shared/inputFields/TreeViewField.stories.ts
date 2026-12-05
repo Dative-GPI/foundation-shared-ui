@@ -11,6 +11,13 @@ import TreeViewFieldRulesSource from "./examples/TreeViewFieldRules.vue?raw";
 const meta = {
   title: 'Shared/Components/Input fields/TreeViewField',
   component: FSTreeViewField,
+  args: {
+    items: [
+      { id: 0, label: "Group 1", icon: "mdi-account" },
+      { id: 1, label: "Group 2" },
+      { id: 2, label: "Child of group 1", parentId: 0 }
+    ]
+  },
   tags: ['autodocs'],
   argTypes: {
   },
@@ -21,12 +28,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
   args: {
-    label: "Tree view",
-    items: [
-      { id: 0, label: "Group 1", icon: "mdi-account" },
-      { id: 1, label: "Group 2" },
-      { id: 2, label: "Child of group 1", parentId: 0 }
-    ]
+    label: "Tree view"
   }
 };
 

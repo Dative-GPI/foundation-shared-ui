@@ -9,6 +9,9 @@ import SelectLanguageVariationsSource from "./examples/SelectLanguageVariations.
 const meta = {
   title: 'Shared/Components/Selects/SelectLanguage',
   component: FSSelectField,
+  args: {
+    items: []
+  },
   tags: ['autodocs'],
   argTypes: {
     onClick: { action: 'clicked' }

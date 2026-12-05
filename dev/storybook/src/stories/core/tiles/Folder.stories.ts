@@ -12,6 +12,9 @@ import FolderVariationsSource from "./examples/FolderVariations.vue?raw";
 const meta = {
   title: 'Core/Components/Tiles/Folder',
   component: FSFolderTile,
+  args: {
+    folderId: "1"
+  },
   tags: ['autodocs'],
   argTypes: {
     onClick: { action: 'clicked' }
@@ -21,11 +24,7 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Default: Story = {
-  args: {
-    folderId: "1"
-  }
-};
+export const Default: Story = {};
 
 export const Variations: Story = {
   render: () => h(FolderVariations),

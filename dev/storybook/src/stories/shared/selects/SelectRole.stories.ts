@@ -9,6 +9,9 @@ import SelectRoleVariationsSource from "./examples/SelectRoleVariations.vue?raw"
 const meta = {
   title: 'Shared/Components/Selects/SelectRole',
   component: FSSelectField,
+  args: {
+    items: []
+  },
   tags: ['autodocs'],
   argTypes: {
   },

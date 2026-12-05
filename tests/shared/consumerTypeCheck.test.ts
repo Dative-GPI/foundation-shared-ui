@@ -3,6 +3,7 @@ import { describe, expectTypeOf, it } from "vitest";
 import type { DashboardShallowDatePresetInfos } from "@dative-gpi/foundation-core-domain/models";
 import type { useAddress } from "@dative-gpi/foundation-shared-components/composables/useAddress";
 
+import type FSMapAddressField from "@dative-gpi/foundation-shared-components/components/fields/FSMapAddressField.vue";
 import type FSMapMarker from "@dative-gpi/foundation-shared-components/components/map/FSMapMarker.vue";
 
 // The packages are published as TypeScript sources: an application compiles them with its own tsconfig, without
@@ -19,5 +20,10 @@ describe("modules type-check with a consumer's tsconfig", () => {
 
   it("FSMapMarker loads the leaflet.markercluster types it uses", () => {
     expectTypeOf<InstanceType<typeof FSMapMarker>["$props"]>().not.toBeAny();
+  });
+
+  // With @types/node (common in an application), setTimeout returns a NodeJS.Timeout, not a number.
+  it("FSMapAddressField keeps its timer in the type setTimeout returns", () => {
+    expectTypeOf<InstanceType<typeof FSMapAddressField>["$props"]>().not.toBeAny();
   });
 });

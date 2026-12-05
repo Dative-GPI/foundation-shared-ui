@@ -11,6 +11,10 @@ import TermFieldUseDateExpressionSource from "./examples/TermFieldUseDateExpress
 const meta = {
   title: 'Shared/Components/Input fields/TermField',
   component: FSTermField,
+  args: {
+    startDate: 'now - 1d',
+    endDate: 'now'
+  },
   tags: ['autodocs'],
   argTypes: {
     ...addComponentEmits(FSTermField),
@@ -27,9 +31,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
   args: {
-    startDate: 'now - 1d',
-    endDate: 'now',
-    variant: 'default',
+    variant: 'default'
   },
   render: (args) => ({
     components: {

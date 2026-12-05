@@ -10,6 +10,10 @@ import CalendarDefaultSource from "./examples/CalendarDefault.vue?raw";
 const meta = {
   title: 'Shared/Components/Calendar',
   component: FSSimpleCalendarHeader,
+  args: {
+    month: 12,
+    year: 2026
+  },
   tags: ['autodocs'],
 } satisfies Meta<typeof FSSimpleCalendarHeader>;
 
@@ -18,9 +22,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = {
   args: {
-    width: "500px",
-    month: 12,
-    year: 2026
+    width: "500px"
   }
 };
 

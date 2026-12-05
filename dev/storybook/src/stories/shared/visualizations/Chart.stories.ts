@@ -13,17 +13,6 @@ import ChartWithTooltipSource from "./examples/ChartWithTooltip.vue?raw";
 const meta = {
   title: 'Shared/Visualizations/Chart',
   component: FSChart,
-  tags: ['autodocs'],
-  argTypes: {
-    ...addSubcomponentsArgTypes([FSCol], FSChart),
-    ...addComponentEmits(FSChart),
-  }
-} satisfies Meta<typeof FSChart>;
-
-export default meta;
-type Story = StoryObj<typeof meta>;
-
-export const Default: Story = {
   args: {
     option: {
       xAxis: {
@@ -41,6 +30,17 @@ export const Default: Story = {
       ]
     }
   },
+  tags: ['autodocs'],
+  argTypes: {
+    ...addSubcomponentsArgTypes([FSCol], FSChart),
+    ...addComponentEmits(FSChart),
+  }
+} satisfies Meta<typeof FSChart>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Default: Story = {
   render: (args) => ({
     components: { FSChart },
     setup() {

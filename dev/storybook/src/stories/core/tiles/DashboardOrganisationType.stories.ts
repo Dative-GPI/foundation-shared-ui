@@ -12,6 +12,9 @@ import DashboardOrganisationTypeVariationsSource from "./examples/DashboardOrgan
 const meta = {
   title: 'Core/Components/Tiles/DashboardOrganisationType',
   component: FSDashboardOrganisationTypeTile,
+  args: {
+    dashboardOrganisationTypeId: "1"
+  },
   tags: ['autodocs'],
   argTypes: {
     onClick: { action: 'clicked' }
@@ -21,11 +24,7 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Default: Story = {
-  args: {
-    dashboardOrganisationTypeId: "1"
-  }
-};
+export const Default: Story = {};
 
 export const Variations: Story = {
   render: () => h(DashboardOrganisationTypeVariations),
