@@ -47,6 +47,11 @@
           "id": "shared-components-card--clickables",
           "name": "Clickables",
           "snippet": "<template>\n  <FSRow\n    gap=\"16px\"\n    :wrap=\"false\"\n  >\n    <FSCard\n      padding=\"16px\"\n      :color=\"ColorEnum.Primary\"\n      variant=\"standard\"\n      href=\"https://dative-gpi.com\"\n    >\n      <FSSpan>\n        {{ $tr(\"ui.examples.href\", \"Href\") }}\n      </FSSpan>\n    </FSCard>\n    <FSCard\n      padding=\"16px\"\n      :color=\"ColorEnum.Primary\"\n      variant=\"standard\"\n      :to=\"{ name: 'About' }\"\n    >\n      <FSSpan>\n        {{ $tr(\"ui.examples.router-link\", \"Router Link\") }}\n      </FSSpan>\n    </FSCard>\n    <FSCard\n      padding=\"16px\"\n      :color=\"ColorEnum.Primary\"\n      variant=\"standard\"\n      @click=\"onClick\"\n    >\n      <template\n        #default=\"{ contentVariant }\"\n      >\n        <FSIcon\n          icon=\"mdi-check\"\n          :variant=\"contentVariant\"\n          :color=\"ColorEnum.Error\"\n          size=\"16\"\n        />\n        <FSSpan>\n          {{ $tr(\"ui.examples.clicked-times\", \"Clicked {0} times\", clicks) }}\n        </FSSpan>\n      </template>\n    </FSCard>\n    <FSCard\n      :clickable=\"true\"\n      type=\"submit\"\n      padding=\"16px\"\n      :color=\"ColorEnum.Primary\"\n      variant=\"standard\"\n    >\n      <FSIcon\n        icon=\"mdi-check\"\n        size=\"16\"\n      />\n      <FSSpan>\n        {{ $tr(\"ui.examples.clickable-submit\", \"Clickable submit\") }}\n      </FSSpan>\n    </FSCard>\n  </FSRow>\n</template>\n\n<script lang=\"ts\">\nimport { defineComponent, ref } from \"vue\";\n\nimport { ColorEnum } from \"@dative-gpi/foundation-shared-components/models\";\n\nexport default defineComponent({\n  name: \"CardClickables\",\n  setup() {\n    const clicks = ref(0);\n\n    const onClick = (): void => {\n      clicks.value++;\n    };\n\n    return {\n      ColorEnum,\n      clicks,\n      onClick\n    };\n  }\n});\n</script>\n"
+        },
+        "shared-components-card--two-click-listeners": {
+          "id": "shared-components-card--two-click-listeners",
+          "name": "Two Click Listeners",
+          "warning": "No static snippet: `onFirst: fn()`, `onSecond: fn()` could not be resolved statically."
         }
       }
     }

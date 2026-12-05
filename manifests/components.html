@@ -620,13 +620,13 @@
 <header>
   <div class="wrap">
     <h1>Manifest Debugger</h1>
-    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">4/206 API errors</a><a class="filter-pill info" data-k="infos" href="#filter-infos">206/206 infos</a><a class="filter-pill" data-k="no-api" href="#filter-no-api">3/206 without API description</a><span class="filter-pill ok" aria-disabled="true">463 stories ok</span><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">183/463 incomplete snippets</a><a class="filter-pill ok" data-k="docs" href="#filter-docs">1 doc ok</a></div>
+    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">4/206 API errors</a><a class="filter-pill info" data-k="infos" href="#filter-infos">206/206 infos</a><a class="filter-pill" data-k="no-api" href="#filter-no-api">3/206 without API description</a><span class="filter-pill ok" aria-disabled="true">464 stories ok</span><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">184/464 incomplete snippets</a><a class="filter-pill ok" data-k="docs" href="#filter-docs">1 doc ok</a></div>
   </div>
 </header>
 <main>
   <div class="wrap">
     <div class="note ok" style="margin-bottom: 16px;">
-              Using <code>vue-component-meta</code>. Generation took <strong>0.1s</strong>.
+              Using <code>vue-component-meta</code>. Generation took <strong>0.0s</strong>.
             </div>
     <h2 class="section-title">Components</h2>
     <div class="grid" role="list">
@@ -2779,9 +2779,9 @@ export type FSAutocompleteDashboardProps = {
   /** @default false */
   toggleSetDisabled?: boolean;
   /** @default null */
-  dashboardOrganisationFilters?: DashboardOrganisationFilters;
-  /** @default null */
   dashboardOrganisationTypeFilters?: DashboardOrganisationTypeFilters;
+  /** @default null */
+  dashboardOrganisationFilters?: DashboardOrganisationFilters;
   /** @default null */
   dashboardShallowFilters?: DashboardShallowFilters;
   /** @default false */
@@ -11458,7 +11458,7 @@ import FSButton from &#39;@dative-gpi/foundation-shared-components/components/FS
       <div class="badges">
         <label for="c-57-shared-components-card-props" class="badge ok as-toggle">API description</label>
         <label for="c-57-shared-components-card-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-57-shared-components-card-stories" class="badge ok as-toggle">4 stories · 1 incomplete</label>
+        <label for="c-57-shared-components-card-stories" class="badge ok as-toggle">5 stories · 2 incomplete</label>
         
         
       </div>
@@ -11570,7 +11570,7 @@ Available on the component instance through a template ref.
 
 ```
 export type FSCardExposed = {
-  props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ height: { type: PropType&lt;string | number | string[] | number[] | null&gt;; default: null; }; width: { type: PropType&lt;string | number | string[] | number[] | null&gt;; default: null; }; maxWidth: { type: PropType&lt;string | number | string[] | number[] | null&gt;; default: null; }; padding: { type: PropType&lt;string | number | string[] | number[] | null&gt;; default: string; }; class: { type: PropType&lt;string | string[] | Record&lt;string, boolean | null | undefined&gt; | null&gt;; default: null; }; to: { type: PropType&lt;RouteLocationRaw | null&gt;; default: null; }; href: { type: PropType&lt;string | null&gt;; default: null; }; onClick: { type: PropType&lt;(event: MouseEvent) =&gt; void | null&gt;; required: false; default: null; }; variant: { type: PropType&lt;CardVariant&gt;; required: false; default: CardVariants; }; clickable: { type: PropType&lt;boolean | null&gt;; default: null; }; color: { type: PropType&lt;string | string[]&gt;; default: ColorEnum; }; border: { type: BooleanConstructor; default: boolean; }; borderRadius: { type: (StringConstructor | NumberConstructor)[]; default: string; }; borderStyle: { type: PropType&lt;&quot;solid&quot; | &quot;dashed&quot; | &quot;dotted&quot; | &quot;double&quot; | &quot;groove&quot; | &quot;ridge&quot; | &quot;inset&quot; | &quot;outset&quot; | &quot;none&quot;&gt;; default: string; }; borderColor: { type: PropType&lt;string | null&gt;; default: null; }; elevation: { type: BooleanConstructor; default: boolean; }; topRightPadding: { type: (StringConstructor | NumberConstructor)[]; default: string; }; type: { type: PropType&lt;&quot;button&quot; | &quot;submit&quot; | &quot;reset&quot; | null&gt;; default: null; }; load: { type: BooleanConstructor; default: boolean; }; disabled: { type: BooleanConstructor; default: boolean; }; disableHoverStyle: { type: BooleanConstructor; default: boolean; }; }&gt;&gt; &amp; Readonly&lt;{ onClick?: ((...args: any[]) =&gt; any) | undefined; }&gt; &amp; {}&gt;;
+  props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ height: { type: PropType&lt;string | number | string[] | number[] | null&gt;; default: null; }; width: { type: PropType&lt;string | number | string[] | number[] | null&gt;; default: null; }; maxWidth: { type: PropType&lt;string | number | string[] | number[] | null&gt;; default: null; }; padding: { type: PropType&lt;string | number | string[] | number[] | null&gt;; default: string; }; class: { type: PropType&lt;string | string[] | Record&lt;string, boolean | null | undefined&gt; | null&gt;; default: null; }; to: { type: PropType&lt;RouteLocationRaw | null&gt;; default: null; }; href: { type: PropType&lt;string | null&gt;; default: null; }; onClick: { type: PropType&lt;((event: MouseEvent) =&gt; void) | ((event: MouseEvent) =&gt; void)[] | null&gt;; required: false; default: null; }; variant: { type: PropType&lt;CardVariant&gt;; required: false; default: CardVariants; }; clickable: { type: PropType&lt;boolean | null&gt;; default: null; }; color: { type: PropType&lt;string | string[]&gt;; default: ColorEnum; }; border: { type: BooleanConstructor; default: boolean; }; borderRadius: { type: (StringConstructor | NumberConstructor)[]; default: string; }; borderStyle: { type: PropType&lt;&quot;solid&quot; | &quot;dashed&quot; | &quot;dotted&quot; | &quot;double&quot; | &quot;groove&quot; | &quot;ridge&quot; | &quot;inset&quot; | &quot;outset&quot; | &quot;none&quot;&gt;; default: string; }; borderColor: { type: PropType&lt;string | null&gt;; default: null; }; elevation: { type: BooleanConstructor; default: boolean; }; topRightPadding: { type: (StringConstructor | NumberConstructor)[]; default: string; }; type: { type: PropType&lt;&quot;button&quot; | &quot;submit&quot; | &quot;reset&quot; | null&gt;; default: null; }; load: { type: BooleanConstructor; default: boolean; }; disabled: { type: BooleanConstructor; default: boolean; }; disableHoverStyle: { type: BooleanConstructor; default: boolean; }; }&gt;&gt; &amp; Readonly&lt;{ onClick?: ((...args: any[]) =&gt; any) | undefined; }&gt; &amp; {}&gt;;
   actualWrapperType: &quot;button&quot; | &quot;submit&quot; | &quot;reset&quot;;
   actualClickable: boolean;
   contentVariant: ColorBaseVariations;
@@ -11805,6 +11805,16 @@ export default defineComponent({
 &lt;/script&gt;
 </code></pre>
               
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Two Click Listeners</span>
+                <span class="badge info">incomplete example</span>
+              </div>
+              
+              
+              
+              <div class="snippet-warning">No static snippet: `onFirst: fn()`, `onSecond: fn()` could not be resolved statically.</div>
             </div>
         </div>
     
@@ -46870,6 +46880,9 @@ Stories that check it: `core-components-tiles-folder--selection-emits-once`, `sh
   `shared-components-instantpicker--stops-playing-when-unmounted`, `shared-components-rangepicker--stops-playing-when-unmounted`).
 - `FSFolderTile` shows its number of dashboards (it always showed 0).
 - `FSDialog` applies a responsive width given as an array.
+- `FSCard` (and the components built on it: `FSTile`, `FSColorIcon`, `FSChip`…) takes two click listeners without a Vue
+  warning, as when a Vuetify menu activator binds its props next to an `@click` (`FSConnectivity`, `FSStatus`,
+  `FSWorstAlert` in the device tiles). Both were already called (story `shared-components-card--two-click-listeners`).
 - `WIDGET_TEMPLATE_URL` and `NOTIFICATION_URL` encode their id, like the other URL functions.
 - 25 components carried a wrong or no `name`: Vue warnings and devtools now show the right one.
 
