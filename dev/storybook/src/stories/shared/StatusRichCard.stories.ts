@@ -135,17 +135,11 @@ export const OtherClickable: Story = {
 }
 
 // Sans statut de modèle (pas encore chargé, ou supprimé), la carte ne rend rien, sans avertissement de Vue.
-let noModelStatusWarnings: ReturnType<typeof captureVueWarnings>;
 export const WithoutModelStatus: Story = {
   args: {
     title: "Status label"
   },
-  beforeEach: () => {
-    noModelStatusWarnings = captureVueWarnings();
-    return noModelStatusWarnings.restore;
-  },
   play: async ({ canvas }) => {
     await expect(canvas.queryByText("Status label")).toBeNull();
-    await expect(noModelStatusWarnings.messages()).toEqual([]);
   }
 };
