@@ -12,75 +12,19 @@
         "type": 1,
         "props": [
           {
-            "name": "allowedAggregation",
+            "name": "modelValue",
             "global": false,
             "default": "null",
             "description": "",
             "tags": [],
             "required": false,
-            "type": "AggregationType[] | undefined",
+            "type": "AggregationType | null | undefined",
             "schema": {
               "kind": "enum",
-              "type": "AggregationType[] | undefined",
+              "type": "AggregationType | null | undefined",
               "schema": [
                 "undefined",
-                {
-                  "kind": "array",
-                  "type": "AggregationType[]"
-                }
-              ]
-            },
-            "declarations": []
-          },
-          {
-            "name": "label",
-            "global": false,
-            "description": "",
-            "tags": [],
-            "required": false,
-            "type": "string | undefined",
-            "schema": {
-              "kind": "enum",
-              "type": "string | undefined",
-              "schema": [
-                "undefined",
-                "string"
-              ]
-            },
-            "declarations": []
-          },
-          {
-            "name": "style",
-            "global": true,
-            "description": "",
-            "tags": [],
-            "required": false,
-            "type": "unknown",
-            "schema": "unknown",
-            "declarations": []
-          },
-          {
-            "name": "class",
-            "global": true,
-            "description": "",
-            "tags": [],
-            "required": false,
-            "type": "unknown",
-            "schema": "unknown",
-            "declarations": []
-          },
-          {
-            "name": "modelValue",
-            "global": false,
-            "description": "",
-            "tags": [],
-            "required": false,
-            "type": "AggregationType | undefined",
-            "schema": {
-              "kind": "enum",
-              "type": "AggregationType | undefined",
-              "schema": [
-                "undefined",
+                "null",
                 {
                   "kind": "literal",
                   "type": "AggregationType.None",
@@ -138,6 +82,64 @@
                 }
               ]
             },
+            "declarations": []
+          },
+          {
+            "name": "allowedAggregation",
+            "global": false,
+            "default": "null",
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "AggregationType[] | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "AggregationType[] | undefined",
+              "schema": [
+                "undefined",
+                {
+                  "kind": "array",
+                  "type": "AggregationType[]"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "label",
+            "global": false,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "string | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "string | undefined",
+              "schema": [
+                "undefined",
+                "string"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "style",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "unknown",
+            "schema": "unknown",
+            "declarations": []
+          },
+          {
+            "name": "class",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "unknown",
+            "schema": "unknown",
             "declarations": []
           },
           {
@@ -391,6 +393,85 @@
         "sourceFiles": "../../src/shared/foundation-shared-components/components/selects/chartSelectors/FSAggregationSelector.vue"
       },
       "argTypes": {
+        "modelValue": {
+          "name": "modelValue",
+          "description": "",
+          "type": {
+            "name": "union",
+            "value": [
+              {
+                "name": "other",
+                "value": "null",
+                "required": false
+              },
+              {
+                "name": "other",
+                "value": "AggregationType.None",
+                "required": false
+              },
+              {
+                "name": "other",
+                "value": "AggregationType.Sum",
+                "required": false
+              },
+              {
+                "name": "other",
+                "value": "AggregationType.Cardinal",
+                "required": false
+              },
+              {
+                "name": "other",
+                "value": "AggregationType.Mean",
+                "required": false
+              },
+              {
+                "name": "other",
+                "value": "AggregationType.Median",
+                "required": false
+              },
+              {
+                "name": "other",
+                "value": "AggregationType.First",
+                "required": false
+              },
+              {
+                "name": "other",
+                "value": "AggregationType.Last",
+                "required": false
+              },
+              {
+                "name": "other",
+                "value": "AggregationType.Difference",
+                "required": false
+              },
+              {
+                "name": "other",
+                "value": "AggregationType.Minimum",
+                "required": false
+              },
+              {
+                "name": "other",
+                "value": "AggregationType.Maximum",
+                "required": false
+              },
+              {
+                "name": "other",
+                "value": "AggregationType.Range",
+                "required": false
+              }
+            ],
+            "required": false
+          },
+          "table": {
+            "type": {
+              "summary": "AggregationType | null"
+            },
+            "defaultValue": {
+              "summary": "null"
+            },
+            "category": "props"
+          }
+        },
         "allowedAggregation": {
           "name": "allowedAggregation",
           "description": "",
@@ -419,62 +500,6 @@
           "table": {
             "type": {
               "summary": "string"
-            },
-            "category": "props"
-          }
-        },
-        "modelValue": {
-          "name": "modelValue",
-          "description": "",
-          "type": {
-            "name": "enum",
-            "value": [
-              0,
-              1,
-              2,
-              3,
-              4,
-              5,
-              6,
-              7,
-              8,
-              9,
-              10
-            ],
-            "required": false
-          },
-          "options": [
-            0,
-            1,
-            2,
-            3,
-            4,
-            5,
-            6,
-            7,
-            8,
-            9,
-            10
-          ],
-          "control": {
-            "labels": {
-              "0": "AggregationType.None",
-              "1": "AggregationType.Sum",
-              "2": "AggregationType.Cardinal",
-              "3": "AggregationType.Mean",
-              "4": "AggregationType.Median",
-              "5": "AggregationType.First",
-              "6": "AggregationType.Last",
-              "7": "AggregationType.Difference",
-              "8": "AggregationType.Minimum",
-              "9": "AggregationType.Maximum",
-              "10": "AggregationType.Range"
-            }
-          },
-          "table": {
-            "type": {
-              "summary": "AggregationType",
-              "detail": "AggregationType {\n  None = 0\n  Sum = 1\n  Cardinal = 2\n  Mean = 3\n  Median = 4\n  First = 5\n  Last = 6\n  Difference = 7\n  Minimum = 8\n  Maximum = 9\n  Range = 10\n}"
             },
             "category": "props"
           }
@@ -514,7 +539,7 @@
           }
         }
       },
-      "apiDescription": "## Models\n\nTwo-way bindings. Bind each one with the `v-model` syntax shown next to it — do not pass the prop and listen to its `update:` event separately.\n\n```\nexport type FSAggregationSelectorModels = {\n  modelValue?: AggregationType; // v-model=\"...\"\n}\n```\n\n## Props\n\n```\nexport type FSAggregationSelectorProps = {\n  /** @default null */\n  allowedAggregation?: AggregationType[];\n  label?: string;\n}\n```\n\n## Events\n\n```\nexport type FSAggregationSelectorEvents = {\n  \"update:modelValue\": any[];\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSAggregationSelectorExposed = {\n  aggregationTypeItems: { id: any; label: string; }[];\n}\n```",
+      "apiDescription": "## Models\n\nTwo-way bindings. Bind each one with the `v-model` syntax shown next to it — do not pass the prop and listen to its `update:` event separately.\n\n```\nexport type FSAggregationSelectorModels = {\n  /** @default null */\n  modelValue?: AggregationType | null; // v-model=\"...\"\n}\n```\n\n## Props\n\n```\nexport type FSAggregationSelectorProps = {\n  /** @default null */\n  allowedAggregation?: AggregationType[];\n  label?: string;\n}\n```\n\n## Events\n\n```\nexport type FSAggregationSelectorEvents = {\n  \"update:modelValue\": any[];\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSAggregationSelectorExposed = {\n  aggregationTypeItems: { id: any; label: string; }[];\n}\n```",
       "renderer": "vue3"
     }
   }

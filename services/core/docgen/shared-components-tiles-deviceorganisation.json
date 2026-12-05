@@ -164,12 +164,13 @@
             "description": "",
             "tags": [],
             "required": false,
-            "type": "FSDeviceConnectivity | undefined",
+            "type": "FSDeviceConnectivity | null | undefined",
             "schema": {
               "kind": "enum",
-              "type": "FSDeviceConnectivity | undefined",
+              "type": "FSDeviceConnectivity | null | undefined",
               "schema": [
                 "undefined",
+                "null",
                 {
                   "kind": "object",
                   "type": "FSDeviceConnectivity"
@@ -488,10 +489,10 @@
         "exposed": [
           {
             "name": "props",
-            "type": "LooseRequired<Readonly<ExtractPropTypes<{ imageId: { type: PropType<string | null>; required: false; default: null; }; label: { type: PropType<string | null>; required: false; default: null; }; code: { type: PropType<string | null>; required: false; default: null; }; deviceConnectivity: { type: PropType<FSDeviceConnectivity>; required: false; default: null; }; deviceWorstAlert: { type: PropType<FSDeviceAlert | null>; required: false; default: null; }; deviceAlerts: { type: PropType<FSDeviceAlert[]>; required: false; default: () => never[]; }; modelStatuses: { type: PropType<FSModelStatus[]>; required: true; default: () => never[]; }; deviceStatuses: { type: PropType<FSDeviceStatus[]>; required: true; default: () => never[]; }; alertTo: { type: FunctionConstructor; required: false; default: null; }; width: { type: PropType<string | number | string[] | number[] | null>; required: false; default: () => number[]; }; modelValue: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{}> & {}>",
+            "type": "LooseRequired<Readonly<ExtractPropTypes<{ imageId: { type: PropType<string | null>; required: false; default: null; }; label: { type: PropType<string | null>; required: false; default: null; }; code: { type: PropType<string | null>; required: false; default: null; }; deviceConnectivity: { type: PropType<FSDeviceConnectivity | null>; required: false; default: null; }; deviceWorstAlert: { type: PropType<FSDeviceAlert | null>; required: false; default: null; }; deviceAlerts: { type: PropType<FSDeviceAlert[]>; required: false; default: () => never[]; }; modelStatuses: { type: PropType<FSModelStatus[]>; required: true; default: () => never[]; }; deviceStatuses: { type: PropType<FSDeviceStatus[]>; required: true; default: () => never[]; }; alertTo: { type: FunctionConstructor; required: false; default: null; }; width: { type: PropType<string | number | string[] | number[] | null>; required: false; default: () => number[]; }; modelValue: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{}> & {}>",
             "description": "",
             "tags": [],
-            "schema": "LooseRequired<Readonly<ExtractPropTypes<{ imageId: { type: PropType<string | null>; required: false; default: null; }; label: { type: PropType<string | null>; required: false; default: null; }; code: { type: PropType<string | null>; required: false; default: null; }; deviceConnectivity: { type: PropType<FSDeviceConnectivity>; required: false; default: null; }; deviceWorstAlert: { type: PropType<FSDeviceAlert | null>; required: false; default: null; }; deviceAlerts: { type: PropType<FSDeviceAlert[]>; required: false; default: () => never[]; }; modelStatuses: { type: PropType<FSModelStatus[]>; required: true; default: () => never[]; }; deviceStatuses: { type: PropType<FSDeviceStatus[]>; required: true; default: () => never[]; }; alertTo: { type: FunctionConstructor; required: false; default: null; }; width: { type: PropType<string | number | string[] | number[] | null>; required: false; default: () => number[]; }; modelValue: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{}> & {}>",
+            "schema": "LooseRequired<Readonly<ExtractPropTypes<{ imageId: { type: PropType<string | null>; required: false; default: null; }; label: { type: PropType<string | null>; required: false; default: null; }; code: { type: PropType<string | null>; required: false; default: null; }; deviceConnectivity: { type: PropType<FSDeviceConnectivity | null>; required: false; default: null; }; deviceWorstAlert: { type: PropType<FSDeviceAlert | null>; required: false; default: null; }; deviceAlerts: { type: PropType<FSDeviceAlert[]>; required: false; default: () => never[]; }; modelStatuses: { type: PropType<FSModelStatus[]>; required: true; default: () => never[]; }; deviceStatuses: { type: PropType<FSDeviceStatus[]>; required: true; default: () => never[]; }; alertTo: { type: FunctionConstructor; required: false; default: null; }; width: { type: PropType<string | number | string[] | number[] | null>; required: false; default: () => number[]; }; modelValue: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{}> & {}>",
             "declarations": []
           },
           {
@@ -752,14 +753,24 @@
           "name": "deviceConnectivity",
           "description": "",
           "type": {
-            "name": "object",
-            "value": {},
+            "name": "union",
+            "value": [
+              {
+                "name": "other",
+                "value": "null",
+                "required": false
+              },
+              {
+                "name": "object",
+                "value": {},
+                "required": false
+              }
+            ],
             "required": false
           },
           "table": {
             "type": {
-              "summary": "FSDeviceConnectivity",
-              "detail": "FSDeviceConnectivity {\n  id: string\n  sourceTimestamp?: number | null\n  enqueuedTimestamp?: number | null\n  processedTimestamp?: number | null\n  status: ConnectivityStatus\n  icon: string\n  color: string\n}"
+              "summary": "FSDeviceConnectivity | null"
             },
             "defaultValue": {
               "summary": "null"
@@ -837,11 +848,11 @@
           "description": "",
           "type": {
             "name": "other",
-            "value": "LooseRequired<Readonly<ExtractPropTypes<{ imageId: { type: PropType<string | null>; required: false; default: null; }; label: { type: PropType<string | null>; required: false; default: null; }; code: { type: PropType<string | null>; required: false; default: null; }; deviceConnectivity: { type: PropType<FSDeviceConnectivity>; required: false; default: null; }; deviceWorstAlert: { type: PropType<FSDeviceAlert | null>; required: false; default: null; }; deviceAlerts: { type: PropType<FSDeviceAlert[]>; required: false; default: () => never[]; }; modelStatuses: { type: PropType<FSModelStatus[]>; required: true; default: () => never[]; }; deviceStatuses: { type: PropType<FSDeviceStatus[]>; required: true; default: () => never[]; }; alertTo: { type: FunctionConstructor; required: false; default: null; }; width: { type: PropType<string | number | string[] | number[] | null>; required: false; default: () => number[]; }; modelValue: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{}> & {}>"
+            "value": "LooseRequired<Readonly<ExtractPropTypes<{ imageId: { type: PropType<string | null>; required: false; default: null; }; label: { type: PropType<string | null>; required: false; default: null; }; code: { type: PropType<string | null>; required: false; default: null; }; deviceConnectivity: { type: PropType<FSDeviceConnectivity | null>; required: false; default: null; }; deviceWorstAlert: { type: PropType<FSDeviceAlert | null>; required: false; default: null; }; deviceAlerts: { type: PropType<FSDeviceAlert[]>; required: false; default: () => never[]; }; modelStatuses: { type: PropType<FSModelStatus[]>; required: true; default: () => never[]; }; deviceStatuses: { type: PropType<FSDeviceStatus[]>; required: true; default: () => never[]; }; alertTo: { type: FunctionConstructor; required: false; default: null; }; width: { type: PropType<string | number | string[] | number[] | null>; required: false; default: () => number[]; }; modelValue: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{}> & {}>"
           },
           "table": {
             "type": {
-              "summary": "LooseRequired<Readonly<ExtractPropTypes<{ imageId: { type: PropType<string | null>; required: false; default: null; }; label: { type: PropType<string | null>; required: false; default: null; }; code: { type: PropType<string | null>; required: false; default: null; }; deviceConnectivity: { type: PropType<FSDeviceConnectivity>; required: false; default: null; }; deviceWorstAlert: { type: PropType<FSDeviceAlert | null>; required: false; default: null; }; deviceAlerts: { type: PropType<FSDeviceAlert[]>; required: false; default: () => never[]; }; modelStatuses: { type: PropType<FSModelStatus[]>; required: true; default: () => never[]; }; deviceStatuses: { type: PropType<FSDeviceStatus[]>; required: true; default: () => never[]; }; alertTo: { type: FunctionConstructor; required: false; default: null; }; width: { type: PropType<string | number | string[] | number[] | null>; required: false; default: () => number[]; }; modelValue: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{}> & {}>"
+              "summary": "LooseRequired<Readonly<ExtractPropTypes<{ imageId: { type: PropType<string | null>; required: false; default: null; }; label: { type: PropType<string | null>; required: false; default: null; }; code: { type: PropType<string | null>; required: false; default: null; }; deviceConnectivity: { type: PropType<FSDeviceConnectivity | null>; required: false; default: null; }; deviceWorstAlert: { type: PropType<FSDeviceAlert | null>; required: false; default: null; }; deviceAlerts: { type: PropType<FSDeviceAlert[]>; required: false; default: () => never[]; }; modelStatuses: { type: PropType<FSModelStatus[]>; required: true; default: () => never[]; }; deviceStatuses: { type: PropType<FSDeviceStatus[]>; required: true; default: () => never[]; }; alertTo: { type: FunctionConstructor; required: false; default: null; }; width: { type: PropType<string | number | string[] | number[] | null>; required: false; default: () => number[]; }; modelValue: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{}> & {}>"
             },
             "category": "exposed"
           },
@@ -969,7 +980,7 @@
           }
         }
       },
-      "apiDescription": "## Props\n\n```\nexport type FSDeviceOrganisationTileUIProps = {\n  /** @default null */\n  label?: string | null;\n  /** @default [352, 336] */\n  width?: string | number | string[] | number[] | null;\n  /** @default false */\n  modelValue?: boolean;\n  /** @default null */\n  imageId?: string | null;\n  /** @default null */\n  code?: string | null;\n  /** @default [] */\n  modelStatuses: FSModelStatus[];\n  /** @default [] */\n  deviceStatuses: FSDeviceStatus[];\n  /** @default null */\n  deviceConnectivity?: FSDeviceConnectivity;\n  /** @default null */\n  alertTo?: Function;\n  /** @default null */\n  deviceWorstAlert?: FSDeviceAlert | null;\n  /** @default [] */\n  deviceAlerts?: FSDeviceAlert[];\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSDeviceOrganisationTileUIExposed = {\n  props: LooseRequired<Readonly<ExtractPropTypes<{ imageId: { type: PropType<string | null>; required: false; default: null; }; label: { type: PropType<string | null>; required: false; default: null; }; code: { type: PropType<string | null>; required: false; default: null; }; deviceConnectivity: { type: PropType<FSDeviceConnectivity>; required: false; default: null; }; deviceWorstAlert: { type: PropType<FSDeviceAlert | null>; required: false; default: null; }; deviceAlerts: { type: PropType<FSDeviceAlert[]>; required: false; default: () => never[]; }; modelStatuses: { type: PropType<FSModelStatus[]>; required: true; default: () => never[]; }; deviceStatuses: { type: PropType<FSDeviceStatus[]>; required: true; default: () => never[]; }; alertTo: { type: FunctionConstructor; required: false; default: null; }; width: { type: PropType<string | number | string[] | number[] | null>; required: false; default: () => number[]; }; modelValue: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{}> & {}>;\n  carouselDeviceStatuses: FSDeviceStatus[];\n  carouselModelStatuses: FSModelStatus[];\n  singleDeviceStatuses: FSDeviceStatus[];\n  singleModelStatuses: FSModelStatus[];\n  ColorEnum: typeof ColorEnum;\n  imageSize: number;\n  infoWidth: string;\n}\n```",
+      "apiDescription": "## Props\n\n```\nexport type FSDeviceOrganisationTileUIProps = {\n  /** @default null */\n  label?: string | null;\n  /** @default [352, 336] */\n  width?: string | number | string[] | number[] | null;\n  /** @default false */\n  modelValue?: boolean;\n  /** @default null */\n  imageId?: string | null;\n  /** @default null */\n  code?: string | null;\n  /** @default [] */\n  modelStatuses: FSModelStatus[];\n  /** @default [] */\n  deviceStatuses: FSDeviceStatus[];\n  /** @default null */\n  deviceConnectivity?: FSDeviceConnectivity | null;\n  /** @default null */\n  alertTo?: Function;\n  /** @default null */\n  deviceWorstAlert?: FSDeviceAlert | null;\n  /** @default [] */\n  deviceAlerts?: FSDeviceAlert[];\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSDeviceOrganisationTileUIExposed = {\n  props: LooseRequired<Readonly<ExtractPropTypes<{ imageId: { type: PropType<string | null>; required: false; default: null; }; label: { type: PropType<string | null>; required: false; default: null; }; code: { type: PropType<string | null>; required: false; default: null; }; deviceConnectivity: { type: PropType<FSDeviceConnectivity | null>; required: false; default: null; }; deviceWorstAlert: { type: PropType<FSDeviceAlert | null>; required: false; default: null; }; deviceAlerts: { type: PropType<FSDeviceAlert[]>; required: false; default: () => never[]; }; modelStatuses: { type: PropType<FSModelStatus[]>; required: true; default: () => never[]; }; deviceStatuses: { type: PropType<FSDeviceStatus[]>; required: true; default: () => never[]; }; alertTo: { type: FunctionConstructor; required: false; default: null; }; width: { type: PropType<string | number | string[] | number[] | null>; required: false; default: () => number[]; }; modelValue: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{}> & {}>;\n  carouselDeviceStatuses: FSDeviceStatus[];\n  carouselModelStatuses: FSModelStatus[];\n  singleDeviceStatuses: FSDeviceStatus[];\n  singleModelStatuses: FSModelStatus[];\n  ColorEnum: typeof ColorEnum;\n  imageSize: number;\n  infoWidth: string;\n}\n```",
       "renderer": "vue3"
     }
   }

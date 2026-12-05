@@ -620,7 +620,7 @@
 <header>
   <div class="wrap">
     <h1>Manifest Debugger</h1>
-    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">4/206 API errors</a><a class="filter-pill info" data-k="infos" href="#filter-infos">206/206 infos</a><a class="filter-pill" data-k="no-api" href="#filter-no-api">3/206 without API description</a><span class="filter-pill ok" aria-disabled="true">459 stories ok</span><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">181/459 incomplete snippets</a><a class="filter-pill ok" data-k="docs" href="#filter-docs">1 doc ok</a></div>
+    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">4/206 API errors</a><a class="filter-pill info" data-k="infos" href="#filter-infos">206/206 infos</a><a class="filter-pill" data-k="no-api" href="#filter-no-api">3/206 without API description</a><span class="filter-pill ok" aria-disabled="true">461 stories ok</span><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">182/461 incomplete snippets</a><a class="filter-pill ok" data-k="docs" href="#filter-docs">1 doc ok</a></div>
   </div>
 </header>
 <main>
@@ -2125,7 +2125,7 @@ export type FSSelectAgendaModeExposed = {
   no-error
   has-info
   no-story-error
-  no-story-warning
+  has-story-warning
   
   no-doc-error"
   role="listitem"
@@ -2136,7 +2136,7 @@ export type FSSelectAgendaModeExposed = {
       <div class="badges">
         <label for="c-5-shared-components-selects-aggregationselector-props" class="badge ok as-toggle">API description</label>
         <label for="c-5-shared-components-selects-aggregationselector-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-5-shared-components-selects-aggregationselector-stories" class="badge ok as-toggle">2 stories</label>
+        <label for="c-5-shared-components-selects-aggregationselector-stories" class="badge ok as-toggle">3 stories · 1 incomplete</label>
         
         
       </div>
@@ -2182,7 +2182,8 @@ Two-way bindings. Bind each one with the `v-model` syntax shown next to it — d
 
 ```
 export type FSAggregationSelectorModels = {
-  modelValue?: AggregationType; // v-model=&quot;...&quot;
+  /** @default null */
+  modelValue?: AggregationType | null; // v-model=&quot;...&quot;
 }
 ```
 
@@ -2272,6 +2273,16 @@ export default defineComponent({
 &lt;/script&gt;
 </code></pre>
               
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Selected</span>
+                <span class="badge info">incomplete example</span>
+              </div>
+              
+              
+              
+              <div class="snippet-warning">No static snippet: `modelValue: AggregationType.Sum` could not be resolved statically.</div>
             </div>
         </div>
     
@@ -17704,7 +17715,7 @@ export type FSDeviceOrganisationTileUIProps = {
   /** @default [] */
   deviceStatuses: FSDeviceStatus[];
   /** @default null */
-  deviceConnectivity?: FSDeviceConnectivity;
+  deviceConnectivity?: FSDeviceConnectivity | null;
   /** @default null */
   alertTo?: Function;
   /** @default null */
@@ -17720,7 +17731,7 @@ Available on the component instance through a template ref.
 
 ```
 export type FSDeviceOrganisationTileUIExposed = {
-  props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ imageId: { type: PropType&lt;string | null&gt;; required: false; default: null; }; label: { type: PropType&lt;string | null&gt;; required: false; default: null; }; code: { type: PropType&lt;string | null&gt;; required: false; default: null; }; deviceConnectivity: { type: PropType&lt;FSDeviceConnectivity&gt;; required: false; default: null; }; deviceWorstAlert: { type: PropType&lt;FSDeviceAlert | null&gt;; required: false; default: null; }; deviceAlerts: { type: PropType&lt;FSDeviceAlert[]&gt;; required: false; default: () =&gt; never[]; }; modelStatuses: { type: PropType&lt;FSModelStatus[]&gt;; required: true; default: () =&gt; never[]; }; deviceStatuses: { type: PropType&lt;FSDeviceStatus[]&gt;; required: true; default: () =&gt; never[]; }; alertTo: { type: FunctionConstructor; required: false; default: null; }; width: { type: PropType&lt;string | number | string[] | number[] | null&gt;; required: false; default: () =&gt; number[]; }; modelValue: { type: BooleanConstructor; required: false; default: boolean; }; }&gt;&gt; &amp; Readonly&lt;{}&gt; &amp; {}&gt;;
+  props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ imageId: { type: PropType&lt;string | null&gt;; required: false; default: null; }; label: { type: PropType&lt;string | null&gt;; required: false; default: null; }; code: { type: PropType&lt;string | null&gt;; required: false; default: null; }; deviceConnectivity: { type: PropType&lt;FSDeviceConnectivity | null&gt;; required: false; default: null; }; deviceWorstAlert: { type: PropType&lt;FSDeviceAlert | null&gt;; required: false; default: null; }; deviceAlerts: { type: PropType&lt;FSDeviceAlert[]&gt;; required: false; default: () =&gt; never[]; }; modelStatuses: { type: PropType&lt;FSModelStatus[]&gt;; required: true; default: () =&gt; never[]; }; deviceStatuses: { type: PropType&lt;FSDeviceStatus[]&gt;; required: true; default: () =&gt; never[]; }; alertTo: { type: FunctionConstructor; required: false; default: null; }; width: { type: PropType&lt;string | number | string[] | number[] | null&gt;; required: false; default: () =&gt; number[]; }; modelValue: { type: BooleanConstructor; required: false; default: boolean; }; }&gt;&gt; &amp; Readonly&lt;{}&gt; &amp; {}&gt;;
   carouselDeviceStatuses: FSDeviceStatus[];
   carouselModelStatuses: FSModelStatus[];
   singleDeviceStatuses: FSDeviceStatus[];
@@ -29084,7 +29095,7 @@ Two-way bindings. Bind each one with the `v-model` syntax shown next to it — d
 ```
 export type FSRadioGroupModels = {
   /** @default 0 */
-  modelValue?: string | number | boolean; // v-model=&quot;...&quot;
+  modelValue?: string | number | boolean | null; // v-model=&quot;...&quot;
 }
 ```
 
@@ -29117,7 +29128,7 @@ Available on the component instance through a template ref.
 
 ```
 export type FSRadioGroupExposed = {
-  props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ gap: { type: PropType&lt;string | number | string[] | number[] | null&gt;; required: false; default: string; }; values: { type: PropType&lt;{ value: string | number | boolean; label?: string | undefined; description?: string | undefined; item: any; }[]&gt;; required: true; default: null; }; modelValue: { type: (StringConstructor | NumberConstructor | BooleanConstructor)[]; required: false; default: number; }; color: { type: PropType&lt;string&gt;; required: false; default: ColorEnum; }; disabled: { type: BooleanConstructor; required: false; default: boolean; }; }&gt;&gt; &amp; Readonly&lt;{ &quot;onUpdate:modelValue&quot;?: ((...args: any[]) =&gt; any) | undefined; }&gt; &amp; {}&gt;;
+  props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ gap: { type: PropType&lt;string | number | string[] | number[] | null&gt;; required: false; default: string; }; values: { type: PropType&lt;{ value: string | number | boolean; label?: string | undefined; description?: string | undefined; item: any; }[]&gt;; required: true; default: null; }; modelValue: { type: PropType&lt;string | number | boolean | null&gt;; required: false; default: number; }; color: { type: PropType&lt;string&gt;; required: false; default: ColorEnum; }; disabled: { type: BooleanConstructor; required: false; default: boolean; }; }&gt;&gt; &amp; Readonly&lt;{ &quot;onUpdate:modelValue&quot;?: ((...args: any[]) =&gt; any) | undefined; }&gt; &amp; {}&gt;;
   isSelected: (item: string | number | boolean) =&gt; boolean;
   onToggle: (item: string | number | boolean) =&gt; void;
 }
@@ -41304,7 +41315,7 @@ export default defineComponent({
       <div class="badges">
         <label for="c-189-shared-components-input-fields-timestepfield-props" class="badge ok as-toggle">API description</label>
         <label for="c-189-shared-components-input-fields-timestepfield-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-189-shared-components-input-fields-timestepfield-stories" class="badge ok as-toggle">1 story · 1 incomplete</label>
+        <label for="c-189-shared-components-input-fields-timestepfield-stories" class="badge ok as-toggle">2 stories · 1 incomplete</label>
         
         
       </div>
@@ -41350,7 +41361,8 @@ Two-way bindings. Bind each one with the `v-model` syntax shown next to it — d
 
 ```
 export type FSTimeStepFieldModels = {
-  modelValue: { value: number; unit: TimeUnit; } | null; // v-model=&quot;...&quot;
+  /** @default null */
+  modelValue?: { value: number; unit: TimeUnit; } | null; // v-model=&quot;...&quot;
 }
 ```
 
@@ -41393,7 +41405,7 @@ Available on the component instance through a template ref.
 export type FSTimeStepFieldExposed = {
   innerAttrs: (attrs: Record&lt;string, unknown&gt;) =&gt; Record&lt;string, unknown&gt;;
   rootAttrs: (attrs: Record&lt;string, unknown&gt;) =&gt; Record&lt;string, unknown&gt;;
-  props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ label: { type: PropType&lt;string | null&gt;; required: false; default: null; }; description: { type: PropType&lt;string | null&gt;; required: false; default: null; }; modelValue: { type: PropType&lt;{ value: number; unit: TimeUnit; } | null&gt;; required: true; }; allowedUnits: { type: PropType&lt;TimeUnit[]&gt;; required: false; default: () =&gt; never[]; }; hideHeader: { type: BooleanConstructor; required: false; default: boolean; }; required: { type: BooleanConstructor; required: false; default: boolean; }; rules: { type: PropType&lt;any[]&gt;; required: false; default: () =&gt; never[]; }; messages: { type: PropType&lt;string[]&gt;; required: false; default: null; }; disabled: { type: BooleanConstructor; required: false; default: boolean; }; }&gt;&gt; &amp; Readonly&lt;{ &quot;onUpdate:modelValue&quot;?: ((...args: any[]) =&gt; any) | undefined; }&gt; &amp; {}&gt;;
+  props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ label: { type: PropType&lt;string | null&gt;; required: false; default: null; }; description: { type: PropType&lt;string | null&gt;; required: false; default: null; }; modelValue: { type: PropType&lt;{ value: number; unit: TimeUnit; } | null&gt;; required: false; default: null; }; allowedUnits: { type: PropType&lt;TimeUnit[]&gt;; required: false; default: () =&gt; never[]; }; hideHeader: { type: BooleanConstructor; required: false; default: boolean; }; required: { type: BooleanConstructor; required: false; default: boolean; }; rules: { type: PropType&lt;any[]&gt;; required: false; default: () =&gt; never[]; }; messages: { type: PropType&lt;string[]&gt;; required: false; default: null; }; disabled: { type: BooleanConstructor; required: false; default: boolean; }; }&gt;&gt; &amp; Readonly&lt;{ &quot;onUpdate:modelValue&quot;?: ((...args: any[]) =&gt; any) | undefined; }&gt; &amp; {}&gt;;
   numberSlots: any;
   selectSlots: any;
   validateOn: &quot;submit&quot; | &quot;input&quot;;
@@ -41419,6 +41431,25 @@ export type FSTimeStepFieldExposed = {
               
               
               <div class="snippet-warning">No static snippet: the story template could not be resolved statically.</div>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Empty</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>&lt;script lang=&quot;ts&quot; setup&gt;
+import { ref } from &quot;vue&quot;;
+import FSTimeStepField from &#39;@dative-gpi/foundation-shared-components/components/fields/FSTimeStepField.vue&#39;;
+
+const modelValue = ref(null);
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;FSTimeStepField label=&quot;Time step&quot; v-model=&quot;modelValue&quot; /&gt;
+&lt;/template&gt;</code></pre>
+              
             </div>
         </div>
     
@@ -46821,6 +46852,13 @@ Stories that check it: `core-components-tiles-folder--selection-emits-once`, `sh
 - `FSDataTable` `items` is declared and required.
 - `font=&quot;text-h4&quot;` is removed from `FSText`, `FSLabel` and `FSDivider`, as from the design system: use another font.
 - `useRouting` also accepts any `RouteLocationRaw`. Nothing to do.
+- Props that hold an optional value accept `null`, the library&#39;s &quot;no value&quot;: `FSAggregationSelector` `modelValue`
+  (default `null`), `FSRadioGroup` `modelValue`, `FSDeviceOrganisationTileUI` `deviceConnectivity`, and
+  `FSTimeStepField` `modelValue`, which is no longer required (default `null`, story
+  `shared-components-input-fields-timestepfield--empty`). `FSAutocompleteField` takes a number `modelValue`
+  without a Vue warning, as `FSAggregationSelector` and `FSPlotPerSelector` give it (story
+  `shared-components-selects-aggregationselector--selected`). Nothing to do: a cast or an `?? undefined` written to get
+  past the types can go.
 
 </code></pre>
           </div>

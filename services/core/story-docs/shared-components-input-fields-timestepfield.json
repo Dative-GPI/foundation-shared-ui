@@ -9,6 +9,40 @@
           "id": "shared-components-input-fields-timestepfield--default",
           "name": "Default",
           "warning": "No static snippet: the story template could not be resolved statically."
+        },
+        "shared-components-input-fields-timestepfield--empty": {
+          "id": "shared-components-input-fields-timestepfield--empty",
+          "name": "Empty",
+          "snippet": "<script lang=\"ts\" setup>\nimport { ref } from \"vue\";\nimport FSTimeStepField from '@dative-gpi/foundation-shared-components/components/fields/FSTimeStepField.vue';\n\nconst modelValue = ref(null);\n</script>\n\n<template>\n  <FSTimeStepField label=\"Time step\" v-model=\"modelValue\" />\n</template>",
+          "template": [
+            "<script lang=\"ts\" setup>\nimport { ref } from \"vue\";\nimport FSTimeStepField from '@dative-gpi/foundation-shared-components/components/fields/FSTimeStepField.vue';\n\nconst modelValue = ref(",
+            {
+              "kind": "value",
+              "in": "script",
+              "arg": "modelValue",
+              "text": "null"
+            },
+            ");\n</script>\n\n<template>\n  <FSTimeStepField",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": " label=\"Time step\"",
+              "space": " "
+            },
+            " v-model=\"modelValue\"",
+            {
+              "kind": "props",
+              "except": [
+                "label",
+                "modelValue"
+              ],
+              "separator": " ",
+              "spread": true,
+              "text": "",
+              "space": " "
+            },
+            " />\n</template>"
+          ]
         }
       }
     }
