@@ -1,0 +1,69 @@
+import{a as z,b as P}from"./properties-Qw-O9fbT.js";import{_ as C}from"./FSMenu-CLyLllO6.js";import{aa as E,r as T,af as W,ag as d,ai as o,m as c,am as i,b as r,ar as u,ak as L,F as R,au as x,al as q,an as H,ao as U,as as j,at as G}from"./iframe-D66aMssq.js";import{_ as $}from"./FSRow-lMkV5MGu.js";import{F as w}from"./FSCol-ZQsvlvlu.js";import{_ as I}from"./FSIcon-BOKikhNu.js";import{_ as f,C as J}from"./FSCard-BSSNnuQR.js";import{_ as A}from"./FSText-DuJMK2v2.js";import{_ as N}from"./FSButton-BqXFFlkY.js";import{C as g,u as K}from"./useColors-CBh8UXXb.js";import{_ as Q}from"./FSFadeOut-B6zgWQx0.js";import{V as X}from"./VMenu-C3rRjNHs.js";import"./preload-helper-Dp1pzeXC.js";import"./css-CSYD2b8o.js";import"./useBreakpoints-DA4C5BU1.js";import"./VIcon-cu7EpKkS.js";import"./color-BGBH_ofn.js";import"./size-CHb9InAl.js";import"./FSRouterLink-CHcsiFxb.js";import"./VProgressCircular-BtIpFCUL.js";import"./intersectionObserver-DmWHhma8.js";import"./useSlots-DYTPHP8z.js";import"./FSSpan-5ne5ewzW.js";import"./attrs-MHE5gvkP.js";import"./VOverlay-Bw8unFmu.js";import"./easing-DY7PVvcf.js";import"./anchor-3Q5UAXgw.js";import"./lazy-2IhTRjKR.js";import"./router-DJaftVBW.js";import"./scopeId-a60ZMqCU.js";import"./transition-lGG7H3s-.js";import"./forwardRefs-C-GTDzx5.js";import"./dialog-transition-U439HbJa.js";import"./VDefaultsProvider-D0ZmUwM9.js";const Y=E({name:"FSOptionsMenu",components:{FSMenu:C,FSCard:f,FSRow:$,FSText:A,FSButton:N,FSCol:w,FSIcon:I},props:{items:{type:Array,default:()=>[]},location:{type:String,default:"bottom"},width:{type:[Array,String,Number],default:null},maxWidth:{type:[Array,String,Number],default:"90dvw"},icon:{type:String,default:"mdi-dots-horizontal"},iconSize:{type:String,default:"18px"},buttonColor:{type:String,default:g.Light},buttonVariant:{type:String,required:!1,default:"icon"}},emits:["update:modelValue"],setup(e){const n=T(!1),{getColors:S}=K(),b=S(g.Light);return{props:e,ColorEnum:g,modelValue:n,lightColors:b,CardVariants:J,onClickItem:m=>{m.onClick(),m.closeOnContentClick!==!1&&(n.value=!1)}}}});function Z(e,n,S,b,B,m){return i(),d(C,c({location:e.props.location,closeOnContentClick:!0,contained:!1,minWidth:"0",modelValue:e.modelValue,"onUpdate:modelValue":n[0]||(n[0]=t=>e.modelValue=t)},e.$attrs),{activator:o(({props:t})=>[u(e.$slots,"activator",j(G(t)),()=>[r(N,c(t,{icon:e.props.icon,iconSize:e.props.iconSize,color:e.props.buttonColor,variant:e.props.buttonVariant}),null,16,["icon","iconSize","color","variant"])])]),default:o(()=>[r(f,{maxWidth:e.props.maxWidth,width:e.props.width,padding:"2px",border:!1,elevation:!0,align:"center-center"},{default:o(()=>[u(e.$slots,"content",{},()=>[r(w,{gap:"0px"},{default:o(()=>[r(Q,{scrollOutside:!1,maxHeight:"80dvh"},{default:o(()=>[(i(!0),L(R,null,x(e.props.items,(t,k)=>(i(),d(f,{width:"100%",padding:"8px",height:"40px",key:k,color:e.ColorEnum.Light,border:!1,onClick:ee=>e.onClickItem(t)},{default:o(()=>[u(e.$slots,"item",c({ref_for:!0},{item:t,index:k}),()=>[r($,{align:"center-left"},{default:o(()=>[t.icon?(i(),d(I,{key:0,icon:t.icon},null,8,["icon"])):q("",!0),r(A,{font:"text-body"},{default:o(()=>[H(U(t.label),1)]),_:2},1024)]),_:2},1024)])]),_:2},1032,["color","onClick"]))),128))]),_:3})]),_:3})])]),_:3},8,["maxWidth","width"])]),_:3},16,["location","modelValue"])}const a=W(Y,[["render",Z]]),ze={title:"Shared/Components/Menu/OptionsMenu",component:a,tags:["autodocs"],argTypes:{...P([C,X],a),...z(a)}},l={render:e=>({components:{FSOptionsMenu:a},setup(){return{args:e}},template:`
+    <FSOptionsMenu
+      v-bind="args"
+    />`}),args:{items:[{label:"Display alert",icon:"mdi-alert",onClick:()=>alert("Alert triggered!")},{label:"Display notification",icon:"mdi-bell",onClick:()=>alert("Notification triggered!")},{label:"Display print",icon:"mdi-printer",onClick:()=>alert("Print triggered!")}]}},s={render:e=>({components:{FSOptionsMenu:a},setup(){return{args:e}},template:`
+    <FSOptionsMenu
+      v-bind="args"
+    />`}),args:{buttonVariant:"standard",icon:"mdi-dots-vertical",items:[{label:"Display alert",icon:"mdi-alert",onClick:()=>alert("Alert triggered!")},{label:"Display notification with a longer longer name and longer and longer and longer and longer",onClick:()=>alert("Notification triggered!")},{label:"Display print",onClick:()=>alert("Print triggered!")}]}},p={render:e=>({components:{FSOptionsMenu:a},setup(){return{args:e}},template:`
+    <FSOptionsMenu
+      v-bind="args"
+    />`}),args:{buttonVariant:"standard",icon:"mdi-dots-vertical",items:Array.from({length:80},(e,n)=>({label:`Item ${n+1}`,icon:"mdi-check",onClick:()=>alert(`Item ${n+1} clicked!`),closeOnContentClick:!1}))}},Pe=["Default","Button","ItemsFadeOut"];var y,F,h;l.parameters={...l.parameters,docs:{...(y=l.parameters)==null?void 0:y.docs,source:{originalSource:`{
+  render: (args) => ({
+    components: { FSOptionsMenu },
+    setup() {
+      return { args };
+    },
+    template: \`
+    <FSOptionsMenu
+      v-bind="args"
+    />\`
+  }),
+  args: {
+    items: [
+      { label: 'Display alert', icon: 'mdi-alert', onClick: () => alert('Alert triggered!') },
+      { label: 'Display notification', icon: 'mdi-bell', onClick: () => alert('Notification triggered!') },
+      { label: 'Display print', icon: 'mdi-printer', onClick: () => alert('Print triggered!') }
+    ]
+  },
+}`,...(h=(F=l.parameters)==null?void 0:F.docs)==null?void 0:h.source}}};var _,O,v;s.parameters={...s.parameters,docs:{...(_=s.parameters)==null?void 0:_.docs,source:{originalSource:`{
+  render: (args) => ({
+    components: { FSOptionsMenu },
+    setup() {
+      return { args };
+    },
+    template: \`
+    <FSOptionsMenu
+      v-bind="args"
+    />\`
+  }),
+  args: {
+    buttonVariant: 'standard',
+    icon: "mdi-dots-vertical",
+    items: [
+      { label: 'Display alert', icon: 'mdi-alert', onClick: () => alert('Alert triggered!') },
+      { label: 'Display notification with a longer longer name and longer and longer and longer and longer', onClick: () => alert('Notification triggered!') },
+      { label: 'Display print', onClick: () => alert('Print triggered!') }
+    ]
+  },
+}`,...(v=(O=s.parameters)==null?void 0:O.docs)==null?void 0:v.source}}};var V,M,D;p.parameters={...p.parameters,docs:{...(V=p.parameters)==null?void 0:V.docs,source:{originalSource:`{
+  render: (args) => ({
+    components: { FSOptionsMenu },
+    setup() {
+      return { args };
+    },
+    template: \`
+    <FSOptionsMenu
+      v-bind="args"
+    />\`
+  }),
+  args: {
+    buttonVariant: 'standard',
+    icon: "mdi-dots-vertical",
+    items: Array.from({ length: 80 }, (_, i) => ({
+      label: \`Item \${i + 1}\`,
+      icon: 'mdi-check',
+      onClick: () => alert(\`Item \${i + 1} clicked!\`),
+      closeOnContentClick: false
+    })),
+  },
+}`,...(D=(M=p.parameters)==null?void 0:M.docs)==null?void 0:D.source}}};export{s as Button,l as Default,p as ItemsFadeOut,Pe as __namedExportsOrder,ze as default};
