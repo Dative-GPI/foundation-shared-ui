@@ -17,6 +17,11 @@ import RangePickerWithRefreshSource from "./examples/RangePickerWithRefresh.vue?
 const meta = {
   title: 'Shared/Components/RangePicker',
   component: FSRangePicker,
+  args: {
+    startDate: 'now - 3d',
+    endDate: 'now',
+    modelValue: [0, 0]
+  },
   tags: ['autodocs'],
   argTypes: {
     ...addComponentEmits(FSRangePicker)
@@ -28,11 +33,6 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
-  args: {
-    startDate: 'now - 3d',
-    endDate: 'now',
-    modelValue: [0, 0]
-  },
   render: (args) => ({
     components: { FSCol, FSRangePicker },
     setup() {

@@ -15,6 +15,10 @@ import InstantPickerWithRefreshSource from "./examples/InstantPickerWithRefresh.
 const meta = {
   title: 'Shared/Components/InstantPicker',
   component: FSInstantPicker,
+  args: {
+    startDate: 'now - 3d',
+    endDate: 'now'
+  },
   tags: ['autodocs'],
   argTypes: {
     'onUpdate:startDate': { action: 'update:startDate' },
@@ -29,9 +33,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
   args: {
-    startDate: 'now - 3d',
-    endDate: 'now',
-    modelValue: 0,
+    modelValue: 0
   },
   render: (args) => ({
     components: { FSCol, FSInstantPicker },

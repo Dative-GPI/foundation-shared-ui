@@ -11,6 +11,13 @@ import SelectFieldRulesSource from "./examples/SelectFieldRules.vue?raw";
 const meta = {
   title: 'Shared/Components/Input fields/SelectField',
   component: FSSelectField,
+  args: {
+    items: [
+      { id: "1", label: "Option 1" },
+      { id: "2", label: "Option 2" },
+      { id: "3", label: "Option 3" }
+    ]
+  },
   tags: ['autodocs'],
   argTypes: {
     onClick: { action: 'clicked' }
@@ -22,12 +29,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
   args: {
-    label: "Select",
-    items: [
-      { id: "1", label: "Option 1" },
-      { id: "2", label: "Option 2" },
-      { id: "3", label: "Option 3" }
-    ]
+    label: "Select"
   }
 };
 

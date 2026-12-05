@@ -9,6 +9,9 @@ import GradientFieldVariationsSource from "./examples/GradientFieldVariations.vu
 const meta = {
   title: 'Shared/Components/Input fields/GradientField',
   component: FSGradientField,
+  args: {
+    modelValue: ["#FF0000", "#0000FF"]
+  },
   tags: ['autodocs'],
   argTypes: {
     onClick: { action: 'clicked' }
@@ -20,8 +23,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
   args: {
-    label: "Gradient",
-    modelValue: ["#FF0000", "#0000FF"]
+    label: "Gradient"
   }
 };
 
