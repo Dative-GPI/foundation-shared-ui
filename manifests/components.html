@@ -620,7 +620,7 @@
 <header>
   <div class="wrap">
     <h1>Manifest Debugger</h1>
-    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">4/206 API errors</a><a class="filter-pill info" data-k="infos" href="#filter-infos">206/206 infos</a><a class="filter-pill" data-k="no-api" href="#filter-no-api">3/206 without API description</a><span class="filter-pill ok" aria-disabled="true">472 stories ok</span><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">195/472 incomplete snippets</a><a class="filter-pill ok" data-k="docs" href="#filter-docs">1 doc ok</a></div>
+    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">4/206 API errors</a><a class="filter-pill info" data-k="infos" href="#filter-infos">206/206 infos</a><a class="filter-pill" data-k="no-api" href="#filter-no-api">3/206 without API description</a><span class="filter-pill ok" aria-disabled="true">475 stories ok</span><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">196/475 incomplete snippets</a><a class="filter-pill ok" data-k="docs" href="#filter-docs">1 doc ok</a></div>
   </div>
 </header>
 <main>
@@ -2776,9 +2776,9 @@ export type FSAutocompleteDashboardProps = {
   /** @default false */
   toggleSetDisabled?: boolean;
   /** @default null */
-  dashboardOrganisationTypeFilters?: DashboardOrganisationTypeFilters;
-  /** @default null */
   dashboardOrganisationFilters?: DashboardOrganisationFilters;
+  /** @default null */
+  dashboardOrganisationTypeFilters?: DashboardOrganisationTypeFilters;
   /** @default null */
   dashboardShallowFilters?: DashboardShallowFilters;
   /** @default false */
@@ -13982,7 +13982,7 @@ export default defineComponent({
       <div class="badges">
         <label for="c-67-shared-components-clock-props" class="badge ok as-toggle">API description</label>
         <label for="c-67-shared-components-clock-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-67-shared-components-clock-stories" class="badge ok as-toggle">4 stories · 3 incomplete</label>
+        <label for="c-67-shared-components-clock-stories" class="badge ok as-toggle">5 stories · 4 incomplete</label>
         
         
       </div>
@@ -14065,10 +14065,12 @@ Available on the component instance through a template ref.
 ```
 export type FSClockExposed = {
   props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ modelValue: { type: PropType&lt;number | null&gt;; required: false; default: null; }; color: { type: PropType&lt;string&gt;; required: false; default: ColorEnum; }; date: { type: PropType&lt;number | null&gt;; required: false; default: null; }; disabled: { type: BooleanConstructor; required: false; default: boolean; }; readonly: { type: BooleanConstructor; required: false; default: boolean; }; slider: { type: BooleanConstructor; required: false; default: boolean; }; }&gt;&gt; &amp; Readonly&lt;{ &quot;onUpdate:modelValue&quot;?: ((...args: any[]) =&gt; any) | undefined; }&gt; &amp; {}&gt;;
-  actualHours: number;
-  actualMinutes: number;
+  hours: number;
+  minutes: number;
   onChangeHours: (value: string) =&gt; void;
   onChangeMinutes: (value: string) =&gt; void;
+  onUpdateHours: (value: number) =&gt; void;
+  onUpdateMinutes: (value: number) =&gt; void;
   epochToLongDateFormat: (value: number | null | undefined) =&gt; string;
 }
 ```</code></pre>
@@ -14168,6 +14170,16 @@ export default defineComponent({
 &lt;/script&gt;
 </code></pre>
               
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Emits Only On Change</span>
+                <span class="badge info">incomplete example</span>
+              </div>
+              
+              
+              
+              <div class="snippet-warning">No static snippet: the story template could not be resolved statically.</div>
             </div>
         </div>
     
@@ -14579,9 +14591,8 @@ export type FSColorFieldExposed = {
   props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ label: { type: PropType&lt;string | null&gt;; required: false; default: null; }; description: { type: PropType&lt;string | null&gt;; required: false; default: null; }; modelValue: { type: PropType&lt;string | null&gt;; required: false; default: string; }; opacityValue: { type: NumberConstructor; required: false; default: number; }; hideHeader: { type: BooleanConstructor; required: false; default: boolean; }; required: { type: BooleanConstructor; required: false; default: boolean; }; disabled: { type: BooleanConstructor; required: false; default: boolean; }; allowOpacity: { type: BooleanConstructor; required: false; default: boolean; }; onlyBaseColors: { type: BooleanConstructor; required: false; default: boolean; }; width: { type: PropType&lt;string | number | string[] | number[] | null&gt;; required: false; default: string; }; }&gt;&gt; &amp; Readonly&lt;{ &quot;onUpdate:modelValue&quot;?: ((...args: any[]) =&gt; any) | undefined; onUpdate?: ((...args: any[]) =&gt; any) | undefined; &quot;onUpdate:opacity&quot;?: ((...args: any[]) =&gt; any) | undefined; }&gt; &amp; {}&gt;;
   getPercentageFromHex: (hex: string) =&gt; number;
   getBasePaletteColors: () =&gt; string[][];
-  actualOpacity: string;
   activatorId: string;
-  actualColor: string;
+  color: string;
   fullColor: string;
   ColorEnum: typeof ColorEnum;
   onSubmit: (value: string) =&gt; void;
@@ -16817,9 +16828,9 @@ Two-way bindings. Bind each one with the `v-model` syntax shown next to it — d
 ```
 export type FSDateSelectPresetConfigurationModels = {
   /** @default &quot;now - 1d&quot; */
-  startDate?: string; // v-model:startDate=&quot;...&quot;
+  startDate?: string | null; // v-model:startDate=&quot;...&quot;
   /** @default &quot;now&quot; */
-  endDate?: string; // v-model:endDate=&quot;...&quot;
+  endDate?: string | null; // v-model:endDate=&quot;...&quot;
   /** @default &quot;&quot; */
   datePresetCode?: string; // v-model:datePresetCode=&quot;...&quot;
   useDatePreset: boolean; // v-model:useDatePreset=&quot;...&quot;
@@ -16852,7 +16863,7 @@ Available on the component instance through a template ref.
 
 ```
 export type FSDateSelectPresetConfigurationExposed = {
-  props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ settings: { type: PropType&lt;DashboardSettings&gt;; required: true; }; useDatePreset: { type: BooleanConstructor; required: true; }; datePresetCode: { type: StringConstructor; required: false; default: string; }; startDate: { type: StringConstructor; required: false; default: string; }; endDate: { type: StringConstructor; required: false; default: string; }; }&gt;&gt; &amp; Readonly&lt;{ onUpdate?: ((...args: any[]) =&gt; any) | undefined; &quot;onUpdate:startDate&quot;?: ((...args: any[]) =&gt; any) | undefined; &quot;onUpdate:endDate&quot;?: ((...args: any[]) =&gt; any) | undefined; &quot;onUpdate:useDatePreset&quot;?: ((...args: any[]) =&gt; any) | undefined; &quot;onUpdate:datePresetCode&quot;?: ((...args: any[]) =&gt; any) | undefined; }&gt; &amp; {}&gt;;
+  props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ settings: { type: PropType&lt;DashboardSettings&gt;; required: true; }; useDatePreset: { type: BooleanConstructor; required: true; }; datePresetCode: { type: StringConstructor; required: false; default: string; }; startDate: { type: PropType&lt;string | null&gt;; required: false; default: string; }; endDate: { type: PropType&lt;string | null&gt;; required: false; default: string; }; }&gt;&gt; &amp; Readonly&lt;{ onUpdate?: ((...args: any[]) =&gt; any) | undefined; &quot;onUpdate:startDate&quot;?: ((...args: any[]) =&gt; any) | undefined; &quot;onUpdate:endDate&quot;?: ((...args: any[]) =&gt; any) | undefined; &quot;onUpdate:useDatePreset&quot;?: ((...args: any[]) =&gt; any) | undefined; &quot;onUpdate:datePresetCode&quot;?: ((...args: any[]) =&gt; any) | undefined; }&gt; &amp; {}&gt;;
 }
 ```</code></pre>
           </div>
@@ -19643,7 +19654,7 @@ import FSDivider from &#39;@dative-gpi/foundation-shared-components/components/F
       <div class="badges">
         <label for="c-85-shared-components-input-fields-durationfield-props" class="badge ok as-toggle">API description</label>
         <label for="c-85-shared-components-input-fields-durationfield-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-85-shared-components-input-fields-durationfield-stories" class="badge ok as-toggle">4 stories · 3 incomplete</label>
+        <label for="c-85-shared-components-input-fields-durationfield-stories" class="badge ok as-toggle">5 stories · 3 incomplete</label>
         
         
       </div>
@@ -19735,11 +19746,10 @@ Available on the component instance through a template ref.
 export type FSDurationFieldExposed = {
   props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ label: { type: PropType&lt;string | null&gt;; required: false; default: null; }; description: { type: PropType&lt;string | null&gt;; required: false; default: null; }; modelValue: { type: PropType&lt;number | null&gt;; required: false; default: null; }; maxDuration: { type: PropType&lt;number | null&gt;; required: false; default: null; }; minDuration: { type: PropType&lt;number | null&gt;; required: false; default: null; }; hideHeader: { type: BooleanConstructor; required: false; default: boolean; }; required: { type: BooleanConstructor; required: false; default: boolean; }; rules: { type: PropType&lt;any[]&gt;; required: false; default: () =&gt; never[]; }; messages: { type: PropType&lt;string[]&gt;; required: false; default: null; }; disabled: { type: BooleanConstructor; required: false; default: boolean; }; }&gt;&gt; &amp; Readonly&lt;{ &quot;onUpdate:modelValue&quot;?: ((...args: any[]) =&gt; any) | undefined; }&gt; &amp; {}&gt;;
   NumberRules: { required: (message?: string | undefined) =&gt; (value: string) =&gt; string | true; min: (min: number, message?: string | undefined) =&gt; (value: string) =&gt; string | true; max: (max: number, message?: string | undefined) =&gt; (value: string) =&gt; string | true; integer: (message?: string | undefined) =&gt; (value: string) =&gt; string | true; };
-  actualHours: number | null;
-  actualMinutes: number | null;
+  actualParts: { hours: number | null; minutes: number | null; };
   durationRules: any[];
-  onChangeHours: (value: number | null) =&gt; void;
-  onChangeMinutes: (value: number | null) =&gt; void;
+  clampMinutes: (value: number | null) =&gt; number | null;
+  update: (changes: Partial&lt;{ hours: number | null; minutes: number | null; }&gt;, context: void) =&gt; Promise&lt;void&gt;;
 }
 ```</code></pre>
           </div>
@@ -19831,6 +19841,56 @@ export default defineComponent({
       value2,
       value3,
       value4
+    };
+  }
+});
+&lt;/script&gt;
+</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Emptied Part</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>&lt;template&gt;
+  &lt;FSCol&gt;
+    &lt;FSDurationField
+      :label=&quot;$tr(&#39;ui.examples.duration&#39;, &#39;Duration&#39;)&quot;
+      v-model=&quot;duration&quot;
+    /&gt;
+    &lt;FSText&gt;
+      {{ $tr(&quot;ui.examples.value&quot;, &quot;Value: {0}&quot;, valueLabel) }}
+    &lt;/FSText&gt;
+    &lt;FSButton
+      :label=&quot;$tr(&#39;ui.examples.reset&#39;, &#39;Reset&#39;)&quot;
+      @click=&quot;onReset&quot;
+    /&gt;
+  &lt;/FSCol&gt;
+&lt;/template&gt;
+
+&lt;script lang=&quot;ts&quot;&gt;
+import { computed, defineComponent, ref } from &quot;vue&quot;;
+
+// Champ composé dont les parties s&#39;additionnent : des heures vidées comptent pour 0, les deux parties vidées donnent
+// `null` ; « Reset » (`null` venu du parent) vide tout le champ.
+export default defineComponent({
+  name: &quot;DurationFieldEmptiedPart&quot;,
+  setup() {
+    const duration = ref&lt;number | null&gt;((2 * 60 + 30) * 60 * 1000);
+
+    const valueLabel = computed((): string =&gt; JSON.stringify(duration.value));
+
+    const onReset = (): void =&gt; {
+      duration.value = null;
+    };
+
+    return {
+      duration,
+      valueLabel,
+      onReset
     };
   }
 });
@@ -23786,9 +23846,11 @@ Two-way bindings. Bind each one with the `v-model` syntax shown next to it — d
 
 ```
 export type FSInstantPickerModels = {
+  /** @default null */
+  startDate?: string | null; // v-model:startDate=&quot;...&quot;
+  /** @default null */
+  endDate?: string | null; // v-model:endDate=&quot;...&quot;
   modelValue?: number; // v-model=&quot;...&quot;
-  startDate: string; // v-model:startDate=&quot;...&quot;
-  endDate: string; // v-model:endDate=&quot;...&quot;
 }
 ```
 
@@ -23832,15 +23894,14 @@ Available on the component instance through a template ref.
 
 ```
 export type FSInstantPickerExposed = {
-  props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ label: { type: StringConstructor; required: false; }; modelValue: { type: NumberConstructor; required: false; }; startDate: { type: StringConstructor; required: true; }; endDate: { type: StringConstructor; required: true; }; description: { type: StringConstructor; required: false; default: null; }; hideHeader: { type: BooleanConstructor; required: false; default: boolean; }; required: { type: BooleanConstructor; required: false; default: boolean; }; disabled: { type: BooleanConstructor; required: false; default: boolean; }; playable: { type: BooleanConstructor; required: false; default: boolean; }; stepTime: { type: NumberConstructor; required: false; default: number; }; playingStepDuration: { type: NumberConstructor; required: false; default: number; }; maxWidth: { type: PropType&lt;string | null&gt;; required: false; default: null; }; }&gt;&gt; &amp; Readonly&lt;{ &quot;onUpdate:modelValue&quot;?: ((...args: any[]) =&gt; any) | undefined; &quot;onUpdate:startDate&quot;?: ((...args: any[]) =&gt; any) | undefined; &quot;onUpdate:endDate&quot;?: ((...args: any[]) =&gt; any) | undefined; }&gt; &amp; {}&gt;;
+  props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ label: { type: StringConstructor; required: false; }; modelValue: { type: NumberConstructor; required: false; }; startDate: { type: PropType&lt;string | null&gt;; required: false; default: null; }; endDate: { type: PropType&lt;string | null&gt;; required: false; default: null; }; description: { type: StringConstructor; required: false; default: null; }; hideHeader: { type: BooleanConstructor; required: false; default: boolean; }; required: { type: BooleanConstructor; required: false; default: boolean; }; disabled: { type: BooleanConstructor; required: false; default: boolean; }; playable: { type: BooleanConstructor; required: false; default: boolean; }; stepTime: { type: NumberConstructor; required: false; default: number; }; playingStepDuration: { type: NumberConstructor; required: false; default: number; }; maxWidth: { type: PropType&lt;string | null&gt;; required: false; default: null; }; }&gt;&gt; &amp; Readonly&lt;{ &quot;onUpdate:modelValue&quot;?: ((...args: any[]) =&gt; any) | undefined; &quot;onUpdate:startDate&quot;?: ((...args: any[]) =&gt; any) | undefined; &quot;onUpdate:endDate&quot;?: ((...args: any[]) =&gt; any) | undefined; }&gt; &amp; {}&gt;;
   ticks: number[];
   playing: boolean;
   ColorEnum: typeof ColorEnum;
   lightColors: ColorVariations;
-  endTimestamp: number;
+  bounds: { start: number; end: number; } | null;
   TimePrecision: typeof TimePrecision;
   tickPrecision: TimePrecision;
-  startTimestamp: number;
   epochToISO: (epoch: number | null) =&gt; string;
   onPlayingChange: (value: boolean) =&gt; void;
   onClickForward: () =&gt; void;
@@ -25036,6 +25097,8 @@ export type FSMapProps = {
   width?: string | number | string[] | number[] | null;
   /** @default false */
   disabled?: boolean;
+  /** @default null */
+  bounds?: L.LatLngBounds | null;
   /** @default false */
   grayscale?: boolean;
   /** @default true */
@@ -25044,8 +25107,6 @@ export type FSMapProps = {
   showZoomButtons?: boolean;
   /** @default false */
   enableScrollWheelZoom?: boolean;
-  /** @default null */
-  bounds?: L.LatLngBounds | null;
   /** @default [MapLayers.Map, MapLayers.Imagery] */
   allowedLayers?: MapLayers[];
 }
@@ -29599,9 +29660,11 @@ Two-way bindings. Bind each one with the `v-model` syntax shown next to it — d
 
 ```
 export type FSRangePickerModels = {
+  /** @default null */
+  startDate?: string | null; // v-model:startDate=&quot;...&quot;
+  /** @default null */
+  endDate?: string | null; // v-model:endDate=&quot;...&quot;
   modelValue: [number, number]; // v-model=&quot;...&quot;
-  startDate: string; // v-model:startDate=&quot;...&quot;
-  endDate: string; // v-model:endDate=&quot;...&quot;
 }
 ```
 
@@ -29647,15 +29710,14 @@ Available on the component instance through a template ref.
 
 ```
 export type FSRangePickerExposed = {
-  props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ label: { type: StringConstructor; required: false; }; mode: { type: () =&gt; &quot;single&quot; | &quot;range&quot;; required: false; default: string; }; modelValue: { type: () =&gt; [number, number]; required: true; }; startDate: { type: StringConstructor; required: true; }; endDate: { type: StringConstructor; required: true; }; description: { type: StringConstructor; required: false; default: null; }; hideHeader: { type: BooleanConstructor; required: false; default: boolean; }; required: { type: BooleanConstructor; required: false; default: boolean; }; disabled: { type: BooleanConstructor; required: false; default: boolean; }; playable: { type: BooleanConstructor; required: false; default: boolean; }; stepTime: { type: NumberConstructor; required: false; default: number; }; playingStepDuration: { type: NumberConstructor; required: false; default: number; }; maxWidth: { type: PropType&lt;string | null&gt;; required: false; default: null; }; }&gt;&gt; &amp; Readonly&lt;{ &quot;onUpdate:modelValue&quot;?: ((...args: any[]) =&gt; any) | undefined; &quot;onUpdate:startDate&quot;?: ((...args: any[]) =&gt; any) | undefined; &quot;onUpdate:endDate&quot;?: ((...args: any[]) =&gt; any) | undefined; }&gt; &amp; {}&gt;;
+  props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ label: { type: StringConstructor; required: false; }; mode: { type: () =&gt; &quot;single&quot; | &quot;range&quot;; required: false; default: string; }; modelValue: { type: () =&gt; [number, number]; required: true; }; startDate: { type: PropType&lt;string | null&gt;; required: false; default: null; }; endDate: { type: PropType&lt;string | null&gt;; required: false; default: null; }; description: { type: StringConstructor; required: false; default: null; }; hideHeader: { type: BooleanConstructor; required: false; default: boolean; }; required: { type: BooleanConstructor; required: false; default: boolean; }; disabled: { type: BooleanConstructor; required: false; default: boolean; }; playable: { type: BooleanConstructor; required: false; default: boolean; }; stepTime: { type: NumberConstructor; required: false; default: number; }; playingStepDuration: { type: NumberConstructor; required: false; default: number; }; maxWidth: { type: PropType&lt;string | null&gt;; required: false; default: null; }; }&gt;&gt; &amp; Readonly&lt;{ &quot;onUpdate:modelValue&quot;?: ((...args: any[]) =&gt; any) | undefined; &quot;onUpdate:startDate&quot;?: ((...args: any[]) =&gt; any) | undefined; &quot;onUpdate:endDate&quot;?: ((...args: any[]) =&gt; any) | undefined; }&gt; &amp; {}&gt;;
   ticks: number[];
   playing: boolean;
   ColorEnum: typeof ColorEnum;
   lightColors: ColorVariations;
-  endTimestamp: number;
+  bounds: { start: number; end: number; } | null;
   TimePrecision: typeof TimePrecision;
   tickPrecision: TimePrecision;
-  startTimestamp: number;
   epochToISO: (epoch: number | null) =&gt; string;
   onPlayingChange: (value: boolean) =&gt; void;
   onClickForward: () =&gt; void;
@@ -30674,7 +30736,7 @@ export type FSSelectEntitiesFieldModels = {
 ```
 export type FSSelectEntitiesFieldProps = {
   /** @default null */
-  filters?: LocationFilters | GroupFilters | ModelFilters | DeviceOrganisationFilters;
+  filters?: GroupFilters | LocationFilters | ModelFilters | DeviceOrganisationFilters;
   /** @default false */
   singleEntity?: boolean;
   /** @default null */
@@ -30698,7 +30760,7 @@ Available on the component instance through a template ref.
 
 ```
 export type FSSelectEntitiesFieldExposed = {
-  props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ singleEntity: { type: BooleanConstructor; required: false; default: boolean; }; entityType: { type: PropType&lt;EntityType&gt;; required: false; default: EntityType; }; entitiesFilters: { type: PropType&lt;string | null&gt;; required: false; default: null; }; entitiesIds: { type: PropType&lt;string[]&gt;; required: false; default: () =&gt; never[]; }; filters: { type: PropType&lt;LocationFilters | GroupFilters | ModelFilters | DeviceOrganisationFilters&gt;; required: false; default: null; }; }&gt;&gt; &amp; Readonly&lt;{ onUpdate?: ((...args: any[]) =&gt; any) | undefined; &quot;onUpdate:entityType&quot;?: ((...args: any[]) =&gt; any) | undefined; &quot;onUpdate:entitiesIds&quot;?: ((...args: any[]) =&gt; any) | undefined; }&gt; &amp; {}&gt;;
+  props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ singleEntity: { type: BooleanConstructor; required: false; default: boolean; }; entityType: { type: PropType&lt;EntityType&gt;; required: false; default: EntityType; }; entitiesFilters: { type: PropType&lt;string | null&gt;; required: false; default: null; }; entitiesIds: { type: PropType&lt;string[]&gt;; required: false; default: () =&gt; never[]; }; filters: { type: PropType&lt;GroupFilters | LocationFilters | ModelFilters | DeviceOrganisationFilters&gt;; required: false; default: null; }; }&gt;&gt; &amp; Readonly&lt;{ onUpdate?: ((...args: any[]) =&gt; any) | undefined; &quot;onUpdate:entityType&quot;?: ((...args: any[]) =&gt; any) | undefined; &quot;onUpdate:entitiesIds&quot;?: ((...args: any[]) =&gt; any) | undefined; }&gt; &amp; {}&gt;;
   EntityType: typeof EntityType;
   ColorEnum: typeof ColorEnum;
   dialog: boolean;
@@ -38554,7 +38616,7 @@ export default defineComponent({
       <div class="badges">
         <label for="c-172-shared-components-input-fields-termfield-props" class="badge ok as-toggle">API description</label>
         <label for="c-172-shared-components-input-fields-termfield-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-172-shared-components-input-fields-termfield-stories" class="badge ok as-toggle">2 stories · 1 incomplete</label>
+        <label for="c-172-shared-components-input-fields-termfield-stories" class="badge ok as-toggle">3 stories · 1 incomplete</label>
         
         
       </div>
@@ -38600,8 +38662,10 @@ Two-way bindings. Bind each one with the `v-model` syntax shown next to it — d
 
 ```
 export type FSTermFieldModels = {
-  startDate: string; // v-model:startDate=&quot;...&quot;
-  endDate: string; // v-model:endDate=&quot;...&quot;
+  /** @default null */
+  startDate?: string | null; // v-model:startDate=&quot;...&quot;
+  /** @default null */
+  endDate?: string | null; // v-model:endDate=&quot;...&quot;
 }
 ```
 
@@ -38622,7 +38686,7 @@ export type FSTermFieldProps = {
   /** @default false */
   disabled?: boolean;
   /** @default &quot;default&quot; */
-  variant?: &quot;default&quot; | &quot;before-after&quot;;
+  variant?: Variant;
   /** @default [] */
   rules?: any[];
   /** @default false */
@@ -38634,9 +38698,9 @@ export type FSTermFieldProps = {
 
 ```
 export type FSTermFieldEvents = {
-  update: any[];
-  &quot;update:startDate&quot;: any[];
-  &quot;update:endDate&quot;: any[];
+  update: [value: { startDate: string | null; endDate: string | null; }];
+  &quot;update:startDate&quot;: [value: string | null];
+  &quot;update:endDate&quot;: [value: string | null];
 }
 ```
 
@@ -38646,26 +38710,18 @@ Available on the component instance through a template ref.
 
 ```
 export type FSTermFieldExposed = {
-  props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ label: { type: PropType&lt;string | null&gt;; required: false; default: null; }; description: { type: PropType&lt;string | null&gt;; required: false; default: null; }; startDate: { type: StringConstructor; required: true; }; endDate: { type: StringConstructor; required: true; }; variant: { type: PropType&lt;&quot;default&quot; | &quot;before-after&quot;&gt;; required: false; default: string; }; hideHeader: { type: BooleanConstructor; required: false; default: boolean; }; lastPeriod: { type: BooleanConstructor; required: false; default: boolean; }; required: { type: BooleanConstructor; required: false; default: boolean; }; rules: { type: PropType&lt;any[]&gt;; required: false; default: () =&gt; never[]; }; messages: { type: PropType&lt;string[]&gt;; required: false; default: null; }; disabled: { type: BooleanConstructor; required: false; default: boolean; }; }&gt;&gt; &amp; Readonly&lt;{ onUpdate?: ((...args: any[]) =&gt; any) | undefined; &quot;onUpdate:startDate&quot;?: ((...args: any[]) =&gt; any) | undefined; &quot;onUpdate:endDate&quot;?: ((...args: any[]) =&gt; any) | undefined; }&gt; &amp; {}&gt;;
+  props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ label: { type: PropType&lt;string | null&gt;; required: false; default: null; }; description: { type: PropType&lt;string | null&gt;; required: false; default: null; }; startDate: { type: PropType&lt;string | null&gt;; required: false; default: null; }; endDate: { type: PropType&lt;string | null&gt;; required: false; default: null; }; variant: { type: PropType&lt;Variant&gt;; required: false; default: string; }; hideHeader: { type: BooleanConstructor; required: false; default: boolean; }; lastPeriod: { type: BooleanConstructor; required: false; default: boolean; }; required: { type: BooleanConstructor; required: false; default: boolean; }; rules: { type: PropType&lt;any[]&gt;; required: false; default: () =&gt; never[]; }; messages: { type: PropType&lt;string[]&gt;; required: false; default: null; }; disabled: { type: BooleanConstructor; required: false; default: boolean; }; }&gt;&gt; &amp; Readonly&lt;{ onUpdate?: ((value: { startDate: string | null; endDate: string | null; }) =&gt; any) | undefined; &quot;onUpdate:startDate&quot;?: ((value: string | null) =&gt; any) | undefined; &quot;onUpdate:endDate&quot;?: ((value: string | null) =&gt; any) | undefined; }&gt; &amp; {}&gt;;
   dateTimeRangeDialog: boolean;
-  actualDateSetting: DateSetting;
-  actualDateValue: number;
-  actualStartDate: string;
-  actualEndDate: string;
-  actualValue: [number, number] | null;
-  pastSettings: DateSetting[];
+  actualParts: TermParts;
+  countedSettings: (DateSetting | null)[];
+  pickedDates: number[] | null;
   DateSetting: typeof DateSetting;
   NumberRules: { required: (message?: string | undefined) =&gt; (value: string) =&gt; string | true; min: (min: number, message?: string | undefined) =&gt; (value: string) =&gt; string | true; max: (max: number, message?: string | undefined) =&gt; (value: string) =&gt; string | true; integer: (message?: string | undefined) =&gt; (value: string) =&gt; string | true; };
   DateRules: { required: (message?: string | undefined) =&gt; (value: string) =&gt; string | true; min: (min: number, message?: string | undefined) =&gt; (value: number) =&gt; string | true; max: (max: number, message?: string | undefined) =&gt; (value: number) =&gt; string | true; validateExpression: (variant?: &quot;default&quot; | &quot;before-after&quot; | undefined) =&gt; (value: string) =&gt; boolean; };
   TextRules: { required: (message?: string | undefined) =&gt; (value: string) =&gt; string | true; copy: (original: string, message?: string | undefined) =&gt; (value: string) =&gt; string | true; min: (min: number, message?: string | undefined) =&gt; (value: string) =&gt; string | true; max: (max: number, message?: string | undefined) =&gt; (value: string) =&gt; string | true; email: (message?: string | undefined) =&gt; (value: string) =&gt; string | true; phone: (message?: string | undefined) =&gt; (value: string) =&gt; string | true; digit: (message?: string | undefined) =&gt; (value: string) =&gt; string | true; uppercase: (message?: string | undefined) =&gt; (value: string) =&gt; string | true; lowercase: (message?: string | undefined) =&gt; (value: string) =&gt; string | true; special: (message?: string | undefined) =&gt; (value: string) =&gt; string | true; different: (original: string, message?: string | undefined) =&gt; (value: string) =&gt; string | true; outside: (values: string[], message?: string | undefined) =&gt; (value: string) =&gt; string | true; inside: (values: string[], message?: string | undefined) =&gt; (value: string) =&gt; string | true; operation: (operands: string[], variables: string[], message?: string | undefined) =&gt; (value: string) =&gt; string | true; singleWord: (message?: string | undefined) =&gt; (value: string) =&gt; string | true; };
-  valid: boolean;
   onDateSettingInput: (value: DateSetting) =&gt; void;
-  onDateValueInput: (value: number | null) =&gt; void;
-  onStartDateInput: (value: string | null) =&gt; void;
-  onEndDateInput: (value: string | null) =&gt; void;
-  onCancelPickDates: () =&gt; void;
-  parseForPicker: (value: string, dateFormat?: string) =&gt; number | null;
-  onPickDates: (value: number[]) =&gt; void;
+  onPickDates: (value: number[] | null) =&gt; void;
+  update: (changes: Partial&lt;TermParts&gt;, context: boolean) =&gt; Promise&lt;void&gt;;
 }
 ```</code></pre>
           </div>
@@ -38778,6 +38834,60 @@ export default defineComponent({
       startDate,
       timeZone,
       setAppTimeZone
+    };
+  }
+});
+&lt;/script&gt;
+</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Emptied Part</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>&lt;template&gt;
+  &lt;FSCol&gt;
+    &lt;FSTermField
+      :label=&quot;$tr(&#39;ui.examples.period&#39;, &#39;Period&#39;)&quot;
+      v-model:startDate=&quot;startDate&quot;
+      v-model:endDate=&quot;endDate&quot;
+    /&gt;
+    &lt;FSText&gt;
+      {{ $tr(&quot;ui.examples.value&quot;, &quot;Value: {0}&quot;, valueLabel) }}
+    &lt;/FSText&gt;
+    &lt;FSButton
+      :label=&quot;$tr(&#39;ui.examples.reset&#39;, &#39;Reset&#39;)&quot;
+      @click=&quot;onReset&quot;
+    /&gt;
+  &lt;/FSCol&gt;
+&lt;/template&gt;
+
+&lt;script lang=&quot;ts&quot;&gt;
+import { computed, defineComponent, ref } from &quot;vue&quot;;
+
+// Champ composé : le nombre de « Past x days » vidé donne une période absente (`null` pour les deux dates), le réglage
+// reste affiché ; « Reset » (`null` venu du parent) vide tout le champ.
+export default defineComponent({
+  name: &quot;TermFieldEmptiedPart&quot;,
+  setup() {
+    const startDate = ref&lt;string | null&gt;(&quot;now - 3d&quot;);
+    const endDate = ref&lt;string | null&gt;(&quot;now&quot;);
+
+    const valueLabel = computed((): string =&gt; JSON.stringify([startDate.value, endDate.value]));
+
+    const onReset = (): void =&gt; {
+      startDate.value = null;
+      endDate.value = null;
+    };
+
+    return {
+      startDate,
+      endDate,
+      valueLabel,
+      onReset
     };
   }
 });
@@ -47320,6 +47430,78 @@ export default defineComponent({
 Stories that check it: `shared-components-input-fields-numberfield--emptied-emits-null`, and the `emptied-part` story
 of `shared-components-input-fields-timefield`, `shared-components-input-fields-timestepfield`,
 `shared-components-input-fields-periodicfield` and `shared-components-mapaddressfield`.
+
+### More fields emit `null` when emptied ([#791](https://github.com/Dative-GPI/foundation-shared-ui/pull/791))
+
+The rule above now covers the other fields built from several parts:
+
+| Component | Emptied, it emitted | It emits |
+|---|---|---|
+| `FSDurationField` (hours and minutes) | `0` | `null` |
+| `FSTermField` (number of &quot;Past x days&quot;, &quot;x hours before&quot;…) | the period with `1` (`now - 1d`) | `null` for `startDate` and `endDate` |
+| `FSTermField` (an empty or invalid expression) | nothing: the parent kept the previous period | `null` for `startDate` and `endDate` |
+
+`FSDurationField`: hours emptied with minutes left still give the minutes (`30` minutes). `FSTermField`: the setting
+stays selected while the period is `null`; type a number again and the field emits the period. &quot;Pick dates&quot; changes the
+setting once the dates are picked: cancelling the dialog leaves the previous setting.
+
+`FSTermField` `startDate` and `endDate` are optional and accept `null` (default `null`, the field then shows no
+setting). `FSRangePicker`, `FSInstantPicker` and `FSDateSelectPresetConfiguration` pass the `null` period on to your
+application, and accept it back: the pickers hide their slider until there is a period. `FSSelectDateSetting`
+`modelValue` accepts `null` (nothing selected).
+
+To check in your application: a period bound to one of these components can now be `null`. Decide what the screen does
+without a period, for example load nothing. In DAT-Foundation, `FSTermField` in `MainAlertsList`, `BaseAnalysis`,
+`GraphSectionEditable`, `GraphSectionNoEditable`, `DeviceOrganisationConnectivityAlertsList`,
+`MainConnectivityAlertsList`, `DashboardRightHeader`, `EditDashboardDatePreset`, `OptionDashboardDatePreset`,
+`ScenarioAlertInfo`, `DatePresetWidget`, `DashboardBaseView`; `FSDateSelectPresetConfiguration` in
+`AbsoluteProfitsConfiguration`, `ChartConfiguration`, `RelativeProfitsConfiguration`.
+
+```vue
+&lt;template&gt;
+  &lt;FSTermField
+    v-model:startDate=&quot;startDate&quot;
+    v-model:endDate=&quot;endDate&quot;
+  /&gt;
+&lt;/template&gt;
+
+&lt;script lang=&quot;ts&quot;&gt;
+import { computed, defineComponent, ref, watch } from &quot;vue&quot;;
+
+import { useAlerts } from &quot;@dative-gpi/foundation-core-services/composables&quot;;
+
+export default defineComponent({
+  name: &quot;AlertsPeriod&quot;,
+  setup() {
+    const { getMany: getManyAlerts } = useAlerts();
+
+    const startDate = ref&lt;string | null&gt;(&quot;now - 1d&quot;);
+    const endDate = ref&lt;string | null&gt;(&quot;now&quot;);
+
+    // No period (a number or an expression emptied in the field): nothing to load.
+    const filters = computed(() =&gt; startDate.value == null || endDate.value == null
+      ? null
+      : { startDate: startDate.value, endDate: endDate.value });
+
+    watch(filters, () =&gt; {
+      if (filters.value != null) {
+        getManyAlerts(filters.value);
+      }
+    }, { immediate: true });
+
+    return { startDate, endDate };
+  }
+});
+&lt;/script&gt;
+```
+
+Also, with nothing to do:
+
+- `FSClock` no longer emits back a value your application sets.
+- `FSColorField` follows an `opacityValue` changed alone (it waited for a `modelValue` change).
+
+Stories that check it: the `emptied-part` story of `shared-components-input-fields-durationfield` and
+`shared-components-input-fields-termfield`, and `shared-components-clock--emits-only-on-change`.
 
 ### Other fixes
 

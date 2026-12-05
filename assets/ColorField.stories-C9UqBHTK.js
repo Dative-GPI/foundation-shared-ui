@@ -1,0 +1,73 @@
+import{ag as b,r as i,ah as S,ao as $,ai as g,ak as D,b as a,A as w}from"./iframe-ChWg1bO0.js";import{F as t}from"./FSColorField-Aoj_XENu.js";import{F as h}from"./FSCol-COe1NFk4.js";import{_ as p}from"./FSDivider-Bmvk-BB1.js";import"./preload-helper-Dp1pzeXC.js";import"./FSBaseField-DFU7FU2i.js";import"./FSSpan-77fyAZvC.js";import"./useBreakpoints-CwUsbGmo.js";import"./useSlots-DBH3ABeW.js";import"./FSRow-BXp5ti0G.js";import"./css-COcwi08l.js";import"./useColors-is7B3m9j.js";import"./FSCard-B5u5-E6q.js";import"./FSRouterLink-CF3ryPgf.js";import"./VProgressCircular-Cr5R5rQ4.js";import"./color-D4e_dZpm.js";import"./intersectionObserver-D-TFQjrw.js";import"./size-CngttphG.js";import"./FSIcon-Bp3sTx73.js";import"./VIcon-DaRJxL6b.js";import"./FSText-jFLrOBk9.js";import"./FSMenu-CLYeDHJp.js";import"./VMenu-Bxg0CHHZ.js";import"./VOverlay-BWkKAeCC.js";import"./easing-DY7PVvcf.js";import"./anchor-CQZdfAWC.js";import"./lazy-BBSqAJOU.js";import"./router-3JlcL8q3.js";import"./scopeId-Dxhno8kZ.js";import"./transition-DD5wxsg9.js";import"./forwardRefs-C-GTDzx5.js";import"./dialog-transition-BGdvd8qK.js";import"./VDefaultsProvider-C3GIxot4.js";import"./VBtn-D3vmwqrO.js";import"./border-aqeOBM0u.js";import"./density-OKRASUA3.js";import"./elevation-DiSDk9It.js";import"./rounded-BtWJHexY.js";import"./variant-CLeNVKZN.js";import"./group-DT13Ga8j.js";import"./loader-CNKicBFC.js";import"./VProgressLinear-CRlmVHwK.js";import"./position-BUB_-Yez.js";import"./index-DhraZP1z.js";import"./VSlider-sAhdghil.js";import"./VSliderTrack-BAz4-UVh.js";import"./index-rGAyaoUO.js";import"./VInput-qaCOmFrR.js";import"./VLabel-8FdqaVPU.js";const B=b({name:"ColorFieldVariations",setup(){const o=i("something"),e=i(1),s=i("#00FF12"),m=i(.2),d=i("primary"),u=i(1),r=i("primary"),C=i(.5);return{opacity1:e,opacity2:m,opacity3:u,opacity4:C,value1:o,value2:s,value3:d,value4:r}}});function U(o,e,s,m,d,u){return $(),g(h,null,{default:D(()=>[a(t,{label:o.$tr("ui.examples.color","Color"),allowOpacity:!1,modelValue:o.value1,"onUpdate:modelValue":e[0]||(e[0]=r=>o.value1=r),opacityValue:o.opacity1,"onUpdate:opacityValue":e[1]||(e[1]=r=>o.opacity1=r)},null,8,["label","modelValue","opacityValue"]),a(p),a(t,{label:o.$tr("ui.examples.required-color-with-description","Required color, with description"),description:o.$tr("ui.examples.description-for-this-field","Description for this field"),required:!0,maxWidth:"300px",modelValue:o.value2,"onUpdate:modelValue":e[2]||(e[2]=r=>o.value2=r),opacityValue:o.opacity2,"onUpdate:opacityValue":e[3]||(e[3]=r=>o.opacity2=r)},null,8,["label","description","modelValue","opacityValue"]),a(p),a(t,{hideHeader:!0,onlyBaseColors:!1,modelValue:o.value3,"onUpdate:modelValue":e[4]||(e[4]=r=>o.value3=r),opacityValue:o.opacity3,"onUpdate:opacityValue":e[5]||(e[5]=r=>o.opacity3=r)},null,8,["modelValue","opacityValue"]),a(p),a(t,{label:o.$tr("ui.examples.base-color-picker","Base color picker"),disabled:!0,onlyBaseColors:!1,description:o.$tr("ui.examples.description-for-this-field","Description for this field"),modelValue:o.value4,"onUpdate:modelValue":e[6]||(e[6]=r=>o.value4=r),opacityValue:o.opacity4,"onUpdate:opacityValue":e[7]||(e[7]=r=>o.opacity4=r)},null,8,["label","description","modelValue","opacityValue"])]),_:1})}const k=S(B,[["render",U]]),q=`<template>
+  <FSCol>
+    <FSColorField
+      :label="$tr('ui.examples.color', 'Color')"
+      :allowOpacity="false"
+      v-model="value1"
+      v-model:opacityValue="opacity1"
+    />
+    <FSDivider />
+    <FSColorField
+      :label="$tr('ui.examples.required-color-with-description', 'Required color, with description')"
+      :description="$tr('ui.examples.description-for-this-field', 'Description for this field')"
+      :required="true"
+      maxWidth="300px"
+      v-model="value2"
+      v-model:opacityValue="opacity2"
+    />
+    <FSDivider />
+    <FSColorField
+      :hideHeader="true"
+      :onlyBaseColors="false"
+      v-model="value3"
+      v-model:opacityValue="opacity3"
+    />
+    <FSDivider />
+    <FSColorField
+      :label="$tr('ui.examples.base-color-picker', 'Base color picker')"
+      :disabled="true"
+      :onlyBaseColors="false"
+      :description="$tr('ui.examples.description-for-this-field', 'Description for this field')"
+      v-model="value4"
+      v-model:opacityValue="opacity4"
+    />
+  </FSCol>
+</template>
+
+<script lang="ts">
+import { defineComponent, ref } from "vue";
+
+export default defineComponent({
+  name: "ColorFieldVariations",
+  setup() {
+    const value1 = ref("something");
+    const opacity1 = ref(1);
+    const value2 = ref("#00FF12");
+    const opacity2 = ref(0.2);
+    const value3 = ref("primary");
+    const opacity3 = ref(1);
+    const value4 = ref("primary");
+    const opacity4 = ref(0.5);
+
+    return {
+      opacity1,
+      opacity2,
+      opacity3,
+      opacity4,
+      value1,
+      value2,
+      value3,
+      value4
+    };
+  }
+});
+<\/script>
+`,Bo={title:"Shared/Components/Input fields/ColorField",component:t,tags:["autodocs"],argTypes:{}},l={args:{label:"Color",allowOpacity:!1}},n={render:()=>w(k),parameters:{controls:{disable:!0},docs:{source:{code:q}}}},Uo=["Default","Variations"];var c,y,f;l.parameters={...l.parameters,docs:{...(c=l.parameters)==null?void 0:c.docs,source:{originalSource:`{
+  args: {
+    label: "Color",
+    allowOpacity: false
+  }
+}`,...(f=(y=l.parameters)==null?void 0:y.docs)==null?void 0:f.source}}};var v,V,F;n.parameters={...n.parameters,docs:{...(v=n.parameters)==null?void 0:v.docs,source:{originalSource:`{
+  render: () => h(ColorFieldVariations),
+  parameters: { controls: { disable: true }, docs: { source: { code: ColorFieldVariationsSource } } }
+}`,...(F=(V=n.parameters)==null?void 0:V.docs)==null?void 0:F.source}}};export{l as Default,n as Variations,Uo as __namedExportsOrder,Bo as default};

@@ -106,6 +106,44 @@
             "declarations": []
           },
           {
+            "name": "startDate",
+            "global": false,
+            "default": "null",
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "string | null | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "string | null | undefined",
+              "schema": [
+                "undefined",
+                "null",
+                "string"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "endDate",
+            "global": false,
+            "default": "null",
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "string | null | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "string | null | undefined",
+              "schema": [
+                "undefined",
+                "null",
+                "string"
+              ]
+            },
+            "declarations": []
+          },
+          {
             "name": "playable",
             "global": false,
             "default": "true",
@@ -433,26 +471,6 @@
               ]
             },
             "declarations": []
-          },
-          {
-            "name": "startDate",
-            "global": false,
-            "description": "",
-            "tags": [],
-            "required": true,
-            "type": "string",
-            "schema": "string",
-            "declarations": []
-          },
-          {
-            "name": "endDate",
-            "global": false,
-            "description": "",
-            "tags": [],
-            "required": true,
-            "type": "string",
-            "schema": "string",
-            "declarations": []
           }
         ],
         "events": [
@@ -494,10 +512,10 @@
         "exposed": [
           {
             "name": "props",
-            "type": "LooseRequired<Readonly<ExtractPropTypes<{ label: { type: StringConstructor; required: false; }; modelValue: { type: NumberConstructor; required: false; }; startDate: { type: StringConstructor; required: true; }; endDate: { type: StringConstructor; required: true; }; description: { type: StringConstructor; required: false; default: null; }; hideHeader: { type: BooleanConstructor; required: false; default: boolean; }; required: { type: BooleanConstructor; required: false; default: boolean; }; disabled: { type: BooleanConstructor; required: false; default: boolean; }; playable: { type: BooleanConstructor; required: false; default: boolean; }; stepTime: { type: NumberConstructor; required: false; default: number; }; playingStepDuration: { type: NumberConstructor; required: false; default: number; }; maxWidth: { type: PropType<string | null>; required: false; default: null; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; \"onUpdate:startDate\"?: ((...args: any[]) => any) | undefined; \"onUpdate:endDate\"?: ((...args: any[]) => any) | undefined; }> & {}>",
+            "type": "LooseRequired<Readonly<ExtractPropTypes<{ label: { type: StringConstructor; required: false; }; modelValue: { type: NumberConstructor; required: false; }; startDate: { type: PropType<string | null>; required: false; default: null; }; endDate: { type: PropType<string | null>; required: false; default: null; }; description: { type: StringConstructor; required: false; default: null; }; hideHeader: { type: BooleanConstructor; required: false; default: boolean; }; required: { type: BooleanConstructor; required: false; default: boolean; }; disabled: { type: BooleanConstructor; required: false; default: boolean; }; playable: { type: BooleanConstructor; required: false; default: boolean; }; stepTime: { type: NumberConstructor; required: false; default: number; }; playingStepDuration: { type: NumberConstructor; required: false; default: number; }; maxWidth: { type: PropType<string | null>; required: false; default: null; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; \"onUpdate:startDate\"?: ((...args: any[]) => any) | undefined; \"onUpdate:endDate\"?: ((...args: any[]) => any) | undefined; }> & {}>",
             "description": "",
             "tags": [],
-            "schema": "LooseRequired<Readonly<ExtractPropTypes<{ label: { type: StringConstructor; required: false; }; modelValue: { type: NumberConstructor; required: false; }; startDate: { type: StringConstructor; required: true; }; endDate: { type: StringConstructor; required: true; }; description: { type: StringConstructor; required: false; default: null; }; hideHeader: { type: BooleanConstructor; required: false; default: boolean; }; required: { type: BooleanConstructor; required: false; default: boolean; }; disabled: { type: BooleanConstructor; required: false; default: boolean; }; playable: { type: BooleanConstructor; required: false; default: boolean; }; stepTime: { type: NumberConstructor; required: false; default: number; }; playingStepDuration: { type: NumberConstructor; required: false; default: number; }; maxWidth: { type: PropType<string | null>; required: false; default: null; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; \"onUpdate:startDate\"?: ((...args: any[]) => any) | undefined; \"onUpdate:endDate\"?: ((...args: any[]) => any) | undefined; }> & {}>",
+            "schema": "LooseRequired<Readonly<ExtractPropTypes<{ label: { type: StringConstructor; required: false; }; modelValue: { type: NumberConstructor; required: false; }; startDate: { type: PropType<string | null>; required: false; default: null; }; endDate: { type: PropType<string | null>; required: false; default: null; }; description: { type: StringConstructor; required: false; default: null; }; hideHeader: { type: BooleanConstructor; required: false; default: boolean; }; required: { type: BooleanConstructor; required: false; default: boolean; }; disabled: { type: BooleanConstructor; required: false; default: boolean; }; playable: { type: BooleanConstructor; required: false; default: boolean; }; stepTime: { type: NumberConstructor; required: false; default: number; }; playingStepDuration: { type: NumberConstructor; required: false; default: number; }; maxWidth: { type: PropType<string | null>; required: false; default: null; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; \"onUpdate:startDate\"?: ((...args: any[]) => any) | undefined; \"onUpdate:endDate\"?: ((...args: any[]) => any) | undefined; }> & {}>",
             "declarations": []
           },
           {
@@ -549,11 +567,18 @@
             "declarations": []
           },
           {
-            "name": "endTimestamp",
-            "type": "number",
+            "name": "bounds",
+            "type": "{ start: number; end: number; } | null",
             "description": "",
             "tags": [],
-            "schema": "number",
+            "schema": {
+              "kind": "enum",
+              "type": "{ start: number; end: number; } | null",
+              "schema": [
+                "null",
+                "{ start: number; end: number; }"
+              ]
+            },
             "declarations": []
           },
           {
@@ -593,14 +618,6 @@
                 }
               ]
             },
-            "declarations": []
-          },
-          {
-            "name": "startTimestamp",
-            "type": "number",
-            "description": "",
-            "tags": [],
-            "schema": "number",
             "declarations": []
           },
           {
@@ -791,6 +808,62 @@
             "category": "props"
           }
         },
+        "startDate": {
+          "name": "startDate",
+          "description": "",
+          "type": {
+            "name": "union",
+            "value": [
+              {
+                "name": "other",
+                "value": "null",
+                "required": false
+              },
+              {
+                "name": "string",
+                "required": false
+              }
+            ],
+            "required": false
+          },
+          "table": {
+            "type": {
+              "summary": "string | null"
+            },
+            "defaultValue": {
+              "summary": "null"
+            },
+            "category": "props"
+          }
+        },
+        "endDate": {
+          "name": "endDate",
+          "description": "",
+          "type": {
+            "name": "union",
+            "value": [
+              {
+                "name": "other",
+                "value": "null",
+                "required": false
+              },
+              {
+                "name": "string",
+                "required": false
+              }
+            ],
+            "required": false
+          },
+          "table": {
+            "type": {
+              "summary": "string | null"
+            },
+            "defaultValue": {
+              "summary": "null"
+            },
+            "category": "props"
+          }
+        },
         "playable": {
           "name": "playable",
           "description": "",
@@ -870,34 +943,6 @@
             "category": "props"
           }
         },
-        "startDate": {
-          "name": "startDate",
-          "description": "",
-          "type": {
-            "name": "string",
-            "required": true
-          },
-          "table": {
-            "type": {
-              "summary": "string"
-            },
-            "category": "props"
-          }
-        },
-        "endDate": {
-          "name": "endDate",
-          "description": "",
-          "type": {
-            "name": "string",
-            "required": true
-          },
-          "table": {
-            "type": {
-              "summary": "string"
-            },
-            "category": "props"
-          }
-        },
         "update:startDate": {
           "name": "update:startDate",
           "description": "",
@@ -954,11 +999,11 @@
           "description": "",
           "type": {
             "name": "other",
-            "value": "LooseRequired<Readonly<ExtractPropTypes<{ label: { type: StringConstructor; required: false; }; modelValue: { type: NumberConstructor; required: false; }; startDate: { type: StringConstructor; required: true; }; endDate: { type: StringConstructor; required: true; }; description: { type: StringConstructor; required: false; default: null; }; hideHeader: { type: BooleanConstructor; required: false; default: boolean; }; required: { type: BooleanConstructor; required: false; default: boolean; }; disabled: { type: BooleanConstructor; required: false; default: boolean; }; playable: { type: BooleanConstructor; required: false; default: boolean; }; stepTime: { type: NumberConstructor; required: false; default: number; }; playingStepDuration: { type: NumberConstructor; required: false; default: number; }; maxWidth: { type: PropType<string | null>; required: false; default: null; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; \"onUpdate:startDate\"?: ((...args: any[]) => any) | undefined; \"onUpdate:endDate\"?: ((...args: any[]) => any) | undefined; }> & {}>"
+            "value": "LooseRequired<Readonly<ExtractPropTypes<{ label: { type: StringConstructor; required: false; }; modelValue: { type: NumberConstructor; required: false; }; startDate: { type: PropType<string | null>; required: false; default: null; }; endDate: { type: PropType<string | null>; required: false; default: null; }; description: { type: StringConstructor; required: false; default: null; }; hideHeader: { type: BooleanConstructor; required: false; default: boolean; }; required: { type: BooleanConstructor; required: false; default: boolean; }; disabled: { type: BooleanConstructor; required: false; default: boolean; }; playable: { type: BooleanConstructor; required: false; default: boolean; }; stepTime: { type: NumberConstructor; required: false; default: number; }; playingStepDuration: { type: NumberConstructor; required: false; default: number; }; maxWidth: { type: PropType<string | null>; required: false; default: null; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; \"onUpdate:startDate\"?: ((...args: any[]) => any) | undefined; \"onUpdate:endDate\"?: ((...args: any[]) => any) | undefined; }> & {}>"
           },
           "table": {
             "type": {
-              "summary": "LooseRequired<Readonly<ExtractPropTypes<{ label: { type: StringConstructor; required: false; }; modelValue: { type: NumberConstructor; required: false; }; startDate: { type: StringConstructor; required: true; }; endDate: { type: StringConstructor; required: true; }; description: { type: StringConstructor; required: false; default: null; }; hideHeader: { type: BooleanConstructor; required: false; default: boolean; }; required: { type: BooleanConstructor; required: false; default: boolean; }; disabled: { type: BooleanConstructor; required: false; default: boolean; }; playable: { type: BooleanConstructor; required: false; default: boolean; }; stepTime: { type: NumberConstructor; required: false; default: number; }; playingStepDuration: { type: NumberConstructor; required: false; default: number; }; maxWidth: { type: PropType<string | null>; required: false; default: null; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any); \"onUpdate:startDate\"?: ((...args: any[]) => any) | undefined; \"onUpdate:endDate\"?: ((...args: any[]) => any) | undefined; }> & {}>"
+              "summary": "LooseRequired<Readonly<ExtractPropTypes<{ label: { type: StringConstructor; required: false; }; modelValue: { type: NumberConstructor; required: false; }; startDate: { type: PropType<string | null>; required: false; default: null; }; endDate: { type: PropType<string | null>; required: false; default: null; }; description: { type: StringConstructor; required: false; default: null; }; hideHeader: { type: BooleanConstructor; required: false; default: boolean; }; required: { type: BooleanConstructor; required: false; default: boolean; }; disabled: { type: BooleanConstructor; required: false; default: boolean; }; playable: { type: BooleanConstructor; required: false; default: boolean; }; stepTime: { type: NumberConstructor; required: false; default: number; }; playingStepDuration: { type: NumberConstructor; required: false; default: number; }; maxWidth: { type: PropType<string | null>; required: false; default: null; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any); \"onUpdate:startDate\"?: ((...args: any[]) => any) | undefined; \"onUpdate:endDate\"?: ((...args: any[]) => any) | undefined; }> & {}>"
             },
             "category": "exposed"
           },
@@ -1034,16 +1079,16 @@
             "disable": true
           }
         },
-        "endTimestamp": {
-          "name": "endTimestamp",
+        "bounds": {
+          "name": "bounds",
           "description": "",
           "type": {
             "name": "other",
-            "value": "number"
+            "value": "{ start: number; end: number; } | null"
           },
           "table": {
             "type": {
-              "summary": "number"
+              "summary": "{ start: number; end: number; } | null"
             },
             "category": "exposed"
           },
@@ -1078,23 +1123,6 @@
           "table": {
             "type": {
               "summary": "TimePrecision"
-            },
-            "category": "exposed"
-          },
-          "control": {
-            "disable": true
-          }
-        },
-        "startTimestamp": {
-          "name": "startTimestamp",
-          "description": "",
-          "type": {
-            "name": "other",
-            "value": "number"
-          },
-          "table": {
-            "type": {
-              "summary": "number"
             },
             "category": "exposed"
           },
@@ -1239,7 +1267,7 @@
           }
         }
       },
-      "apiDescription": "## Models\n\nTwo-way bindings. Bind each one with the `v-model` syntax shown next to it — do not pass the prop and listen to its `update:` event separately.\n\n```\nexport type FSInstantPickerModels = {\n  modelValue?: number; // v-model=\"...\"\n  startDate: string; // v-model:startDate=\"...\"\n  endDate: string; // v-model:endDate=\"...\"\n}\n```\n\n## Props\n\n```\nexport type FSInstantPickerProps = {\n  /** @default false */\n  required?: boolean;\n  /** @default null */\n  maxWidth?: string | null;\n  /** @default null */\n  description?: string;\n  /** @default false */\n  hideHeader?: boolean;\n  /** @default false */\n  disabled?: boolean;\n  /** @default true */\n  playable?: boolean;\n  /** @default 60000 */\n  stepTime?: number;\n  /** @default 50 */\n  playingStepDuration?: number;\n  label?: string;\n}\n```\n\n## Events\n\n```\nexport type FSInstantPickerEvents = {\n  \"update:startDate\": any[];\n  \"update:endDate\": any[];\n  \"update:modelValue\": any[];\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSInstantPickerExposed = {\n  props: LooseRequired<Readonly<ExtractPropTypes<{ label: { type: StringConstructor; required: false; }; modelValue: { type: NumberConstructor; required: false; }; startDate: { type: StringConstructor; required: true; }; endDate: { type: StringConstructor; required: true; }; description: { type: StringConstructor; required: false; default: null; }; hideHeader: { type: BooleanConstructor; required: false; default: boolean; }; required: { type: BooleanConstructor; required: false; default: boolean; }; disabled: { type: BooleanConstructor; required: false; default: boolean; }; playable: { type: BooleanConstructor; required: false; default: boolean; }; stepTime: { type: NumberConstructor; required: false; default: number; }; playingStepDuration: { type: NumberConstructor; required: false; default: number; }; maxWidth: { type: PropType<string | null>; required: false; default: null; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; \"onUpdate:startDate\"?: ((...args: any[]) => any) | undefined; \"onUpdate:endDate\"?: ((...args: any[]) => any) | undefined; }> & {}>;\n  ticks: number[];\n  playing: boolean;\n  ColorEnum: typeof ColorEnum;\n  lightColors: ColorVariations;\n  endTimestamp: number;\n  TimePrecision: typeof TimePrecision;\n  tickPrecision: TimePrecision;\n  startTimestamp: number;\n  epochToISO: (epoch: number | null) => string;\n  onPlayingChange: (value: boolean) => void;\n  onClickForward: () => void;\n  onClickBackward: () => void;\n  epochToShortDateFormat: (value: number | null | undefined) => string;\n  epochToShortTimeOnlyFormat: (value: number | null | undefined) => string;\n  epochToDayMonthShortOnly: (value: number | null | undefined) => string;\n  epochToMonthShortTimeFormat: (value: number | null | undefined) => string;\n}\n```",
+      "apiDescription": "## Models\n\nTwo-way bindings. Bind each one with the `v-model` syntax shown next to it — do not pass the prop and listen to its `update:` event separately.\n\n```\nexport type FSInstantPickerModels = {\n  /** @default null */\n  startDate?: string | null; // v-model:startDate=\"...\"\n  /** @default null */\n  endDate?: string | null; // v-model:endDate=\"...\"\n  modelValue?: number; // v-model=\"...\"\n}\n```\n\n## Props\n\n```\nexport type FSInstantPickerProps = {\n  /** @default false */\n  required?: boolean;\n  /** @default null */\n  maxWidth?: string | null;\n  /** @default null */\n  description?: string;\n  /** @default false */\n  hideHeader?: boolean;\n  /** @default false */\n  disabled?: boolean;\n  /** @default true */\n  playable?: boolean;\n  /** @default 60000 */\n  stepTime?: number;\n  /** @default 50 */\n  playingStepDuration?: number;\n  label?: string;\n}\n```\n\n## Events\n\n```\nexport type FSInstantPickerEvents = {\n  \"update:startDate\": any[];\n  \"update:endDate\": any[];\n  \"update:modelValue\": any[];\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSInstantPickerExposed = {\n  props: LooseRequired<Readonly<ExtractPropTypes<{ label: { type: StringConstructor; required: false; }; modelValue: { type: NumberConstructor; required: false; }; startDate: { type: PropType<string | null>; required: false; default: null; }; endDate: { type: PropType<string | null>; required: false; default: null; }; description: { type: StringConstructor; required: false; default: null; }; hideHeader: { type: BooleanConstructor; required: false; default: boolean; }; required: { type: BooleanConstructor; required: false; default: boolean; }; disabled: { type: BooleanConstructor; required: false; default: boolean; }; playable: { type: BooleanConstructor; required: false; default: boolean; }; stepTime: { type: NumberConstructor; required: false; default: number; }; playingStepDuration: { type: NumberConstructor; required: false; default: number; }; maxWidth: { type: PropType<string | null>; required: false; default: null; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; \"onUpdate:startDate\"?: ((...args: any[]) => any) | undefined; \"onUpdate:endDate\"?: ((...args: any[]) => any) | undefined; }> & {}>;\n  ticks: number[];\n  playing: boolean;\n  ColorEnum: typeof ColorEnum;\n  lightColors: ColorVariations;\n  bounds: { start: number; end: number; } | null;\n  TimePrecision: typeof TimePrecision;\n  tickPrecision: TimePrecision;\n  epochToISO: (epoch: number | null) => string;\n  onPlayingChange: (value: boolean) => void;\n  onClickForward: () => void;\n  onClickBackward: () => void;\n  epochToShortDateFormat: (value: number | null | undefined) => string;\n  epochToShortTimeOnlyFormat: (value: number | null | undefined) => string;\n  epochToDayMonthShortOnly: (value: number | null | undefined) => string;\n  epochToMonthShortTimeFormat: (value: number | null | undefined) => string;\n}\n```",
       "renderer": "vue3"
     }
   }

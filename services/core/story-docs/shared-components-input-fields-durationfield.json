@@ -24,6 +24,11 @@
           "id": "shared-components-input-fields-durationfield--variations",
           "name": "Variations",
           "snippet": "<template>\n  <FSCol\n    gap=\"20px\"\n  >\n    <FSDurationField\n      v-model=\"value1\"\n    />\n    <FSDivider />\n    <FSDurationField\n      :required=\"true\"\n      v-model=\"value2\"\n    />\n    <FSDivider />\n    <FSDurationField\n      :disabled=\"true\"\n      v-model=\"value3\"\n    />\n    <FSDivider />\n    <FSDurationField\n      :minDuration=\"3600000\"\n      :maxDuration=\"36000000\"\n      v-model=\"value4\"\n    />\n  </FSCol>\n</template>\n\n<script lang=\"ts\">\nimport { defineComponent, ref } from \"vue\";\n\nexport default defineComponent({\n  name: \"DurationFieldVariations\",\n  setup() {\n    const value1 = ref(0);\n    const value2 = ref(5400000);\n    const value3 = ref(9000000);\n    const value4 = ref(28800000);\n\n    return {\n      value1,\n      value2,\n      value3,\n      value4\n    };\n  }\n});\n</script>\n"
+        },
+        "shared-components-input-fields-durationfield--emptied-part": {
+          "id": "shared-components-input-fields-durationfield--emptied-part",
+          "name": "Emptied Part",
+          "snippet": "<template>\n  <FSCol>\n    <FSDurationField\n      :label=\"$tr('ui.examples.duration', 'Duration')\"\n      v-model=\"duration\"\n    />\n    <FSText>\n      {{ $tr(\"ui.examples.value\", \"Value: {0}\", valueLabel) }}\n    </FSText>\n    <FSButton\n      :label=\"$tr('ui.examples.reset', 'Reset')\"\n      @click=\"onReset\"\n    />\n  </FSCol>\n</template>\n\n<script lang=\"ts\">\nimport { computed, defineComponent, ref } from \"vue\";\n\n// Champ composé dont les parties s'additionnent : des heures vidées comptent pour 0, les deux parties vidées donnent\n// `null` ; « Reset » (`null` venu du parent) vide tout le champ.\nexport default defineComponent({\n  name: \"DurationFieldEmptiedPart\",\n  setup() {\n    const duration = ref<number | null>((2 * 60 + 30) * 60 * 1000);\n\n    const valueLabel = computed((): string => JSON.stringify(duration.value));\n\n    const onReset = (): void => {\n      duration.value = null;\n    };\n\n    return {\n      duration,\n      valueLabel,\n      onReset\n    };\n  }\n});\n</script>\n"
         }
       }
     }

@@ -481,32 +481,13 @@
             "declarations": []
           },
           {
-            "name": "actualHours",
-            "type": "number | null",
+            "name": "actualParts",
+            "type": "{ hours: number | null; minutes: number | null; }",
             "description": "",
             "tags": [],
             "schema": {
-              "kind": "enum",
-              "type": "number | null",
-              "schema": [
-                "null",
-                "number"
-              ]
-            },
-            "declarations": []
-          },
-          {
-            "name": "actualMinutes",
-            "type": "number | null",
-            "description": "",
-            "tags": [],
-            "schema": {
-              "kind": "enum",
-              "type": "number | null",
-              "schema": [
-                "null",
-                "number"
-              ]
+              "kind": "object",
+              "type": "{ hours: number | null; minutes: number | null; }"
             },
             "declarations": []
           },
@@ -522,24 +503,24 @@
             "declarations": []
           },
           {
-            "name": "onChangeHours",
-            "type": "(value: number | null) => void",
+            "name": "clampMinutes",
+            "type": "(value: number | null) => number | null",
             "description": "",
             "tags": [],
             "schema": {
               "kind": "event",
-              "type": "(value: number | null): void"
+              "type": "(value: number | null): number | null"
             },
             "declarations": []
           },
           {
-            "name": "onChangeMinutes",
-            "type": "(value: number | null) => void",
+            "name": "update",
+            "type": "(changes: Partial<{ hours: number | null; minutes: number | null; }>, context: void) => Promise<void>",
             "description": "",
             "tags": [],
             "schema": {
               "kind": "event",
-              "type": "(value: number | null): void"
+              "type": "(changes: Partial<{ hours: number | null; minutes: number | null; }>, context: void): Promise<void>"
             },
             "declarations": []
           }
@@ -825,33 +806,16 @@
             "disable": true
           }
         },
-        "actualHours": {
-          "name": "actualHours",
+        "actualParts": {
+          "name": "actualParts",
           "description": "",
           "type": {
             "name": "other",
-            "value": "number | null"
+            "value": "{ hours: number | null; minutes: number | null; }"
           },
           "table": {
             "type": {
-              "summary": "number | null"
-            },
-            "category": "exposed"
-          },
-          "control": {
-            "disable": true
-          }
-        },
-        "actualMinutes": {
-          "name": "actualMinutes",
-          "description": "",
-          "type": {
-            "name": "other",
-            "value": "number | null"
-          },
-          "table": {
-            "type": {
-              "summary": "number | null"
+              "summary": "{ hours: number | null; minutes: number | null; }"
             },
             "category": "exposed"
           },
@@ -876,16 +840,16 @@
             "disable": true
           }
         },
-        "onChangeHours": {
-          "name": "onChangeHours",
+        "clampMinutes": {
+          "name": "clampMinutes",
           "description": "",
           "type": {
             "name": "other",
-            "value": "(value: number | null) => void"
+            "value": "(value: number | null) => number | null"
           },
           "table": {
             "type": {
-              "summary": "(value: number | null) => void"
+              "summary": "(value: number | null) => number | null"
             },
             "category": "exposed"
           },
@@ -893,16 +857,16 @@
             "disable": true
           }
         },
-        "onChangeMinutes": {
-          "name": "onChangeMinutes",
+        "update": {
+          "name": "update",
           "description": "",
           "type": {
             "name": "other",
-            "value": "(value: number | null) => void"
+            "value": "(changes: Partial<{ hours: number | null; minutes: number | null; }>, context: void) => Promise<void>"
           },
           "table": {
             "type": {
-              "summary": "(value: number | null) => void"
+              "summary": "(changes: Partial<{ hours: number | null; minutes: number | null; }>, context: void) => Promise<void>"
             },
             "category": "exposed"
           },
@@ -911,7 +875,7 @@
           }
         }
       },
-      "apiDescription": "## Models\n\nTwo-way bindings. Bind each one with the `v-model` syntax shown next to it — do not pass the prop and listen to its `update:` event separately.\n\n```\nexport type FSDurationFieldModels = {\n  /** @default null */\n  modelValue?: number | null; // v-model=\"...\"\n}\n```\n\n## Props\n\n```\nexport type FSDurationFieldProps = {\n  /** @default null */\n  label?: string | null;\n  /** @default false */\n  required?: boolean;\n  /** @default null */\n  description?: string | null;\n  /** @default false */\n  hideHeader?: boolean;\n  /** @default null */\n  messages?: string[];\n  /** @default false */\n  disabled?: boolean;\n  /** @default [] */\n  rules?: any[];\n  /** @default null */\n  maxDuration?: number | null;\n  /** @default null */\n  minDuration?: number | null;\n}\n```\n\n## Events\n\n```\nexport type FSDurationFieldEvents = {\n  \"update:modelValue\": any[];\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSDurationFieldExposed = {\n  props: LooseRequired<Readonly<ExtractPropTypes<{ label: { type: PropType<string | null>; required: false; default: null; }; description: { type: PropType<string | null>; required: false; default: null; }; modelValue: { type: PropType<number | null>; required: false; default: null; }; maxDuration: { type: PropType<number | null>; required: false; default: null; }; minDuration: { type: PropType<number | null>; required: false; default: null; }; hideHeader: { type: BooleanConstructor; required: false; default: boolean; }; required: { type: BooleanConstructor; required: false; default: boolean; }; rules: { type: PropType<any[]>; required: false; default: () => never[]; }; messages: { type: PropType<string[]>; required: false; default: null; }; disabled: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>;\n  NumberRules: { required: (message?: string | undefined) => (value: string) => string | true; min: (min: number, message?: string | undefined) => (value: string) => string | true; max: (max: number, message?: string | undefined) => (value: string) => string | true; integer: (message?: string | undefined) => (value: string) => string | true; };\n  actualHours: number | null;\n  actualMinutes: number | null;\n  durationRules: any[];\n  onChangeHours: (value: number | null) => void;\n  onChangeMinutes: (value: number | null) => void;\n}\n```",
+      "apiDescription": "## Models\n\nTwo-way bindings. Bind each one with the `v-model` syntax shown next to it — do not pass the prop and listen to its `update:` event separately.\n\n```\nexport type FSDurationFieldModels = {\n  /** @default null */\n  modelValue?: number | null; // v-model=\"...\"\n}\n```\n\n## Props\n\n```\nexport type FSDurationFieldProps = {\n  /** @default null */\n  label?: string | null;\n  /** @default false */\n  required?: boolean;\n  /** @default null */\n  description?: string | null;\n  /** @default false */\n  hideHeader?: boolean;\n  /** @default null */\n  messages?: string[];\n  /** @default false */\n  disabled?: boolean;\n  /** @default [] */\n  rules?: any[];\n  /** @default null */\n  maxDuration?: number | null;\n  /** @default null */\n  minDuration?: number | null;\n}\n```\n\n## Events\n\n```\nexport type FSDurationFieldEvents = {\n  \"update:modelValue\": any[];\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSDurationFieldExposed = {\n  props: LooseRequired<Readonly<ExtractPropTypes<{ label: { type: PropType<string | null>; required: false; default: null; }; description: { type: PropType<string | null>; required: false; default: null; }; modelValue: { type: PropType<number | null>; required: false; default: null; }; maxDuration: { type: PropType<number | null>; required: false; default: null; }; minDuration: { type: PropType<number | null>; required: false; default: null; }; hideHeader: { type: BooleanConstructor; required: false; default: boolean; }; required: { type: BooleanConstructor; required: false; default: boolean; }; rules: { type: PropType<any[]>; required: false; default: () => never[]; }; messages: { type: PropType<string[]>; required: false; default: null; }; disabled: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>;\n  NumberRules: { required: (message?: string | undefined) => (value: string) => string | true; min: (min: number, message?: string | undefined) => (value: string) => string | true; max: (max: number, message?: string | undefined) => (value: string) => string | true; integer: (message?: string | undefined) => (value: string) => string | true; };\n  actualParts: { hours: number | null; minutes: number | null; };\n  durationRules: any[];\n  clampMinutes: (value: number | null) => number | null;\n  update: (changes: Partial<{ hours: number | null; minutes: number | null; }>, context: void) => Promise<void>;\n}\n```",
       "renderer": "vue3"
     }
   }

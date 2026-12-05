@@ -24,6 +24,11 @@
           "id": "shared-components-clock--variations",
           "name": "Variations",
           "snippet": "<template>\n  <FSCol\n    gap=\"20px\"\n  >\n    <FSClock\n      v-model=\"value1\"\n      :slider=\"true\"\n    />\n    <FSDivider />\n    <FSClock\n      v-model=\"value2\"\n      :slider=\"true\"\n    />\n    <FSDivider />\n    <FSClock\n      v-model=\"value3\"\n      :slider=\"false\"\n    />\n    <FSDivider />\n    <FSClock\n      v-model=\"value4\"\n      :disabled=\"true\"\n      :slider=\"true\"\n    />\n  </FSCol>\n</template>\n\n<script lang=\"ts\">\nimport { defineComponent, ref } from \"vue\";\n\nexport default defineComponent({\n  name: \"ClockVariations\",\n  setup() {\n    const value1 = ref(0);\n    const value2 = ref(3600000);\n    const value3 = ref(45900000);\n    const value4 = ref(7200000);\n\n    return {\n      value1,\n      value2,\n      value3,\n      value4\n    };\n  }\n});\n</script>\n"
+        },
+        "shared-components-clock--emits-only-on-change": {
+          "id": "shared-components-clock--emits-only-on-change",
+          "name": "Emits Only On Change",
+          "warning": "No static snippet: the story template could not be resolved statically."
         }
       }
     }

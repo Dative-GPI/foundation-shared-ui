@@ -134,10 +134,10 @@
             "description": "",
             "tags": [],
             "required": false,
-            "type": "\"default\" | \"before-after\" | undefined",
+            "type": "Variant | undefined",
             "schema": {
               "kind": "enum",
-              "type": "\"default\" | \"before-after\" | undefined",
+              "type": "Variant | undefined",
               "schema": [
                 "undefined",
                 "\"default\"",
@@ -182,6 +182,44 @@
                 "undefined",
                 "false",
                 "true"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "startDate",
+            "global": false,
+            "default": "null",
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "string | null | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "string | null | undefined",
+              "schema": [
+                "undefined",
+                "null",
+                "string"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "endDate",
+            "global": false,
+            "default": "null",
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "string | null | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "string | null | undefined",
+              "schema": [
+                "undefined",
+                "null",
+                "string"
               ]
             },
             "declarations": []
@@ -425,26 +463,6 @@
               ]
             },
             "declarations": []
-          },
-          {
-            "name": "startDate",
-            "global": false,
-            "description": "",
-            "tags": [],
-            "required": true,
-            "type": "string",
-            "schema": "string",
-            "declarations": []
-          },
-          {
-            "name": "endDate",
-            "global": false,
-            "description": "",
-            "tags": [],
-            "required": true,
-            "type": "string",
-            "schema": "string",
-            "declarations": []
           }
         ],
         "events": [
@@ -452,10 +470,13 @@
             "name": "update",
             "description": "",
             "tags": [],
-            "type": "any[]",
-            "signature": "(event: \"update\", ...args: any[]): void",
+            "type": "[value: { startDate: string | null; endDate: string | null; }]",
+            "signature": "(event: \"update\", value: { startDate: string | null; endDate: string | null; }): void",
             "schema": [
-              "any"
+              {
+                "kind": "object",
+                "type": "{ startDate: string | null; endDate: string | null; }"
+              }
             ],
             "declarations": []
           },
@@ -463,10 +484,17 @@
             "name": "update:startDate",
             "description": "",
             "tags": [],
-            "type": "any[]",
-            "signature": "(event: \"update:startDate\", ...args: any[]): void",
+            "type": "[value: string | null]",
+            "signature": "(event: \"update:startDate\", value: string | null): void",
             "schema": [
-              "any"
+              {
+                "kind": "enum",
+                "type": "string | null",
+                "schema": [
+                  "null",
+                  "string"
+                ]
+              }
             ],
             "declarations": []
           },
@@ -474,10 +502,17 @@
             "name": "update:endDate",
             "description": "",
             "tags": [],
-            "type": "any[]",
-            "signature": "(event: \"update:endDate\", ...args: any[]): void",
+            "type": "[value: string | null]",
+            "signature": "(event: \"update:endDate\", value: string | null): void",
             "schema": [
-              "any"
+              {
+                "kind": "enum",
+                "type": "string | null",
+                "schema": [
+                  "null",
+                  "string"
+                ]
+              }
             ],
             "declarations": []
           }
@@ -486,10 +521,10 @@
         "exposed": [
           {
             "name": "props",
-            "type": "LooseRequired<Readonly<ExtractPropTypes<{ label: { type: PropType<string | null>; required: false; default: null; }; description: { type: PropType<string | null>; required: false; default: null; }; startDate: { type: StringConstructor; required: true; }; endDate: { type: StringConstructor; required: true; }; variant: { type: PropType<\"default\" | \"before-after\">; required: false; default: string; }; hideHeader: { type: BooleanConstructor; required: false; default: boolean; }; lastPeriod: { type: BooleanConstructor; required: false; default: boolean; }; required: { type: BooleanConstructor; required: false; default: boolean; }; rules: { type: PropType<any[]>; required: false; default: () => never[]; }; messages: { type: PropType<string[]>; required: false; default: null; }; disabled: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ onUpdate?: ((...args: any[]) => any) | undefined; \"onUpdate:startDate\"?: ((...args: any[]) => any) | undefined; \"onUpdate:endDate\"?: ((...args: any[]) => any) | undefined; }> & {}>",
+            "type": "LooseRequired<Readonly<ExtractPropTypes<{ label: { type: PropType<string | null>; required: false; default: null; }; description: { type: PropType<string | null>; required: false; default: null; }; startDate: { type: PropType<string | null>; required: false; default: null; }; endDate: { type: PropType<string | null>; required: false; default: null; }; variant: { type: PropType<Variant>; required: false; default: string; }; hideHeader: { type: BooleanConstructor; required: false; default: boolean; }; lastPeriod: { type: BooleanConstructor; required: false; default: boolean; }; required: { type: BooleanConstructor; required: false; default: boolean; }; rules: { type: PropType<any[]>; required: false; default: () => never[]; }; messages: { type: PropType<string[]>; required: false; default: null; }; disabled: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ onUpdate?: ((value: { startDate: string | null; endDate: string | null; }) => any) | undefined; \"onUpdate:startDate\"?: ((value: string | null) => any) | undefined; \"onUpdate:endDate\"?: ((value: string | null) => any) | undefined; }> & {}>",
             "description": "",
             "tags": [],
-            "schema": "LooseRequired<Readonly<ExtractPropTypes<{ label: { type: PropType<string | null>; required: false; default: null; }; description: { type: PropType<string | null>; required: false; default: null; }; startDate: { type: StringConstructor; required: true; }; endDate: { type: StringConstructor; required: true; }; variant: { type: PropType<\"default\" | \"before-after\">; required: false; default: string; }; hideHeader: { type: BooleanConstructor; required: false; default: boolean; }; lastPeriod: { type: BooleanConstructor; required: false; default: boolean; }; required: { type: BooleanConstructor; required: false; default: boolean; }; rules: { type: PropType<any[]>; required: false; default: () => never[]; }; messages: { type: PropType<string[]>; required: false; default: null; }; disabled: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ onUpdate?: ((...args: any[]) => any) | undefined; \"onUpdate:startDate\"?: ((...args: any[]) => any) | undefined; \"onUpdate:endDate\"?: ((...args: any[]) => any) | undefined; }> & {}>",
+            "schema": "LooseRequired<Readonly<ExtractPropTypes<{ label: { type: PropType<string | null>; required: false; default: null; }; description: { type: PropType<string | null>; required: false; default: null; }; startDate: { type: PropType<string | null>; required: false; default: null; }; endDate: { type: PropType<string | null>; required: false; default: null; }; variant: { type: PropType<Variant>; required: false; default: string; }; hideHeader: { type: BooleanConstructor; required: false; default: boolean; }; lastPeriod: { type: BooleanConstructor; required: false; default: boolean; }; required: { type: BooleanConstructor; required: false; default: boolean; }; rules: { type: PropType<any[]>; required: false; default: () => never[]; }; messages: { type: PropType<string[]>; required: false; default: null; }; disabled: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ onUpdate?: ((value: { startDate: string | null; endDate: string | null; }) => any) | undefined; \"onUpdate:startDate\"?: ((value: string | null) => any) | undefined; \"onUpdate:endDate\"?: ((value: string | null) => any) | undefined; }> & {}>",
             "declarations": []
           },
           {
@@ -508,218 +543,42 @@
             "declarations": []
           },
           {
-            "name": "actualDateSetting",
-            "type": "DateSetting",
+            "name": "actualParts",
+            "type": "TermParts",
             "description": "",
             "tags": [],
             "schema": {
-              "kind": "enum",
-              "type": "DateSetting",
-              "schema": [
-                {
-                  "kind": "literal",
-                  "type": "DateSetting.None",
-                  "value": "0"
-                },
-                {
-                  "kind": "literal",
-                  "type": "DateSetting.PastHours",
-                  "value": "1"
-                },
-                {
-                  "kind": "literal",
-                  "type": "DateSetting.PastDays",
-                  "value": "2"
-                },
-                {
-                  "kind": "literal",
-                  "type": "DateSetting.PastWeeks",
-                  "value": "3"
-                },
-                {
-                  "kind": "literal",
-                  "type": "DateSetting.PastMonths",
-                  "value": "4"
-                },
-                {
-                  "kind": "literal",
-                  "type": "DateSetting.PastYears",
-                  "value": "5"
-                },
-                {
-                  "kind": "literal",
-                  "type": "DateSetting.CurrentHour",
-                  "value": "6"
-                },
-                {
-                  "kind": "literal",
-                  "type": "DateSetting.CurrentDay",
-                  "value": "7"
-                },
-                {
-                  "kind": "literal",
-                  "type": "DateSetting.CurrentWeek",
-                  "value": "8"
-                },
-                {
-                  "kind": "literal",
-                  "type": "DateSetting.CurrentMonth",
-                  "value": "9"
-                },
-                {
-                  "kind": "literal",
-                  "type": "DateSetting.CurrentYear",
-                  "value": "10"
-                },
-                {
-                  "kind": "literal",
-                  "type": "DateSetting.Expression",
-                  "value": "11"
-                },
-                {
-                  "kind": "literal",
-                  "type": "DateSetting.Pick",
-                  "value": "12"
-                },
-                {
-                  "kind": "literal",
-                  "type": "DateSetting.LastDay",
-                  "value": "13"
-                },
-                {
-                  "kind": "literal",
-                  "type": "DateSetting.LastWeek",
-                  "value": "14"
-                },
-                {
-                  "kind": "literal",
-                  "type": "DateSetting.LastMonth",
-                  "value": "15"
-                },
-                {
-                  "kind": "literal",
-                  "type": "DateSetting.LastYear",
-                  "value": "16"
-                },
-                {
-                  "kind": "literal",
-                  "type": "DateSetting.SinceLastDay",
-                  "value": "17"
-                },
-                {
-                  "kind": "literal",
-                  "type": "DateSetting.SinceLastWeek",
-                  "value": "18"
-                },
-                {
-                  "kind": "literal",
-                  "type": "DateSetting.SinceLastMonth",
-                  "value": "19"
-                },
-                {
-                  "kind": "literal",
-                  "type": "DateSetting.SinceLastYear",
-                  "value": "20"
-                },
-                {
-                  "kind": "literal",
-                  "type": "DateSetting.LastPeriod",
-                  "value": "21"
-                },
-                {
-                  "kind": "literal",
-                  "type": "DateSetting.MinutesBeforeAfter",
-                  "value": "22"
-                },
-                {
-                  "kind": "literal",
-                  "type": "DateSetting.HoursBeforeAfter",
-                  "value": "23"
-                },
-                {
-                  "kind": "literal",
-                  "type": "DateSetting.DaysBeforeAfter",
-                  "value": "24"
-                },
-                {
-                  "kind": "literal",
-                  "type": "DateSetting.WeeksBeforeAfter",
-                  "value": "25"
-                },
-                {
-                  "kind": "literal",
-                  "type": "DateSetting.MinutesBefore",
-                  "value": "26"
-                },
-                {
-                  "kind": "literal",
-                  "type": "DateSetting.HoursBefore",
-                  "value": "27"
-                },
-                {
-                  "kind": "literal",
-                  "type": "DateSetting.DaysBefore",
-                  "value": "28"
-                },
-                {
-                  "kind": "literal",
-                  "type": "DateSetting.WeeksBefore",
-                  "value": "29"
-                }
-              ]
+              "kind": "object",
+              "type": "TermParts"
             },
             "declarations": []
           },
           {
-            "name": "actualDateValue",
-            "type": "number",
-            "description": "",
-            "tags": [],
-            "schema": "number",
-            "declarations": []
-          },
-          {
-            "name": "actualStartDate",
-            "type": "string",
-            "description": "",
-            "tags": [],
-            "schema": "string",
-            "declarations": []
-          },
-          {
-            "name": "actualEndDate",
-            "type": "string",
-            "description": "",
-            "tags": [],
-            "schema": "string",
-            "declarations": []
-          },
-          {
-            "name": "actualValue",
-            "type": "[number, number] | null",
-            "description": "",
-            "tags": [],
-            "schema": {
-              "kind": "enum",
-              "type": "[number, number] | null",
-              "schema": [
-                "null",
-                {
-                  "kind": "array",
-                  "type": "[number, number]"
-                }
-              ]
-            },
-            "declarations": []
-          },
-          {
-            "name": "pastSettings",
-            "type": "DateSetting[]",
+            "name": "countedSettings",
+            "type": "(DateSetting | null)[]",
             "description": "",
             "tags": [],
             "schema": {
               "kind": "array",
-              "type": "DateSetting[]"
+              "type": "(DateSetting | null)[]"
+            },
+            "declarations": []
+          },
+          {
+            "name": "pickedDates",
+            "type": "number[] | null",
+            "description": "",
+            "tags": [],
+            "schema": {
+              "kind": "enum",
+              "type": "number[] | null",
+              "schema": [
+                "null",
+                {
+                  "kind": "array",
+                  "type": "number[]"
+                }
+              ]
             },
             "declarations": []
           },
@@ -768,21 +627,6 @@
             "declarations": []
           },
           {
-            "name": "valid",
-            "type": "boolean",
-            "description": "",
-            "tags": [],
-            "schema": {
-              "kind": "enum",
-              "type": "boolean",
-              "schema": [
-                "false",
-                "true"
-              ]
-            },
-            "declarations": []
-          },
-          {
             "name": "onDateSettingInput",
             "type": "(value: DateSetting) => void",
             "description": "",
@@ -794,68 +638,24 @@
             "declarations": []
           },
           {
-            "name": "onDateValueInput",
-            "type": "(value: number | null) => void",
-            "description": "",
-            "tags": [],
-            "schema": {
-              "kind": "event",
-              "type": "(value: number | null): void"
-            },
-            "declarations": []
-          },
-          {
-            "name": "onStartDateInput",
-            "type": "(value: string | null) => void",
-            "description": "",
-            "tags": [],
-            "schema": {
-              "kind": "event",
-              "type": "(value: string | null): void"
-            },
-            "declarations": []
-          },
-          {
-            "name": "onEndDateInput",
-            "type": "(value: string | null) => void",
-            "description": "",
-            "tags": [],
-            "schema": {
-              "kind": "event",
-              "type": "(value: string | null): void"
-            },
-            "declarations": []
-          },
-          {
-            "name": "onCancelPickDates",
-            "type": "() => void",
-            "description": "",
-            "tags": [],
-            "schema": {
-              "kind": "event",
-              "type": "(): void"
-            },
-            "declarations": []
-          },
-          {
-            "name": "parseForPicker",
-            "type": "(value: string, dateFormat?: string) => number | null",
-            "description": "",
-            "tags": [],
-            "schema": {
-              "kind": "event",
-              "type": "(value: string, dateFormat?: string): number | null"
-            },
-            "declarations": []
-          },
-          {
             "name": "onPickDates",
-            "type": "(value: number[]) => void",
+            "type": "(value: number[] | null) => void",
             "description": "",
             "tags": [],
             "schema": {
               "kind": "event",
-              "type": "(value: number[]): void"
+              "type": "(value: number[] | null): void"
+            },
+            "declarations": []
+          },
+          {
+            "name": "update",
+            "type": "(changes: Partial<TermParts>, context: boolean) => Promise<void>",
+            "description": "",
+            "tags": [],
+            "schema": {
+              "kind": "event",
+              "type": "(changes: Partial<TermParts>, context: boolean): Promise<void>"
             },
             "declarations": []
           }
@@ -1001,7 +801,7 @@
           },
           "table": {
             "type": {
-              "summary": "\"default\" | \"before-after\""
+              "summary": "Variant"
             },
             "defaultValue": {
               "summary": "\"default\""
@@ -1048,12 +848,26 @@
           "name": "startDate",
           "description": "",
           "type": {
-            "name": "string",
-            "required": true
+            "name": "union",
+            "value": [
+              {
+                "name": "other",
+                "value": "null",
+                "required": false
+              },
+              {
+                "name": "string",
+                "required": false
+              }
+            ],
+            "required": false
           },
           "table": {
             "type": {
-              "summary": "string"
+              "summary": "string | null"
+            },
+            "defaultValue": {
+              "summary": "null"
             },
             "category": "props"
           }
@@ -1062,12 +876,26 @@
           "name": "endDate",
           "description": "",
           "type": {
-            "name": "string",
-            "required": true
+            "name": "union",
+            "value": [
+              {
+                "name": "other",
+                "value": "null",
+                "required": false
+              },
+              {
+                "name": "string",
+                "required": false
+              }
+            ],
+            "required": false
           },
           "table": {
             "type": {
-              "summary": "string"
+              "summary": "string | null"
+            },
+            "defaultValue": {
+              "summary": "null"
             },
             "category": "props"
           }
@@ -1077,11 +905,11 @@
           "description": "",
           "type": {
             "name": "other",
-            "value": "any[]"
+            "value": "[value: { startDate: string | null; endDate: string | null; }]"
           },
           "table": {
             "type": {
-              "summary": "any[]"
+              "summary": "[value: { startDate: string | null; endDate: string | null; }]"
             },
             "category": "events"
           },
@@ -1094,11 +922,11 @@
           "description": "",
           "type": {
             "name": "other",
-            "value": "any[]"
+            "value": "[value: string | null]"
           },
           "table": {
             "type": {
-              "summary": "any[]"
+              "summary": "[value: string | null]"
             },
             "category": "events"
           },
@@ -1111,11 +939,11 @@
           "description": "",
           "type": {
             "name": "other",
-            "value": "any[]"
+            "value": "[value: string | null]"
           },
           "table": {
             "type": {
-              "summary": "any[]"
+              "summary": "[value: string | null]"
             },
             "category": "events"
           },
@@ -1128,11 +956,11 @@
           "description": "",
           "type": {
             "name": "other",
-            "value": "LooseRequired<Readonly<ExtractPropTypes<{ label: { type: PropType<string | null>; required: false; default: null; }; description: { type: PropType<string | null>; required: false; default: null; }; startDate: { type: StringConstructor; required: true; }; endDate: { type: StringConstructor; required: true; }; variant: { type: PropType<\"default\" | \"before-after\">; required: false; default: string; }; hideHeader: { type: BooleanConstructor; required: false; default: boolean; }; lastPeriod: { type: BooleanConstructor; required: false; default: boolean; }; required: { type: BooleanConstructor; required: false; default: boolean; }; rules: { type: PropType<any[]>; required: false; default: () => never[]; }; messages: { type: PropType<string[]>; required: false; default: null; }; disabled: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ onUpdate?: ((...args: any[]) => any) | undefined; \"onUpdate:startDate\"?: ((...args: any[]) => any) | undefined; \"onUpdate:endDate\"?: ((...args: any[]) => any) | undefined; }> & {}>"
+            "value": "LooseRequired<Readonly<ExtractPropTypes<{ label: { type: PropType<string | null>; required: false; default: null; }; description: { type: PropType<string | null>; required: false; default: null; }; startDate: { type: PropType<string | null>; required: false; default: null; }; endDate: { type: PropType<string | null>; required: false; default: null; }; variant: { type: PropType<Variant>; required: false; default: string; }; hideHeader: { type: BooleanConstructor; required: false; default: boolean; }; lastPeriod: { type: BooleanConstructor; required: false; default: boolean; }; required: { type: BooleanConstructor; required: false; default: boolean; }; rules: { type: PropType<any[]>; required: false; default: () => never[]; }; messages: { type: PropType<string[]>; required: false; default: null; }; disabled: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ onUpdate?: ((value: { startDate: string | null; endDate: string | null; }) => any) | undefined; \"onUpdate:startDate\"?: ((value: string | null) => any) | undefined; \"onUpdate:endDate\"?: ((value: string | null) => any) | undefined; }> & {}>"
           },
           "table": {
             "type": {
-              "summary": "LooseRequired<Readonly<ExtractPropTypes<{ label: { type: PropType<string | null>; required: false; default: null; }; description: { type: PropType<string | null>; required: false; default: null; }; startDate: { type: StringConstructor; required: true; }; endDate: { type: StringConstructor; required: true; }; variant: { type: PropType<\"default\" | \"before-after\">; required: false; default: string; }; hideHeader: { type: BooleanConstructor; required: false; default: boolean; }; lastPeriod: { type: BooleanConstructor; required: false; default: boolean; }; required: { type: BooleanConstructor; required: false; default: boolean; }; rules: { type: PropType<any[]>; required: false; default: () => never[]; }; messages: { type: PropType<string[]>; required: false; default: null; }; disabled: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ onUpdate?: ((...args: any[]) => any); \"onUpdate:startDate\"?: ((...args: any[]) => any) | undefined; \"onUpdate:endDate\"?: ((...args: any[]) => any) | undefined; }> & {}>"
+              "summary": "LooseRequired<Readonly<ExtractPropTypes<{ label: { type: PropType<string | null>; required: false; default: null; }; description: { type: PropType<string | null>; required: false; default: null; }; startDate: { type: PropType<string | null>; required: false; default: null; }; endDate: { type: PropType<string | null>; required: false; default: null; }; variant: { type: PropType<Variant>; required: false; default: string; }; hideHeader: { type: BooleanConstructor; required: false; default: boolean; }; lastPeriod: { type: BooleanConstructor; required: false; default: boolean; }; required: { type: BooleanConstructor; required: false; default: boolean; }; rules: { type: PropType<any[]>; required: false; default: () => never[]; }; messages: { type: PropType<string[]>; required: false; default: null; }; disabled: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ onUpdate?: ((value: { startDate: string | null; endDate: string | null; }) => any); \"onUpdate:startDate\"?: ((value: string | null) => any) | undefined; \"onUpdate:endDate\"?: ((value: string | null) => any) | undefined; }> & {}>"
             },
             "category": "exposed"
           },
@@ -1157,16 +985,16 @@
             "disable": true
           }
         },
-        "actualDateSetting": {
-          "name": "actualDateSetting",
+        "actualParts": {
+          "name": "actualParts",
           "description": "",
           "type": {
             "name": "other",
-            "value": "DateSetting"
+            "value": "TermParts"
           },
           "table": {
             "type": {
-              "summary": "DateSetting"
+              "summary": "TermParts"
             },
             "category": "exposed"
           },
@@ -1174,16 +1002,16 @@
             "disable": true
           }
         },
-        "actualDateValue": {
-          "name": "actualDateValue",
+        "countedSettings": {
+          "name": "countedSettings",
           "description": "",
           "type": {
             "name": "other",
-            "value": "number"
+            "value": "(DateSetting | null)[]"
           },
           "table": {
             "type": {
-              "summary": "number"
+              "summary": "(DateSetting | null)[]"
             },
             "category": "exposed"
           },
@@ -1191,67 +1019,16 @@
             "disable": true
           }
         },
-        "actualStartDate": {
-          "name": "actualStartDate",
+        "pickedDates": {
+          "name": "pickedDates",
           "description": "",
           "type": {
             "name": "other",
-            "value": "string"
+            "value": "number[] | null"
           },
           "table": {
             "type": {
-              "summary": "string"
-            },
-            "category": "exposed"
-          },
-          "control": {
-            "disable": true
-          }
-        },
-        "actualEndDate": {
-          "name": "actualEndDate",
-          "description": "",
-          "type": {
-            "name": "other",
-            "value": "string"
-          },
-          "table": {
-            "type": {
-              "summary": "string"
-            },
-            "category": "exposed"
-          },
-          "control": {
-            "disable": true
-          }
-        },
-        "actualValue": {
-          "name": "actualValue",
-          "description": "",
-          "type": {
-            "name": "other",
-            "value": "[number, number] | null"
-          },
-          "table": {
-            "type": {
-              "summary": "[number, number] | null"
-            },
-            "category": "exposed"
-          },
-          "control": {
-            "disable": true
-          }
-        },
-        "pastSettings": {
-          "name": "pastSettings",
-          "description": "",
-          "type": {
-            "name": "other",
-            "value": "DateSetting[]"
-          },
-          "table": {
-            "type": {
-              "summary": "DateSetting[]"
+              "summary": "number[] | null"
             },
             "category": "exposed"
           },
@@ -1327,23 +1104,6 @@
             "disable": true
           }
         },
-        "valid": {
-          "name": "valid",
-          "description": "",
-          "type": {
-            "name": "other",
-            "value": "boolean"
-          },
-          "table": {
-            "type": {
-              "summary": "boolean"
-            },
-            "category": "exposed"
-          },
-          "control": {
-            "disable": true
-          }
-        },
         "onDateSettingInput": {
           "name": "onDateSettingInput",
           "description": "",
@@ -1361,101 +1121,16 @@
             "disable": true
           }
         },
-        "onDateValueInput": {
-          "name": "onDateValueInput",
-          "description": "",
-          "type": {
-            "name": "other",
-            "value": "(value: number | null) => void"
-          },
-          "table": {
-            "type": {
-              "summary": "(value: number | null) => void"
-            },
-            "category": "exposed"
-          },
-          "control": {
-            "disable": true
-          }
-        },
-        "onStartDateInput": {
-          "name": "onStartDateInput",
-          "description": "",
-          "type": {
-            "name": "other",
-            "value": "(value: string | null) => void"
-          },
-          "table": {
-            "type": {
-              "summary": "(value: string | null) => void"
-            },
-            "category": "exposed"
-          },
-          "control": {
-            "disable": true
-          }
-        },
-        "onEndDateInput": {
-          "name": "onEndDateInput",
-          "description": "",
-          "type": {
-            "name": "other",
-            "value": "(value: string | null) => void"
-          },
-          "table": {
-            "type": {
-              "summary": "(value: string | null) => void"
-            },
-            "category": "exposed"
-          },
-          "control": {
-            "disable": true
-          }
-        },
-        "onCancelPickDates": {
-          "name": "onCancelPickDates",
-          "description": "",
-          "type": {
-            "name": "other",
-            "value": "() => void"
-          },
-          "table": {
-            "type": {
-              "summary": "() => void"
-            },
-            "category": "exposed"
-          },
-          "control": {
-            "disable": true
-          }
-        },
-        "parseForPicker": {
-          "name": "parseForPicker",
-          "description": "",
-          "type": {
-            "name": "other",
-            "value": "(value: string, dateFormat?: string) => number | null"
-          },
-          "table": {
-            "type": {
-              "summary": "(value: string, dateFormat?: string) => number | null"
-            },
-            "category": "exposed"
-          },
-          "control": {
-            "disable": true
-          }
-        },
         "onPickDates": {
           "name": "onPickDates",
           "description": "",
           "type": {
             "name": "other",
-            "value": "(value: number[]) => void"
+            "value": "(value: number[] | null) => void"
           },
           "table": {
             "type": {
-              "summary": "(value: number[]) => void"
+              "summary": "(value: number[] | null) => void"
             },
             "category": "exposed"
           },
@@ -1464,7 +1139,7 @@
           }
         }
       },
-      "apiDescription": "## Models\n\nTwo-way bindings. Bind each one with the `v-model` syntax shown next to it — do not pass the prop and listen to its `update:` event separately.\n\n```\nexport type FSTermFieldModels = {\n  startDate: string; // v-model:startDate=\"...\"\n  endDate: string; // v-model:endDate=\"...\"\n}\n```\n\n## Props\n\n```\nexport type FSTermFieldProps = {\n  /** @default null */\n  label?: string | null;\n  /** @default false */\n  required?: boolean;\n  /** @default null */\n  description?: string | null;\n  /** @default false */\n  hideHeader?: boolean;\n  /** @default null */\n  messages?: string[];\n  /** @default false */\n  disabled?: boolean;\n  /** @default \"default\" */\n  variant?: \"default\" | \"before-after\";\n  /** @default [] */\n  rules?: any[];\n  /** @default false */\n  lastPeriod?: boolean;\n}\n```\n\n## Events\n\n```\nexport type FSTermFieldEvents = {\n  update: any[];\n  \"update:startDate\": any[];\n  \"update:endDate\": any[];\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSTermFieldExposed = {\n  props: LooseRequired<Readonly<ExtractPropTypes<{ label: { type: PropType<string | null>; required: false; default: null; }; description: { type: PropType<string | null>; required: false; default: null; }; startDate: { type: StringConstructor; required: true; }; endDate: { type: StringConstructor; required: true; }; variant: { type: PropType<\"default\" | \"before-after\">; required: false; default: string; }; hideHeader: { type: BooleanConstructor; required: false; default: boolean; }; lastPeriod: { type: BooleanConstructor; required: false; default: boolean; }; required: { type: BooleanConstructor; required: false; default: boolean; }; rules: { type: PropType<any[]>; required: false; default: () => never[]; }; messages: { type: PropType<string[]>; required: false; default: null; }; disabled: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ onUpdate?: ((...args: any[]) => any) | undefined; \"onUpdate:startDate\"?: ((...args: any[]) => any) | undefined; \"onUpdate:endDate\"?: ((...args: any[]) => any) | undefined; }> & {}>;\n  dateTimeRangeDialog: boolean;\n  actualDateSetting: DateSetting;\n  actualDateValue: number;\n  actualStartDate: string;\n  actualEndDate: string;\n  actualValue: [number, number] | null;\n  pastSettings: DateSetting[];\n  DateSetting: typeof DateSetting;\n  NumberRules: { required: (message?: string | undefined) => (value: string) => string | true; min: (min: number, message?: string | undefined) => (value: string) => string | true; max: (max: number, message?: string | undefined) => (value: string) => string | true; integer: (message?: string | undefined) => (value: string) => string | true; };\n  DateRules: { required: (message?: string | undefined) => (value: string) => string | true; min: (min: number, message?: string | undefined) => (value: number) => string | true; max: (max: number, message?: string | undefined) => (value: number) => string | true; validateExpression: (variant?: \"default\" | \"before-after\" | undefined) => (value: string) => boolean; };\n  TextRules: { required: (message?: string | undefined) => (value: string) => string | true; copy: (original: string, message?: string | undefined) => (value: string) => string | true; min: (min: number, message?: string | undefined) => (value: string) => string | true; max: (max: number, message?: string | undefined) => (value: string) => string | true; email: (message?: string | undefined) => (value: string) => string | true; phone: (message?: string | undefined) => (value: string) => string | true; digit: (message?: string | undefined) => (value: string) => string | true; uppercase: (message?: string | undefined) => (value: string) => string | true; lowercase: (message?: string | undefined) => (value: string) => string | true; special: (message?: string | undefined) => (value: string) => string | true; different: (original: string, message?: string | undefined) => (value: string) => string | true; outside: (values: string[], message?: string | undefined) => (value: string) => string | true; inside: (values: string[], message?: string | undefined) => (value: string) => string | true; operation: (operands: string[], variables: string[], message?: string | undefined) => (value: string) => string | true; singleWord: (message?: string | undefined) => (value: string) => string | true; };\n  valid: boolean;\n  onDateSettingInput: (value: DateSetting) => void;\n  onDateValueInput: (value: number | null) => void;\n  onStartDateInput: (value: string | null) => void;\n  onEndDateInput: (value: string | null) => void;\n  onCancelPickDates: () => void;\n  parseForPicker: (value: string, dateFormat?: string) => number | null;\n  onPickDates: (value: number[]) => void;\n}\n```",
+      "apiDescription": "## Models\n\nTwo-way bindings. Bind each one with the `v-model` syntax shown next to it — do not pass the prop and listen to its `update:` event separately.\n\n```\nexport type FSTermFieldModels = {\n  /** @default null */\n  startDate?: string | null; // v-model:startDate=\"...\"\n  /** @default null */\n  endDate?: string | null; // v-model:endDate=\"...\"\n}\n```\n\n## Props\n\n```\nexport type FSTermFieldProps = {\n  /** @default null */\n  label?: string | null;\n  /** @default false */\n  required?: boolean;\n  /** @default null */\n  description?: string | null;\n  /** @default false */\n  hideHeader?: boolean;\n  /** @default null */\n  messages?: string[];\n  /** @default false */\n  disabled?: boolean;\n  /** @default \"default\" */\n  variant?: Variant;\n  /** @default [] */\n  rules?: any[];\n  /** @default false */\n  lastPeriod?: boolean;\n}\n```\n\n## Events\n\n```\nexport type FSTermFieldEvents = {\n  update: [value: { startDate: string | null; endDate: string | null; }];\n  \"update:startDate\": [value: string | null];\n  \"update:endDate\": [value: string | null];\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSTermFieldExposed = {\n  props: LooseRequired<Readonly<ExtractPropTypes<{ label: { type: PropType<string | null>; required: false; default: null; }; description: { type: PropType<string | null>; required: false; default: null; }; startDate: { type: PropType<string | null>; required: false; default: null; }; endDate: { type: PropType<string | null>; required: false; default: null; }; variant: { type: PropType<Variant>; required: false; default: string; }; hideHeader: { type: BooleanConstructor; required: false; default: boolean; }; lastPeriod: { type: BooleanConstructor; required: false; default: boolean; }; required: { type: BooleanConstructor; required: false; default: boolean; }; rules: { type: PropType<any[]>; required: false; default: () => never[]; }; messages: { type: PropType<string[]>; required: false; default: null; }; disabled: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ onUpdate?: ((value: { startDate: string | null; endDate: string | null; }) => any) | undefined; \"onUpdate:startDate\"?: ((value: string | null) => any) | undefined; \"onUpdate:endDate\"?: ((value: string | null) => any) | undefined; }> & {}>;\n  dateTimeRangeDialog: boolean;\n  actualParts: TermParts;\n  countedSettings: (DateSetting | null)[];\n  pickedDates: number[] | null;\n  DateSetting: typeof DateSetting;\n  NumberRules: { required: (message?: string | undefined) => (value: string) => string | true; min: (min: number, message?: string | undefined) => (value: string) => string | true; max: (max: number, message?: string | undefined) => (value: string) => string | true; integer: (message?: string | undefined) => (value: string) => string | true; };\n  DateRules: { required: (message?: string | undefined) => (value: string) => string | true; min: (min: number, message?: string | undefined) => (value: number) => string | true; max: (max: number, message?: string | undefined) => (value: number) => string | true; validateExpression: (variant?: \"default\" | \"before-after\" | undefined) => (value: string) => boolean; };\n  TextRules: { required: (message?: string | undefined) => (value: string) => string | true; copy: (original: string, message?: string | undefined) => (value: string) => string | true; min: (min: number, message?: string | undefined) => (value: string) => string | true; max: (max: number, message?: string | undefined) => (value: string) => string | true; email: (message?: string | undefined) => (value: string) => string | true; phone: (message?: string | undefined) => (value: string) => string | true; digit: (message?: string | undefined) => (value: string) => string | true; uppercase: (message?: string | undefined) => (value: string) => string | true; lowercase: (message?: string | undefined) => (value: string) => string | true; special: (message?: string | undefined) => (value: string) => string | true; different: (original: string, message?: string | undefined) => (value: string) => string | true; outside: (values: string[], message?: string | undefined) => (value: string) => string | true; inside: (values: string[], message?: string | undefined) => (value: string) => string | true; operation: (operands: string[], variables: string[], message?: string | undefined) => (value: string) => string | true; singleWord: (message?: string | undefined) => (value: string) => string | true; };\n  onDateSettingInput: (value: DateSetting) => void;\n  onPickDates: (value: number[] | null) => void;\n  update: (changes: Partial<TermParts>, context: boolean) => Promise<void>;\n}\n```",
       "renderer": "vue3"
     }
   }
