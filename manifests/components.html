@@ -620,13 +620,13 @@
 <header>
   <div class="wrap">
     <h1>Manifest Debugger</h1>
-    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">4/206 API errors</a><a class="filter-pill info" data-k="infos" href="#filter-infos">206/206 infos</a><a class="filter-pill" data-k="no-api" href="#filter-no-api">3/206 without API description</a><span class="filter-pill ok" aria-disabled="true">464 stories ok</span><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">184/464 incomplete snippets</a><a class="filter-pill ok" data-k="docs" href="#filter-docs">1 doc ok</a></div>
+    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">4/206 API errors</a><a class="filter-pill info" data-k="infos" href="#filter-infos">206/206 infos</a><a class="filter-pill" data-k="no-api" href="#filter-no-api">3/206 without API description</a><span class="filter-pill ok" aria-disabled="true">465 stories ok</span><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">184/465 incomplete snippets</a><a class="filter-pill ok" data-k="docs" href="#filter-docs">1 doc ok</a></div>
   </div>
 </header>
 <main>
   <div class="wrap">
     <div class="note ok" style="margin-bottom: 16px;">
-              Using <code>vue-component-meta</code>. Generation took <strong>0.1s</strong>.
+              Using <code>vue-component-meta</code>. Generation took <strong>0.0s</strong>.
             </div>
     <h2 class="section-title">Components</h2>
     <div class="grid" role="list">
@@ -35603,7 +35603,7 @@ export type FSStatusExposed = {
       <div class="badges">
         <label for="c-162-shared-components-statusrichcard-props" class="badge ok as-toggle">API description</label>
         <label for="c-162-shared-components-statusrichcard-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-162-shared-components-statusrichcard-stories" class="badge ok as-toggle">5 stories · 3 incomplete</label>
+        <label for="c-162-shared-components-statusrichcard-stories" class="badge ok as-toggle">6 stories · 3 incomplete</label>
         
         
       </div>
@@ -35659,12 +35659,14 @@ export type FSStatusRichCardProps = {
   color?: string | null;
   /** @default null */
   title?: string | null;
+  /** @default null */
+  modelStatus?: FSModelStatus | null;
+  /** @default null */
+  statusGroup?: FSDeviceStatusGroup | null;
   /** @default 2 */
   titleClamp?: number;
   /** @default false */
   fillBackground?: boolean;
-  modelStatus: FSModelStatus;
-  statusGroup: FSDeviceStatusGroup;
 }
 ```
 
@@ -35685,7 +35687,7 @@ Available on the component instance through a template ref.
 
 ```
 export type FSStatusRichCardExposed = {
-  props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ height: { type: PropType&lt;string | number | string[] | number[] | null&gt;; required: false; default: string; }; width: { type: PropType&lt;string | number | string[] | number[] | null&gt;; required: false; default: string; }; padding: { type: PropType&lt;string | number | string[] | number[] | null&gt;; required: false; default: string; }; gap: { type: PropType&lt;string | number | string[] | number[] | null&gt;; required: false; default: string; }; title: { type: PropType&lt;string | null&gt;; required: false; default: null; }; titleClamp: { type: NumberConstructor; required: false; default: number; }; color: { type: PropType&lt;string | null&gt;; required: false; default: null; }; fillBackground: { type: BooleanConstructor; required: false; default: boolean; }; modelStatus: { type: PropType&lt;FSModelStatus | undefined&gt;; required: true; }; statusGroup: { type: PropType&lt;FSDeviceStatusGroup | undefined&gt;; required: true; }; }&gt;&gt; &amp; Readonly&lt;{}&gt; &amp; {}&gt;;
+  props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ height: { type: PropType&lt;string | number | string[] | number[] | null&gt;; required: false; default: string; }; width: { type: PropType&lt;string | number | string[] | number[] | null&gt;; required: false; default: string; }; padding: { type: PropType&lt;string | number | string[] | number[] | null&gt;; required: false; default: string; }; gap: { type: PropType&lt;string | number | string[] | number[] | null&gt;; required: false; default: string; }; title: { type: PropType&lt;string | null&gt;; required: false; default: null; }; titleClamp: { type: NumberConstructor; required: false; default: number; }; color: { type: PropType&lt;string | null&gt;; required: false; default: null; }; fillBackground: { type: BooleanConstructor; required: false; default: boolean; }; modelStatus: { type: PropType&lt;FSModelStatus | null&gt;; required: false; default: null; }; statusGroup: { type: PropType&lt;FSDeviceStatusGroup | null&gt;; required: false; default: null; }; }&gt;&gt; &amp; Readonly&lt;{}&gt; &amp; {}&gt;;
   value: string | null;
   icon: string | null;
 }
@@ -35847,6 +35849,22 @@ export default defineComponent({
               
               
               <div class="snippet-warning">No static snippet: the `render` function could not be resolved statically.</div>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Without Model Status</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>&lt;script lang=&quot;ts&quot; setup&gt;
+import FSStatusRichCard from &#39;@dative-gpi/foundation-shared-components/components/deviceOrganisations/FSStatusRichCard.vue&#39;;
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;FSStatusRichCard title=&quot;Status label&quot; /&gt;
+&lt;/template&gt;</code></pre>
+              
             </div>
         </div>
     
@@ -46966,6 +46984,10 @@ Stories that check it: `core-components-tiles-folder--selection-emits-once`, `sh
   cast written to get past the types can go.
 - `font=&quot;text-h4&quot;` is removed from `FSText`, `FSLabel` and `FSDivider`, as from the design system: use another font.
 - `useRouting` also accepts any `RouteLocationRaw`. Nothing to do.
+- `FSStatusRichCard` `statusGroup` and `modelStatus` are optional (default `null`): a card shows its model status alone
+  without a Vue warning (story `shared-components-statusrichcard--clickable`), and renders nothing without a model status,
+  as when the device is not loaded yet (story `shared-components-statusrichcard--without-model-status`). Nothing to do; a
+  `| undefined` written in your code for these props can become `| null`.
 - Props that hold an optional value accept `null`, the library&#39;s &quot;no value&quot;: `FSAggregationSelector` `modelValue`
   (default `null`), `FSRadioGroup` `modelValue`, `FSDeviceOrganisationTileUI` `deviceConnectivity`, and
   `FSTimeStepField` `modelValue`, which is no longer required (default `null`, story

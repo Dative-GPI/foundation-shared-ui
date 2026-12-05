@@ -29,6 +29,45 @@
           "id": "shared-components-statusrichcard--other-clickable",
           "name": "Other Clickable",
           "warning": "No static snippet: the `render` function could not be resolved statically."
+        },
+        "shared-components-statusrichcard--without-model-status": {
+          "id": "shared-components-statusrichcard--without-model-status",
+          "name": "Without Model Status",
+          "snippet": "<script lang=\"ts\" setup>\nimport FSStatusRichCard from '@dative-gpi/foundation-shared-components/components/deviceOrganisations/FSStatusRichCard.vue';\n</script>\n\n<template>\n  <FSStatusRichCard title=\"Status label\" />\n</template>",
+          "template": [
+            "<script lang=\"ts\" setup>\nimport FSStatusRichCard from '@dative-gpi/foundation-shared-components/components/deviceOrganisations/FSStatusRichCard.vue';\n</script>\n\n<template>\n  <FSStatusRichCard",
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": " title=\"Status label\"",
+              "space": " "
+            },
+            {
+              "kind": "props",
+              "except": [
+                "title",
+                "footer",
+                "corner"
+              ],
+              "separator": " ",
+              "spread": true,
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "slots",
+              "slots": [
+                "footer",
+                "corner"
+              ],
+              "indent": "    ",
+              "spread": true,
+              "tag": "FSStatusRichCard",
+              "closing": " />",
+              "text": " />"
+            },
+            "\n</template>"
+          ]
         }
       }
     }
