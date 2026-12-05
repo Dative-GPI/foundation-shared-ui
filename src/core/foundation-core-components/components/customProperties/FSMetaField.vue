@@ -195,7 +195,8 @@ export default defineComponent({
         case PropertyDataType.Boolean:
         case PropertyDataType.DateTime:
         case PropertyDataType.Number:
-          if (value) {
+          // `0` et `false` sont des valeurs ; seul un champ vide (`null`) n'en a pas.
+          if (value != null) {
             emit("update:modelValue", value.toString());
             break;
           }

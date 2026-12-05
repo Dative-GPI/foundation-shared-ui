@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/vue3-vite';
+import { expect, fn } from "storybook/test";
 import { addComponentEmits } from '@/utils/properties';
 
 import { PropertyDataType, PropertyEntity } from '@dative-gpi/foundation-shared-domain/enums';
@@ -162,4 +163,66 @@ export const Date: Story = {
     },
     label: "Label",
   },
+};
+
+// `0` est une valeur : le champ l'émet (il émettait `null`).
+export const NumberZeroIsAValue: Story = {
+  args: {
+    modelValue: "3",
+    customProperty: new CustomPropertyInfos({
+      id: "10",
+      code: "number",
+      label: "Number",
+      categoryLabel: "Category",
+      index: 0,
+      entity: 1,
+      dataType: PropertyDataType.Number,
+      readOnlyCore: false,
+      readOnlyAdmin: false,
+      defaultValue: "",
+      history: false,
+      historySize: 0,
+      colorful: false,
+      colorMap: [],
+      useOnlyAllowedValues: false,
+      allowedValues: {}
+    }),
+    label: "Number",
+    "onUpdate:modelValue": fn()
+  },
+  play: async ({ canvas, userEvent, args }) => {
+    await userEvent.type(await canvas.findByDisplayValue("3"), "0", { initialSelectionStart: 0, initialSelectionEnd: 1 });
+    await expect(args["onUpdate:modelValue"]).toHaveBeenLastCalledWith("0");
+  }
+};
+
+// `false` est une valeur : décocher émet `"false"` (le champ émettait `null`).
+export const BooleanFalseIsAValue: Story = {
+  args: {
+    modelValue: "true",
+    customProperty: new CustomPropertyInfos({
+      id: "11",
+      code: "boolean",
+      label: "Boolean",
+      categoryLabel: "Category",
+      index: 0,
+      entity: 1,
+      dataType: PropertyDataType.Boolean,
+      readOnlyCore: false,
+      readOnlyAdmin: false,
+      defaultValue: "",
+      history: false,
+      historySize: 0,
+      colorful: false,
+      colorMap: [],
+      useOnlyAllowedValues: false,
+      allowedValues: {}
+    }),
+    label: "Boolean",
+    "onUpdate:modelValue": fn()
+  },
+  play: async ({ canvasElement, userEvent, args }) => {
+    await userEvent.click(canvasElement.querySelector("input[type=checkbox]")!);
+    await expect(args["onUpdate:modelValue"]).toHaveBeenLastCalledWith("false");
+  }
 };
