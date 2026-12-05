@@ -145,6 +145,80 @@ Stories that check it: `shared-components-input-fields-numberfield--emptied-emit
 of `shared-components-input-fields-timefield`, `shared-components-input-fields-timestepfield`,
 `shared-components-input-fields-periodicfield` and `shared-components-mapaddressfield`.
 
+### More fields emit `null` when emptied ([#PR](https://github.com/Dative-GPI/foundation-shared-ui/pull/PR))
+
+The rule above now covers the other fields built from several parts:
+
+| Component | Emptied, it emitted | It emits |
+|---|---|---|
+| `FSDurationField` (hours and minutes) | `0` | `null` |
+| `FSTermField` (number of "Past x days", "x hours before"…) | the period with `1` (`now - 1d`) | `null` for `startDate` and `endDate` |
+| `FSTermField` (an empty or invalid expression) | nothing: the parent kept the previous period | `null` for `startDate` and `endDate` |
+
+`FSDurationField`: hours emptied with minutes left still give the minutes (`30` minutes). `FSTermField`: the setting
+stays selected while the period is `null`; type a number again and the field emits the period. "Pick dates" changes the
+setting once the dates are picked: cancelling the dialog leaves the previous setting.
+
+`FSTermField` `startDate` and `endDate` are optional and accept `null` (default `null`, the field then shows no
+setting). `FSRangePicker`, `FSInstantPicker` and `FSDateSelectPresetConfiguration` pass the `null` period on to your
+application, and accept it back: the pickers hide their slider until there is a period. `FSSelectDateSetting`
+`modelValue` accepts `null` (nothing selected).
+
+To check in your application: a period bound to one of these components can now be `null`. Decide what the screen does
+without a period, for example load nothing. In DAT-Foundation, `FSTermField` in `MainAlertsList`, `BaseAnalysis`,
+`GraphSectionEditable`, `GraphSectionNoEditable`, `DeviceOrganisationConnectivityAlertsList`,
+`MainConnectivityAlertsList`, `DashboardRightHeader`, `EditDashboardDatePreset`, `OptionDashboardDatePreset`,
+`ScenarioAlertInfo`, `DatePresetWidget`, `DashboardBaseView`; `FSDateSelectPresetConfiguration` in
+`AbsoluteProfitsConfiguration`, `ChartConfiguration`, `RelativeProfitsConfiguration`.
+
+```vue
+<template>
+  <FSTermField
+    v-model:startDate="startDate"
+    v-model:endDate="endDate"
+  />
+</template>
+
+<script lang="ts">
+import { computed, defineComponent, ref, watch } from "vue";
+
+import { useAlerts } from "@dative-gpi/foundation-core-services/composables";
+
+export default defineComponent({
+  name: "AlertsPeriod",
+  setup() {
+    const { getMany: getManyAlerts } = useAlerts();
+
+    const startDate = ref<string | null>("now - 1d");
+    const endDate = ref<string | null>("now");
+
+    // No period (a number or an expression emptied in the field): nothing to load.
+    const filters = computed(() => startDate.value == null || endDate.value == null
+      ? null
+      : { startDate: startDate.value, endDate: endDate.value });
+
+    watch(filters, () => {
+      if (filters.value != null) {
+        getManyAlerts(filters.value);
+      }
+    }, { immediate: true });
+
+    return { startDate, endDate };
+  }
+});
+</script>
+```
+
+Also, with nothing to do:
+
+- `FSClock` and `FSPlotPerSelector` no longer emit back a value your application sets; `FSPlotPerSelector` emits
+  "Personalized" without a grouping as `{ plotPer: PlotPer.Grouping, groupingId: null }`, as before.
+- `FSColorField` follows an `opacityValue` changed alone (it waited for a `modelValue` change).
+
+Stories that check it: the `emptied-part` story of `shared-components-input-fields-durationfield` and
+`shared-components-input-fields-termfield`, `shared-components-clock--emits-only-on-change`,
+`core-components-selects-plotperselector--emits-only-on-change`.
+
 ### Other fixes
 
 - `FSInstantPicker`, `FSRangePicker`: the playback timer stops when the picker is unmounted (stories
