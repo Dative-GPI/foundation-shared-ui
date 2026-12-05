@@ -37,7 +37,7 @@
 
 <script lang="ts">
 import { computed, defineComponent, ref, type PropType, type StyleValue } from "vue";
-import { type RouteLocation } from "vue-router";
+import { type RouteLocationRaw } from "vue-router";
 
 import { sizeToVar } from "@dative-gpi/foundation-shared-components/utils";
 import { useColors } from "@dative-gpi/foundation-shared-components/composables";
@@ -74,15 +74,17 @@ export default defineComponent({
       default: null
     },
     to: {
-      type: Object as PropType<RouteLocation | null>,
+      type: [String, Object] as PropType<RouteLocationRaw | null>,
       default: null
     },
     href: {
       type: String as PropType<string | null>,
       default: null
     },
+    // The parent's click listener, read to know whether the card is clickable. Vue merges two listeners
+    // (an @click and an onClick from a v-bind, like a Vuetify activator's props) into an array.
     onClick: {
-      type: Function as PropType<(event: MouseEvent) => void | null>,
+      type: [Function, Array] as PropType<((event: MouseEvent) => void) | ((event: MouseEvent) => void)[] | null>,
       required: false,
       default: null
     },

@@ -534,7 +534,7 @@ export default defineComponent({
       default: "label"
     },
     modelValue: {
-      type: [Array, String, Object] as PropType<string[] | string | null | any>,
+      type: [Array, String, Number, Object] as PropType<string[] | string | number | null | any>,
       required: false,
       default: null
     },

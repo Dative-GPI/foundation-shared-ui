@@ -168,7 +168,7 @@
 
 <script lang="ts">
 import { computed, defineComponent, type PropType, ref, watch } from "vue";
-import { type RouteLocation } from "vue-router";
+import { type RouteLocationRaw } from "vue-router";
 import _ from "lodash";
 
 import { ConnectivityStatus, DeviceExplorerElementType } from "@dative-gpi/foundation-shared-domain/enums";
@@ -225,7 +225,7 @@ export default defineComponent({
       default: false
     },
     itemTo: {
-      type: Function as PropType<(item: DeviceExplorerElementInfos) => Partial<RouteLocation>>,
+      type: Function as PropType<(item: DeviceExplorerElementInfos) => RouteLocationRaw>,
       required: false
     },
     alertTo: {

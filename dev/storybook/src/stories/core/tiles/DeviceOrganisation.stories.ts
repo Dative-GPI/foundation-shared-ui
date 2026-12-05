@@ -1,9 +1,13 @@
+import { h } from "vue";
 import type { Meta, StoryObj } from '@storybook/vue3-vite';
 import { expect, fn } from "storybook/test";
 
 import { findTileCheckbox } from "../../utils/selection";
 
 import FSDeviceOrganisationTile from "@dative-gpi/foundation-core-components/components/tiles/FSDeviceOrganisationTile.vue";
+
+import DeviceOrganisationVariations from "./examples/DeviceOrganisationVariations.vue";
+import DeviceOrganisationVariationsSource from "./examples/DeviceOrganisationVariations.vue?raw";
 
 const meta = {
   title: 'Core/Components/Tiles/DeviceOrganisation',
@@ -17,38 +21,15 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Variations: Story = {
+export const Default: Story = {
   args: {
-    args: {
-      values: [
-          "1",
-          "2",
-          "3"
-      ],
-      selected: [
-        false,
-        false,
-        false
-      ]
-    }
-  },
-  render: (args) => ({
-    components: { FSDeviceOrganisationTile },
-    props: Object.keys(args),
-    setup() {
-      return { ...args };
-    },
-    template: `
-    <div style="display: flex; gap: 10px; flex-wrap: wrap; width: 100vw;">
-      <FSDeviceOrganisationTile
-        v-for="(deviceOrganisationId, index) in args.values"
-        :key="index"
-        :deviceOrganisationId="deviceOrganisationId"
-        @auxclick="args.values.pop()"
-        v-model="args.selected[index]"
-      />
-    </div>`
-  })
+    deviceOrganisationId: "1"
+  }
+};
+
+export const Variations: Story = {
+  render: () => h(DeviceOrganisationVariations),
+  parameters: { controls: { disable: true }, docs: { source: { code: DeviceOrganisationVariationsSource } } }
 }
 
 // Le parent reçoit un seul update:modelValue par clic.

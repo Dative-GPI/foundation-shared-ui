@@ -25,8 +25,9 @@ export default defineComponent({
   },
   props: {
     modelValue : {
-      type: Number as PropType<AggregationType>,
-      required: false
+      type: Number as PropType<AggregationType | null>,
+      required: false,
+      default: null
     },
     label : {
       type: String,

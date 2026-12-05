@@ -53,7 +53,7 @@
 
 <script lang="ts">
 import _ from "lodash";
-import type { RouteLocation } from "vue-router";
+import type { RouteLocationRaw } from "vue-router";
 import { defineComponent, type PropType, watch } from "vue";
 
 import { useFolders } from "@dative-gpi/foundation-core-services/composables";
@@ -86,7 +86,7 @@ export default defineComponent({
       required: false
     },
     itemTo: {
-      type: Function as PropType<(item: DashboardInfos) => Partial<RouteLocation>>,
+      type: Function as PropType<(item: DashboardInfos) => RouteLocationRaw>,
       required: false
     },
     modelValue: {

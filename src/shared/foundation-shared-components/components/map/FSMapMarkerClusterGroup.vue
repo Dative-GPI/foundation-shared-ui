@@ -5,6 +5,7 @@
 <script lang="ts">
 import { inject, provide, ref, type Ref, onUnmounted } from "vue";
 
+import type {} from "leaflet.markercluster";
 import { LatLngBounds, type Map, MarkerClusterGroup, divIcon } from "leaflet";
 
 import { clusterMarkerHtml } from "../../utils/leafletMarkers";

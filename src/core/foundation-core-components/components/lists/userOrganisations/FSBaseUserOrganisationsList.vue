@@ -110,7 +110,7 @@
 
 <script lang="ts">
 import { defineComponent, type PropType, watch } from "vue";
-import { type RouteLocation } from "vue-router";
+import { type RouteLocationRaw } from "vue-router";
 import _ from "lodash";
 
 import { useDateFormat } from "@dative-gpi/foundation-shared-services/composables";
@@ -150,7 +150,7 @@ export default defineComponent({
       default: null
     },
     itemTo: {
-      type: Function as PropType<(item: UserOrganisationInfos) => Partial<RouteLocation>>,
+      type: Function as PropType<(item: UserOrganisationInfos) => RouteLocationRaw>,
       required: false
     },
     selectable: {

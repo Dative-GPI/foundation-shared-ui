@@ -54,7 +54,7 @@
 <script lang="ts">
 import type { PropType} from "vue";
 import { defineComponent, watch } from "vue";
-import type { RouteLocation } from "vue-router";
+import type { RouteLocationRaw } from "vue-router";
 import _ from "lodash";
 
 import type { RoleOrganisationTypeFilters, RoleOrganisationTypeInfos } from "@dative-gpi/foundation-core-domain/models";
@@ -88,7 +88,7 @@ export default defineComponent({
       default: null
     },
     itemTo: {
-      type: Function as PropType<(item: RoleOrganisationTypeInfos) => Partial<RouteLocation>>,
+      type: Function as PropType<(item: RoleOrganisationTypeInfos) => RouteLocationRaw>,
       required: false
     },
     selectable: {

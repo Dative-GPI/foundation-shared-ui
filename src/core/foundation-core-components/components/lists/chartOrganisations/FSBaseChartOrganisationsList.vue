@@ -101,7 +101,7 @@
 
 <script lang="ts">
 import { computed, defineComponent, type PropType, watch } from "vue";
-import type { RouteLocation } from "vue-router";
+import type { RouteLocationRaw } from "vue-router";
 import _ from "lodash";
 
 import { ChartType } from "@dative-gpi/foundation-shared-domain/enums";
@@ -145,7 +145,7 @@ export default defineComponent({
       default: null
     },
     itemTo: {
-      type: Function as PropType<(item: ChartOrganisationInfos) => Partial<RouteLocation>>,
+      type: Function as PropType<(item: ChartOrganisationInfos) => RouteLocationRaw>,
       required: false
     },
     modelValue: {

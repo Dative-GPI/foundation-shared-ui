@@ -98,7 +98,7 @@ export default defineComponent({
       default: CardVariants.Full
     },
     color: {
-      type: String as PropType<ColorBase>,
+      type: [Array, String] as PropType<ColorBase | ColorBase[]>,
       required: false,
       default: ColorEnum.Primary
     },

@@ -54,7 +54,7 @@ export default defineComponent({
       default: null
     },
     modelValue: {
-      type: [String, Boolean, Number],
+      type: [String, Boolean, Number] as PropType<string | boolean | number | null>,
       required: false,
       default: 0
     },
