@@ -330,7 +330,7 @@
         "slots": [],
         "exposed": [
           {
-            "name": "innerPlaceholder",
+            "name": "selectionPlaceholder",
             "type": "string | null",
             "description": "",
             "tags": [],
@@ -345,7 +345,7 @@
             "declarations": []
           },
           {
-            "name": "innerItems",
+            "name": "itemsWithTags",
             "type": "{ id: string; label: string; isCustom: boolean; }[]",
             "description": "",
             "tags": [],
@@ -484,8 +484,8 @@
             "disable": true
           }
         },
-        "innerPlaceholder": {
-          "name": "innerPlaceholder",
+        "selectionPlaceholder": {
+          "name": "selectionPlaceholder",
           "description": "",
           "type": {
             "name": "other",
@@ -501,8 +501,8 @@
             "disable": true
           }
         },
-        "innerItems": {
-          "name": "innerItems",
+        "itemsWithTags": {
+          "name": "itemsWithTags",
           "description": "",
           "type": {
             "name": "other",
@@ -570,7 +570,7 @@
           }
         }
       },
-      "apiDescription": "## Models\n\nTwo-way bindings. Bind each one with the `v-model` syntax shown next to it — do not pass the prop and listen to its `update:` event separately.\n\n```\nexport type FSAutocompleteTagModels = {\n  /** @default [] */\n  modelValue?: { id: string; label: string; isCustom: boolean; }[] | null; // v-model=\"...\"\n}\n```\n\n## Props\n\n```\nexport type FSAutocompleteTagProps = {\n  /** @default null */\n  placeholder?: string | null;\n  /** @default [] */\n  items?: { id: string; label: string; isCustom: boolean; }[];\n}\n```\n\n## Events\n\n```\nexport type FSAutocompleteTagEvents = {\n  \"update:modelValue\": any[];\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSAutocompleteTagExposed = {\n  innerPlaceholder: string | null;\n  innerItems: { id: string; label: string; isCustom: boolean; }[];\n  onUpdateModelValue: (value: string[] | null) => void;\n  onAddItem: (value: string) => void;\n  onKeydown: (event: KeyboardEvent) => void;\n}\n```",
+      "apiDescription": "## Models\n\nTwo-way bindings. Bind each one with the `v-model` syntax shown next to it — do not pass the prop and listen to its `update:` event separately.\n\n```\nexport type FSAutocompleteTagModels = {\n  /** @default [] */\n  modelValue?: { id: string; label: string; isCustom: boolean; }[] | null; // v-model=\"...\"\n}\n```\n\n## Props\n\n```\nexport type FSAutocompleteTagProps = {\n  /** @default null */\n  placeholder?: string | null;\n  /** @default [] */\n  items?: { id: string; label: string; isCustom: boolean; }[];\n}\n```\n\n## Events\n\n```\nexport type FSAutocompleteTagEvents = {\n  \"update:modelValue\": any[];\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSAutocompleteTagExposed = {\n  selectionPlaceholder: string | null;\n  itemsWithTags: { id: string; label: string; isCustom: boolean; }[];\n  onUpdateModelValue: (value: string[] | null) => void;\n  onAddItem: (value: string) => void;\n  onKeydown: (event: KeyboardEvent) => void;\n}\n```",
       "renderer": "vue3"
     }
   }

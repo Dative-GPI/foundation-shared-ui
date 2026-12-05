@@ -480,7 +480,7 @@
             "declarations": []
           },
           {
-            "name": "innerValue",
+            "name": "newTag",
             "type": "string",
             "description": "",
             "tags": [],
@@ -824,8 +824,8 @@
             "disable": true
           }
         },
-        "innerValue": {
-          "name": "innerValue",
+        "newTag": {
+          "name": "newTag",
           "description": "",
           "type": {
             "name": "other",
@@ -944,7 +944,7 @@
           }
         }
       },
-      "apiDescription": "## Models\n\nTwo-way bindings. Bind each one with the `v-model` syntax shown next to it — do not pass the prop and listen to its `update:` event separately.\n\n```\nexport type FSTagFieldModels = {\n  /** @default [] */\n  modelValue?: string[]; // v-model=\"...\"\n}\n```\n\n## Props\n\n```\nexport type FSTagFieldProps = {\n  /** @default null */\n  label?: string | null;\n  /** @default false */\n  required?: boolean;\n  /** @default null */\n  description?: string | null;\n  /** @default false */\n  hideHeader?: boolean;\n  /** @default false */\n  disabled?: boolean;\n  /** @default [] */\n  rules?: any[];\n  /** @default \"full\" */\n  tagVariant?: \"standard\" | \"full\";\n  /** @default ColorEnum.Light */\n  tagColor?: string;\n}\n```\n\n## Events\n\n```\nexport type FSTagFieldEvents = {\n  \"update:modelValue\": any[];\n}\n```\n\n## Slots\n\nEach slot is typed with the props it passes to its content.\n\n```\nexport type FSTagFieldSlots = {\n  \"append-inner\": {};\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSTagFieldExposed = {\n  innerAttrs: (attrs: Record<string, unknown>) => Record<string, unknown>;\n  rootAttrs: (attrs: Record<string, unknown>) => Record<string, unknown>;\n  props: LooseRequired<Readonly<ExtractPropTypes<{ label: { type: PropType<string | null>; required: false; default: null; }; description: { type: PropType<string | null>; required: false; default: null; }; modelValue: { type: PropType<string[]>; required: false; default: () => never[]; }; tagVariant: { type: PropType<\"standard\" | \"full\">; required: false; default: string; }; tagColor: { type: PropType<string>; required: false; default: ColorEnum; }; hideHeader: { type: BooleanConstructor; required: false; default: boolean; }; required: { type: BooleanConstructor; required: false; default: boolean; }; rules: { type: PropType<any[]>; required: false; default: () => never[]; }; disabled: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>;\n  innerValue: string;\n  validateOn: \"submit\" | \"input\";\n  ColorEnum: typeof ColorEnum;\n  messages: string[];\n  slots: { [label: string]: Slot<any>; };\n  onRemove: (label: string) => void;\n  onAdd: (event: Event) => void;\n}\n```",
+      "apiDescription": "## Models\n\nTwo-way bindings. Bind each one with the `v-model` syntax shown next to it — do not pass the prop and listen to its `update:` event separately.\n\n```\nexport type FSTagFieldModels = {\n  /** @default [] */\n  modelValue?: string[]; // v-model=\"...\"\n}\n```\n\n## Props\n\n```\nexport type FSTagFieldProps = {\n  /** @default null */\n  label?: string | null;\n  /** @default false */\n  required?: boolean;\n  /** @default null */\n  description?: string | null;\n  /** @default false */\n  hideHeader?: boolean;\n  /** @default false */\n  disabled?: boolean;\n  /** @default [] */\n  rules?: any[];\n  /** @default \"full\" */\n  tagVariant?: \"standard\" | \"full\";\n  /** @default ColorEnum.Light */\n  tagColor?: string;\n}\n```\n\n## Events\n\n```\nexport type FSTagFieldEvents = {\n  \"update:modelValue\": any[];\n}\n```\n\n## Slots\n\nEach slot is typed with the props it passes to its content.\n\n```\nexport type FSTagFieldSlots = {\n  \"append-inner\": {};\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSTagFieldExposed = {\n  innerAttrs: (attrs: Record<string, unknown>) => Record<string, unknown>;\n  rootAttrs: (attrs: Record<string, unknown>) => Record<string, unknown>;\n  props: LooseRequired<Readonly<ExtractPropTypes<{ label: { type: PropType<string | null>; required: false; default: null; }; description: { type: PropType<string | null>; required: false; default: null; }; modelValue: { type: PropType<string[]>; required: false; default: () => never[]; }; tagVariant: { type: PropType<\"standard\" | \"full\">; required: false; default: string; }; tagColor: { type: PropType<string>; required: false; default: ColorEnum; }; hideHeader: { type: BooleanConstructor; required: false; default: boolean; }; required: { type: BooleanConstructor; required: false; default: boolean; }; rules: { type: PropType<any[]>; required: false; default: () => never[]; }; disabled: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>;\n  newTag: string;\n  validateOn: \"submit\" | \"input\";\n  ColorEnum: typeof ColorEnum;\n  messages: string[];\n  slots: { [label: string]: Slot<any>; };\n  onRemove: (label: string) => void;\n  onAdd: (event: Event) => void;\n}\n```",
       "renderer": "vue3"
     }
   }

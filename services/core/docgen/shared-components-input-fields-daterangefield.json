@@ -448,7 +448,7 @@
             "declarations": []
           },
           {
-            "name": "innerDateRange",
+            "name": "actualDateRange",
             "type": "number[] | null",
             "description": "",
             "tags": [],
@@ -790,8 +790,8 @@
             "disable": true
           }
         },
-        "innerDateRange": {
-          "name": "innerDateRange",
+        "actualDateRange": {
+          "name": "actualDateRange",
           "description": "",
           "type": {
             "name": "other",
@@ -927,7 +927,7 @@
           }
         }
       },
-      "apiDescription": "## Models\n\nTwo-way bindings. Bind each one with the `v-model` syntax shown next to it — do not pass the prop and listen to its `update:` event separately.\n\n```\nexport type FSDateRangeFieldModels = {\n  /** @default null */\n  modelValue?: number[] | null; // v-model=\"...\"\n}\n```\n\n## Props\n\n```\nexport type FSDateRangeFieldProps = {\n  /** @default null */\n  label?: string | null;\n  /** @default false */\n  required?: boolean;\n  /** @default null */\n  description?: string | null;\n  /** @default false */\n  hideHeader?: boolean;\n  /** @default false */\n  disabled?: boolean;\n  /** @default ColorEnum.Primary */\n  color?: string;\n  /** @default [] */\n  rules?: any[];\n}\n```\n\n## Events\n\n```\nexport type FSDateRangeFieldEvents = {\n  \"update:modelValue\": any[];\n}\n```\n\n## Slots\n\nEach slot is typed with the props it passes to its content.\n\n```\nexport type FSDateRangeFieldSlots = {\n  \"prepend-inner\": {};\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSDateRangeFieldExposed = {\n  props: LooseRequired<Readonly<ExtractPropTypes<{ label: { type: PropType<string | null>; required: false; default: null; }; description: { type: PropType<string | null>; required: false; default: null; }; modelValue: { type: PropType<number[] | null>; required: false; default: null; }; color: { type: PropType<string>; required: false; default: ColorEnum; }; hideHeader: { type: BooleanConstructor; required: false; default: boolean; }; required: { type: BooleanConstructor; required: false; default: boolean; }; rules: { type: PropType<any[]>; required: false; default: () => never[]; }; disabled: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>;\n  toShortDateFormat: string;\n  innerDateRange: number[] | null;\n  validateOn: \"submit\" | \"input\";\n  ColorEnum: typeof ColorEnum;\n  messages: string[];\n  dialog: boolean;\n  onClick: () => void;\n  onClear: () => void;\n  onSubmit: () => void;\n}\n```",
+      "apiDescription": "## Models\n\nTwo-way bindings. Bind each one with the `v-model` syntax shown next to it — do not pass the prop and listen to its `update:` event separately.\n\n```\nexport type FSDateRangeFieldModels = {\n  /** @default null */\n  modelValue?: number[] | null; // v-model=\"...\"\n}\n```\n\n## Props\n\n```\nexport type FSDateRangeFieldProps = {\n  /** @default null */\n  label?: string | null;\n  /** @default false */\n  required?: boolean;\n  /** @default null */\n  description?: string | null;\n  /** @default false */\n  hideHeader?: boolean;\n  /** @default false */\n  disabled?: boolean;\n  /** @default ColorEnum.Primary */\n  color?: string;\n  /** @default [] */\n  rules?: any[];\n}\n```\n\n## Events\n\n```\nexport type FSDateRangeFieldEvents = {\n  \"update:modelValue\": any[];\n}\n```\n\n## Slots\n\nEach slot is typed with the props it passes to its content.\n\n```\nexport type FSDateRangeFieldSlots = {\n  \"prepend-inner\": {};\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSDateRangeFieldExposed = {\n  props: LooseRequired<Readonly<ExtractPropTypes<{ label: { type: PropType<string | null>; required: false; default: null; }; description: { type: PropType<string | null>; required: false; default: null; }; modelValue: { type: PropType<number[] | null>; required: false; default: null; }; color: { type: PropType<string>; required: false; default: ColorEnum; }; hideHeader: { type: BooleanConstructor; required: false; default: boolean; }; required: { type: BooleanConstructor; required: false; default: boolean; }; rules: { type: PropType<any[]>; required: false; default: () => never[]; }; disabled: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>;\n  toShortDateFormat: string;\n  actualDateRange: number[] | null;\n  validateOn: \"submit\" | \"input\";\n  ColorEnum: typeof ColorEnum;\n  messages: string[];\n  dialog: boolean;\n  onClick: () => void;\n  onClear: () => void;\n  onSubmit: () => void;\n}\n```",
       "renderer": "vue3"
     }
   }

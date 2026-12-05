@@ -518,7 +518,7 @@
             "declarations": []
           },
           {
-            "name": "innerOpacity",
+            "name": "actualOpacity",
             "type": "string",
             "description": "",
             "tags": [],
@@ -534,7 +534,7 @@
             "declarations": []
           },
           {
-            "name": "innerColor",
+            "name": "actualColor",
             "type": "string",
             "description": "",
             "tags": [],
@@ -920,8 +920,8 @@
             "disable": true
           }
         },
-        "innerOpacity": {
-          "name": "innerOpacity",
+        "actualOpacity": {
+          "name": "actualOpacity",
           "description": "",
           "type": {
             "name": "other",
@@ -954,8 +954,8 @@
             "disable": true
           }
         },
-        "innerColor": {
-          "name": "innerColor",
+        "actualColor": {
+          "name": "actualColor",
           "description": "",
           "type": {
             "name": "other",
@@ -1040,7 +1040,7 @@
           }
         }
       },
-      "apiDescription": "## Models\n\nTwo-way bindings. Bind each one with the `v-model` syntax shown next to it — do not pass the prop and listen to its `update:` event separately.\n\n```\nexport type FSColorFieldModels = {\n  /** @default \"#000000\" */\n  modelValue?: string | null; // v-model=\"...\"\n}\n```\n\n## Props\n\n```\nexport type FSColorFieldProps = {\n  /** @default null */\n  label?: string | null;\n  /** @default false */\n  required?: boolean;\n  /** @default \"fill\" */\n  width?: string | number | string[] | number[] | null;\n  /** @default null */\n  description?: string | null;\n  /** @default false */\n  hideHeader?: boolean;\n  /** @default false */\n  disabled?: boolean;\n  /** @default 1 */\n  opacityValue?: number;\n  /** @default true */\n  allowOpacity?: boolean;\n  /** @default false */\n  onlyBaseColors?: boolean;\n}\n```\n\n## Events\n\n```\nexport type FSColorFieldEvents = {\n  update: any[];\n  \"update:modelValue\": any[];\n  \"update:opacity\": any[];\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSColorFieldExposed = {\n  props: LooseRequired<Readonly<ExtractPropTypes<{ label: { type: PropType<string | null>; required: false; default: null; }; description: { type: PropType<string | null>; required: false; default: null; }; modelValue: { type: PropType<string | null>; required: false; default: string; }; opacityValue: { type: NumberConstructor; required: false; default: number; }; hideHeader: { type: BooleanConstructor; required: false; default: boolean; }; required: { type: BooleanConstructor; required: false; default: boolean; }; disabled: { type: BooleanConstructor; required: false; default: boolean; }; allowOpacity: { type: BooleanConstructor; required: false; default: boolean; }; onlyBaseColors: { type: BooleanConstructor; required: false; default: boolean; }; width: { type: PropType<string | number | string[] | number[] | null>; required: false; default: string; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; onUpdate?: ((...args: any[]) => any) | undefined; \"onUpdate:opacity\"?: ((...args: any[]) => any) | undefined; }> & {}>;\n  getPercentageFromHex: (hex: string) => number;\n  getBasePaletteColors: () => string[][];\n  innerOpacity: string;\n  activatorId: string;\n  innerColor: string;\n  fullColor: string;\n  ColorEnum: typeof ColorEnum;\n  onSubmit: (value: string) => void;\n  menu: boolean;\n}\n```",
+      "apiDescription": "## Models\n\nTwo-way bindings. Bind each one with the `v-model` syntax shown next to it — do not pass the prop and listen to its `update:` event separately.\n\n```\nexport type FSColorFieldModels = {\n  /** @default \"#000000\" */\n  modelValue?: string | null; // v-model=\"...\"\n}\n```\n\n## Props\n\n```\nexport type FSColorFieldProps = {\n  /** @default null */\n  label?: string | null;\n  /** @default false */\n  required?: boolean;\n  /** @default \"fill\" */\n  width?: string | number | string[] | number[] | null;\n  /** @default null */\n  description?: string | null;\n  /** @default false */\n  hideHeader?: boolean;\n  /** @default false */\n  disabled?: boolean;\n  /** @default 1 */\n  opacityValue?: number;\n  /** @default true */\n  allowOpacity?: boolean;\n  /** @default false */\n  onlyBaseColors?: boolean;\n}\n```\n\n## Events\n\n```\nexport type FSColorFieldEvents = {\n  update: any[];\n  \"update:modelValue\": any[];\n  \"update:opacity\": any[];\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSColorFieldExposed = {\n  props: LooseRequired<Readonly<ExtractPropTypes<{ label: { type: PropType<string | null>; required: false; default: null; }; description: { type: PropType<string | null>; required: false; default: null; }; modelValue: { type: PropType<string | null>; required: false; default: string; }; opacityValue: { type: NumberConstructor; required: false; default: number; }; hideHeader: { type: BooleanConstructor; required: false; default: boolean; }; required: { type: BooleanConstructor; required: false; default: boolean; }; disabled: { type: BooleanConstructor; required: false; default: boolean; }; allowOpacity: { type: BooleanConstructor; required: false; default: boolean; }; onlyBaseColors: { type: BooleanConstructor; required: false; default: boolean; }; width: { type: PropType<string | number | string[] | number[] | null>; required: false; default: string; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; onUpdate?: ((...args: any[]) => any) | undefined; \"onUpdate:opacity\"?: ((...args: any[]) => any) | undefined; }> & {}>;\n  getPercentageFromHex: (hex: string) => number;\n  getBasePaletteColors: () => string[][];\n  actualOpacity: string;\n  activatorId: string;\n  actualColor: string;\n  fullColor: string;\n  ColorEnum: typeof ColorEnum;\n  onSubmit: (value: string) => void;\n  menu: boolean;\n}\n```",
       "renderer": "vue3"
     }
   }
