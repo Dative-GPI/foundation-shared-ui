@@ -3,7 +3,7 @@
     :type="type"
     :modelValue="props.modelValue"
     @update:modelValue="$emit('update:modelValue', $event)"
-    v-bind="textFieldBindings"
+    v-bind="textFieldProps"
   >
     <template
       v-for="(_, name) in $slots"
@@ -39,13 +39,13 @@ import { ColorEnum } from "@dative-gpi/foundation-shared-components/models";
 
 import { omitProps, pickProps } from "@dative-gpi/foundation-shared-components/utils";
 
-import { textFieldProps } from "./textFieldProps";
+import { textFieldPropsDefinition } from "./textFieldPropsDefinition";
 
 import FSTextField from "./FSTextField.vue";
 import FSButton from "../FSButton.vue";
 
 // Transmises à FSTextField ; le type (masqué ou non) est piloté par le bouton œil.
-const forwardedProps = omitProps(textFieldProps, ["type", "modelValue"]);
+const textFieldForwardedProps = omitProps(textFieldPropsDefinition, ["type", "modelValue"]);
 
 export default defineComponent({
   name: "FSPasswordField",
@@ -53,7 +53,7 @@ export default defineComponent({
     FSTextField,
     FSButton
   },
-  props: omitProps(textFieldProps, ["type"]),
+  props: omitProps(textFieldPropsDefinition, ["type"]),
   emits: ["update:modelValue"],
   setup(props) {
     const { getColors } = useColors();
@@ -63,7 +63,7 @@ export default defineComponent({
 
     const stars = ref(true);
 
-    const textFieldBindings = computed(() => pickProps(props, forwardedProps));
+    const textFieldProps = computed(() => pickProps(props, textFieldForwardedProps));
 
     const style = computed((): StyleValue => {
       if (props.disabled) {
@@ -95,7 +95,7 @@ export default defineComponent({
       props,
       ColorEnum,
       type,
-      textFieldBindings,
+      textFieldProps,
       icon,
       style,
       onToggle

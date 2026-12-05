@@ -1,7 +1,9 @@
 // Réutiliser les props d'un composant dans un composant qui l'enveloppe (FSNumberField autour de FSTextField…),
-// sans les recopier : l'enveloppe déclare `{ ...omitProps(textFieldProps, ["modelValue"]), modelValue: … }`, puis
-// transmet au composant enveloppé `pickProps(props, …)`. Une prop déclarée sort de `$attrs` : sans `pickProps`,
-// `v-bind="$attrs"` ne la transmettrait plus.
+// sans les recopier. Vocabulaire : `textFieldPropsDefinition`, la définition des props de FSTextField ;
+// `textFieldForwardedProps = omitProps(textFieldPropsDefinition, ["modelValue"])`, la définition de celles que
+// l'enveloppe déclare et transmet ; `textFieldProps = computed(() => pickProps(props, textFieldForwardedProps))`,
+// leurs valeurs, liées par `v-bind="textFieldProps"`. Une prop déclarée sort de `$attrs` : sans `pickProps`,
+// elle n'arriverait plus au composant enveloppé.
 
 // Les définitions de props `definitions`, sans celles de `keys` (que l'enveloppe redéfinit ou fixe elle-même).
 export const omitProps = <D extends object, K extends keyof D>(definitions: D, keys: readonly K[]): Omit<D, K> =>

@@ -2,7 +2,7 @@
   <FSTextField
     :modelValue="props.modelValue"
     @update:modelValue="$emit('update:modelValue', $event)"
-    v-bind="{ ...textFieldBindings, ...$attrs }"
+    v-bind="{ ...textFieldProps, ...$attrs }"
   >
     <template
       v-for="(_, name) in slots"
@@ -91,7 +91,7 @@ import { useAppLanguages } from "@dative-gpi/foundation-shared-services/composab
 import { useColors, useSlots } from "../../composables";
 import { omitProps, pickProps } from "@dative-gpi/foundation-shared-components/utils";
 
-import { textFieldProps } from "./textFieldProps";
+import { textFieldPropsDefinition } from "./textFieldPropsDefinition";
 
 import FSDialogSubmit from "../FSDialogSubmit.vue";
 import FSTextField from "./FSTextField.vue";
@@ -102,7 +102,7 @@ import FSRow from "../FSRow.vue";
 import type { Translation } from "@dative-gpi/foundation-shared-components/models";
 
 // Transmises au champ principal ; la racine est un fragment (champ + dialog), d'où `$attrs` explicite.
-const forwardedProps = omitProps(textFieldProps, ["modelValue"]);
+const textFieldForwardedProps = omitProps(textFieldPropsDefinition, ["modelValue"]);
 
 export default defineComponent({
   name: "FSTranslateField",
@@ -115,7 +115,7 @@ export default defineComponent({
     FSRow
   },
   props: {
-    ...textFieldProps,
+    ...textFieldPropsDefinition,
     buttonPrependIcon: {
       type: String as PropType<string | null>,
       required: false,
@@ -167,7 +167,7 @@ export default defineComponent({
     const lights = getColors(ColorEnum.Light);
     const darks = getColors(ColorEnum.Dark);
 
-    const textFieldBindings = computed(() => pickProps(props, forwardedProps));
+    const textFieldProps = computed(() => pickProps(props, textFieldForwardedProps));
 
     const style = computed((): StyleValue => {
       if (props.disabled) {
@@ -224,7 +224,7 @@ export default defineComponent({
     }, { immediate: true, deep: true });
 
     return {
-      textFieldBindings,
+      textFieldProps,
       props,
       innerTranslations,
       ColorEnum,

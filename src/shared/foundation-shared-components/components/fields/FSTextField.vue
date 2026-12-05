@@ -76,7 +76,7 @@ import { useBreakpoints, useColors, useRules, useSlots } from "@dative-gpi/found
 import { innerAttrs, rootAttrs } from "@dative-gpi/foundation-shared-components/utils";
 import { ColorEnum } from "@dative-gpi/foundation-shared-components/models";
 
-import { textFieldProps } from "./textFieldProps";
+import { textFieldPropsDefinition } from "./textFieldPropsDefinition";
 
 import FSBaseField from "./FSBaseField.vue";
 import FSButton from "../FSButton.vue";
@@ -88,7 +88,7 @@ export default defineComponent({
     FSBaseField,
     FSButton
   },
-  props: textFieldProps,
+  props: textFieldPropsDefinition,
   emits: ["update:modelValue"],
   setup(props) {
     const { fontStyles, isMobileSized } = useBreakpoints();

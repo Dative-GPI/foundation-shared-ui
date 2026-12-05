@@ -6,7 +6,7 @@
     prependInnerIcon="mdi-magnify"
     minWidth="200px"
     @update:modelValue="$emit('update:modelValue', $event)"
-    v-bind="textFieldBindings"
+    v-bind="textFieldProps"
   >
     <template
       v-for="(_, name) in $slots"
@@ -27,12 +27,12 @@ import { useTranslations as useTranslationsProvider } from "@dative-gpi/bones-ui
 
 import { omitProps, pickProps } from "@dative-gpi/foundation-shared-components/utils";
 
-import { textFieldProps } from "./textFieldProps";
+import { textFieldPropsDefinition } from "./textFieldPropsDefinition";
 
 import FSTextField from "./FSTextField.vue";
 
 // Transmises à FSTextField.
-const forwardedProps = omitProps(textFieldProps, ["modelValue"]);
+const textFieldForwardedProps = omitProps(textFieldPropsDefinition, ["modelValue"]);
 
 export default defineComponent({
   name: "FSSearchField",
@@ -40,7 +40,7 @@ export default defineComponent({
     FSTextField
   },
   props: {
-    ...textFieldProps,
+    ...textFieldPropsDefinition,
     placeholder: {
       type: String as PropType<string | null>,
       required: false,
@@ -51,7 +51,7 @@ export default defineComponent({
   setup(props) {
     const { $tr } = useTranslationsProvider();
 
-    const textFieldBindings = computed(() => pickProps(props, forwardedProps));
+    const textFieldProps = computed(() => pickProps(props, textFieldForwardedProps));
 
     const placeholder = computed(() => {
       return props.placeholder ?? $tr("search-field.placeholder", "Search...");
@@ -59,7 +59,7 @@ export default defineComponent({
 
     return {
       props,
-      textFieldBindings,
+      textFieldProps,
       placeholder,
     };
   }

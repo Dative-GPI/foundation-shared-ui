@@ -2,7 +2,7 @@ import type { PropType } from "vue";
 
 // Props de FSTextField, reprises par les composants qui l'enveloppent (FSNumberField, FSPasswordField…) : voir
 // `omitProps` / `pickProps` (utils/props.ts). Une seule définition, donc mêmes types et mêmes défauts partout.
-export const textFieldProps = {
+export const textFieldPropsDefinition = {
   label: {
     type: String as PropType<string | null>,
     required: false,
