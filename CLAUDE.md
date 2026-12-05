@@ -2,7 +2,7 @@
 
 Toujours répondre en français. Montrer les chemins de fichiers quand on explore du code.
 
-Bibliothèque front (Vue 3 + Vuetify 3) des produits DATIVE, publiée sur npm sous `@dative-gpi/foundation-*`. Elle est consommée par DAT-Foundation (Core.UI, Gateway.UI, Shared.UI) et les applications produits. Les paquets sont publiés **en sources TypeScript** (`"main": "index.ts"`) : le consommateur compile notre code avec son propre `tsconfig`, donc une erreur de type ici devient une erreur chez lui.
+Bibliothèque front (Vue 3 + Vuetify 3) des produits DATIVE, publiée sur npm sous `@dative-gpi/foundation-*`. Elle est consommée par DAT-Foundation (Core.UI, Gateway.UI, Shared.UI) et les applications produits, dont X-Controls (Controls.Core.UI, Controls.Admin.UI). Les paquets sont publiés **en sources TypeScript** (`"main": "index.ts"`) : le consommateur compile notre code avec son propre `tsconfig`, donc une erreur de type ici devient une erreur chez lui.
 
 @AGENTS.md
 
@@ -44,6 +44,7 @@ Les dépendances entre paquets ne remontent jamais : shared n'importe rien de co
 Les règles de code sont dans `.claude/rules/` et se chargent seules selon les fichiers lus (composants, services et domaine, stories). Règles transverses :
 - Le code existant viole parfois ces règles (`getMany(filtre, fonction)`, `name` copié d'un autre composant, events relayés sans `emits`…). Ne pas copier un voisin sans le confronter aux règles : **les règles priment**.
 - Toute modification d'API publique (prop, event, slot, export, signature de composable) est un changement pour les consommateurs : la PR le liste dans « Impact consommateurs », avec la migration à faire dans DAT-Foundation.
+- Avant de changer ou de resserrer une API publique, chercher ses usages réels chez les consommateurs (Azure DevOps, organisation `Dative` : dépôts `DAT-Foundation` et `X-Controls`), sur la branche de développement (`dev`). La recherche de code Azure DevOps n'indexe que la branche par défaut (`master` pour X-Controls, en retard sur `dev`) : chercher dans un clone (`git grep -n "<FSXxx" origin/dev -- '*.vue'`). L'usage décide de la correction : une prop qu'un consommateur laisse vide pendant un chargement devient optionnelle, elle ne se resserre pas. La PR cite les usages trouvés.
 - Un changement visible par un consommateur (API, comportement, apparence) s'ajoute aussi à la page `dev/storybook/src/docs/Releases.mdx`, sous « Next version » : ce qui change, quoi faire, la story qui le montre, un exemple écrit selon les règles. Elle est servie aux agents par le MCP. À la publication d'un tag, ce titre prend le numéro de version.
 - Gestion des erreurs des handlers `async` : pas de convention à ce jour (dette https://www.wrike.com/open.htm?id=4619538307). Ne pas inventer de mécanisme global dans une PR qui ne traite pas ce sujet.
 - Ne jamais réparer une erreur de type par `any`, `as unknown as`, `// @ts-ignore` ou `// @ts-expect-error` sans expliquer dans un commentaire pourquoi le type ne peut pas être exprimé.
