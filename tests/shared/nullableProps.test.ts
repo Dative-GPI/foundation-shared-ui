@@ -34,4 +34,10 @@ describe("props that hold an optional value accept null", () => {
     expectTypeOf<FSDeviceStatusGroup | null>().toExtend<PropsOf<typeof FSStatusRichCard>["statusGroup"]>();
     expectTypeOf<{ modelStatus: FSModelStatus }>().toExtend<PropsOf<typeof FSStatusRichCard>>();
   });
+
+  // Not found yet (device not loaded) or no longer (status deleted): the card renders nothing.
+  it("FSStatusRichCard.modelStatus is optional and accepts null", () => {
+    expectTypeOf<FSModelStatus | null>().toExtend<PropsOf<typeof FSStatusRichCard>["modelStatus"]>();
+    expectTypeOf<{}>().toExtend<PropsOf<typeof FSStatusRichCard>>();
+  });
 });
