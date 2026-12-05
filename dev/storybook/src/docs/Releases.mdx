@@ -294,12 +294,20 @@ nothing reaches the parent before "Validate", and what you cancel is forgotten.
   `…-datefield--cancel-keeps-date`, `…-daterangefield--cancel-keeps-range`, `…-datetimerangefield--cancel-keeps-range`.
 - `FSDateTimeField`: "Validate" is disabled until a date is chosen. Validating a time alone emitted a date in 1970
   (story `…-datetimefield--validate-needs-date`).
+- `FSDateField`, `FSDateTimeField`, `FSDateRangeField`, `FSDateTimeRangeField`: the field's `rules` are checked in the
+  dialog. A date they reject shows their message there, as a field does, and "Validate" stays disabled: you can no longer save
+  a date the form then reports as invalid. Stories `…-datefield--rules-checked-before-saving`,
+  `…-datetimefield--rules-checked-before-saving`, `…-daterangefield--rules-checked-before-saving`,
+  `…-datetimerangefield--rules-checked-before-saving`. `FSDateTimeRangeDialog` takes a `rules` prop for this.
+- A rule both dates of a range reject shows its message once (`FSDateRangeField`, `FSDateTimeRangeField`): it read
+  "Must be before …, must be before …".
 
 Nothing to do: every `FSTranslate*` usage in DAT-Foundation listens to `update:translations`, and the `FSDateTimeField`
 usages in X-Controls (`DialogLaunchScene`, `DialogUpdateSceneExecution`, `DialogUpdateSceneSchedule`) bind `v-model`. A
 component of your own that edits a value in a dialog can follow the same rule with `useConfirmEdit`
 (`@dative-gpi/foundation-shared-components/composables`, named after Vuetify's `VConfirmEdit`): `edit()` when it opens,
-`save()` on "Validate", disabled with `!canSave`.
+`save()` on "Validate", disabled with `!canSave`; pass
+`getMessages: (value) => getRuleMessages(value, props.rules)` (`useRules`) to check the field's rules in the dialog.
 
 ### Other fixes
 

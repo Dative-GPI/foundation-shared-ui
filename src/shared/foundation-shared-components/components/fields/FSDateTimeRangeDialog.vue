@@ -11,10 +11,14 @@
       #body
     >
       <FSCol>
-        <FSCalendarTwin
-          :color="props.color"
-          v-model="actualParts.range"
-        />
+        <FSBaseField
+          :messages="editMessages"
+        >
+          <FSCalendarTwin
+            :color="props.color"
+            v-model="actualParts.range"
+          />
+        </FSBaseField>
         <FSRow>
           <FSCol>
             <FSClock
@@ -40,10 +44,11 @@
 import { computed, defineComponent, type PropType, watch } from "vue";
 
 import { type ColorBase, ColorEnum } from "@dative-gpi/foundation-shared-components/models";
-import { useConfirmEdit } from "@dative-gpi/foundation-shared-components/composables";
+import { useConfirmEdit, useRules } from "@dative-gpi/foundation-shared-components/composables";
 import { useAppTimeZone } from "@dative-gpi/foundation-shared-services/composables";
 
 import FSDialogSubmit from "../FSDialogSubmit.vue";
+import FSBaseField from "./FSBaseField.vue";
 import FSCalendarTwin from "../FSCalendarTwin.vue";
 import FSClock from "../FSClock.vue";
 import FSCol from "../FSCol.vue";
@@ -52,6 +57,7 @@ import FSRow from "../FSRow.vue";
 export default defineComponent({
   name: "FSDateTimeRangeDialog",
   components: {
+    FSBaseField,
     FSDialogSubmit,
     FSCalendarTwin,
     FSClock,
@@ -74,6 +80,11 @@ export default defineComponent({
       required: false,
       default: ColorEnum.Primary
     },
+    rules: {
+      type: Array as PropType<any[]>,
+      required: false,
+      default: () => []
+    },
     dialog: {
       type: Boolean,
       required: false,
@@ -83,13 +94,14 @@ export default defineComponent({
   emits: ["update:modelValue", "cancel"],
   setup(props, { emit }) {
     const { getUserOffset } = useAppTimeZone();
+    const { getRuleMessages } = useRules();
 
     // FSClock donne des heures et minutes sans fuseau : l'heure d'un instant est celle du fuseau de l'utilisateur.
     const timeOf = (epoch: number): number => Math.floor((epoch + getUserOffset(epoch)) % (24 * 60 * 60 * 1000));
 
     // Modification confirmée : la période et ses heures se choisissent dans le dialog sur une copie, reprise de la valeur à chaque
     // ouverture ; le parent ne reçoit rien avant « Validate », désactivé tant que le début n'est pas avant la fin.
-    const { actualParts, canSave, edit, save } = useConfirmEdit<number[], { range: number[] | null, timeLeft: number, timeRight: number }>({
+    const { actualParts, messages: editMessages, canSave, edit, save } = useConfirmEdit<number[], { range: number[] | null, timeLeft: number, timeRight: number }>({
       modelValue: () => props.modelValue,
       fromValue: (value) => {
         if (value == null || value.length < 2) {
@@ -106,6 +118,7 @@ export default defineComponent({
         const range = [parts.range[0] + parts.timeLeft, parts.range[1] + parts.timeRight];
         return range[0] < range[1] ? range : null;
       },
+      getMessages: (value) => getRuleMessages(value, props.rules, true),
       emit: (value) => emit("update:modelValue", value)
     });
 
@@ -128,6 +141,7 @@ export default defineComponent({
       leftDate,
       rightDate,
       actualParts,
+      editMessages,
       canSave,
       ColorEnum,
       onSubmit

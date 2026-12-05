@@ -66,7 +66,7 @@
                 width="100%"
                 :color="props.color"
                 :label="$tr('ui.common.validate', 'Validate')"
-                :disabled="!canSave"
+                :disabled="!hasDate"
                 @click="tabs++"
               />
             </FSCol>
@@ -74,10 +74,16 @@
               width="hug"
               :value="1"
             >
-              <FSClock
-                :color="props.color"
-                v-model="actualParts.time"
-              />
+              <FSBaseField
+                :label="props.label"
+                :required="props.required"
+                :messages="editMessages"
+              >
+                <FSClock
+                  :color="props.color"
+                  v-model="actualParts.time"
+                />
+              </FSBaseField>
               <FSButton
                 width="100%"
                 :color="props.color"
@@ -164,7 +170,7 @@
                 width="100%"
                 :color="props.color"
                 :label="$tr('ui.common.validate', 'Validate')"
-                :disabled="!canSave"
+                :disabled="!hasDate"
                 @click="tabs++"
               />
             </FSCol>
@@ -178,10 +184,16 @@
             <FSCol
               width="hug"
             >
-              <FSClock
-                :color="props.color"
-                v-model="actualParts.time"
-              />
+              <FSBaseField
+                :label="props.label"
+                :required="props.required"
+                :messages="editMessages"
+              >
+                <FSClock
+                  :color="props.color"
+                  v-model="actualParts.time"
+                />
+              </FSBaseField>
               <FSButton
                 width="100%"
                 :color="props.color"
@@ -205,6 +217,7 @@ import { type ColorBase, ColorEnum } from "@dative-gpi/foundation-shared-compone
 import { useAppTimeZone, useDateFormat } from "@dative-gpi/foundation-shared-services/composables";
 
 import FSDialogMenu from "../FSDialogMenu.vue";
+import FSBaseField from "./FSBaseField.vue";
 import FSTextField from "./FSTextField.vue";
 import FSCalendar from "../FSCalendar.vue";
 import FSWindow from "../FSWindow.vue";
@@ -217,6 +230,7 @@ import FSCol from "../FSCol.vue";
 export default defineComponent({
   name: "FSDateTimeField",
   components: {
+    FSBaseField,
     FSDialogMenu,
     FSTextField,
     FSCalendar,
@@ -273,7 +287,7 @@ export default defineComponent({
   setup(props, { emit }) {
     const { getUserOffset } = useAppTimeZone();
     const { epochToLongTimeFormat } = useDateFormat();
-    const { validateOn, getMessages } = useRules();
+    const { validateOn, getMessages, getRuleMessages } = useRules();
     const { isExtraSmall } = useBreakpoints();
 
     const dialog = ref(false);
@@ -283,7 +297,7 @@ export default defineComponent({
     // Modification confirmée : la date puis l'heure se choisissent dans le menu (ou le dialog sur mobile) sur une copie, reprise de
     // la valeur à chaque ouverture ; le parent ne reçoit rien avant « Validate », désactivé tant qu'aucune date n'est
     // choisie (l'heure seule ne donne pas de date).
-    const { actualParts, canSave, edit, save } = useConfirmEdit<number, { date: number | null, time: number }>({
+    const { actualParts, messages: editMessages, canSave, edit, save } = useConfirmEdit<number, { date: number | null, time: number }>({
       modelValue: () => props.modelValue,
       fromValue: (value) => {
         if (value == null) {
@@ -294,8 +308,12 @@ export default defineComponent({
         return { date: value - time, time };
       },
       toValue: (parts) => parts.date == null ? null : parts.date + parts.time,
+      getMessages: (value) => getRuleMessages(value, props.rules),
       emit: (value) => emit("update:modelValue", value)
     });
+
+    // L'heure se choisit après la date : les règles, qui portent sur la date et l'heure, se vérifient à l'heure.
+    const hasDate = computed((): boolean => actualParts.value.date != null);
 
     const messages = computed((): string[] => getMessages(props.modelValue, props.rules));
 
@@ -331,6 +349,8 @@ export default defineComponent({
       validateOn,
       ColorEnum,
       actualParts,
+      editMessages,
+      hasDate,
       canSave,
       messages,
       dialog,

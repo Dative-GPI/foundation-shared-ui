@@ -54,10 +54,16 @@
           <FSCol
             width="hug"
           >
-            <FSCalendar
-              :color="props.color"
-              v-model="actualParts.date"
-            />
+            <FSBaseField
+              :label="props.label"
+              :required="props.required"
+              :messages="editMessages"
+            >
+              <FSCalendar
+                :color="props.color"
+                v-model="actualParts.date"
+              />
+            </FSBaseField>
             <FSButton
               width="100%"
               :color="props.color"
@@ -131,10 +137,16 @@
           <FSCol
             width="hug"
           >
-            <FSCalendar
-              :color="props.color"
-              v-model="actualParts.date"
-            />
+            <FSBaseField
+              :label="props.label"
+              :required="props.required"
+              :messages="editMessages"
+            >
+              <FSCalendar
+                :color="props.color"
+                v-model="actualParts.date"
+              />
+            </FSBaseField>
             <FSButton
               width="100%"
               :color="props.color"
@@ -157,6 +169,7 @@ import { type ColorBase, ColorEnum } from "@dative-gpi/foundation-shared-compone
 import { useDateFormat } from "@dative-gpi/foundation-shared-services/composables";
 
 import FSDialogMenu from "../FSDialogMenu.vue";
+import FSBaseField from "./FSBaseField.vue";
 import FSTextField from "./FSTextField.vue";
 import FSCalendar from "../FSCalendar.vue";
 import FSButton from "../FSButton.vue";
@@ -167,6 +180,7 @@ import FSCol from "../FSCol.vue";
 export default defineComponent({
   name: "FSDateField",
   components: {
+    FSBaseField,
     FSDialogMenu,
     FSTextField,
     FSCalendar,
@@ -220,7 +234,7 @@ export default defineComponent({
   emits: ["update:modelValue"],
   setup(props, { emit }) {
     const { epochToLongDateFormat } = useDateFormat();
-    const { validateOn, getMessages} = useRules();
+    const { validateOn, getMessages, getRuleMessages } = useRules();
     const { isExtraSmall } = useBreakpoints();
 
     const dialog = ref(false);
@@ -228,10 +242,11 @@ export default defineComponent({
 
     // Modification confirmée : la date se choisit dans le menu (ou le dialog sur mobile) sur une copie, reprise de la valeur à chaque
     // ouverture ; le parent ne reçoit rien avant « Validate ».
-    const { actualParts, canSave, edit, save } = useConfirmEdit<number, { date: number | null }>({
+    const { actualParts, messages: editMessages, canSave, edit, save } = useConfirmEdit<number, { date: number | null }>({
       modelValue: () => props.modelValue,
       fromValue: (value) => ({ date: value }),
       toValue: (parts) => parts.date,
+      getMessages: (value) => getRuleMessages(value, props.rules),
       emit: (value) => emit("update:modelValue", value)
     });
 
@@ -267,6 +282,7 @@ export default defineComponent({
       validateOn,
       ColorEnum,
       actualParts,
+      editMessages,
       canSave,
       messages,
       dialog,

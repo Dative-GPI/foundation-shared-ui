@@ -2,6 +2,8 @@ import { h } from "vue";
 import type { Meta, StoryObj } from '@storybook/vue3-vite';
 import { expect, fn, screen, waitFor } from "storybook/test";
 
+import { DateRules } from "@dative-gpi/foundation-shared-components/models";
+
 import FSDateField from "@dative-gpi/foundation-shared-components/components/fields/FSDateField.vue";
 
 import DateFieldVariations from "./examples/DateFieldVariations.vue";
@@ -53,5 +55,24 @@ export const CancelKeepsDate: Story = {
     await userEvent.click(canvas.getByRole("textbox"));
     await waitFor(async () => userEvent.click(await screen.findByRole("button", { name: "Validate" })));
     await expect(args["onUpdate:modelValue"]).toHaveBeenLastCalledWith(new Date(2024, 0, 15).getTime());
+  }
+};
+
+// Les règles du champ se vérifient dans le menu : une date qu'elles refusent y affiche leur message, et « Validate »
+// reste désactivé, le formulaire parent ne la reçoit pas.
+export const RulesCheckedBeforeSaving: Story = {
+  args: {
+    label: "Date",
+    modelValue: new Date(2024, 0, 15).getTime(),
+    rules: [DateRules.max(new Date(2024, 0, 20).getTime(), "Too late")],
+    "onUpdate:modelValue": fn()
+  },
+  play: async ({ canvas, userEvent, args }) => {
+    await userEvent.click(canvas.getByRole("textbox"));
+    await waitFor(async () => userEvent.click(await screen.findByRole("button", { name: "Today" })));
+    await expect(await screen.findByText("Too late")).toBeVisible();
+    // Un FSButton désactivé n'a plus le rôle `button` (FSCard le rend passif) : on le cherche par son texte.
+    await expect((await screen.findByText("Validate")).closest(".fs-card-disabled")).not.toBeNull();
+    await expect(args["onUpdate:modelValue"]).not.toHaveBeenCalled();
   }
 };

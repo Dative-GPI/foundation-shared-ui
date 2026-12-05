@@ -45,6 +45,7 @@
     :title="props.label"
     :submitButtonColor="props.color"
     :dialog="dialog"
+    :rules="props.rules"
     :modelValue="props.modelValue"
     :color="props.color"
     @cancel="dialog = false"

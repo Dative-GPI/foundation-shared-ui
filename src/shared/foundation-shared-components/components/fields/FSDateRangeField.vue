@@ -51,10 +51,14 @@
     <template
       #body
     >
-      <FSCalendarTwin
-        :color="props.color"
-        v-model="actualParts.range"
-      />
+      <FSBaseField
+        :messages="editMessages"
+      >
+        <FSCalendarTwin
+          :color="props.color"
+          v-model="actualParts.range"
+        />
+      </FSBaseField>
     </template>
   </FSDialogSubmit>
 </template>
@@ -68,12 +72,14 @@ import { useRules, useConfirmEdit } from "@dative-gpi/foundation-shared-componen
 
 import FSDialogSubmit from "../FSDialogSubmit.vue";
 import FSCalendarTwin from "../FSCalendarTwin.vue";
+import FSBaseField from "./FSBaseField.vue";
 import FSTextField from "./FSTextField.vue";
 import FSButton from "../FSButton.vue";
 
 export default defineComponent({
   name: "FSDateRangeField",
   components: {
+    FSBaseField,
     FSDialogSubmit,
     FSCalendarTwin,
     FSTextField,
@@ -123,17 +129,18 @@ export default defineComponent({
   },
   emits: ["update:modelValue"],
   setup(props, { emit }) {
-    const { validateOn, getMessages } = useRules();
+    const { validateOn, getMessages, getRuleMessages } = useRules();
     const { epochToShortDateFormat } = useDateFormat();
 
     const dialog = ref(false);
 
     // Modification confirmée : la période se choisit dans le dialog sur une copie, reprise de la valeur à chaque ouverture ; le
     // parent ne reçoit rien avant « Validate ».
-    const { actualParts, canSave, edit, save } = useConfirmEdit<number[], { range: number[] | null }>({
+    const { actualParts, messages: editMessages, canSave, edit, save } = useConfirmEdit<number[], { range: number[] | null }>({
       modelValue: () => props.modelValue,
       fromValue: (value) => ({ range: value }),
       toValue: (parts) => parts.range,
+      getMessages: (value) => getRuleMessages(value, props.rules, true),
       emit: (value) => emit("update:modelValue", value)
     });
 
@@ -172,6 +179,7 @@ export default defineComponent({
       props,
       toShortDateFormat,
       actualParts,
+      editMessages,
       canSave,
       validateOn,
       ColorEnum,

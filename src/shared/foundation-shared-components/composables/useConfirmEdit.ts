@@ -9,8 +9,10 @@ import _ from "lodash";
 //   modifier les parties ne touche jamais l'objet du parent). Une saisie abandonnée (annuler, fermer) est oubliée à
 //   l'ouverture suivante.
 // - `actualParts` : les parties modifiées, rien n'est émis pendant la saisie.
+// - `messages` : les règles du champ que la valeur saisie ne respecte pas, affichées dans le dialog.
 // - `save()` : émet la valeur (`toValue`) et répond `true`, ou ne fait rien et répond `false` s'il manque une partie
-//   requise ; `canSave` dit lequel, pour désactiver le bouton de validation.
+//   requise ou qu'une règle n'est pas respectée ; `canSave` dit lequel, pour désactiver le bouton de validation. Le
+//   formulaire parent ne reçoit donc jamais une valeur qu'il refuserait.
 export interface ConfirmEditOptions<T, P extends object> {
   modelValue: () => T | null;
   // Les parties d'une valeur. `null` (création) donne les parties vides, ou des valeurs par défaut affichées dans le
@@ -18,6 +20,8 @@ export interface ConfirmEditOptions<T, P extends object> {
   fromValue: (value: T | null) => P;
   // La valeur si toutes les parties requises sont renseignées, `null` sinon : jamais complétée par une valeur inventée.
   toValue: (parts: P) => T | null;
+  // Les messages des règles du champ pour une valeur (`getRuleMessages` de `useRules`) ; sans règle, aucun.
+  getMessages?: (value: T) => string[];
   emit: (value: T) => void;
 }
 
@@ -26,23 +30,27 @@ export const useConfirmEdit = <T, P extends object>(options: ConfirmEditOptions<
 
   const value = computed((): T | null => options.toValue(actualParts.value));
 
-  const canSave = computed((): boolean => value.value != null);
+  // Sans valeur, rien à vérifier : le bouton est déjà désactivé, et l'effacement passe par le bouton hors du dialog.
+  const messages = computed((): string[] => value.value == null || options.getMessages == null ? [] : options.getMessages(value.value));
+
+  const canSave = computed((): boolean => value.value != null && messages.value.length === 0);
 
   const edit = (): void => {
     actualParts.value = options.fromValue(_.cloneDeep(options.modelValue()));
   };
 
   const save = (): boolean => {
-    if (value.value == null) {
+    if (!canSave.value) {
       return false;
     }
     // Une copie : le parent ne partage aucun objet avec les parties, qu'une modification suivante changerait.
-    options.emit(_.cloneDeep(value.value));
+    options.emit(_.cloneDeep(value.value!));
     return true;
   };
 
   return {
     actualParts,
+    messages,
     canSave,
     edit,
     save
