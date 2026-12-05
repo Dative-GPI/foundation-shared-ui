@@ -112,6 +112,10 @@ Stories that check it: `core-components-tiles-folder--selection-emits-once`, `sh
   `ColorEnum` still works (story `shared-components-chip--gradient`). The `color` its slots receive has the same type.
   Nothing to do, unless a slot passes that `color` on to a prop that only takes one color.
 - `FSDataTable` `items` is declared and required.
+- `FSNumberField`, `FSPasswordField`, `FSSearchField` and `FSTranslateField` declare the props of `FSTextField` they pass
+  on (`label`, `description`, `hideHeader`, `required`, `rules`, `messages`, `clearable`, `disabled`; `FSPasswordField`
+  keeps its own `type`). They already worked as attributes: they are now typed and listed in the documentation, and
+  take the same defaults (story `shared-components-input-fields-numberfield--default`). Nothing to do.
 - Router targets take a `RouteLocationRaw`, like `<RouterLink :to>` and `router.push`: a path string, a named route with
   params or a location object. `to` of `FSButton`, `FSCard`, `FSLink`, `FSRouterLink`, `FSMapMarker`, `FSTile` (a string
   used to raise a Vue warning, story `shared-components-link--to-path`), and `itemTo` of the `FSBase*List`,

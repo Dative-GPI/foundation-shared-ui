@@ -1,16 +1,14 @@
 import type { Meta, StoryObj } from '@storybook/vue3-vite';
+import { expect } from "storybook/test";
 
 import FSSearchField from "@dative-gpi/foundation-shared-components/components/fields/FSSearchField.vue";
-import FSTextField from '@dative-gpi/foundation-shared-components/components/fields/FSTextField.vue';
-import { addComponentEmits, addSubcomponentsArgTypes } from '@/utils/properties';
+import { addComponentEmits } from '@/utils/properties';
 
 const meta = {
   title: 'Shared/Components/Input fields/SearchField',
   component: FSSearchField,
-  subcomponents: { FSTextField },
   tags: ['autodocs'],
   argTypes: {
-    ...addSubcomponentsArgTypes([FSTextField], FSSearchField),
     ...addComponentEmits(FSSearchField),
   },
 } satisfies Meta<typeof FSSearchField>;
@@ -18,19 +16,12 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Variations: Story = {
+// Le libellé est une prop de FSTextField, reprise et transmise par le champ.
+export const Default: Story = {
   args: {
+    label: "Search"
   },
-  render: (args) => ({
-    components: { FSSearchField },
-    props: Object.keys(args),
-    setup() {
-      return { args };
-    },
-    template: `
-    <FSSearchField
-      v-model="args.modelValue"
-      v-bind="args"
-    />`
-  })
-}
+  play: async ({ canvas }) => {
+    await expect(await canvas.findByText("Search")).toBeVisible();
+  }
+};

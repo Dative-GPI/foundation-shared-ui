@@ -1,10 +1,9 @@
 <template>
   <FSTextField
     :type="type"
-    :disabled="props.disabled"
     :modelValue="props.modelValue"
     @update:modelValue="$emit('update:modelValue', $event)"
-    v-bind="$attrs"
+    v-bind="textFieldBindings"
   >
     <template
       v-for="(_, name) in $slots"
@@ -33,13 +32,20 @@
 </template>
 
 <script lang="ts">
-import { computed, defineComponent, ref, type PropType, type StyleValue } from "vue";
+import { computed, defineComponent, ref, type StyleValue } from "vue";
 
 import { useColors } from "@dative-gpi/foundation-shared-components/composables";
 import { ColorEnum } from "@dative-gpi/foundation-shared-components/models";
 
+import { omitProps, pickProps } from "@dative-gpi/foundation-shared-components/utils";
+
+import { textFieldProps } from "./textFieldProps";
+
 import FSTextField from "./FSTextField.vue";
 import FSButton from "../FSButton.vue";
+
+// Transmises à FSTextField ; le type (masqué ou non) est piloté par le bouton œil.
+const forwardedProps = omitProps(textFieldProps, ["type", "modelValue"]);
 
 export default defineComponent({
   name: "FSPasswordField",
@@ -47,18 +53,7 @@ export default defineComponent({
     FSTextField,
     FSButton
   },
-  props: {
-    modelValue: {
-      type: String as PropType<string | null>,
-      required: false,
-      default: null
-    },
-    disabled: {
-      type: Boolean,
-      required: false,
-      default: false
-    }
-  },
+  props: omitProps(textFieldProps, ["type"]),
   emits: ["update:modelValue"],
   setup(props) {
     const { getColors } = useColors();
@@ -67,6 +62,8 @@ export default defineComponent({
     const darks = getColors(ColorEnum.Dark);
 
     const stars = ref(true);
+
+    const textFieldBindings = computed(() => pickProps(props, forwardedProps));
 
     const style = computed((): StyleValue => {
       if (props.disabled) {
@@ -98,6 +95,7 @@ export default defineComponent({
       props,
       ColorEnum,
       type,
+      textFieldBindings,
       icon,
       style,
       onToggle

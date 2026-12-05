@@ -1,9 +1,8 @@
 <template>
   <FSTextField
-    :disabled="props.disabled"
     :modelValue="props.modelValue"
     @update:modelValue="$emit('update:modelValue', $event)"
-    v-bind="$attrs"
+    v-bind="{ ...textFieldBindings, ...$attrs }"
   >
     <template
       v-for="(_, name) in slots"
@@ -90,6 +89,9 @@ import { type ColorBase, ColorEnum } from "@dative-gpi/foundation-shared-compone
 import { useAppLanguages } from "@dative-gpi/foundation-shared-services/composables";
 
 import { useColors, useSlots } from "../../composables";
+import { omitProps, pickProps } from "@dative-gpi/foundation-shared-components/utils";
+
+import { textFieldProps } from "./textFieldProps";
 
 import FSDialogSubmit from "../FSDialogSubmit.vue";
 import FSTextField from "./FSTextField.vue";
@@ -98,6 +100,9 @@ import FSIcon from "../FSIcon.vue";
 import FSSpan from "../FSSpan.vue";
 import FSRow from "../FSRow.vue";
 import type { Translation } from "@dative-gpi/foundation-shared-components/models";
+
+// Transmises au champ principal ; la racine est un fragment (champ + dialog), d'où `$attrs` explicite.
+const forwardedProps = omitProps(textFieldProps, ["modelValue"]);
 
 export default defineComponent({
   name: "FSTranslateField",
@@ -110,6 +115,7 @@ export default defineComponent({
     FSRow
   },
   props: {
+    ...textFieldProps,
     buttonPrependIcon: {
       type: String as PropType<string | null>,
       required: false,
@@ -130,11 +136,6 @@ export default defineComponent({
       required: false,
       default: "standard"
     },
-    modelValue: {
-      type: String as PropType<string | null>,
-      required: false,
-      default: null
-    },
     property: {
       type: String as PropType<string>,
       required: false,
@@ -149,11 +150,6 @@ export default defineComponent({
       type: String as PropType<ColorBase>,
       required: false,
       default: ColorEnum.Primary
-    },
-    disabled: {
-      type: Boolean,
-      required: false,
-      default: false
     }
   },
   emits: ["update:modelValue", "update:translations"],
@@ -170,6 +166,8 @@ export default defineComponent({
 
     const lights = getColors(ColorEnum.Light);
     const darks = getColors(ColorEnum.Dark);
+
+    const textFieldBindings = computed(() => pickProps(props, forwardedProps));
 
     const style = computed((): StyleValue => {
       if (props.disabled) {
@@ -226,6 +224,7 @@ export default defineComponent({
     }, { immediate: true, deep: true });
 
     return {
+      textFieldBindings,
       props,
       innerTranslations,
       ColorEnum,

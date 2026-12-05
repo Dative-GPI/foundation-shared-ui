@@ -2,10 +2,9 @@
   <FSTextField
     class="fs-number-field"
     minWidth="80px"
-    :disabled="props.disabled"
     :modelValue="props.modelValue?.toString()"
     @update:modelValue="onUpdate"
-    v-bind="$attrs"
+    v-bind="textFieldBindings"
   >
     <template
       v-for="(_, name) in $slots"
@@ -20,9 +19,16 @@
 </template>
 
 <script lang="ts">
-import { defineComponent, type PropType } from "vue";
+import { computed, defineComponent, type PropType } from "vue";
+
+import { omitProps, pickProps } from "@dative-gpi/foundation-shared-components/utils";
+
+import { textFieldProps } from "./textFieldProps";
 
 import FSTextField from "./FSTextField.vue";
+
+// Transmises à FSTextField ; la valeur, un nombre ici, est convertie.
+const forwardedProps = omitProps(textFieldProps, ["modelValue"]);
 
 export default defineComponent({
   name: "FSNumberField",
@@ -30,19 +36,17 @@ export default defineComponent({
     FSTextField
   },
   props: {
+    ...forwardedProps,
     modelValue: {
       type: Number as PropType<number | null>,
       required: false,
       default: null
-    },
-    disabled: {
-      type: Boolean,
-      required: false,
-      default: false
     }
   },
   emits: ["update:modelValue"],
   setup(props, { emit }) {
+    const textFieldBindings = computed(() => pickProps(props, forwardedProps));
+
     const onUpdate = (value: string | null | undefined) => {
       if (value === "-") {
         return;
@@ -61,6 +65,7 @@ export default defineComponent({
 
     return {
       props,
+      textFieldBindings,
       onUpdate
     };
   }

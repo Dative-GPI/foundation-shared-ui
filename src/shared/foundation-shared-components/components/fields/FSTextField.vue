@@ -70,11 +70,13 @@
 </template>
 
 <script lang="ts">
-import { computed, defineComponent, type PropType, type StyleValue } from "vue";
+import { computed, defineComponent, type StyleValue } from "vue";
 
 import { useBreakpoints, useColors, useRules, useSlots } from "@dative-gpi/foundation-shared-components/composables";
 import { innerAttrs, rootAttrs } from "@dative-gpi/foundation-shared-components/utils";
 import { ColorEnum } from "@dative-gpi/foundation-shared-components/models";
+
+import { textFieldProps } from "./textFieldProps";
 
 import FSBaseField from "./FSBaseField.vue";
 import FSButton from "../FSButton.vue";
@@ -86,58 +88,7 @@ export default defineComponent({
     FSBaseField,
     FSButton
   },
-  props: {
-    label: {
-      type: String as PropType<string | null>,
-      required: false,
-      default: null
-    },
-    description: {
-      type: String as PropType<string | null>,
-      required: false,
-      default: null
-    },
-    type: {
-      type: String as PropType<"text" | "password" | "number">,
-      required: false,
-      default: "text"
-    },
-    modelValue: {
-      type: String as PropType<string | null>,
-      required: false,
-      default: null
-    },
-    hideHeader: {
-      type: Boolean,
-      required: false,
-      default: false
-    },
-    required: {
-      type: Boolean,
-      required: false,
-      default: false
-    },
-    rules: {
-      type: Array as PropType<any[]>,
-      required: false,
-      default: () => []
-    },
-    messages: {
-      type: Array as PropType<string[]>,
-      required: false,
-      default: null
-    },
-    clearable: {
-      type: Boolean,
-      required: false,
-      default: true
-    },
-    disabled: {
-      type: Boolean,
-      required: false,
-      default: false
-    }
-  },
+  props: textFieldProps,
   emits: ["update:modelValue"],
   setup(props) {
     const { fontStyles, isMobileSized } = useBreakpoints();
