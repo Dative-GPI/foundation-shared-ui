@@ -119,8 +119,9 @@ export default defineComponent({
       required: true
     },
     statusGroup: {
-      type: Object as PropType<FSDeviceStatusGroup | undefined>,
-      required: true
+      type: Object as PropType<FSDeviceStatusGroup | null>,
+      required: false,
+      default: null
     }
   },
   setup(props) {
