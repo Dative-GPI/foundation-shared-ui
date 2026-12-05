@@ -4,8 +4,26 @@ import { mockApp } from "../src/plugins/axiosmock";
 import type { App } from "vue";
 
 import { registerPlugins } from "../src/plugins";
+import { captureVueWarnings } from "../src/stories/utils/vueWarnings";
+
+// Une story ne doit émettre aucun avertissement de Vue (prop invalide ou manquante, attribut ou listener non hérité,
+// composant non résolu…) : c'est presque toujours une prop de la lib mal typée ou une story fausse.
+let vueWarnings: ReturnType<typeof captureVueWarnings> | null = null;
 
 const preview: Preview = {
+  beforeEach: () => {
+    vueWarnings = captureVueWarnings();
+    return () => {
+      vueWarnings?.restore();
+      vueWarnings = null;
+    };
+  },
+  afterEach: () => {
+    const messages = vueWarnings?.messages() ?? [];
+    if (messages.length > 0) {
+      throw new Error(`La story a émis ${messages.length} avertissement(s) de Vue :\n${messages.join("\n")}`);
+    }
+  },
   parameters: {
     // Accessibilité (axe) sur chaque story : "todo" signale les violations sans faire échouer
     // les tests. Passer un composant en "error" (parameters.a11y.test de sa story) une fois corrigé.

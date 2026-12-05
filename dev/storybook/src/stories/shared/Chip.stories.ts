@@ -12,8 +12,6 @@ import FSCard from '@dative-gpi/foundation-shared-components/components/FSCard.v
 
 import { ColorEnum } from "@dative-gpi/foundation-shared-components/models";
 
-import { captureVueWarnings } from "../utils/vueWarnings";
-
 import ChipVariations from "./examples/ChipVariations.vue";
 import ChipVariationsSource from "./examples/ChipVariations.vue?raw";
 
@@ -56,19 +54,13 @@ export const Variations: Story = {
 }
 
 // La variante gradient prend un tableau de couleurs (ColorEnum ou couleur libre), sans avertissement de Vue.
-let gradientWarnings: ReturnType<typeof captureVueWarnings>;
 export const Gradient: Story = {
   args: {
     label: "Gradient",
     variant: "gradient",
     color: [ColorEnum.Primary, "#00FFFF"]
   },
-  beforeEach: () => {
-    gradientWarnings = captureVueWarnings();
-    return gradientWarnings.restore;
-  },
   play: async ({ canvas }) => {
     await expect(await canvas.findByText("Gradient")).toBeVisible();
-    await expect(gradientWarnings.messages()).toEqual([]);
   }
 };

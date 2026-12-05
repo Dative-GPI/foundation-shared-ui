@@ -7,8 +7,6 @@ import { useElementVisibility } from "@dative-gpi/foundation-shared-components/c
 import FSCol from "@dative-gpi/foundation-shared-components/components/FSCol.vue";
 import FSText from "@dative-gpi/foundation-shared-components/components/FSText.vue";
 
-import { captureVueWarnings } from "../../utils/vueWarnings";
-
 const meta: Meta<typeof CountUpDemo> = {
   title: "Shared/Animations/useCountUp",
   tags: ["autodocs"],
@@ -104,7 +102,6 @@ export const Default: Story = {
 
 // useElementVisibility observe l'élément sans rien écrire dans la console : un console.log de l'instance de
 // composant faisait énumérer ses clés ("Avoid app logic that relies on enumerating keys").
-let visibleWarnings: ReturnType<typeof captureVueWarnings>;
 let visibleLog: ReturnType<typeof spyOn>;
 export const StartOnVisible: Story = {
   args: {
@@ -114,16 +111,13 @@ export const StartOnVisible: Story = {
     startOnVisible: true,
   },
   beforeEach: () => {
-    visibleWarnings = captureVueWarnings();
     visibleLog = spyOn(console, "log");
     return () => {
-      visibleWarnings.restore();
       visibleLog.mockRestore();
     };
   },
   play: async () => {
     await expect(visibleLog).not.toHaveBeenCalled();
-    await expect(visibleWarnings.messages()).toEqual([]);
   },
   render: (args) => ({
     components: { FSCol, FSText },

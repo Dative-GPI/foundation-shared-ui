@@ -6,8 +6,6 @@ import FSStatusRichCard from "@dative-gpi/foundation-shared-components/component
 import FSChip from "@dative-gpi/foundation-shared-components/components/FSChip.vue";
 import FSIcon from "@dative-gpi/foundation-shared-components/components/FSIcon.vue";
 
-import { captureVueWarnings } from "../utils/vueWarnings";
-
 import StatusRichCardFooter from "./examples/StatusRichCardFooter.vue";
 import StatusRichCardFooterSource from "./examples/StatusRichCardFooter.vue?raw";
 import StatusRichCardCorner from "./examples/StatusRichCardCorner.vue";
@@ -69,7 +67,6 @@ export const Corner: Story = {
 }
 
 // Sans groupe de statut (le modèle seul), la carte s'affiche sans avertissement de Vue : `statusGroup` est optionnel.
-let clickableWarnings: ReturnType<typeof captureVueWarnings>;
 export const Clickable: Story = {
   args: {
     modelStatus: {
@@ -84,14 +81,9 @@ export const Clickable: Story = {
     fillBackground: true,
     onClick: fn()
   },
-  beforeEach: () => {
-    clickableWarnings = captureVueWarnings();
-    return clickableWarnings.restore;
-  },
   play: async ({ canvas, userEvent, args }) => {
     await userEvent.click(await canvas.findByText("Status label"));
     await expect(args.onClick).toHaveBeenCalledTimes(1);
-    await expect(clickableWarnings.messages()).toEqual([]);
   },
   render: (args) => ({
     components: { FSStatusRichCard, FSChip, FSIcon },
