@@ -1,6 +1,6 @@
 import { h } from "vue";
 import type { Meta, StoryObj } from '@storybook/vue3-vite';
-import { expect } from "storybook/test";
+import { expect, fn, screen } from "storybook/test";
 
 import FSTranslateField from "@dative-gpi/foundation-shared-components/components/fields/FSTranslateField.vue";
 
@@ -22,14 +22,18 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-// Le libellé est une prop de FSTextField, reprise et transmise par le champ.
+// Le libellé est une prop de FSTextField et le clic un de ses événements : le champ les reprend et les transmet,
+// le clic une seule fois.
 export const Default: Story = {
   args: {
     label: "Translated text",
-    modelValue: "Hello there"
+    modelValue: "Hello there",
+    onClick: fn()
   },
-  play: async ({ canvas }) => {
+  play: async ({ canvas, userEvent, args }) => {
     await expect(await canvas.findByText("Translated text")).toBeVisible();
+    await userEvent.click(canvas.getByRole("textbox"));
+    await expect(args.onClick).toHaveBeenCalledTimes(1);
   }
 };
 
@@ -42,3 +46,21 @@ export const Rules: Story = {
   render: () => h(TranslateFieldRules),
   parameters: { controls: { disable: true }, docs: { source: { code: TranslateFieldRulesSource } } }
 }
+
+// Vider une traduction avec le bouton d'effacement la remet à "" : une traduction est une chaîne (`Translation`),
+// jamais null. Le dialog est rendu hors du canvas (overlay Vuetify), d'où `screen`.
+export const ClearTranslation: Story = {
+  args: {
+    label: "Translated text",
+    modelValue: "Hello",
+    translations: [{ languageCode: "fr-FR", label: "Bonjour" }],
+    "onUpdate:translations": fn()
+  },
+  play: async ({ canvasElement, userEvent, args }) => {
+    await userEvent.click(canvasElement.querySelector<HTMLElement>(".mdi-translate")!.closest<HTMLElement>("button, .fs-button")!);
+    const translation = await screen.findByDisplayValue("Bonjour");
+    await userEvent.click(translation.closest(".v-field")!.querySelector<HTMLElement>(".v-field__clearable .v-icon")!);
+    await userEvent.click(await screen.findByRole("button", { name: "Validate" }));
+    await expect(args["onUpdate:translations"]).toHaveBeenCalledWith([{ languageCode: "fr-FR", label: "" }]);
+  }
+};

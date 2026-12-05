@@ -1,5 +1,6 @@
 import { h } from "vue";
 import type { Meta, StoryObj } from '@storybook/vue3-vite';
+import { expect, fn } from "storybook/test";
 
 import FSTextField from "@dative-gpi/foundation-shared-components/components/fields/FSTextField.vue";
 
@@ -20,9 +21,17 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
+// Le libellé est une prop de FSTextField et le clic un de ses événements : le champ les reprend et les transmet,
+// le clic une seule fois.
 export const Default: Story = {
   args: {
-    label: "Text"
+    label: "Text",
+    onClick: fn()
+  },
+  play: async ({ canvas, userEvent, args }) => {
+    await expect(await canvas.findByText("Text")).toBeVisible();
+    await userEvent.click(canvas.getByRole("textbox"));
+    await expect(args.onClick).toHaveBeenCalledTimes(1);
   }
 };
 

@@ -4,6 +4,7 @@
     :modelValue="props.modelValue"
     @update:modelValue="$emit('update:modelValue', $event)"
     v-bind="textFieldProps"
+    v-on="textFieldListeners"
   >
     <template
       v-for="(_, name) in $slots"
@@ -37,15 +38,16 @@ import { computed, defineComponent, ref, type StyleValue } from "vue";
 import { useColors } from "@dative-gpi/foundation-shared-components/composables";
 import { ColorEnum } from "@dative-gpi/foundation-shared-components/models";
 
-import { omitProps, pickProps } from "@dative-gpi/foundation-shared-components/utils";
+import { omitEmits, omitProps, pickProps, relayEmits } from "@dative-gpi/foundation-shared-components/utils";
 
-import { textFieldPropsDefinition } from "./textFieldPropsDefinition";
+import { textFieldEmitsDefinition, textFieldPropsDefinition } from "./textFieldDefinition";
 
 import FSTextField from "./FSTextField.vue";
 import FSButton from "../FSButton.vue";
 
 // Transmises à FSTextField ; le type (masqué ou non) est piloté par le bouton œil.
 const textFieldForwardedProps = omitProps(textFieldPropsDefinition, ["type", "modelValue"]);
+const textFieldForwardedEmits = omitEmits(textFieldEmitsDefinition, ["update:modelValue"]);
 
 export default defineComponent({
   name: "FSPasswordField",
@@ -54,8 +56,8 @@ export default defineComponent({
     FSButton
   },
   props: omitProps(textFieldPropsDefinition, ["type"]),
-  emits: ["update:modelValue"],
-  setup(props) {
+  emits: textFieldEmitsDefinition,
+  setup(props, { emit }) {
     const { getColors } = useColors();
 
     const lights = getColors(ColorEnum.Light);
@@ -64,6 +66,7 @@ export default defineComponent({
     const stars = ref(true);
 
     const textFieldProps = computed(() => pickProps(props, textFieldForwardedProps));
+    const textFieldListeners = relayEmits(emit, textFieldForwardedEmits);
 
     const style = computed((): StyleValue => {
       if (props.disabled) {
@@ -96,6 +99,7 @@ export default defineComponent({
       ColorEnum,
       type,
       textFieldProps,
+      textFieldListeners,
       icon,
       style,
       onToggle

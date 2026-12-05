@@ -25,6 +25,14 @@ interface TextFieldUsage {
   disabled: boolean;
 }
 
+// The events an FSTextField wrapper relays from it, as a consumer listens to them (`@click`, `@keydown.enter`…).
+interface TextFieldListeners {
+  onClick: (event: MouseEvent) => void;
+  onKeydown: (event: KeyboardEvent) => void;
+  onKeypress: (event: KeyboardEvent) => void;
+  "onClick:appendInner": (event: MouseEvent) => void;
+}
+
 describe("a component that wraps another declares the props it passes through", () => {
   it("FSTextField", () => {
     expectTypeOf<Missing<typeof FSTextField, TextFieldUsage>>().toBeNever();
@@ -50,5 +58,33 @@ describe("a component that wraps another declares the props it passes through", 
   it("FSTranslateField", () => {
     expectTypeOf<Missing<typeof FSTranslateField, TextFieldUsage & { buttonLabel: string | null }>>().toBeNever();
     expectTypeOf<TextFieldUsage & { buttonLabel: string | null }>().toExtend<PropsOf<typeof FSTranslateField>>();
+  });
+});
+
+describe("a component that wraps another declares the events it relays", () => {
+  it("FSTextField", () => {
+    expectTypeOf<Missing<typeof FSTextField, TextFieldListeners>>().toBeNever();
+    expectTypeOf<TextFieldListeners>().toExtend<PropsOf<typeof FSTextField>>();
+  });
+
+  it("FSNumberField, whose value is a number", () => {
+    expectTypeOf<Missing<typeof FSNumberField, TextFieldListeners>>().toBeNever();
+    expectTypeOf<TextFieldListeners & { "onUpdate:modelValue": (value: number | null) => void }>()
+      .toExtend<PropsOf<typeof FSNumberField>>();
+  });
+
+  it("FSPasswordField", () => {
+    expectTypeOf<Missing<typeof FSPasswordField, TextFieldListeners>>().toBeNever();
+    expectTypeOf<TextFieldListeners>().toExtend<PropsOf<typeof FSPasswordField>>();
+  });
+
+  it("FSSearchField", () => {
+    expectTypeOf<Missing<typeof FSSearchField, TextFieldListeners>>().toBeNever();
+    expectTypeOf<TextFieldListeners>().toExtend<PropsOf<typeof FSSearchField>>();
+  });
+
+  it("FSTranslateField", () => {
+    expectTypeOf<Missing<typeof FSTranslateField, TextFieldListeners>>().toBeNever();
+    expectTypeOf<TextFieldListeners>().toExtend<PropsOf<typeof FSTranslateField>>();
   });
 });

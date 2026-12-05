@@ -39,6 +39,10 @@
       :validateOn="validateOn"
       :modelValue="props.modelValue"
       @update:modelValue="$emit('update:modelValue', $event)"
+      @click="$emit('click', $event)"
+      @keydown="$emit('keydown', $event)"
+      @keypress="$emit('keypress', $event)"
+      @click:appendInner="$emit('click:appendInner', $event)"
       v-bind="innerAttrs($attrs)"
     >
       <template
@@ -76,7 +80,7 @@ import { useBreakpoints, useColors, useRules, useSlots } from "@dative-gpi/found
 import { innerAttrs, rootAttrs } from "@dative-gpi/foundation-shared-components/utils";
 import { ColorEnum } from "@dative-gpi/foundation-shared-components/models";
 
-import { textFieldPropsDefinition } from "./textFieldPropsDefinition";
+import { textFieldEmitsDefinition, textFieldPropsDefinition } from "./textFieldDefinition";
 
 import FSBaseField from "./FSBaseField.vue";
 import FSButton from "../FSButton.vue";
@@ -89,7 +93,7 @@ export default defineComponent({
     FSButton
   },
   props: textFieldPropsDefinition,
-  emits: ["update:modelValue"],
+  emits: textFieldEmitsDefinition,
   setup(props) {
     const { fontStyles, isMobileSized } = useBreakpoints();
     const { validateOn, getMessages } = useRules();

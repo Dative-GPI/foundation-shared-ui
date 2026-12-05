@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/vue3-vite';
-import { expect } from "storybook/test";
+import { expect, fn } from "storybook/test";
 
 import FSSearchField from "@dative-gpi/foundation-shared-components/components/fields/FSSearchField.vue";
 import { addComponentEmits } from '@/utils/properties';
@@ -16,12 +16,16 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-// Le libellé est une prop de FSTextField, reprise et transmise par le champ.
+// Le libellé est une prop de FSTextField et le clic un de ses événements : le champ les reprend et les transmet,
+// le clic une seule fois.
 export const Default: Story = {
   args: {
-    label: "Search"
+    label: "Search",
+    onClick: fn()
   },
-  play: async ({ canvas }) => {
+  play: async ({ canvas, userEvent, args }) => {
     await expect(await canvas.findByText("Search")).toBeVisible();
+    await userEvent.click(canvas.getByRole("textbox"));
+    await expect(args.onClick).toHaveBeenCalledTimes(1);
   }
 };

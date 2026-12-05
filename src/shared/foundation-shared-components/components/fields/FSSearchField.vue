@@ -7,6 +7,7 @@
     minWidth="200px"
     @update:modelValue="$emit('update:modelValue', $event)"
     v-bind="textFieldProps"
+    v-on="textFieldListeners"
   >
     <template
       v-for="(_, name) in $slots"
@@ -25,14 +26,15 @@ import { computed, defineComponent, type PropType } from "vue";
 
 import { useTranslations as useTranslationsProvider } from "@dative-gpi/bones-ui/composables";
 
-import { omitProps, pickProps } from "@dative-gpi/foundation-shared-components/utils";
+import { omitEmits, omitProps, pickProps, relayEmits } from "@dative-gpi/foundation-shared-components/utils";
 
-import { textFieldPropsDefinition } from "./textFieldPropsDefinition";
+import { textFieldEmitsDefinition, textFieldPropsDefinition } from "./textFieldDefinition";
 
 import FSTextField from "./FSTextField.vue";
 
 // Transmises à FSTextField.
 const textFieldForwardedProps = omitProps(textFieldPropsDefinition, ["modelValue"]);
+const textFieldForwardedEmits = omitEmits(textFieldEmitsDefinition, ["update:modelValue"]);
 
 export default defineComponent({
   name: "FSSearchField",
@@ -47,11 +49,12 @@ export default defineComponent({
       default: null
     }
   },
-  emits: ["update:modelValue"],
-  setup(props) {
+  emits: textFieldEmitsDefinition,
+  setup(props, { emit }) {
     const { $tr } = useTranslationsProvider();
 
     const textFieldProps = computed(() => pickProps(props, textFieldForwardedProps));
+    const textFieldListeners = relayEmits(emit, textFieldForwardedEmits);
 
     const placeholder = computed(() => {
       return props.placeholder ?? $tr("search-field.placeholder", "Search...");
@@ -60,6 +63,7 @@ export default defineComponent({
     return {
       props,
       textFieldProps,
+      textFieldListeners,
       placeholder,
     };
   }

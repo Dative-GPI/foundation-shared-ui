@@ -3,6 +3,7 @@
     :modelValue="props.modelValue"
     @update:modelValue="$emit('update:modelValue', $event)"
     v-bind="{ ...textFieldProps, ...$attrs }"
+    v-on="textFieldListeners"
   >
     <template
       v-for="(_, name) in slots"
@@ -89,9 +90,9 @@ import { type ColorBase, ColorEnum } from "@dative-gpi/foundation-shared-compone
 import { useAppLanguages } from "@dative-gpi/foundation-shared-services/composables";
 
 import { useColors, useSlots } from "../../composables";
-import { omitProps, pickProps } from "@dative-gpi/foundation-shared-components/utils";
+import { omitEmits, omitProps, pickProps, relayEmits } from "@dative-gpi/foundation-shared-components/utils";
 
-import { textFieldPropsDefinition } from "./textFieldPropsDefinition";
+import { textFieldEmitsDefinition, textFieldPropsDefinition } from "./textFieldDefinition";
 
 import FSDialogSubmit from "../FSDialogSubmit.vue";
 import FSTextField from "./FSTextField.vue";
@@ -103,6 +104,7 @@ import type { Translation } from "@dative-gpi/foundation-shared-components/model
 
 // Transmises au champ principal ; la racine est un fragment (champ + dialog), d'où `$attrs` explicite.
 const textFieldForwardedProps = omitProps(textFieldPropsDefinition, ["modelValue"]);
+const textFieldForwardedEmits = omitEmits(textFieldEmitsDefinition, ["update:modelValue"]);
 
 export default defineComponent({
   name: "FSTranslateField",
@@ -152,7 +154,10 @@ export default defineComponent({
       default: ColorEnum.Primary
     }
   },
-  emits: ["update:modelValue", "update:translations"],
+  emits: {
+    ...textFieldEmitsDefinition,
+    "update:translations": (value: Translation[]) => Array.isArray(value)
+  },
   setup(props, { emit }) {
     const { languages } = useAppLanguages();
     const { getColors } = useColors();
@@ -168,6 +173,7 @@ export default defineComponent({
     const darks = getColors(ColorEnum.Dark);
 
     const textFieldProps = computed(() => pickProps(props, textFieldForwardedProps));
+    const textFieldListeners = relayEmits(emit, textFieldForwardedEmits);
 
     const style = computed((): StyleValue => {
       if (props.disabled) {
@@ -192,7 +198,9 @@ export default defineComponent({
       return translation[props.property] ?? "";
     };
 
-    const setTranslation = (languageCode: string, value: string): void => {
+    // Effacée (bouton d'effacement : `null`), une traduction redevient "" : une traduction est une chaîne.
+    const setTranslation = (languageCode: string, newValue: string | null): void => {
+      const value = newValue ?? "";
       if (!innerTranslations.value) {
         innerTranslations.value = [{
           languageCode,
@@ -225,6 +233,7 @@ export default defineComponent({
 
     return {
       textFieldProps,
+      textFieldListeners,
       props,
       innerTranslations,
       ColorEnum,

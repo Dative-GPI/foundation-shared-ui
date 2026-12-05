@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/vue3-vite';
+import { expect, fn } from "storybook/test";
 
 import FSPeriodicField from "@dative-gpi/foundation-shared-components/components/fields/periodicField/FSPeriodicField.vue";
 import FSCol from "@dative-gpi/foundation-shared-components/components/FSCol.vue";
@@ -36,3 +37,25 @@ export const Variations: Story = {
     </FSCol>`
   })
 }
+
+// Nombre de jours vidé : pas de périodicité, le champ émet `null` (pas un cron `*/0`).
+export const EmptiedDaysEmitsNull: Story = {
+  args: {
+    modelValue: "0 7 */3 * *",
+    "onUpdate:modelValue": fn()
+  },
+  play: async ({ canvas, userEvent, args }) => {
+    await userEvent.clear(await canvas.findByDisplayValue("3"));
+    await expect(args["onUpdate:modelValue"]).toHaveBeenLastCalledWith(null);
+  }
+};
+
+// Sans valeur (`null`), le champ s'affiche, sur une période quotidienne au nombre de jours vide.
+export const Empty: Story = {
+  args: {
+    modelValue: null
+  },
+  play: async ({ canvas }) => {
+    await expect(await canvas.findByRole("textbox")).toHaveValue("");
+  }
+};

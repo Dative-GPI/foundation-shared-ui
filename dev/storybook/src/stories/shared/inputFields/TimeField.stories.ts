@@ -1,5 +1,6 @@
 import { h } from "vue";
 import type { Meta, StoryObj } from '@storybook/vue3-vite';
+import { expect, fn } from "storybook/test";
 
 import FSTimeField from "@dative-gpi/foundation-shared-components/components/fields/FSTimeField.vue";
 
@@ -35,3 +36,16 @@ export const Rules: Story = {
   render: () => h(TimeFieldRules),
   parameters: { controls: { disable: true }, docs: { source: { code: TimeFieldRulesSource } } }
 }
+
+// Vidé, le champ n'a plus de durée : il émet `null` (pas `0`).
+export const EmptiedEmitsNull: Story = {
+  args: {
+    label: "Time",
+    modelValue: 120,
+    "onUpdate:modelValue": fn()
+  },
+  play: async ({ canvas, userEvent, args }) => {
+    await userEvent.clear(await canvas.findByDisplayValue("2"));
+    await expect(args["onUpdate:modelValue"]).toHaveBeenLastCalledWith(null);
+  }
+};

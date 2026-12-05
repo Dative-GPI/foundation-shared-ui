@@ -201,7 +201,8 @@ export default defineComponent({
       return filterItems(props.items, actualSearch.value);
     });
 
-    const onSearch = (value: string) => {
+    // `null` : recherche effacée.
+    const onSearch = (value: string | null) => {
       if(props.disableFilter) {
         emit("update:search", value);
       } else {

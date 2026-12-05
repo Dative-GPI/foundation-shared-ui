@@ -44,8 +44,9 @@ function getControlType(propOptions: any): Record<string, any> {
 
 
 export function addComponentEmits(component: any): Record<string, any> {
-  const emits = component.emits ?? [];
-  
+  // `emits` est un tableau de noms, ou un objet dont les clés sont les noms (événements typés et validés).
+  const emits: string[] = Array.isArray(component.emits) ? component.emits : Object.keys(component.emits ?? {});
+
   const argsTypes = emits.reduce((acc: Record<string, any>, emit: any) => {
     const onEvent = `on${emit.charAt(0).toUpperCase()}${emit.slice(1)}`;
     acc[onEvent] = {

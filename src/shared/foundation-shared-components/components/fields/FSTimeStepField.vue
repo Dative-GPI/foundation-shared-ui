@@ -17,7 +17,7 @@
         :hideHeader="true"
         :messages="messages"
         :modelValue="props.modelValue && props.modelValue.value || 0"
-        @update:modelValue="$emit('update:modelValue', { value: $event, unit: props.modelValue && props.modelValue.unit || units[0].id })"
+        @update:modelValue="onUpdateValue"
         v-bind="innerAttrs($attrs)"
       >
         <template
@@ -123,7 +123,7 @@ export default defineComponent({
     }
   },
   emits: ["update:modelValue"],
-  setup(props) {
+  setup(props, { emit }) {
     const { validateOn, getMessages } = useRules();
     const { slots } = useSlots();
 
@@ -148,7 +148,13 @@ export default defineComponent({
 
     const units = computed(() => props.allowedUnits && props.allowedUnits.length ? timeSteps.filter(t => props.allowedUnits.includes(t.id)) : timeSteps);
 
+    // Vidé (`null`) : pas de pas de temps, l'unité seule n'en fait pas un.
+    const onUpdateValue = (value: number | null): void => {
+      emit("update:modelValue", value == null ? null : { value, unit: props.modelValue?.unit ?? units.value[0].id });
+    };
+
     return {
+      onUpdateValue,
       innerAttrs,
       rootAttrs,
       props,

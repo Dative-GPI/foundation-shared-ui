@@ -5,6 +5,7 @@
     :modelValue="props.modelValue?.toString()"
     @update:modelValue="onUpdate"
     v-bind="textFieldProps"
+    v-on="textFieldListeners"
   >
     <template
       v-for="(_, name) in $slots"
@@ -21,14 +22,15 @@
 <script lang="ts">
 import { computed, defineComponent, type PropType } from "vue";
 
-import { omitProps, pickProps } from "@dative-gpi/foundation-shared-components/utils";
+import { omitEmits, omitProps, pickProps, relayEmits } from "@dative-gpi/foundation-shared-components/utils";
 
-import { textFieldPropsDefinition } from "./textFieldPropsDefinition";
+import { textFieldEmitsDefinition, textFieldPropsDefinition } from "./textFieldDefinition";
 
 import FSTextField from "./FSTextField.vue";
 
 // Transmises à FSTextField ; la valeur, un nombre ici, est convertie.
 const textFieldForwardedProps = omitProps(textFieldPropsDefinition, ["modelValue"]);
+const textFieldForwardedEmits = omitEmits(textFieldEmitsDefinition, ["update:modelValue"]);
 
 export default defineComponent({
   name: "FSNumberField",
@@ -43,15 +45,20 @@ export default defineComponent({
       default: null
     }
   },
-  emits: ["update:modelValue"],
+  emits: {
+    ...textFieldForwardedEmits,
+    "update:modelValue": (value: number | null) => value === null || typeof value === "number"
+  },
   setup(props, { emit }) {
     const textFieldProps = computed(() => pickProps(props, textFieldForwardedProps));
+    const textFieldListeners = relayEmits(emit, textFieldForwardedEmits);
 
     const onUpdate = (value: string | null | undefined) => {
       if (value === "-") {
         return;
       }
-      if(value === null || value === undefined) {
+      // Vidé (bouton d'effacement ou clavier) : pas de valeur.
+      if (value == null || value === "") {
         emit("update:modelValue", null);
         return;
       }
@@ -66,6 +73,7 @@ export default defineComponent({
     return {
       props,
       textFieldProps,
+      textFieldListeners,
       onUpdate
     };
   }
