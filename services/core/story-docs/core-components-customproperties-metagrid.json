@@ -28,8 +28,8 @@
             {
               "kind": "props",
               "except": [
-                "items",
-                "meta"
+                "meta",
+                "items"
               ],
               "separator": " ",
               "spread": true,

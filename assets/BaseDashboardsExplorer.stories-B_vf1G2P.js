@@ -1,0 +1,23 @@
+import{a as e,b as a}from"./properties-Qw-O9fbT.js";import{F as s}from"./FSDataTable-mwdb-Z7r.js";import{F as n}from"./FSDataTableUI-hMMwItwM.js";import{F as o}from"./FSBaseDashboardsExplorer-DGDN7_Er.js";import"./iframe-gJb_tfno.js";import"./preload-helper-Dp1pzeXC.js";import"./FSLoader-DKJYbotu.js";import"./useBreakpoints-DqD-EefS.js";import"./useColors-Vs2IEe9j.js";import"./css-SmRiKhXQ.js";import"./color-BISg-wJ0.js";import"./elevation-BemG7pDp.js";import"./FSCol-CRfJNEao.js";import"./FSRow-INmIKFdh.js";import"./composableFactory-DEM1qMGh.js";import"./base-0_LGUNaf.js";import"./FSFadeOut-Ry7pW9yW.js";import"./FSText-BnJiFy9S.js";import"./useSlots-CBOFDV7Z.js";import"./FSTile-CMFUa2S1.js";import"./FSCard-BptRxQKu.js";import"./FSRouterLink-CFF_QY12.js";import"./VProgressCircular-Cb6PuPBj.js";import"./intersectionObserver-84nt5_EF.js";import"./size-DClJ0Y2o.js";import"./FSCheckbox-DIpcimJN.js";import"./FSIcon-B3gFqD9v.js";import"./VIcon-C4B1HlwY.js";import"./FSSpan-aX1ONj3t.js";import"./useRules-x0QjY4Q1.js";import"./attrs-MHE5gvkP.js";import"./VCheckboxBtn-BO0NagNC.js";import"./VSelectionControl-Cny4pj_Z.js";import"./density-idTtANSd.js";import"./index-CDlFKbNm.js";import"./VLabel-Csx90f7h.js";import"./VInput-wAcnv9jX.js";import"./index-CDgzm9bu.js";import"./transition-Cn4y-kzG.js";import"./FSSearchField-MRB-Ynd4.js";import"./FSTextField-DHo1n3FT.js";import"./FSBaseField-BlPpywY8.js";import"./FSButton-DnvorPLM.js";import"./VTextField-CE881Uh_.js";import"./VField-XEOCs5z3.js";import"./loader-BQgnoBI3.js";import"./VProgressLinear-BO9FluKC.js";import"./anchor-CHd9m5zH.js";import"./rounded-NYfqmRVi.js";import"./easing-DY7PVvcf.js";import"./VDefaultsProvider-Cc9yRZlY.js";import"./forwardRefs-C-GTDzx5.js";import"./index-B3ZgTeAF.js";import"./FSSelectField-DNfRbvv8.js";import"./FSDialogMenu-DFPBTODd.js";import"./VDialog-t7DSUz_g.js";import"./VOverlay-DUC-m3jl.js";import"./lazy-D0lTZLJY.js";import"./router-Dmv4gmX-.js";import"./scopeId-UCw_jipm.js";import"./dialog-transition-CKExEw-m.js";import"./FSSlideGroup-CRdCUwSj.js";import"./FSButtonNextIcon-kUhkKSYP.js";import"./VSlideGroup-hB7nw8oN.js";import"./group-BiQ6MY7f.js";import"./VSlideGroupItem-u7UAX1Sr.js";import"./FSToggleSet-U4wfjBcB.js";import"./FSWrapGroup-BzSQum7h.js";import"./FSRadio-CoWa8G-T.js";import"./VSelect-Bqz1altz.js";import"./VList-CRT9m3Bg.js";import"./border-CAV1mT-d.js";import"./variant-NANEeSka.js";import"./VImg-C135ON4i.js";import"./VMenu-C7fjdsCe.js";import"./FSDivider-CbuUWkMU.js";import"./FSChip-qFyukutj.js";import"./FSMenu-rn-yDUnn.js";import"./FSOptionGroup-CGKhXhvS.js";import"./searchTools-BJkFNaqN.js";import"./VBtn-CKpCxvMr.js";import"./position-DE4W2-UM.js";import"./filter-DEUA9sgD.js";import"./FSDashboardOrganisationTypeTileUI-i6h73B-y.js";import"./FSSimpleTileUI-DyrFMwvX.js";import"./FSIconCard-BXTP3DdZ.js";import"./FSImage-CQlDy3z7.js";import"./FSImageUI-B_tgWAxU.js";import"./useImages-z_EXNm9S.js";import"./base-CmdGny12.js";import"./useAppAuthToken-BJSo7W7H.js";import"./FSDashboardOrganisationTileUI-B59UI5jf.js";import"./FSDashboardShallowTileUI-C1oHPXAc.js";import"./FSFolderTileUI-C_5R6SJK.js";import"./FSEntityCountBadge-CsqxVLy2.js";import"./FSColor-BxaL22Eg.js";import"./badge-D9p4Oj7n.js";import"./FSIconCheck-BBgj98PR.js";import"./FSTagGroup-LcRioAEA.js";import"./FSTag-BJl440lF.js";import"./dashboards-CinpDxE3.js";import"./useDashboardExplorerElements-BXKQ68Vj.js";import"./useDashboardOrganisations-MHezdDm6.js";import"./dashboardTranslation-Btq1mUj2.js";import"./pathCrumb-Db-cq5HI.js";import"./useDashboardShallows-B9sZ0wak.js";import"./useDashboardOrganisationTypes-CThzsPue.js";import"./useFolders-B2IqZxnz.js";import"./collectionTools-Px7qlA9A.js";const uo={title:"Core/Components/Explorers/BaseDashboardsExplorer",component:o,tags:["autodocs"],argTypes:{...a([s,n],o),...e(o),tableCode:{control:"select",options:["dashboardsExplorer1"]}}},r={args:{modelValue:[],tableCode:"dashboardsExplorer1"},render:i=>({components:{FSBaseDashboardsExplorer:o},setup(){return{args:i}},template:`
+      <FSBaseDashboardsExplorer
+        v-model:modelValue="args.modelValue"
+        v-bind="args"
+      />
+    `})},bo=["Default"];var t,p,m;r.parameters={...r.parameters,docs:{...(t=r.parameters)==null?void 0:t.docs,source:{originalSource:`{
+  args: {
+    modelValue: [],
+    tableCode: "dashboardsExplorer1"
+  },
+  render: (args) => ({
+    components: { FSBaseDashboardsExplorer },
+    setup() {
+      return { args };
+    },
+    template: \`
+      <FSBaseDashboardsExplorer
+        v-model:modelValue="args.modelValue"
+        v-bind="args"
+      />
+    \`,
+  }),
+}`,...(m=(p=r.parameters)==null?void 0:p.docs)==null?void 0:m.source}}};export{r as Default,bo as __namedExportsOrder,uo as default};

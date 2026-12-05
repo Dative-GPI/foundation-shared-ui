@@ -620,13 +620,13 @@
 <header>
   <div class="wrap">
     <h1>Manifest Debugger</h1>
-    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">4/206 API errors</a><a class="filter-pill info" data-k="infos" href="#filter-infos">206/206 infos</a><a class="filter-pill" data-k="no-api" href="#filter-no-api">3/206 without API description</a><span class="filter-pill ok" aria-disabled="true">465 stories ok</span><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">184/465 incomplete snippets</a><a class="filter-pill ok" data-k="docs" href="#filter-docs">1 doc ok</a></div>
+    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">4/206 API errors</a><a class="filter-pill info" data-k="infos" href="#filter-infos">206/206 infos</a><a class="filter-pill" data-k="no-api" href="#filter-no-api">3/206 without API description</a><span class="filter-pill ok" aria-disabled="true">465 stories ok</span><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">189/465 incomplete snippets</a><a class="filter-pill ok" data-k="docs" href="#filter-docs">1 doc ok</a></div>
   </div>
 </header>
 <main>
   <div class="wrap">
     <div class="note ok" style="margin-bottom: 16px;">
-              Using <code>vue-component-meta</code>. Generation took <strong>0.1s</strong>.
+              Using <code>vue-component-meta</code>. Generation took <strong>0.0s</strong>.
             </div>
     <h2 class="section-title">Components</h2>
     <div class="grid" role="list">
@@ -12776,7 +12776,7 @@ Available on the component instance through a template ref.
 
 ```
 export type FSChatBotExposed = {
-  props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ title: { type: StringConstructor; required: true; }; subtitle: { type: StringConstructor; required: true; }; placeholder: { type: StringConstructor; required: true; }; modelValue: { type: StringConstructor; required: false; }; }&gt;&gt; &amp; Readonly&lt;{ &quot;onUpdate:modelValue&quot;?: ((...args: any[]) =&gt; any) | undefined; &quot;onClick:askForAuthorization&quot;?: ((...args: any[]) =&gt; any) | undefined; onSubmit?: ((...args: any[]) =&gt; any) | undefined; }&gt; &amp; {}&gt;;
+  props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ title: { type: StringConstructor; required: true; }; subtitle: { type: StringConstructor; required: true; }; placeholder: { type: StringConstructor; required: true; }; modelValue: { type: StringConstructor; required: false; }; }&gt;&gt; &amp; Readonly&lt;{ &quot;onUpdate:modelValue&quot;?: ((...args: any[]) =&gt; any) | undefined; onSubmit?: ((...args: any[]) =&gt; any) | undefined; &quot;onClick:askForAuthorization&quot;?: ((...args: any[]) =&gt; any) | undefined; }&gt; &amp; {}&gt;;
   ColorEnum: typeof ColorEnum;
   chatBudget: ChatBudgetInfos | null;
   budgetDialog: boolean;
@@ -15284,7 +15284,7 @@ const modelValue = ref(false);
       <div class="badges">
         <label for="c-74-shared-components-lists-datatable-props" class="badge ok as-toggle">API description</label>
         <label for="c-74-shared-components-lists-datatable-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-74-shared-components-lists-datatable-stories" class="badge ok as-toggle">10 stories · 5 incomplete</label>
+        <label for="c-74-shared-components-lists-datatable-stories" class="badge ok as-toggle">10 stories · 10 incomplete</label>
         
         
       </div>
@@ -15592,7 +15592,7 @@ const modelValue = ref([]);
             <div class="note ok">
               <div class="row">
                 <span class="ex-name">Router Test</span>
-                <span class="badge ok">story ok</span>
+                <span class="badge info">incomplete example</span>
               </div>
               
               
@@ -15700,12 +15700,18 @@ export default defineComponent({
 });
 &lt;/script&gt;
 </code></pre>
-              
+              <div class="snippet-warning">Incomplete snippet: `items: Array.from(Array(80).keys()).map((i) =&gt; ({
+  id: i.toString(),
+  column1: `Row ${i % 3} - Column 1`,
+  column2: `Row ${i + 1} - Column 2`,
+  column3: { text: `Row ${i + 1} - Column 3`, value: i + 1 },
+  column4: i &lt; 9 ? 1704067200000 : i &lt; 13 ? 1704153600000 : i &lt; 27 ? 1704240000000 : i &lt; 36 ? 1704326400000 : i &lt; 45 ? 1704412800000 : i &lt; 54 ? 1704499200000 : i &lt; 63 ? 1704585600000 : 1704672000000
+}))` could not be resolved statically.</div>
             </div>
             <div class="note ok">
               <div class="row">
                 <span class="ex-name">With Toolbar Slot</span>
-                <span class="badge ok">story ok</span>
+                <span class="badge info">incomplete example</span>
               </div>
               
               
@@ -15793,12 +15799,18 @@ export default defineComponent({
 });
 &lt;/script&gt;
 </code></pre>
-              
+              <div class="snippet-warning">Incomplete snippet: `items: Array.from(Array(80).keys()).map((i) =&gt; ({
+  id: i.toString(),
+  column1: `Row ${i % 3} - Column 1`,
+  column2: `Row ${i + 1} - Column 2`,
+  column3: { text: `Row ${i + 1} - Column 3`, value: i + 1 },
+  column4: i &lt; 9 ? 1704067200000 : i &lt; 13 ? 1704153600000 : i &lt; 27 ? 1704240000000 : i &lt; 36 ? 1704326400000 : i &lt; 45 ? 1704412800000 : i &lt; 54 ? 1704499200000 : i &lt; 63 ? 1704585600000 : 1704672000000
+}))` could not be resolved statically.</div>
             </div>
             <div class="note ok">
               <div class="row">
                 <span class="ex-name">With Append Toolbar Slot</span>
-                <span class="badge ok">story ok</span>
+                <span class="badge info">incomplete example</span>
               </div>
               
               
@@ -15880,12 +15892,18 @@ export default defineComponent({
 });
 &lt;/script&gt;
 </code></pre>
-              
+              <div class="snippet-warning">Incomplete snippet: `items: Array.from(Array(80).keys()).map((i) =&gt; ({
+  id: i.toString(),
+  column1: `Row ${i % 3} - Column 1`,
+  column2: `Row ${i + 1} - Column 2`,
+  column3: { text: `Row ${i + 1} - Column 3`, value: i + 1 },
+  column4: i &lt; 9 ? 1704067200000 : i &lt; 13 ? 1704153600000 : i &lt; 27 ? 1704240000000 : i &lt; 36 ? 1704326400000 : i &lt; 45 ? 1704412800000 : i &lt; 54 ? 1704499200000 : i &lt; 63 ? 1704585600000 : 1704672000000
+}))` could not be resolved statically.</div>
             </div>
             <div class="note ok">
               <div class="row">
                 <span class="ex-name">Drag And Drop</span>
-                <span class="badge ok">story ok</span>
+                <span class="badge info">incomplete example</span>
               </div>
               
               
@@ -15937,12 +15955,18 @@ export default defineComponent({
 });
 &lt;/script&gt;
 </code></pre>
-              
+              <div class="snippet-warning">Incomplete snippet: `items: Array.from(Array(80).keys()).map((i) =&gt; ({
+  id: i.toString(),
+  column1: `Row ${i % 3} - Column 1`,
+  column2: `Row ${i + 1} - Column 2`,
+  column3: { text: `Row ${i + 1} - Column 3`, value: i + 1 },
+  column4: i &lt; 9 ? 1704067200000 : i &lt; 13 ? 1704153600000 : i &lt; 27 ? 1704240000000 : i &lt; 36 ? 1704326400000 : i &lt; 45 ? 1704412800000 : i &lt; 54 ? 1704499200000 : i &lt; 63 ? 1704585600000 : 1704672000000
+}))` could not be resolved statically.</div>
             </div>
             <div class="note ok">
               <div class="row">
                 <span class="ex-name">Carousel</span>
-                <span class="badge ok">story ok</span>
+                <span class="badge info">incomplete example</span>
               </div>
               
               
@@ -16113,7 +16137,13 @@ export default defineComponent({
 });
 &lt;/script&gt;
 </code></pre>
-              
+              <div class="snippet-warning">Incomplete snippet: `items: Array.from(Array(80).keys()).map((i) =&gt; ({
+  id: i.toString(),
+  column1: `Row ${i % 3} - Column 1`,
+  column2: `Row ${i + 1} - Column 2`,
+  column3: { text: `Row ${i + 1} - Column 3`, value: i + 1 },
+  column4: i &lt; 9 ? 1704067200000 : i &lt; 13 ? 1704153600000 : i &lt; 27 ? 1704240000000 : i &lt; 36 ? 1704326400000 : i &lt; 45 ? 1704412800000 : i &lt; 54 ? 1704499200000 : i &lt; 63 ? 1704585600000 : 1704672000000
+}))` could not be resolved statically.</div>
             </div>
         </div>
     

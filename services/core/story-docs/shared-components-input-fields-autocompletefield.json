@@ -27,8 +27,8 @@
             {
               "kind": "props",
               "except": [
-                "label",
                 "items",
+                "label",
                 "item-prepend",
                 "item-append",
                 "clear",

@@ -27,8 +27,8 @@
             {
               "kind": "props",
               "except": [
-                "label",
                 "items",
+                "label",
                 "menu-prepend"
               ],
               "separator": " ",

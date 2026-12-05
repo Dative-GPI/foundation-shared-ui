@@ -28,8 +28,8 @@
             {
               "kind": "props",
               "except": [
-                "label",
-                "modelValue"
+                "modelValue",
+                "label"
               ],
               "separator": " ",
               "spread": true,

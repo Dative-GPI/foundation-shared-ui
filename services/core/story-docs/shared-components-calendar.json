@@ -35,9 +35,9 @@
             {
               "kind": "props",
               "except": [
-                "width",
                 "month",
-                "year"
+                "year",
+                "width"
               ],
               "separator": "\n    ",
               "spread": true,
