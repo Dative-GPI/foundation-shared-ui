@@ -20,15 +20,15 @@
           :disabled="props.disabled"
           :useAllMonths="false"
           :hideHeader="true"
-          :modelValue="month"
-          @update:modelValue="onUpdateMonth($event)"
+          :modelValue="actualParts.month"
+          @update:modelValue="update({ month: $event })"
         />
         <FSNumberField
           :disabled="props.disabled"
           :hideHeader="true"
           :clearable="false"
-          :modelValue="day"
-          @update:modelValue="onUpdateDay($event)"
+          :modelValue="actualParts.day"
+          @update:modelValue="update({ day: $event })"
         />
         <FSSpan
           :font="font"
@@ -40,8 +40,8 @@
           :color="ColorEnum.Light"
           :hideHeader="true"
           :slider="false"
-          :modelValue="time"
-          @update:modelValue="onUpdateHours($event)"
+          :modelValue="actualParts.time"
+          @update:modelValue="update({ time: $event })"
         />
       </FSRow>
     </template>
@@ -49,7 +49,10 @@
 </template>
 
 <script lang="ts">
-import { ref, defineComponent, computed } from "vue";
+import { ref, defineComponent, type PropType } from "vue";
+
+import { useCompositeValue } from "@dative-gpi/foundation-shared-components/composables";
+import { getCronMinutesHours, getCronTime } from "@dative-gpi/foundation-shared-components/tools";
 
 import { ColorEnum } from "@dative-gpi/foundation-shared-components/models";
 
@@ -71,9 +74,11 @@ export default defineComponent({
     FSRow
   },
   props: {
+    // `null` : pas de périodicité, le nombre est vide.
     modelValue: {
-      type: Array<string>,
-      required: true
+      type: Array as PropType<string[] | null>,
+      required: false,
+      default: null
     },
     disabled: {
       type: Boolean,
@@ -87,58 +92,28 @@ export default defineComponent({
       { value: "custom", item: { value: "custom" } }
     ];
 
+    // Champ composé (mois + jour + heure) : vidé, le jour donne `null` (pas de périodicité), et le mois et l'heure
+    // choisis restent affichés.
+    const { actualParts, update } = useCompositeValue<string[], { day: number | null, month: number, time: number }>({
+      modelValue: () => props.modelValue,
+      fromValue: (value) => {
+        const day = parseInt(value?.[2] ?? "");
+        const month = parseInt(value?.[3] ?? "");
+        return { day: isNaN(day) ? null : day, month: isNaN(month) ? 0 : month, time: getCronTime(value) };
+      },
+      toValue: (parts) => parts.day == null ? null : [...getCronMinutesHours(parts.time), `${parts.day}`, `${parts.month}`, "*"],
+      emit: (value) => emit("update:modelValue", value)
+    });
+
     const selectedConfiguration = ref("custom");
-
-    const day = computed((): number => {
-      if (isNaN(parseInt(props.modelValue[2]))) {
-        return 0;
-      }
-      return parseInt(props.modelValue[2]);
-    });
-
-    const month = computed((): number => {
-      if (isNaN(parseInt(props.modelValue[3]))) {
-        return 0;
-      }
-      return parseInt(props.modelValue[3]);
-    });
-
-    const time = computed((): number => {
-      if (isNaN(parseInt(props.modelValue[0])) || isNaN(parseInt(props.modelValue[1]))) {
-        return 0;
-      }
-      return ((parseInt(props.modelValue[0])) + (parseInt(props.modelValue[1]) * 60)) * 60 * 1000;
-    });
-
-    const onUpdateDay = (value: number): void => {
-      const hours = Math.floor(value / (60 * 60 * 1000));
-      const minutes = Math.floor(value / (60 * 1000) % 60);
-      emit("update:modelValue", [`${minutes}`, `${hours}`, `${value}`, `${month.value}`, "*"]);
-    };
-
-    const onUpdateHours = (value: number): void => {
-      const hours = Math.floor(value / (60 * 60 * 1000));
-      const minutes = Math.floor(value / (60 * 1000) % 60);
-      emit("update:modelValue", [`${minutes}`, `${hours}`, `${day.value}`, `${month.value}`, "*"]);
-    };
-
-    const onUpdateMonth = (value: number): void => {
-      const hours = Math.floor(value / (60 * 60 * 1000));
-      const minutes = Math.floor(value / (60 * 1000) % 60);
-      emit("update:modelValue", [`${minutes}`, `${hours}`, `${day.value}`, `${value}`, "*"]);
-    };
 
     return {
       props,
       availableConfigurations,
       selectedConfiguration,
+      actualParts,
       ColorEnum,
-      month,
-      time,
-      day,
-      onUpdateHours,
-      onUpdateMonth,
-      onUpdateDay
+      update
     };
   }
 });

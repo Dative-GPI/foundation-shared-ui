@@ -1,8 +1,13 @@
+import { h } from "vue";
 import type { Meta, StoryObj } from '@storybook/vue3-vite';
+import { expect } from "storybook/test";
 
 import FSTimeStepField from "@dative-gpi/foundation-shared-components/components/fields/FSTimeStepField.vue";
 
 import { addComponentEmits } from '@/utils/properties';
+
+import TimeStepFieldEmptiedPart from "./examples/TimeStepFieldEmptiedPart.vue";
+import TimeStepFieldEmptiedPartSource from "./examples/TimeStepFieldEmptiedPart.vue?raw";
 
 const meta = {
   title: 'Shared/Components/Input fields/TimeStepField',
@@ -43,5 +48,24 @@ export const Empty: Story = {
   args: {
     label: "Time step",
     modelValue: null
+  }
+};
+
+// Champ composé : vider une partie émet `null` et garde les autres affichées, la compléter émet la valeur entière ;
+// un `null` venu du parent (« Reset ») vide tout le champ.
+export const EmptiedPart: Story = {
+  render: () => h(TimeStepFieldEmptiedPart),
+  parameters: { controls: { disable: true }, docs: { source: { code: TimeStepFieldEmptiedPartSource } } },
+  play: async ({ canvas, userEvent }) => {
+    const value = await canvas.findByDisplayValue("3");
+    await userEvent.clear(value);
+    await expect(canvas.getByText("Value: null")).toBeVisible();
+    await expect(canvas.getByText(/^Days?$/)).toBeVisible();
+    await userEvent.type(value, "5");
+    await expect(await canvas.findByText(`Value: {"value":5,"unit":5}`)).toBeVisible();
+    await userEvent.click(canvas.getByRole("button", { name: "Reset" }));
+    await expect(await canvas.findByText("Value: null")).toBeVisible();
+    await expect(value).toHaveValue("");
+    await expect(canvas.getByText(/^Seconds?$/)).toBeVisible();
   }
 };
