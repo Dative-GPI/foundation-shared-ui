@@ -151,6 +151,25 @@
             "declarations": []
           },
           {
+            "name": "showGroupingAutocomplete",
+            "global": false,
+            "default": "true",
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "boolean | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "boolean | undefined",
+              "schema": [
+                "undefined",
+                "false",
+                "true"
+              ]
+            },
+            "declarations": []
+          },
+          {
             "name": "style",
             "global": true,
             "description": "",
@@ -408,10 +427,10 @@
         "exposed": [
           {
             "name": "props",
-            "type": "LooseRequired<Readonly<ExtractPropTypes<{ type: { type: PropType<MagicFieldType>; required: false; default: MagicFieldType; }; modelValue: { type: PropType<string | null>; required: false; default: null; }; allowedValues: { type: PropType<{ value: string; label: string; }[]>; required: false; default: () => never[]; }; useOnlyAllowedValues: { type: BooleanConstructor; required: false; default: boolean; }; meta: { type: PropType<Record<string, any>>; required: false; default: () => {}; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>",
+            "type": "LooseRequired<Readonly<ExtractPropTypes<{ type: { type: PropType<MagicFieldType>; required: false; default: MagicFieldType; }; modelValue: { type: PropType<string | null>; required: false; default: null; }; allowedValues: { type: PropType<{ value: string; label: string; }[]>; required: false; default: () => never[]; }; useOnlyAllowedValues: { type: BooleanConstructor; required: false; default: boolean; }; meta: { type: PropType<Record<string, any>>; required: false; default: () => {}; }; showGroupingAutocomplete: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>",
             "description": "",
             "tags": [],
-            "schema": "LooseRequired<Readonly<ExtractPropTypes<{ type: { type: PropType<MagicFieldType>; required: false; default: MagicFieldType; }; modelValue: { type: PropType<string | null>; required: false; default: null; }; allowedValues: { type: PropType<{ value: string; label: string; }[]>; required: false; default: () => never[]; }; useOnlyAllowedValues: { type: BooleanConstructor; required: false; default: boolean; }; meta: { type: PropType<Record<string, any>>; required: false; default: () => {}; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>",
+            "schema": "LooseRequired<Readonly<ExtractPropTypes<{ type: { type: PropType<MagicFieldType>; required: false; default: MagicFieldType; }; modelValue: { type: PropType<string | null>; required: false; default: null; }; allowedValues: { type: PropType<{ value: string; label: string; }[]>; required: false; default: () => never[]; }; useOnlyAllowedValues: { type: BooleanConstructor; required: false; default: boolean; }; meta: { type: PropType<Record<string, any>>; required: false; default: () => {}; }; showGroupingAutocomplete: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>",
             "declarations": []
           },
           {
@@ -435,20 +454,20 @@
           },
           {
             "name": "bindedProps",
-            "type": "{ showSelector: any; } | { showSelector?: undefined; }",
+            "type": "{ hidePlotPer?: undefined; } | { hidePlotPer: boolean; }",
             "description": "",
             "tags": [],
             "schema": {
               "kind": "enum",
-              "type": "{ showSelector: any; } | { showSelector?: undefined; }",
+              "type": "{ hidePlotPer?: undefined; } | { hidePlotPer: boolean; }",
               "schema": [
                 {
                   "kind": "object",
-                  "type": "{ showSelector: any; }"
+                  "type": "{ hidePlotPer?: undefined; }"
                 },
                 {
                   "kind": "object",
-                  "type": "{ showSelector?: undefined; }"
+                  "type": "{ hidePlotPer: boolean; }"
                 }
               ]
             },
@@ -477,13 +496,28 @@
             "declarations": []
           },
           {
-            "name": "get",
-            "type": "(code: MagicFieldType) => Component | null",
+            "name": "fieldComponent",
+            "type": "Component | null",
             "description": "",
             "tags": [],
             "schema": {
-              "kind": "event",
-              "type": "(code: MagicFieldType): Component | null"
+              "kind": "enum",
+              "type": "Component | null",
+              "schema": [
+                "null",
+                {
+                  "kind": "object",
+                  "type": "ComponentOptions<any, any, any, ComputedOptions, MethodOptions, any, any, any, string, {}, {}, string, {}, {}, {}, string, ComponentProvideOptions>"
+                },
+                {
+                  "kind": "event",
+                  "type": "(props: any, ctx: Omit<{ attrs: Data; slots: Readonly<InternalSlots>; emit: (event: string, ...args: any[]) => void; expose: <Exposed extends Record<string, any> = Record<string, any>>(exposed?: Exposed | undefined) => void; }, \"expose\">): any"
+                },
+                {
+                  "kind": "object",
+                  "type": "ComponentPublicInstanceConstructor<any, any, any, any, ComputedOptions, MethodOptions>"
+                }
+              ]
             },
             "declarations": []
           }
@@ -625,6 +659,23 @@
             "category": "props"
           }
         },
+        "showGroupingAutocomplete": {
+          "name": "showGroupingAutocomplete",
+          "description": "",
+          "type": {
+            "name": "boolean",
+            "required": false
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "true"
+            },
+            "category": "props"
+          }
+        },
         "update:modelValue": {
           "name": "update:modelValue",
           "description": "",
@@ -647,11 +698,11 @@
           "description": "",
           "type": {
             "name": "other",
-            "value": "LooseRequired<Readonly<ExtractPropTypes<{ type: { type: PropType<MagicFieldType>; required: false; default: MagicFieldType; }; modelValue: { type: PropType<string | null>; required: false; default: null; }; allowedValues: { type: PropType<{ value: string; label: string; }[]>; required: false; default: () => never[]; }; useOnlyAllowedValues: { type: BooleanConstructor; required: false; default: boolean; }; meta: { type: PropType<Record<string, any>>; required: false; default: () => {}; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>"
+            "value": "LooseRequired<Readonly<ExtractPropTypes<{ type: { type: PropType<MagicFieldType>; required: false; default: MagicFieldType; }; modelValue: { type: PropType<string | null>; required: false; default: null; }; allowedValues: { type: PropType<{ value: string; label: string; }[]>; required: false; default: () => never[]; }; useOnlyAllowedValues: { type: BooleanConstructor; required: false; default: boolean; }; meta: { type: PropType<Record<string, any>>; required: false; default: () => {}; }; showGroupingAutocomplete: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>"
           },
           "table": {
             "type": {
-              "summary": "LooseRequired<Readonly<ExtractPropTypes<{ type: { type: PropType<MagicFieldType>; required: false; default: MagicFieldType; }; modelValue: { type: PropType<string | null>; required: false; default: null; }; allowedValues: { type: PropType<{ value: string; label: string; }[]>; required: false; default: () => never[]; }; useOnlyAllowedValues: { type: BooleanConstructor; required: false; default: boolean; }; meta: { type: PropType<Record<string, any>>; required: false; default: () => {}; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any); }> & {}>"
+              "summary": "LooseRequired<Readonly<ExtractPropTypes<{ type: { type: PropType<MagicFieldType>; required: false; default: MagicFieldType; }; modelValue: { type: PropType<string | null>; required: false; default: null; }; allowedValues: { type: PropType<{ value: string; label: string; }[]>; required: false; default: () => never[]; }; useOnlyAllowedValues: { type: BooleanConstructor; required: false; default: boolean; }; meta: { type: PropType<Record<string, any>>; required: false; default: () => {}; }; showGroupingAutocomplete: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any); }> & {}>"
             },
             "category": "exposed"
           },
@@ -698,11 +749,11 @@
           "description": "",
           "type": {
             "name": "other",
-            "value": "{ showSelector: any; } | { showSelector?: undefined; }"
+            "value": "{ hidePlotPer?: undefined; } | { hidePlotPer: boolean; }"
           },
           "table": {
             "type": {
-              "summary": "{ showSelector: any; } | { showSelector?: undefined; }"
+              "summary": "{ hidePlotPer?: undefined; } | { hidePlotPer: boolean; }"
             },
             "category": "exposed"
           },
@@ -744,16 +795,16 @@
             "disable": true
           }
         },
-        "get": {
-          "name": "get",
+        "fieldComponent": {
+          "name": "fieldComponent",
           "description": "",
           "type": {
             "name": "other",
-            "value": "(code: MagicFieldType) => Component | null"
+            "value": "Component | null"
           },
           "table": {
             "type": {
-              "summary": "(code: MagicFieldType) => Component | null"
+              "summary": "Component | null"
             },
             "category": "exposed"
           },
@@ -762,7 +813,7 @@
           }
         }
       },
-      "apiDescription": "## Models\n\nTwo-way bindings. Bind each one with the `v-model` syntax shown next to it — do not pass the prop and listen to its `update:` event separately.\n\n```\nexport type FSMagicFieldModels = {\n  /** @default null */\n  modelValue?: string | null; // v-model=\"...\"\n}\n```\n\n## Props\n\n```\nexport type FSMagicFieldProps = {\n  /** @default MagicFieldType.TextField */\n  type?: MagicFieldType;\n  /** @default {} */\n  meta?: Record<string, any>;\n  /** @default [] */\n  allowedValues?: { value: string; label: string; }[];\n  /** @default false */\n  useOnlyAllowedValues?: boolean;\n}\n```\n\n## Events\n\n```\nexport type FSMagicFieldEvents = {\n  \"update:modelValue\": any[];\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSMagicFieldExposed = {\n  props: LooseRequired<Readonly<ExtractPropTypes<{ type: { type: PropType<MagicFieldType>; required: false; default: MagicFieldType; }; modelValue: { type: PropType<string | null>; required: false; default: null; }; allowedValues: { type: PropType<{ value: string; label: string; }[]>; required: false; default: () => never[]; }; useOnlyAllowedValues: { type: BooleanConstructor; required: false; default: boolean; }; meta: { type: PropType<Record<string, any>>; required: false; default: () => {}; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>;\n  MagicFieldType: typeof MagicFieldType;\n  valueToInput: any;\n  bindedProps: { showSelector: any; } | { showSelector?: undefined; };\n  items: { value: string; label: string | null; }[];\n  inputToValue: (value: any) => void;\n  get: (code: MagicFieldType) => Component | null;\n}\n```",
+      "apiDescription": "## Models\n\nTwo-way bindings. Bind each one with the `v-model` syntax shown next to it — do not pass the prop and listen to its `update:` event separately.\n\n```\nexport type FSMagicFieldModels = {\n  /** @default null */\n  modelValue?: string | null; // v-model=\"...\"\n}\n```\n\n## Props\n\n```\nexport type FSMagicFieldProps = {\n  /** @default MagicFieldType.TextField */\n  type?: MagicFieldType;\n  /** @default {} */\n  meta?: Record<string, any>;\n  /** @default [] */\n  allowedValues?: { value: string; label: string; }[];\n  /** @default false */\n  useOnlyAllowedValues?: boolean;\n  /** @default true */\n  showGroupingAutocomplete?: boolean;\n}\n```\n\n## Events\n\n```\nexport type FSMagicFieldEvents = {\n  \"update:modelValue\": any[];\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSMagicFieldExposed = {\n  props: LooseRequired<Readonly<ExtractPropTypes<{ type: { type: PropType<MagicFieldType>; required: false; default: MagicFieldType; }; modelValue: { type: PropType<string | null>; required: false; default: null; }; allowedValues: { type: PropType<{ value: string; label: string; }[]>; required: false; default: () => never[]; }; useOnlyAllowedValues: { type: BooleanConstructor; required: false; default: boolean; }; meta: { type: PropType<Record<string, any>>; required: false; default: () => {}; }; showGroupingAutocomplete: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>;\n  MagicFieldType: typeof MagicFieldType;\n  valueToInput: any;\n  bindedProps: { hidePlotPer?: undefined; } | { hidePlotPer: boolean; };\n  items: { value: string; label: string | null; }[];\n  inputToValue: (value: any) => void;\n  fieldComponent: Component | null;\n}\n```",
       "renderer": "vue3"
     }
   }

@@ -1,0 +1,48 @@
+{
+  "components": {
+    "core-components-fields-plotperfield": {
+      "id": "core-components-fields-plotperfield",
+      "name": "FSPlotPerField",
+      "path": "./src/stories/core/fields/PlotPerField.stories.ts",
+      "stories": {
+        "core-components-fields-plotperfield--default": {
+          "id": "core-components-fields-plotperfield--default",
+          "name": "Default",
+          "warning": "No static snippet: `modelValue: { plotPer: PlotPer.Device, groupingId: null }` could not be resolved statically."
+        },
+        "core-components-fields-plotperfield--hide-plot-per": {
+          "id": "core-components-fields-plotperfield--hide-plot-per",
+          "name": "Hide Plot Per",
+          "snippet": "<script lang=\"ts\" setup>\nimport FSPlotPerField from '@dative-gpi/foundation-core-components/components/fields/FSPlotPerField.vue';\n</script>\n\n<template>\n  <FSPlotPerField hidePlotPer />\n</template>",
+          "template": [
+            "<script lang=\"ts\" setup>\nimport FSPlotPerField from '@dative-gpi/foundation-core-components/components/fields/FSPlotPerField.vue';\n</script>\n\n<template>\n  <FSPlotPerField",
+            {
+              "kind": "attr",
+              "arg": "hidePlotPer",
+              "text": " hidePlotPer",
+              "space": " "
+            },
+            {
+              "kind": "props",
+              "except": [
+                "hidePlotPer"
+              ],
+              "separator": " ",
+              "spread": true,
+              "text": "",
+              "space": " "
+            },
+            " />\n</template>"
+          ],
+          "warning": "Incomplete snippet: `modelValue: { plotPer: PlotPer.Grouping, groupingId: \"1\" }` could not be resolved statically."
+        },
+        "core-components-fields-plotperfield--emptied-part": {
+          "id": "core-components-fields-plotperfield--emptied-part",
+          "name": "Emptied Part",
+          "snippet": "<template>\n  <FSCol>\n    <FSPlotPerField\n      :clearable=\"true\"\n      v-model=\"plotPer\"\n    />\n    <FSText>\n      {{ $tr(\"ui.examples.value\", \"Value: {0}\", valueLabel) }}\n    </FSText>\n    <FSButton\n      :label=\"$tr('ui.examples.reset', 'Reset')\"\n      @click=\"onReset\"\n    />\n  </FSCol>\n</template>\n\n<script lang=\"ts\">\nimport { computed, defineComponent, ref } from \"vue\";\n\nimport { PlotPer } from \"@dative-gpi/foundation-shared-domain/enums\";\n\n// Champ composé : « Personalized » sans groupement n'est pas une valeur (`null`), le mode reste affiché ; « Reset »\n// (`null` venu du parent) vide tout le champ.\nexport default defineComponent({\n  name: \"PlotPerFieldEmptiedPart\",\n  setup() {\n    const plotPer = ref<{ plotPer: PlotPer, groupingId: string | null } | null>({ plotPer: PlotPer.Grouping, groupingId: \"1\" });\n\n    const valueLabel = computed((): string => JSON.stringify(plotPer.value));\n\n    const onReset = (): void => {\n      plotPer.value = null;\n    };\n\n    return {\n      plotPer,\n      valueLabel,\n      onReset\n    };\n  }\n});\n</script>\n"
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

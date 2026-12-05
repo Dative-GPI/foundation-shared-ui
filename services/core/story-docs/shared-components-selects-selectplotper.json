@@ -1,0 +1,22 @@
+{
+  "components": {
+    "shared-components-selects-selectplotper": {
+      "id": "shared-components-selects-selectplotper",
+      "name": "FSSelectPlotPer",
+      "path": "./src/stories/shared/selects/SelectPlotPer.stories.ts",
+      "stories": {
+        "shared-components-selects-selectplotper--allowed-plot-pers": {
+          "id": "shared-components-selects-selectplotper--allowed-plot-pers",
+          "name": "Allowed Plot Pers",
+          "warning": "No static snippet: `allowedPlotPers: [PlotPer.Model, PlotPer.Device]`, `modelValue: PlotPer.Device`, `onUpdate:modelValue: fn()` could not be resolved statically."
+        },
+        "shared-components-selects-selectplotper--with-slot": {
+          "id": "shared-components-selects-selectplotper--with-slot",
+          "name": "With Slot",
+          "warning": "No static snippet: `modelValue: PlotPer.Grouping` could not be resolved statically."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

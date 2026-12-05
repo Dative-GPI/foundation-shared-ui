@@ -1,0 +1,750 @@
+{
+  "components": {
+    "shared-components-selects-selectplotper": {
+      "id": "shared-components-selects-selectplotper",
+      "name": "FSSelectPlotPer",
+      "path": "./src/stories/shared/selects/SelectPlotPer.stories.ts",
+      "jsDocTags": {},
+      "vueComponentMeta": {
+        "exportName": "default",
+        "displayName": "FSSelectPlotPer",
+        "name": "FSSelectPlotPer",
+        "type": 1,
+        "props": [
+          {
+            "name": "label",
+            "global": false,
+            "default": "null",
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "string | null | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "string | null | undefined",
+              "schema": [
+                "undefined",
+                "null",
+                "string"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "hideHeader",
+            "global": false,
+            "default": "false",
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "boolean | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "boolean | undefined",
+              "schema": [
+                "undefined",
+                "false",
+                "true"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "modelValue",
+            "global": false,
+            "default": "null",
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "PlotPer | null | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "PlotPer | null | undefined",
+              "schema": [
+                "undefined",
+                "null",
+                {
+                  "kind": "literal",
+                  "type": "PlotPer.None",
+                  "value": "0"
+                },
+                {
+                  "kind": "literal",
+                  "type": "PlotPer.SinglePlot",
+                  "value": "1"
+                },
+                {
+                  "kind": "literal",
+                  "type": "PlotPer.Model",
+                  "value": "2"
+                },
+                {
+                  "kind": "literal",
+                  "type": "PlotPer.Group",
+                  "value": "3"
+                },
+                {
+                  "kind": "literal",
+                  "type": "PlotPer.Location",
+                  "value": "4"
+                },
+                {
+                  "kind": "literal",
+                  "type": "PlotPer.Device",
+                  "value": "5"
+                },
+                {
+                  "kind": "literal",
+                  "type": "PlotPer.Grouping",
+                  "value": "6"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "clearable",
+            "global": false,
+            "default": "false",
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "boolean | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "boolean | undefined",
+              "schema": [
+                "undefined",
+                "false",
+                "true"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "allowedPlotPers",
+            "global": false,
+            "default": "null",
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "PlotPer[] | null | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "PlotPer[] | null | undefined",
+              "schema": [
+                "undefined",
+                "null",
+                {
+                  "kind": "array",
+                  "type": "PlotPer[]"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "style",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "unknown",
+            "schema": "unknown",
+            "declarations": []
+          },
+          {
+            "name": "class",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "unknown",
+            "schema": "unknown",
+            "declarations": []
+          },
+          {
+            "name": "key",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "PropertyKey | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "PropertyKey | undefined",
+              "schema": [
+                "undefined",
+                "string",
+                "number",
+                "symbol"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "ref",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "VNodeRef | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "VNodeRef | undefined",
+              "schema": [
+                "undefined",
+                "string",
+                "Ref<any, any>",
+                {
+                  "kind": "event",
+                  "type": "(ref: Element | ComponentPublicInstance<{}, {}, {}, {}, {}, {}, {}, {}, false, ComponentOptionsBase<any, any, any, any, any, any, any, any, any, {}, {}, string, {}, {}, {}, string, ComponentProvideOptions>, ... 4 more ..., any> | null, refs: Record<...>): void"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "ref_for",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "boolean | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "boolean | undefined",
+              "schema": [
+                "undefined",
+                "false",
+                "true"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "ref_key",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "string | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "string | undefined",
+              "schema": [
+                "undefined",
+                "string"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "onVue:beforeMount",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "VNodeMountHook | VNodeMountHook[] | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "VNodeMountHook | VNodeMountHook[] | undefined",
+              "schema": [
+                "undefined",
+                {
+                  "kind": "event",
+                  "type": "(vnode: VNode<RendererNode, RendererElement, { [key: string]: any; }>): void"
+                },
+                {
+                  "kind": "array",
+                  "type": "VNodeMountHook[]"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "onVue:mounted",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "VNodeMountHook | VNodeMountHook[] | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "VNodeMountHook | VNodeMountHook[] | undefined",
+              "schema": [
+                "undefined",
+                {
+                  "kind": "event",
+                  "type": "(vnode: VNode<RendererNode, RendererElement, { [key: string]: any; }>): void"
+                },
+                {
+                  "kind": "array",
+                  "type": "VNodeMountHook[]"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "onVue:beforeUpdate",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "VNodeUpdateHook | VNodeUpdateHook[] | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "VNodeUpdateHook | VNodeUpdateHook[] | undefined",
+              "schema": [
+                "undefined",
+                {
+                  "kind": "event",
+                  "type": "(vnode: VNode<RendererNode, RendererElement, { [key: string]: any; }>, oldVNode: VNode<RendererNode, RendererElement, { ...; }>): void"
+                },
+                {
+                  "kind": "array",
+                  "type": "VNodeUpdateHook[]"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "onVue:updated",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "VNodeUpdateHook | VNodeUpdateHook[] | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "VNodeUpdateHook | VNodeUpdateHook[] | undefined",
+              "schema": [
+                "undefined",
+                {
+                  "kind": "event",
+                  "type": "(vnode: VNode<RendererNode, RendererElement, { [key: string]: any; }>, oldVNode: VNode<RendererNode, RendererElement, { ...; }>): void"
+                },
+                {
+                  "kind": "array",
+                  "type": "VNodeUpdateHook[]"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "onVue:beforeUnmount",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "VNodeMountHook | VNodeMountHook[] | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "VNodeMountHook | VNodeMountHook[] | undefined",
+              "schema": [
+                "undefined",
+                {
+                  "kind": "event",
+                  "type": "(vnode: VNode<RendererNode, RendererElement, { [key: string]: any; }>): void"
+                },
+                {
+                  "kind": "array",
+                  "type": "VNodeMountHook[]"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "onVue:unmounted",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "VNodeMountHook | VNodeMountHook[] | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "VNodeMountHook | VNodeMountHook[] | undefined",
+              "schema": [
+                "undefined",
+                {
+                  "kind": "event",
+                  "type": "(vnode: VNode<RendererNode, RendererElement, { [key: string]: any; }>): void"
+                },
+                {
+                  "kind": "array",
+                  "type": "VNodeMountHook[]"
+                }
+              ]
+            },
+            "declarations": []
+          }
+        ],
+        "events": [
+          {
+            "name": "update:modelValue",
+            "description": "",
+            "tags": [],
+            "type": "[value: PlotPer | null]",
+            "signature": "(event: \"update:modelValue\", value: PlotPer | null): void",
+            "schema": [
+              {
+                "kind": "enum",
+                "type": "PlotPer | null",
+                "schema": [
+                  "null",
+                  {
+                    "kind": "literal",
+                    "type": "PlotPer.None",
+                    "value": "0"
+                  },
+                  {
+                    "kind": "literal",
+                    "type": "PlotPer.SinglePlot",
+                    "value": "1"
+                  },
+                  {
+                    "kind": "literal",
+                    "type": "PlotPer.Model",
+                    "value": "2"
+                  },
+                  {
+                    "kind": "literal",
+                    "type": "PlotPer.Group",
+                    "value": "3"
+                  },
+                  {
+                    "kind": "literal",
+                    "type": "PlotPer.Location",
+                    "value": "4"
+                  },
+                  {
+                    "kind": "literal",
+                    "type": "PlotPer.Device",
+                    "value": "5"
+                  },
+                  {
+                    "kind": "literal",
+                    "type": "PlotPer.Grouping",
+                    "value": "6"
+                  }
+                ]
+              }
+            ],
+            "declarations": []
+          }
+        ],
+        "slots": [
+          {
+            "name": "default",
+            "description": "",
+            "type": "{ plotPer: unknown }",
+            "schema": "{ plotPer: unknown }",
+            "tags": []
+          }
+        ],
+        "exposed": [
+          {
+            "name": "props",
+            "type": "LooseRequired<Readonly<ExtractPropTypes<{ modelValue: { type: PropType<PlotPer | null>; required: false; default: null; }; allowedPlotPers: { type: PropType<PlotPer[] | null>; required: false; default: null; }; label: { type: PropType<string | null>; required: false; default: null; }; hideHeader: { type: BooleanConstructor; required: false; default: boolean; }; clearable: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((value: PlotPer | null) => any) | undefined; }> & {}>",
+            "description": "",
+            "tags": [],
+            "schema": "LooseRequired<Readonly<ExtractPropTypes<{ modelValue: { type: PropType<PlotPer | null>; required: false; default: null; }; allowedPlotPers: { type: PropType<PlotPer[] | null>; required: false; default: null; }; label: { type: PropType<string | null>; required: false; default: null; }; hideHeader: { type: BooleanConstructor; required: false; default: boolean; }; clearable: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((value: PlotPer | null) => any) | undefined; }> & {}>",
+            "declarations": []
+          },
+          {
+            "name": "plotPerItems",
+            "type": "{ id: PlotPer; label: string; }[]",
+            "description": "",
+            "tags": [],
+            "schema": {
+              "kind": "array",
+              "type": "{ id: PlotPer; label: string; }[]"
+            },
+            "declarations": []
+          },
+          {
+            "name": "innerAttrs",
+            "type": "(attrs: Record<string, unknown>) => Record<string, unknown>",
+            "description": "",
+            "tags": [],
+            "schema": {
+              "kind": "event",
+              "type": "(attrs: Record<string, unknown>): Record<string, unknown>"
+            },
+            "declarations": []
+          },
+          {
+            "name": "rootAttrs",
+            "type": "(attrs: Record<string, unknown>) => Record<string, unknown>",
+            "description": "",
+            "tags": [],
+            "schema": {
+              "kind": "event",
+              "type": "(attrs: Record<string, unknown>): Record<string, unknown>"
+            },
+            "declarations": []
+          }
+        ],
+        "sourceFiles": "../../src/shared/foundation-shared-components/components/selects/FSSelectPlotPer.vue"
+      },
+      "argTypes": {
+        "label": {
+          "name": "label",
+          "description": "",
+          "type": {
+            "name": "union",
+            "value": [
+              {
+                "name": "other",
+                "value": "null",
+                "required": false
+              },
+              {
+                "name": "string",
+                "required": false
+              }
+            ],
+            "required": false
+          },
+          "table": {
+            "type": {
+              "summary": "string | null"
+            },
+            "defaultValue": {
+              "summary": "null"
+            },
+            "category": "props"
+          }
+        },
+        "hideHeader": {
+          "name": "hideHeader",
+          "description": "",
+          "type": {
+            "name": "boolean",
+            "required": false
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "props"
+          }
+        },
+        "modelValue": {
+          "name": "modelValue",
+          "description": "",
+          "type": {
+            "name": "union",
+            "value": [
+              {
+                "name": "other",
+                "value": "null",
+                "required": false
+              },
+              {
+                "name": "other",
+                "value": "PlotPer.None",
+                "required": false
+              },
+              {
+                "name": "other",
+                "value": "PlotPer.SinglePlot",
+                "required": false
+              },
+              {
+                "name": "other",
+                "value": "PlotPer.Model",
+                "required": false
+              },
+              {
+                "name": "other",
+                "value": "PlotPer.Group",
+                "required": false
+              },
+              {
+                "name": "other",
+                "value": "PlotPer.Location",
+                "required": false
+              },
+              {
+                "name": "other",
+                "value": "PlotPer.Device",
+                "required": false
+              },
+              {
+                "name": "other",
+                "value": "PlotPer.Grouping",
+                "required": false
+              }
+            ],
+            "required": false
+          },
+          "table": {
+            "type": {
+              "summary": "PlotPer | null"
+            },
+            "defaultValue": {
+              "summary": "null"
+            },
+            "category": "props"
+          }
+        },
+        "clearable": {
+          "name": "clearable",
+          "description": "",
+          "type": {
+            "name": "boolean",
+            "required": false
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "props"
+          }
+        },
+        "allowedPlotPers": {
+          "name": "allowedPlotPers",
+          "description": "",
+          "type": {
+            "name": "union",
+            "value": [
+              {
+                "name": "other",
+                "value": "null",
+                "required": false
+              },
+              {
+                "name": "other",
+                "value": "PlotPer[]",
+                "required": false
+              }
+            ],
+            "required": false
+          },
+          "table": {
+            "type": {
+              "summary": "PlotPer[] | null"
+            },
+            "defaultValue": {
+              "summary": "null"
+            },
+            "category": "props"
+          }
+        },
+        "update:modelValue": {
+          "name": "update:modelValue",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "[value: PlotPer | null]"
+          },
+          "table": {
+            "type": {
+              "summary": "[value: PlotPer | null]"
+            },
+            "category": "events"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "default": {
+          "name": "default",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "{ plotPer: unknown }"
+          },
+          "table": {
+            "type": {
+              "summary": "{ plotPer: unknown }"
+            },
+            "category": "slots"
+          }
+        },
+        "props": {
+          "name": "props",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "LooseRequired<Readonly<ExtractPropTypes<{ modelValue: { type: PropType<PlotPer | null>; required: false; default: null; }; allowedPlotPers: { type: PropType<PlotPer[] | null>; required: false; default: null; }; label: { type: PropType<string | null>; required: false; default: null; }; hideHeader: { type: BooleanConstructor; required: false; default: boolean; }; clearable: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((value: PlotPer | null) => any) | undefined; }> & {}>"
+          },
+          "table": {
+            "type": {
+              "summary": "LooseRequired<Readonly<ExtractPropTypes<{ modelValue: { type: PropType<PlotPer | null>; required: false; default: null; }; allowedPlotPers: { type: PropType<PlotPer[] | null>; required: false; default: null; }; label: { type: PropType<string | null>; required: false; default: null; }; hideHeader: { type: BooleanConstructor; required: false; default: boolean; }; clearable: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((value: PlotPer | null) => any); }> & {}>"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "plotPerItems": {
+          "name": "plotPerItems",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "{ id: PlotPer; label: string; }[]"
+          },
+          "table": {
+            "type": {
+              "summary": "{ id: PlotPer; label: string; }[]"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "innerAttrs": {
+          "name": "innerAttrs",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "(attrs: Record<string, unknown>) => Record<string, unknown>"
+          },
+          "table": {
+            "type": {
+              "summary": "(attrs: Record<string, unknown>) => Record<string, unknown>"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "rootAttrs": {
+          "name": "rootAttrs",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "(attrs: Record<string, unknown>) => Record<string, unknown>"
+          },
+          "table": {
+            "type": {
+              "summary": "(attrs: Record<string, unknown>) => Record<string, unknown>"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        }
+      },
+      "apiDescription": "## Models\n\nTwo-way bindings. Bind each one with the `v-model` syntax shown next to it — do not pass the prop and listen to its `update:` event separately.\n\n```\nexport type FSSelectPlotPerModels = {\n  /** @default null */\n  modelValue?: PlotPer | null; // v-model=\"...\"\n}\n```\n\n## Props\n\n```\nexport type FSSelectPlotPerProps = {\n  /** @default null */\n  label?: string | null;\n  /** @default false */\n  hideHeader?: boolean;\n  /** @default false */\n  clearable?: boolean;\n  /** @default null */\n  allowedPlotPers?: PlotPer[] | null;\n}\n```\n\n## Events\n\n```\nexport type FSSelectPlotPerEvents = {\n  \"update:modelValue\": [value: PlotPer | null];\n}\n```\n\n## Slots\n\nEach slot is typed with the props it passes to its content.\n\n```\nexport type FSSelectPlotPerSlots = {\n  default: { plotPer: unknown };\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSSelectPlotPerExposed = {\n  props: LooseRequired<Readonly<ExtractPropTypes<{ modelValue: { type: PropType<PlotPer | null>; required: false; default: null; }; allowedPlotPers: { type: PropType<PlotPer[] | null>; required: false; default: null; }; label: { type: PropType<string | null>; required: false; default: null; }; hideHeader: { type: BooleanConstructor; required: false; default: boolean; }; clearable: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((value: PlotPer | null) => any) | undefined; }> & {}>;\n  plotPerItems: { id: PlotPer; label: string; }[];\n  innerAttrs: (attrs: Record<string, unknown>) => Record<string, unknown>;\n  rootAttrs: (attrs: Record<string, unknown>) => Record<string, unknown>;\n}\n```",
+      "renderer": "vue3"
+    }
+  }
+}

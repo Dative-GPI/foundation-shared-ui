@@ -620,7 +620,7 @@
 <header>
   <div class="wrap">
     <h1>Manifest Debugger</h1>
-    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">4/206 API errors</a><a class="filter-pill info" data-k="infos" href="#filter-infos">206/206 infos</a><a class="filter-pill" data-k="no-api" href="#filter-no-api">3/206 without API description</a><span class="filter-pill ok" aria-disabled="true">475 stories ok</span><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">196/475 incomplete snippets</a><a class="filter-pill ok" data-k="docs" href="#filter-docs">1 doc ok</a></div>
+    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">4/207 API errors</a><a class="filter-pill info" data-k="infos" href="#filter-infos">207/207 infos</a><a class="filter-pill" data-k="no-api" href="#filter-no-api">3/207 without API description</a><span class="filter-pill ok" aria-disabled="true">482 stories ok</span><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">203/482 incomplete snippets</a><a class="filter-pill ok" data-k="docs" href="#filter-docs">1 doc ok</a></div>
   </div>
 </header>
 <main>
@@ -2776,9 +2776,9 @@ export type FSAutocompleteDashboardProps = {
   /** @default false */
   toggleSetDisabled?: boolean;
   /** @default null */
-  dashboardOrganisationFilters?: DashboardOrganisationFilters;
-  /** @default null */
   dashboardOrganisationTypeFilters?: DashboardOrganisationTypeFilters;
+  /** @default null */
+  dashboardOrganisationFilters?: DashboardOrganisationFilters;
   /** @default null */
   dashboardShallowFilters?: DashboardShallowFilters;
   /** @default false */
@@ -24518,7 +24518,7 @@ export type FSTileExposed = {
       <div class="badges">
         <label for="c-109-core-components-input-fields-magicconfigfield-props" class="badge ok as-toggle">API description</label>
         <label for="c-109-core-components-input-fields-magicconfigfield-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-109-core-components-input-fields-magicconfigfield-stories" class="badge ok as-toggle">2 stories · 1 incomplete</label>
+        <label for="c-109-core-components-input-fields-magicconfigfield-stories" class="badge ok as-toggle">3 stories · 2 incomplete</label>
         
         
       </div>
@@ -24704,6 +24704,22 @@ export default defineComponent({
 </code></pre>
               
             </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Zero Is A Value</span>
+                <span class="badge info">incomplete example</span>
+              </div>
+              
+              
+              <pre><code>&lt;script lang=&quot;ts&quot; setup&gt;
+import FSMagicConfigField from &#39;@dative-gpi/foundation-core-components/components/fields/FSMagicConfigField.vue&#39;;
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;FSMagicConfigField label=&quot;Number field&quot; /&gt;
+&lt;/template&gt;</code></pre>
+              <div class="snippet-warning">Incomplete snippet: `type: MagicFieldType.NumberField`, `onUpdate:modelValue: fn()` could not be resolved statically.</div>
+            </div>
         </div>
     
     
@@ -24726,7 +24742,7 @@ export default defineComponent({
       <div class="badges">
         <label for="c-110-core-components-input-fields-magicfield-props" class="badge ok as-toggle">API description</label>
         <label for="c-110-core-components-input-fields-magicfield-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-110-core-components-input-fields-magicfield-stories" class="badge ok as-toggle">3 stories · 1 incomplete</label>
+        <label for="c-110-core-components-input-fields-magicfield-stories" class="badge ok as-toggle">5 stories · 3 incomplete</label>
         
         
       </div>
@@ -24789,6 +24805,8 @@ export type FSMagicFieldProps = {
   allowedValues?: { value: string; label: string; }[];
   /** @default false */
   useOnlyAllowedValues?: boolean;
+  /** @default true */
+  showGroupingAutocomplete?: boolean;
 }
 ```
 
@@ -24806,13 +24824,13 @@ Available on the component instance through a template ref.
 
 ```
 export type FSMagicFieldExposed = {
-  props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ type: { type: PropType&lt;MagicFieldType&gt;; required: false; default: MagicFieldType; }; modelValue: { type: PropType&lt;string | null&gt;; required: false; default: null; }; allowedValues: { type: PropType&lt;{ value: string; label: string; }[]&gt;; required: false; default: () =&gt; never[]; }; useOnlyAllowedValues: { type: BooleanConstructor; required: false; default: boolean; }; meta: { type: PropType&lt;Record&lt;string, any&gt;&gt;; required: false; default: () =&gt; {}; }; }&gt;&gt; &amp; Readonly&lt;{ &quot;onUpdate:modelValue&quot;?: ((...args: any[]) =&gt; any) | undefined; }&gt; &amp; {}&gt;;
+  props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ type: { type: PropType&lt;MagicFieldType&gt;; required: false; default: MagicFieldType; }; modelValue: { type: PropType&lt;string | null&gt;; required: false; default: null; }; allowedValues: { type: PropType&lt;{ value: string; label: string; }[]&gt;; required: false; default: () =&gt; never[]; }; useOnlyAllowedValues: { type: BooleanConstructor; required: false; default: boolean; }; meta: { type: PropType&lt;Record&lt;string, any&gt;&gt;; required: false; default: () =&gt; {}; }; showGroupingAutocomplete: { type: BooleanConstructor; required: false; default: boolean; }; }&gt;&gt; &amp; Readonly&lt;{ &quot;onUpdate:modelValue&quot;?: ((...args: any[]) =&gt; any) | undefined; }&gt; &amp; {}&gt;;
   MagicFieldType: typeof MagicFieldType;
   valueToInput: any;
-  bindedProps: { showSelector: any; } | { showSelector?: undefined; };
+  bindedProps: { hidePlotPer?: undefined; } | { hidePlotPer: boolean; };
   items: { value: string; label: string | null; }[];
   inputToValue: (value: any) =&gt; void;
-  get: (code: MagicFieldType) =&gt; Component | null;
+  fieldComponent: Component | null;
 }
 ```</code></pre>
           </div>
@@ -25007,6 +25025,44 @@ export default defineComponent({
 &lt;/script&gt;
 </code></pre>
               
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Emptied Number Emits Null</span>
+                <span class="badge info">incomplete example</span>
+              </div>
+              
+              
+              <pre><code>&lt;script lang=&quot;ts&quot; setup&gt;
+import { ref } from &quot;vue&quot;;
+import FSMagicField from &#39;@dative-gpi/foundation-core-components/components/fields/FSMagicField.vue&#39;;
+
+const modelValue = ref(&quot;3&quot;);
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;FSMagicField v-model=&quot;modelValue&quot; /&gt;
+&lt;/template&gt;</code></pre>
+              <div class="snippet-warning">Incomplete snippet: `type: MagicFieldType.NumberField`, `onUpdate:modelValue: fn()` could not be resolved statically.</div>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Plot Per Without Grouping</span>
+                <span class="badge info">incomplete example</span>
+              </div>
+              
+              
+              <pre><code>&lt;script lang=&quot;ts&quot; setup&gt;
+import { ref } from &quot;vue&quot;;
+import FSMagicField from &#39;@dative-gpi/foundation-core-components/components/fields/FSMagicField.vue&#39;;
+
+const modelValue = ref(JSON.stringify({ plotPer: 2, groupingId: null }));
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;FSMagicField v-model=&quot;modelValue&quot; :showGroupingAutocomplete=&quot;false&quot; /&gt;
+&lt;/template&gt;</code></pre>
+              <div class="snippet-warning">Incomplete snippet: `type: MagicFieldType.PlotPerField`, `onUpdate:modelValue: fn()` could not be resolved statically.</div>
             </div>
         </div>
     
@@ -28766,28 +28822,28 @@ import FSPlaylistTileUI from &#39;@dative-gpi/foundation-shared-components/compo
   </div>
 </article>
 <article
-  id="core-components-selects-plotperselector"
+  id="core-components-fields-plotperfield"
   class="card 
   no-error
   has-info
   no-story-error
-  no-story-warning
+  has-story-warning
   
   no-doc-error"
   role="listitem"
-  aria-label="FSPlotPerSelector">
+  aria-label="FSPlotPerField">
   <div class="head">
     <div class="title">
-      <h2><span class="status-dot dot-ok"></span> FSPlotPerSelector</h2>
+      <h2><span class="status-dot dot-ok"></span> FSPlotPerField</h2>
       <div class="badges">
-        <label for="c-128-core-components-selects-plotperselector-props" class="badge ok as-toggle">API description</label>
-        <label for="c-128-core-components-selects-plotperselector-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-128-core-components-selects-plotperselector-stories" class="badge ok as-toggle">1 story</label>
+        <label for="c-128-core-components-fields-plotperfield-props" class="badge ok as-toggle">API description</label>
+        <label for="c-128-core-components-fields-plotperfield-info" class="badge info as-toggle">2 infos</label>
+        <label for="c-128-core-components-fields-plotperfield-stories" class="badge ok as-toggle">3 stories · 2 incomplete</label>
         
         
       </div>
     </div>
-    <div class="meta" title="./src/stories/shared/selects/PlotPerSelector.stories.ts">core-components-selects-plotperselector · ./src/stories/shared/selects/PlotPerSelector.stories.ts</div>
+    <div class="meta" title="./src/stories/core/fields/PlotPerField.stories.ts">core-components-fields-plotperfield · ./src/stories/core/fields/PlotPerField.stories.ts</div>
     
     
     
@@ -28795,11 +28851,11 @@ import FSPlaylistTileUI from &#39;@dative-gpi/foundation-shared-components/compo
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-128-core-components-selects-plotperselector-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-128-core-components-selects-plotperselector-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-128-core-components-fields-plotperfield-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-128-core-components-fields-plotperfield-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-128-core-components-selects-plotperselector-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-128-core-components-fields-plotperfield-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -28812,7 +28868,7 @@ import FSPlaylistTileUI from &#39;@dative-gpi/foundation-shared-components/compo
     </div>
     <div class="note info">
       <div class="note-title">Info</div>
-      <div class="note-body">Specify an @import jsdoc tag on your component or your stories meta such as @import import { FSPlotPerSelector } from &#39;my-design-system&#39;;</div>
+      <div class="note-body">Specify an @import jsdoc tag on your component or your stories meta such as @import import { FSPlotPerField } from &#39;my-design-system&#39;;</div>
     </div>
         </div>
     
@@ -28827,39 +28883,34 @@ import FSPlaylistTileUI from &#39;@dative-gpi/foundation-shared-components/compo
 Two-way bindings. Bind each one with the `v-model` syntax shown next to it — do not pass the prop and listen to its `update:` event separately.
 
 ```
-export type FSPlotPerSelectorModels = {
-  /** @default { plotPer: PlotPer.None, groupingId: null } */
-  modelValue?: { plotPer: PlotPer; groupingId: string | null; }; // v-model=&quot;...&quot;
+export type FSPlotPerFieldModels = {
+  /** @default null */
+  modelValue?: PlotPerValue | null; // v-model=&quot;...&quot;
 }
 ```
 
 ## Props
 
 ```
-export type FSPlotPerSelectorProps = {
+export type FSPlotPerFieldProps = {
+  /** @default null */
+  label?: string | null;
   /** @default false */
   hideHeader?: boolean;
   /** @default false */
   clearable?: boolean;
-  /** @default true */
-  showSelector?: boolean;
+  /** @default false */
+  hidePlotPer?: boolean;
   /** @default null */
-  allowedPlotPers?: PlotPer[];
-  /** @default {} */
-  plotPerSelectorProps?: Record&lt;string, any&gt;;
-  /** @default {} */
-  groupingAutocompleteProps?: Record&lt;string, any&gt;;
-  /** @default true */
-  showGroupingAutocomplete?: boolean;
-  label?: string;
+  allowedPlotPers?: PlotPer[] | null;
 }
 ```
 
 ## Events
 
 ```
-export type FSPlotPerSelectorEvents = {
-  &quot;update:modelValue&quot;: any[];
+export type FSPlotPerFieldEvents = {
+  &quot;update:modelValue&quot;: [value: PlotPerValue | null];
 }
 ```
 
@@ -28868,11 +28919,10 @@ export type FSPlotPerSelectorEvents = {
 Available on the component instance through a template ref.
 
 ```
-export type FSPlotPerSelectorExposed = {
-  props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ modelValue: { type: PropType&lt;{ plotPer: PlotPer; groupingId: string | null; }&gt;; required: false; default: () =&gt; { plotPer: PlotPer; groupingId: null; }; }; allowedPlotPers: { type: PropType&lt;PlotPer[]&gt;; required: false; default: null; }; plotPerSelectorProps: { type: PropType&lt;Record&lt;string, any&gt;&gt;; required: false; default: () =&gt; {}; }; groupingAutocompleteProps: { type: PropType&lt;Record&lt;string, any&gt;&gt;; required: false; default: () =&gt; {}; }; label: { type: StringConstructor; required: false; }; hideHeader: { type: BooleanConstructor; required: false; default: boolean; }; clearable: { type: BooleanConstructor; required: false; default: boolean; }; showSelector: { type: BooleanConstructor; required: false; default: boolean; }; showGroupingAutocomplete: { type: BooleanConstructor; required: false; default: boolean; }; }&gt;&gt; &amp; Readonly&lt;{ &quot;onUpdate:modelValue&quot;?: ((...args: any[]) =&gt; any) | undefined; }&gt; &amp; {}&gt;;
-  actualGroupingId: string | null;
-  actualPlotPer: PlotPer;
-  plotPerItems: { id: any; label: string; }[];
+export type FSPlotPerFieldExposed = {
+  props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ modelValue: { type: PropType&lt;PlotPerValue | null&gt;; required: false; default: null; }; allowedPlotPers: { type: PropType&lt;PlotPer[] | null&gt;; required: false; default: null; }; label: { type: PropType&lt;string | null&gt;; required: false; default: null; }; hideHeader: { type: BooleanConstructor; required: false; default: boolean; }; clearable: { type: BooleanConstructor; required: false; default: boolean; }; hidePlotPer: { type: BooleanConstructor; required: false; default: boolean; }; }&gt;&gt; &amp; Readonly&lt;{ &quot;onUpdate:modelValue&quot;?: ((value: PlotPerValue | null) =&gt; any) | undefined; }&gt; &amp; {}&gt;;
+  actualParts: { plotPer: PlotPer | null; groupingId: string | null; };
+  update: (changes: Partial&lt;{ plotPer: PlotPer | null; groupingId: string | null; }&gt;, context: void) =&gt; Promise&lt;void&gt;;
   PlotPer: typeof PlotPer;
 }
 ```</code></pre>
@@ -28889,25 +28939,79 @@ export type FSPlotPerSelectorExposed = {
             <div class="note ok">
               <div class="row">
                 <span class="ex-name">Default</span>
-                <span class="badge ok">story ok</span>
+                <span class="badge info">incomplete example</span>
+              </div>
+              
+              
+              
+              <div class="snippet-warning">No static snippet: `modelValue: { plotPer: PlotPer.Device, groupingId: null }` could not be resolved statically.</div>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Hide Plot Per</span>
+                <span class="badge info">incomplete example</span>
               </div>
               
               
               <pre><code>&lt;script lang=&quot;ts&quot; setup&gt;
-import { ref } from &quot;vue&quot;;
-import FSPlotPerSelector from &#39;@dative-gpi/foundation-core-components/components/selects/FSPlotPerSelector.vue&#39;;
-
-const modelValue = ref({
-  plotPer: 0,
-  groupingId: null,
-});
+import FSPlotPerField from &#39;@dative-gpi/foundation-core-components/components/fields/FSPlotPerField.vue&#39;;
 &lt;/script&gt;
 
 &lt;template&gt;
-      &lt;FSPlotPerSelector
-  	    v-model=&quot;modelValue&quot;
-  	  /&gt;
+  &lt;FSPlotPerField hidePlotPer /&gt;
 &lt;/template&gt;</code></pre>
+              <div class="snippet-warning">Incomplete snippet: `modelValue: { plotPer: PlotPer.Grouping, groupingId: &quot;1&quot; }` could not be resolved statically.</div>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Emptied Part</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>&lt;template&gt;
+  &lt;FSCol&gt;
+    &lt;FSPlotPerField
+      :clearable=&quot;true&quot;
+      v-model=&quot;plotPer&quot;
+    /&gt;
+    &lt;FSText&gt;
+      {{ $tr(&quot;ui.examples.value&quot;, &quot;Value: {0}&quot;, valueLabel) }}
+    &lt;/FSText&gt;
+    &lt;FSButton
+      :label=&quot;$tr(&#39;ui.examples.reset&#39;, &#39;Reset&#39;)&quot;
+      @click=&quot;onReset&quot;
+    /&gt;
+  &lt;/FSCol&gt;
+&lt;/template&gt;
+
+&lt;script lang=&quot;ts&quot;&gt;
+import { computed, defineComponent, ref } from &quot;vue&quot;;
+
+import { PlotPer } from &quot;@dative-gpi/foundation-shared-domain/enums&quot;;
+
+// Champ composé : « Personalized » sans groupement n&#39;est pas une valeur (`null`), le mode reste affiché ; « Reset »
+// (`null` venu du parent) vide tout le champ.
+export default defineComponent({
+  name: &quot;PlotPerFieldEmptiedPart&quot;,
+  setup() {
+    const plotPer = ref&lt;{ plotPer: PlotPer, groupingId: string | null } | null&gt;({ plotPer: PlotPer.Grouping, groupingId: &quot;1&quot; });
+
+    const valueLabel = computed((): string =&gt; JSON.stringify(plotPer.value));
+
+    const onReset = (): void =&gt; {
+      plotPer.value = null;
+    };
+
+    return {
+      plotPer,
+      valueLabel,
+      onReset
+    };
+  }
+});
+&lt;/script&gt;
+</code></pre>
               
             </div>
         </div>
@@ -32771,6 +32875,154 @@ export type FSSelectListModeExposed = {
   </div>
 </article>
 <article
+  id="shared-components-selects-selectplotper"
+  class="card 
+  no-error
+  has-info
+  no-story-error
+  has-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="FSSelectPlotPer">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> FSSelectPlotPer</h2>
+      <div class="badges">
+        <label for="c-147-shared-components-selects-selectplotper-props" class="badge ok as-toggle">API description</label>
+        <label for="c-147-shared-components-selects-selectplotper-info" class="badge info as-toggle">2 infos</label>
+        <label for="c-147-shared-components-selects-selectplotper-stories" class="badge ok as-toggle">2 stories · 2 incomplete</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./src/stories/shared/selects/SelectPlotPer.stories.ts">shared-components-selects-selectplotper · ./src/stories/shared/selects/SelectPlotPer.stories.ts</div>
+    
+    
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="c-147-shared-components-selects-selectplotper-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-147-shared-components-selects-selectplotper-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  <input id="c-147-shared-components-selects-selectplotper-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
+    </div>
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">Specify an @import jsdoc tag on your component or your stories meta such as @import import { FSSelectPlotPer } from &#39;my-design-system&#39;;</div>
+    </div>
+        </div>
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">API description</span>
+              <span class="badge ok">vue3</span>
+            </div>
+            <pre><code>## Models
+
+Two-way bindings. Bind each one with the `v-model` syntax shown next to it — do not pass the prop and listen to its `update:` event separately.
+
+```
+export type FSSelectPlotPerModels = {
+  /** @default null */
+  modelValue?: PlotPer | null; // v-model=&quot;...&quot;
+}
+```
+
+## Props
+
+```
+export type FSSelectPlotPerProps = {
+  /** @default null */
+  label?: string | null;
+  /** @default false */
+  hideHeader?: boolean;
+  /** @default false */
+  clearable?: boolean;
+  /** @default null */
+  allowedPlotPers?: PlotPer[] | null;
+}
+```
+
+## Events
+
+```
+export type FSSelectPlotPerEvents = {
+  &quot;update:modelValue&quot;: [value: PlotPer | null];
+}
+```
+
+## Slots
+
+Each slot is typed with the props it passes to its content.
+
+```
+export type FSSelectPlotPerSlots = {
+  default: { plotPer: unknown };
+}
+```
+
+## Exposed
+
+Available on the component instance through a template ref.
+
+```
+export type FSSelectPlotPerExposed = {
+  props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ modelValue: { type: PropType&lt;PlotPer | null&gt;; required: false; default: null; }; allowedPlotPers: { type: PropType&lt;PlotPer[] | null&gt;; required: false; default: null; }; label: { type: PropType&lt;string | null&gt;; required: false; default: null; }; hideHeader: { type: BooleanConstructor; required: false; default: boolean; }; clearable: { type: BooleanConstructor; required: false; default: boolean; }; }&gt;&gt; &amp; Readonly&lt;{ &quot;onUpdate:modelValue&quot;?: ((value: PlotPer | null) =&gt; any) | undefined; }&gt; &amp; {}&gt;;
+  plotPerItems: { id: PlotPer; label: string; }[];
+  innerAttrs: (attrs: Record&lt;string, unknown&gt;) =&gt; Record&lt;string, unknown&gt;;
+  rootAttrs: (attrs: Record&lt;string, unknown&gt;) =&gt; Record&lt;string, unknown&gt;;
+}
+```</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Allowed Plot Pers</span>
+                <span class="badge info">incomplete example</span>
+              </div>
+              
+              
+              
+              <div class="snippet-warning">No static snippet: `allowedPlotPers: [PlotPer.Model, PlotPer.Device]`, `modelValue: PlotPer.Device`, `onUpdate:modelValue: fn()` could not be resolved statically.</div>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">With Slot</span>
+                <span class="badge info">incomplete example</span>
+              </div>
+              
+              
+              
+              <div class="snippet-warning">No static snippet: `modelValue: PlotPer.Grouping` could not be resolved statically.</div>
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
   id="shared-components-tiles-serviceaccountorganisation"
   class="card 
   no-error
@@ -32785,9 +33037,9 @@ export type FSSelectListModeExposed = {
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> FSServiceAccountOrganisationTileUI</h2>
       <div class="badges">
-        <label for="c-147-shared-components-tiles-serviceaccountorganisation-props" class="badge ok as-toggle">API description</label>
-        <label for="c-147-shared-components-tiles-serviceaccountorganisation-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-147-shared-components-tiles-serviceaccountorganisation-stories" class="badge ok as-toggle">3 stories</label>
+        <label for="c-148-shared-components-tiles-serviceaccountorganisation-props" class="badge ok as-toggle">API description</label>
+        <label for="c-148-shared-components-tiles-serviceaccountorganisation-info" class="badge info as-toggle">2 infos</label>
+        <label for="c-148-shared-components-tiles-serviceaccountorganisation-stories" class="badge ok as-toggle">3 stories</label>
         
         
       </div>
@@ -32800,11 +33052,11 @@ export type FSSelectListModeExposed = {
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-147-shared-components-tiles-serviceaccountorganisation-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-147-shared-components-tiles-serviceaccountorganisation-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-148-shared-components-tiles-serviceaccountorganisation-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-148-shared-components-tiles-serviceaccountorganisation-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-147-shared-components-tiles-serviceaccountorganisation-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-148-shared-components-tiles-serviceaccountorganisation-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -33035,9 +33287,9 @@ export default defineComponent({
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> FSSimpleCalendarHeader</h2>
       <div class="badges">
-        <label for="c-148-shared-components-calendar-props" class="badge ok as-toggle">API description</label>
-        <label for="c-148-shared-components-calendar-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-148-shared-components-calendar-stories" class="badge ok as-toggle">2 stories</label>
+        <label for="c-149-shared-components-calendar-props" class="badge ok as-toggle">API description</label>
+        <label for="c-149-shared-components-calendar-info" class="badge info as-toggle">2 infos</label>
+        <label for="c-149-shared-components-calendar-stories" class="badge ok as-toggle">2 stories</label>
         
         
       </div>
@@ -33050,11 +33302,11 @@ export default defineComponent({
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-148-shared-components-calendar-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-148-shared-components-calendar-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-149-shared-components-calendar-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-149-shared-components-calendar-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-148-shared-components-calendar-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-149-shared-components-calendar-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -33252,9 +33504,9 @@ export default defineComponent({
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> FSSimpleDashboardsList</h2>
       <div class="badges">
-        <label for="c-149-core-components-lists-simple-lists-simpledashboardslist-props" class="badge ok as-toggle">API description</label>
-        <label for="c-149-core-components-lists-simple-lists-simpledashboardslist-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-149-core-components-lists-simple-lists-simpledashboardslist-stories" class="badge ok as-toggle">1 story</label>
+        <label for="c-150-core-components-lists-simple-lists-simpledashboardslist-props" class="badge ok as-toggle">API description</label>
+        <label for="c-150-core-components-lists-simple-lists-simpledashboardslist-info" class="badge info as-toggle">2 infos</label>
+        <label for="c-150-core-components-lists-simple-lists-simpledashboardslist-stories" class="badge ok as-toggle">1 story</label>
         
         
       </div>
@@ -33267,11 +33519,11 @@ export default defineComponent({
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-149-core-components-lists-simple-lists-simpledashboardslist-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-149-core-components-lists-simple-lists-simpledashboardslist-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-150-core-components-lists-simple-lists-simpledashboardslist-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-150-core-components-lists-simple-lists-simpledashboardslist-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-149-core-components-lists-simple-lists-simpledashboardslist-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-150-core-components-lists-simple-lists-simpledashboardslist-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -33366,11 +33618,11 @@ import FSSimpleDashboardsList from &#39;@dative-gpi/foundation-core-components/c
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> FSSimpleDeviceOrganisationsList</h2>
       <div class="badges">
-        <label for="c-150-core-components-lists-simple-lists-simpledeviceorganisationslist-props" class="badge ok as-toggle">API description</label>
-        <label for="c-150-core-components-lists-simple-lists-simpledeviceorganisationslist-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-150-core-components-lists-simple-lists-simpledeviceorganisationslist-stories" class="badge ok as-toggle">2 stories · 2 incomplete</label>
+        <label for="c-151-core-components-lists-simple-lists-simpledeviceorganisationslist-props" class="badge ok as-toggle">API description</label>
+        <label for="c-151-core-components-lists-simple-lists-simpledeviceorganisationslist-info" class="badge info as-toggle">2 infos</label>
+        <label for="c-151-core-components-lists-simple-lists-simpledeviceorganisationslist-stories" class="badge ok as-toggle">2 stories · 2 incomplete</label>
         
-        <label for="c-150-core-components-lists-simple-lists-simpledeviceorganisationslist-subcomponents" class="badge ok as-toggle">2 subcomponents</label>
+        <label for="c-151-core-components-lists-simple-lists-simpledeviceorganisationslist-subcomponents" class="badge ok as-toggle">2 subcomponents</label>
       </div>
     </div>
     <div class="meta" title="./src/stories/core/lists/simpleLists/SimpleDeviceOrganisationsList.stories.ts">core-components-lists-simple-lists-simpledeviceorganisationslist · ./src/stories/core/lists/simpleLists/SimpleDeviceOrganisationsList.stories.ts</div>
@@ -33381,11 +33633,11 @@ import FSSimpleDashboardsList from &#39;@dative-gpi/foundation-core-components/c
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-150-core-components-lists-simple-lists-simpledeviceorganisationslist-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-150-core-components-lists-simple-lists-simpledeviceorganisationslist-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-151-core-components-lists-simple-lists-simpledeviceorganisationslist-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-151-core-components-lists-simple-lists-simpledeviceorganisationslist-stories" class="tg tg-stories" type="checkbox" hidden />
   
-  <input id="c-150-core-components-lists-simple-lists-simpledeviceorganisationslist-subcomponents" class="tg tg-subcomponents" type="checkbox" hidden />
-  <input id="c-150-core-components-lists-simple-lists-simpledeviceorganisationslist-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-151-core-components-lists-simple-lists-simpledeviceorganisationslist-subcomponents" class="tg tg-subcomponents" type="checkbox" hidden />
+  <input id="c-151-core-components-lists-simple-lists-simpledeviceorganisationslist-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -33638,9 +33890,9 @@ export type FSTileExposed = {
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> FSSimpleList</h2>
       <div class="badges">
-        <label for="c-151-shared-components-lists-simplelist-props" class="badge ok as-toggle">API description</label>
-        <label for="c-151-shared-components-lists-simplelist-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-151-shared-components-lists-simplelist-stories" class="badge ok as-toggle">1 story · 1 incomplete</label>
+        <label for="c-152-shared-components-lists-simplelist-props" class="badge ok as-toggle">API description</label>
+        <label for="c-152-shared-components-lists-simplelist-info" class="badge info as-toggle">2 infos</label>
+        <label for="c-152-shared-components-lists-simplelist-stories" class="badge ok as-toggle">1 story · 1 incomplete</label>
         
         
       </div>
@@ -33653,11 +33905,11 @@ export type FSTileExposed = {
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-151-shared-components-lists-simplelist-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-151-shared-components-lists-simplelist-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-152-shared-components-lists-simplelist-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-152-shared-components-lists-simplelist-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-151-shared-components-lists-simplelist-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-152-shared-components-lists-simplelist-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -33814,9 +34066,9 @@ const items = [
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> FSSimplePlaylistsList</h2>
       <div class="badges">
-        <label for="c-152-core-components-lists-simple-lists-simpleplaylistslist-props" class="badge ok as-toggle">API description</label>
-        <label for="c-152-core-components-lists-simple-lists-simpleplaylistslist-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-152-core-components-lists-simple-lists-simpleplaylistslist-stories" class="badge ok as-toggle">1 story</label>
+        <label for="c-153-core-components-lists-simple-lists-simpleplaylistslist-props" class="badge ok as-toggle">API description</label>
+        <label for="c-153-core-components-lists-simple-lists-simpleplaylistslist-info" class="badge info as-toggle">2 infos</label>
+        <label for="c-153-core-components-lists-simple-lists-simpleplaylistslist-stories" class="badge ok as-toggle">1 story</label>
         
         
       </div>
@@ -33829,11 +34081,11 @@ const items = [
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-152-core-components-lists-simple-lists-simpleplaylistslist-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-152-core-components-lists-simple-lists-simpleplaylistslist-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-153-core-components-lists-simple-lists-simpleplaylistslist-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-153-core-components-lists-simple-lists-simpleplaylistslist-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-152-core-components-lists-simple-lists-simpleplaylistslist-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-153-core-components-lists-simple-lists-simpleplaylistslist-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -33922,9 +34174,9 @@ import FSSimplePlaylistsList from &#39;@dative-gpi/foundation-core-components/co
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> FSSimpleServiceAccountOrganisationsList</h2>
       <div class="badges">
-        <label for="c-153-core-components-lists-simple-lists-simpleserviceaccountorganisationslist-props" class="badge ok as-toggle">API description</label>
-        <label for="c-153-core-components-lists-simple-lists-simpleserviceaccountorganisationslist-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-153-core-components-lists-simple-lists-simpleserviceaccountorganisationslist-stories" class="badge ok as-toggle">1 story</label>
+        <label for="c-154-core-components-lists-simple-lists-simpleserviceaccountorganisationslist-props" class="badge ok as-toggle">API description</label>
+        <label for="c-154-core-components-lists-simple-lists-simpleserviceaccountorganisationslist-info" class="badge info as-toggle">2 infos</label>
+        <label for="c-154-core-components-lists-simple-lists-simpleserviceaccountorganisationslist-stories" class="badge ok as-toggle">1 story</label>
         
         
       </div>
@@ -33937,11 +34189,11 @@ import FSSimplePlaylistsList from &#39;@dative-gpi/foundation-core-components/co
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-153-core-components-lists-simple-lists-simpleserviceaccountorganisationslist-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-153-core-components-lists-simple-lists-simpleserviceaccountorganisationslist-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-154-core-components-lists-simple-lists-simpleserviceaccountorganisationslist-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-154-core-components-lists-simple-lists-simpleserviceaccountorganisationslist-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-153-core-components-lists-simple-lists-simpleserviceaccountorganisationslist-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-154-core-components-lists-simple-lists-simpleserviceaccountorganisationslist-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -34030,9 +34282,9 @@ import FSSimpleServiceAccountOrganisationsList from &#39;@dative-gpi/foundation-
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> FSSimpleTileUI</h2>
       <div class="badges">
-        <label for="c-154-shared-components-tiles-simpletile-props" class="badge ok as-toggle">API description</label>
-        <label for="c-154-shared-components-tiles-simpletile-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-154-shared-components-tiles-simpletile-stories" class="badge ok as-toggle">2 stories</label>
+        <label for="c-155-shared-components-tiles-simpletile-props" class="badge ok as-toggle">API description</label>
+        <label for="c-155-shared-components-tiles-simpletile-info" class="badge info as-toggle">2 infos</label>
+        <label for="c-155-shared-components-tiles-simpletile-stories" class="badge ok as-toggle">2 stories</label>
         
         
       </div>
@@ -34045,11 +34297,11 @@ import FSSimpleServiceAccountOrganisationsList from &#39;@dative-gpi/foundation-
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-154-shared-components-tiles-simpletile-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-154-shared-components-tiles-simpletile-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-155-shared-components-tiles-simpletile-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-155-shared-components-tiles-simpletile-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-154-shared-components-tiles-simpletile-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-155-shared-components-tiles-simpletile-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -34233,11 +34485,11 @@ export default defineComponent({
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> FSSimpleUserOrganisationsList</h2>
       <div class="badges">
-        <label for="c-155-core-components-lists-simple-lists-simpleuserorganisationslist-props" class="badge ok as-toggle">API description</label>
-        <label for="c-155-core-components-lists-simple-lists-simpleuserorganisationslist-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-155-core-components-lists-simple-lists-simpleuserorganisationslist-stories" class="badge ok as-toggle">2 stories · 2 incomplete</label>
+        <label for="c-156-core-components-lists-simple-lists-simpleuserorganisationslist-props" class="badge ok as-toggle">API description</label>
+        <label for="c-156-core-components-lists-simple-lists-simpleuserorganisationslist-info" class="badge info as-toggle">2 infos</label>
+        <label for="c-156-core-components-lists-simple-lists-simpleuserorganisationslist-stories" class="badge ok as-toggle">2 stories · 2 incomplete</label>
         
-        <label for="c-155-core-components-lists-simple-lists-simpleuserorganisationslist-subcomponents" class="badge ok as-toggle">2 subcomponents</label>
+        <label for="c-156-core-components-lists-simple-lists-simpleuserorganisationslist-subcomponents" class="badge ok as-toggle">2 subcomponents</label>
       </div>
     </div>
     <div class="meta" title="./src/stories/core/lists/simpleLists/SimpleUserOrganisationList.stories.ts">core-components-lists-simple-lists-simpleuserorganisationslist · ./src/stories/core/lists/simpleLists/SimpleUserOrganisationList.stories.ts</div>
@@ -34248,11 +34500,11 @@ export default defineComponent({
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-155-core-components-lists-simple-lists-simpleuserorganisationslist-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-155-core-components-lists-simple-lists-simpleuserorganisationslist-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-156-core-components-lists-simple-lists-simpleuserorganisationslist-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-156-core-components-lists-simple-lists-simpleuserorganisationslist-stories" class="tg tg-stories" type="checkbox" hidden />
   
-  <input id="c-155-core-components-lists-simple-lists-simpleuserorganisationslist-subcomponents" class="tg tg-subcomponents" type="checkbox" hidden />
-  <input id="c-155-core-components-lists-simple-lists-simpleuserorganisationslist-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-156-core-components-lists-simple-lists-simpleuserorganisationslist-subcomponents" class="tg tg-subcomponents" type="checkbox" hidden />
+  <input id="c-156-core-components-lists-simple-lists-simpleuserorganisationslist-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -34506,8 +34758,8 @@ export type FSTileExposed = {
       <h2><span class="status-dot dot-ok"></span> FSSimpleView</h2>
       <div class="badges">
         <span class="badge">no API description</span>
-        <label for="c-156-shared-components-views-simpleview-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-156-shared-components-views-simpleview-stories" class="badge ok as-toggle">2 stories · 1 incomplete</label>
+        <label for="c-157-shared-components-views-simpleview-info" class="badge info as-toggle">2 infos</label>
+        <label for="c-157-shared-components-views-simpleview-stories" class="badge ok as-toggle">2 stories · 1 incomplete</label>
         
         
       </div>
@@ -34520,8 +34772,8 @@ export type FSTileExposed = {
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-156-shared-components-views-simpleview-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-156-shared-components-views-simpleview-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-157-shared-components-views-simpleview-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-157-shared-components-views-simpleview-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
   
@@ -34642,9 +34894,9 @@ export default defineComponent({
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> FSSlideGroup</h2>
       <div class="badges">
-        <label for="c-157-shared-components-global-containers-slidegroup-props" class="badge ok as-toggle">API description</label>
-        <label for="c-157-shared-components-global-containers-slidegroup-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-157-shared-components-global-containers-slidegroup-stories" class="badge ok as-toggle">2 stories</label>
+        <label for="c-158-shared-components-global-containers-slidegroup-props" class="badge ok as-toggle">API description</label>
+        <label for="c-158-shared-components-global-containers-slidegroup-info" class="badge info as-toggle">2 infos</label>
+        <label for="c-158-shared-components-global-containers-slidegroup-stories" class="badge ok as-toggle">2 stories</label>
         
         
       </div>
@@ -34657,11 +34909,11 @@ export default defineComponent({
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-157-shared-components-global-containers-slidegroup-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-157-shared-components-global-containers-slidegroup-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-158-shared-components-global-containers-slidegroup-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-158-shared-components-global-containers-slidegroup-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-157-shared-components-global-containers-slidegroup-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-158-shared-components-global-containers-slidegroup-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -34811,9 +35063,9 @@ export default defineComponent({
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> FSSlider</h2>
       <div class="badges">
-        <label for="c-158-shared-components-slider-props" class="badge ok as-toggle">API description</label>
-        <label for="c-158-shared-components-slider-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-158-shared-components-slider-stories" class="badge ok as-toggle">2 stories · 1 incomplete</label>
+        <label for="c-159-shared-components-slider-props" class="badge ok as-toggle">API description</label>
+        <label for="c-159-shared-components-slider-info" class="badge info as-toggle">2 infos</label>
+        <label for="c-159-shared-components-slider-stories" class="badge ok as-toggle">2 stories · 1 incomplete</label>
         
         
       </div>
@@ -34826,11 +35078,11 @@ export default defineComponent({
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-158-shared-components-slider-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-158-shared-components-slider-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-159-shared-components-slider-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-159-shared-components-slider-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-158-shared-components-slider-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-159-shared-components-slider-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -35019,9 +35271,9 @@ const modelValue = ref(5);
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> FSSnackbar</h2>
       <div class="badges">
-        <label for="c-159-shared-components-snackbar-props" class="badge ok as-toggle">API description</label>
-        <label for="c-159-shared-components-snackbar-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-159-shared-components-snackbar-stories" class="badge ok as-toggle">5 stories · 1 incomplete</label>
+        <label for="c-160-shared-components-snackbar-props" class="badge ok as-toggle">API description</label>
+        <label for="c-160-shared-components-snackbar-info" class="badge info as-toggle">2 infos</label>
+        <label for="c-160-shared-components-snackbar-stories" class="badge ok as-toggle">5 stories · 1 incomplete</label>
         
         
       </div>
@@ -35034,11 +35286,11 @@ const modelValue = ref(5);
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-159-shared-components-snackbar-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-159-shared-components-snackbar-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-160-shared-components-snackbar-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-160-shared-components-snackbar-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-159-shared-components-snackbar-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-160-shared-components-snackbar-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -35456,9 +35708,9 @@ export default defineComponent({
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> FSSpan</h2>
       <div class="badges">
-        <label for="c-160-shared-components-global-texts-props" class="badge ok as-toggle">API description</label>
-        <label for="c-160-shared-components-global-texts-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-160-shared-components-global-texts-stories" class="badge ok as-toggle">3 stories</label>
+        <label for="c-161-shared-components-global-texts-props" class="badge ok as-toggle">API description</label>
+        <label for="c-161-shared-components-global-texts-info" class="badge info as-toggle">2 infos</label>
+        <label for="c-161-shared-components-global-texts-stories" class="badge ok as-toggle">3 stories</label>
         
         
       </div>
@@ -35471,11 +35723,11 @@ export default defineComponent({
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-160-shared-components-global-texts-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-160-shared-components-global-texts-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-161-shared-components-global-texts-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-161-shared-components-global-texts-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-160-shared-components-global-texts-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-161-shared-components-global-texts-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -35723,9 +35975,9 @@ export default defineComponent({
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> FSStatus</h2>
       <div class="badges">
-        <label for="c-161-shared-components-status-props" class="badge ok as-toggle">API description</label>
-        <label for="c-161-shared-components-status-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-161-shared-components-status-stories" class="badge ok as-toggle">1 story · 1 incomplete</label>
+        <label for="c-162-shared-components-status-props" class="badge ok as-toggle">API description</label>
+        <label for="c-162-shared-components-status-info" class="badge info as-toggle">2 infos</label>
+        <label for="c-162-shared-components-status-stories" class="badge ok as-toggle">1 story · 1 incomplete</label>
         
         
       </div>
@@ -35738,11 +35990,11 @@ export default defineComponent({
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-161-shared-components-status-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-161-shared-components-status-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-162-shared-components-status-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-162-shared-components-status-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-161-shared-components-status-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-162-shared-components-status-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -35830,9 +36082,9 @@ export type FSStatusExposed = {
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> FSStatusRichCard</h2>
       <div class="badges">
-        <label for="c-162-shared-components-statusrichcard-props" class="badge ok as-toggle">API description</label>
-        <label for="c-162-shared-components-statusrichcard-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-162-shared-components-statusrichcard-stories" class="badge ok as-toggle">6 stories · 3 incomplete</label>
+        <label for="c-163-shared-components-statusrichcard-props" class="badge ok as-toggle">API description</label>
+        <label for="c-163-shared-components-statusrichcard-info" class="badge info as-toggle">2 infos</label>
+        <label for="c-163-shared-components-statusrichcard-stories" class="badge ok as-toggle">6 stories · 3 incomplete</label>
         
         
       </div>
@@ -35845,11 +36097,11 @@ export type FSStatusExposed = {
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-162-shared-components-statusrichcard-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-162-shared-components-statusrichcard-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-163-shared-components-statusrichcard-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-163-shared-components-statusrichcard-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-162-shared-components-statusrichcard-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-163-shared-components-statusrichcard-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -36115,11 +36367,11 @@ import FSStatusRichCard from &#39;@dative-gpi/foundation-shared-components/compo
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> FSSubgroupingChip</h2>
       <div class="badges">
-        <label for="c-163-shared-components-subgroupingchip-props" class="badge ok as-toggle">API description</label>
-        <label for="c-163-shared-components-subgroupingchip-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-163-shared-components-subgroupingchip-stories" class="badge ok as-toggle">1 story · 1 incomplete</label>
+        <label for="c-164-shared-components-subgroupingchip-props" class="badge ok as-toggle">API description</label>
+        <label for="c-164-shared-components-subgroupingchip-info" class="badge info as-toggle">2 infos</label>
+        <label for="c-164-shared-components-subgroupingchip-stories" class="badge ok as-toggle">1 story · 1 incomplete</label>
         
-        <label for="c-163-shared-components-subgroupingchip-subcomponents" class="badge ok as-toggle">1 subcomponent</label>
+        <label for="c-164-shared-components-subgroupingchip-subcomponents" class="badge ok as-toggle">1 subcomponent</label>
       </div>
     </div>
     <div class="meta" title="./src/stories/shared/SubgroupingChip.stories.ts">shared-components-subgroupingchip · ./src/stories/shared/SubgroupingChip.stories.ts</div>
@@ -36130,11 +36382,11 @@ import FSStatusRichCard from &#39;@dative-gpi/foundation-shared-components/compo
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-163-shared-components-subgroupingchip-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-163-shared-components-subgroupingchip-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-164-shared-components-subgroupingchip-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-164-shared-components-subgroupingchip-stories" class="tg tg-stories" type="checkbox" hidden />
   
-  <input id="c-163-shared-components-subgroupingchip-subcomponents" class="tg tg-subcomponents" type="checkbox" hidden />
-  <input id="c-163-shared-components-subgroupingchip-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-164-shared-components-subgroupingchip-subcomponents" class="tg tg-subcomponents" type="checkbox" hidden />
+  <input id="c-164-shared-components-subgroupingchip-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -36302,11 +36554,11 @@ export type FSChipExposed = {
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> FSSubgroupingsChipGroup</h2>
       <div class="badges">
-        <label for="c-164-core-components-lists-subgroupingschipgroup-props" class="badge ok as-toggle">API description</label>
-        <label for="c-164-core-components-lists-subgroupingschipgroup-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-164-core-components-lists-subgroupingschipgroup-stories" class="badge ok as-toggle">2 stories · 2 incomplete</label>
+        <label for="c-165-core-components-lists-subgroupingschipgroup-props" class="badge ok as-toggle">API description</label>
+        <label for="c-165-core-components-lists-subgroupingschipgroup-info" class="badge info as-toggle">2 infos</label>
+        <label for="c-165-core-components-lists-subgroupingschipgroup-stories" class="badge ok as-toggle">2 stories · 2 incomplete</label>
         
-        <label for="c-164-core-components-lists-subgroupingschipgroup-subcomponents" class="badge ok as-toggle">1 subcomponent</label>
+        <label for="c-165-core-components-lists-subgroupingschipgroup-subcomponents" class="badge ok as-toggle">1 subcomponent</label>
       </div>
     </div>
     <div class="meta" title="./src/stories/core/lists/SubgroupingsChipGroup.stories.ts">core-components-lists-subgroupingschipgroup · ./src/stories/core/lists/SubgroupingsChipGroup.stories.ts</div>
@@ -36317,11 +36569,11 @@ export type FSChipExposed = {
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-164-core-components-lists-subgroupingschipgroup-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-164-core-components-lists-subgroupingschipgroup-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-165-core-components-lists-subgroupingschipgroup-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-165-core-components-lists-subgroupingschipgroup-stories" class="tg tg-stories" type="checkbox" hidden />
   
-  <input id="c-164-core-components-lists-subgroupingschipgroup-subcomponents" class="tg tg-subcomponents" type="checkbox" hidden />
-  <input id="c-164-core-components-lists-subgroupingschipgroup-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-165-core-components-lists-subgroupingschipgroup-subcomponents" class="tg tg-subcomponents" type="checkbox" hidden />
+  <input id="c-165-core-components-lists-subgroupingschipgroup-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -36517,9 +36769,9 @@ export type FSChipGroupExposed = {
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> FSSubgroupingTile</h2>
       <div class="badges">
-        <label for="c-165-core-components-tiles-subgrouping-props" class="badge ok as-toggle">API description</label>
-        <label for="c-165-core-components-tiles-subgrouping-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-165-core-components-tiles-subgrouping-stories" class="badge ok as-toggle">2 stories · 2 incomplete</label>
+        <label for="c-166-core-components-tiles-subgrouping-props" class="badge ok as-toggle">API description</label>
+        <label for="c-166-core-components-tiles-subgrouping-info" class="badge info as-toggle">2 infos</label>
+        <label for="c-166-core-components-tiles-subgrouping-stories" class="badge ok as-toggle">2 stories · 2 incomplete</label>
         
         
       </div>
@@ -36532,11 +36784,11 @@ export type FSChipGroupExposed = {
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-165-core-components-tiles-subgrouping-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-165-core-components-tiles-subgrouping-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-166-core-components-tiles-subgrouping-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-166-core-components-tiles-subgrouping-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-165-core-components-tiles-subgrouping-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-166-core-components-tiles-subgrouping-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -36649,9 +36901,9 @@ export type FSSubgroupingTileExposed = {
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> FSSubgroupingTileUI</h2>
       <div class="badges">
-        <label for="c-166-shared-components-tiles-subgrouping-props" class="badge ok as-toggle">API description</label>
-        <label for="c-166-shared-components-tiles-subgrouping-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-166-shared-components-tiles-subgrouping-stories" class="badge ok as-toggle">2 stories · 1 incomplete</label>
+        <label for="c-167-shared-components-tiles-subgrouping-props" class="badge ok as-toggle">API description</label>
+        <label for="c-167-shared-components-tiles-subgrouping-info" class="badge info as-toggle">2 infos</label>
+        <label for="c-167-shared-components-tiles-subgrouping-stories" class="badge ok as-toggle">2 stories · 1 incomplete</label>
         
         
       </div>
@@ -36664,11 +36916,11 @@ export type FSSubgroupingTileExposed = {
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-166-shared-components-tiles-subgrouping-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-166-shared-components-tiles-subgrouping-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-167-shared-components-tiles-subgrouping-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-167-shared-components-tiles-subgrouping-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-166-shared-components-tiles-subgrouping-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-167-shared-components-tiles-subgrouping-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -36798,9 +37050,9 @@ export default defineComponent({
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> FSSwitch</h2>
       <div class="badges">
-        <label for="c-167-shared-components-toggles-switch-props" class="badge ok as-toggle">API description</label>
-        <label for="c-167-shared-components-toggles-switch-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-167-shared-components-toggles-switch-stories" class="badge ok as-toggle">2 stories</label>
+        <label for="c-168-shared-components-toggles-switch-props" class="badge ok as-toggle">API description</label>
+        <label for="c-168-shared-components-toggles-switch-info" class="badge info as-toggle">2 infos</label>
+        <label for="c-168-shared-components-toggles-switch-stories" class="badge ok as-toggle">2 stories</label>
         
         
       </div>
@@ -36813,11 +37065,11 @@ export default defineComponent({
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-167-shared-components-toggles-switch-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-167-shared-components-toggles-switch-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-168-shared-components-toggles-switch-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-168-shared-components-toggles-switch-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-167-shared-components-toggles-switch-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-168-shared-components-toggles-switch-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -37084,9 +37336,9 @@ export default defineComponent({
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> FSTabs</h2>
       <div class="badges">
-        <label for="c-168-shared-components-tabs-props" class="badge ok as-toggle">API description</label>
-        <label for="c-168-shared-components-tabs-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-168-shared-components-tabs-stories" class="badge ok as-toggle">4 stories · 1 incomplete</label>
+        <label for="c-169-shared-components-tabs-props" class="badge ok as-toggle">API description</label>
+        <label for="c-169-shared-components-tabs-info" class="badge info as-toggle">2 infos</label>
+        <label for="c-169-shared-components-tabs-stories" class="badge ok as-toggle">4 stories · 1 incomplete</label>
         
         
       </div>
@@ -37099,11 +37351,11 @@ export default defineComponent({
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-168-shared-components-tabs-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-168-shared-components-tabs-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-169-shared-components-tabs-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-169-shared-components-tabs-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-168-shared-components-tabs-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-169-shared-components-tabs-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -37922,9 +38174,9 @@ export default defineComponent({
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> FSTabs</h2>
       <div class="badges">
-        <label for="c-169-shared-components-tests-props" class="badge ok as-toggle">API description</label>
-        <label for="c-169-shared-components-tests-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-169-shared-components-tests-stories" class="badge ok as-toggle">1 story · 1 incomplete</label>
+        <label for="c-170-shared-components-tests-props" class="badge ok as-toggle">API description</label>
+        <label for="c-170-shared-components-tests-info" class="badge info as-toggle">2 infos</label>
+        <label for="c-170-shared-components-tests-stories" class="badge ok as-toggle">1 story · 1 incomplete</label>
         
         
       </div>
@@ -37937,11 +38189,11 @@ export default defineComponent({
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-169-shared-components-tests-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-169-shared-components-tests-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-170-shared-components-tests-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-170-shared-components-tests-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-169-shared-components-tests-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-170-shared-components-tests-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -38054,9 +38306,9 @@ export type FSTabsExposed = {
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> FSTag</h2>
       <div class="badges">
-        <label for="c-170-shared-components-tag-props" class="badge ok as-toggle">API description</label>
-        <label for="c-170-shared-components-tag-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-170-shared-components-tag-stories" class="badge ok as-toggle">2 stories</label>
+        <label for="c-171-shared-components-tag-props" class="badge ok as-toggle">API description</label>
+        <label for="c-171-shared-components-tag-info" class="badge info as-toggle">2 infos</label>
+        <label for="c-171-shared-components-tag-stories" class="badge ok as-toggle">2 stories</label>
         
         
       </div>
@@ -38069,11 +38321,11 @@ export type FSTabsExposed = {
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-170-shared-components-tag-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-170-shared-components-tag-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-171-shared-components-tag-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-171-shared-components-tag-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-170-shared-components-tag-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-171-shared-components-tag-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -38322,9 +38574,9 @@ export default defineComponent({
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> FSTagField</h2>
       <div class="badges">
-        <label for="c-171-shared-components-input-fields-tagfield-props" class="badge ok as-toggle">API description</label>
-        <label for="c-171-shared-components-input-fields-tagfield-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-171-shared-components-input-fields-tagfield-stories" class="badge ok as-toggle">3 stories</label>
+        <label for="c-172-shared-components-input-fields-tagfield-props" class="badge ok as-toggle">API description</label>
+        <label for="c-172-shared-components-input-fields-tagfield-info" class="badge info as-toggle">2 infos</label>
+        <label for="c-172-shared-components-input-fields-tagfield-stories" class="badge ok as-toggle">3 stories</label>
         
         
       </div>
@@ -38337,11 +38589,11 @@ export default defineComponent({
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-171-shared-components-input-fields-tagfield-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-171-shared-components-input-fields-tagfield-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-172-shared-components-input-fields-tagfield-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-172-shared-components-input-fields-tagfield-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-171-shared-components-input-fields-tagfield-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-172-shared-components-input-fields-tagfield-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -38614,9 +38866,9 @@ export default defineComponent({
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> FSTermField</h2>
       <div class="badges">
-        <label for="c-172-shared-components-input-fields-termfield-props" class="badge ok as-toggle">API description</label>
-        <label for="c-172-shared-components-input-fields-termfield-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-172-shared-components-input-fields-termfield-stories" class="badge ok as-toggle">3 stories · 1 incomplete</label>
+        <label for="c-173-shared-components-input-fields-termfield-props" class="badge ok as-toggle">API description</label>
+        <label for="c-173-shared-components-input-fields-termfield-info" class="badge info as-toggle">2 infos</label>
+        <label for="c-173-shared-components-input-fields-termfield-stories" class="badge ok as-toggle">3 stories · 1 incomplete</label>
         
         
       </div>
@@ -38629,11 +38881,11 @@ export default defineComponent({
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-172-shared-components-input-fields-termfield-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-172-shared-components-input-fields-termfield-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-173-shared-components-input-fields-termfield-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-173-shared-components-input-fields-termfield-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-172-shared-components-input-fields-termfield-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-173-shared-components-input-fields-termfield-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -38915,9 +39167,9 @@ export default defineComponent({
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> FSTextArea</h2>
       <div class="badges">
-        <label for="c-173-shared-components-input-fields-textarea-props" class="badge ok as-toggle">API description</label>
-        <label for="c-173-shared-components-input-fields-textarea-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-173-shared-components-input-fields-textarea-stories" class="badge ok as-toggle">3 stories</label>
+        <label for="c-174-shared-components-input-fields-textarea-props" class="badge ok as-toggle">API description</label>
+        <label for="c-174-shared-components-input-fields-textarea-info" class="badge info as-toggle">2 infos</label>
+        <label for="c-174-shared-components-input-fields-textarea-stories" class="badge ok as-toggle">3 stories</label>
         
         
       </div>
@@ -38930,11 +39182,11 @@ export default defineComponent({
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-173-shared-components-input-fields-textarea-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-173-shared-components-input-fields-textarea-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-174-shared-components-input-fields-textarea-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-174-shared-components-input-fields-textarea-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-173-shared-components-input-fields-textarea-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-174-shared-components-input-fields-textarea-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -39197,9 +39449,9 @@ export default defineComponent({
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> FSTextField</h2>
       <div class="badges">
-        <label for="c-174-shared-components-input-fields-textfield-props" class="badge ok as-toggle">API description</label>
-        <label for="c-174-shared-components-input-fields-textfield-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-174-shared-components-input-fields-textfield-stories" class="badge ok as-toggle">3 stories · 1 incomplete</label>
+        <label for="c-175-shared-components-input-fields-textfield-props" class="badge ok as-toggle">API description</label>
+        <label for="c-175-shared-components-input-fields-textfield-info" class="badge info as-toggle">2 infos</label>
+        <label for="c-175-shared-components-input-fields-textfield-stories" class="badge ok as-toggle">3 stories · 1 incomplete</label>
         
         
       </div>
@@ -39212,11 +39464,11 @@ export default defineComponent({
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-174-shared-components-input-fields-textfield-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-174-shared-components-input-fields-textfield-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-175-shared-components-input-fields-textfield-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-175-shared-components-input-fields-textfield-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-174-shared-components-input-fields-textfield-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-175-shared-components-input-fields-textfield-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -39487,9 +39739,9 @@ export default defineComponent({
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> FSTileDashboardsList</h2>
       <div class="badges">
-        <label for="c-175-core-components-lists-tile-lists-tiledashboardslist-props" class="badge ok as-toggle">API description</label>
-        <label for="c-175-core-components-lists-tile-lists-tiledashboardslist-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-175-core-components-lists-tile-lists-tiledashboardslist-stories" class="badge ok as-toggle">1 story · 1 incomplete</label>
+        <label for="c-176-core-components-lists-tile-lists-tiledashboardslist-props" class="badge ok as-toggle">API description</label>
+        <label for="c-176-core-components-lists-tile-lists-tiledashboardslist-info" class="badge info as-toggle">2 infos</label>
+        <label for="c-176-core-components-lists-tile-lists-tiledashboardslist-stories" class="badge ok as-toggle">1 story · 1 incomplete</label>
         
         
       </div>
@@ -39502,11 +39754,11 @@ export default defineComponent({
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-175-core-components-lists-tile-lists-tiledashboardslist-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-175-core-components-lists-tile-lists-tiledashboardslist-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-176-core-components-lists-tile-lists-tiledashboardslist-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-176-core-components-lists-tile-lists-tiledashboardslist-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-175-core-components-lists-tile-lists-tiledashboardslist-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-176-core-components-lists-tile-lists-tiledashboardslist-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -39618,9 +39870,9 @@ export type FSTileDashboardsListExposed = {
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> FSTileDeviceOrganisationsList</h2>
       <div class="badges">
-        <label for="c-176-core-components-lists-tile-lists-tiledeviceorganisationslist-props" class="badge ok as-toggle">API description</label>
-        <label for="c-176-core-components-lists-tile-lists-tiledeviceorganisationslist-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-176-core-components-lists-tile-lists-tiledeviceorganisationslist-stories" class="badge ok as-toggle">1 story · 1 incomplete</label>
+        <label for="c-177-core-components-lists-tile-lists-tiledeviceorganisationslist-props" class="badge ok as-toggle">API description</label>
+        <label for="c-177-core-components-lists-tile-lists-tiledeviceorganisationslist-info" class="badge info as-toggle">2 infos</label>
+        <label for="c-177-core-components-lists-tile-lists-tiledeviceorganisationslist-stories" class="badge ok as-toggle">1 story · 1 incomplete</label>
         
         
       </div>
@@ -39633,11 +39885,11 @@ export type FSTileDashboardsListExposed = {
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-176-core-components-lists-tile-lists-tiledeviceorganisationslist-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-176-core-components-lists-tile-lists-tiledeviceorganisationslist-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-177-core-components-lists-tile-lists-tiledeviceorganisationslist-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-177-core-components-lists-tile-lists-tiledeviceorganisationslist-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-176-core-components-lists-tile-lists-tiledeviceorganisationslist-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-177-core-components-lists-tile-lists-tiledeviceorganisationslist-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -39742,9 +39994,9 @@ export type FSTileDeviceOrganisationsListExposed = {
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> FSTileFoldersList</h2>
       <div class="badges">
-        <label for="c-177-core-components-lists-tile-lists-tilefolderslist-props" class="badge ok as-toggle">API description</label>
-        <label for="c-177-core-components-lists-tile-lists-tilefolderslist-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-177-core-components-lists-tile-lists-tilefolderslist-stories" class="badge ok as-toggle">1 story · 1 incomplete</label>
+        <label for="c-178-core-components-lists-tile-lists-tilefolderslist-props" class="badge ok as-toggle">API description</label>
+        <label for="c-178-core-components-lists-tile-lists-tilefolderslist-info" class="badge info as-toggle">2 infos</label>
+        <label for="c-178-core-components-lists-tile-lists-tilefolderslist-stories" class="badge ok as-toggle">1 story · 1 incomplete</label>
         
         
       </div>
@@ -39757,11 +40009,11 @@ export type FSTileDeviceOrganisationsListExposed = {
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-177-core-components-lists-tile-lists-tilefolderslist-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-177-core-components-lists-tile-lists-tilefolderslist-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-178-core-components-lists-tile-lists-tilefolderslist-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-178-core-components-lists-tile-lists-tilefolderslist-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-177-core-components-lists-tile-lists-tilefolderslist-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-178-core-components-lists-tile-lists-tilefolderslist-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -39866,9 +40118,9 @@ export type FSTileFoldersListExposed = {
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> FSTileGroupingsList</h2>
       <div class="badges">
-        <label for="c-178-core-components-lists-tile-lists-tilegroupingslist-props" class="badge ok as-toggle">API description</label>
-        <label for="c-178-core-components-lists-tile-lists-tilegroupingslist-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-178-core-components-lists-tile-lists-tilegroupingslist-stories" class="badge ok as-toggle">1 story · 1 incomplete</label>
+        <label for="c-179-core-components-lists-tile-lists-tilegroupingslist-props" class="badge ok as-toggle">API description</label>
+        <label for="c-179-core-components-lists-tile-lists-tilegroupingslist-info" class="badge info as-toggle">2 infos</label>
+        <label for="c-179-core-components-lists-tile-lists-tilegroupingslist-stories" class="badge ok as-toggle">1 story · 1 incomplete</label>
         
         
       </div>
@@ -39881,11 +40133,11 @@ export type FSTileFoldersListExposed = {
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-178-core-components-lists-tile-lists-tilegroupingslist-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-178-core-components-lists-tile-lists-tilegroupingslist-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-179-core-components-lists-tile-lists-tilegroupingslist-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-179-core-components-lists-tile-lists-tilegroupingslist-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-178-core-components-lists-tile-lists-tilegroupingslist-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-179-core-components-lists-tile-lists-tilegroupingslist-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -39990,9 +40242,9 @@ export type FSTileGroupingsListExposed = {
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> FSTileGroupsList</h2>
       <div class="badges">
-        <label for="c-179-core-components-lists-tile-lists-tilegroupslist-props" class="badge ok as-toggle">API description</label>
-        <label for="c-179-core-components-lists-tile-lists-tilegroupslist-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-179-core-components-lists-tile-lists-tilegroupslist-stories" class="badge ok as-toggle">1 story · 1 incomplete</label>
+        <label for="c-180-core-components-lists-tile-lists-tilegroupslist-props" class="badge ok as-toggle">API description</label>
+        <label for="c-180-core-components-lists-tile-lists-tilegroupslist-info" class="badge info as-toggle">2 infos</label>
+        <label for="c-180-core-components-lists-tile-lists-tilegroupslist-stories" class="badge ok as-toggle">1 story · 1 incomplete</label>
         
         
       </div>
@@ -40005,11 +40257,11 @@ export type FSTileGroupingsListExposed = {
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-179-core-components-lists-tile-lists-tilegroupslist-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-179-core-components-lists-tile-lists-tilegroupslist-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-180-core-components-lists-tile-lists-tilegroupslist-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-180-core-components-lists-tile-lists-tilegroupslist-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-179-core-components-lists-tile-lists-tilegroupslist-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-180-core-components-lists-tile-lists-tilegroupslist-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -40114,9 +40366,9 @@ export type FSTileGroupsListExposed = {
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> FSTileList</h2>
       <div class="badges">
-        <label for="c-180-shared-components-lists-tilelist-props" class="badge ok as-toggle">API description</label>
-        <label for="c-180-shared-components-lists-tilelist-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-180-shared-components-lists-tilelist-stories" class="badge ok as-toggle">1 story</label>
+        <label for="c-181-shared-components-lists-tilelist-props" class="badge ok as-toggle">API description</label>
+        <label for="c-181-shared-components-lists-tilelist-info" class="badge info as-toggle">2 infos</label>
+        <label for="c-181-shared-components-lists-tilelist-stories" class="badge ok as-toggle">1 story</label>
         
         
       </div>
@@ -40129,11 +40381,11 @@ export type FSTileGroupsListExposed = {
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-180-shared-components-lists-tilelist-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-180-shared-components-lists-tilelist-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-181-shared-components-lists-tilelist-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-181-shared-components-lists-tilelist-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-180-shared-components-lists-tilelist-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-181-shared-components-lists-tilelist-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -40310,9 +40562,9 @@ const getTileProps = (item: any) =&gt; ({
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> FSTileLocationsList</h2>
       <div class="badges">
-        <label for="c-181-core-components-lists-tile-lists-tilelocationslist-props" class="badge ok as-toggle">API description</label>
-        <label for="c-181-core-components-lists-tile-lists-tilelocationslist-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-181-core-components-lists-tile-lists-tilelocationslist-stories" class="badge ok as-toggle">1 story · 1 incomplete</label>
+        <label for="c-182-core-components-lists-tile-lists-tilelocationslist-props" class="badge ok as-toggle">API description</label>
+        <label for="c-182-core-components-lists-tile-lists-tilelocationslist-info" class="badge info as-toggle">2 infos</label>
+        <label for="c-182-core-components-lists-tile-lists-tilelocationslist-stories" class="badge ok as-toggle">1 story · 1 incomplete</label>
         
         
       </div>
@@ -40325,11 +40577,11 @@ const getTileProps = (item: any) =&gt; ({
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-181-core-components-lists-tile-lists-tilelocationslist-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-181-core-components-lists-tile-lists-tilelocationslist-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-182-core-components-lists-tile-lists-tilelocationslist-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-182-core-components-lists-tile-lists-tilelocationslist-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-181-core-components-lists-tile-lists-tilelocationslist-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-182-core-components-lists-tile-lists-tilelocationslist-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -40434,9 +40686,9 @@ export type FSTileLocationsListExposed = {
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> FSTileModelsList</h2>
       <div class="badges">
-        <label for="c-182-core-components-lists-tile-lists-tilemodelslist-props" class="badge ok as-toggle">API description</label>
-        <label for="c-182-core-components-lists-tile-lists-tilemodelslist-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-182-core-components-lists-tile-lists-tilemodelslist-stories" class="badge ok as-toggle">1 story · 1 incomplete</label>
+        <label for="c-183-core-components-lists-tile-lists-tilemodelslist-props" class="badge ok as-toggle">API description</label>
+        <label for="c-183-core-components-lists-tile-lists-tilemodelslist-info" class="badge info as-toggle">2 infos</label>
+        <label for="c-183-core-components-lists-tile-lists-tilemodelslist-stories" class="badge ok as-toggle">1 story · 1 incomplete</label>
         
         
       </div>
@@ -40449,11 +40701,11 @@ export type FSTileLocationsListExposed = {
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-182-core-components-lists-tile-lists-tilemodelslist-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-182-core-components-lists-tile-lists-tilemodelslist-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-183-core-components-lists-tile-lists-tilemodelslist-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-183-core-components-lists-tile-lists-tilemodelslist-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-182-core-components-lists-tile-lists-tilemodelslist-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-183-core-components-lists-tile-lists-tilemodelslist-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -40558,9 +40810,9 @@ export type FSTileModelsListExposed = {
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> FSTilePlaylistsList</h2>
       <div class="badges">
-        <label for="c-183-core-components-lists-base-lists-tileplaylistslist-props" class="badge ok as-toggle">API description</label>
-        <label for="c-183-core-components-lists-base-lists-tileplaylistslist-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-183-core-components-lists-base-lists-tileplaylistslist-stories" class="badge ok as-toggle">4 stories · 4 incomplete</label>
+        <label for="c-184-core-components-lists-base-lists-tileplaylistslist-props" class="badge ok as-toggle">API description</label>
+        <label for="c-184-core-components-lists-base-lists-tileplaylistslist-info" class="badge info as-toggle">2 infos</label>
+        <label for="c-184-core-components-lists-base-lists-tileplaylistslist-stories" class="badge ok as-toggle">4 stories · 4 incomplete</label>
         
         
       </div>
@@ -40573,11 +40825,11 @@ export type FSTileModelsListExposed = {
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-183-core-components-lists-base-lists-tileplaylistslist-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-183-core-components-lists-base-lists-tileplaylistslist-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-184-core-components-lists-base-lists-tileplaylistslist-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-184-core-components-lists-base-lists-tileplaylistslist-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-183-core-components-lists-base-lists-tileplaylistslist-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-184-core-components-lists-base-lists-tileplaylistslist-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -40729,9 +40981,9 @@ const playlistFilters = {};
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> FSTileSubgroupingsList</h2>
       <div class="badges">
-        <label for="c-184-core-components-lists-tile-lists-tilesubgroupingslist-props" class="badge ok as-toggle">API description</label>
-        <label for="c-184-core-components-lists-tile-lists-tilesubgroupingslist-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-184-core-components-lists-tile-lists-tilesubgroupingslist-stories" class="badge ok as-toggle">1 story · 1 incomplete</label>
+        <label for="c-185-core-components-lists-tile-lists-tilesubgroupingslist-props" class="badge ok as-toggle">API description</label>
+        <label for="c-185-core-components-lists-tile-lists-tilesubgroupingslist-info" class="badge info as-toggle">2 infos</label>
+        <label for="c-185-core-components-lists-tile-lists-tilesubgroupingslist-stories" class="badge ok as-toggle">1 story · 1 incomplete</label>
         
         
       </div>
@@ -40744,11 +40996,11 @@ const playlistFilters = {};
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-184-core-components-lists-tile-lists-tilesubgroupingslist-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-184-core-components-lists-tile-lists-tilesubgroupingslist-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-185-core-components-lists-tile-lists-tilesubgroupingslist-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-185-core-components-lists-tile-lists-tilesubgroupingslist-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-184-core-components-lists-tile-lists-tilesubgroupingslist-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-185-core-components-lists-tile-lists-tilesubgroupingslist-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -40853,9 +41105,9 @@ export type FSTileSubgroupingsListExposed = {
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> FSTileUserOrganisationsList</h2>
       <div class="badges">
-        <label for="c-185-core-components-lists-tile-lists-tileuserorganisationslist-props" class="badge ok as-toggle">API description</label>
-        <label for="c-185-core-components-lists-tile-lists-tileuserorganisationslist-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-185-core-components-lists-tile-lists-tileuserorganisationslist-stories" class="badge ok as-toggle">2 stories · 2 incomplete</label>
+        <label for="c-186-core-components-lists-tile-lists-tileuserorganisationslist-props" class="badge ok as-toggle">API description</label>
+        <label for="c-186-core-components-lists-tile-lists-tileuserorganisationslist-info" class="badge info as-toggle">2 infos</label>
+        <label for="c-186-core-components-lists-tile-lists-tileuserorganisationslist-stories" class="badge ok as-toggle">2 stories · 2 incomplete</label>
         
         
       </div>
@@ -40868,11 +41120,11 @@ export type FSTileSubgroupingsListExposed = {
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-185-core-components-lists-tile-lists-tileuserorganisationslist-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-185-core-components-lists-tile-lists-tileuserorganisationslist-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-186-core-components-lists-tile-lists-tileuserorganisationslist-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-186-core-components-lists-tile-lists-tileuserorganisationslist-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-185-core-components-lists-tile-lists-tileuserorganisationslist-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-186-core-components-lists-tile-lists-tileuserorganisationslist-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -41001,9 +41253,9 @@ const userOrganisationFilters = {};
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> FSTimeField</h2>
       <div class="badges">
-        <label for="c-186-shared-components-input-fields-timefield-props" class="badge ok as-toggle">API description</label>
-        <label for="c-186-shared-components-input-fields-timefield-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-186-shared-components-input-fields-timefield-stories" class="badge ok as-toggle">4 stories</label>
+        <label for="c-187-shared-components-input-fields-timefield-props" class="badge ok as-toggle">API description</label>
+        <label for="c-187-shared-components-input-fields-timefield-info" class="badge info as-toggle">2 infos</label>
+        <label for="c-187-shared-components-input-fields-timefield-stories" class="badge ok as-toggle">4 stories</label>
         
         
       </div>
@@ -41016,11 +41268,11 @@ const userOrganisationFilters = {};
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-186-shared-components-input-fields-timefield-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-186-shared-components-input-fields-timefield-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-187-shared-components-input-fields-timefield-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-187-shared-components-input-fields-timefield-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-186-shared-components-input-fields-timefield-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-187-shared-components-input-fields-timefield-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -41324,11 +41576,11 @@ export default defineComponent({
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> FSTimeline</h2>
       <div class="badges">
-        <label for="c-187-shared-components-timeline-props" class="badge ok as-toggle">API description</label>
-        <label for="c-187-shared-components-timeline-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-187-shared-components-timeline-stories" class="badge ok as-toggle">2 stories</label>
+        <label for="c-188-shared-components-timeline-props" class="badge ok as-toggle">API description</label>
+        <label for="c-188-shared-components-timeline-info" class="badge info as-toggle">2 infos</label>
+        <label for="c-188-shared-components-timeline-stories" class="badge ok as-toggle">2 stories</label>
         
-        <label for="c-187-shared-components-timeline-subcomponents" class="badge ok as-toggle">1 subcomponent</label>
+        <label for="c-188-shared-components-timeline-subcomponents" class="badge ok as-toggle">1 subcomponent</label>
       </div>
     </div>
     <div class="meta" title="./src/stories/shared/Timeline.stories.ts">shared-components-timeline · ./src/stories/shared/Timeline.stories.ts</div>
@@ -41339,11 +41591,11 @@ export default defineComponent({
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-187-shared-components-timeline-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-187-shared-components-timeline-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-188-shared-components-timeline-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-188-shared-components-timeline-stories" class="tg tg-stories" type="checkbox" hidden />
   
-  <input id="c-187-shared-components-timeline-subcomponents" class="tg tg-subcomponents" type="checkbox" hidden />
-  <input id="c-187-shared-components-timeline-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-188-shared-components-timeline-subcomponents" class="tg tg-subcomponents" type="checkbox" hidden />
+  <input id="c-188-shared-components-timeline-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -41488,9 +41740,9 @@ export type FSTimelineItemSlots = {
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> FSTimeRangeField</h2>
       <div class="badges">
-        <label for="c-188-shared-components-input-fields-timerangefield-props" class="badge ok as-toggle">API description</label>
-        <label for="c-188-shared-components-input-fields-timerangefield-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-188-shared-components-input-fields-timerangefield-stories" class="badge ok as-toggle">2 stories</label>
+        <label for="c-189-shared-components-input-fields-timerangefield-props" class="badge ok as-toggle">API description</label>
+        <label for="c-189-shared-components-input-fields-timerangefield-info" class="badge info as-toggle">2 infos</label>
+        <label for="c-189-shared-components-input-fields-timerangefield-stories" class="badge ok as-toggle">2 stories</label>
         
         
       </div>
@@ -41503,11 +41755,11 @@ export type FSTimelineItemSlots = {
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-188-shared-components-input-fields-timerangefield-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-188-shared-components-input-fields-timerangefield-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-189-shared-components-input-fields-timerangefield-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-189-shared-components-input-fields-timerangefield-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-188-shared-components-input-fields-timerangefield-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-189-shared-components-input-fields-timerangefield-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -41729,9 +41981,9 @@ export default defineComponent({
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> FSTimeStepField</h2>
       <div class="badges">
-        <label for="c-189-shared-components-input-fields-timestepfield-props" class="badge ok as-toggle">API description</label>
-        <label for="c-189-shared-components-input-fields-timestepfield-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-189-shared-components-input-fields-timestepfield-stories" class="badge ok as-toggle">3 stories · 1 incomplete</label>
+        <label for="c-190-shared-components-input-fields-timestepfield-props" class="badge ok as-toggle">API description</label>
+        <label for="c-190-shared-components-input-fields-timestepfield-info" class="badge info as-toggle">2 infos</label>
+        <label for="c-190-shared-components-input-fields-timestepfield-stories" class="badge ok as-toggle">3 stories · 1 incomplete</label>
         
         
       </div>
@@ -41744,11 +41996,11 @@ export default defineComponent({
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-189-shared-components-input-fields-timestepfield-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-189-shared-components-input-fields-timestepfield-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-190-shared-components-input-fields-timestepfield-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-190-shared-components-input-fields-timestepfield-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-189-shared-components-input-fields-timestepfield-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-190-shared-components-input-fields-timestepfield-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -41941,9 +42193,9 @@ export default defineComponent({
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> FSToggleSet</h2>
       <div class="badges">
-        <label for="c-190-shared-components-toggleset-props" class="badge ok as-toggle">API description</label>
-        <label for="c-190-shared-components-toggleset-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-190-shared-components-toggleset-stories" class="badge ok as-toggle">2 stories</label>
+        <label for="c-191-shared-components-toggleset-props" class="badge ok as-toggle">API description</label>
+        <label for="c-191-shared-components-toggleset-info" class="badge info as-toggle">2 infos</label>
+        <label for="c-191-shared-components-toggleset-stories" class="badge ok as-toggle">2 stories</label>
         
         
       </div>
@@ -41956,11 +42208,11 @@ export default defineComponent({
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-190-shared-components-toggleset-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-190-shared-components-toggleset-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-191-shared-components-toggleset-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-191-shared-components-toggleset-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-190-shared-components-toggleset-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-191-shared-components-toggleset-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -42287,9 +42539,9 @@ export default defineComponent({
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> FSTranslateField</h2>
       <div class="badges">
-        <label for="c-191-shared-components-input-fields-translatefield-props" class="badge ok as-toggle">API description</label>
-        <label for="c-191-shared-components-input-fields-translatefield-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-191-shared-components-input-fields-translatefield-stories" class="badge ok as-toggle">4 stories · 2 incomplete</label>
+        <label for="c-192-shared-components-input-fields-translatefield-props" class="badge ok as-toggle">API description</label>
+        <label for="c-192-shared-components-input-fields-translatefield-info" class="badge info as-toggle">2 infos</label>
+        <label for="c-192-shared-components-input-fields-translatefield-stories" class="badge ok as-toggle">4 stories · 2 incomplete</label>
         
         
       </div>
@@ -42302,11 +42554,11 @@ export default defineComponent({
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-191-shared-components-input-fields-translatefield-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-191-shared-components-input-fields-translatefield-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-192-shared-components-input-fields-translatefield-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-192-shared-components-input-fields-translatefield-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-191-shared-components-input-fields-translatefield-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-192-shared-components-input-fields-translatefield-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -42622,9 +42874,9 @@ const translations = ref([{ languageCode: &quot;fr-FR&quot;, label: &quot;Bonjou
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> FSTranslateRichTextField</h2>
       <div class="badges">
-        <label for="c-192-shared-components-input-fields-translaterichtextfield-props" class="badge ok as-toggle">API description</label>
-        <label for="c-192-shared-components-input-fields-translaterichtextfield-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-192-shared-components-input-fields-translaterichtextfield-stories" class="badge ok as-toggle">2 stories · 2 incomplete</label>
+        <label for="c-193-shared-components-input-fields-translaterichtextfield-props" class="badge ok as-toggle">API description</label>
+        <label for="c-193-shared-components-input-fields-translaterichtextfield-info" class="badge info as-toggle">2 infos</label>
+        <label for="c-193-shared-components-input-fields-translaterichtextfield-stories" class="badge ok as-toggle">2 stories · 2 incomplete</label>
         
         
       </div>
@@ -42637,11 +42889,11 @@ const translations = ref([{ languageCode: &quot;fr-FR&quot;, label: &quot;Bonjou
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-192-shared-components-input-fields-translaterichtextfield-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-192-shared-components-input-fields-translaterichtextfield-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-193-shared-components-input-fields-translaterichtextfield-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-193-shared-components-input-fields-translaterichtextfield-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-192-shared-components-input-fields-translaterichtextfield-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-193-shared-components-input-fields-translaterichtextfield-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -42764,9 +43016,9 @@ export type FSTranslateRichTextFieldExposed = {
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> FSTranslateTextArea</h2>
       <div class="badges">
-        <label for="c-193-shared-components-input-fields-translatetextarea-props" class="badge ok as-toggle">API description</label>
-        <label for="c-193-shared-components-input-fields-translatetextarea-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-193-shared-components-input-fields-translatetextarea-stories" class="badge ok as-toggle">3 stories</label>
+        <label for="c-194-shared-components-input-fields-translatetextarea-props" class="badge ok as-toggle">API description</label>
+        <label for="c-194-shared-components-input-fields-translatetextarea-info" class="badge info as-toggle">2 infos</label>
+        <label for="c-194-shared-components-input-fields-translatetextarea-stories" class="badge ok as-toggle">3 stories</label>
         
         
       </div>
@@ -42779,11 +43031,11 @@ export type FSTranslateRichTextFieldExposed = {
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-193-shared-components-input-fields-translatetextarea-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-193-shared-components-input-fields-translatetextarea-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-194-shared-components-input-fields-translatetextarea-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-194-shared-components-input-fields-translatetextarea-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-193-shared-components-input-fields-translatetextarea-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-194-shared-components-input-fields-translatetextarea-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -43053,9 +43305,9 @@ export default defineComponent({
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> FSTreeView</h2>
       <div class="badges">
-        <label for="c-194-shared-components-treeview-props" class="badge ok as-toggle">API description</label>
-        <label for="c-194-shared-components-treeview-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-194-shared-components-treeview-stories" class="badge ok as-toggle">2 stories</label>
+        <label for="c-195-shared-components-treeview-props" class="badge ok as-toggle">API description</label>
+        <label for="c-195-shared-components-treeview-info" class="badge info as-toggle">2 infos</label>
+        <label for="c-195-shared-components-treeview-stories" class="badge ok as-toggle">2 stories</label>
         
         
       </div>
@@ -43068,11 +43320,11 @@ export default defineComponent({
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-194-shared-components-treeview-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-194-shared-components-treeview-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-195-shared-components-treeview-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-195-shared-components-treeview-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-194-shared-components-treeview-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-195-shared-components-treeview-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -43255,9 +43507,9 @@ export default defineComponent({
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> FSTreeViewField</h2>
       <div class="badges">
-        <label for="c-195-shared-components-input-fields-treeviewfield-props" class="badge ok as-toggle">API description</label>
-        <label for="c-195-shared-components-input-fields-treeviewfield-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-195-shared-components-input-fields-treeviewfield-stories" class="badge ok as-toggle">3 stories</label>
+        <label for="c-196-shared-components-input-fields-treeviewfield-props" class="badge ok as-toggle">API description</label>
+        <label for="c-196-shared-components-input-fields-treeviewfield-info" class="badge info as-toggle">2 infos</label>
+        <label for="c-196-shared-components-input-fields-treeviewfield-stories" class="badge ok as-toggle">3 stories</label>
         
         
       </div>
@@ -43270,11 +43522,11 @@ export default defineComponent({
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-195-shared-components-input-fields-treeviewfield-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-195-shared-components-input-fields-treeviewfield-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-196-shared-components-input-fields-treeviewfield-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-196-shared-components-input-fields-treeviewfield-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-195-shared-components-input-fields-treeviewfield-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-196-shared-components-input-fields-treeviewfield-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -43624,9 +43876,9 @@ export default defineComponent({
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> FSTreeViewFolder</h2>
       <div class="badges">
-        <label for="c-196-core-components-treeviews-treeviewfolder-props" class="badge ok as-toggle">API description</label>
-        <label for="c-196-core-components-treeviews-treeviewfolder-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-196-core-components-treeviews-treeviewfolder-stories" class="badge ok as-toggle">2 stories</label>
+        <label for="c-197-core-components-treeviews-treeviewfolder-props" class="badge ok as-toggle">API description</label>
+        <label for="c-197-core-components-treeviews-treeviewfolder-info" class="badge info as-toggle">2 infos</label>
+        <label for="c-197-core-components-treeviews-treeviewfolder-stories" class="badge ok as-toggle">2 stories</label>
         
         
       </div>
@@ -43639,11 +43891,11 @@ export default defineComponent({
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-196-core-components-treeviews-treeviewfolder-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-196-core-components-treeviews-treeviewfolder-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-197-core-components-treeviews-treeviewfolder-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-197-core-components-treeviews-treeviewfolder-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-196-core-components-treeviews-treeviewfolder-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-197-core-components-treeviews-treeviewfolder-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -43805,9 +44057,9 @@ export default defineComponent({
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> FSTreeViewGroup</h2>
       <div class="badges">
-        <label for="c-197-core-components-treeviews-treeviewgroup-props" class="badge ok as-toggle">API description</label>
-        <label for="c-197-core-components-treeviews-treeviewgroup-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-197-core-components-treeviews-treeviewgroup-stories" class="badge ok as-toggle">2 stories</label>
+        <label for="c-198-core-components-treeviews-treeviewgroup-props" class="badge ok as-toggle">API description</label>
+        <label for="c-198-core-components-treeviews-treeviewgroup-info" class="badge info as-toggle">2 infos</label>
+        <label for="c-198-core-components-treeviews-treeviewgroup-stories" class="badge ok as-toggle">2 stories</label>
         
         
       </div>
@@ -43820,11 +44072,11 @@ export default defineComponent({
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-197-core-components-treeviews-treeviewgroup-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-197-core-components-treeviews-treeviewgroup-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-198-core-components-treeviews-treeviewgroup-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-198-core-components-treeviews-treeviewgroup-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-197-core-components-treeviews-treeviewgroup-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-198-core-components-treeviews-treeviewgroup-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -43988,9 +44240,9 @@ export default defineComponent({
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> FSUserOrganisationsChipGroup</h2>
       <div class="badges">
-        <label for="c-198-core-components-lists-fsuserorganisationschipgroup-props" class="badge ok as-toggle">API description</label>
-        <label for="c-198-core-components-lists-fsuserorganisationschipgroup-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-198-core-components-lists-fsuserorganisationschipgroup-stories" class="badge ok as-toggle">1 story</label>
+        <label for="c-199-core-components-lists-fsuserorganisationschipgroup-props" class="badge ok as-toggle">API description</label>
+        <label for="c-199-core-components-lists-fsuserorganisationschipgroup-info" class="badge info as-toggle">2 infos</label>
+        <label for="c-199-core-components-lists-fsuserorganisationschipgroup-stories" class="badge ok as-toggle">1 story</label>
         
         
       </div>
@@ -44003,11 +44255,11 @@ export default defineComponent({
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-198-core-components-lists-fsuserorganisationschipgroup-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-198-core-components-lists-fsuserorganisationschipgroup-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-199-core-components-lists-fsuserorganisationschipgroup-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-199-core-components-lists-fsuserorganisationschipgroup-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-198-core-components-lists-fsuserorganisationschipgroup-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-199-core-components-lists-fsuserorganisationschipgroup-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -44099,9 +44351,9 @@ const userOrganisationIds = [&quot;1&quot;, &quot;2&quot;];
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> FSUserOrganisationTileUI</h2>
       <div class="badges">
-        <label for="c-199-shared-components-tiles-userorganisation-props" class="badge ok as-toggle">API description</label>
-        <label for="c-199-shared-components-tiles-userorganisation-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-199-shared-components-tiles-userorganisation-stories" class="badge ok as-toggle">3 stories</label>
+        <label for="c-200-shared-components-tiles-userorganisation-props" class="badge ok as-toggle">API description</label>
+        <label for="c-200-shared-components-tiles-userorganisation-info" class="badge info as-toggle">2 infos</label>
+        <label for="c-200-shared-components-tiles-userorganisation-stories" class="badge ok as-toggle">3 stories</label>
         
         
       </div>
@@ -44114,11 +44366,11 @@ const userOrganisationIds = [&quot;1&quot;, &quot;2&quot;];
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-199-shared-components-tiles-userorganisation-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-199-shared-components-tiles-userorganisation-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-200-shared-components-tiles-userorganisation-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-200-shared-components-tiles-userorganisation-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-199-shared-components-tiles-userorganisation-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-200-shared-components-tiles-userorganisation-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -44353,9 +44605,9 @@ export default defineComponent({
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> FSUserTileUI</h2>
       <div class="badges">
-        <label for="c-200-shared-components-tiles-user-props" class="badge ok as-toggle">API description</label>
-        <label for="c-200-shared-components-tiles-user-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-200-shared-components-tiles-user-stories" class="badge ok as-toggle">1 story · 1 incomplete</label>
+        <label for="c-201-shared-components-tiles-user-props" class="badge ok as-toggle">API description</label>
+        <label for="c-201-shared-components-tiles-user-info" class="badge info as-toggle">2 infos</label>
+        <label for="c-201-shared-components-tiles-user-stories" class="badge ok as-toggle">1 story · 1 incomplete</label>
         
         
       </div>
@@ -44368,11 +44620,11 @@ export default defineComponent({
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-200-shared-components-tiles-user-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-200-shared-components-tiles-user-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-201-shared-components-tiles-user-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-201-shared-components-tiles-user-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-200-shared-components-tiles-user-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-201-shared-components-tiles-user-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -44481,9 +44733,9 @@ export type FSUserTileUIExposed = {
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> FSWidgetStandardOptions</h2>
       <div class="badges">
-        <label for="c-201-shared-components-widgetstandardoptions-props" class="badge ok as-toggle">API description</label>
-        <label for="c-201-shared-components-widgetstandardoptions-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-201-shared-components-widgetstandardoptions-stories" class="badge ok as-toggle">3 stories</label>
+        <label for="c-202-shared-components-widgetstandardoptions-props" class="badge ok as-toggle">API description</label>
+        <label for="c-202-shared-components-widgetstandardoptions-info" class="badge info as-toggle">2 infos</label>
+        <label for="c-202-shared-components-widgetstandardoptions-stories" class="badge ok as-toggle">3 stories</label>
         
         
       </div>
@@ -44496,11 +44748,11 @@ export type FSUserTileUIExposed = {
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-201-shared-components-widgetstandardoptions-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-201-shared-components-widgetstandardoptions-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-202-shared-components-widgetstandardoptions-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-202-shared-components-widgetstandardoptions-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-201-shared-components-widgetstandardoptions-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-202-shared-components-widgetstandardoptions-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -44762,9 +45014,9 @@ export default defineComponent({
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> FSWidgetTemplateCardUI</h2>
       <div class="badges">
-        <label for="c-202-shared-components-widgettemplatecard-props" class="badge ok as-toggle">API description</label>
-        <label for="c-202-shared-components-widgettemplatecard-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-202-shared-components-widgettemplatecard-stories" class="badge ok as-toggle">3 stories</label>
+        <label for="c-203-shared-components-widgettemplatecard-props" class="badge ok as-toggle">API description</label>
+        <label for="c-203-shared-components-widgettemplatecard-info" class="badge info as-toggle">2 infos</label>
+        <label for="c-203-shared-components-widgettemplatecard-stories" class="badge ok as-toggle">3 stories</label>
         
         
       </div>
@@ -44777,11 +45029,11 @@ export default defineComponent({
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-202-shared-components-widgettemplatecard-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-202-shared-components-widgettemplatecard-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-203-shared-components-widgettemplatecard-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-203-shared-components-widgettemplatecard-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-202-shared-components-widgettemplatecard-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-203-shared-components-widgettemplatecard-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -44910,9 +45162,9 @@ import FSWidgetTemplateCardUI from &#39;@dative-gpi/foundation-shared-components
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> FSWrapGroup</h2>
       <div class="badges">
-        <label for="c-203-shared-components-global-containers-wrapgroup-props" class="badge ok as-toggle">API description</label>
-        <label for="c-203-shared-components-global-containers-wrapgroup-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-203-shared-components-global-containers-wrapgroup-stories" class="badge ok as-toggle">1 story</label>
+        <label for="c-204-shared-components-global-containers-wrapgroup-props" class="badge ok as-toggle">API description</label>
+        <label for="c-204-shared-components-global-containers-wrapgroup-info" class="badge info as-toggle">2 infos</label>
+        <label for="c-204-shared-components-global-containers-wrapgroup-stories" class="badge ok as-toggle">1 story</label>
         
         
       </div>
@@ -44925,11 +45177,11 @@ import FSWidgetTemplateCardUI from &#39;@dative-gpi/foundation-shared-components
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-203-shared-components-global-containers-wrapgroup-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-203-shared-components-global-containers-wrapgroup-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-204-shared-components-global-containers-wrapgroup-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-204-shared-components-global-containers-wrapgroup-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-203-shared-components-global-containers-wrapgroup-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-204-shared-components-global-containers-wrapgroup-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -45033,9 +45285,9 @@ import FSWrapGroup from &#39;@dative-gpi/foundation-shared-components/components
     <div class="title">
       <h2><span class="status-dot dot-err"></span> Layout</h2>
       <div class="badges">
-        <label for="c-204-shared-components-global-layout-err" class="badge err as-toggle">API error</label>
-        <label for="c-204-shared-components-global-layout-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-204-shared-components-global-layout-stories" class="badge ok as-toggle">3 stories</label>
+        <label for="c-205-shared-components-global-layout-err" class="badge err as-toggle">API error</label>
+        <label for="c-205-shared-components-global-layout-info" class="badge info as-toggle">2 infos</label>
+        <label for="c-205-shared-components-global-layout-stories" class="badge ok as-toggle">3 stories</label>
         
         
       </div>
@@ -45047,9 +45299,9 @@ import FSWrapGroup from &#39;@dative-gpi/foundation-shared-components/components
   </div>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
-  <input id="c-204-shared-components-global-layout-err" class="tg tg-err" type="checkbox" hidden />
-  <input id="c-204-shared-components-global-layout-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-204-shared-components-global-layout-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-205-shared-components-global-layout-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-205-shared-components-global-layout-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-205-shared-components-global-layout-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
   
@@ -45592,9 +45844,9 @@ export const Compositions: Story = {
     <div class="title">
       <h2><span class="status-dot dot-err"></span> useCountUp</h2>
       <div class="badges">
-        <label for="c-205-shared-animations-usecountup-err" class="badge err as-toggle">API error</label>
-        <label for="c-205-shared-animations-usecountup-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-205-shared-animations-usecountup-stories" class="badge ok as-toggle">2 stories</label>
+        <label for="c-206-shared-animations-usecountup-err" class="badge err as-toggle">API error</label>
+        <label for="c-206-shared-animations-usecountup-info" class="badge info as-toggle">2 infos</label>
+        <label for="c-206-shared-animations-usecountup-stories" class="badge ok as-toggle">2 stories</label>
         
         
       </div>
@@ -45606,9 +45858,9 @@ export const Compositions: Story = {
   </div>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
-  <input id="c-205-shared-animations-usecountup-err" class="tg tg-err" type="checkbox" hidden />
-  <input id="c-205-shared-animations-usecountup-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-205-shared-animations-usecountup-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-206-shared-animations-usecountup-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-206-shared-animations-usecountup-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-206-shared-animations-usecountup-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
   
@@ -47502,6 +47754,69 @@ Also, with nothing to do:
 
 Stories that check it: the `emptied-part` story of `shared-components-input-fields-durationfield` and
 `shared-components-input-fields-termfield`, and `shared-components-clock--emits-only-on-change`.
+
+### `FSPlotPerSelector` is replaced by `FSSelectPlotPer` and `FSPlotPerField` ([#792](https://github.com/Dative-GPI/foundation-shared-ui/pull/792))
+
+`FSPlotPerSelector` is removed: an application that uses it no longer compiles. Two components replace it:
+
+- `FSSelectPlotPer` (`foundation-shared-components`) chooses the mode only: `modelValue` is a `PlotPer` or `null`.
+  `allowedPlotPers`, `label`, `hideHeader`, `clearable` as before; other attributes (`required`, `rules`, `maxWidth`…)
+  reach the select. Its default slot receives the chosen mode (`#default=&quot;{ plotPer }&quot;`), to show what depends on it
+  next to the select (story `shared-components-selects-selectplotper--with-slot`).
+- `FSPlotPerField` (`foundation-core-components`) chooses the mode and, for &quot;Personalized&quot;, the grouping. Like the
+  other fields built from several parts, it emits a complete value or `null`: &quot;Personalized&quot; without a grouping, or no
+  mode, is `null` (it was `{ plotPer: PlotPer.Grouping, groupingId: null }`). The mode stays selected while the grouping
+  is empty (story `core-components-fields-plotperfield--emptied-part`). `hidePlotPer` shows the grouping only, the mode
+  being set by the value (it was `showSelector: false`, story `core-components-fields-plotperfield--hide-plot-per`).
+
+What to use instead:
+
+- only the mode (`allowedPlotPers` without `PlotPer.Grouping`, `$event.plotPer` read alone): `FSSelectPlotPer`, with the
+  mode as value. In DAT-Foundation: `EditChartSerie`, `ScenarioAlertInfo`;
+- the mode and the grouping: `FSPlotPerField`, and handle `null`. In DAT-Foundation: `GraphSectionEditable`,
+  `GraphSectionNoEditable`, `ChartConfiguration`;
+- `plotPerSelectorProps`, `groupingAutocompleteProps`, `showSelector` and `showGroupingAutocomplete` are removed.
+
+```vue
+&lt;template&gt;
+  &lt;FSPlotPerField
+    :modelValue=&quot;plotPer&quot;
+    @update:modelValue=&quot;onUpdatePlotPer&quot;
+  /&gt;
+&lt;/template&gt;
+
+&lt;script lang=&quot;ts&quot;&gt;
+import { defineComponent, ref } from &quot;vue&quot;;
+
+import { PlotPer } from &quot;@dative-gpi/foundation-shared-domain/enums&quot;;
+
+export default defineComponent({
+  name: &quot;SeriePlotPer&quot;,
+  setup() {
+    const plotPer = ref&lt;{ plotPer: PlotPer, groupingId: string | null } | null&gt;({ plotPer: PlotPer.Device, groupingId: null });
+
+    // `null`: &quot;Personalized&quot; without a grouping yet, nothing to plot.
+    const onUpdatePlotPer = (value: { plotPer: PlotPer, groupingId: string | null } | null): void =&gt; {
+      plotPer.value = value;
+    };
+
+    return { plotPer, onUpdatePlotPer };
+  }
+});
+&lt;/script&gt;
+```
+
+`FSMagicField` of type `PlotPerField` uses `FSPlotPerField`, and `FSSelectPlotPer` when `showGroupingAutocomplete` is
+`false`: a dashboard variable of a dashboard organisation type keeps &quot;Personalized&quot; without a grouping, chosen later in
+each dashboard (story `core-components-fields-magicfield--plot-per-without-grouping`). `showGroupingAutocomplete` is now
+a declared prop of `FSMagicField`; `meta.showSelector` works as before. Nothing to do in `PlotPerVariableConfiguration`.
+
+Also:
+
+- `FSMagicField`: an emptied field emits `null` once. It went on with `null` and threw (`null.toString()`) for a number,
+  a switch, a date or a time (story `core-components-fields-magicfield--emptied-number-emits-null`).
+- `FSMagicConfigField`: `0` and `false` are values, emitted alone. The field emitted `null` just before them (story
+  `core-components-input-fields-magicconfigfield--zero-is-a-value`).
 
 ### Other fixes
 

@@ -281,6 +281,16 @@
         "$ref": "../services/core/story-docs/core-components-input-fields-magicfield.json#/components/core-components-input-fields-magicfield"
       }
     },
+    "core-components-fields-plotperfield": {
+      "id": "core-components-fields-plotperfield",
+      "name": "FSPlotPerField",
+      "docgen": {
+        "$ref": "../services/core/docgen/core-components-fields-plotperfield.json#/components/core-components-fields-plotperfield"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/core-components-fields-plotperfield.json#/components/core-components-fields-plotperfield"
+      }
+    },
     "core-components-fields-selectdashboarddatepreset": {
       "id": "core-components-fields-selectdashboarddatepreset",
       "name": "FSSelectDashboardDatePreset",
@@ -1831,16 +1841,6 @@
         "$ref": "../services/core/story-docs/shared-components-selects-aggregationselector.json#/components/shared-components-selects-aggregationselector"
       }
     },
-    "core-components-selects-plotperselector": {
-      "id": "core-components-selects-plotperselector",
-      "name": "FSPlotPerSelector",
-      "docgen": {
-        "$ref": "../services/core/docgen/core-components-selects-plotperselector.json#/components/core-components-selects-plotperselector"
-      },
-      "stories": {
-        "$ref": "../services/core/story-docs/core-components-selects-plotperselector.json#/components/core-components-selects-plotperselector"
-      }
-    },
     "shared-components-selects-selectlanguage": {
       "id": "shared-components-selects-selectlanguage",
       "name": "FSSelectField",
@@ -1869,6 +1869,16 @@
       },
       "stories": {
         "$ref": "../services/core/story-docs/shared-components-selects-selectmaplayer.json#/components/shared-components-selects-selectmaplayer"
+      }
+    },
+    "shared-components-selects-selectplotper": {
+      "id": "shared-components-selects-selectplotper",
+      "name": "FSSelectPlotPer",
+      "docgen": {
+        "$ref": "../services/core/docgen/shared-components-selects-selectplotper.json#/components/shared-components-selects-selectplotper"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/shared-components-selects-selectplotper.json#/components/shared-components-selects-selectplotper"
       }
     },
     "shared-components-selects-selectrole": {

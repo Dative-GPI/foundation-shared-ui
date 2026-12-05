@@ -40,6 +40,67 @@
           "id": "core-components-input-fields-magicfield--selects",
           "name": "Selects",
           "snippet": "<template>\n  <FSCol>\n    <template\n      v-for=\"(field, index) in fields\"\n      :key=\"field.type\"\n    >\n      <FSDivider\n        v-if=\"index > 0\"\n      />\n      <FSMagicField\n        :label=\"field.label\"\n        :type=\"field.type\"\n        :useOnlyAllowedValues=\"true\"\n        :allowedValues=\"field.allowedValues\"\n        v-model=\"values[index]\"\n      />\n    </template>\n  </FSCol>\n</template>\n\n<script lang=\"ts\">\nimport { defineComponent, ref } from \"vue\";\n\nimport { MagicFieldType } from \"@dative-gpi/foundation-shared-domain/enums\";\n\n// Values are stored as strings, like DashboardVariableValue.value; an empty label falls back to the formatted value.\nconst fields = [{\n  type: MagicFieldType.NumberField,\n  label: \"Number field\",\n  allowedValues: [\n    { value: \"1\", label: \"One\" },\n    { value: \"2\", label: \"Two\" },\n    { value: \"3\", label: \"\" }\n  ]\n}, {\n  type: MagicFieldType.Switch,\n  label: \"Switch\",\n  allowedValues: [\n    { value: \"false\", label: \"I don't think so\" },\n    { value: \"true\", label: \"\" }\n  ]\n}, {\n  type: MagicFieldType.TextField,\n  label: \"Text field\",\n  allowedValues: [\n    { value: \"value a\", label: \"Label A\" },\n    { value: \"value b\", label: \"Label B\" },\n    { value: \"value c\", label: \"\" }\n  ]\n}, {\n  type: MagicFieldType.DateTimeField,\n  label: \"Date time field\",\n  allowedValues: [\n    { value: \"1704067200000\", label: \"First of January 2024\" },\n    { value: \"567993600000\", label: \"A long time ago\" },\n    { value: \"1735689600000\", label: \"\" }\n  ]\n}, {\n  type: MagicFieldType.IconField,\n  label: \"Icon field\",\n  allowedValues: [\n    { value: \"mdi-account\", label: \"Account icon\" },\n    { value: \"mdi-account-circle\", label: \"\" }\n  ]\n}, {\n  type: MagicFieldType.TimeField,\n  label: \"Time field\",\n  allowedValues: [\n    { value: \"900\", label: \"Quarter hour\" },\n    { value: \"1800\", label: \"\" },\n    { value: \"7200\", label: \"\" }\n  ]\n}];\n\nexport default defineComponent({\n  name: \"MagicFieldSelects\",\n  setup() {\n    const values = ref<(string | null)[]>(fields.map(() => null));\n\n    return {\n      fields,\n      values\n    };\n  }\n});\n</script>\n"
+        },
+        "core-components-input-fields-magicfield--emptied-number-emits-null": {
+          "id": "core-components-input-fields-magicfield--emptied-number-emits-null",
+          "name": "Emptied Number Emits Null",
+          "snippet": "<script lang=\"ts\" setup>\nimport { ref } from \"vue\";\nimport FSMagicField from '@dative-gpi/foundation-core-components/components/fields/FSMagicField.vue';\n\nconst modelValue = ref(\"3\");\n</script>\n\n<template>\n  <FSMagicField v-model=\"modelValue\" />\n</template>",
+          "template": [
+            "<script lang=\"ts\" setup>\nimport { ref } from \"vue\";\nimport FSMagicField from '@dative-gpi/foundation-core-components/components/fields/FSMagicField.vue';\n\nconst modelValue = ref(",
+            {
+              "kind": "value",
+              "in": "script",
+              "arg": "modelValue",
+              "text": "\"3\""
+            },
+            ");\n</script>\n\n<template>\n  <FSMagicField v-model=\"modelValue\"",
+            {
+              "kind": "props",
+              "except": [
+                "modelValue"
+              ],
+              "separator": " ",
+              "spread": true,
+              "text": "",
+              "space": " "
+            },
+            " />\n</template>"
+          ],
+          "warning": "Incomplete snippet: `type: MagicFieldType.NumberField`, `onUpdate:modelValue: fn()` could not be resolved statically."
+        },
+        "core-components-input-fields-magicfield--plot-per-without-grouping": {
+          "id": "core-components-input-fields-magicfield--plot-per-without-grouping",
+          "name": "Plot Per Without Grouping",
+          "snippet": "<script lang=\"ts\" setup>\nimport { ref } from \"vue\";\nimport FSMagicField from '@dative-gpi/foundation-core-components/components/fields/FSMagicField.vue';\n\nconst modelValue = ref(JSON.stringify({ plotPer: 2, groupingId: null }));\n</script>\n\n<template>\n  <FSMagicField v-model=\"modelValue\" :showGroupingAutocomplete=\"false\" />\n</template>",
+          "template": [
+            "<script lang=\"ts\" setup>\nimport { ref } from \"vue\";\nimport FSMagicField from '@dative-gpi/foundation-core-components/components/fields/FSMagicField.vue';\n\nconst modelValue = ref(",
+            {
+              "kind": "value",
+              "in": "script",
+              "arg": "modelValue",
+              "text": "JSON.stringify({ plotPer: 2, groupingId: null })"
+            },
+            ");\n</script>\n\n<template>\n  <FSMagicField v-model=\"modelValue\"",
+            {
+              "kind": "attr",
+              "arg": "showGroupingAutocomplete",
+              "text": " :showGroupingAutocomplete=\"false\"",
+              "space": " "
+            },
+            {
+              "kind": "props",
+              "except": [
+                "showGroupingAutocomplete",
+                "modelValue"
+              ],
+              "separator": " ",
+              "spread": true,
+              "text": "",
+              "space": " "
+            },
+            " />\n</template>"
+          ],
+          "warning": "Incomplete snippet: `type: MagicFieldType.PlotPerField`, `onUpdate:modelValue: fn()` could not be resolved statically."
         }
       }
     }
