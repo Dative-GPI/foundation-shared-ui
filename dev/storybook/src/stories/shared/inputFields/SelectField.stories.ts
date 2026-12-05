@@ -1,11 +1,12 @@
+import { h } from "vue";
 import type { Meta, StoryObj } from '@storybook/vue3-vite';
 
 import FSSelectField from "@dative-gpi/foundation-shared-components/components/fields/FSSelectField.vue";
-import FSForm from "@dative-gpi/foundation-shared-components/components/FSForm.vue";
-import FSCol from "@dative-gpi/foundation-shared-components/components/FSCol.vue";
-import FSRow from "@dative-gpi/foundation-shared-components/components/FSRow.vue";
 
-import { SelectRules } from '@dative-gpi/foundation-shared-components/models';
+import SelectFieldVariations from "./examples/SelectFieldVariations.vue";
+import SelectFieldVariationsSource from "./examples/SelectFieldVariations.vue?raw";
+import SelectFieldRules from "./examples/SelectFieldRules.vue";
+import SelectFieldRulesSource from "./examples/SelectFieldRules.vue?raw";
 
 const meta = {
   title: 'Shared/Components/Input fields/SelectField',
@@ -19,122 +20,23 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Variations: Story = {
+export const Default: Story = {
   args: {
-    args: {
-      items: Array.from(Array(5).keys()).map(i => ({
-        id: i.toString(),
-        label: `Option ${i + 1}`
-      })),
-      value1: null,
-      value2: null,
-      value3: ["0", "1", "2"],
-      value4: "2",
-      value5: "2"
-    }
-  },
-  render: (args) => ({
-    components: { FSSelectField, FSCol },
-    props: Object.keys(args),
-    setup() {
-      return { ...args };
-    },
-    template: `
-    <FSCol>
-      <FSSelectField
-        label="Select"
-        :items="args.items"
-        v-model="args.value1"
-      />
-      <FSSelectField
-        label="Select with suffix"
-        suffix="Hello there"
-        :items="args.items"
-        v-model="args.value2"
-      />
-      <div style="width: 100%; border-bottom: 2px dotted lightgrey" />
-      <FSSelectField
-        label="Multiple select"
-        :items="args.items"
-        :multiple="true"
-        :maxWidth="200"
-        v-model="args.value3"
-      />
-      <div style="width: 100%; border-bottom: 2px dotted lightgrey" />
-      <FSSelectField
-        label="Required select, with description"
-        description="Description for this field"
-        :required="true"
-        :items="args.items"
-        v-model="args.value4"
-      />
-      <div style="width: 100%; border-bottom: 2px dotted lightgrey" />
-      <FSSelectField
-        label="Disabled select, with description"
-        description="description"
-        :disabled="true"
-        :items="args.items"
-        v-model="args.value5"
-      />
-    </FSCol>`
-  })
+    label: "Select",
+    items: [
+      { id: "1", label: "Option 1" },
+      { id: "2", label: "Option 2" },
+      { id: "3", label: "Option 3" }
+    ]
+  }
+};
+
+export const Variations: Story = {
+  render: () => h(SelectFieldVariations),
+  parameters: { controls: { disable: true }, docs: { source: { code: SelectFieldVariationsSource } } }
 }
 
 export const Rules: Story = {
-  args: {
-    args: {
-      valid: false,
-      items: Array.from(Array(5).keys()).map(i => ({
-        id: i.toString(),
-        label: `Option ${i + 1}`
-      })),
-      value1: null,
-      value2: null,
-      value3: null,
-      rules: SelectRules
-    }
-  },
-  render: (args) => ({
-    components: { FSForm, FSSelectField, FSCol, FSRow },
-    props: Object.keys(args),
-    setup() {
-      return { ...args };
-    },
-    template: `
-    <FSForm v-model="args.valid" variant="standard">
-      <FSCol>
-        <FSRow>
-          <div class="text-body">
-            Form validity: {{ args.valid ?? "false" }}
-          </div>
-        </FSRow>
-        <div style="width: 100%; border-bottom: 2px dotted lightgrey" />
-        <FSSelectField
-          label="Rules: required"
-          :rules="[args.rules.required()]"
-          :items="args.items"
-          :required="true"
-          v-model="args.value1"
-        />
-        <div style="width: 100%; border-bottom: 2px dotted lightgrey" />
-        <FSSelectField
-          label="Rules: min 2 options"
-          :rules="[args.rules.min(2)]"
-          :items="args.items"
-          :multiple="true"
-          :required="true"
-          v-model="args.value2"
-        />
-        <div style="width: 100%; border-bottom: 2px dotted lightgrey" />
-        <FSSelectField
-          label="Rules: required & min 2 options & max 3 options"
-          :rules="[args.rules.required(), args.rules.min(2), args.rules.max(3)]"
-          :items="args.items"
-          :multiple="true"
-          :required="true"
-          v-model="args.value3"
-        />
-      </FSCol>
-    </FSForm>`
-  })
+  render: () => h(SelectFieldRules),
+  parameters: { controls: { disable: true }, docs: { source: { code: SelectFieldRulesSource } } }
 }
