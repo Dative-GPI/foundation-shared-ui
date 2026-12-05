@@ -91,6 +91,8 @@ Stories that check it: `core-components-tiles-folder--selection-emits-once`, `sh
   `FSWorstAlert` in the device tiles). Both were already called (story `shared-components-card--two-click-listeners`).
 - `WIDGET_TEMPLATE_URL` and `NOTIFICATION_URL` encode their id, like the other URL functions.
 - 25 components carried a wrong or no `name`: Vue warnings and devtools now show the right one.
+- `useElementVisibility` (and `useCountUp` with `startOnVisible`) no longer logs its target to the console, which
+  also raised a Vue warning (story `shared-animations-usecountup--start-on-visible`).
 - The sources type-check with an application's own tsconfig: the `DashboardShallowDatePreset*` models imported an enum
   through this repository's `@/` path, `FSMapMarker` and `FSMapMarkerClusterGroup` did not load the
   `leaflet.markercluster` types, `useAddress` and the maps plugin relied on a `window.initMap` declaration your tsconfig

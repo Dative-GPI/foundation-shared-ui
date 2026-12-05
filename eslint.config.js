@@ -61,6 +61,8 @@ export default tseslint.config(
       "vue/require-explicit-emits": "error",
       "quotes": ["error", "double", { "avoidEscape": true }],
       "eqeqeq": ["error", "always", { "null": "ignore" }],
+      // La lib tourne chez les consommateurs : pas de console.log de mise au point (warn et error restent permis).
+      "no-console": ["error", { "allow": ["warn", "error"] }],
       // Les props se lisent par props.x (props renvoyé par setup) : typé avec les défauts appliqués, contrairement à $props.
       "vue/no-restricted-syntax": ["error",
         { selector: "Identifier[name='$props']", message: "Lire une prop par props.x (setup renvoie props), pas $props.x." },
