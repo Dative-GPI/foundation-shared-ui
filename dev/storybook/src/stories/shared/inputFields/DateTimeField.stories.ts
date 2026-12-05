@@ -37,7 +37,7 @@ export const Rules: Story = {
   parameters: { controls: { disable: true }, docs: { source: { code: DateTimeFieldRulesSource } } }
 }
 
-// Transaction : sans date choisie, « Validate » est désactivé ; le champ n'émet jamais une date inventée (1970 + l'heure).
+// Modification confirmée : sans date choisie, « Validate » est désactivé ; le champ n'émet jamais une date inventée (1970 + l'heure).
 export const ValidateNeedsDate: Story = {
   args: {
     label: "Date & time",
@@ -52,7 +52,7 @@ export const ValidateNeedsDate: Story = {
   }
 };
 
-// Transaction : rouvert sans rien changer, « Validate » (date, puis heure) renvoie la valeur du parent telle quelle.
+// Modification confirmée : rouvert sans rien changer, « Validate » (date, puis heure) renvoie la valeur du parent telle quelle.
 export const ValidateKeepsValue: Story = {
   args: {
     label: "Date & time",

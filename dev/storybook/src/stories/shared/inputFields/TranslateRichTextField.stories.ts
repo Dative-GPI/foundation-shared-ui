@@ -76,7 +76,7 @@ export const TranslationObject: Story = {
 
 const bonjour = JSON.stringify({ root: { children: [{ children: [{ detail: 0, format: 0, mode: "normal", style: "", text: "Bonjour", type: "text", version: 1 }], direction: "ltr", format: "", indent: 0, type: "paragraph", version: 1 }], direction: "ltr", format: "", indent: 0, type: "root", version: 1 } });
 
-// Transaction : une traduction modifiée puis annulée ne touche pas les traductions du parent, qui ne reçoit rien.
+// Modification confirmée : une traduction modifiée puis annulée ne touche pas les traductions du parent, qui ne reçoit rien.
 export const CancelKeepsTranslations: Story = {
   args: {
     translationsExpanded: true,

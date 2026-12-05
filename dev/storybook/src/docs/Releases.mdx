@@ -297,9 +297,9 @@ nothing reaches the parent before "Validate", and what you cancel is forgotten.
 
 Nothing to do: every `FSTranslate*` usage in DAT-Foundation listens to `update:translations`, and the `FSDateTimeField`
 usages in X-Controls (`DialogLaunchScene`, `DialogUpdateSceneExecution`, `DialogUpdateSceneSchedule`) bind `v-model`. A
-component of your own that edits a value in a dialog can follow the same rule with `useTransaction`
-(`@dative-gpi/foundation-shared-components/composables`): `begin()` when it opens, `commit()` on "Validate", disabled
-with `!canCommit`.
+component of your own that edits a value in a dialog can follow the same rule with `useConfirmEdit`
+(`@dative-gpi/foundation-shared-components/composables`, named after Vuetify's `VConfirmEdit`): `edit()` when it opens,
+`save()` on "Validate", disabled with `!canSave`.
 
 ### Other fixes
 

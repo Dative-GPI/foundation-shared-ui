@@ -36,7 +36,7 @@ export const Rules: Story = {
   parameters: { controls: { disable: true }, docs: { source: { code: DateFieldRulesSource } } }
 }
 
-// Transaction : une date choisie puis abandonnée (Échap) est oubliée ; rouvert, le calendrier repart de la valeur du
+// Modification confirmée : une date choisie puis abandonnée (Échap) est oubliée ; rouvert, le calendrier repart de la valeur du
 // parent, et « Validate » la renvoie telle quelle.
 export const CancelKeepsDate: Story = {
   args: {

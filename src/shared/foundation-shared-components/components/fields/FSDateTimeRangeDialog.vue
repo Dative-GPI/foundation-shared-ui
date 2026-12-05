@@ -3,7 +3,7 @@
     :title="props.label"
     :submitButtonColor="props.color"
     :modelValue="props.dialog"
-    :disabled="!canCommit"
+    :disabled="!canSave"
     @update:modelValue="$emit('cancel')"
     @click:submitButton="onSubmit"
   >
@@ -40,7 +40,7 @@
 import { computed, defineComponent, type PropType, watch } from "vue";
 
 import { type ColorBase, ColorEnum } from "@dative-gpi/foundation-shared-components/models";
-import { useTransaction } from "@dative-gpi/foundation-shared-components/composables";
+import { useConfirmEdit } from "@dative-gpi/foundation-shared-components/composables";
 import { useAppTimeZone } from "@dative-gpi/foundation-shared-services/composables";
 
 import FSDialogSubmit from "../FSDialogSubmit.vue";
@@ -87,9 +87,9 @@ export default defineComponent({
     // FSClock donne des heures et minutes sans fuseau : l'heure d'un instant est celle du fuseau de l'utilisateur.
     const timeOf = (epoch: number): number => Math.floor((epoch + getUserOffset(epoch)) % (24 * 60 * 60 * 1000));
 
-    // Transaction : la période et ses heures se choisissent dans le dialog sur une copie, reprise de la valeur à chaque
+    // Modification confirmée : la période et ses heures se choisissent dans le dialog sur une copie, reprise de la valeur à chaque
     // ouverture ; le parent ne reçoit rien avant « Validate », désactivé tant que le début n'est pas avant la fin.
-    const { actualParts, canCommit, begin, commit } = useTransaction<number[], { range: number[] | null, timeLeft: number, timeRight: number }>({
+    const { actualParts, canSave, edit, save } = useConfirmEdit<number[], { range: number[] | null, timeLeft: number, timeRight: number }>({
       modelValue: () => props.modelValue,
       fromValue: (value) => {
         if (value == null || value.length < 2) {
@@ -114,12 +114,12 @@ export default defineComponent({
     const rightDate = computed((): number | null => actualParts.value.range?.[1] ?? null);
 
     const onSubmit = (): void => {
-      commit();
+      save();
     };
 
     watch(() => props.dialog, (open) => {
       if (open) {
-        begin();
+        edit();
       }
     });
 
@@ -128,7 +128,7 @@ export default defineComponent({
       leftDate,
       rightDate,
       actualParts,
-      canCommit,
+      canSave,
       ColorEnum,
       onSubmit
     };

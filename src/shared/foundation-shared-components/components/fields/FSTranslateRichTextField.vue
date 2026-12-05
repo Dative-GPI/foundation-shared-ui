@@ -83,7 +83,7 @@ import { defineComponent, type PropType, watch } from "vue";
 
 import { useAppLanguages } from "@dative-gpi/foundation-shared-services/composables";
 
-import { useTransaction } from "../../composables";
+import { useConfirmEdit } from "../../composables";
 import { emptyLexicalState } from "../../utils";
 
 import FSButtonCancelLabel from "../buttons/FSButtonCancelLabel.vue";
@@ -139,10 +139,10 @@ export default defineComponent({
   setup(props, { emit }) {
     const { languages } = useAppLanguages();
 
-    // Transaction : les traductions se modifient sur une copie, reprise des traductions du parent à chaque ouverture
+    // Modification confirmée : les traductions se modifient sur une copie, reprise des traductions du parent à chaque ouverture
     // (`translationsExpanded`) ; le parent ne reçoit rien avant « Validate translations ». Un texte reçu en objet
     // (état Lexical) est édité en chaîne.
-    const { actualParts: actualTranslations, begin, commit } = useTransaction<RichTextTranslation[], RichTextTranslation[]>({
+    const { actualParts: actualTranslations, edit, save } = useConfirmEdit<RichTextTranslation[], RichTextTranslation[]>({
       modelValue: () => props.translations,
       fromValue: (value) => (value ?? []).map((translation) => {
         const text = translation[props.property];
@@ -185,7 +185,7 @@ export default defineComponent({
 
     const onSubmitTranslations = (): void => {
       if (!props.disabled) {
-        commit();
+        save();
       }
       emit("update:translationsExpanded", false);
     };
@@ -196,7 +196,7 @@ export default defineComponent({
 
     watch(() => props.translationsExpanded, (expanded) => {
       if (expanded) {
-        begin();
+        edit();
       }
     });
 

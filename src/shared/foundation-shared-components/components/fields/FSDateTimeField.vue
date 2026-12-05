@@ -66,7 +66,7 @@
                 width="100%"
                 :color="props.color"
                 :label="$tr('ui.common.validate', 'Validate')"
-                :disabled="!canCommit"
+                :disabled="!canSave"
                 @click="tabs++"
               />
             </FSCol>
@@ -82,7 +82,7 @@
                 width="100%"
                 :color="props.color"
                 :label="$tr('ui.common.validate', 'Validate')"
-                :disabled="!canCommit"
+                :disabled="!canSave"
                 @click="onSubmit"
               />
             </FSCol>
@@ -164,7 +164,7 @@
                 width="100%"
                 :color="props.color"
                 :label="$tr('ui.common.validate', 'Validate')"
-                :disabled="!canCommit"
+                :disabled="!canSave"
                 @click="tabs++"
               />
             </FSCol>
@@ -186,7 +186,7 @@
                 width="100%"
                 :color="props.color"
                 :label="$tr('ui.common.validate', 'Validate')"
-                :disabled="!canCommit"
+                :disabled="!canSave"
                 @click="onSubmit"
               />
             </FSCol>
@@ -200,7 +200,7 @@
 <script lang="ts">
 import { computed, defineComponent, type PropType, ref, watch } from "vue";
 
-import { useBreakpoints, useRules, useTransaction } from "@dative-gpi/foundation-shared-components/composables";
+import { useBreakpoints, useRules, useConfirmEdit } from "@dative-gpi/foundation-shared-components/composables";
 import { type ColorBase, ColorEnum } from "@dative-gpi/foundation-shared-components/models";
 import { useAppTimeZone, useDateFormat } from "@dative-gpi/foundation-shared-services/composables";
 
@@ -280,10 +280,10 @@ export default defineComponent({
     const menu = ref(false);
     const tabs = ref(0);
 
-    // Transaction : la date puis l'heure se choisissent dans le menu (ou le dialog sur mobile) sur une copie, reprise de
+    // Modification confirmée : la date puis l'heure se choisissent dans le menu (ou le dialog sur mobile) sur une copie, reprise de
     // la valeur à chaque ouverture ; le parent ne reçoit rien avant « Validate », désactivé tant qu'aucune date n'est
     // choisie (l'heure seule ne donne pas de date).
-    const { actualParts, canCommit, begin, commit } = useTransaction<number, { date: number | null, time: number }>({
+    const { actualParts, canSave, edit, save } = useConfirmEdit<number, { date: number | null, time: number }>({
       modelValue: () => props.modelValue,
       fromValue: (value) => {
         if (value == null) {
@@ -311,7 +311,7 @@ export default defineComponent({
     };
 
     const onSubmit = (): void => {
-      if (commit()) {
+      if (save()) {
         dialog.value = false;
         menu.value = false;
       }
@@ -319,7 +319,7 @@ export default defineComponent({
 
     watch([menu, dialog], (): void => {
       if (menu.value || dialog.value) {
-        begin();
+        edit();
         return;
       }
       setTimeout(() => tabs.value = 0, 290);
@@ -331,7 +331,7 @@ export default defineComponent({
       validateOn,
       ColorEnum,
       actualParts,
-      canCommit,
+      canSave,
       messages,
       dialog,
       menu,

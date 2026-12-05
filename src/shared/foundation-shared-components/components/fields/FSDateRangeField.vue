@@ -44,7 +44,7 @@
   <FSDialogSubmit
     :title="props.label"
     :submitButtonColor="props.color"
-    :disabled="!canCommit"
+    :disabled="!canSave"
     @click:submitButton="onSubmit"
     v-model="dialog"
   >
@@ -64,7 +64,7 @@ import { computed, defineComponent, type PropType, ref, watch } from "vue";
 
 import { type ColorBase, ColorEnum } from "@dative-gpi/foundation-shared-components/models";
 import { useDateFormat } from "@dative-gpi/foundation-shared-services/composables";
-import { useRules, useTransaction } from "@dative-gpi/foundation-shared-components/composables";
+import { useRules, useConfirmEdit } from "@dative-gpi/foundation-shared-components/composables";
 
 import FSDialogSubmit from "../FSDialogSubmit.vue";
 import FSCalendarTwin from "../FSCalendarTwin.vue";
@@ -128,9 +128,9 @@ export default defineComponent({
 
     const dialog = ref(false);
 
-    // Transaction : la période se choisit dans le dialog sur une copie, reprise de la valeur à chaque ouverture ; le
+    // Modification confirmée : la période se choisit dans le dialog sur une copie, reprise de la valeur à chaque ouverture ; le
     // parent ne reçoit rien avant « Validate ».
-    const { actualParts, canCommit, begin, commit } = useTransaction<number[], { range: number[] | null }>({
+    const { actualParts, canSave, edit, save } = useConfirmEdit<number[], { range: number[] | null }>({
       modelValue: () => props.modelValue,
       fromValue: (value) => ({ range: value }),
       toValue: (parts) => parts.range,
@@ -157,14 +157,14 @@ export default defineComponent({
     };
 
     const onSubmit = (): void => {
-      if (commit()) {
+      if (save()) {
         dialog.value = false;
       }
     };
 
     watch(dialog, (open) => {
       if (open) {
-        begin();
+        edit();
       }
     });
 
@@ -172,7 +172,7 @@ export default defineComponent({
       props,
       toShortDateFormat,
       actualParts,
-      canCommit,
+      canSave,
       validateOn,
       ColorEnum,
       messages,

@@ -39,7 +39,7 @@ export const Rules: Story = {
   parameters: { controls: { disable: true }, docs: { source: { code: TranslateTextAreaRulesSource } } }
 }
 
-// Transaction : une traduction modifiée puis annulée ne touche pas les traductions du parent, qui ne reçoit rien ;
+// Modification confirmée : une traduction modifiée puis annulée ne touche pas les traductions du parent, qui ne reçoit rien ;
 // rouvert, le dialog montre la traduction d'origine.
 export const CancelKeepsTranslations: Story = {
   args: {

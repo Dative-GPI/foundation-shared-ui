@@ -37,7 +37,7 @@ export const Rules: Story = {
   parameters: { controls: { disable: true }, docs: { source: { code: DateTimeRangeFieldRulesSource } } }
 }
 
-// Transaction : une période choisie puis annulée est oubliée ; rouvert, le dialog repart de la valeur du parent, et
+// Modification confirmée : une période choisie puis annulée est oubliée ; rouvert, le dialog repart de la valeur du parent, et
 // « Validate » la renvoie telle quelle.
 export const CancelKeepsRange: Story = {
   args: {

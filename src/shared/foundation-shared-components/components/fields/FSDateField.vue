@@ -62,7 +62,7 @@
               width="100%"
               :color="props.color"
               :label="$tr('ui.common.validate', 'Validate')"
-              :disabled="!canCommit"
+              :disabled="!canSave"
               @click="onSubmit"
             />
           </FSCol>
@@ -139,7 +139,7 @@
               width="100%"
               :color="props.color"
               :label="$tr('ui.common.validate', 'Validate')"
-              :disabled="!canCommit"
+              :disabled="!canSave"
               @click="onSubmit"
             />
           </FSCol>
@@ -152,7 +152,7 @@
 <script lang="ts">
 import { computed, defineComponent, type PropType, ref, watch } from "vue";
 
-import { useBreakpoints, useRules, useTransaction } from "@dative-gpi/foundation-shared-components/composables";
+import { useBreakpoints, useRules, useConfirmEdit } from "@dative-gpi/foundation-shared-components/composables";
 import { type ColorBase, ColorEnum } from "@dative-gpi/foundation-shared-components/models";
 import { useDateFormat } from "@dative-gpi/foundation-shared-services/composables";
 
@@ -226,9 +226,9 @@ export default defineComponent({
     const dialog = ref(false);
     const menu = ref(false);
 
-    // Transaction : la date se choisit dans le menu (ou le dialog sur mobile) sur une copie, reprise de la valeur à chaque
+    // Modification confirmée : la date se choisit dans le menu (ou le dialog sur mobile) sur une copie, reprise de la valeur à chaque
     // ouverture ; le parent ne reçoit rien avant « Validate ».
-    const { actualParts, canCommit, begin, commit } = useTransaction<number, { date: number | null }>({
+    const { actualParts, canSave, edit, save } = useConfirmEdit<number, { date: number | null }>({
       modelValue: () => props.modelValue,
       fromValue: (value) => ({ date: value }),
       toValue: (parts) => parts.date,
@@ -249,7 +249,7 @@ export default defineComponent({
     };
 
     const onSubmit = (): void => {
-      if (commit()) {
+      if (save()) {
         dialog.value = false;
         menu.value = false;
       }
@@ -257,7 +257,7 @@ export default defineComponent({
 
     watch([menu, dialog], (): void => {
       if (menu.value || dialog.value) {
-        begin();
+        edit();
       }
     });
 
@@ -267,7 +267,7 @@ export default defineComponent({
       validateOn,
       ColorEnum,
       actualParts,
-      canCommit,
+      canSave,
       messages,
       dialog,
       menu,
