@@ -86,6 +86,9 @@ Stories that check it: `core-components-tiles-folder--selection-emits-once`, `sh
   `shared-components-instantpicker--stops-playing-when-unmounted`, `shared-components-rangepicker--stops-playing-when-unmounted`).
 - `FSFolderTile` shows its number of dashboards (it always showed 0).
 - `FSDialog` applies a responsive width given as an array.
+- `FSCard` (and the components built on it: `FSTile`, `FSColorIcon`, `FSChip`…) takes two click listeners without a Vue
+  warning, as when a Vuetify menu activator binds its props next to an `@click` (`FSConnectivity`, `FSStatus`,
+  `FSWorstAlert` in the device tiles). Both were already called (story `shared-components-card--two-click-listeners`).
 - `WIDGET_TEMPLATE_URL` and `NOTIFICATION_URL` encode their id, like the other URL functions.
 - 25 components carried a wrong or no `name`: Vue warnings and devtools now show the right one.
 

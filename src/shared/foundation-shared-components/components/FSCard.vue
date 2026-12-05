@@ -81,8 +81,10 @@ export default defineComponent({
       type: String as PropType<string | null>,
       default: null
     },
+    // The parent's click listener, read to know whether the card is clickable. Vue merges two listeners
+    // (an @click and an onClick from a v-bind, like a Vuetify activator's props) into an array.
     onClick: {
-      type: Function as PropType<(event: MouseEvent) => void | null>,
+      type: [Function, Array] as PropType<((event: MouseEvent) => void) | ((event: MouseEvent) => void)[] | null>,
       required: false,
       default: null
     },
