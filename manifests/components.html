@@ -687,10 +687,7 @@ import FSSpan from &#39;@dative-gpi/foundation-shared-components/components/FSSp
 
 const meta = {
   title: &#39;Shared/Components/Global/Colors&#39;,
-  tags: [&#39;autodocs&#39;],
-  argTypes: {
-    onClick: { action: &#39;clicked&#39; }
-  }
+  tags: [&#39;autodocs&#39;]
 };
 
 export default meta;
@@ -12779,7 +12776,7 @@ Available on the component instance through a template ref.
 
 ```
 export type FSChatBotExposed = {
-  props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ title: { type: StringConstructor; required: true; }; subtitle: { type: StringConstructor; required: true; }; placeholder: { type: StringConstructor; required: true; }; modelValue: { type: StringConstructor; required: false; }; }&gt;&gt; &amp; Readonly&lt;{ &quot;onUpdate:modelValue&quot;?: ((...args: any[]) =&gt; any) | undefined; onSubmit?: ((...args: any[]) =&gt; any) | undefined; &quot;onClick:askForAuthorization&quot;?: ((...args: any[]) =&gt; any) | undefined; }&gt; &amp; {}&gt;;
+  props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ title: { type: StringConstructor; required: true; }; subtitle: { type: StringConstructor; required: true; }; placeholder: { type: StringConstructor; required: true; }; modelValue: { type: StringConstructor; required: false; }; }&gt;&gt; &amp; Readonly&lt;{ &quot;onUpdate:modelValue&quot;?: ((...args: any[]) =&gt; any) | undefined; &quot;onClick:askForAuthorization&quot;?: ((...args: any[]) =&gt; any) | undefined; onSubmit?: ((...args: any[]) =&gt; any) | undefined; }&gt; &amp; {}&gt;;
   ColorEnum: typeof ColorEnum;
   chatBudget: ChatBudgetInfos | null;
   budgetDialog: boolean;
@@ -26702,8 +26699,37 @@ export type FSMetaValueExposed = {
               </div>
               
               
-              
-              <div class="snippet-warning">No static snippet: the `setup` return value could not be read statically.</div>
+              <pre><code>&lt;script lang=&quot;ts&quot; setup&gt;
+import FSMetaValue from &#39;@dative-gpi/foundation-core-components/components/customProperties/FSMetaValue.vue&#39;;
+
+const meta = {
+  selector: &quot;1&quot;
+};
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;FSMetaValue
+    :meta=&quot;meta&quot;
+  /&gt;
+&lt;/template&gt;</code></pre>
+              <div class="snippet-warning">Incomplete snippet: `customProperty: {
+  id: &quot;1&quot;,
+  code: &quot;selector&quot;,
+  label: &quot;Selector&quot;,
+  categoryLabel: &quot;Category&quot;,
+  index: 0,
+  entity: 1,
+  dataType: PropertyDataType.String,
+  readOnlyCore: false,
+  readOnlyAdmin: false,
+  defaultValue: &quot;&quot;,
+  history: false,
+  historySize: 0,
+  colorful: false,
+  colorMap: [],
+  useOnlyAllowedValues: true,
+  allowedValues: { [&quot;1&quot;]: &quot;value1&quot;, [&quot;2&quot;]: &quot;value 2&quot;, [&quot;3&quot;]: &quot;value 3&quot;}
+}` could not be resolved statically.</div>
             </div>
         </div>
     
@@ -30393,7 +30419,7 @@ export type FSSelectMapLayerExposed = {
           
             <div class="note ok">
               <div class="row">
-                <span class="ex-name">Variations</span>
+                <span class="ex-name">Default</span>
                 <span class="badge info">incomplete example</span>
               </div>
               
@@ -44598,10 +44624,7 @@ import FSCol from &quot;@dative-gpi/foundation-shared-components/components/FSCo
 
 const meta = {
   title: &#39;Shared/Components/Global/Layout&#39;,
-  tags: [&#39;autodocs&#39;],
-  argTypes: {
-    onClick: { action: &#39;clicked&#39; }
-  }
+  tags: [&#39;autodocs&#39;]
 };
 
 export default meta;
@@ -45427,10 +45450,7 @@ import FSSpan from &#39;@dative-gpi/foundation-shared-components/components/FSSp
 
 const meta = {
   title: &#39;Shared/Components/Global/Colors&#39;,
-  tags: [&#39;autodocs&#39;],
-  argTypes: {
-    onClick: { action: &#39;clicked&#39; }
-  }
+  tags: [&#39;autodocs&#39;]
 };
 
 export default meta;
@@ -45999,10 +46019,7 @@ import FSCol from &quot;@dative-gpi/foundation-shared-components/components/FSCo
 
 const meta = {
   title: &#39;Shared/Components/Global/Layout&#39;,
-  tags: [&#39;autodocs&#39;],
-  argTypes: {
-    onClick: { action: &#39;clicked&#39; }
-  }
+  tags: [&#39;autodocs&#39;]
 };
 
 export default meta;

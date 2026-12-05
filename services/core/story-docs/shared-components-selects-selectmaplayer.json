@@ -5,9 +5,9 @@
       "name": "FSSelectedMapLayer",
       "path": "./src/stories/shared/selects/SelectMapLayer.stories.ts",
       "stories": {
-        "shared-components-selects-selectmaplayer--variations": {
-          "id": "shared-components-selects-selectmaplayer--variations",
-          "name": "Variations",
+        "shared-components-selects-selectmaplayer--default": {
+          "id": "shared-components-selects-selectmaplayer--default",
+          "name": "Default",
           "warning": "No static snippet: the story template could not be resolved statically."
         }
       }

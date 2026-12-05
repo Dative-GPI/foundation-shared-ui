@@ -8,7 +8,29 @@
         "core-components-customproperties-metavalue--default": {
           "id": "core-components-customproperties-metavalue--default",
           "name": "Default",
-          "warning": "No static snippet: the `setup` return value could not be read statically."
+          "snippet": "<script lang=\"ts\" setup>\nimport FSMetaValue from '@dative-gpi/foundation-core-components/components/customProperties/FSMetaValue.vue';\n\nconst meta = {\n  selector: \"1\"\n};\n</script>\n\n<template>\n  <FSMetaValue\n    :meta=\"meta\"\n  />\n</template>",
+          "template": [
+            "<script lang=\"ts\" setup>\nimport FSMetaValue from '@dative-gpi/foundation-core-components/components/customProperties/FSMetaValue.vue';\n\nconst meta = ",
+            {
+              "kind": "value",
+              "in": "script",
+              "arg": "meta",
+              "text": "{\n  selector: \"1\"\n}"
+            },
+            ";\n</script>\n\n<template>\n  <FSMetaValue\n    :meta=\"meta\"",
+            {
+              "kind": "props",
+              "except": [
+                "meta"
+              ],
+              "separator": " ",
+              "spread": true,
+              "text": "",
+              "space": " "
+            },
+            "\n  />\n</template>"
+          ],
+          "warning": "Incomplete snippet: `customProperty: {\n  id: \"1\",\n  code: \"selector\",\n  label: \"Selector\",\n  categoryLabel: \"Category\",\n  index: 0,\n  entity: 1,\n  dataType: PropertyDataType.String,\n  readOnlyCore: false,\n  readOnlyAdmin: false,\n  defaultValue: \"\",\n  history: false,\n  historySize: 0,\n  colorful: false,\n  colorMap: [],\n  useOnlyAllowedValues: true,\n  allowedValues: { [\"1\"]: \"value1\", [\"2\"]: \"value 2\", [\"3\"]: \"value 3\"}\n}` could not be resolved statically."
         }
       }
     }
