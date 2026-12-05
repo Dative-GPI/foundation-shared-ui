@@ -44,6 +44,7 @@
   <FSDialogSubmit
     :title="props.label"
     :submitButtonColor="props.color"
+    :disabled="!canCommit"
     @click:submitButton="onSubmit"
     v-model="dialog"
   >
@@ -52,7 +53,7 @@
     >
       <FSCalendarTwin
         :color="props.color"
-        v-model="actualDateRange"
+        v-model="actualParts.range"
       />
     </template>
   </FSDialogSubmit>
@@ -60,11 +61,10 @@
 
 <script lang="ts">
 import { computed, defineComponent, type PropType, ref, watch } from "vue";
-import _ from "lodash";
 
 import { type ColorBase, ColorEnum } from "@dative-gpi/foundation-shared-components/models";
 import { useDateFormat } from "@dative-gpi/foundation-shared-services/composables";
-import { useRules } from "@dative-gpi/foundation-shared-components/composables";
+import { useRules, useTransaction } from "@dative-gpi/foundation-shared-components/composables";
 
 import FSDialogSubmit from "../FSDialogSubmit.vue";
 import FSCalendarTwin from "../FSCalendarTwin.vue";
@@ -127,8 +127,15 @@ export default defineComponent({
     const { epochToShortDateFormat } = useDateFormat();
 
     const dialog = ref(false);
-    
-    const actualDateRange = ref<number[] | null>(props.modelValue);
+
+    // Transaction : la période se choisit dans le dialog sur une copie, reprise de la valeur à chaque ouverture ; le
+    // parent ne reçoit rien avant « Validate ».
+    const { actualParts, canCommit, begin, commit } = useTransaction<number[], { range: number[] | null }>({
+      modelValue: () => props.modelValue,
+      fromValue: (value) => ({ range: value }),
+      toValue: (parts) => parts.range,
+      emit: (value) => emit("update:modelValue", value)
+    });
 
     const toShortDateFormat = computed((): string => {
       if (!props.modelValue || !Array.isArray(props.modelValue) || !props.modelValue.length) {
@@ -147,24 +154,25 @@ export default defineComponent({
 
     const onClear = (): void => {
       emit("update:modelValue", null);
-      actualDateRange.value = null;
     };
 
     const onSubmit = (): void => {
-      emit("update:modelValue", actualDateRange.value);
-      dialog.value = false;
+      if (commit()) {
+        dialog.value = false;
+      }
     };
 
-    watch(() => props.modelValue, () => {
-      if (!_.isEqual(actualDateRange.value, props.modelValue)) {
-        actualDateRange.value = props.modelValue;
+    watch(dialog, (open) => {
+      if (open) {
+        begin();
       }
     });
 
     return {
       props,
       toShortDateFormat,
-      actualDateRange,
+      actualParts,
+      canCommit,
       validateOn,
       ColorEnum,
       messages,

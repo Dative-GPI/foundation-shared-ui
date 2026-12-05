@@ -56,12 +56,13 @@
           >
             <FSCalendar
               :color="props.color"
-              v-model="actualDate"
+              v-model="actualParts.date"
             />
             <FSButton
               width="100%"
               :color="props.color"
               :label="$tr('ui.common.validate', 'Validate')"
+              :disabled="!canCommit"
               @click="onSubmit"
             />
           </FSCol>
@@ -132,12 +133,13 @@
           >
             <FSCalendar
               :color="props.color"
-              v-model="actualDate"
+              v-model="actualParts.date"
             />
             <FSButton
               width="100%"
               :color="props.color"
               :label="$tr('ui.common.validate', 'Validate')"
+              :disabled="!canCommit"
               @click="onSubmit"
             />
           </FSCol>
@@ -149,9 +151,8 @@
 
 <script lang="ts">
 import { computed, defineComponent, type PropType, ref, watch } from "vue";
-import _ from "lodash";
 
-import { useBreakpoints, useRules } from "@dative-gpi/foundation-shared-components/composables";
+import { useBreakpoints, useRules, useTransaction } from "@dative-gpi/foundation-shared-components/composables";
 import { type ColorBase, ColorEnum } from "@dative-gpi/foundation-shared-components/models";
 import { useDateFormat } from "@dative-gpi/foundation-shared-services/composables";
 
@@ -224,8 +225,15 @@ export default defineComponent({
 
     const dialog = ref(false);
     const menu = ref(false);
-    
-    const actualDate = ref<number | null>(props.modelValue);
+
+    // Transaction : la date se choisit dans le menu (ou le dialog sur mobile) sur une copie, reprise de la valeur à chaque
+    // ouverture ; le parent ne reçoit rien avant « Validate ».
+    const { actualParts, canCommit, begin, commit } = useTransaction<number, { date: number | null }>({
+      modelValue: () => props.modelValue,
+      fromValue: (value) => ({ date: value }),
+      toValue: (parts) => parts.date,
+      emit: (value) => emit("update:modelValue", value)
+    });
 
     const messages = computed((): string[] => getMessages(props.modelValue, props.rules));
 
@@ -238,18 +246,18 @@ export default defineComponent({
 
     const onClear = (): void => {
       emit("update:modelValue", null);
-      actualDate.value = null;
     };
 
     const onSubmit = (): void => {
-      emit("update:modelValue", actualDate.value);
-      dialog.value = false;
-      menu.value = false;
+      if (commit()) {
+        dialog.value = false;
+        menu.value = false;
+      }
     };
 
-    watch(() => props.modelValue, () => {
-      if (!_.isEqual(actualDate.value, props.modelValue)) {
-        actualDate.value = props.modelValue;
+    watch([menu, dialog], (): void => {
+      if (menu.value || dialog.value) {
+        begin();
       }
     });
 
@@ -258,7 +266,8 @@ export default defineComponent({
       isExtraSmall,
       validateOn,
       ColorEnum,
-      actualDate,
+      actualParts,
+      canCommit,
       messages,
       dialog,
       menu,

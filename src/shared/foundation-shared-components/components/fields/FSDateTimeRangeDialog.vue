@@ -3,7 +3,7 @@
     :title="props.label"
     :submitButtonColor="props.color"
     :modelValue="props.dialog"
-    :disabled="!valid"
+    :disabled="!canCommit"
     @update:modelValue="$emit('cancel')"
     @click:submitButton="onSubmit"
   >
@@ -13,21 +13,21 @@
       <FSCol>
         <FSCalendarTwin
           :color="props.color"
-          v-model="actualDateRange"
+          v-model="actualParts.range"
         />
         <FSRow>
           <FSCol>
             <FSClock
               :color="props.color"
               :date="leftDate"
-              v-model="actualTimeLeft"
+              v-model="actualParts.timeLeft"
             />
           </FSCol>
           <FSCol>
             <FSClock
               :color="props.color"
               :date="rightDate"
-              v-model="actualTimeRight"
+              v-model="actualParts.timeRight"
             />
           </FSCol>
         </FSRow>
@@ -37,9 +37,10 @@
 </template>
 
 <script lang="ts">
-import { computed, defineComponent, type PropType, ref, watch } from "vue";
+import { computed, defineComponent, type PropType, watch } from "vue";
 
 import { type ColorBase, ColorEnum } from "@dative-gpi/foundation-shared-components/models";
+import { useTransaction } from "@dative-gpi/foundation-shared-components/composables";
 import { useAppTimeZone } from "@dative-gpi/foundation-shared-services/composables";
 
 import FSDialogSubmit from "../FSDialogSubmit.vue";
@@ -83,76 +84,51 @@ export default defineComponent({
   setup(props, { emit }) {
     const { getUserOffset } = useAppTimeZone();
 
-    const actualDateRange = ref<number[] | null>(null);
-    const actualTimeRight = ref(0);
-    const actualTimeLeft = ref(0);
+    // FSClock donne des heures et minutes sans fuseau : l'heure d'un instant est celle du fuseau de l'utilisateur.
+    const timeOf = (epoch: number): number => Math.floor((epoch + getUserOffset(epoch)) % (24 * 60 * 60 * 1000));
 
-    const leftDate = computed((): number | null => {
-      if (actualDateRange.value && Array.isArray(actualDateRange.value) && actualDateRange.value.length) {
-        return actualDateRange.value[0];
-      }
-      return null;
-    });
-
-    const rightDate= computed((): number | null => {
-      if (actualDateRange.value && Array.isArray(actualDateRange.value) && actualDateRange.value.length > 1) {
-        return actualDateRange.value[1];
-      }
-      return null;
-    });
-
-    const valid = computed((): boolean => {
-      return !!actualDateRange.value && Array.isArray(actualDateRange.value) && actualDateRange.value.length > 1 &&
-        actualDateRange.value[0] + actualTimeLeft.value < actualDateRange.value[1] + actualTimeRight.value;
-    });
-
-    const reset = (): void => {
-      if (props.modelValue && Array.isArray(props.modelValue)) {
-        // FSClock just gives two numbers without consideration for the time zone
-        // We must adjust the time to the user's time zone
-        switch (props.modelValue.length) {
-          case 0: {
-            break;
-          }
-          case 1: {
-            actualTimeLeft.value = Math.floor((props.modelValue[0] + getUserOffset(props.modelValue[0])) % (24 * 60 * 60 * 1000));
-            actualDateRange.value = [props.modelValue[0] - actualTimeLeft.value];
-            break;
-          }
-          default: {
-            actualTimeLeft.value = Math.floor((props.modelValue[0] + getUserOffset(props.modelValue[0])) % (24 * 60 * 60 * 1000));
-            actualTimeRight.value = Math.floor((props.modelValue[1] + getUserOffset(props.modelValue[1])) % (24 * 60 * 60 * 1000));
-            actualDateRange.value = [props.modelValue[0] - actualTimeLeft.value, props.modelValue[1] - actualTimeRight.value];
-            break;
-          }
+    // Transaction : la période et ses heures se choisissent dans le dialog sur une copie, reprise de la valeur à chaque
+    // ouverture ; le parent ne reçoit rien avant « Validate », désactivé tant que le début n'est pas avant la fin.
+    const { actualParts, canCommit, begin, commit } = useTransaction<number[], { range: number[] | null, timeLeft: number, timeRight: number }>({
+      modelValue: () => props.modelValue,
+      fromValue: (value) => {
+        if (value == null || value.length < 2) {
+          return { range: null, timeLeft: 0, timeRight: 0 };
         }
-      }
-      else {
-        actualDateRange.value = null;
-        actualTimeLeft.value = 0;
-        actualTimeRight.value = 0;
-      }
-    };
+        const timeLeft = timeOf(value[0]);
+        const timeRight = timeOf(value[1]);
+        return { range: [value[0] - timeLeft, value[1] - timeRight], timeLeft, timeRight };
+      },
+      toValue: (parts) => {
+        if (parts.range == null || parts.range.length < 2) {
+          return null;
+        }
+        const range = [parts.range[0] + parts.timeLeft, parts.range[1] + parts.timeRight];
+        return range[0] < range[1] ? range : null;
+      },
+      emit: (value) => emit("update:modelValue", value)
+    });
 
-    watch(() => props.modelValue, () => {
-      reset();
-    }, { immediate: true });
+    const leftDate = computed((): number | null => actualParts.value.range?.[0] ?? null);
+
+    const rightDate = computed((): number | null => actualParts.value.range?.[1] ?? null);
 
     const onSubmit = (): void => {
-      if (valid.value) {
-        emit("update:modelValue", [actualDateRange.value![0] + actualTimeLeft.value, actualDateRange.value![1] + actualTimeRight.value]);
-        return;
-      }
+      commit();
     };
+
+    watch(() => props.dialog, (open) => {
+      if (open) {
+        begin();
+      }
+    });
 
     return {
       props,
-      valid,
       leftDate,
-      actualTimeLeft,
       rightDate,
-      actualTimeRight,
-      actualDateRange,
+      actualParts,
+      canCommit,
       ColorEnum,
       onSubmit
     };

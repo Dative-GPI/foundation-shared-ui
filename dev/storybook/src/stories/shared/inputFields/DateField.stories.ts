@@ -1,5 +1,6 @@
 import { h } from "vue";
 import type { Meta, StoryObj } from '@storybook/vue3-vite';
+import { expect, fn, screen, waitFor } from "storybook/test";
 
 import FSDateField from "@dative-gpi/foundation-shared-components/components/fields/FSDateField.vue";
 
@@ -34,3 +35,23 @@ export const Rules: Story = {
   render: () => h(DateFieldRules),
   parameters: { controls: { disable: true }, docs: { source: { code: DateFieldRulesSource } } }
 }
+
+// Transaction : une date choisie puis abandonnée (Échap) est oubliée ; rouvert, le calendrier repart de la valeur du
+// parent, et « Validate » la renvoie telle quelle.
+export const CancelKeepsDate: Story = {
+  args: {
+    label: "Date",
+    modelValue: new Date(2024, 0, 15).getTime(),
+    "onUpdate:modelValue": fn()
+  },
+  play: async ({ canvas, userEvent, args }) => {
+    await userEvent.click(canvas.getByRole("textbox"));
+    // Le menu s'ouvre avec une transition, pendant laquelle il ne reçoit pas les clics.
+    await waitFor(async () => userEvent.click(await screen.findByRole("button", { name: "Today" })));
+    await userEvent.keyboard("{Escape}");
+    await expect(args["onUpdate:modelValue"]).not.toHaveBeenCalled();
+    await userEvent.click(canvas.getByRole("textbox"));
+    await waitFor(async () => userEvent.click(await screen.findByRole("button", { name: "Validate" })));
+    await expect(args["onUpdate:modelValue"]).toHaveBeenLastCalledWith(new Date(2024, 0, 15).getTime());
+  }
+};
