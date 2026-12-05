@@ -80,22 +80,34 @@ export default defineComponent({
 Stories that check it: `core-components-tiles-folder--selection-emits-once`, `shared-components-slider--change-emits-once`,
 `shared-components-imageui--load-error-emits-once`.
 
-### An emptied field emits `null` ([#789](https://github.com/Dative-GPI/foundation-shared-ui/pull/789))
+### An emptied field emits `null`, and keeps what else you entered ([#789](https://github.com/Dative-GPI/foundation-shared-ui/pull/789))
 
 `null` is the library's "no value". An emptied field now emits it, whether with its clear button or the keyboard, and the
 fields built on it pass it on instead of another value:
 
 | Component | Emptied, it emitted | It emits |
 |---|---|---|
-| `FSNumberField` (keyboard) | `0` | `null` |
+| `FSNumberField` (keyboard, or a text with no number such as `-`) | `0` | `null` |
 | `FSTimeField` | `0` | `null` |
 | `FSTimeStepField` | `{ value: 0, unit }` | `null` |
 | `FSPeriodicField` (number of days, day of the year) | a cron with `*/0` or `0` | `null` |
 | `FSMapAddressField` (latitude or longitude) | the address at coordinate `0` | `null` |
 
-`FSPeriodicField` `modelValue` is no longer required (default `null`, story
-`shared-components-input-fields-periodicfield--empty`). The `update:modelValue` of `FSTextField` and of the fields built
-on it is typed with `| null`: a handler that does not expect it no longer compiles. To check in your application:
+These fields are built from several parts (a number and a unit, a latitude and a longitude, a number of days and a
+time). The parts you entered stay on screen while the value is `null`: empty the number of a `FSTimeStepField` set to
+"Day", and "Day" stays selected; type a number again, and the field emits it in days. A `null` your application sets
+itself (a form reset) empties the whole field. Also:
+
+- `FSNumberField` keeps the text you type (`45.` while you type `45.7`, `1,5`): a decimal point no longer disappears
+  when the page re-renders during typing;
+- `FSTimeField` and `FSTimeStepField` with no value show an empty number, not `0`;
+- `FSPeriodicField`: changing the number of days or the day of the year keeps the time you chose (it went back to 00:00).
+  Its `modelValue` is no longer required (default `null`, story `shared-components-input-fields-periodicfield--empty`);
+- `FSMapAddressField`: typing coordinates no longer raises unhandled promise rejections in the console, and its
+  `modelValue` defaults to `null`.
+
+The `update:modelValue` of `FSTextField` and of the fields built on it is typed with `| null`: a handler that does not
+expect it no longer compiles. To check in your application:
 
 - a handler of these fields' `update:modelValue` that calls a method on the value (`$event.toString()`) or declares
   `(value: number)`: handle `null`. In DAT-Foundation: `ScenarioValueSelector` (`$event.toString()`, which threw when the
@@ -129,11 +141,9 @@ export default defineComponent({
 </script>
 ```
 
-Stories that check it: `shared-components-input-fields-numberfield--emptied-emits-null`,
-`shared-components-input-fields-timefield--emptied-emits-null`,
-`shared-components-input-fields-timestepfield--emptied-emits-null`,
-`shared-components-input-fields-periodicfield--emptied-days-emits-null`,
-`shared-components-mapaddressfield--emptied-latitude-emits-null`.
+Stories that check it: `shared-components-input-fields-numberfield--emptied-emits-null`, and the `emptied-part` story
+of `shared-components-input-fields-timefield`, `shared-components-input-fields-timestepfield`,
+`shared-components-input-fields-periodicfield` and `shared-components-mapaddressfield`.
 
 ### Other fixes
 

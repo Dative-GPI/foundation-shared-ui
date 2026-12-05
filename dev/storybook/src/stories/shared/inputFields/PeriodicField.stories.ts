@@ -1,10 +1,14 @@
+import { h } from "vue";
 import type { Meta, StoryObj } from '@storybook/vue3-vite';
-import { expect, fn } from "storybook/test";
+import { expect } from "storybook/test";
 
 import FSPeriodicField from "@dative-gpi/foundation-shared-components/components/fields/periodicField/FSPeriodicField.vue";
 import FSCol from "@dative-gpi/foundation-shared-components/components/FSCol.vue";
 import FSDivider from '@dative-gpi/foundation-shared-components/components/FSDivider.vue';
 import { addComponentEmits } from '@/utils/properties';
+
+import PeriodicFieldEmptiedPart from "./examples/PeriodicFieldEmptiedPart.vue";
+import PeriodicFieldEmptiedPartSource from "./examples/PeriodicFieldEmptiedPart.vue?raw";
 
 const meta = {
   title: 'Shared/Components/Input fields/PeriodicField',
@@ -38,18 +42,6 @@ export const Variations: Story = {
   })
 }
 
-// Nombre de jours vidé : pas de périodicité, le champ émet `null` (pas un cron `*/0`).
-export const EmptiedDaysEmitsNull: Story = {
-  args: {
-    modelValue: "0 7 */3 * *",
-    "onUpdate:modelValue": fn()
-  },
-  play: async ({ canvas, userEvent, args }) => {
-    await userEvent.clear(await canvas.findByDisplayValue("3"));
-    await expect(args["onUpdate:modelValue"]).toHaveBeenLastCalledWith(null);
-  }
-};
-
 // Sans valeur (`null`), le champ s'affiche, sur une période quotidienne au nombre de jours vide.
 export const Empty: Story = {
   args: {
@@ -57,5 +49,23 @@ export const Empty: Story = {
   },
   play: async ({ canvas }) => {
     await expect(await canvas.findByRole("textbox")).toHaveValue("");
+  }
+};
+
+// Champ composé : vider une partie émet `null` et garde les autres affichées, la compléter émet la valeur entière ;
+// un `null` venu du parent (« Reset ») vide tout le champ.
+export const EmptiedPart: Story = {
+  render: () => h(PeriodicFieldEmptiedPart),
+  parameters: { controls: { disable: true }, docs: { source: { code: PeriodicFieldEmptiedPartSource } } },
+  play: async ({ canvas, userEvent }) => {
+    const days = await canvas.findByDisplayValue("3");
+    await userEvent.clear(days);
+    await expect(canvas.getByText("Value: null")).toBeVisible();
+    // L'heure (8:30) est restée : le cron complété la reprend.
+    await userEvent.type(days, "2");
+    await expect(await canvas.findByText(`Value: "30 8 */2 * *"`)).toBeVisible();
+    await userEvent.click(canvas.getByRole("button", { name: "Reset" }));
+    await expect(await canvas.findByText("Value: null")).toBeVisible();
+    await expect(days).toHaveValue("");
   }
 };

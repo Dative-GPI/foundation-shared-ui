@@ -49,5 +49,13 @@ export const installGoogleMapsMock = (): void => {
     }
   };
   (window as unknown as { google: { maps: unknown } }).google = { maps };
+  // Position de l'utilisateur (`useAddress` la demande avant toute recherche) : refusée, comme sans autorisation.
+  // Le navigateur de test ne répond jamais à la demande d'autorisation, la recherche attendrait sans fin.
+  Object.defineProperty(navigator, "geolocation", {
+    configurable: true,
+    value: {
+      getCurrentPosition: (_success: PositionCallback, error?: PositionErrorCallback | null) => error?.({ code: 1, message: "denied" } as GeolocationPositionError)
+    }
+  });
   (window as Window & { initMap?: Promise<void> }).initMap = Promise.resolve();
 };

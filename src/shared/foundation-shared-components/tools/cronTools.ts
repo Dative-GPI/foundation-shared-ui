@@ -23,3 +23,19 @@ export const getCronPeriod = (value: string) => {
   }
   return availablePeriods.find(c => c.value === CronPeriod.Daily)!;
 }
+
+// Heure d'un cron (`[minutes, heures, …]`) en millisecondes depuis minuit, comme FSClock ; 0 si absente.
+export const getCronTime = (cron: string[] | null): number => {
+  const minutes = parseInt(cron?.[0] ?? "");
+  const hours = parseInt(cron?.[1] ?? "");
+  if (isNaN(minutes) || isNaN(hours)) {
+    return 0;
+  }
+  return (minutes + hours * 60) * 60 * 1000;
+};
+
+// Les deux premières parties d'un cron (`[minutes, heures]`) pour une heure en millisecondes depuis minuit.
+export const getCronMinutesHours = (time: number): [string, string] => [
+  `${Math.floor(time / (60 * 1000) % 60)}`,
+  `${Math.floor(time / (60 * 60 * 1000))}`
+];

@@ -16,8 +16,8 @@
         :rules="props.rules"
         :hideHeader="true"
         :messages="messages"
-        :modelValue="props.modelValue && props.modelValue.value || 0"
-        @update:modelValue="onUpdateValue"
+        :modelValue="actualParts.value"
+        @update:modelValue="update({ value: $event })"
         v-bind="innerAttrs($attrs)"
       >
         <template
@@ -36,8 +36,8 @@
         :hideHeader="true"
         :clearable="false"
         :items="units"
-        :modelValue="props.modelValue && props.modelValue.unit || units[0].id"
-        @update:modelValue="$emit('update:modelValue', { value: props.modelValue && props.modelValue.value || 0, unit: $event })"
+        :modelValue="actualParts.unit"
+        @update:modelValue="update({ unit: $event })"
       >
         <template
           v-for="(_, name) in selectSlots"
@@ -58,7 +58,7 @@ import { computed, defineComponent, type PropType } from "vue";
 
 import type { TimeUnit } from "@dative-gpi/foundation-shared-domain/enums";
 
-import { useRules, useSlots } from "@dative-gpi/foundation-shared-components/composables";
+import { useCompositeValue, useRules, useSlots } from "@dative-gpi/foundation-shared-components/composables";
 import { timeSteps, innerAttrs, rootAttrs } from "@dative-gpi/foundation-shared-components/utils";
 
 import FSNumberField from "./FSNumberField.vue";
@@ -148,13 +148,17 @@ export default defineComponent({
 
     const units = computed(() => props.allowedUnits && props.allowedUnits.length ? timeSteps.filter(t => props.allowedUnits.includes(t.id)) : timeSteps);
 
-    // Vidé (`null`) : pas de pas de temps, l'unité seule n'en fait pas un.
-    const onUpdateValue = (value: number | null): void => {
-      emit("update:modelValue", value == null ? null : { value, unit: props.modelValue?.unit ?? units.value[0].id });
-    };
+    // Champ composé (nombre + unité) : vidé, le nombre donne `null`, et l'unité choisie reste affichée.
+    const { actualParts, update } = useCompositeValue<{ value: number, unit: TimeUnit }, { value: number | null, unit: TimeUnit }>({
+      modelValue: () => props.modelValue,
+      fromValue: (value) => ({ value: value?.value ?? null, unit: value?.unit ?? units.value[0].id }),
+      toValue: (parts) => parts.value == null ? null : { value: parts.value, unit: parts.unit },
+      emit: (value) => emit("update:modelValue", value)
+    });
 
     return {
-      onUpdateValue,
+      actualParts,
+      update,
       innerAttrs,
       rootAttrs,
       props,

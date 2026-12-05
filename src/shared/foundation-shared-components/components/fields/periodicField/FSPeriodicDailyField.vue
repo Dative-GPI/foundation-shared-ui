@@ -18,10 +18,10 @@
         </FSSpan>
         <FSNumberField
           :disabled="props.disabled"
-          :modelValue="days"
+          :modelValue="actualParts.days"
           :hideHeader="true"
           :clearable="false"
-          @update:modelValue="onUpdateDays($event)"
+          @update:modelValue="update({ days: $event })"
         />
         <FSSpan
           :font="font"
@@ -31,10 +31,10 @@
         <FSClock
           :disabled="props.disabled"
           :color="ColorEnum.Light"
-          :modelValue="time"
+          :modelValue="actualParts.time"
           :hideHeader="true"
           :slider="false"
-          @update:modelValue="onUpdateHours($event)"
+          @update:modelValue="update({ time: $event })"
         />
       </FSRow>
     </template>
@@ -42,7 +42,10 @@
 </template>
 
 <script lang="ts">
-import { ref, defineComponent, computed, type PropType } from "vue";
+import { ref, defineComponent, type PropType } from "vue";
+
+import { useCompositeValue } from "@dative-gpi/foundation-shared-components/composables";
+import { getCronMinutesHours, getCronTime } from "@dative-gpi/foundation-shared-components/tools";
 
 import { ColorEnum } from "@dative-gpi/foundation-shared-components/models";
 
@@ -80,46 +83,27 @@ export default defineComponent({
       { value: "custom", item: { value: "custom" } }
     ];
 
+    // Champ composé (nombre de jours + heure) : vidé, le nombre de jours donne `null` (pas de périodicité), et
+    // l'heure choisie reste affichée.
+    const { actualParts, update } = useCompositeValue<string[], { days: number | null, time: number }>({
+      modelValue: () => props.modelValue,
+      fromValue: (value) => {
+        const days = parseInt((value?.[2] ?? "").replace("*/", ""));
+        return { days: isNaN(days) ? null : days, time: getCronTime(value) };
+      },
+      toValue: (parts) => parts.days == null ? null : [...getCronMinutesHours(parts.time), `*/${parts.days}`, "*", "*"],
+      emit: (value) => emit("update:modelValue", value)
+    });
+
     const selectedConfiguration = ref("custom");
-
-    const days = computed((): number | null => {
-      const value = parseInt((props.modelValue?.[2] ?? "").replace("*/", ""));
-      return isNaN(value) ? null : value;
-    });
-
-    const time = computed((): number => {
-      if (props.modelValue == null || isNaN(parseInt(props.modelValue[0])) || isNaN(parseInt(props.modelValue[1]))) {
-        return 0;
-      }
-      return ((parseInt(props.modelValue[0])) + (parseInt(props.modelValue[1]) * 60)) * 60 * 1000;
-    });
-
-    // Nombre de jours vidé (`null`) : pas de périodicité.
-    const onUpdateDays = (value: number | null): void => {
-      if (value == null) {
-        emit("update:modelValue", null);
-        return;
-      }
-      const hours = Math.floor(value / (60 * 60 * 1000));
-      const minutes = Math.floor(value / (60 * 1000) % 60);
-      emit("update:modelValue", [`${minutes}`, `${hours}`, `*/${value}`, "*", "*"]);
-    };
-
-    const onUpdateHours = (value: number): void => {
-      const hours = Math.floor(value / (60 * 60 * 1000));
-      const minutes = Math.floor(value / (60 * 1000) % 60);
-      emit("update:modelValue", days.value == null ? null : [`${minutes}`, `${hours}`, `*/${days.value}`, "*", "*"]);
-    };
 
     return {
       props,
       availableConfigurations,
       selectedConfiguration,
+      actualParts,
       ColorEnum,
-      days,
-      time,
-      onUpdateHours,
-      onUpdateDays
+      update
     };
   }
 });

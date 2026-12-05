@@ -1,6 +1,7 @@
+import { h } from "vue";
 import type { Meta, StoryObj } from '@storybook/vue3-vite';
 import { defineComponent } from 'vue';
-import { expect, fn } from "storybook/test";
+import { expect } from "storybook/test";
 
 import { Address } from "@dative-gpi/foundation-shared-domain/models";
 
@@ -9,6 +10,9 @@ import { addComponentEmits } from '@/utils/properties';
 import FSMapAddressField from "@dative-gpi/foundation-shared-components/components/fields/FSMapAddressField.vue";
 import FSRow from '@dative-gpi/foundation-shared-components/components/FSRow.vue';
 
+
+import MapAddressFieldEmptiedPart from "./examples/MapAddressFieldEmptiedPart.vue";
+import MapAddressFieldEmptiedPartSource from "./examples/MapAddressFieldEmptiedPart.vue?raw";
 
 const meta = {
   title: 'Shared/Components/MapAddressField',
@@ -53,24 +57,21 @@ export const MapAddressField: Story = {
     }),
 };
 
-// Latitude vidée : plus d'adresse, le champ émet `null` (pas l'adresse à la latitude 0).
-export const EmptiedLatitudeEmitsNull: Story = {
-  args: {
-    label: "Address",
-    modelValue: new Address({
-      placeId: "1",
-      placeLabel: "Lyon",
-      formattedAddress: "Lyon, France",
-      locality: "Lyon",
-      country: "France",
-      latitude: 45.75,
-      longitude: 4.85
-    }),
-    "onUpdate:modelValue": fn()
-  },
-  play: async ({ canvas, userEvent, args }) => {
-    await userEvent.clear(await canvas.findByDisplayValue("45.75"));
-    await expect(args["onUpdate:modelValue"]).toHaveBeenLastCalledWith(null);
+// Champ composé : vider une partie émet `null` et garde les autres affichées, la compléter émet la valeur entière ;
+// un `null` venu du parent (« Reset ») vide tout le champ.
+export const EmptiedPart: Story = {
+  render: () => h(MapAddressFieldEmptiedPart),
+  parameters: { controls: { disable: true }, docs: { source: { code: MapAddressFieldEmptiedPartSource } } },
+  play: async ({ canvas, userEvent }) => {
+    const latitude = await canvas.findByDisplayValue("45.75");
+    await userEvent.clear(latitude);
+    await expect(canvas.getByText("Value: null")).toBeVisible();
     await expect(canvas.getByDisplayValue("4.85")).toBeVisible();
+    await userEvent.type(latitude, "45.7");
+    await expect(await canvas.findByText("Value: 45.7, 4.85", {}, { timeout: 3000 })).toBeVisible();
+    await userEvent.click(canvas.getByRole("button", { name: "Reset" }));
+    await expect(await canvas.findByText("Value: null")).toBeVisible();
+    await expect(latitude).toHaveValue("");
+    await expect(canvas.queryByDisplayValue("4.85")).toBeNull();
   }
 };

@@ -16,8 +16,8 @@
         :rules="props.rules"
         :hideHeader="true"
         :messages="messages"
-        :modelValue="innerTime"
-        @update:modelValue="onSubmitValue"
+        :modelValue="actualParts.time"
+        @update:modelValue="update({ time: $event })"
         v-bind="innerAttrs($attrs)"
       >
         <template
@@ -36,8 +36,8 @@
         :hideHeader="true"
         :clearable="false"
         :items="timeScale"
-        :modelValue="selectedUnit.id"
-        @update:modelValue="onSubmitTimeScale"
+        :modelValue="actualParts.unit"
+        @update:modelValue="update({ unit: $event })"
       >
         <template
           v-for="(_, name) in selectSlots"
@@ -54,9 +54,9 @@
 </template>
 
 <script lang="ts">
-import { computed, defineComponent, type PropType, ref, watch, type StyleValue } from "vue";
+import { computed, defineComponent, type PropType, type StyleValue } from "vue";
 
-import { useColors, useRules, useSlots } from "@dative-gpi/foundation-shared-components/composables";
+import { useColors, useCompositeValue, useRules, useSlots } from "@dative-gpi/foundation-shared-components/composables";
 import { getTimeScaleIndex, timeScale, innerAttrs, rootAttrs } from "@dative-gpi/foundation-shared-components/utils";
 import { ColorEnum } from "@dative-gpi/foundation-shared-components/models";
 
@@ -129,8 +129,20 @@ export default defineComponent({
     const lights = getColors(ColorEnum.Light);
     const darks = getColors(ColorEnum.Dark);
     
-    const innerTime = ref<number | null>(0);
-    const selectedUnit = ref(timeScale[0]);
+    // Champ composé (nombre + unité ; la valeur est en secondes) : vidé, le nombre donne `null`, et l'unité choisie
+    // reste affichée.
+    const { actualParts, update } = useCompositeValue<number, { time: number | null, unit: number }>({
+      modelValue: () => props.modelValue,
+      fromValue: (value) => {
+        if (value == null) {
+          return { time: null, unit: timeScale[0].id };
+        }
+        const unit = timeScale[getTimeScaleIndex(value)].id;
+        return { time: value / unit, unit };
+      },
+      toValue: (parts) => parts.time == null ? null : parts.time * parts.unit,
+      emit: (value) => emit("update:modelValue", value)
+    });
 
     const style = computed((): StyleValue => {
       if (props.disabled) {
@@ -167,51 +179,18 @@ export default defineComponent({
 
     const messages = computed((): string[] => props.messages ?? getMessages(props.modelValue, props.rules));
 
-    // Vidé (`null`) : pas de durée.
-    const onSubmitValue = (value: number | null): void => {
-      innerTime.value = value;
-      emit("update:modelValue", value == null ? null : value * selectedUnit.value.id);
-    };
-
-    const onSubmitTimeScale = (value: number): void => {
-      const newUnit = timeScale.find((item) => item.id === value);
-      if(!newUnit) {
-        return;
-      }
-      selectedUnit.value = newUnit;
-      emit("update:modelValue", innerTime.value == null ? null : innerTime.value * selectedUnit.value.id);
-    };
-
-    const reset = (): void => {
-      if (props.modelValue) {
-        if (getTimeScaleIndex(props.modelValue) !== 0) {
-          selectedUnit.value = timeScale[getTimeScaleIndex(props.modelValue)];
-          innerTime.value = props.modelValue / selectedUnit.value.id;
-        }
-        else {
-          innerTime.value = props.modelValue;
-        }
-      }
-    };
-
-    watch(() => props.modelValue, () => {
-      reset();
-    }, { immediate: true });
-
     return {
       innerAttrs,
       rootAttrs,
       props,
-      selectedUnit,
+      actualParts,
       numberSlots,
       selectSlots,
       validateOn,
-      innerTime,
+      update,
       timeScale,
       messages,
-      style,
-      onSubmitTimeScale,
-      onSubmitValue
+      style
     };
   }
 });
