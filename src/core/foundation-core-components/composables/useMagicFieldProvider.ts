@@ -10,7 +10,7 @@ const FIELDS: Partial<Record<MagicFieldType, Component>> = {
   [MagicFieldType.IconField]      : defineAsyncComponent(() => import("@dative-gpi/foundation-shared-components/components/fields/FSIconField.vue")),
   [MagicFieldType.TimeField]      : defineAsyncComponent(() => import("@dative-gpi/foundation-shared-components/components/fields/FSTimeField.vue")),
   [MagicFieldType.TimeStepField]  : defineAsyncComponent(() => import("@dative-gpi/foundation-shared-components/components/fields/FSTimeStepField.vue")),
-  [MagicFieldType.PlotPerField]   : defineAsyncComponent(() => import("@dative-gpi/foundation-core-components/components/selects/FSPlotPerSelector.vue")),
+  [MagicFieldType.PlotPerField]   : defineAsyncComponent(() => import("@dative-gpi/foundation-core-components/components/fields/FSPlotPerField.vue")),
 };
 
 export const useMagicFieldProvider = () => {

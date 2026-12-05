@@ -798,6 +798,9 @@
         "FSSelectDashboardVariableType": {
             "from": "@dative-gpi/foundation-shared-components/components/selects/FSSelectDashboardVariableType.vue"
         },
+        "FSSelectPlotPer": {
+            "from": "@dative-gpi/foundation-shared-components/components/selects/FSSelectPlotPer.vue"
+        },
         "FSSelectListMode": {
             "from": "@dative-gpi/foundation-shared-components/components/selects/FSSelectListMode.vue"
         },
