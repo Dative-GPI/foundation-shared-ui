@@ -2,7 +2,6 @@
   <FSStatusRichCard
     :modelStatus="modelStatus"
     :statusGroup="statusGroup"
-    :title="undefined"
     :titleClamp="1"
     color="#50CC50"
     :fillBackground="true"

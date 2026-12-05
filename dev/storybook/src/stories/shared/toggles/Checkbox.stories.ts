@@ -1,7 +1,10 @@
+import { h } from "vue";
 import type { Meta, StoryObj } from '@storybook/vue3-vite';
 
 import FSCheckbox from "@dative-gpi/foundation-shared-components/components/FSCheckbox.vue";
-import FSText from "@dative-gpi/foundation-shared-components/components/FSText.vue";
+
+import CheckboxVariations from "./examples/CheckboxVariations.vue";
+import CheckboxVariationsSource from "./examples/CheckboxVariations.vue?raw";
 
 const meta = {
   title: 'Shared/Components/Toggles/Checkbox',
@@ -15,45 +18,14 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Variations: Story = {
+export const Default: Story = {
   args: {
-    args: {
-      value1: false,
-      value2: false,
-      value3: false,
-      value4: true,
-      value5: false,
-      value6: false
-    }
-  },
-  render: (args) => ({
-    components: { FSCheckbox, FSText },
-    props: Object.keys(args),
-    setup() {
-      return { ...args };
-    },
-    template: `
-    <div style="display: flex; flex-direction: column; gap: 30px;">
-      <FSText> Primary color </FSText>
-      <div style="display: flex; flex-direction: column; gap: 8px;">
-        <FSCheckbox v-model="args.value1" />
-        <FSCheckbox v-model="args.value2" label="Second checkbox" />
-        <FSCheckbox v-model="args.value3" label="Third checkbox"  description="Description of the third checkbox" />
-      </div>
-      <div style="width: 100%; border-bottom: 2px dotted lightgrey" />
-      <FSText> Error color </FSText>
-      <div style="display: flex; flex-direction: column; gap: 8px;">
-        <FSCheckbox v-model="args.value4" color="error" />
-        <FSCheckbox v-model="args.value5" color="error" label="Second checkbox" />
-        <FSCheckbox v-model="args.value6" color="error" label="Third checkbox"  description="Description of the third checkbox" />
-      </div>
-      <div style="width: 100%; border-bottom: 2px dotted lightgrey" />
-      <FSText> Primary color, disabled </FSText>
-      <div style="display: flex; flex-direction: column; gap: 8px;">
-        <FSCheckbox :modelValue="false" :disabled="true" />
-        <FSCheckbox :modelValue="true" :disabled="true" label="Second checkbox (disabled)" />
-        <FSCheckbox :modelValue="false" :disabled="true" label="Third checkbox (disabled)" description="Description of the third checkbox" />
-      </div>
-    </div>`
-  })
+    label: "Checkbox",
+    modelValue: false
+  }
+};
+
+export const Variations: Story = {
+  render: () => h(CheckboxVariations),
+  parameters: { controls: { disable: true }, docs: { source: { code: CheckboxVariationsSource } } }
 }
