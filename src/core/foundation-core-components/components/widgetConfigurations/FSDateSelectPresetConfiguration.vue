@@ -57,12 +57,12 @@ export default defineComponent({
       default: "",
     },
     startDate: {
-      type: String,
+      type: String as PropType<string | null>,
       required: false,
       default: "now - 1d",
     },
     endDate: {
-      type: String,
+      type: String as PropType<string | null>,
       required: false,
       default: "now",
     }
