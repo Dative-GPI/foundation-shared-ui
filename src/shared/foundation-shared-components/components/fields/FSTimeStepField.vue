@@ -88,7 +88,8 @@ export default defineComponent({
     },
     modelValue: {
       type: Object as PropType<{ value: number, unit: TimeUnit } | null>,
-      required: true
+      required: false,
+      default: null
     },
     allowedUnits: {
       type: Array as PropType<TimeUnit[]>,

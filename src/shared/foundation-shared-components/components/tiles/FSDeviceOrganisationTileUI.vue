@@ -108,7 +108,7 @@ export default defineComponent({
       default: null
     },
     deviceConnectivity: {
-      type: Object as PropType<FSDeviceConnectivity>,
+      type: Object as PropType<FSDeviceConnectivity | null>,
       required: false,
       default: null
     },

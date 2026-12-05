@@ -100,4 +100,11 @@ Stories that check it: `core-components-tiles-folder--selection-emits-once`, `sh
 - `FSDataTable` `items` is declared and required.
 - `font="text-h4"` is removed from `FSText`, `FSLabel` and `FSDivider`, as from the design system: use another font.
 - `useRouting` also accepts any `RouteLocationRaw`. Nothing to do.
+- Props that hold an optional value accept `null`, the library's "no value": `FSAggregationSelector` `modelValue`
+  (default `null`), `FSRadioGroup` `modelValue`, `FSDeviceOrganisationTileUI` `deviceConnectivity`, and
+  `FSTimeStepField` `modelValue`, which is no longer required (default `null`, story
+  `shared-components-input-fields-timestepfield--empty`). `FSAutocompleteField` takes a number `modelValue`
+  without a Vue warning, as `FSAggregationSelector` and `FSPlotPerSelector` give it (story
+  `shared-components-selects-aggregationselector--selected`). Nothing to do: a cast or an `?? undefined` written to get
+  past the types can go.
 
