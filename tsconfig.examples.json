@@ -1,0 +1,17 @@
+{
+  "extends": "./tsconfig.app.json",
+  "include": [
+    "env.d.ts",
+    "vite.d.ts",
+    "node_modules/.tmp/examples-components.d.ts",
+    "dev/storybook/src/stories/**/examples/*.vue"
+  ],
+  "exclude": [],
+  "compilerOptions": {
+    "composite": false,
+    "tsBuildInfoFile": null,
+    "paths": {
+      "@/*": ["./dev/storybook/src/*"]
+    }
+  }
+}
