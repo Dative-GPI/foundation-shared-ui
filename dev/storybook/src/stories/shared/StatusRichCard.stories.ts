@@ -1,10 +1,12 @@
 import { h } from "vue";
 import type { Meta, StoryObj } from '@storybook/vue3-vite';
-import { fn } from "storybook/test";
+import { expect, fn } from "storybook/test";
 
 import FSStatusRichCard from "@dative-gpi/foundation-shared-components/components/deviceOrganisations/FSStatusRichCard.vue";
 import FSChip from "@dative-gpi/foundation-shared-components/components/FSChip.vue";
 import FSIcon from "@dative-gpi/foundation-shared-components/components/FSIcon.vue";
+
+import { captureVueWarnings } from "../utils/vueWarnings";
 
 import StatusRichCardFooter from "./examples/StatusRichCardFooter.vue";
 import StatusRichCardFooterSource from "./examples/StatusRichCardFooter.vue?raw";
@@ -40,7 +42,6 @@ export const Default: Story = {
       enqueuedTimestamp: 1726547952000,
       processedTimestamp: 1726547958156,
     },
-    title: undefined,
     titleClamp: 2,
     fillBackground: false
   },
@@ -67,6 +68,8 @@ export const Corner: Story = {
   parameters: { controls: { disable: true }, docs: { source: { code: StatusRichCardCornerSource } } }
 }
 
+// Sans groupe de statut (le modèle seul), la carte s'affiche sans avertissement de Vue : `statusGroup` est optionnel.
+let clickableWarnings: ReturnType<typeof captureVueWarnings>;
 export const Clickable: Story = {
   args: {
     modelStatus: {
@@ -77,12 +80,18 @@ export const Clickable: Story = {
       colorDefault: '#00ff00',
       showDefault: true
     },
-    statusGroup: undefined,
-    title: undefined,
     titleClamp: 2,
-    color: undefined,
     fillBackground: true,
     onClick: fn()
+  },
+  beforeEach: () => {
+    clickableWarnings = captureVueWarnings();
+    return clickableWarnings.restore;
+  },
+  play: async ({ canvas, userEvent, args }) => {
+    await userEvent.click(await canvas.findByText("Status label"));
+    await expect(args.onClick).toHaveBeenCalledTimes(1);
+    await expect(clickableWarnings.messages()).toEqual([]);
   },
   render: (args) => ({
     components: { FSStatusRichCard, FSChip, FSIcon },
@@ -117,9 +126,7 @@ export const OtherClickable: Story = {
       enqueuedTimestamp: 1726547952000,
       processedTimestamp: 1726547958156,
     },
-    title: undefined,
     titleClamp: 2,
-    color: undefined,
     fillBackground: true
   },
   render: (args) => ({
