@@ -1,9 +1,13 @@
+import { h } from "vue";
 import type { Meta, StoryObj } from '@storybook/vue3-vite';
 import { expect, fn } from "storybook/test";
 
 import { findTileCheckbox } from "../../utils/selection";
 
 import FSFolderTile from "@dative-gpi/foundation-core-components/components/tiles/FSFolderTile.vue";
+
+import FolderVariations from "./examples/FolderVariations.vue";
+import FolderVariationsSource from "./examples/FolderVariations.vue?raw";
 
 const meta = {
   title: 'Core/Components/Tiles/Folder',
@@ -17,42 +21,15 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Variations: Story = {
+export const Default: Story = {
   args: {
-    args: {
-      values: [
-          "1",
-          "2",
-          "3",
-          "6",
-          "7"
-      ],
-      selected: [
-        false,
-        false,
-        false,
-        false,
-        false
-      ]
-    }
-  },
-  render: (args) => ({
-    components: { FSFolderTile },
-    props: Object.keys(args),
-    setup() {
-      return { ...args };
-    },
-    template: `
-    <div style="display: flex; gap: 10px; flex-wrap: wrap; width: 100vw;">
-      <FSFolderTile
-        v-for="(folderId, index) in args.values"
-        :key="index"
-        :folderId="folderId"
-        @auxclick="args.values.pop()"
-        v-model="args.selected[index]"
-      />
-    </div>`
-  })
+    folderId: "1"
+  }
+};
+
+export const Variations: Story = {
+  render: () => h(FolderVariations),
+  parameters: { controls: { disable: true }, docs: { source: { code: FolderVariationsSource } } }
 }
 
 // Le parent reçoit un seul update:modelValue par clic (relais sans `emits` = deux appels).

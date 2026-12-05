@@ -1,9 +1,13 @@
+import { h } from "vue";
 import type { Meta, StoryObj } from '@storybook/vue3-vite';
 import { expect, fn } from "storybook/test";
 
 import { findTileCheckbox } from "../../utils/selection";
 
 import FSGroupTile from "@dative-gpi/foundation-core-components/components/tiles/FSGroupTile.vue";
+
+import GroupVariations from "./examples/GroupVariations.vue";
+import GroupVariationsSource from "./examples/GroupVariations.vue?raw";
 
 const meta = {
   title: 'Core/Components/Tiles/Group',
@@ -17,35 +21,15 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Variations: Story = {
+export const Default: Story = {
   args: {
-    args: {
-      values: [
-          "1",
-          "2"
-      ],
-      selected: [
-        false,
-        false
-      ]
-    }
-  },
-  render: (args) => ({
-    components: { FSGroupTile },
-    props: Object.keys(args),
-    setup() {
-      return { ...args };
-    },
-    template: `
-    <div style="display: flex; gap: 10px; flex-wrap: wrap; width: 100vw;">
-      <FSGroupTile
-        v-for="(groupId, index) in args.values"
-        :key="index"
-        :groupId="groupId"
-        v-model="args.selected[index]"
-      />
-    </div>`
-  })
+    groupId: "1"
+  }
+};
+
+export const Variations: Story = {
+  render: () => h(GroupVariations),
+  parameters: { controls: { disable: true }, docs: { source: { code: GroupVariationsSource } } }
 }
 
 // Le parent reçoit un seul update:modelValue par clic (relais sans `emits` = deux appels).
