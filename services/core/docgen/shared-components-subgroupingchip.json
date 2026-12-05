@@ -927,12 +927,23 @@
               "name": "color",
               "description": "",
               "type": {
-                "name": "string",
+                "name": "union",
+                "value": [
+                  {
+                    "name": "string",
+                    "required": false
+                  },
+                  {
+                    "name": "other",
+                    "value": "string[]",
+                    "required": false
+                  }
+                ],
                 "required": false
               },
               "table": {
                 "type": {
-                  "summary": "string"
+                  "summary": "string | string[]"
                 },
                 "defaultValue": {
                   "summary": "ColorEnum.Primary"
@@ -1060,11 +1071,11 @@
               "description": "",
               "type": {
                 "name": "other",
-                "value": "LooseRequired<Readonly<ExtractPropTypes<{ prependIcon: { type: PropType<string | null>; required: false; default: null; }; label: { type: PropType<string | null>; required: false; default: null; }; appendIcon: { type: PropType<string | null>; required: false; default: null; }; height: { type: PropType<string | number | string[] | number[] | null>; required: false; default: () => number[]; }; variant: { type: PropType<CardVariant>; required: false; default: CardVariants; }; color: { type: PropType<string>; required: false; default: ColorEnum; }; align: { type: PropType<\"top-left\" | \"top-center\" | \"top-right\" | \"center-left\" | \"center-center\" | \"center-right\" | \"bottom-left\" | \"bottom-center\" | \"bottom-right\">; required: false; default: string; }; }>> & Readonly<{ onClick?: ((...args: any[]) => any) | undefined; }> & {}>"
+                "value": "LooseRequired<Readonly<ExtractPropTypes<{ prependIcon: { type: PropType<string | null>; required: false; default: null; }; label: { type: PropType<string | null>; required: false; default: null; }; appendIcon: { type: PropType<string | null>; required: false; default: null; }; height: { type: PropType<string | number | string[] | number[] | null>; required: false; default: () => number[]; }; variant: { type: PropType<CardVariant>; required: false; default: CardVariants; }; color: { type: PropType<string | string[]>; required: false; default: ColorEnum; }; align: { type: PropType<\"top-left\" | \"top-center\" | \"top-right\" | \"center-left\" | \"center-center\" | \"center-right\" | \"bottom-left\" | \"bottom-center\" | \"bottom-right\">; required: false; default: string; }; }>> & Readonly<{ onClick?: ((...args: any[]) => any) | undefined; }> & {}>"
               },
               "table": {
                 "type": {
-                  "summary": "LooseRequired<Readonly<ExtractPropTypes<{ prependIcon: { type: PropType<string | null>; required: false; default: null; }; label: { type: PropType<string | null>; required: false; default: null; }; appendIcon: { type: PropType<string | null>; required: false; default: null; }; height: { type: PropType<string | number | string[] | number[] | null>; required: false; default: () => number[]; }; variant: { type: PropType<CardVariant>; required: false; default: CardVariants; }; color: { type: PropType<string>; required: false; default: ColorEnum; }; align: { type: PropType<\"top-left\" | \"top-center\" | \"top-right\" | \"center-left\" | \"center-center\" | \"center-right\" | \"bottom-left\" | \"bottom-center\" | \"bottom-right\">; required: false; default: string; }; }>> & Readonly<{ onClick?: ((...args: any[]) => any); }> & {}>"
+                  "summary": "LooseRequired<Readonly<ExtractPropTypes<{ prependIcon: { type: PropType<string | null>; required: false; default: null; }; label: { type: PropType<string | null>; required: false; default: null; }; appendIcon: { type: PropType<string | null>; required: false; default: null; }; height: { type: PropType<string | number | string[] | number[] | null>; required: false; default: () => number[]; }; variant: { type: PropType<CardVariant>; required: false; default: CardVariants; }; color: { type: PropType<string | string[]>; required: false; default: ColorEnum; }; align: { type: PropType<\"top-left\" | \"top-center\" | \"top-right\" | \"center-left\" | \"center-center\" | \"center-right\" | \"bottom-left\" | \"bottom-center\" | \"bottom-right\">; required: false; default: string; }; }>> & Readonly<{ onClick?: ((...args: any[]) => any); }> & {}>"
                 },
                 "category": "exposed"
               },
@@ -1073,7 +1084,7 @@
               }
             }
           },
-          "apiDescription": "## Props\n\n```\nexport type FSChipProps = {\n  /** @default null */\n  label?: string | null;\n  /** @default \"center-center\" */\n  align?: \"top-left\" | \"top-center\" | \"top-right\" | \"center-left\" | \"center-center\" | \"center-right\" | \"bottom-left\" | \"bottom-center\" | \"bottom-right\";\n  /** @default [24, 20] */\n  height?: string | number | string[] | number[] | null;\n  /** @default CardVariants.Full */\n  variant?: CardVariant;\n  /** @default ColorEnum.Primary */\n  color?: string;\n  /** @default null */\n  prependIcon?: string | null;\n  /** @default null */\n  appendIcon?: string | null;\n}\n```\n\n## Events\n\n```\nexport type FSChipEvents = {\n  click: any[];\n}\n```\n\n## Slots\n\nEach slot is typed with the props it passes to its content.\n\n```\nexport type FSChipSlots = {\n  prepend: { color: unknown; contentVariant: unknown };\n  default: { color: unknown; contentVariant: unknown };\n  append: { color: unknown; contentVariant: unknown };\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSChipExposed = {\n  props: LooseRequired<Readonly<ExtractPropTypes<{ prependIcon: { type: PropType<string | null>; required: false; default: null; }; label: { type: PropType<string | null>; required: false; default: null; }; appendIcon: { type: PropType<string | null>; required: false; default: null; }; height: { type: PropType<string | number | string[] | number[] | null>; required: false; default: () => number[]; }; variant: { type: PropType<CardVariant>; required: false; default: CardVariants; }; color: { type: PropType<string>; required: false; default: ColorEnum; }; align: { type: PropType<\"top-left\" | \"top-center\" | \"top-right\" | \"center-left\" | \"center-center\" | \"center-right\" | \"bottom-left\" | \"bottom-center\" | \"bottom-right\">; required: false; default: string; }; }>> & Readonly<{ onClick?: ((...args: any[]) => any) | undefined; }> & {}>;\n}\n```",
+          "apiDescription": "## Props\n\n```\nexport type FSChipProps = {\n  /** @default null */\n  label?: string | null;\n  /** @default \"center-center\" */\n  align?: \"top-left\" | \"top-center\" | \"top-right\" | \"center-left\" | \"center-center\" | \"center-right\" | \"bottom-left\" | \"bottom-center\" | \"bottom-right\";\n  /** @default [24, 20] */\n  height?: string | number | string[] | number[] | null;\n  /** @default CardVariants.Full */\n  variant?: CardVariant;\n  /** @default ColorEnum.Primary */\n  color?: string | string[];\n  /** @default null */\n  prependIcon?: string | null;\n  /** @default null */\n  appendIcon?: string | null;\n}\n```\n\n## Events\n\n```\nexport type FSChipEvents = {\n  click: any[];\n}\n```\n\n## Slots\n\nEach slot is typed with the props it passes to its content.\n\n```\nexport type FSChipSlots = {\n  prepend: { color: unknown; contentVariant: unknown };\n  default: { color: unknown; contentVariant: unknown };\n  append: { color: unknown; contentVariant: unknown };\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSChipExposed = {\n  props: LooseRequired<Readonly<ExtractPropTypes<{ prependIcon: { type: PropType<string | null>; required: false; default: null; }; label: { type: PropType<string | null>; required: false; default: null; }; appendIcon: { type: PropType<string | null>; required: false; default: null; }; height: { type: PropType<string | number | string[] | number[] | null>; required: false; default: () => number[]; }; variant: { type: PropType<CardVariant>; required: false; default: CardVariants; }; color: { type: PropType<string | string[]>; required: false; default: ColorEnum; }; align: { type: PropType<\"top-left\" | \"top-center\" | \"top-right\" | \"center-left\" | \"center-center\" | \"center-right\" | \"bottom-left\" | \"bottom-center\" | \"bottom-right\">; required: false; default: string; }; }>> & Readonly<{ onClick?: ((...args: any[]) => any) | undefined; }> & {}>;\n}\n```",
           "renderer": "vue3"
         }
       }

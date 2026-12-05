@@ -1,0 +1,105 @@
+import{u as s,j as e,M as d}from"./blocks-DN984PPQ.js";import"./preload-helper-Dp1pzeXC.js";import"./iframe-ppFgzJ8E.js";function i(o){const n={a:"a",code:"code",h1:"h1",h2:"h2",h3:"h3",li:"li",p:"p",pre:"pre",strong:"strong",ul:"ul",...s(),...o.components};return e.jsxs(e.Fragment,{children:[e.jsx(d,{title:"Foundation-UI/Releases"}),`
+`,e.jsx(n.h1,{id:"releases",children:"Releases"}),`
+`,e.jsxs(n.p,{children:["What changes for an application that uses ",e.jsx(n.code,{children:"@dative-gpi/foundation-*"}),`, version by version, newest first.
+Each entry says what changed, what to check or change in your code, and which story shows it.`]}),`
+`,e.jsxs(n.p,{children:["The rest of this Storybook documents the latest ",e.jsx(n.code,{children:"main"}),`. An application pinned to an older version may not have
+what it shows yet: check here since which version a prop, an event or a behaviour exists.`]}),`
+`,e.jsx(n.h2,{id:"next-version-unreleased-after-1140",children:"Next version (unreleased, after 1.1.40)"}),`
+`,e.jsxs(n.h3,{id:"undeclared-attributes-reach-a-component-once-761",children:["Undeclared attributes reach a component once (",e.jsx(n.a,{href:"https://github.com/Dative-GPI/foundation-shared-ui/pull/761",rel:"nofollow",children:"#761"}),")"]}),`
+`,e.jsxs(n.p,{children:["21 components relay their attributes to an inner element: the fields (",e.jsx(n.code,{children:"FSTextField"}),", ",e.jsx(n.code,{children:"FSSelectField"}),", ",e.jsx(n.code,{children:"FSTagField"}),`,
+`,e.jsx(n.code,{children:"FSTextArea"}),", ",e.jsx(n.code,{children:"FSTimeField"}),", ",e.jsx(n.code,{children:"FSTreeViewField"}),"…), ",e.jsx(n.code,{children:"FSCheckbox"}),", ",e.jsx(n.code,{children:"FSRadio"}),", ",e.jsx(n.code,{children:"FSSwitch"}),", ",e.jsx(n.code,{children:"FSSlider"}),", ",e.jsx(n.code,{children:"FSRangeSlider"}),`, the
+`,e.jsx(n.code,{children:"FSButtonFile*"})," buttons and ",e.jsx(n.code,{children:"FSButton"})," with ",e.jsx(n.code,{children:'variant="icon"'}),`. Each attribute used to reach both the root and the inner
+element. Now:`]}),`
+`,e.jsxs(n.ul,{children:[`
+`,e.jsxs(n.li,{children:["an undeclared ",e.jsx(n.code,{children:"class"})," or ",e.jsx(n.code,{children:"style"})," applies to the ",e.jsx(n.strong,{children:"root only"}),";"]}),`
+`,e.jsxs(n.li,{children:["an undeclared listener (",e.jsx(n.code,{children:"@keydown"}),", ",e.jsx(n.code,{children:"@keyup"}),"…) is bound to the ",e.jsx(n.strong,{children:"inner element only"}),", so it runs once instead of twice;"]}),`
+`,e.jsxs(n.li,{children:["every other attribute (",e.jsx(n.code,{children:"id"}),", ",e.jsx(n.code,{children:"name"}),", ",e.jsx(n.code,{children:"aria-*"}),"…) still reaches both."]}),`
+`]}),`
+`,e.jsx(n.p,{children:"To check in your application:"}),`
+`,e.jsxs(n.ul,{children:[`
+`,e.jsxs(n.li,{children:["a ",e.jsx(n.code,{children:"style"})," or ",e.jsx(n.code,{children:"class"}),` that adds spacing or size: it applied twice, it now applies once. For example
+`,e.jsx(n.code,{children:'<FSSwitch style="padding-top: 32px">'})," moved the switch 32 px below its label; it now lines up with it;"]}),`
+`,e.jsxs(n.li,{children:["a ",e.jsx(n.code,{children:"style"})," that rotates or moves an icon button (",e.jsx(n.code,{children:'variant="icon"'}),"): two rotations of 180° showed none, one now shows;"]}),`
+`,e.jsx(n.li,{children:"a handler that guarded against being called twice can drop the guard;"}),`
+`,e.jsx(n.li,{children:"on mobile, select, autocomplete, date and tree-view fields open their overlay on a tap on the input, not on the label."}),`
+`]}),`
+`,e.jsxs(n.h3,{id:"parents-receive-each-event-once-762",children:["Parents receive each event once (",e.jsx(n.a,{href:"https://github.com/Dative-GPI/foundation-shared-ui/pull/762",rel:"nofollow",children:"#762"}),")"]}),`
+`,e.jsx(n.p,{children:"These components relayed an event without declaring it, so the parent's handler ran twice:"}),`
+`,e.jsxs(n.ul,{children:[`
+`,e.jsxs(n.li,{children:[e.jsx(n.code,{children:"update:modelValue"}),": ",e.jsx(n.code,{children:"FSFolderTile"}),", ",e.jsx(n.code,{children:"FSGroupTile"}),", ",e.jsx(n.code,{children:"FSDashboardOrganisationTile"}),", ",e.jsx(n.code,{children:"FSDashboardOrganisationTypeTile"}),`,
+`,e.jsx(n.code,{children:"FSDashboardShallowTile"}),", ",e.jsx(n.code,{children:"FSUserOrganisationTile"}),", ",e.jsx(n.code,{children:"FSServiceAccountOrganisationTile"}),", ",e.jsx(n.code,{children:"FSTilePlaylistsList"}),`,
+`,e.jsx(n.code,{children:"FSTileUserOrganisationsList"}),", ",e.jsx(n.code,{children:"FSSlider"}),";"]}),`
+`,e.jsxs(n.li,{children:[e.jsx(n.code,{children:"error"}),": ",e.jsx(n.code,{children:"FSImageUI"}),"."]}),`
+`]}),`
+`,e.jsx(n.p,{children:"A handler that toggled a value cancelled itself; one that assigns the new value sees no difference:"}),`
+`,e.jsx(n.pre,{children:e.jsx(n.code,{className:"language-vue",children:`<template>
+  <FSFolderTile
+    :folderId="folderId"
+    :modelValue="selected"
+    @update:modelValue="onSelect"
+  />
+</template>
+
+<script lang="ts">
+import { defineComponent, ref } from "vue";
+
+import FSFolderTile from "@dative-gpi/foundation-core-components/components/tiles/FSFolderTile.vue";
+
+export default defineComponent({
+  name: "FolderPicker",
+  components: { FSFolderTile },
+  props: {
+    folderId: { type: String, required: true }
+  },
+  setup() {
+    const selected = ref(false);
+
+    // Assign the value the event carries: right before and after this release.
+    // \`selected.value = !selected.value\` toggled twice before this release, so it did nothing.
+    const onSelect = (value: boolean): void => {
+      selected.value = value;
+    };
+
+    return { selected, onSelect };
+  }
+});
+<\/script>
+`})}),`
+`,e.jsxs(n.p,{children:["Stories that check it: ",e.jsx(n.code,{children:"core-components-tiles-folder--selection-emits-once"}),", ",e.jsx(n.code,{children:"shared-components-slider--change-emits-once"}),`,
+`,e.jsx(n.code,{children:"shared-components-imageui--load-error-emits-once"}),"."]}),`
+`,e.jsx(n.h3,{id:"other-fixes",children:"Other fixes"}),`
+`,e.jsxs(n.ul,{children:[`
+`,e.jsxs(n.li,{children:[e.jsx(n.code,{children:"FSInstantPicker"}),", ",e.jsx(n.code,{children:"FSRangePicker"}),`: the playback timer stops when the picker is unmounted (stories
+`,e.jsx(n.code,{children:"shared-components-instantpicker--stops-playing-when-unmounted"}),", ",e.jsx(n.code,{children:"shared-components-rangepicker--stops-playing-when-unmounted"}),")."]}),`
+`,e.jsxs(n.li,{children:[e.jsx(n.code,{children:"FSFolderTile"})," shows its number of dashboards (it always showed 0)."]}),`
+`,e.jsxs(n.li,{children:[e.jsx(n.code,{children:"FSDialog"})," applies a responsive width given as an array."]}),`
+`,e.jsxs(n.li,{children:[e.jsx(n.code,{children:"WIDGET_TEMPLATE_URL"})," and ",e.jsx(n.code,{children:"NOTIFICATION_URL"})," encode their id, like the other URL functions."]}),`
+`,e.jsxs(n.li,{children:["25 components carried a wrong or no ",e.jsx(n.code,{children:"name"}),": Vue warnings and devtools now show the right one."]}),`
+`]}),`
+`,e.jsx(n.h3,{id:"api-changes",children:"API changes"}),`
+`,e.jsxs(n.ul,{children:[`
+`,e.jsxs(n.li,{children:[e.jsx(n.code,{children:"FSChatBot"}),", ",e.jsx(n.code,{children:"FSDialogChatBotUsageLimitBody"}),", ",e.jsx(n.code,{children:"FSChatbotUsageMenu"})," emit ",e.jsx(n.code,{children:"click:askForAuthorization"}),` instead of
+`,e.jsx(n.code,{children:"click:ask-for-authorization"}),". Nothing to do: ",e.jsx(n.code,{children:"@click:ask-for-authorization"})," in a template still works."]}),`
+`,e.jsxs(n.li,{children:[e.jsx(n.code,{children:"useMagicFieldProvider"})," and ",e.jsx(n.code,{children:"useDataTables"})," move from ",e.jsx(n.code,{children:"@dative-gpi/foundation-core-services"}),` to
+`,e.jsx(n.code,{children:"@dative-gpi/foundation-core-components/composables"}),": change the import."]}),`
+`,e.jsxs(n.li,{children:[e.jsx(n.code,{children:"FSEditImageUI"})," ",e.jsx(n.code,{children:"aspectRatio"})," is a ",e.jsx(n.code,{children:"number"}),"."]}),`
+`,e.jsxs(n.li,{children:[e.jsx(n.code,{children:"FSMenu"})," ",e.jsx(n.code,{children:"scrollStrategy"})," takes Vuetify's values only."]}),`
+`,e.jsxs(n.li,{children:[e.jsx(n.code,{children:"FSChip"})," ",e.jsx(n.code,{children:"color"})," also takes an array of colors, as the ",e.jsx(n.code,{children:"gradient"})," variant needs (like ",e.jsx(n.code,{children:"FSCard"}),`); a color string outside
+`,e.jsx(n.code,{children:"ColorEnum"})," still works (story ",e.jsx(n.code,{children:"shared-components-chip--gradient"}),"). The ",e.jsx(n.code,{children:"color"}),` its slots receive has the same type.
+Nothing to do, unless a slot passes that `,e.jsx(n.code,{children:"color"})," on to a prop that only takes one color."]}),`
+`,e.jsxs(n.li,{children:[e.jsx(n.code,{children:"FSDataTable"})," ",e.jsx(n.code,{children:"items"})," is declared and required."]}),`
+`,e.jsxs(n.li,{children:["Router targets take a ",e.jsx(n.code,{children:"RouteLocationRaw"}),", like ",e.jsx(n.code,{children:"<RouterLink :to>"})," and ",e.jsx(n.code,{children:"router.push"}),`: a path string, a named route with
+params or a location object. `,e.jsx(n.code,{children:"to"})," of ",e.jsx(n.code,{children:"FSButton"}),", ",e.jsx(n.code,{children:"FSCard"}),", ",e.jsx(n.code,{children:"FSLink"}),", ",e.jsx(n.code,{children:"FSRouterLink"}),", ",e.jsx(n.code,{children:"FSMapMarker"}),", ",e.jsx(n.code,{children:"FSTile"}),` (a string
+used to raise a Vue warning, story `,e.jsx(n.code,{children:"shared-components-link--to-path"}),"), and ",e.jsx(n.code,{children:"itemTo"})," of the ",e.jsx(n.code,{children:"FSBase*List"}),`,
+`,e.jsx(n.code,{children:"FSBase*Explorer"})," and ",e.jsx(n.code,{children:"FSSubgroupingsChipGroup"})," components (it returned a ",e.jsx(n.code,{children:"Partial<RouteLocation>"}),`). Nothing to do: a
+cast written to get past the types can go.`]}),`
+`,e.jsxs(n.li,{children:[e.jsx(n.code,{children:'font="text-h4"'})," is removed from ",e.jsx(n.code,{children:"FSText"}),", ",e.jsx(n.code,{children:"FSLabel"})," and ",e.jsx(n.code,{children:"FSDivider"}),", as from the design system: use another font."]}),`
+`,e.jsxs(n.li,{children:[e.jsx(n.code,{children:"useRouting"})," also accepts any ",e.jsx(n.code,{children:"RouteLocationRaw"}),". Nothing to do."]}),`
+`,e.jsxs(n.li,{children:["Props that hold an optional value accept ",e.jsx(n.code,{children:"null"}),`, the library's "no value": `,e.jsx(n.code,{children:"FSAggregationSelector"})," ",e.jsx(n.code,{children:"modelValue"}),`
+(default `,e.jsx(n.code,{children:"null"}),"), ",e.jsx(n.code,{children:"FSRadioGroup"})," ",e.jsx(n.code,{children:"modelValue"}),", ",e.jsx(n.code,{children:"FSDeviceOrganisationTileUI"})," ",e.jsx(n.code,{children:"deviceConnectivity"}),`, and
+`,e.jsx(n.code,{children:"FSTimeStepField"})," ",e.jsx(n.code,{children:"modelValue"}),", which is no longer required (default ",e.jsx(n.code,{children:"null"}),`, story
+`,e.jsx(n.code,{children:"shared-components-input-fields-timestepfield--empty"}),"). ",e.jsx(n.code,{children:"FSAutocompleteField"})," takes a number ",e.jsx(n.code,{children:"modelValue"}),`
+without a Vue warning, as `,e.jsx(n.code,{children:"FSAggregationSelector"})," and ",e.jsx(n.code,{children:"FSPlotPerSelector"}),` give it (story
+`,e.jsx(n.code,{children:"shared-components-selects-aggregationselector--selected"}),"). Nothing to do: a cast or an ",e.jsx(n.code,{children:"?? undefined"}),` written to get
+past the types can go.`]}),`
+`]})]})}function l(o={}){const{wrapper:n}={...s(),...o.components};return n?e.jsx(n,{...o,children:e.jsx(i,{...o})}):i(o)}export{l as default};

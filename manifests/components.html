@@ -620,7 +620,7 @@
 <header>
   <div class="wrap">
     <h1>Manifest Debugger</h1>
-    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">4/206 API errors</a><a class="filter-pill info" data-k="infos" href="#filter-infos">206/206 infos</a><a class="filter-pill" data-k="no-api" href="#filter-no-api">3/206 without API description</a><span class="filter-pill ok" aria-disabled="true">462 stories ok</span><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">182/462 incomplete snippets</a><a class="filter-pill ok" data-k="docs" href="#filter-docs">1 doc ok</a></div>
+    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">4/206 API errors</a><a class="filter-pill info" data-k="infos" href="#filter-infos">206/206 infos</a><a class="filter-pill" data-k="no-api" href="#filter-no-api">3/206 without API description</a><span class="filter-pill ok" aria-disabled="true">463 stories ok</span><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">183/463 incomplete snippets</a><a class="filter-pill ok" data-k="docs" href="#filter-docs">1 doc ok</a></div>
   </div>
 </header>
 <main>
@@ -2635,8 +2635,6 @@ export type FSAutocompleteChartProps = {
   label?: string | null;
   /** @default false */
   multiple?: boolean;
-  /** @default false */
-  toggleSetDisabled?: boolean;
   /** @default null */
   chartOrganisationTypeFilters?: ChartOrganisationTypeFilters;
   /** @default null */
@@ -2645,6 +2643,8 @@ export type FSAutocompleteChartProps = {
   ignoreChartOrganisationTypes?: boolean;
   /** @default false */
   ignoreChartOrganisations?: boolean;
+  /** @default false */
+  toggleSetDisabled?: boolean;
 }
 ```
 
@@ -2776,10 +2776,10 @@ export type FSAutocompleteDashboardProps = {
   label?: string | null;
   /** @default false */
   multiple?: boolean;
-  /** @default null */
-  dashboardOrganisationFilters?: DashboardOrganisationFilters;
   /** @default false */
   toggleSetDisabled?: boolean;
+  /** @default null */
+  dashboardOrganisationFilters?: DashboardOrganisationFilters;
   /** @default null */
   dashboardOrganisationTypeFilters?: DashboardOrganisationTypeFilters;
   /** @default null */
@@ -2917,10 +2917,10 @@ export type FSAutocompleteDashboardOrganisationProps = {
   label?: string | null;
   /** @default false */
   multiple?: boolean;
-  /** @default null */
-  dashboardOrganisationFilters?: DashboardOrganisationFilters;
   /** @default false */
   toggleSetDisabled?: boolean;
+  /** @default null */
+  dashboardOrganisationFilters?: DashboardOrganisationFilters;
 }
 ```
 
@@ -6775,14 +6775,14 @@ export type FSBaseDashboardOrganisationTypesListModels = {
 
 ```
 export type FSBaseDashboardOrganisationTypesListProps = {
+  /** @default undefined */
+  dashboardOrganisationTypeFilters?: DashboardOrganisationTypeFilters;
   /** @default true */
   selectable?: boolean;
   /** @default false */
   singleSelect?: boolean;
   /** @default null */
   tableCode?: string | null;
-  /** @default undefined */
-  dashboardOrganisationTypeFilters?: DashboardOrganisationTypeFilters;
   itemTo?: ((item: DashboardOrganisationTypeInfos) =&gt; RouteLocationRaw);
 }
 ```
@@ -6956,6 +6956,8 @@ export type FSBaseDashboardsExplorerModels = {
 
 ```
 export type FSBaseDashboardsExplorerProps = {
+  /** @default false */
+  root?: boolean;
   /** @default true */
   selectable?: boolean;
   /** @default false */
@@ -6975,8 +6977,6 @@ export type FSBaseDashboardsExplorerProps = {
   tableCode?: string | null;
   /** @default true */
   recursiveSearch?: boolean;
-  /** @default false */
-  root?: boolean;
   itemTo?: ((item: DashboardExplorerElementInfos) =&gt; RouteLocationRaw);
 }
 ```
@@ -7646,6 +7646,8 @@ export type FSBaseDevicesExplorerModels = {
 ```
 export type FSBaseDevicesExplorerProps = {
   /** @default true */
+  root?: boolean;
+  /** @default true */
   selectable?: boolean;
   /** @default false */
   singleSelect?: boolean;
@@ -7659,8 +7661,6 @@ export type FSBaseDevicesExplorerProps = {
   connectedOnly?: boolean;
   /** @default true */
   recursiveSearch?: boolean;
-  /** @default true */
-  root?: boolean;
   itemTo?: ((item: DeviceExplorerElementInfos) =&gt; RouteLocationRaw);
 }
 ```
@@ -13254,7 +13254,7 @@ export default defineComponent({
   no-error
   has-info
   no-story-error
-  no-story-warning
+  has-story-warning
   
   no-doc-error"
   role="listitem"
@@ -13265,7 +13265,7 @@ export default defineComponent({
       <div class="badges">
         <label for="c-65-shared-components-chip-props" class="badge ok as-toggle">API description</label>
         <label for="c-65-shared-components-chip-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-65-shared-components-chip-stories" class="badge ok as-toggle">2 stories</label>
+        <label for="c-65-shared-components-chip-stories" class="badge ok as-toggle">3 stories · 1 incomplete</label>
         
         
       </div>
@@ -13318,7 +13318,7 @@ export type FSChipProps = {
   /** @default CardVariants.Full */
   variant?: CardVariant;
   /** @default ColorEnum.Primary */
-  color?: string;
+  color?: string | string[];
   /** @default null */
   prependIcon?: string | null;
   /** @default null */
@@ -13352,7 +13352,7 @@ Available on the component instance through a template ref.
 
 ```
 export type FSChipExposed = {
-  props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ prependIcon: { type: PropType&lt;string | null&gt;; required: false; default: null; }; label: { type: PropType&lt;string | null&gt;; required: false; default: null; }; appendIcon: { type: PropType&lt;string | null&gt;; required: false; default: null; }; height: { type: PropType&lt;string | number | string[] | number[] | null&gt;; required: false; default: () =&gt; number[]; }; variant: { type: PropType&lt;CardVariant&gt;; required: false; default: CardVariants; }; color: { type: PropType&lt;string&gt;; required: false; default: ColorEnum; }; align: { type: PropType&lt;&quot;top-left&quot; | &quot;top-center&quot; | &quot;top-right&quot; | &quot;center-left&quot; | &quot;center-center&quot; | &quot;center-right&quot; | &quot;bottom-left&quot; | &quot;bottom-center&quot; | &quot;bottom-right&quot;&gt;; required: false; default: string; }; }&gt;&gt; &amp; Readonly&lt;{ onClick?: ((...args: any[]) =&gt; any) | undefined; }&gt; &amp; {}&gt;;
+  props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ prependIcon: { type: PropType&lt;string | null&gt;; required: false; default: null; }; label: { type: PropType&lt;string | null&gt;; required: false; default: null; }; appendIcon: { type: PropType&lt;string | null&gt;; required: false; default: null; }; height: { type: PropType&lt;string | number | string[] | number[] | null&gt;; required: false; default: () =&gt; number[]; }; variant: { type: PropType&lt;CardVariant&gt;; required: false; default: CardVariants; }; color: { type: PropType&lt;string | string[]&gt;; required: false; default: ColorEnum; }; align: { type: PropType&lt;&quot;top-left&quot; | &quot;top-center&quot; | &quot;top-right&quot; | &quot;center-left&quot; | &quot;center-center&quot; | &quot;center-right&quot; | &quot;bottom-left&quot; | &quot;bottom-center&quot; | &quot;bottom-right&quot;&gt;; required: false; default: string; }; }&gt;&gt; &amp; Readonly&lt;{ onClick?: ((...args: any[]) =&gt; any) | undefined; }&gt; &amp; {}&gt;;
 }
 ```</code></pre>
           </div>
@@ -13644,6 +13644,22 @@ export default defineComponent({
 &lt;/script&gt;
 </code></pre>
               
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Gradient</span>
+                <span class="badge info">incomplete example</span>
+              </div>
+              
+              
+              <pre><code>&lt;script lang=&quot;ts&quot; setup&gt;
+import FSChip from &#39;@dative-gpi/foundation-shared-components/components/FSChip.vue&#39;;
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;FSChip label=&quot;Gradient&quot; variant=&quot;gradient&quot; /&gt;
+&lt;/template&gt;</code></pre>
+              <div class="snippet-warning">Incomplete snippet: `color: [ColorEnum.Primary, &quot;#00FFFF&quot;]` could not be resolved statically.</div>
             </div>
         </div>
     
@@ -35945,7 +35961,7 @@ export type FSChipProps = {
   /** @default CardVariants.Full */
   variant?: CardVariant;
   /** @default ColorEnum.Primary */
-  color?: string;
+  color?: string | string[];
   /** @default null */
   prependIcon?: string | null;
   /** @default null */
@@ -35979,7 +35995,7 @@ Available on the component instance through a template ref.
 
 ```
 export type FSChipExposed = {
-  props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ prependIcon: { type: PropType&lt;string | null&gt;; required: false; default: null; }; label: { type: PropType&lt;string | null&gt;; required: false; default: null; }; appendIcon: { type: PropType&lt;string | null&gt;; required: false; default: null; }; height: { type: PropType&lt;string | number | string[] | number[] | null&gt;; required: false; default: () =&gt; number[]; }; variant: { type: PropType&lt;CardVariant&gt;; required: false; default: CardVariants; }; color: { type: PropType&lt;string&gt;; required: false; default: ColorEnum; }; align: { type: PropType&lt;&quot;top-left&quot; | &quot;top-center&quot; | &quot;top-right&quot; | &quot;center-left&quot; | &quot;center-center&quot; | &quot;center-right&quot; | &quot;bottom-left&quot; | &quot;bottom-center&quot; | &quot;bottom-right&quot;&gt;; required: false; default: string; }; }&gt;&gt; &amp; Readonly&lt;{ onClick?: ((...args: any[]) =&gt; any) | undefined; }&gt; &amp; {}&gt;;
+  props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ prependIcon: { type: PropType&lt;string | null&gt;; required: false; default: null; }; label: { type: PropType&lt;string | null&gt;; required: false; default: null; }; appendIcon: { type: PropType&lt;string | null&gt;; required: false; default: null; }; height: { type: PropType&lt;string | number | string[] | number[] | null&gt;; required: false; default: () =&gt; number[]; }; variant: { type: PropType&lt;CardVariant&gt;; required: false; default: CardVariants; }; color: { type: PropType&lt;string | string[]&gt;; required: false; default: ColorEnum; }; align: { type: PropType&lt;&quot;top-left&quot; | &quot;top-center&quot; | &quot;top-right&quot; | &quot;center-left&quot; | &quot;center-center&quot; | &quot;center-right&quot; | &quot;bottom-left&quot; | &quot;bottom-center&quot; | &quot;bottom-right&quot;&gt;; required: false; default: string; }; }&gt;&gt; &amp; Readonly&lt;{ onClick?: ((...args: any[]) =&gt; any) | undefined; }&gt; &amp; {}&gt;;
 }
 ```</code></pre>
       
@@ -46865,6 +46881,9 @@ Stories that check it: `core-components-tiles-folder--selection-emits-once`, `sh
   `@dative-gpi/foundation-core-components/composables`: change the import.
 - `FSEditImageUI` `aspectRatio` is a `number`.
 - `FSMenu` `scrollStrategy` takes Vuetify&#39;s values only.
+- `FSChip` `color` also takes an array of colors, as the `gradient` variant needs (like `FSCard`); a color string outside
+  `ColorEnum` still works (story `shared-components-chip--gradient`). The `color` its slots receive has the same type.
+  Nothing to do, unless a slot passes that `color` on to a prop that only takes one color.
 - `FSDataTable` `items` is declared and required.
 - Router targets take a `RouteLocationRaw`, like `&lt;RouterLink :to&gt;` and `router.push`: a path string, a named route with
   params or a location object. `to` of `FSButton`, `FSCard`, `FSLink`, `FSRouterLink`, `FSMapMarker`, `FSTile` (a string

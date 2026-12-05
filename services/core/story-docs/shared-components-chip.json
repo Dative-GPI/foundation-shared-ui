@@ -58,6 +58,55 @@
           "id": "shared-components-chip--variations",
           "name": "Variations",
           "snippet": "<template>\n  <FSCol\n    gap=\"10px\"\n  >\n    <FSText>\n      {{ $tr(\"ui.examples.with-slots-default-button\", \"With slots (default & button)\") }}\n    </FSText>\n    <FSRow\n      gap=\"10px\"\n    >\n      <FSChip\n        :color=\"ColorEnum.Primary\"\n        :clickable=\"true\"\n      >\n        <FSIcon\n          size=\"s\"\n        >\n          mdi-emoticon-cool-outline\n        </FSIcon>\n        <FSSpan\n          font=\"text-overline\"\n        >\n          {{ $tr(\"ui.examples.primary-full\", \"Primary, full\") }}\n        </FSSpan>\n      </FSChip>\n      <FSChip\n        :color=\"ColorEnum.Success\"\n        variant=\"standard\"\n        :clickable=\"true\"\n      >\n        <FSSpan\n          font=\"text-overline\"\n        >\n          {{ $tr(\"ui.examples.success-standard\", \"Success, standard\") }}\n        </FSSpan>\n      </FSChip>\n      <FSChip\n        :color=\"ColorEnum.Warning\"\n        :clickable=\"true\"\n      >\n        <FSSpan\n          font=\"text-overline\"\n        >\n          {{ $tr(\"ui.examples.warning-full\", \"Warning, full\") }}\n        </FSSpan>\n      </FSChip>\n      <FSChip\n        :color=\"ColorEnum.Error\"\n        variant=\"standard\"\n        :clickable=\"true\"\n      >\n        <FSIcon\n          size=\"s\"\n        >\n          mdi-thermometer\n        </FSIcon>\n        <FSSpan\n          font=\"text-overline\"\n        >\n          {{ $tr(\"ui.examples.error-standard\", \"Error, standard\") }}\n        </FSSpan>\n      </FSChip>\n      <FSChip\n        :color=\"ColorEnum.Light\"\n        :clickable=\"true\"\n      >\n        <FSSpan\n          font=\"text-overline\"\n        >\n          {{ $tr(\"ui.examples.light-full\", \"Light, full\") }}\n        </FSSpan>\n      </FSChip>\n      <FSChip\n        :color=\"ColorEnum.Dark\"\n        variant=\"standard\"\n        :clickable=\"true\"\n      >\n        <template\n          #default=\"{ contentVariant }\"\n        >\n          <FSIcon\n            icon=\"mdi-check\"\n            :variant=\"contentVariant\"\n            :color=\"ColorEnum.Error\"\n            size=\"16\"\n          />\n          <FSSpan\n            font=\"text-button\"\n          >\n            {{ $tr(\"ui.examples.contentvariant-slot-passage\", \"contentVariant slot passage\") }}\n          </FSSpan>\n        </template>\n      </FSChip>\n    </FSRow>\n    <FSDivider />\n    <FSText>\n      {{ $tr(\"ui.examples.with-props\", \"With props\") }}\n    </FSText>\n    <FSRow\n      gap=\"10px\"\n      :wrap=\"false\"\n    >\n      <FSChip\n        :color=\"ColorEnum.Primary\"\n        variant=\"standard\"\n        :label=\"$tr('ui.examples.primary-standard', 'Primary, standard')\"\n        :clickable=\"true\"\n      />\n      <FSChip\n        :color=\"ColorEnum.Success\"\n        prependIcon=\"mdi-check\"\n        :label=\"$tr('ui.examples.success-full', 'Success, full')\"\n        :clickable=\"true\"\n      />\n      <FSChip\n        :color=\"ColorEnum.Warning\"\n        variant=\"standard\"\n        :label=\"$tr('ui.examples.warning-standard', 'Warning, standard')\"\n        :clickable=\"true\"\n      />\n      <FSChip\n        :color=\"ColorEnum.Error\"\n        :label=\"$tr('ui.examples.error-full', 'Error, full')\"\n        appendIcon=\"mdi-close\"\n        :clickable=\"true\"\n      />\n      <FSChip\n        :color=\"ColorEnum.Light\"\n        variant=\"standard\"\n        :label=\"$tr('ui.examples.light-standard', 'Light, standard')\"\n        :clickable=\"true\"\n      />\n      <FSChip\n        :color=\"ColorEnum.Dark\"\n        :label=\"$tr('ui.examples.dark-full', 'Dark, full')\"\n        :clickable=\"true\"\n      />\n    </FSRow>\n    <FSDivider />\n    <FSText>\n      {{ $tr(\"ui.examples.variants\", \"Variants\") }}\n    </FSText>\n    <FSRow\n      gap=\"10px\"\n      :wrap=\"false\"\n    >\n      <FSChip\n        width=\"200px\"\n        :color=\"ColorEnum.Primary\"\n        variant=\"standard\"\n        :label=\"$tr('ui.examples.standard', 'standard')\"\n        :clickable=\"true\"\n      />\n      <FSChip\n        width=\"200px\"\n        :color=\"ColorEnum.Primary\"\n        variant=\"standard\"\n        :border=\"false\"\n        :label=\"$tr('ui.examples.standard-no-border', 'standard no border')\"\n        :clickable=\"true\"\n      />\n      <FSChip\n        width=\"200px\"\n        :color=\"ColorEnum.Primary\"\n        variant=\"full\"\n        :label=\"$tr('ui.examples.full-default', 'full (default)')\"\n        :clickable=\"true\"\n      />\n      <FSChip\n        width=\"200px\"\n        :color=\"ColorEnum.Primary\"\n        variant=\"background\"\n        :label=\"$tr('ui.examples.background', 'background')\"\n        :clickable=\"true\"\n      />\n      <FSChip\n        width=\"200px\"\n        :color=\"[ColorEnum.Primary, 'aqua']\"\n        variant=\"gradient\"\n        :label=\"$tr('ui.examples.gradient', 'gradient')\"\n        :clickable=\"true\"\n      />\n      <FSChip\n        width=\"200px\"\n        :color=\"[ColorEnum.Primary, 'aqua']\"\n        variant=\"gradient\"\n        :label=\"$tr('ui.examples.gradient-no-border', 'gradient no border')\"\n        :border=\"false\"\n        :clickable=\"true\"\n      />\n    </FSRow>\n    <FSDivider />\n    <FSText>\n      {{ $tr(\"ui.examples.text-align\", \"Text align\") }}\n    </FSText>\n    <FSRow\n      gap=\"10px\"\n      :wrap=\"false\"\n    >\n      <FSChip\n        width=\"200px\"\n        :color=\"ColorEnum.Primary\"\n        variant=\"standard\"\n        :label=\"$tr('ui.examples.200px-with-long-labelllllllllllllllllllllllll', '200px with long labelllllllllllllllllllllllll')\"\n        :clickable=\"true\"\n      />\n      <FSChip\n        width=\"500px\"\n        align=\"center-center\"\n        :color=\"ColorEnum.Primary\"\n        variant=\"standard\"\n        :label=\"$tr('ui.examples.500px-with-align-center-center', '500px with align center-center')\"\n        :clickable=\"true\"\n      />\n    </FSRow>\n    <FSRow\n      gap=\"10px\"\n      :wrap=\"false\"\n    >\n      <FSChip\n        width=\"100%\"\n        align=\"center-left\"\n        :color=\"ColorEnum.Primary\"\n        variant=\"standard\"\n        :label=\"$tr('ui.examples.100-with-align-center-left', '100% with align center-left')\"\n        :clickable=\"true\"\n      />\n      <FSChip\n        width=\"100%\"\n        :color=\"ColorEnum.Primary\"\n        variant=\"standard\"\n        :label=\"$tr('ui.examples.100-without-align-center-left', '100% without align center-left')\"\n        :clickable=\"true\"\n      />\n    </FSRow>\n  </FSCol>\n</template>\n\n<script lang=\"ts\">\nimport { defineComponent } from \"vue\";\n\nimport { ColorEnum } from \"@dative-gpi/foundation-shared-components/models\";\n\nexport default defineComponent({\n  name: \"ChipVariations\",\n  setup() {\n    return {\n      ColorEnum\n    };\n  }\n});\n</script>\n"
+        },
+        "shared-components-chip--gradient": {
+          "id": "shared-components-chip--gradient",
+          "name": "Gradient",
+          "snippet": "<script lang=\"ts\" setup>\nimport FSChip from '@dative-gpi/foundation-shared-components/components/FSChip.vue';\n</script>\n\n<template>\n  <FSChip label=\"Gradient\" variant=\"gradient\" />\n</template>",
+          "template": [
+            "<script lang=\"ts\" setup>\nimport FSChip from '@dative-gpi/foundation-shared-components/components/FSChip.vue';\n</script>\n\n<template>\n  <FSChip",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": " label=\"Gradient\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": " variant=\"gradient\"",
+              "space": " "
+            },
+            {
+              "kind": "props",
+              "except": [
+                "label",
+                "variant",
+                "prepend",
+                "default",
+                "append"
+              ],
+              "separator": " ",
+              "spread": true,
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "slots",
+              "slots": [
+                "prepend",
+                "default",
+                "append"
+              ],
+              "indent": "    ",
+              "spread": true,
+              "tag": "FSChip",
+              "closing": " />",
+              "text": " />"
+            },
+            "\n</template>"
+          ],
+          "warning": "Incomplete snippet: `color: [ColorEnum.Primary, \"#00FFFF\"]` could not be resolved statically."
         }
       }
     }
