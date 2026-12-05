@@ -1,0 +1,19 @@
+import{ac as u,S as c,ah as S,ai as V,ak as m,m as f,ao as v,b as g,ap as b,aq as F,r as L,Q as M}from"./iframe-BWkz3moe.js";import{F as n}from"./FSSelectField-CE2XjqVU.js";import{a as p}from"./lists-Dmp0D7yf.js";import{V as $}from"./VIcon-ni9uYMG4.js";import"./preload-helper-Dp1pzeXC.js";import"./FSDialogMenu-CzsSacQ0.js";import"./FSCard-x9TF_mlB.js";import"./FSRow-BVT90Aq6.js";import"./css-DthV2IIm.js";import"./useBreakpoints-B_E0ZNeP.js";import"./FSRouterLink-BKlGeId2.js";import"./useColors-BZLP6eyM.js";import"./VProgressCircular-7Xm89zxN.js";import"./color-DNw7zZea.js";import"./intersectionObserver-C_gYZRgl.js";import"./size-MudPYcKk.js";import"./FSCol-DNgwMTem.js";import"./VDialog-CMLC_GJ_.js";import"./VOverlay-DBawod3d.js";import"./easing-DY7PVvcf.js";import"./anchor-BGOO4Sn4.js";import"./lazy-CqqP5H-f.js";import"./router-0W64Gj1q.js";import"./scopeId-CJKzNKrK.js";import"./transition-Du38m7OC.js";import"./forwardRefs-C-GTDzx5.js";import"./dialog-transition-S0c_ghjs.js";import"./VDefaultsProvider-DQoZsRbw.js";import"./FSSlideGroup-CYmEhgtF.js";import"./FSButtonNextIcon-BkGGa_q5.js";import"./FSButton-BWu-75nM.js";import"./FSText-C8cGhKZA.js";import"./useSlots-fY0k5LI2.js";import"./FSSpan-DNuaPEmR.js";import"./FSIcon-DylxsUMw.js";import"./attrs-MHE5gvkP.js";import"./VSlideGroup-CdRwRqKp.js";import"./index-CxnwP1z-.js";import"./group-D8bX04xK.js";import"./VSlideGroupItem-jxIzabHs.js";import"./FSToggleSet-CdJ2fcpd.js";import"./FSWrapGroup-CY9gkC0Z.js";import"./VInput-CQOh_CcD.js";import"./density-D00MT1Gd.js";import"./FSBaseField-N7mV4Iut.js";import"./FSTextField-Bu7t3PY8.js";import"./useRules-CQH34zgf.js";import"./VTextField-DuQim-hk.js";import"./VField-QqBXE1kS.js";import"./VLabel-DM1p1dGO.js";import"./loader-9F1vTXhP.js";import"./VProgressLinear-D9aOv36K.js";import"./rounded-E0l9Ck73.js";import"./index-Bd-Te2RF.js";import"./FSCheckbox-K534x01d.js";import"./VCheckboxBtn-CKT2KWPV.js";import"./VSelectionControl-DqnJhW3A.js";import"./index-ChQ5F09q.js";import"./FSFadeOut-wvefsOxF.js";import"./FSLoader-Cj_cPNHi.js";import"./elevation-BXbr4dMt.js";import"./FSRadio-Bd9gLhbM.js";import"./VSelect-DBurz_rO.js";import"./VList-Bqf-FEKk.js";import"./border-5am16LL9.js";import"./variant-_rBHkymP.js";import"./VImg-l5EkgzGt.js";import"./VMenu-BrOJIzrE.js";const _=u({name:"FSSelectListMode",components:{FSSelectField:n},props:{modelValue:{type:String,required:!0}},emits:["update:modelValue"],setup(t){const{$tr:o}=c(),i=[{id:p.Table,label:o("ui.common.table","Table"),icon:"mdi-format-list-bulleted"},{id:p.Iterator,label:o("ui.common.iterator","Tile"),icon:"mdi-view-grid-outline"}];return{props:t,items:i}}});function T(t,o,i,h,w,k){return v(),V(n,f({clearable:!1,items:t.items,modelValue:t.props.modelValue,"onUpdate:modelValue":o[0]||(o[0]=r=>t.$emit("update:modelValue",r))},t.$attrs),{"item-prepend":m(({item:r})=>[g($,null,{default:m(()=>[b(F(r.icon),1)]),_:2},1024)]),_:1},16,["items","modelValue"])}const d=S(_,[["render",T]]),zt={title:"Shared/Components/Selects/SelectListMode",component:d,tags:["autodocs"]},e={render:t=>({components:{FSSelectListMode:d},setup(){const o=L("iterator");return console.log(t),M(()=>t.modelValue,()=>{t.modelValue&&(o.value=t.modelValue)}),{args:t,value:o}},template:'<FSSelectListMode v-bind="args" v-model="value" />'})},At=["Variations"];var a,s,l;e.parameters={...e.parameters,docs:{...(a=e.parameters)==null?void 0:a.docs,source:{originalSource:`{
+  render: (args) => ({
+    components: { FSSelectListMode },
+    setup() {
+      const value = ref("iterator");
+
+      console.log(args);
+
+      watch(() => args.modelValue, () => {
+        if(args.modelValue) {
+          value.value = args.modelValue;
+        }
+      });
+
+      return { args, value };
+    },
+    template: \`<FSSelectListMode v-bind="args" v-model="value" />\`
+  })
+}`,...(l=(s=e.parameters)==null?void 0:s.docs)==null?void 0:l.source}}};export{e as Variations,At as __namedExportsOrder,zt as default};
