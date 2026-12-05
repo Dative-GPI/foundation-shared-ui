@@ -1,1 +1,0 @@
-import{a7 as t}from"./iframe-CqaQTXhi.js";t();const{spyOn:e}=__STORYBOOK_MODULE_TEST__,n=()=>{const r=e(console,"warn");return{messages:()=>r.mock.calls.map(s=>String(s[0])).filter(s=>s.startsWith("[Vue warn]")),restore:()=>{r.mockRestore()}}};export{n as c};
