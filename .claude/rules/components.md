@@ -37,6 +37,13 @@ paths:
 - Ses stories : un exemple `<Composant>EmptiedPart.vue` (le champ en `v-model`, la valeur affichée, un bouton « Reset » qui la remet à `null`) et une `play` qui vide une partie (le parent reçoit `null`, les autres parties restent affichées), la complète (le parent reçoit la valeur entière), puis réinitialise (le champ est vidé).
 - Un état d'affichage qui ne fait pas partie de la valeur (mois affiché d'un calendrier, page d'une table) n'est pas une partie : il ne passe pas par `useCompositeValue`.
 
+## Transaction
+- Une valeur modifiée dans un dialog ou un menu puis validée (date choisie dans un calendrier, traductions) est une transaction : rien n'est émis pendant la saisie, la valeur l'est à la validation. Elle passe par `useTransaction` (`@dative-gpi/foundation-shared-components/composables`), avec les mêmes `fromValue` / `toValue` qu'un champ composé.
+- `begin()` à chaque ouverture (`watch` sur le `dialog` ou le `menu`) : les parties (`actualParts`) sont recopiées, en profondeur, depuis la valeur du parent. Annuler ou fermer n'a rien à faire, la saisie abandonnée est oubliée. Jamais `ref(props.x)` : le dialog modifierait l'objet du parent avant la validation.
+- Le bouton de validation appelle `commit()` et se désactive avec `!canCommit` : il manque une partie requise (une date-heure sans date), et `toValue` ne la complète jamais par une valeur inventée. Le bouton d'effacement, hors du dialog, émet `null` directement.
+- Valeurs par défaut : `fromValue(null)` (création) peut préremplir des parties, visibles dans le formulaire. Une valeur existante (mise à jour) n'en reçoit jamais : un formulaire de mise à jour montre ce qui est enregistré, pas ce qu'on aurait créé.
+- Ses stories : une `play` qui modifie, annule, vérifie que le parent n'a rien reçu (ni son objet changé), puis rouvre et valide (le parent reçoit sa valeur d'origine).
+
 ## Affichage
 - Aucun `<style>` dans un composant : le SCSS vit dans `styles/`, avec des classes `fs-*`. Pas de `style="..."` littéral : une classe. `:style` seulement pour une valeur calculée (variable CSS).
 - Mise en page avec `FSRow` / `FSCol`, pas de `<div>`. Une couleur écrite dans notre code passe par `ColorEnum`, jamais par une chaîne littérale.
