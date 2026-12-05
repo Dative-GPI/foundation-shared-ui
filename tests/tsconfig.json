@@ -1,6 +1,6 @@
 {
   "extends": "@vue/tsconfig/tsconfig.dom.json",
-  "include": ["**/*.test.ts", "vitest.config.ts", "../env.d.ts", "../vite.d.ts"],
+  "include": ["**/*.test.ts", "vitest.config.ts", "../env.d.ts", "../vite.d.ts", "../src/shared/foundation-shared-components/shims-window.d.ts"],
   "compilerOptions": {
     "lib": ["ESNext", "DOM"],
     "types": ["node"],

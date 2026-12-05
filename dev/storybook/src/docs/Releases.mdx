@@ -97,6 +97,9 @@ Stories that check it: `core-components-tiles-folder--selection-emits-once`, `sh
   `@dative-gpi/foundation-core-components/composables`: change the import.
 - `FSEditImageUI` `aspectRatio` is a `number`.
 - `FSMenu` `scrollStrategy` takes Vuetify's values only.
+- `FSChip` `color` also takes an array of colors, as the `gradient` variant needs (like `FSCard`); a color string outside
+  `ColorEnum` still works (story `shared-components-chip--gradient`). The `color` its slots receive has the same type.
+  Nothing to do, unless a slot passes that `color` on to a prop that only takes one color.
 - `FSDataTable` `items` is declared and required.
 - `font="text-h4"` is removed from `FSText`, `FSLabel` and `FSDivider`, as from the design system: use another font.
 - `useRouting` also accepts any `RouteLocationRaw`. Nothing to do.
