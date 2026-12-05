@@ -8,7 +8,7 @@
     :label="props.label"
     :width="props.width"
     :style="style"
-    :modelValue="actualColor"
+    :modelValue="color"
     v-bind="$attrs"
   >
     <FSCard
@@ -23,12 +23,12 @@
         <FSIcon
           icon="mdi-circle-half"
           size="20px"
-          :color="actualColor"
+          :color="color"
         />
         <FSText
           font="text-overline"
         >
-          {{ actualColor }}
+          {{ color }}
         </FSText>
       </FSRow>
     </FSCard>
@@ -76,7 +76,7 @@
 </template>
 
 <script lang="ts">
-import { computed, defineComponent, type PropType, ref, type StyleValue, watch } from "vue";
+import { computed, defineComponent, type PropType, ref, type StyleValue } from "vue";
 
 import { getPercentageFromHex, getHexFromPercentage } from "@dative-gpi/foundation-shared-components/utils";
 import { useColors, useSlots } from "@dative-gpi/foundation-shared-components/composables";
@@ -166,9 +166,10 @@ export default defineComponent({
 
     const menu = ref(false);
 
-    const actualColor = ref("#000000");
-    const actualOpacity = ref("00");
-    const fullColor = ref("#00000000");
+    // La couleur et l'opacité se lisent dans les props : le sélecteur les donne toujours ensemble, rien à garder
+    // localement.
+    const color = computed((): string => props.modelValue ? getColors(props.modelValue).base : "#000000");
+    const fullColor = computed((): string => props.modelValue ? color.value + getHexFromPercentage(props.opacityValue) : "#00000000");
 
     const style = computed((): StyleValue => {
       if (props.disabled) {
@@ -188,38 +189,19 @@ export default defineComponent({
     });
 
     const onSubmit = (value: string) => {
-      actualColor.value = value.substring(0, 7);
-      actualOpacity.value = value.length === 9 ? value.substring(7, 9) : "FF";
-      fullColor.value = actualColor.value + actualOpacity.value;
-      emit("update:modelValue", actualColor.value);
-      emit("update:opacity", getPercentageFromHex(actualOpacity.value));
-      emit("update", { modelValue: actualColor.value, opacity: getPercentageFromHex(actualOpacity.value) });
+      const newColor = value.substring(0, 7);
+      const newOpacity = getPercentageFromHex(value.length === 9 ? value.substring(7, 9) : "FF");
+      emit("update:modelValue", newColor);
+      emit("update:opacity", newOpacity);
+      emit("update", { modelValue: newColor, opacity: newOpacity });
     };
-
-    const reset = (): void => {
-      if (props.modelValue) {
-        actualColor.value = getColors(props.modelValue)["base"];
-        actualOpacity.value = getHexFromPercentage(props.opacityValue);
-        fullColor.value = actualColor.value + actualOpacity.value;
-      }
-      else {
-        actualColor.value = "#000000";
-        actualOpacity.value = "00";
-        fullColor.value = "#00000000";
-      }
-    };
-
-    watch(() => props.modelValue, () => {
-      reset();
-    }, { immediate: true });
 
     return {
       props,
       getPercentageFromHex,
       getBasePaletteColors,
-      actualOpacity,
       activatorId,
-      actualColor,
+      color,
       fullColor,
       ColorEnum,
       onSubmit,
