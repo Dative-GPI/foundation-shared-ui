@@ -1,0 +1,117 @@
+import{ag as S,r as t,c,ah as R,ai as V,aj as M,aw as N,ak as i,m as j,aB as z,ao as T,at as P,au as Y,av as J,b as a,ap as Q,aq as W,B,s as X}from"./iframe-BjKqRKjf.js";import{t as U,F as H,a as L}from"./FSTextField-pnRmGB5F.js";import{_ as O}from"./FSButton-C7hepGYw.js";import{u as Z,C as b}from"./useColors-8Q79w0Aq.js";import{p as _,r as ee,a as K,o as re}from"./props-CkbQL5BV.js";import{F as A}from"./FSCol-CCdNWctZ.js";import{_ as p}from"./FSDivider-IUdOQRX6.js";import{T as se}from"./rules-CAloxzh3.js";import{_ as ae}from"./FSForm-DdjKxDAd.js";import{_ as oe}from"./FSRow-db5Savue.js";import{_ as le}from"./FSText-59EQn7HA.js";import"./preload-helper-Dp1pzeXC.js";import"./FSBaseField-DhCOOgo7.js";import"./FSSpan-CptWd6s3.js";import"./useBreakpoints-DAjHR5jx.js";import"./useSlots-_VsQYTYt.js";import"./useRules-DJ48aKeo.js";import"./attrs-MHE5gvkP.js";import"./VTextField-Brq70SAH.js";import"./VField-Cj8DvyzI.js";import"./index-DLxzKD-b.js";import"./transition-DYJ_HvHG.js";import"./VLabel-CFp-shOv.js";import"./VInput-CHGPHqv7.js";import"./VIcon-BFBF-o8D.js";import"./color-DQV-D7Li.js";import"./size-Dz1OuoDj.js";import"./density-DFlYXXFG.js";import"./loader-CbmABDgj.js";import"./VProgressLinear-BhuvWe8g.js";import"./intersectionObserver-CnXGshdi.js";import"./anchor-yCZ_Od4W.js";import"./rounded-ClhruRe4.js";import"./easing-DY7PVvcf.js";import"./VDefaultsProvider-p-48zu_S.js";import"./forwardRefs-C-GTDzx5.js";import"./index-Dx9YzAaq.js";import"./FSRouterLink-DR1lI0mp.js";import"./FSIcon-DiTzNv1a.js";import"./css-CxSVYPaV.js";import"./FSCard-QsgI82m7.js";import"./VProgressCircular-BM9FaBBs.js";import"./datesTools-DpylUQoJ.js";import"./startOfWeek-uXTpkxA4.js";import"./time-BsLgJyQW.js";import"./times-CqUFey1a.js";import"./useDateFormat-k403Fmas.js";import"./startOfDay-C4pDH4rb.js";const te=K(L,["type","modelValue"]),ne=re(U,["update:modelValue"]),ie=S({name:"FSPasswordField",components:{FSTextField:H,FSButton:O},props:K(L,["type"]),emits:U,setup(e,{emit:r}){const{getColors:o}=Z(),l=o(b.Light),u=o(b.Dark),n=t(!0),s=c(()=>_(e,te)),m=ee(r,ne),F=c(()=>e.disabled?{"--fs-password-field-cursor":"default","--fs-password-field-color":l.dark,"--fs-password-field-hover-color":l.dark}:{"--fs-password-field-cursor":"pointer","--fs-password-field-color":u.base,"--fs-password-field-hover-color":u.dark}),G=c(()=>n.value?"password":"text"),I=c(()=>n.value?"mdi-eye-off-outline":"mdi-eye-outline");return{props:e,ColorEnum:b,type:G,textFieldProps:s,textFieldListeners:m,icon:I,style:F,onToggle:()=>{e.disabled||(n.value=!n.value)}}}});function de(e,r,o,l,u,n){return T(),V(H,j({type:e.type,modelValue:e.props.modelValue,"onUpdate:modelValue":r[0]||(r[0]=s=>e.$emit("update:modelValue",s))},e.textFieldProps,z(e.textFieldListeners)),M({"append-inner":i(()=>[a(O,{variant:"icon",disabled:e.props.disabled,color:e.ColorEnum.Dark,icon:e.icon,onClick:e.onToggle},null,8,["disabled","color","icon","onClick"]),P(e.$slots,"append-inner")]),_:2},[N(e.$slots,(s,m)=>({name:m,fn:i(F=>[P(e.$slots,m,Y(J(F)))])}))]),1040,["type","modelValue"])}const d=R(ie,[["render",de]]),ue=S({name:"PasswordFieldVariations",setup(){const e=t(null),r=t("Hello there"),o=t("General Kenobi");return{value1:e,value2:r,value3:o}}});function pe(e,r,o,l,u,n){return T(),V(A,null,{default:i(()=>[a(d,{label:e.$tr("ui.examples.password","Password"),modelValue:e.value1,"onUpdate:modelValue":r[0]||(r[0]=s=>e.value1=s)},null,8,["label","modelValue"]),a(p),a(d,{label:e.$tr("ui.examples.required-password-with-description","Required password, with description"),description:e.$tr("ui.examples.description-for-this-field","Description for this field"),required:!0,modelValue:e.value2,"onUpdate:modelValue":r[1]||(r[1]=s=>e.value2=s)},null,8,["label","description","modelValue"]),a(p),a(d,{label:e.$tr("ui.examples.disabled-password-with-description","Disabled password, with description"),description:e.$tr("ui.examples.disabled-description","Disabled description"),disabled:!0,modelValue:e.value3,"onUpdate:modelValue":r[2]||(r[2]=s=>e.value3=s)},null,8,["label","description","modelValue"])]),_:1})}const me=R(ue,[["render",pe]]),ce=`<template>
+  <FSCol>
+    <FSPasswordField
+      :label="$tr('ui.examples.password', 'Password')"
+      v-model="value1"
+    />
+    <FSDivider />
+    <FSPasswordField
+      :label="$tr('ui.examples.required-password-with-description', 'Required password, with description')"
+      :description="$tr('ui.examples.description-for-this-field', 'Description for this field')"
+      :required="true"
+      v-model="value2"
+    />
+    <FSDivider />
+    <FSPasswordField
+      :label="$tr('ui.examples.disabled-password-with-description', 'Disabled password, with description')"
+      :description="$tr('ui.examples.disabled-description', 'Disabled description')"
+      :disabled="true"
+      v-model="value3"
+    />
+  </FSCol>
+</template>
+
+<script lang="ts">
+import { defineComponent, ref } from "vue";
+
+export default defineComponent({
+  name: "PasswordFieldVariations",
+  setup() {
+    const value1 = ref<string | null>(null);
+    const value2 = ref("Hello there");
+    const value3 = ref("General Kenobi");
+
+    return {
+      value1,
+      value2,
+      value3
+    };
+  }
+});
+<\/script>
+`,fe=S({name:"PasswordFieldRules",setup(){const e=t(!1),r=t(""),o=t(""),l=t("");return{TextRules:se,valid:e,value1:r,value2:o,value3:l}}});function ve(e,r,o,l,u,n){return T(),V(ae,{modelValue:e.valid,"onUpdate:modelValue":r[3]||(r[3]=s=>e.valid=s)},{default:i(()=>[a(A,null,{default:i(()=>[a(oe,null,{default:i(()=>[a(le,null,{default:i(()=>[Q(" Form validity: "+W(e.valid??"false"),1)]),_:1})]),_:1}),a(p),a(d,{label:e.$tr("ui.examples.rules-required-min-10-characters","Rules: required & min 10 characters"),rules:[e.TextRules.required(),e.TextRules.min(10)],required:!0,modelValue:e.value1,"onUpdate:modelValue":r[0]||(r[0]=s=>e.value1=s)},null,8,["label","rules","modelValue"]),a(p),a(d,{label:e.$tr("ui.examples.rules-max-10-characters","Rules: max 10 characters"),rules:[e.TextRules.max(10)],required:!0,modelValue:e.value2,"onUpdate:modelValue":r[1]||(r[1]=s=>e.value2=s)},null,8,["label","rules","modelValue"]),a(p),a(d,{label:e.$tr("ui.examples.rules-required-min-10-characters-at","Rules: required & min 10 characters & at least one special & at least one uppercase & at least one lowercase & at least one digit"),rules:[e.TextRules.required(),e.TextRules.min(10),e.TextRules.special(),e.TextRules.uppercase(),e.TextRules.lowercase(),e.TextRules.digit()],required:!0,modelValue:e.value3,"onUpdate:modelValue":r[2]||(r[2]=s=>e.value3=s)},null,8,["label","rules","modelValue"])]),_:1})]),_:1},8,["modelValue"])}const we=R(fe,[["render",ve]]),Fe=`<template>
+  <FSForm
+    v-model="valid"
+  >
+    <FSCol>
+      <FSRow>
+        <FSText>
+          Form validity: {{ valid ?? "false" }}
+        </FSText>
+      </FSRow>
+      <FSDivider />
+      <FSPasswordField
+        :label="$tr('ui.examples.rules-required-min-10-characters', 'Rules: required & min 10 characters')"
+        :rules="[TextRules.required(), TextRules.min(10)]"
+        :required="true"
+        v-model="value1"
+      />
+      <FSDivider />
+      <FSPasswordField
+        :label="$tr('ui.examples.rules-max-10-characters', 'Rules: max 10 characters')"
+        :rules="[TextRules.max(10)]"
+        :required="true"
+        v-model="value2"
+      />
+      <FSDivider />
+      <FSPasswordField
+        :label="$tr('ui.examples.rules-required-min-10-characters-at', 'Rules: required & min 10 characters & at least one special & at least one uppercase & at least one lowercase & at least one digit')"
+        :rules="[TextRules.required(), TextRules.min(10), TextRules.special(), TextRules.uppercase(), TextRules.lowercase(), TextRules.digit()]"
+        :required="true"
+        v-model="value3"
+      />
+    </FSCol>
+  </FSForm>
+</template>
+
+<script lang="ts">
+import { defineComponent, ref } from "vue";
+
+import { TextRules } from "@dative-gpi/foundation-shared-components/models";
+
+export default defineComponent({
+  name: "PasswordFieldRules",
+  setup() {
+    const valid = ref(false);
+    const value1 = ref("");
+    const value2 = ref("");
+    const value3 = ref("");
+
+    return {
+      TextRules,
+      valid,
+      value1,
+      value2,
+      value3
+    };
+  }
+});
+<\/script>
+`;X();const{expect:$,fn:be}=__STORYBOOK_MODULE_TEST__,fr={title:"Shared/Components/Input fields/PasswordField",component:d,tags:["autodocs"],argTypes:{onClick:{action:"clicked"}}},f={args:{label:"Password",onClick:be()},play:async({canvas:e,canvasElement:r,userEvent:o,args:l})=>{await $(await e.findByText("Password")).toBeVisible(),await o.click(r.querySelector("input[type=password]")),await $(l.onClick).toHaveBeenCalledTimes(1)}},v={render:()=>B(me),parameters:{controls:{disable:!0},docs:{source:{code:ce}}}},w={render:()=>B(we),parameters:{controls:{disable:!0},docs:{source:{code:Fe}}}},vr=["Default","Variations","Rules"];var g,x,q;f.parameters={...f.parameters,docs:{...(g=f.parameters)==null?void 0:g.docs,source:{originalSource:`{
+  args: {
+    label: "Password",
+    onClick: fn()
+  },
+  play: async ({ canvas, canvasElement, userEvent, args }) => {
+    await expect(await canvas.findByText("Password")).toBeVisible();
+    // Un champ mot de passe n'a pas de rôle ARIA (ni \`textbox\`, ni autre) : on le trouve par son type.
+    await userEvent.click(canvasElement.querySelector<HTMLElement>("input[type=password]")!);
+    await expect(args.onClick).toHaveBeenCalledTimes(1);
+  }
+}`,...(q=(x=f.parameters)==null?void 0:x.docs)==null?void 0:q.source}}};var C,h,y;v.parameters={...v.parameters,docs:{...(C=v.parameters)==null?void 0:C.docs,source:{originalSource:`{
+  render: () => h(PasswordFieldVariations),
+  parameters: { controls: { disable: true }, docs: { source: { code: PasswordFieldVariationsSource } } }
+}`,...(y=(h=v.parameters)==null?void 0:h.docs)==null?void 0:y.source}}};var k,D,E;w.parameters={...w.parameters,docs:{...(k=w.parameters)==null?void 0:k.docs,source:{originalSource:`{
+  render: () => h(PasswordFieldRules),
+  parameters: { controls: { disable: true }, docs: { source: { code: PasswordFieldRulesSource } } }
+}`,...(E=(D=w.parameters)==null?void 0:D.docs)==null?void 0:E.source}}};export{f as Default,w as Rules,v as Variations,vr as __namedExportsOrder,fr as default};

@@ -24,6 +24,76 @@
           "id": "core-components-customproperties-metafield--date",
           "name": "Date",
           "warning": "No static snippet: the story template could not be resolved statically."
+        },
+        "core-components-customproperties-metafield--number-zero-is-a-value": {
+          "id": "core-components-customproperties-metafield--number-zero-is-a-value",
+          "name": "Number Zero Is A Value",
+          "snippet": "<script lang=\"ts\" setup>\nimport { ref } from \"vue\";\nimport FSMetaField from '@dative-gpi/foundation-core-components/components/customProperties/FSMetaField.vue';\n\nconst modelValue = ref(\"3\");\n</script>\n\n<template>\n  <FSMetaField label=\"Number\" v-model=\"modelValue\" />\n</template>",
+          "template": [
+            "<script lang=\"ts\" setup>\nimport { ref } from \"vue\";\nimport FSMetaField from '@dative-gpi/foundation-core-components/components/customProperties/FSMetaField.vue';\n\nconst modelValue = ref(",
+            {
+              "kind": "value",
+              "in": "script",
+              "arg": "modelValue",
+              "text": "\"3\""
+            },
+            ");\n</script>\n\n<template>\n  <FSMetaField",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": " label=\"Number\"",
+              "space": " "
+            },
+            " v-model=\"modelValue\"",
+            {
+              "kind": "props",
+              "except": [
+                "modelValue",
+                "label"
+              ],
+              "separator": " ",
+              "spread": true,
+              "text": "",
+              "space": " "
+            },
+            " />\n</template>"
+          ],
+          "warning": "Incomplete snippet: `customProperty: new CustomPropertyInfos({\n  id: \"10\",\n  code: \"number\",\n  label: \"Number\",\n  categoryLabel: \"Category\",\n  index: 0,\n  entity: 1,\n  dataType: PropertyDataType.Number,\n  readOnlyCore: false,\n  readOnlyAdmin: false,\n  defaultValue: \"\",\n  history: false,\n  historySize: 0,\n  colorful: false,\n  colorMap: [],\n  useOnlyAllowedValues: false,\n  allowedValues: {}\n})`, `onUpdate:modelValue: fn()` could not be resolved statically."
+        },
+        "core-components-customproperties-metafield--boolean-false-is-a-value": {
+          "id": "core-components-customproperties-metafield--boolean-false-is-a-value",
+          "name": "Boolean False Is A Value",
+          "snippet": "<script lang=\"ts\" setup>\nimport { ref } from \"vue\";\nimport FSMetaField from '@dative-gpi/foundation-core-components/components/customProperties/FSMetaField.vue';\n\nconst modelValue = ref(\"true\");\n</script>\n\n<template>\n  <FSMetaField label=\"Boolean\" v-model=\"modelValue\" />\n</template>",
+          "template": [
+            "<script lang=\"ts\" setup>\nimport { ref } from \"vue\";\nimport FSMetaField from '@dative-gpi/foundation-core-components/components/customProperties/FSMetaField.vue';\n\nconst modelValue = ref(",
+            {
+              "kind": "value",
+              "in": "script",
+              "arg": "modelValue",
+              "text": "\"true\""
+            },
+            ");\n</script>\n\n<template>\n  <FSMetaField",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": " label=\"Boolean\"",
+              "space": " "
+            },
+            " v-model=\"modelValue\"",
+            {
+              "kind": "props",
+              "except": [
+                "modelValue",
+                "label"
+              ],
+              "separator": " ",
+              "spread": true,
+              "text": "",
+              "space": " "
+            },
+            " />\n</template>"
+          ],
+          "warning": "Incomplete snippet: `customProperty: new CustomPropertyInfos({\n  id: \"11\",\n  code: \"boolean\",\n  label: \"Boolean\",\n  categoryLabel: \"Category\",\n  index: 0,\n  entity: 1,\n  dataType: PropertyDataType.Boolean,\n  readOnlyCore: false,\n  readOnlyAdmin: false,\n  defaultValue: \"\",\n  history: false,\n  historySize: 0,\n  colorful: false,\n  colorMap: [],\n  useOnlyAllowedValues: false,\n  allowedValues: {}\n})`, `onUpdate:modelValue: fn()` could not be resolved statically."
         }
       }
     }

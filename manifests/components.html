@@ -620,7 +620,7 @@
 <header>
   <div class="wrap">
     <h1>Manifest Debugger</h1>
-    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">4/207 API errors</a><a class="filter-pill info" data-k="infos" href="#filter-infos">207/207 infos</a><a class="filter-pill" data-k="no-api" href="#filter-no-api">3/207 without API description</a><span class="filter-pill ok" aria-disabled="true">482 stories ok</span><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">203/482 incomplete snippets</a><a class="filter-pill ok" data-k="docs" href="#filter-docs">1 doc ok</a></div>
+    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">4/207 API errors</a><a class="filter-pill info" data-k="infos" href="#filter-infos">207/207 infos</a><a class="filter-pill" data-k="no-api" href="#filter-no-api">3/207 without API description</a><span class="filter-pill ok" aria-disabled="true">484 stories ok</span><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">205/484 incomplete snippets</a><a class="filter-pill ok" data-k="docs" href="#filter-docs">1 doc ok</a></div>
   </div>
 </header>
 <main>
@@ -26030,7 +26030,7 @@ import FSMarkdown from &#39;@dative-gpi/foundation-shared-components/components/
       <div class="badges">
         <label for="c-114-core-components-customproperties-metafield-props" class="badge ok as-toggle">API description</label>
         <label for="c-114-core-components-customproperties-metafield-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-114-core-components-customproperties-metafield-stories" class="badge ok as-toggle">4 stories · 4 incomplete</label>
+        <label for="c-114-core-components-customproperties-metafield-stories" class="badge ok as-toggle">6 stories · 6 incomplete</label>
         
         
       </div>
@@ -26166,6 +26166,78 @@ export type FSMetaFieldExposed = {
               
               
               <div class="snippet-warning">No static snippet: the story template could not be resolved statically.</div>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Number Zero Is A Value</span>
+                <span class="badge info">incomplete example</span>
+              </div>
+              
+              
+              <pre><code>&lt;script lang=&quot;ts&quot; setup&gt;
+import { ref } from &quot;vue&quot;;
+import FSMetaField from &#39;@dative-gpi/foundation-core-components/components/customProperties/FSMetaField.vue&#39;;
+
+const modelValue = ref(&quot;3&quot;);
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;FSMetaField label=&quot;Number&quot; v-model=&quot;modelValue&quot; /&gt;
+&lt;/template&gt;</code></pre>
+              <div class="snippet-warning">Incomplete snippet: `customProperty: new CustomPropertyInfos({
+  id: &quot;10&quot;,
+  code: &quot;number&quot;,
+  label: &quot;Number&quot;,
+  categoryLabel: &quot;Category&quot;,
+  index: 0,
+  entity: 1,
+  dataType: PropertyDataType.Number,
+  readOnlyCore: false,
+  readOnlyAdmin: false,
+  defaultValue: &quot;&quot;,
+  history: false,
+  historySize: 0,
+  colorful: false,
+  colorMap: [],
+  useOnlyAllowedValues: false,
+  allowedValues: {}
+})`, `onUpdate:modelValue: fn()` could not be resolved statically.</div>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Boolean False Is A Value</span>
+                <span class="badge info">incomplete example</span>
+              </div>
+              
+              
+              <pre><code>&lt;script lang=&quot;ts&quot; setup&gt;
+import { ref } from &quot;vue&quot;;
+import FSMetaField from &#39;@dative-gpi/foundation-core-components/components/customProperties/FSMetaField.vue&#39;;
+
+const modelValue = ref(&quot;true&quot;);
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;FSMetaField label=&quot;Boolean&quot; v-model=&quot;modelValue&quot; /&gt;
+&lt;/template&gt;</code></pre>
+              <div class="snippet-warning">Incomplete snippet: `customProperty: new CustomPropertyInfos({
+  id: &quot;11&quot;,
+  code: &quot;boolean&quot;,
+  label: &quot;Boolean&quot;,
+  categoryLabel: &quot;Category&quot;,
+  index: 0,
+  entity: 1,
+  dataType: PropertyDataType.Boolean,
+  readOnlyCore: false,
+  readOnlyAdmin: false,
+  defaultValue: &quot;&quot;,
+  history: false,
+  historySize: 0,
+  colorful: false,
+  colorMap: [],
+  useOnlyAllowedValues: false,
+  allowedValues: {}
+})`, `onUpdate:modelValue: fn()` could not be resolved statically.</div>
             </div>
         </div>
     
@@ -47820,6 +47892,10 @@ Also:
 
 ### Other fixes
 
+- `0` and `false` are values, not an empty field ([#793](https://github.com/Dative-GPI/foundation-shared-ui/pull/793)):
+  `FSMetaField` saves a number custom property set to `0` as `&quot;0&quot;` and a boolean one turned off as `&quot;false&quot;` (both were
+  saved as `null`, stories `core-components-customproperties-metafield--number-zero-is-a-value` and
+  `--boolean-false-is-a-value`); `TimeRules.required()` accepts a duration of `0` (it answered &quot;Required&quot;). Nothing to do.
 - `FSInstantPicker`, `FSRangePicker`: the playback timer stops when the picker is unmounted (stories
   `shared-components-instantpicker--stops-playing-when-unmounted`, `shared-components-rangepicker--stops-playing-when-unmounted`).
 - `FSFolderTile` shows its number of dashboards (it always showed 0).
