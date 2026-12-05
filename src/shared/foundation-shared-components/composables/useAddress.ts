@@ -1,4 +1,5 @@
 /// <reference types="@types/google.maps" />
+import type {} from "../shims-window";
 import _ from "lodash";
 
 import { Address, type Place } from "@dative-gpi/foundation-shared-domain/models";

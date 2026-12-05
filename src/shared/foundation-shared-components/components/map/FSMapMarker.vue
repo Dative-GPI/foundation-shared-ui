@@ -6,6 +6,7 @@
 import { inject, type PropType, type Ref, watch, ref, onUnmounted, computed } from "vue";
 import { type RouteLocation } from "vue-router";
 
+import type {} from "leaflet.markercluster";
 import { type Map, divIcon, type LatLng, marker, type Marker, type MarkerClusterGroup } from "leaflet";
 
 import { useColors } from "../../composables";

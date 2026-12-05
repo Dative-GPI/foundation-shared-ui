@@ -1,3 +1,4 @@
+import type {} from "../shims-window";
 import type { Plugin } from "vue";
 
 export const MapsPlugin: Plugin = {
