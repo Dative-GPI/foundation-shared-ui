@@ -5,15 +5,54 @@
       "name": "FSGroupTileUI",
       "path": "./src/stories/shared/tiles/Group.stories.ts",
       "stories": {
+        "shared-components-tiles-group--playground": {
+          "id": "shared-components-tiles-group--playground",
+          "name": "Playground",
+          "snippet": "<script lang=\"ts\" setup>\nimport FSGroupTileUI from '@dative-gpi/foundation-shared-components/components/tiles/FSGroupTileUI.vue';\n</script>\n\n<template>\n  <FSGroupTileUI code=\"GRP-001\" icon=\"mdi-folder-outline\" label=\"Group\" />\n</template>",
+          "template": [
+            "<script lang=\"ts\" setup>\nimport FSGroupTileUI from '@dative-gpi/foundation-shared-components/components/tiles/FSGroupTileUI.vue';\n</script>\n\n<template>\n  <FSGroupTileUI",
+            {
+              "kind": "attr",
+              "arg": "code",
+              "text": " code=\"GRP-001\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "icon",
+              "text": " icon=\"mdi-folder-outline\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": " label=\"Group\"",
+              "space": " "
+            },
+            {
+              "kind": "props",
+              "except": [
+                "label",
+                "code",
+                "icon"
+              ],
+              "separator": " ",
+              "spread": true,
+              "text": "",
+              "space": " "
+            },
+            " />\n</template>"
+          ]
+        },
         "shared-components-tiles-group--default": {
           "id": "shared-components-tiles-group--default",
           "name": "Default",
-          "warning": "No static snippet: the story template could not be resolved statically."
+          "snippet": "<template>\n  <FSCol>\n    <FSText>\n      {{ $tr(\"ui.examples.card\", \"Card :\") }}\n    </FSText>\n    <FSGroupTileUI\n      v-model=\"modelValue\"\n      :label=\"$tr('ui.examples.dynasties-dystopia', 'Dynasties & Dystopia')\"\n      code=\"Denzel Curry featuring Gizzle and Bren Joy\"\n      icon=\"mdi-group\"\n      :recursiveGroupsIds=\"Array.from(Array(50).keys()).map((i) => i.toString())\"\n      :recursiveDeviceOrganisationsIds=\"Array.from(Array(100).keys()).map((i) => i.toString())\"\n    />\n    <FSText>\n      {{ $tr(\"ui.examples.loading\", \"Loading :\") }}\n    </FSText>\n    <FSLoadTile\n      :label=\"$tr('ui.examples.dynasties-dystopia', 'Dynasties & Dystopia')\"\n      code=\"Denzel Curry featuring Gizzle and Bren Joy\"\n      icon=\"mdi-group\"\n      :recursiveGroupsIds=\"Array.from(Array(50).keys()).map((i) => i.toString())\"\n      :recursiveDeviceOrganisationsIds=\"Array.from(Array(100).keys()).map((i) => i.toString())\"\n    />\n  </FSCol>\n</template>\n\n<script lang=\"ts\">\nimport { defineComponent, ref } from \"vue\";\n\nexport default defineComponent({\n  name: \"GroupDefault\",\n  setup() {\n    const modelValue = ref(false);\n\n    return {\n      modelValue\n    };\n  }\n});\n</script>\n"
         },
         "shared-components-tiles-group--imageless": {
           "id": "shared-components-tiles-group--imageless",
           "name": "Imageless",
-          "warning": "No static snippet: `args: {\n  values: [{\n    id: \"1\",\n    label: \"Can't hold us\",\n    code: \"Macklemore & Ryan Lewis\",\n    recursiveGroupsIds: [],\n    recursiveDeviceOrganisationsIds: []\n  }, {\n    id: \"2\",\n    label: \"Paint the town red\",\n    code: \"Doja Cat\",\n    recursiveGroupsIds: Array.from(Array(4).keys()).map((i) => i.toString()),\n    recursiveDeviceOrganisationsIds: Array.from(Array(8).keys()).map((i) => i.toString()),\n  }, {\n    id: \"3\",\n    label: \"Who's ready for tomorrow\",\n    code: \"Rat Boy\",\n    recursiveGroupsIds: Array.from(Array(4).keys()).map((i) => i.toString()),\n    recursiveDeviceOrganisationsIds: Array.from(Array(16).keys()).map((i) => i.toString()),\n  }, {\n    id: \"4\",\n    label: \"Dynasties & Dystopia\",\n    code: \"Denzel Curry featuring Gizzle and Bren Joy\",\n    recursiveGroupsIds: Array.from(Array(100).keys()).map((i) => i.toString()),\n    recursiveDeviceOrganisationsIds: Array.from(Array(100).keys()).map((i) => i.toString()),\n  }],\n  selected: [\n    false,\n    false\n  ]\n}` could not be resolved statically."
+          "snippet": "<template>\n  <FSRow\n    gap=\"10px\"\n    width=\"100vw\"\n  >\n    <FSGroupTileUI\n      v-for=\"(group, index) in values\"\n      :key=\"index\"\n      :label=\"group.label\"\n      :code=\"group.code\"\n      :recursiveGroupsIds=\"group.recursiveGroupsIds\"\n      :recursiveDeviceOrganisationsIds=\"group.recursiveDeviceOrganisationsIds\"\n      v-model=\"selected[index]\"\n    />\n  </FSRow>\n</template>\n\n<script lang=\"ts\">\nimport { defineComponent, ref } from \"vue\";\n\nexport default defineComponent({\n  name: \"GroupImageless\",\n  setup() {\n    const values = [{\n      id: \"1\",\n      label: \"Can't hold us\",\n      code: \"Macklemore & Ryan Lewis\",\n      recursiveGroupsIds: [],\n      recursiveDeviceOrganisationsIds: []\n    }, {\n      id: \"2\",\n      label: \"Paint the town red\",\n      code: \"Doja Cat\",\n      recursiveGroupsIds: Array.from(Array(4).keys()).map((i) => i.toString()),\n      recursiveDeviceOrganisationsIds: Array.from(Array(8).keys()).map((i) => i.toString()),\n    }, {\n      id: \"3\",\n      label: \"Who's ready for tomorrow\",\n      code: \"Rat Boy\",\n      recursiveGroupsIds: Array.from(Array(4).keys()).map((i) => i.toString()),\n      recursiveDeviceOrganisationsIds: Array.from(Array(16).keys()).map((i) => i.toString()),\n    }, {\n      id: \"4\",\n      label: \"Dynasties & Dystopia\",\n      code: \"Denzel Curry featuring Gizzle and Bren Joy\",\n      recursiveGroupsIds: Array.from(Array(100).keys()).map((i) => i.toString()),\n      recursiveDeviceOrganisationsIds: Array.from(Array(100).keys()).map((i) => i.toString()),\n    }];\n    const selected = ref([\n      false,\n      false\n    ]);\n\n    return {\n      selected,\n      values\n    };\n  }\n});\n</script>\n"
         }
       }
     }

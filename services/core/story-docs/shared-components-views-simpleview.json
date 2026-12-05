@@ -8,7 +8,7 @@
         "shared-components-views-simpleview--default": {
           "id": "shared-components-views-simpleview--default",
           "name": "Default",
-          "warning": "No static snippet: the `render` function could not be resolved statically."
+          "snippet": "<template>\n  <FSSimpleView\n    :title=\"$tr('ui.examples.mizar-cdc', 'MIZAR CDC')\"\n    :breadcrumbs=\"breadcrumbs\"\n  >\n    <template\n      #toolbar\n    >\n      <FSButtonEdit />\n      <FSButtonRemove />\n    </template>\n    <FSCol\n      gap=\"32px\"\n    >\n      <template\n        v-for=\"n in 5\"\n        :key=\"n\"\n      >\n        <FSCol\n          gap=\"16px\"\n        >\n          <FSLoader\n            variant=\"text-h3\"\n          />\n          <FSCol>\n            <FSLoader\n              v-for=\"j in 4\"\n              variant=\"text-body\"\n            />\n          </FSCol>\n        </FSCol>\n      </template>\n    </FSCol>\n  </FSSimpleView>\n</template>\n\n<script lang=\"ts\">\nimport { defineComponent } from \"vue\";\n\nexport default defineComponent({\n  name: \"SimpleViewDefault\",\n  setup() {\n    const breadcrumbs = [\n          { title: 'Lorem', to: '/' },\n          { title: 'MIZAR CDC', disabled: true }\n        ];\n\n    return {\n      breadcrumbs\n    };\n  }\n});\n</script>\n"
         },
         "shared-components-views-simpleview--classic": {
           "id": "shared-components-views-simpleview--classic",

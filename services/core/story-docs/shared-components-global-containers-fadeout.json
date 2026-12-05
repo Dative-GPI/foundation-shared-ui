@@ -2,16 +2,51 @@
   "components": {
     "shared-components-global-containers-fadeout": {
       "id": "shared-components-global-containers-fadeout",
-      "name": "FadeOut",
+      "name": "FSFadeOut",
       "path": "./src/stories/shared/global/containers/FadeOut.stories.ts",
       "stories": {
+        "shared-components-global-containers-fadeout--playground": {
+          "id": "shared-components-global-containers-fadeout--playground",
+          "name": "Playground",
+          "snippet": "<script lang=\"ts\" setup>\nimport FSFadeOut from '@dative-gpi/foundation-shared-components/components/FSFadeOut.vue';\nimport FSText from '@dative-gpi/foundation-shared-components/components/FSText.vue';\n</script>\n\n<template>\n  <FSFadeOut\n    height=\"200px\" width=\"150px\"\n  >\n    <FSText\n      v-for=\"index in 20\"\n      :key=\"index\"\n    >\n      Item {{ index }}\n    </FSText>\n  </FSFadeOut>\n</template>",
+          "template": [
+            "<script lang=\"ts\" setup>\nimport FSFadeOut from '@dative-gpi/foundation-shared-components/components/FSFadeOut.vue';\nimport FSText from '@dative-gpi/foundation-shared-components/components/FSText.vue';\n</script>\n\n<template>\n  <FSFadeOut",
+            {
+              "kind": "attr",
+              "arg": "height",
+              "text": "\n    height=\"200px\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "width",
+              "text": " width=\"150px\"",
+              "space": " "
+            },
+            {
+              "kind": "props",
+              "except": [
+                "height",
+                "width",
+                "default"
+              ],
+              "separator": " ",
+              "spread": true,
+              "text": "",
+              "space": " "
+            },
+            "\n  >\n    <FSText\n      v-for=\"index in 20\"\n      :key=\"index\"\n    >\n      Item {{ index }}\n    </FSText>\n  </FSFadeOut>\n</template>"
+          ]
+        },
         "shared-components-global-containers-fadeout--default": {
           "id": "shared-components-global-containers-fadeout--default",
-          "name": "Default"
+          "name": "Default",
+          "snippet": "<template>\n  <FSRow\n    gap=\"40px\"\n  >\n    <FSCol\n      width=\"hug\"\n    >\n      <FSText\n        font=\"text-button\"\n      >\n        {{ $tr(\"ui.examples.fade-out-scrollable\", \"Scrollable content\") }}\n      </FSText>\n      <FSCard\n        width=\"150px\"\n      >\n        <FSFadeOut\n          height=\"200px\"\n        >\n          <FSCol\n            padding=\"4px\"\n          >\n            <FSText\n              v-for=\"index in 20\"\n              :key=\"index\"\n            >\n              {{ $tr(\"ui.examples.item-number\", \"Item {0}\", index) }}\n            </FSText>\n          </FSCol>\n        </FSFadeOut>\n      </FSCard>\n    </FSCol>\n    <FSCol\n      width=\"hug\"\n    >\n      <FSText\n        font=\"text-button\"\n      >\n        {{ $tr(\"ui.examples.fade-out-mask-height\", \"Taller mask\") }}\n      </FSText>\n      <FSCard\n        width=\"150px\"\n      >\n        <FSFadeOut\n          height=\"200px\"\n          maskHeight=\"128px\"\n        >\n          <FSCol\n            padding=\"4px\"\n          >\n            <FSText\n              v-for=\"index in 20\"\n              :key=\"index\"\n            >\n              {{ $tr(\"ui.examples.item-number\", \"Item {0}\", index) }}\n            </FSText>\n          </FSCol>\n        </FSFadeOut>\n      </FSCard>\n    </FSCol>\n    <FSCol\n      width=\"hug\"\n    >\n      <FSText\n        font=\"text-button\"\n      >\n        {{ $tr(\"ui.examples.fade-out-small-content\", \"Content smaller than the container\") }}\n      </FSText>\n      <FSCard\n        width=\"150px\"\n      >\n        <FSFadeOut\n          height=\"200px\"\n        >\n          <FSCol\n            padding=\"4px\"\n          >\n            <FSText\n              v-for=\"index in 3\"\n              :key=\"index\"\n            >\n              {{ $tr(\"ui.examples.item-number\", \"Item {0}\", index) }}\n            </FSText>\n          </FSCol>\n        </FSFadeOut>\n      </FSCard>\n    </FSCol>\n  </FSRow>\n</template>\n\n<script lang=\"ts\">\nimport { defineComponent } from \"vue\";\n\nexport default defineComponent({\n  name: \"FadeOutDefault\"\n});\n</script>\n"
         },
         "shared-components-global-containers-fadeout--nested-fade-out": {
           "id": "shared-components-global-containers-fadeout--nested-fade-out",
-          "name": "Nested Fade Out"
+          "name": "Nested Fade Out",
+          "snippet": "<template>\n  <FSCard\n    width=\"200px\"\n  >\n    <FSFadeOut\n      height=\"300px\"\n    >\n      <FSCol\n        padding=\"8px\"\n      >\n        <FSText\n          v-for=\"index in 5\"\n          :key=\"index\"\n        >\n          {{ $tr(\"ui.examples.outer-item-number\", \"Outer item {0}\", index) }}\n        </FSText>\n        <FSCard>\n          <FSFadeOut\n            maxHeight=\"150px\"\n          >\n            <FSCol\n              padding=\"8px\"\n            >\n              <FSText\n                v-for=\"index in 15\"\n                :key=\"index\"\n              >\n                {{ $tr(\"ui.examples.inner-item-number\", \"Inner item {0}\", index) }}\n              </FSText>\n            </FSCol>\n          </FSFadeOut>\n        </FSCard>\n        <FSText\n          v-for=\"index in 5\"\n          :key=\"`after-${index}`\"\n        >\n          {{ $tr(\"ui.examples.outer-item-number\", \"Outer item {0}\", index + 5) }}\n        </FSText>\n      </FSCol>\n    </FSFadeOut>\n  </FSCard>\n</template>\n\n<script lang=\"ts\">\nimport { defineComponent } from \"vue\";\n\nexport default defineComponent({\n  name: \"FadeOutNestedFadeOut\"\n});\n</script>\n"
         }
       }
     }

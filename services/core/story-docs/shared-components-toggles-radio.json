@@ -5,10 +5,44 @@
       "name": "FSRadioGroup",
       "path": "./src/stories/shared/toggles/Radio.stories.ts",
       "stories": {
+        "shared-components-toggles-radio--default": {
+          "id": "shared-components-toggles-radio--default",
+          "name": "Default",
+          "snippet": "<script lang=\"ts\" setup>\nimport { ref } from \"vue\";\nimport FSRadioGroup from '@dative-gpi/foundation-shared-components/components/FSRadioGroup.vue';\n\nconst modelValue = ref(0);\n\nconst values = [\n  { value: 0, label: \"First option\", item: null },\n  { value: 1, label: \"Second option\", item: null }\n];\n</script>\n\n<template>\n  <FSRadioGroup v-model=\"modelValue\" :values=\"values\" />\n</template>",
+          "template": [
+            "<script lang=\"ts\" setup>\nimport { ref } from \"vue\";\nimport FSRadioGroup from '@dative-gpi/foundation-shared-components/components/FSRadioGroup.vue';\n\nconst modelValue = ref(",
+            {
+              "kind": "value",
+              "in": "script",
+              "arg": "modelValue",
+              "text": "0"
+            },
+            ");\n\nconst values = ",
+            {
+              "kind": "value",
+              "in": "script",
+              "arg": "values",
+              "text": "[\n  { value: 0, label: \"First option\", item: null },\n  { value: 1, label: \"Second option\", item: null }\n]"
+            },
+            ";\n</script>\n\n<template>\n  <FSRadioGroup v-model=\"modelValue\" :values=\"values\"",
+            {
+              "kind": "props",
+              "except": [
+                "values",
+                "modelValue"
+              ],
+              "separator": " ",
+              "spread": true,
+              "text": "",
+              "space": " "
+            },
+            " />\n</template>"
+          ]
+        },
         "shared-components-toggles-radio--variations": {
           "id": "shared-components-toggles-radio--variations",
           "name": "Variations",
-          "warning": "No static snippet: the `render` function could not be resolved statically."
+          "snippet": "<template>\n  <FSCol\n    gap=\"30px\"\n  >\n    <FSText>\n      {{ $tr(\"ui.examples.primary-color\", \"Primary color\") }}\n    </FSText>\n    <FSRadioGroup\n      :values=\"options\"\n      v-model=\"value1\"\n    />\n    <FSDivider />\n    <FSText>\n      {{ $tr(\"ui.examples.warning-color\", \"Warning color\") }}\n    </FSText>\n    <FSRadioGroup\n      :values=\"options\"\n      v-model=\"value2\"\n      :color=\"ColorEnum.Warning\"\n    />\n    <FSDivider />\n    <FSText>\n      {{ $tr(\"ui.examples.primary-color-disabled\", \"Primary color, disabled\") }}\n    </FSText>\n    <FSRadioGroup\n      :values=\"options\"\n      v-model=\"value3\"\n      :disabled=\"true\"\n    />\n  </FSCol>\n</template>\n\n<script lang=\"ts\">\nimport { defineComponent, ref } from \"vue\";\n\nimport { ColorEnum } from \"@dative-gpi/foundation-shared-components/models\";\n\nconst options = [\n  { value: 0, item: null },\n  { value: 1, label: \"Second option\", item: null },\n  { value: 2, label: \"Third option\", description: \"Description of the third option\", item: null }\n];\n\nexport default defineComponent({\n  name: \"RadioVariations\",\n  setup() {\n    const value1 = ref<number | null>(null);\n    const value2 = ref(0);\n    const value3 = ref(1);\n\n    return {\n      ColorEnum,\n      options,\n      value1,\n      value2,\n      value3\n    };\n  }\n});\n</script>\n"
         }
       }
     }

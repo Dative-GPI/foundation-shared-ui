@@ -5,10 +5,44 @@
       "name": "FSSwitch",
       "path": "./src/stories/shared/toggles/Switch.stories.ts",
       "stories": {
+        "shared-components-toggles-switch--default": {
+          "id": "shared-components-toggles-switch--default",
+          "name": "Default",
+          "snippet": "<script lang=\"ts\" setup>\nimport { ref } from \"vue\";\nimport FSSwitch from '@dative-gpi/foundation-shared-components/components/FSSwitch.vue';\n\nconst modelValue = ref(false);\n</script>\n\n<template>\n  <FSSwitch label=\"Switch\" v-model=\"modelValue\" />\n</template>",
+          "template": [
+            "<script lang=\"ts\" setup>\nimport { ref } from \"vue\";\nimport FSSwitch from '@dative-gpi/foundation-shared-components/components/FSSwitch.vue';\n\nconst modelValue = ref(",
+            {
+              "kind": "value",
+              "in": "script",
+              "arg": "modelValue",
+              "text": "false"
+            },
+            ");\n</script>\n\n<template>\n  <FSSwitch",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": " label=\"Switch\"",
+              "space": " "
+            },
+            " v-model=\"modelValue\"",
+            {
+              "kind": "props",
+              "except": [
+                "label",
+                "modelValue"
+              ],
+              "separator": " ",
+              "spread": true,
+              "text": "",
+              "space": " "
+            },
+            " />\n</template>"
+          ]
+        },
         "shared-components-toggles-switch--variations": {
           "id": "shared-components-toggles-switch--variations",
           "name": "Variations",
-          "warning": "No static snippet: the `render` function could not be resolved statically."
+          "snippet": "<template>\n  <FSCol\n    gap=\"30px\"\n  >\n    <FSText\n      font=\"text-h3\"\n    >\n      {{ $tr(\"ui.examples.primary-color\", \"Primary color\") }}\n    </FSText>\n    <FSCol>\n      <FSSwitch\n        v-model=\"value1\"\n      />\n      <FSSwitch\n        v-model=\"value2\"\n        :label=\"$tr('ui.examples.second-switch', 'Second switch')\"\n      />\n      <FSSwitch\n        v-model=\"value3\"\n        :label=\"$tr('ui.examples.third-switch', 'Third switch')\"\n        :description=\"$tr('ui.examples.description-of-the-third-switch', 'Description of the third switch')\"\n      />\n    </FSCol>\n    <FSText\n      font=\"text-h3\"\n    >\n      {{ $tr(\"ui.examples.variant-right\", \"Variant right\") }}\n    </FSText>\n    <FSCol>\n      <FSSwitch\n        variant=\"right\"\n        v-model=\"value1\"\n      />\n      <FSSwitch\n        variant=\"right\"\n        v-model=\"value2\"\n        :label=\"$tr('ui.examples.second-switch', 'Second switch')\"\n      />\n      <FSSwitch\n        variant=\"right\"\n        v-model=\"value3\"\n        :label=\"$tr('ui.examples.third-switch', 'Third switch')\"\n        :description=\"$tr('ui.examples.description-of-the-third-switch', 'Description of the third switch')\"\n      />\n    </FSCol>\n    <FSDivider />\n    <FSText\n      font=\"text-h3\"\n    >\n      {{ $tr(\"ui.examples.success-color\", \"Success color\") }}\n    </FSText>\n    <FSCol>\n      <FSSwitch\n        v-model=\"value4\"\n        :color=\"ColorEnum.Success\"\n      />\n      <FSSwitch\n        v-model=\"value5\"\n        :color=\"ColorEnum.Success\"\n        :label=\"$tr('ui.examples.second-switch', 'Second switch')\"\n      />\n      <FSSwitch\n        v-model=\"value6\"\n        :color=\"ColorEnum.Success\"\n        :label=\"$tr('ui.examples.third-switch', 'Third switch')\"\n        :description=\"$tr('ui.examples.description-of-the-third-switch', 'Description of the third switch')\"\n      />\n    </FSCol>\n    <FSDivider />\n    <FSText\n      font=\"text-h3\"\n    >\n      {{ $tr(\"ui.examples.primary-color-disabled\", \"Primary color, disabled\") }}\n    </FSText>\n    <FSCol>\n      <FSSwitch\n        :modelValue=\"false\"\n        :disabled=\"true\"\n      />\n      <FSSwitch\n        :modelValue=\"true\"\n        :disabled=\"true\"\n        :label=\"$tr('ui.examples.second-switch-disabled', 'Second switch (disabled)')\"\n      />\n      <FSSwitch\n        :modelValue=\"false\"\n        :disabled=\"true\"\n        :label=\"$tr('ui.examples.third-switch-disabled', 'Third switch (disabled)')\"\n        :description=\"$tr('ui.examples.description-of-the-third-switch', 'Description of the third switch')\"\n      />\n    </FSCol>\n  </FSCol>\n</template>\n\n<script lang=\"ts\">\nimport { defineComponent, ref } from \"vue\";\n\nimport { ColorEnum } from \"@dative-gpi/foundation-shared-components/models\";\n\nexport default defineComponent({\n  name: \"SwitchVariations\",\n  setup() {\n    const value1 = ref(false);\n    const value2 = ref(false);\n    const value3 = ref(false);\n    const value4 = ref(true);\n    const value5 = ref(false);\n    const value6 = ref(false);\n\n    return {\n      ColorEnum,\n      value1,\n      value2,\n      value3,\n      value4,\n      value5,\n      value6\n    };\n  }\n});\n</script>\n"
         }
       }
     }

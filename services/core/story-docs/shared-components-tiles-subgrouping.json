@@ -13,7 +13,7 @@
         "shared-components-tiles-subgrouping--variations": {
           "id": "shared-components-tiles-subgrouping--variations",
           "name": "Variations",
-          "warning": "No static snippet: `label: SUBGROUPINGS[0].label`, `code: SUBGROUPINGS[0].code`, `icon: SUBGROUPINGS[0].icon`, `groupingLabel: SUBGROUPINGS[0].groupingLabel`, `groupingIcon: SUBGROUPINGS[0].groupingIcon`, `groupingColor: SUBGROUPINGS[0].groupingColor`, `deviceOrganisationsCount: SUBGROUPINGS[0].deviceOrganisationsCount` could not be resolved statically."
+          "snippet": "<template>\n  <FSRow\n    gap=\"10px\"\n  >\n    <FSSubgroupingTileUI\n      v-for=\"subgrouping in subgroupings\"\n      :key=\"subgrouping.id\"\n      :label=\"subgrouping.label\"\n      :code=\"subgrouping.code\"\n      :icon=\"subgrouping.icon\"\n      :groupingLabel=\"subgrouping.groupingLabel\"\n      :groupingIcon=\"subgrouping.groupingIcon\"\n      :groupingColor=\"subgrouping.groupingColor\"\n      :deviceOrganisationsCount=\"subgrouping.deviceOrganisationsCount\"\n    />\n  </FSRow>\n</template>\n\n<script lang=\"ts\">\nimport { defineComponent } from \"vue\";\n\nimport { SUBGROUPINGS } from \"@/mocks/subgroupings.mock\";\n\nexport default defineComponent({\n  name: \"SubgroupingVariations\",\n  setup() {\n    return {\n      subgroupings: SUBGROUPINGS\n    };\n  }\n});\n</script>\n"
         }
       }
     }

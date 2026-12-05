@@ -5,34 +5,35 @@
       "name": "FSSlideGroup",
       "path": "./src/stories/shared/global/containers/SlideGroup.stories.ts",
       "stories": {
-        "shared-components-global-containers-slidegroup--default": {
-          "id": "shared-components-global-containers-slidegroup--default",
-          "name": "Default",
-          "snippet": "<script lang=\"ts\" setup>\nimport FSRow from '@dative-gpi/foundation-shared-components/components/FSRow.vue';\nimport FSSlideGroup from '@dative-gpi/foundation-shared-components/components/FSSlideGroup.vue';\n</script>\n\n<template>\n  <div style=\"display: flex; flex-direction: column; border: 1px dotted black;\">\n    <FSSlideGroup \n      width=\"600px\"\n      height=\"fit-content\"\n    >\n      <FSRow width=\"fit-content\" style=\"background-color: palegreen; padding: 4px;\">\n        <div v-for=\"(item, index) in 10\" :key=\"index\" style=\"display: flex; width: 62px; height: 32px; padding: 4px; background-color: blanchedalmond;\">\n          item {{ index + 1 }}\n        </div>\n      </FSRow>\n    </FSSlideGroup>\n  </div>\n</template>",
+        "shared-components-global-containers-slidegroup--playground": {
+          "id": "shared-components-global-containers-slidegroup--playground",
+          "name": "Playground",
+          "snippet": "<script lang=\"ts\" setup>\nimport FSChip from '@dative-gpi/foundation-shared-components/components/FSChip.vue';\nimport FSSlideGroup from '@dative-gpi/foundation-shared-components/components/FSSlideGroup.vue';\n</script>\n\n<template>\n  <FSSlideGroup\n    width=\"600px\"\n  >\n    <FSChip\n      v-for=\"index in 10\"\n      :key=\"index\"\n      :label=\"'Item ' + index\"\n    />\n  </FSSlideGroup>\n</template>",
           "template": [
-            "<script lang=\"ts\" setup>\nimport FSRow from '@dative-gpi/foundation-shared-components/components/FSRow.vue';\nimport FSSlideGroup from '@dative-gpi/foundation-shared-components/components/FSSlideGroup.vue';\n</script>\n\n<template>\n  <div style=\"display: flex; flex-direction: column; border: 1px dotted black;\">\n    <FSSlideGroup",
+            "<script lang=\"ts\" setup>\nimport FSChip from '@dative-gpi/foundation-shared-components/components/FSChip.vue';\nimport FSSlideGroup from '@dative-gpi/foundation-shared-components/components/FSSlideGroup.vue';\n</script>\n\n<template>\n  <FSSlideGroup",
             {
               "kind": "attr",
               "arg": "width",
-              "text": " \n      width=\"600px\"",
-              "space": " \n      "
+              "text": "\n    width=\"600px\"",
+              "space": "\n    "
             },
             {
-              "kind": "attr",
-              "arg": "height",
-              "text": "\n      height=\"fit-content\"",
-              "space": "\n      "
-            },
-            "\n    >\n      <FSRow",
-            {
-              "kind": "attr",
-              "arg": "height",
-              "name": "width",
-              "text": " width=\"fit-content\"",
+              "kind": "props",
+              "except": [
+                "width"
+              ],
+              "separator": " ",
+              "spread": true,
+              "text": "",
               "space": " "
             },
-            " style=\"background-color: palegreen; padding: 4px;\">\n        <div v-for=\"(item, index) in 10\" :key=\"index\" style=\"display: flex; width: 62px; height: 32px; padding: 4px; background-color: blanchedalmond;\">\n          item {{ index + 1 }}\n        </div>\n      </FSRow>\n    </FSSlideGroup>\n  </div>\n</template>"
+            "\n  >\n    <FSChip\n      v-for=\"index in 10\"\n      :key=\"index\"\n      :label=\"'Item ' + index\"\n    />\n  </FSSlideGroup>\n</template>"
           ]
+        },
+        "shared-components-global-containers-slidegroup--default": {
+          "id": "shared-components-global-containers-slidegroup--default",
+          "name": "Default",
+          "snippet": "<template>\n  <FSSlideGroup\n    width=\"600px\"\n    height=\"fit-content\"\n  >\n    <FSRow\n      width=\"fit-content\"\n      :wrap=\"false\"\n    >\n      <FSChip\n        v-for=\"index in 10\"\n        :key=\"index\"\n        :label=\"$tr('ui.examples.item-number', 'Item {0}', index)\"\n      />\n    </FSRow>\n  </FSSlideGroup>\n</template>\n\n<script lang=\"ts\">\nimport { defineComponent } from \"vue\";\n\nexport default defineComponent({\n  name: \"SlideGroupDefault\"\n});\n</script>\n"
         }
       }
     }

@@ -13,383 +13,47 @@
         "shared-components-dialog--submit": {
           "id": "shared-components-dialog--submit",
           "name": "Submit",
-          "snippet": "<script lang=\"ts\" setup>\nimport { ref } from \"vue\";\nimport FSButton from '@dative-gpi/foundation-shared-components/components/FSButton.vue';\nimport FSDialogSubmit from '@dative-gpi/foundation-shared-components/components/FSDialogSubmit.vue';\nimport FSSpan from '@dative-gpi/foundation-shared-components/components/FSSpan.vue';\n\nconst dialogOpen = ref(false);\n</script>\n\n<template>\n  <FSButton\n    color=\"primary\"\n    label=\"Dialog submit\"\n    @click=\"dialogOpen = true\"\n  />\n  <FSDialogSubmit\n    v-model=\"dialogOpen\"\n    showCancelButton showSubmitButton title=\"Form 1\" width=\"500px\"\n  >\n    <template #body>\n      <FSSpan v-for=\"i in 100\" :key=\"i\" style=\"min-height: fit-content\">\n        This is a submit dialog\n      </FSSpan>\n    </template>\n  </FSDialogSubmit>\n</template>",
-          "template": [
-            "<script lang=\"ts\" setup>\nimport { ref } from \"vue\";\nimport FSButton from '@dative-gpi/foundation-shared-components/components/FSButton.vue';\nimport FSDialogSubmit from '@dative-gpi/foundation-shared-components/components/FSDialogSubmit.vue';\nimport FSSpan from '@dative-gpi/foundation-shared-components/components/FSSpan.vue';\n\nconst dialogOpen = ref(false);\n</script>\n\n<template>\n  <FSButton\n    color=\"primary\"\n    label=\"Dialog submit\"\n    @click=\"dialogOpen = true\"\n  />\n  <FSDialogSubmit\n    v-model=\"dialogOpen\"",
-            {
-              "kind": "attr",
-              "arg": "showCancelButton",
-              "text": "\n    showCancelButton",
-              "space": "\n    "
-            },
-            {
-              "kind": "attr",
-              "arg": "showSubmitButton",
-              "text": " showSubmitButton",
-              "space": " "
-            },
-            {
-              "kind": "attr",
-              "arg": "title",
-              "text": " title=\"Form 1\"",
-              "space": " "
-            },
-            {
-              "kind": "attr",
-              "arg": "width",
-              "text": " width=\"500px\"",
-              "space": " "
-            },
-            {
-              "kind": "props",
-              "except": [
-                "modelValue",
-                "model-value",
-                "width",
-                "title",
-                "showCancelButton",
-                "showSubmitButton",
-                "default"
-              ],
-              "separator": " ",
-              "spread": true,
-              "text": "",
-              "space": " "
-            },
-            "\n  >\n    <template #body>\n      <FSSpan v-for=\"i in 100\" :key=\"i\" style=\"min-height: fit-content\">\n        This is a submit dialog\n      </FSSpan>\n    </template>\n  </FSDialogSubmit>\n</template>"
-          ]
+          "snippet": "<template>\n  <FSCol>\n    <FSButton\n      :color=\"ColorEnum.Primary\"\n      :label=\"$tr('ui.examples.dialog-submit', 'Dialog submit')\"\n      @click=\"dialogOpen = true\"\n    />\n    <FSDialogSubmit\n      v-model=\"dialogOpen\"\n      width=\"500px\"\n      :title=\"$tr('ui.examples.form-1', 'Form 1')\"\n      :showCancelButton=\"true\"\n      :showSubmitButton=\"true\"\n    >\n      <template\n        #body\n      >\n        <FSSpan\n          v-for=\"i in 100\"\n          :key=\"i\"\n        >\n          {{ $tr(\"ui.examples.this-is-a-submit-dialog\", \"This is a submit dialog\") }}\n        </FSSpan>\n      </template>\n    </FSDialogSubmit>\n  </FSCol>\n</template>\n\n<script lang=\"ts\">\nimport { defineComponent, ref } from \"vue\";\n\nimport { ColorEnum } from \"@dative-gpi/foundation-shared-components/models\";\n\nexport default defineComponent({\n  name: \"DialogSubmit\",\n  setup() {\n    const dialogOpen = ref(false);\n\n    return {\n      ColorEnum,\n      dialogOpen\n    };\n  }\n});\n</script>\n"
         },
         "shared-components-dialog--form": {
           "id": "shared-components-dialog--form",
           "name": "Form",
-          "snippet": "<script lang=\"ts\" setup>\nimport { ref } from \"vue\";\nimport FSButton from '@dative-gpi/foundation-shared-components/components/FSButton.vue';\nimport FSDialogForm from '@dative-gpi/foundation-shared-components/components/FSDialogForm.vue';\nimport FSTextField from '@dative-gpi/foundation-shared-components/components/fields/FSTextField.vue';\n\nconst dialogOpen = ref(false);\nconst label = ref(\"\");\n</script>\n\n<template>\n  <FSButton\n    color=\"primary\"\n    label=\"Dialog form\"\n    @click=\"dialogOpen = true\"\n  />\n  <FSDialogForm\n    v-model=\"dialogOpen\"\n    subtitle=\"Fill the form\" title=\"Form 1\" width=\"500px\"\n    @click:submitButton=\"dialogOpen = false\"\n  >\n    <template #body>\n      <FSTextField\n        label=\"Label\"\n        :required=\"true\"\n        :rules=\"[v => !!v || 'Label is required']\"\n        v-model=\"label\"\n      />\n    </template>\n  </FSDialogForm>\n</template>",
-          "template": [
-            "<script lang=\"ts\" setup>\nimport { ref } from \"vue\";\nimport FSButton from '@dative-gpi/foundation-shared-components/components/FSButton.vue';\nimport FSDialogForm from '@dative-gpi/foundation-shared-components/components/FSDialogForm.vue';\nimport FSTextField from '@dative-gpi/foundation-shared-components/components/fields/FSTextField.vue';\n\nconst dialogOpen = ref(false);\nconst label = ref(\"\");\n</script>\n\n<template>\n  <FSButton\n    color=\"primary\"\n    label=\"Dialog form\"\n    @click=\"dialogOpen = true\"\n  />\n  <FSDialogForm\n    v-model=\"dialogOpen\"",
-            {
-              "kind": "attr",
-              "arg": "subtitle",
-              "text": "\n    subtitle=\"Fill the form\"",
-              "space": "\n    "
-            },
-            {
-              "kind": "attr",
-              "arg": "title",
-              "text": " title=\"Form 1\"",
-              "space": " "
-            },
-            {
-              "kind": "attr",
-              "arg": "width",
-              "text": " width=\"500px\"",
-              "space": " "
-            },
-            {
-              "kind": "props",
-              "except": [
-                "modelValue",
-                "model-value",
-                "click:submitButton",
-                "click:submit-button",
-                "width",
-                "title",
-                "subtitle",
-                "default"
-              ],
-              "separator": " ",
-              "spread": true,
-              "text": "",
-              "space": " "
-            },
-            "\n    @click:submitButton=\"dialogOpen = false\"\n  >\n    <template #body>\n      <FSTextField\n        label=\"Label\"\n        :required=\"true\"\n        :rules=\"[v => !!v || 'Label is required']\"\n        v-model=\"label\"\n      />\n    </template>\n  </FSDialogForm>\n</template>"
-          ]
+          "snippet": "<template>\n  <FSCol>\n    <FSButton\n      :color=\"ColorEnum.Primary\"\n      :label=\"$tr('ui.examples.dialog-form', 'Dialog form')\"\n      @click=\"dialogOpen = true\"\n    />\n    <FSDialogForm\n      v-model=\"dialogOpen\"\n      width=\"500px\"\n      :title=\"$tr('ui.examples.form-1', 'Form 1')\"\n      :subtitle=\"$tr('ui.examples.fill-the-form', 'Fill the form')\"\n      @click:submitButton=\"dialogOpen = false\"\n    >\n      <template\n        #body\n      >\n        <FSTextField\n          :label=\"$tr('ui.examples.label', 'Label')\"\n          :required=\"true\"\n          :rules=\"[TextRules.required()]\"\n          v-model=\"label\"\n        />\n      </template>\n    </FSDialogForm>\n  </FSCol>\n</template>\n\n<script lang=\"ts\">\nimport { defineComponent, ref } from \"vue\";\n\nimport { ColorEnum, TextRules } from \"@dative-gpi/foundation-shared-components/models\";\n\nexport default defineComponent({\n  name: \"DialogForm\",\n  setup() {\n    const dialogOpen = ref(false);\n    const label = ref(\"\");\n\n    return {\n      ColorEnum,\n      TextRules,\n      dialogOpen,\n      label\n    };\n  }\n});\n</script>\n"
         },
         "shared-components-dialog--form-with-validation": {
           "id": "shared-components-dialog--form-with-validation",
           "name": "Form With Validation",
-          "snippet": "<script lang=\"ts\" setup>\nimport { ref } from \"vue\";\nimport FSButton from '@dative-gpi/foundation-shared-components/components/FSButton.vue';\nimport FSDialogForm from '@dative-gpi/foundation-shared-components/components/FSDialogForm.vue';\nimport FSSpan from '@dative-gpi/foundation-shared-components/components/FSSpan.vue';\nimport FSTextField from '@dative-gpi/foundation-shared-components/components/fields/FSTextField.vue';\n\nconst dialogOpen = ref(false);\nconst validation = ref(false);\nconst label = ref(\"\");\n</script>\n\n<template>\n  <FSButton\n    color=\"primary\"\n    label=\"Dialog form with validation\"\n    @click=\"dialogOpen = true\"\n  />\n  <FSDialogForm\n    v-model=\"dialogOpen\"\n    subtitle=\"Fill the form\" title=\"Form with validation\" width=\"500px\"\n    :validation=\"validation\"\n    @click:submitButton=\"validation = true\"\n    @click:validateButton=\"() => { validation = false; dialogOpen = false; }\"\n  >\n    <template #body>\n      <FSTextField\n        label=\"Label\"\n        :required=\"true\"\n        :rules=\"[v => !!v || 'Label is required']\"\n        v-model=\"label\"\n      />\n    </template>\n    <template #validation>\n      <FSSpan color=\"success\">\n        Validation done, you may close this dialog\n      </FSSpan>\n    </template>\n  </FSDialogForm>\n</template>",
-          "template": [
-            "<script lang=\"ts\" setup>\nimport { ref } from \"vue\";\nimport FSButton from '@dative-gpi/foundation-shared-components/components/FSButton.vue';\nimport FSDialogForm from '@dative-gpi/foundation-shared-components/components/FSDialogForm.vue';\nimport FSSpan from '@dative-gpi/foundation-shared-components/components/FSSpan.vue';\nimport FSTextField from '@dative-gpi/foundation-shared-components/components/fields/FSTextField.vue';\n\nconst dialogOpen = ref(false);\nconst validation = ref(false);\nconst label = ref(\"\");\n</script>\n\n<template>\n  <FSButton\n    color=\"primary\"\n    label=\"Dialog form with validation\"\n    @click=\"dialogOpen = true\"\n  />\n  <FSDialogForm\n    v-model=\"dialogOpen\"",
-            {
-              "kind": "attr",
-              "arg": "subtitle",
-              "text": "\n    subtitle=\"Fill the form\"",
-              "space": "\n    "
-            },
-            {
-              "kind": "attr",
-              "arg": "title",
-              "text": " title=\"Form with validation\"",
-              "space": " "
-            },
-            {
-              "kind": "attr",
-              "arg": "width",
-              "text": " width=\"500px\"",
-              "space": " "
-            },
-            {
-              "kind": "props",
-              "except": [
-                "modelValue",
-                "model-value",
-                "validation",
-                "click:submitButton",
-                "click:submit-button",
-                "click:validateButton",
-                "click:validate-button",
-                "width",
-                "title",
-                "subtitle",
-                "default"
-              ],
-              "separator": " ",
-              "spread": true,
-              "text": "",
-              "space": " "
-            },
-            "\n    :validation=\"validation\"\n    @click:submitButton=\"validation = true\"\n    @click:validateButton=\"() => { validation = false; dialogOpen = false; }\"\n  >\n    <template #body>\n      <FSTextField\n        label=\"Label\"\n        :required=\"true\"\n        :rules=\"[v => !!v || 'Label is required']\"\n        v-model=\"label\"\n      />\n    </template>\n    <template #validation>\n      <FSSpan color=\"success\">\n        Validation done, you may close this dialog\n      </FSSpan>\n    </template>\n  </FSDialogForm>\n</template>"
-          ]
+          "snippet": "<template>\n  <FSCol>\n    <FSButton\n      :color=\"ColorEnum.Primary\"\n      :label=\"$tr('ui.examples.dialog-form-with-validation', 'Dialog form with validation')\"\n      @click=\"dialogOpen = true\"\n    />\n    <FSDialogForm\n      v-model=\"dialogOpen\"\n      width=\"500px\"\n      :title=\"$tr('ui.examples.form-with-validation', 'Form with validation')\"\n      :subtitle=\"$tr('ui.examples.fill-the-form', 'Fill the form')\"\n      :validation=\"validation\"\n      @click:submitButton=\"validation = true\"\n      @click:validateButton=\"() => { validation = false; dialogOpen = false; }\"\n    >\n      <template\n        #body\n      >\n        <FSTextField\n          :label=\"$tr('ui.examples.label', 'Label')\"\n          :required=\"true\"\n          :rules=\"[TextRules.required()]\"\n          v-model=\"label\"\n        />\n      </template>\n      <template\n        #validation\n      >\n        <FSSpan\n          :color=\"ColorEnum.Success\"\n        >\n          {{ $tr(\"ui.examples.validation-done-you-may-close-this\", \"Validation done, you may close this dialog\") }}\n        </FSSpan>\n      </template>\n    </FSDialogForm>\n  </FSCol>\n</template>\n\n<script lang=\"ts\">\nimport { defineComponent, ref } from \"vue\";\n\nimport { ColorEnum, TextRules } from \"@dative-gpi/foundation-shared-components/models\";\n\nexport default defineComponent({\n  name: \"DialogFormWithValidation\",\n  setup() {\n    const dialogOpen = ref(false);\n    const validation = ref(false);\n    const label = ref(\"\");\n\n    return {\n      ColorEnum,\n      TextRules,\n      dialogOpen,\n      label,\n      validation\n    };\n  }\n});\n</script>\n"
         },
         "shared-components-dialog--form-no-buttons": {
           "id": "shared-components-dialog--form-no-buttons",
           "name": "Form No Buttons",
-          "snippet": "<script lang=\"ts\" setup>\nimport { ref } from \"vue\";\nimport FSButton from '@dative-gpi/foundation-shared-components/components/FSButton.vue';\nimport FSDialogForm from '@dative-gpi/foundation-shared-components/components/FSDialogForm.vue';\nimport FSTranslateField from '@dative-gpi/foundation-shared-components/components/fields/FSTranslateField.vue';\n\nconst dialogOpen = ref(false);\nconst label = ref(\"\");\n</script>\n\n<template>\n  <FSButton\n    color=\"primary\"\n    label=\"Disabled buttons dialog\"\n    @click=\"dialogOpen = true\"\n  />\n  <FSDialogForm\n    v-model=\"dialogOpen\"\n    :showCancelButton=\"false\" :showSubmitButton=\"false\" title=\"No buttons dialog\" width=\"500px\"\n  >\n    <template #body>\n      <FSTranslateField\n        label=\"Label\"\n        :required=\"true\"\n        :rules=\"[v => !!v || 'Label is required']\"\n        v-model=\"label\"\n      />\n    </template>\n  </FSDialogForm>\n</template>",
-          "template": [
-            "<script lang=\"ts\" setup>\nimport { ref } from \"vue\";\nimport FSButton from '@dative-gpi/foundation-shared-components/components/FSButton.vue';\nimport FSDialogForm from '@dative-gpi/foundation-shared-components/components/FSDialogForm.vue';\nimport FSTranslateField from '@dative-gpi/foundation-shared-components/components/fields/FSTranslateField.vue';\n\nconst dialogOpen = ref(false);\nconst label = ref(\"\");\n</script>\n\n<template>\n  <FSButton\n    color=\"primary\"\n    label=\"Disabled buttons dialog\"\n    @click=\"dialogOpen = true\"\n  />\n  <FSDialogForm\n    v-model=\"dialogOpen\"",
-            {
-              "kind": "attr",
-              "arg": "showCancelButton",
-              "text": "\n    :showCancelButton=\"false\"",
-              "space": "\n    "
-            },
-            {
-              "kind": "attr",
-              "arg": "showSubmitButton",
-              "text": " :showSubmitButton=\"false\"",
-              "space": " "
-            },
-            {
-              "kind": "attr",
-              "arg": "title",
-              "text": " title=\"No buttons dialog\"",
-              "space": " "
-            },
-            {
-              "kind": "attr",
-              "arg": "width",
-              "text": " width=\"500px\"",
-              "space": " "
-            },
-            {
-              "kind": "props",
-              "except": [
-                "modelValue",
-                "model-value",
-                "width",
-                "title",
-                "showCancelButton",
-                "showSubmitButton",
-                "default"
-              ],
-              "separator": " ",
-              "spread": true,
-              "text": "",
-              "space": " "
-            },
-            "\n  >\n    <template #body>\n      <FSTranslateField\n        label=\"Label\"\n        :required=\"true\"\n        :rules=\"[v => !!v || 'Label is required']\"\n        v-model=\"label\"\n      />\n    </template>\n  </FSDialogForm>\n</template>"
-          ]
+          "snippet": "<template>\n  <FSCol>\n    <FSButton\n      :color=\"ColorEnum.Primary\"\n      :label=\"$tr('ui.examples.disabled-buttons-dialog', 'Disabled buttons dialog')\"\n      @click=\"dialogOpen = true\"\n    />\n    <FSDialogForm\n      v-model=\"dialogOpen\"\n      width=\"500px\"\n      :title=\"$tr('ui.examples.no-buttons-dialog', 'No buttons dialog')\"\n      :showCancelButton=\"false\"\n      :showSubmitButton=\"false\"\n    >\n      <template\n        #body\n      >\n        <FSTranslateField\n          :label=\"$tr('ui.examples.label', 'Label')\"\n          :required=\"true\"\n          :rules=\"[TextRules.required()]\"\n          v-model=\"label\"\n        />\n      </template>\n    </FSDialogForm>\n  </FSCol>\n</template>\n\n<script lang=\"ts\">\nimport { defineComponent, ref } from \"vue\";\n\nimport { ColorEnum, TextRules } from \"@dative-gpi/foundation-shared-components/models\";\n\nexport default defineComponent({\n  name: \"DialogFormNoButtons\",\n  setup() {\n    const dialogOpen = ref(false);\n    const label = ref(\"\");\n\n    return {\n      ColorEnum,\n      TextRules,\n      dialogOpen,\n      label\n    };\n  }\n});\n</script>\n"
         },
         "shared-components-dialog--form-ref": {
           "id": "shared-components-dialog--form-ref",
           "name": "Form Ref",
-          "snippet": "<template>\n  <FSButton\n      color=\"primary\"\n      label=\"Manual validation dialog\"\n      @click=\"() => value = true\"\n  />\n  <FSDialogForm\n    ref=\"dialogRef\"\n    width=\"500px\"\n    title=\"Manual validation dialog\"\n    v-model=\"value\"\n    @update:isValidForm=\"isValidForm = $event\"\n  >\n    <template #body>\n      <FSTranslateField\n        label=\"Label 5\"\n        :required=\"true\"\n        :rules=\"[v => !!v || 'Label is required']\"\n        v-model=\"label\"\n      />\n      <FSButton\n        label=\"ValidateForm\"\n        @click=\"validate()\"\n      />\n      <FSButton\n        label=\"ResetFormValidation\"\n        @click=\"resetValidation()\"\n      />\n      <FSText>\n        The current validity of the form is: {{ isValidForm == true }}\n      </FSText>\n      <FSText>\n        The dialogRef is null : {{ dialogRef == null }}\n      </FSText>\n\n      </template>\n  </FSDialogForm>   \n</template>\n\n<script lang=\"ts\">\nimport { defineComponent, ref } from \"vue\";\n\nimport FSTranslateField from \"@dative-gpi/foundation-shared-components/components/fields/FSTranslateField.vue\";\nimport FSDialogForm from \"@dative-gpi/foundation-shared-components/components/FSDialogForm.vue\";\nimport FSButton from \"@dative-gpi/foundation-shared-components/components/FSButton.vue\";\nimport FSText from \"@dative-gpi/foundation-shared-components/components/FSText.vue\";\n\nexport default defineComponent({\n  name: \"DialogFormRef\",\n  components: {\n    FSDialogForm,\n    FSTranslateField,\n    FSButton,\n    FSText\n  },\n  setup() {\n    const dialogRef = ref<typeof FSDialogForm | null>(null);\n    const isValidForm = ref(null);\n    const value = ref(false);\n    const label = ref(\"\");\n\n    const validate = async () => {\n      if(dialogRef.value){\n        let form = await dialogRef.value.validateForm();\n        if(!form.valid) {\n          return;\n        }\n        // Do something if form has been successfully validated\n        console.log(\"validated\");\n      }\n    };\n\n    const resetValidation = () => {\n      if(dialogRef.value){\n        dialogRef.value.resetFormValidation();\n      }\n    };\n    \n    return {\n      resetValidation,\n      isValidForm,\n      dialogRef,\n      validate,\n      value,\n      label,\n    };\n  }\n});\n</script>"
+          "snippet": "<template>\n  <FSCol>\n    <FSButton\n      :label=\"$tr('ui.examples.open-manual-validation-dialog', 'Open manual validation dialog')\"\n      :color=\"ColorEnum.Primary\"\n      @click=\"dialog = true\"\n    />\n    <FSDialogForm\n      ref=\"dialogRef\"\n      width=\"500px\"\n      :title=\"$tr('ui.examples.manual-validation-dialog', 'Manual validation dialog')\"\n      v-model=\"dialog\"\n      @update:isValidForm=\"isValidForm = $event\"\n    >\n      <template\n        #body\n      >\n        <FSCol>\n          <FSTranslateField\n            :label=\"$tr('ui.examples.label', 'Label')\"\n            :required=\"true\"\n            :rules=\"[TextRules.required()]\"\n            v-model=\"label\"\n          />\n          <FSRow>\n            <FSButton\n              :label=\"$tr('ui.examples.validate-form', 'Validate form')\"\n              @click=\"validate\"\n            />\n            <FSButton\n              :label=\"$tr('ui.examples.reset-validation', 'Reset validation')\"\n              @click=\"resetValidation\"\n            />\n          </FSRow>\n          <FSText>\n            {{ $tr(\"ui.examples.form-is-valid\", \"Form is valid: {0}\", String(isValidForm === true)) }}\n          </FSText>\n          <FSText>\n            {{ $tr(\"ui.examples.validated-times\", \"Validated {0} times\", validations) }}\n          </FSText>\n        </FSCol>\n      </template>\n    </FSDialogForm>\n  </FSCol>\n</template>\n\n<script lang=\"ts\">\nimport { defineComponent, ref } from \"vue\";\n\nimport { ColorEnum, TextRules } from \"@dative-gpi/foundation-shared-components/models\";\n\nimport type FSDialogForm from \"@dative-gpi/foundation-shared-components/components/FSDialogForm.vue\";\n\nexport default defineComponent({\n  name: \"DialogFormRef\",\n  setup() {\n    const dialogRef = ref<InstanceType<typeof FSDialogForm> | null>(null);\n    const dialog = ref(false);\n    const label = ref(\"\");\n    const isValidForm = ref<boolean | null>(null);\n    const validations = ref(0);\n\n    const validate = async (): Promise<void> => {\n      if (!dialogRef.value) {\n        return;\n      }\n      const form = await dialogRef.value.validateForm();\n      if (form.valid) {\n        validations.value++;\n      }\n    };\n\n    const resetValidation = (): void => {\n      dialogRef.value?.resetFormValidation();\n    };\n\n    return {\n      ColorEnum,\n      dialog,\n      dialogRef,\n      isValidForm,\n      label,\n      TextRules,\n      validations,\n      resetValidation,\n      validate\n    };\n  }\n});\n</script>\n"
         },
         "shared-components-dialog--multiple-form": {
           "id": "shared-components-dialog--multiple-form",
           "name": "Multiple Form",
-          "snippet": "<script lang=\"ts\" setup>\nimport { ref } from \"vue\";\nimport FSButton from '@dative-gpi/foundation-shared-components/components/FSButton.vue';\nimport FSDialogMultiForm from '@dative-gpi/foundation-shared-components/components/FSDialogMultiForm.vue';\nimport FSTextField from '@dative-gpi/foundation-shared-components/components/fields/FSTextField.vue';\n\nconst dialogOpen = ref(false);\nconst label1 = ref(\"\");\nconst label2 = ref(\"\");\nconst label3 = ref(\"\");\n</script>\n\n<template>\n  <FSButton\n    color=\"primary\"\n    label=\"Dialog multiform\"\n    @click=\"dialogOpen = true\"\n  />\n  <FSDialogMultiForm\n    v-model=\"dialogOpen\"\n    showCancelButton showSubmitButton :steps=\"3\" subtitle=\"3 pages form\" title=\"Form 1\" width=\"500px\"\n    @click:submitButton=\"dialogOpen = false\"\n  >\n    <template #step-1>\n      <FSTextField label=\"Label 1\" v-model=\"label1\" />\n    </template>\n    <template #step-2>\n      <FSTextField label=\"Label 2\" v-model=\"label2\" />\n    </template>\n    <template #step-3>\n      <FSTextField label=\"Label 3\" v-model=\"label3\" />\n    </template>\n  </FSDialogMultiForm>\n</template>",
-          "template": [
-            "<script lang=\"ts\" setup>\nimport { ref } from \"vue\";\nimport FSButton from '@dative-gpi/foundation-shared-components/components/FSButton.vue';\nimport FSDialogMultiForm from '@dative-gpi/foundation-shared-components/components/FSDialogMultiForm.vue';\nimport FSTextField from '@dative-gpi/foundation-shared-components/components/fields/FSTextField.vue';\n\nconst dialogOpen = ref(false);\nconst label1 = ref(\"\");\nconst label2 = ref(\"\");\nconst label3 = ref(\"\");\n</script>\n\n<template>\n  <FSButton\n    color=\"primary\"\n    label=\"Dialog multiform\"\n    @click=\"dialogOpen = true\"\n  />\n  <FSDialogMultiForm\n    v-model=\"dialogOpen\"",
-            {
-              "kind": "attr",
-              "arg": "showCancelButton",
-              "text": "\n    showCancelButton",
-              "space": "\n    "
-            },
-            {
-              "kind": "attr",
-              "arg": "showSubmitButton",
-              "text": " showSubmitButton",
-              "space": " "
-            },
-            {
-              "kind": "attr",
-              "arg": "steps",
-              "text": " :steps=\"3\"",
-              "space": " "
-            },
-            {
-              "kind": "attr",
-              "arg": "subtitle",
-              "text": " subtitle=\"3 pages form\"",
-              "space": " "
-            },
-            {
-              "kind": "attr",
-              "arg": "title",
-              "text": " title=\"Form 1\"",
-              "space": " "
-            },
-            {
-              "kind": "attr",
-              "arg": "width",
-              "text": " width=\"500px\"",
-              "space": " "
-            },
-            {
-              "kind": "props",
-              "except": [
-                "modelValue",
-                "model-value",
-                "click:submitButton",
-                "click:submit-button",
-                "width",
-                "title",
-                "subtitle",
-                "showCancelButton",
-                "showSubmitButton",
-                "steps",
-                "default"
-              ],
-              "separator": " ",
-              "spread": true,
-              "text": "",
-              "space": " "
-            },
-            "\n    @click:submitButton=\"dialogOpen = false\"\n  >\n    <template #step-1>\n      <FSTextField label=\"Label 1\" v-model=\"label1\" />\n    </template>\n    <template #step-2>\n      <FSTextField label=\"Label 2\" v-model=\"label2\" />\n    </template>\n    <template #step-3>\n      <FSTextField label=\"Label 3\" v-model=\"label3\" />\n    </template>\n  </FSDialogMultiForm>\n</template>"
-          ]
+          "snippet": "<template>\n  <FSCol>\n    <FSButton\n      :color=\"ColorEnum.Primary\"\n      :label=\"$tr('ui.examples.dialog-multiform', 'Dialog multiform')\"\n      @click=\"dialogOpen = true\"\n    />\n    <FSDialogMultiForm\n      v-model=\"dialogOpen\"\n      width=\"500px\"\n      :title=\"$tr('ui.examples.form-1', 'Form 1')\"\n      :subtitle=\"$tr('ui.examples.3-pages-form', '3 pages form')\"\n      :showCancelButton=\"true\"\n      :showSubmitButton=\"true\"\n      :steps=\"3\"\n      @click:submitButton=\"dialogOpen = false\"\n    >\n      <template\n        #step-1\n      >\n        <FSTextField\n          :label=\"$tr('ui.examples.label-1', 'Label 1')\"\n          v-model=\"label1\"\n        />\n      </template>\n      <template\n        #step-2\n      >\n        <FSTextField\n          :label=\"$tr('ui.examples.label-2', 'Label 2')\"\n          v-model=\"label2\"\n        />\n      </template>\n      <template\n        #step-3\n      >\n        <FSTextField\n          :label=\"$tr('ui.examples.label-3', 'Label 3')\"\n          v-model=\"label3\"\n        />\n      </template>\n    </FSDialogMultiForm>\n  </FSCol>\n</template>\n\n<script lang=\"ts\">\nimport { defineComponent, ref } from \"vue\";\n\nimport { ColorEnum } from \"@dative-gpi/foundation-shared-components/models\";\n\nexport default defineComponent({\n  name: \"DialogMultipleForm\",\n  setup() {\n    const dialogOpen = ref(false);\n    const label1 = ref(\"\");\n    const label2 = ref(\"\");\n    const label3 = ref(\"\");\n\n    return {\n      ColorEnum,\n      dialogOpen,\n      label1,\n      label2,\n      label3\n    };\n  }\n});\n</script>\n"
         },
         "shared-components-dialog--remove": {
           "id": "shared-components-dialog--remove",
           "name": "Remove",
-          "snippet": "<script lang=\"ts\" setup>\nimport { ref } from \"vue\";\nimport FSButton from '@dative-gpi/foundation-shared-components/components/FSButton.vue';\nimport FSDialogRemove from '@dative-gpi/foundation-shared-components/components/FSDialogRemove.vue';\nimport FSRow from '@dative-gpi/foundation-shared-components/components/FSRow.vue';\n\nconst dialog1 = ref(false);\nconst removing1 = ref(false);\nconst dialog2 = ref(false);\nconst removing2 = ref(false);\nconst dialog3 = ref(false);\nconst removing3 = ref(false);\n</script>\n\n<template>\n  <FSRow gap=\"10px\">\n    <FSButton\n      label=\"Dialog - singular\"\n      @click=\"dialog1 = true\"\n    />\n    <FSButton\n      label=\"Dialog - plural\"\n      @click=\"dialog2 = true\"\n    />\n    <FSButton\n      label=\"Dialog - large number\"\n      @click=\"dialog3 = true\"\n    />\n\n    <FSDialogRemove\n      v-model=\"dialog1\"\n      :removeTotal=\"1\"\n      :removing=\"removing1\"\n      @click:submitButton=\"removing1 = true\"\n    />\n    <FSDialogRemove\n      v-model=\"dialog2\"\n      :removeTotal=\"12\"\n      :removing=\"removing2\"\n      @click:submitButton=\"removing2 = true\"\n    />\n    <FSDialogRemove\n      v-model=\"dialog3\"\n      :removeTotal=\"9999999\"\n      :removing=\"removing3\"\n      @click:submitButton=\"removing3 = true\"\n    />\n  </FSRow>\n</template>",
-          "template": [
-            "<script lang=\"ts\" setup>\nimport { ref } from \"vue\";\nimport FSButton from '@dative-gpi/foundation-shared-components/components/FSButton.vue';\nimport FSDialogRemove from '@dative-gpi/foundation-shared-components/components/FSDialogRemove.vue';\nimport FSRow from '@dative-gpi/foundation-shared-components/components/FSRow.vue';\n\nconst dialog1 = ref(false);\nconst removing1 = ref(false);\nconst dialog2 = ref(false);\nconst removing2 = ref(false);\nconst dialog3 = ref(false);\nconst removing3 = ref(false);\n</script>\n\n<template>\n  <FSRow gap=\"10px\">\n    <FSButton\n      label=\"Dialog - singular\"\n      @click=\"dialog1 = true\"\n    />\n    <FSButton\n      label=\"Dialog - plural\"\n      @click=\"dialog2 = true\"\n    />\n    <FSButton\n      label=\"Dialog - large number\"\n      @click=\"dialog3 = true\"\n    />\n\n    <FSDialogRemove\n      v-model=\"dialog1\"\n      :removeTotal=\"1\"\n      :removing=\"removing1\"\n      @click:submitButton=\"removing1 = true\"\n    />\n    <FSDialogRemove\n      v-model=\"dialog2\"\n      :removeTotal=\"12\"\n      :removing=\"removing2\"\n      @click:submitButton=\"removing2 = true\"\n    />\n    <FSDialogRemove\n      v-model=\"dialog3\"\n      :removeTotal=\"9999999\"\n      :removing=\"removing3\"\n      @click:submitButton=\"removing3 = true\"\n    />\n  </FSRow>\n</template>"
-          ]
+          "snippet": "<template>\n  <FSRow\n    gap=\"10px\"\n  >\n    <FSButton\n      :label=\"$tr('ui.examples.dialog-singular', 'Dialog - singular')\"\n      @click=\"dialog1 = true\"\n    />\n    <FSButton\n      :label=\"$tr('ui.examples.dialog-plural', 'Dialog - plural')\"\n      @click=\"dialog2 = true\"\n    />\n    <FSButton\n      :label=\"$tr('ui.examples.dialog-large-number', 'Dialog - large number')\"\n      @click=\"dialog3 = true\"\n    />\n    <FSDialogRemove\n      v-model=\"dialog1\"\n      :removeTotal=\"1\"\n      :removing=\"removing1\"\n      @click:submitButton=\"removing1 = true\"\n    />\n    <FSDialogRemove\n      v-model=\"dialog2\"\n      :removeTotal=\"12\"\n      :removing=\"removing2\"\n      @click:submitButton=\"removing2 = true\"\n    />\n    <FSDialogRemove\n      v-model=\"dialog3\"\n      :removeTotal=\"9999999\"\n      :removing=\"removing3\"\n      @click:submitButton=\"removing3 = true\"\n    />\n  </FSRow>\n</template>\n\n<script lang=\"ts\">\nimport { defineComponent, ref } from \"vue\";\n\nexport default defineComponent({\n  name: \"DialogRemove\",\n  setup() {\n    const dialog1 = ref(false);\n    const removing1 = ref(false);\n    const dialog2 = ref(false);\n    const removing2 = ref(false);\n    const dialog3 = ref(false);\n    const removing3 = ref(false);\n\n    return {\n      dialog1,\n      dialog2,\n      dialog3,\n      removing1,\n      removing2,\n      removing3\n    };\n  }\n});\n</script>\n"
         },
         "shared-components-dialog--full-screen": {
           "id": "shared-components-dialog--full-screen",
           "name": "Full Screen",
-          "snippet": "<script lang=\"ts\" setup>\nimport { ref } from \"vue\";\nimport FSButton from '@dative-gpi/foundation-shared-components/components/FSButton.vue';\nimport FSCard from '@dative-gpi/foundation-shared-components/components/FSCard.vue';\nimport FSCol from '@dative-gpi/foundation-shared-components/components/FSCol.vue';\nimport FSDialog from '@dative-gpi/foundation-shared-components/components/FSDialog.vue';\nimport FSFadeOut from '@dative-gpi/foundation-shared-components/components/FSFadeOut.vue';\nimport FSSpan from '@dative-gpi/foundation-shared-components/components/FSSpan.vue';\n\nconst dialogOpen = ref(false);\n</script>\n\n<template>\n  <FSButton\n    color=\"primary\"\n    label=\"Dialog fullscreen\"\n    @click=\"dialogOpen = true\"\n  />\n  <FSDialog\n    v-model=\"dialogOpen\"\n    fullscreen title=\"Form 1\" width=\"100%\"\n  >\n    <FSCard width=\"100%\" height=\"100%\" padding=\"20px\" :border=\"false\">\n      <FSFadeOut maxHeight=\"100%\" :scrollOutside=\"false\">\n        <FSCol>\n          <FSSpan v-for=\"i in 100\" :key=\"i\" style=\"min-height: fit-content\">\n            This is a fullscreen dialog\n          </FSSpan>\n          <FSButton label=\"Close\" @click=\"dialogOpen = false\" />\n        </FSCol>\n      </FSFadeOut>\n    </FSCard>\n  </FSDialog>\n</template>",
-          "template": [
-            "<script lang=\"ts\" setup>\nimport { ref } from \"vue\";\nimport FSButton from '@dative-gpi/foundation-shared-components/components/FSButton.vue';\nimport FSCard from '@dative-gpi/foundation-shared-components/components/FSCard.vue';\nimport FSCol from '@dative-gpi/foundation-shared-components/components/FSCol.vue';\nimport FSDialog from '@dative-gpi/foundation-shared-components/components/FSDialog.vue';\nimport FSFadeOut from '@dative-gpi/foundation-shared-components/components/FSFadeOut.vue';\nimport FSSpan from '@dative-gpi/foundation-shared-components/components/FSSpan.vue';\n\nconst dialogOpen = ref(false);\n</script>\n\n<template>\n  <FSButton\n    color=\"primary\"\n    label=\"Dialog fullscreen\"\n    @click=\"dialogOpen = true\"\n  />\n  <FSDialog\n    v-model=\"dialogOpen\"",
-            {
-              "kind": "attr",
-              "arg": "fullscreen",
-              "text": "\n    fullscreen",
-              "space": "\n    "
-            },
-            {
-              "kind": "attr",
-              "arg": "title",
-              "text": " title=\"Form 1\"",
-              "space": " "
-            },
-            {
-              "kind": "attr",
-              "arg": "width",
-              "text": " width=\"100%\"",
-              "space": " "
-            },
-            {
-              "kind": "props",
-              "except": [
-                "modelValue",
-                "model-value",
-                "title",
-                "fullscreen",
-                "width",
-                "default"
-              ],
-              "separator": " ",
-              "spread": true,
-              "text": "",
-              "space": " "
-            },
-            "\n  >\n    <FSCard width=\"100%\" height=\"100%\" padding=\"20px\" :border=\"false\">\n      <FSFadeOut maxHeight=\"100%\" :scrollOutside=\"false\">\n        <FSCol>\n          <FSSpan v-for=\"i in 100\" :key=\"i\" style=\"min-height: fit-content\">\n            This is a fullscreen dialog\n          </FSSpan>\n          <FSButton label=\"Close\" @click=\"dialogOpen = false\" />\n        </FSCol>\n      </FSFadeOut>\n    </FSCard>\n  </FSDialog>\n</template>"
-          ]
+          "snippet": "<template>\n  <FSCol>\n    <FSButton\n      :color=\"ColorEnum.Primary\"\n      :label=\"$tr('ui.examples.dialog-fullscreen', 'Dialog fullscreen')\"\n      @click=\"dialogOpen = true\"\n    />\n    <FSDialog\n      v-model=\"dialogOpen\"\n      :title=\"$tr('ui.examples.form-1', 'Form 1')\"\n      :fullscreen=\"true\"\n      width=\"100%\"\n    >\n      <FSCard\n        width=\"100%\"\n        height=\"100%\"\n        padding=\"20px\"\n        :border=\"false\"\n      >\n        <FSFadeOut\n          maxHeight=\"100%\"\n          :scrollOutside=\"false\"\n        >\n          <FSCol>\n            <FSSpan\n              v-for=\"i in 100\"\n              :key=\"i\"\n            >\n              {{ $tr(\"ui.examples.this-is-a-fullscreen-dialog\", \"This is a fullscreen dialog\") }}\n            </FSSpan>\n            <FSButton\n              :label=\"$tr('ui.examples.close', 'Close')\"\n              @click=\"dialogOpen = false\"\n            />\n          </FSCol>\n        </FSFadeOut>\n      </FSCard>\n    </FSDialog>\n  </FSCol>\n</template>\n\n<script lang=\"ts\">\nimport { defineComponent, ref } from \"vue\";\n\nimport { ColorEnum } from \"@dative-gpi/foundation-shared-components/models\";\n\nexport default defineComponent({\n  name: \"DialogFullScreen\",\n  setup() {\n    const dialogOpen = ref(false);\n\n    return {\n      ColorEnum,\n      dialogOpen\n    };\n  }\n});\n</script>\n"
         },
         "shared-components-dialog--tabs-form": {
           "id": "shared-components-dialog--tabs-form",
           "name": "Tabs Form",
-          "snippet": "<script lang=\"ts\" setup>\nimport { ref } from \"vue\";\nimport FSButton from '@dative-gpi/foundation-shared-components/components/FSButton.vue';\nimport FSChip from '@dative-gpi/foundation-shared-components/components/FSChip.vue';\nimport FSDialogMultiForm from '@dative-gpi/foundation-shared-components/components/FSDialogMultiForm.vue';\nimport FSIcon from '@dative-gpi/foundation-shared-components/components/FSIcon.vue';\nimport FSRow from '@dative-gpi/foundation-shared-components/components/FSRow.vue';\nimport FSSpan from '@dative-gpi/foundation-shared-components/components/FSSpan.vue';\nimport FSTextField from '@dative-gpi/foundation-shared-components/components/fields/FSTextField.vue';\n\nconst dialogOpen = ref(false);\nconst label1 = ref(\"\");\nconst label2 = ref(\"\");\nconst label3 = ref(\"\");\n</script>\n\n<template>\n  <FSButton\n    color=\"primary\"\n    label=\"Dialog multiform\"\n    @click=\"dialogOpen = true\"\n  />\n  <FSDialogMultiForm\n    v-model=\"dialogOpen\"\n    mode=\"tabs\" showCancelButton showSubmitButton :steps=\"3\" subtitle=\"3 pages form\" title=\"Form 1\" width=\"500px\"\n    @click:submitButton=\"dialogOpen = false\"\n  >\n    <template #tab-1>\n      <FSRow gap=\"8px\">\n        <FSIcon>mdi-cog</FSIcon>\n        <FSSpan>Configuration</FSSpan>\n        <FSChip label=\"2\" />\n      </FSRow>\n    </template>\n    <template #tab-2-icon>mdi-home</template>\n    <template #tab-2-label>Home</template>\n    <template #step-1>\n      <FSTextField label=\"Label 1\" v-model=\"label1\" />\n    </template>\n    <template #step-2>\n      <FSTextField label=\"Label 2\" v-model=\"label2\" />\n    </template>\n    <template #step-3>\n      <FSTextField label=\"Label 3\" v-model=\"label3\" />\n    </template>\n  </FSDialogMultiForm>\n</template>",
-          "template": [
-            "<script lang=\"ts\" setup>\nimport { ref } from \"vue\";\nimport FSButton from '@dative-gpi/foundation-shared-components/components/FSButton.vue';\nimport FSChip from '@dative-gpi/foundation-shared-components/components/FSChip.vue';\nimport FSDialogMultiForm from '@dative-gpi/foundation-shared-components/components/FSDialogMultiForm.vue';\nimport FSIcon from '@dative-gpi/foundation-shared-components/components/FSIcon.vue';\nimport FSRow from '@dative-gpi/foundation-shared-components/components/FSRow.vue';\nimport FSSpan from '@dative-gpi/foundation-shared-components/components/FSSpan.vue';\nimport FSTextField from '@dative-gpi/foundation-shared-components/components/fields/FSTextField.vue';\n\nconst dialogOpen = ref(false);\nconst label1 = ref(\"\");\nconst label2 = ref(\"\");\nconst label3 = ref(\"\");\n</script>\n\n<template>\n  <FSButton\n    color=\"primary\"\n    label=\"Dialog multiform\"\n    @click=\"dialogOpen = true\"\n  />\n  <FSDialogMultiForm\n    v-model=\"dialogOpen\"",
-            {
-              "kind": "attr",
-              "arg": "mode",
-              "text": "\n    mode=\"tabs\"",
-              "space": "\n    "
-            },
-            {
-              "kind": "attr",
-              "arg": "showCancelButton",
-              "text": " showCancelButton",
-              "space": " "
-            },
-            {
-              "kind": "attr",
-              "arg": "showSubmitButton",
-              "text": " showSubmitButton",
-              "space": " "
-            },
-            {
-              "kind": "attr",
-              "arg": "steps",
-              "text": " :steps=\"3\"",
-              "space": " "
-            },
-            {
-              "kind": "attr",
-              "arg": "subtitle",
-              "text": " subtitle=\"3 pages form\"",
-              "space": " "
-            },
-            {
-              "kind": "attr",
-              "arg": "title",
-              "text": " title=\"Form 1\"",
-              "space": " "
-            },
-            {
-              "kind": "attr",
-              "arg": "width",
-              "text": " width=\"500px\"",
-              "space": " "
-            },
-            {
-              "kind": "props",
-              "except": [
-                "modelValue",
-                "model-value",
-                "click:submitButton",
-                "click:submit-button",
-                "width",
-                "title",
-                "subtitle",
-                "showCancelButton",
-                "showSubmitButton",
-                "steps",
-                "mode",
-                "default"
-              ],
-              "separator": " ",
-              "spread": true,
-              "text": "",
-              "space": " "
-            },
-            "\n    @click:submitButton=\"dialogOpen = false\"\n  >\n    <template #tab-1>\n      <FSRow gap=\"8px\">\n        <FSIcon>mdi-cog</FSIcon>\n        <FSSpan>Configuration</FSSpan>\n        <FSChip label=\"2\" />\n      </FSRow>\n    </template>\n    <template #tab-2-icon>mdi-home</template>\n    <template #tab-2-label>Home</template>\n    <template #step-1>\n      <FSTextField label=\"Label 1\" v-model=\"label1\" />\n    </template>\n    <template #step-2>\n      <FSTextField label=\"Label 2\" v-model=\"label2\" />\n    </template>\n    <template #step-3>\n      <FSTextField label=\"Label 3\" v-model=\"label3\" />\n    </template>\n  </FSDialogMultiForm>\n</template>"
-          ]
+          "snippet": "<template>\n  <FSCol>\n    <FSButton\n      :color=\"ColorEnum.Primary\"\n      :label=\"$tr('ui.examples.dialog-multiform', 'Dialog multiform')\"\n      @click=\"dialogOpen = true\"\n    />\n    <FSDialogMultiForm\n      v-model=\"dialogOpen\"\n      width=\"500px\"\n      :title=\"$tr('ui.examples.form-1', 'Form 1')\"\n      :subtitle=\"$tr('ui.examples.3-pages-form', '3 pages form')\"\n      :showCancelButton=\"true\"\n      :showSubmitButton=\"true\"\n      :steps=\"3\"\n      mode=\"tabs\"\n      @click:submitButton=\"dialogOpen = false\"\n    >\n      <template\n        #tab-1\n      >\n        <FSRow\n          gap=\"8px\"\n        >\n          <FSIcon>\n            mdi-cog\n          </FSIcon>\n          <FSSpan>\n            {{ $tr(\"ui.examples.configuration\", \"Configuration\") }}\n          </FSSpan>\n          <FSChip\n            label=\"2\"\n          />\n        </FSRow>\n      </template>\n      <template\n        #tab-2-icon\n      >\n        mdi-home\n      </template>\n      <template\n        #tab-2-label\n      >\n        {{ $tr(\"ui.examples.home\", \"Home\") }}\n      </template>\n      <template\n        #step-1\n      >\n        <FSTextField\n          :label=\"$tr('ui.examples.label-1', 'Label 1')\"\n          v-model=\"label1\"\n        />\n      </template>\n      <template\n        #step-2\n      >\n        <FSTextField\n          :label=\"$tr('ui.examples.label-2', 'Label 2')\"\n          v-model=\"label2\"\n        />\n      </template>\n      <template\n        #step-3\n      >\n        <FSTextField\n          :label=\"$tr('ui.examples.label-3', 'Label 3')\"\n          v-model=\"label3\"\n        />\n      </template>\n    </FSDialogMultiForm>\n  </FSCol>\n</template>\n\n<script lang=\"ts\">\nimport { defineComponent, ref } from \"vue\";\n\nimport { ColorEnum } from \"@dative-gpi/foundation-shared-components/models\";\n\nexport default defineComponent({\n  name: \"DialogTabsForm\",\n  setup() {\n    const dialogOpen = ref(false);\n    const label1 = ref(\"\");\n    const label2 = ref(\"\");\n    const label3 = ref(\"\");\n\n    return {\n      ColorEnum,\n      dialogOpen,\n      label1,\n      label2,\n      label3\n    };\n  }\n});\n</script>\n"
         }
       }
     }

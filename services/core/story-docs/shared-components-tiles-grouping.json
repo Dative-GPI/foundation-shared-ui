@@ -13,7 +13,7 @@
         "shared-components-tiles-grouping--variations": {
           "id": "shared-components-tiles-grouping--variations",
           "name": "Variations",
-          "warning": "No static snippet: the `setup` return value could not be read statically."
+          "snippet": "<template>\n  <FSRow\n    gap=\"10px\"\n  >\n    <FSGroupingTileUI\n      v-for=\"grouping in groupings\"\n      :key=\"grouping.id\"\n      :label=\"grouping.label\"\n      :code=\"grouping.code\"\n      :icon=\"grouping.icon\"\n      :iconColor=\"grouping.color\"\n      :subgroupingCount=\"grouping.subgroupingCount\"\n    />\n  </FSRow>\n</template>\n\n<script lang=\"ts\">\nimport { defineComponent } from \"vue\";\n\nimport { GROUPINGS } from \"@/mocks/groupings.mock\";\n\nexport default defineComponent({\n  name: \"GroupingVariations\",\n  setup() {\n    return {\n      groupings: GROUPINGS.slice(0, 6)\n    };\n  }\n});\n</script>\n"
         }
       }
     }

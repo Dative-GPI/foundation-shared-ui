@@ -8,7 +8,34 @@
         "shared-components-global-containers-wrapgroup--default": {
           "id": "shared-components-global-containers-wrapgroup--default",
           "name": "Default",
-          "warning": "No static snippet: the story template could not be resolved statically."
+          "snippet": "<script lang=\"ts\" setup>\nimport FSChip from '@dative-gpi/foundation-shared-components/components/FSChip.vue';\nimport FSWrapGroup from '@dative-gpi/foundation-shared-components/components/FSWrapGroup.vue';\n</script>\n\n<template>\n  <FSWrapGroup\n    height=\"fit-content\" width=\"600px\"\n  >\n    <FSChip\n      v-for=\"index in 25\"\n      :key=\"index\"\n      :label=\"'Item ' + index\"\n    />\n  </FSWrapGroup>\n</template>",
+          "template": [
+            "<script lang=\"ts\" setup>\nimport FSChip from '@dative-gpi/foundation-shared-components/components/FSChip.vue';\nimport FSWrapGroup from '@dative-gpi/foundation-shared-components/components/FSWrapGroup.vue';\n</script>\n\n<template>\n  <FSWrapGroup",
+            {
+              "kind": "attr",
+              "arg": "height",
+              "text": "\n    height=\"fit-content\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "width",
+              "text": " width=\"600px\"",
+              "space": " "
+            },
+            {
+              "kind": "props",
+              "except": [
+                "width",
+                "height"
+              ],
+              "separator": " ",
+              "spread": true,
+              "text": "",
+              "space": " "
+            },
+            "\n  >\n    <FSChip\n      v-for=\"index in 25\"\n      :key=\"index\"\n      :label=\"'Item ' + index\"\n    />\n  </FSWrapGroup>\n</template>"
+          ]
         }
       }
     }

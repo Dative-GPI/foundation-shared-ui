@@ -5,21 +5,59 @@
       "name": "FSSpan",
       "path": "./src/stories/shared/global/Texts.stories.ts",
       "stories": {
+        "shared-components-global-texts--default": {
+          "id": "shared-components-global-texts--default",
+          "name": "Default",
+          "snippet": "<script lang=\"ts\" setup>\nimport FSSpan from '@dative-gpi/foundation-shared-components/components/FSSpan.vue';\n</script>\n\n<template>\n  <FSSpan font=\"text-h1\" label=\"The quick brown fox jumps over the lazy dog\" />\n</template>",
+          "template": [
+            "<script lang=\"ts\" setup>\nimport FSSpan from '@dative-gpi/foundation-shared-components/components/FSSpan.vue';\n</script>\n\n<template>\n  <FSSpan",
+            {
+              "kind": "attr",
+              "arg": "font",
+              "text": " font=\"text-h1\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": " label=\"The quick brown fox jumps over the lazy dog\"",
+              "space": " "
+            },
+            {
+              "kind": "props",
+              "except": [
+                "label",
+                "font",
+                "default"
+              ],
+              "separator": " ",
+              "spread": true,
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "slots",
+              "slots": [
+                "default"
+              ],
+              "indent": "    ",
+              "spread": true,
+              "tag": "FSSpan",
+              "closing": " />",
+              "text": " />"
+            },
+            "\n</template>"
+          ]
+        },
         "shared-components-global-texts--all-fonts": {
           "id": "shared-components-global-texts--all-fonts",
           "name": "All Fonts",
-          "snippet": "<script lang=\"ts\" setup>\nimport FSCol from '@dative-gpi/foundation-shared-components/components/FSCol.vue';\nimport FSSpan from '@dative-gpi/foundation-shared-components/components/FSSpan.vue';\nimport FSText from '@dative-gpi/foundation-shared-components/components/FSText.vue';\n</script>\n\n<template>\n  <FSCol>\n    <FSSpan font=\"text-h1\"> text-h1</FSSpan>\n    <FSSpan font=\"text-h2\"> text-h2 </FSSpan>\n    <FSSpan font=\"text-h3\"> text-h3 </FSSpan>\n    <FSSpan font=\"text-body\"> text-body </FSSpan>\n    <FSSpan font=\"text-button\"> text-button </FSSpan>\n    <FSSpan font=\"text-overline\"> text-overline </FSSpan>\n    <FSSpan font=\"text-formula\"> text-formula </FSSpan>\n    <FSText font=\"text-formula\"> f(x) = a * x + b </FSText>\n    <FSCol width=\"50px\">\n      <FSSpan font=\"text-h3\" \n      wordBreak=\"break-word\"\n      :ellipsis=\"false\"\n      > \n        longgg text Span\n      </FSSpan>\n    </FSCol>\n    <FSCol width=\"50px\">\n      <FSText font=\"text-body\"\n      wordBreak=\"break-word\"\n      :ellipsis=\"false\"\n      >\n        long textttttt Text\n      </FSText>\n    </FSCol>\n  </FSCol>\n</template>",
-          "template": [
-            "<script lang=\"ts\" setup>\nimport FSCol from '@dative-gpi/foundation-shared-components/components/FSCol.vue';\nimport FSSpan from '@dative-gpi/foundation-shared-components/components/FSSpan.vue';\nimport FSText from '@dative-gpi/foundation-shared-components/components/FSText.vue';\n</script>\n\n<template>\n  <FSCol>\n    <FSSpan font=\"text-h1\"> text-h1</FSSpan>\n    <FSSpan font=\"text-h2\"> text-h2 </FSSpan>\n    <FSSpan font=\"text-h3\"> text-h3 </FSSpan>\n    <FSSpan font=\"text-body\"> text-body </FSSpan>\n    <FSSpan font=\"text-button\"> text-button </FSSpan>\n    <FSSpan font=\"text-overline\"> text-overline </FSSpan>\n    <FSSpan font=\"text-formula\"> text-formula </FSSpan>\n    <FSText font=\"text-formula\"> f(x) = a * x + b </FSText>\n    <FSCol width=\"50px\">\n      <FSSpan font=\"text-h3\" \n      wordBreak=\"break-word\"\n      :ellipsis=\"false\"\n      > \n        longgg text Span\n      </FSSpan>\n    </FSCol>\n    <FSCol width=\"50px\">\n      <FSText font=\"text-body\"\n      wordBreak=\"break-word\"\n      :ellipsis=\"false\"\n      >\n        long textttttt Text\n      </FSText>\n    </FSCol>\n  </FSCol>\n</template>"
-          ]
+          "snippet": "<template>\n  <FSCol>\n    <FSSpan\n      font=\"text-h1\"\n    >\n      text-h1\n    </FSSpan>\n    <FSSpan\n      font=\"text-h2\"\n    >\n      text-h2\n    </FSSpan>\n    <FSSpan\n      font=\"text-h3\"\n    >\n      text-h3\n    </FSSpan>\n    <FSSpan\n      font=\"text-body\"\n    >\n      text-body\n    </FSSpan>\n    <FSSpan\n      font=\"text-button\"\n    >\n      text-button\n    </FSSpan>\n    <FSSpan\n      font=\"text-overline\"\n    >\n      text-overline\n    </FSSpan>\n    <FSSpan\n      font=\"text-formula\"\n    >\n      text-formula\n    </FSSpan>\n    <FSText\n      font=\"text-formula\"\n    >\n      {{ $tr(\"ui.examples.f-x-a-x-b\", \"f(x) = a * x + b\") }}\n    </FSText>\n    <FSCol\n      width=\"50px\"\n    >\n      <FSSpan\n        font=\"text-h3\"\n        wordBreak=\"break-word\"\n        :ellipsis=\"false\"\n      >\n        {{ $tr(\"ui.examples.longgg-text-span\", \"longgg text Span\") }}\n      </FSSpan>\n    </FSCol>\n    <FSCol\n      width=\"50px\"\n    >\n      <FSText\n        font=\"text-body\"\n        wordBreak=\"break-word\"\n        :ellipsis=\"false\"\n      >\n        {{ $tr(\"ui.examples.long-textttttt-text\", \"long textttttt Text\") }}\n      </FSText>\n    </FSCol>\n  </FSCol>\n</template>\n\n<script lang=\"ts\">\nimport { defineComponent } from \"vue\";\n\nexport default defineComponent({\n  name: \"TextsAllFonts\",\n});\n</script>\n"
         },
         "shared-components-global-texts--v-text-directive": {
           "id": "shared-components-global-texts--v-text-directive",
           "name": "V Text Directive",
-          "snippet": "<script lang=\"ts\" setup>\nimport FSCol from '@dative-gpi/foundation-shared-components/components/FSCol.vue';\nimport FSSpan from '@dative-gpi/foundation-shared-components/components/FSSpan.vue';\n</script>\n\n<template>\n        <FSCol>\n          <pre>&lt;FSSpan font=\"text-body\"&gt;\n    Jumped a line\n    Again Tabulated   3 Spaces\n  &lt;/FSSpan&gt;</pre>\n          <FSSpan style=\"border: 2px dotted black\" font=\"text-body\">\n            Jumped a line\n            Again Tabulated   3 Spaces\n          </FSSpan>\n          <div style=\"width: 100%; border-bottom: 2px dotted lightgrey\" />\n          <pre>&lt;FSSpan font=\"text-body\" v-text=\"'\\r\\nJumped a line\\r\\nAgain\\tTabulated   3 Spaces'\" /&gt;</pre>\n          <FSSpan style=\"border: 2px dotted black\" font=\"text-body\" v-text=\"'\\r\\nJumped a line\\r\\nAgain\\tTabulated   3 Spaces'\" />\n        </FSCol>\n</template>",
-          "template": [
-            "<script lang=\"ts\" setup>\nimport FSCol from '@dative-gpi/foundation-shared-components/components/FSCol.vue';\nimport FSSpan from '@dative-gpi/foundation-shared-components/components/FSSpan.vue';\n</script>\n\n<template>\n        <FSCol>\n          <pre>&lt;FSSpan font=\"text-body\"&gt;\n    Jumped a line\n    Again Tabulated   3 Spaces\n  &lt;/FSSpan&gt;</pre>\n          <FSSpan style=\"border: 2px dotted black\" font=\"text-body\">\n            Jumped a line\n            Again Tabulated   3 Spaces\n          </FSSpan>\n          <div style=\"width: 100%; border-bottom: 2px dotted lightgrey\" />\n          <pre>&lt;FSSpan font=\"text-body\" v-text=\"'\\r\\nJumped a line\\r\\nAgain\\tTabulated   3 Spaces'\" /&gt;</pre>\n          <FSSpan style=\"border: 2px dotted black\" font=\"text-body\" v-text=\"'\\r\\nJumped a line\\r\\nAgain\\tTabulated   3 Spaces'\" />\n        </FSCol>\n</template>"
-          ]
+          "snippet": "<template>\n  <FSCol\n    gap=\"16px\"\n  >\n    <FSCol>\n      <FSText\n        font=\"text-button\"\n      >\n        {{ $tr(\"ui.examples.text-in-slot\", \"Text in the slot: line breaks and tabs are collapsed\") }}\n      </FSText>\n      <FSSpan\n        font=\"text-body\"\n      >\n        Jumped a line\n        Again\tTabulated   3 Spaces\n      </FSSpan>\n    </FSCol>\n    <FSDivider />\n    <FSCol>\n      <FSText\n        font=\"text-button\"\n      >\n        {{ $tr(\"ui.examples.text-in-v-text\", \"Text in v-text: line breaks and tabs are kept\") }}\n      </FSText>\n      <FSSpan\n        font=\"text-body\"\n        v-text=\"text\"\n      />\n    </FSCol>\n  </FSCol>\n</template>\n\n<script lang=\"ts\">\nimport { defineComponent } from \"vue\";\n\nexport default defineComponent({\n  name: \"TextsVTextDirective\",\n  setup() {\n    const text = \"\\r\\nJumped a line\\r\\nAgain\\tTabulated   3 Spaces\";\n\n    return {\n      text\n    };\n  }\n});\n</script>\n"
         }
       }
     }

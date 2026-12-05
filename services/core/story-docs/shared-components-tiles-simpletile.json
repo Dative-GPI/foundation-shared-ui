@@ -5,10 +5,61 @@
       "name": "FSSimpleTileUI",
       "path": "./src/stories/shared/tiles/SimpleTile.stories.ts",
       "stories": {
+        "shared-components-tiles-simpletile--default": {
+          "id": "shared-components-tiles-simpletile--default",
+          "name": "Default",
+          "snippet": "<script lang=\"ts\" setup>\nimport FSSimpleTileUI from '@dative-gpi/foundation-shared-components/components/tiles/FSSimpleTileUI.vue';\n</script>\n\n<template>\n  <FSSimpleTileUI code=\"code\" icon=\"mdi-account\" label=\"Tile\" />\n</template>",
+          "template": [
+            "<script lang=\"ts\" setup>\nimport FSSimpleTileUI from '@dative-gpi/foundation-shared-components/components/tiles/FSSimpleTileUI.vue';\n</script>\n\n<template>\n  <FSSimpleTileUI",
+            {
+              "kind": "attr",
+              "arg": "code",
+              "text": " code=\"code\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "icon",
+              "text": " icon=\"mdi-account\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": " label=\"Tile\"",
+              "space": " "
+            },
+            {
+              "kind": "props",
+              "except": [
+                "label",
+                "code",
+                "icon",
+                "append-info"
+              ],
+              "separator": " ",
+              "spread": true,
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "slots",
+              "slots": [
+                "append-info"
+              ],
+              "indent": "    ",
+              "spread": true,
+              "tag": "FSSimpleTileUI",
+              "closing": " />",
+              "text": " />"
+            },
+            "\n</template>"
+          ]
+        },
         "shared-components-tiles-simpletile--variations": {
           "id": "shared-components-tiles-simpletile--variations",
           "name": "Variations",
-          "warning": "No static snippet: the `render` function could not be resolved statically."
+          "snippet": "<template>\n  <FSRow\n    gap=\"10px\"\n    width=\"100vw\"\n  >\n    <FSSimpleTileUI\n      v-for=\"(value, index) in values\"\n      :key=\"value.id\"\n      v-model=\"selected[index]\"\n      v-bind=\"value\"\n    />\n  </FSRow>\n</template>\n\n<script lang=\"ts\">\nimport { defineComponent, ref } from \"vue\";\n\nimport { CardVariants } from \"@dative-gpi/foundation-shared-components/models\";\n\nconst values = [\n  { id: \"1\", label: \"Tile 1\", code: \"code\" },\n  { id: \"2\", label: \"Simple Icon tile 2\", icon: \"mdi-account\", singleSelect: true },\n  { id: \"3\", label: \"Simple tile with color\", bottomColor: [\"#0000FF\", \"#FFFFFF\"] },\n  { id: \"4\", label: \"Simple tile with color\", icon: \"mdi-account\", bottomColor: [\"#0000FF\", \"#FF0000\"], iconBackgroundColor: [\"#0000FF\", \"#FF0000\"], iconBackgroundVariant: CardVariants.Gradient }\n];\n\nexport default defineComponent({\n  name: \"SimpleTileVariations\",\n  setup() {\n    const selected = ref(values.map(() => false));\n\n    return {\n      selected,\n      values\n    };\n  }\n});\n</script>\n"
         }
       }
     }

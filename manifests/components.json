@@ -1473,7 +1473,7 @@
     },
     "shared-components-global-containers-fadeout": {
       "id": "shared-components-global-containers-fadeout",
-      "name": "FadeOut",
+      "name": "FSFadeOut",
       "docgen": {
         "$ref": "../services/core/docgen/shared-components-global-containers-fadeout.json#/components/shared-components-global-containers-fadeout"
       },

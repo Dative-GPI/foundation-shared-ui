@@ -5,20 +5,45 @@
       "name": "FSAutocompleteAddress",
       "path": "./src/stories/shared/autocompletes/AutocompleteAddress.stories.ts",
       "stories": {
+        "shared-components-autocompletes-autocompleteaddress--playground": {
+          "id": "shared-components-autocompletes-autocompleteaddress--playground",
+          "name": "Playground",
+          "snippet": "<script lang=\"ts\" setup>\nimport FSAutocompleteAddress from '@dative-gpi/foundation-shared-components/components/autocompletes/FSAutoCompleteAddress.vue';\n</script>\n\n<template>\n  <FSAutocompleteAddress label=\"Address\" />\n</template>",
+          "template": [
+            "<script lang=\"ts\" setup>\nimport FSAutocompleteAddress from '@dative-gpi/foundation-shared-components/components/autocompletes/FSAutoCompleteAddress.vue';\n</script>\n\n<template>\n  <FSAutocompleteAddress",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": " label=\"Address\"",
+              "space": " "
+            },
+            {
+              "kind": "props",
+              "except": [
+                "label"
+              ],
+              "separator": " ",
+              "spread": true,
+              "text": "",
+              "space": " "
+            },
+            " />\n</template>"
+          ]
+        },
         "shared-components-autocompletes-autocompleteaddress--default": {
           "id": "shared-components-autocompletes-autocompleteaddress--default",
           "name": "Default",
-          "warning": "No static snippet: `modelValue: new Address({\n  placeId: \"ChIJg7vu-43P9EcRRNrbyDxFMDY\",\n  placeLabel: 'Dative, Rue de Norvège, Colombier-Saugnieu, France',\n  formattedAddress: ' 100 Rue de Norvège, 69125 Colombier-Saugnieu',\n  locality: 'Colombier-Saugnieu',\n  country: 'France',\n  latitude: 45.711741,\n  longitude: 5.071675\n})` could not be resolved statically."
+          "snippet": "<template>\n  <FSCol>\n    <FSAutoCompleteAddress\n      v-model=\"modelValue\"\n    />\n  </FSCol>\n</template>\n\n<script lang=\"ts\">\nimport { defineComponent, ref } from \"vue\";\n\nimport { Address } from \"@dative-gpi/foundation-shared-domain/models\";\n\nexport default defineComponent({\n  name: \"AutocompleteAddressDefault\",\n  setup() {\n    const modelValue = ref(new Address({\n      placeId: \"ChIJg7vu-43P9EcRRNrbyDxFMDY\",\n      placeLabel: \"Dative, Rue de Norvège, Colombier-Saugnieu, France\",\n      formattedAddress: \" 100 Rue de Norvège, 69125 Colombier-Saugnieu\",\n      locality: \"Colombier-Saugnieu\",\n      country: \"France\",\n      latitude: 45.711741,\n      longitude: 5.071675\n    }));\n\n    return {\n      Address,\n      modelValue\n    };\n  }\n});\n</script>\n"
         },
         "shared-components-autocompletes-autocompleteaddress--variation-empty": {
           "id": "shared-components-autocompletes-autocompleteaddress--variation-empty",
           "name": "Variation Empty",
-          "warning": "No static snippet: the story template could not be resolved statically."
+          "snippet": "<template>\n  <FSCol>\n    <FSAutoCompleteAddress\n      v-model=\"modelValue\"\n    />\n  </FSCol>\n</template>\n\n<script lang=\"ts\">\nimport { defineComponent, ref } from \"vue\";\n\nimport type { Address } from \"@dative-gpi/foundation-shared-domain/models\";\n\nexport default defineComponent({\n  name: \"AutocompleteAddressVariationEmpty\",\n  setup() {\n    const modelValue = ref<Address | null>(null);\n\n    return {\n      modelValue\n    };\n  }\n});\n</script>\n"
         },
         "shared-components-autocompletes-autocompleteaddress--reverse-search": {
           "id": "shared-components-autocompletes-autocompleteaddress--reverse-search",
           "name": "Reverse Search",
-          "warning": "No static snippet: the `setup` function could not be read statically."
+          "snippet": "<template>\n  <FSCol>\n    <FSAutoCompleteAddress\n      v-model=\"modelValue\"\n      @update:modelValue=\"onUpdateModelValue\"\n    />\n    <FSCol\n      v-if=\"reverseSearchResult\"\n    >\n      <FSText\n        font=\"text-button\"\n      >\n        {{ $tr(\"ui.examples.reverse-search-result\", \"Reverse search result\") }}\n      </FSText>\n      <FSText>\n        {{ reverseSearchResult.formattedAddress }}\n      </FSText>\n      <FSText>\n        {{ reverseSearchResult.latitude }}, {{ reverseSearchResult.longitude }}\n      </FSText>\n    </FSCol>\n  </FSCol>\n</template>\n\n<script lang=\"ts\">\nimport { defineComponent, ref } from \"vue\";\n\nimport { useAddress } from \"@dative-gpi/foundation-shared-components/composables\";\nimport type { Address } from \"@dative-gpi/foundation-shared-domain/models\";\n\nexport default defineComponent({\n  name: \"AutocompleteAddressReverseSearch\",\n  setup() {\n    const { reverseSearch } = useAddress();\n\n    const modelValue = ref<Address | null>(null);\n    const reverseSearchResult = ref<Address | null>(null);\n\n    const onUpdateModelValue = async (value: Address | null): Promise<void> => {\n      if (value) {\n        reverseSearchResult.value = await reverseSearch(value.latitude, value.longitude);\n      }\n    };\n\n    return {\n      modelValue,\n      reverseSearchResult,\n      onUpdateModelValue\n    };\n  }\n});\n</script>\n"
         }
       }
     }

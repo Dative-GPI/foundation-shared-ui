@@ -5,10 +5,44 @@
       "name": "FSCheckbox",
       "path": "./src/stories/shared/toggles/Checkbox.stories.ts",
       "stories": {
+        "shared-components-toggles-checkbox--default": {
+          "id": "shared-components-toggles-checkbox--default",
+          "name": "Default",
+          "snippet": "<script lang=\"ts\" setup>\nimport { ref } from \"vue\";\nimport FSCheckbox from '@dative-gpi/foundation-shared-components/components/FSCheckbox.vue';\n\nconst modelValue = ref(false);\n</script>\n\n<template>\n  <FSCheckbox label=\"Checkbox\" v-model=\"modelValue\" />\n</template>",
+          "template": [
+            "<script lang=\"ts\" setup>\nimport { ref } from \"vue\";\nimport FSCheckbox from '@dative-gpi/foundation-shared-components/components/FSCheckbox.vue';\n\nconst modelValue = ref(",
+            {
+              "kind": "value",
+              "in": "script",
+              "arg": "modelValue",
+              "text": "false"
+            },
+            ");\n</script>\n\n<template>\n  <FSCheckbox",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": " label=\"Checkbox\"",
+              "space": " "
+            },
+            " v-model=\"modelValue\"",
+            {
+              "kind": "props",
+              "except": [
+                "label",
+                "modelValue"
+              ],
+              "separator": " ",
+              "spread": true,
+              "text": "",
+              "space": " "
+            },
+            " />\n</template>"
+          ]
+        },
         "shared-components-toggles-checkbox--variations": {
           "id": "shared-components-toggles-checkbox--variations",
           "name": "Variations",
-          "warning": "No static snippet: the `render` function could not be resolved statically."
+          "snippet": "<template>\n  <FSCol\n    gap=\"30px\"\n  >\n    <FSText>\n      {{ $tr(\"ui.examples.primary-color\", \"Primary color\") }}\n    </FSText>\n    <FSCol>\n      <FSCheckbox\n        v-model=\"value1\"\n      />\n      <FSCheckbox\n        v-model=\"value2\"\n        :label=\"$tr('ui.examples.second-checkbox', 'Second checkbox')\"\n      />\n      <FSCheckbox\n        v-model=\"value3\"\n        :label=\"$tr('ui.examples.third-checkbox', 'Third checkbox')\"\n        :description=\"$tr('ui.examples.description-of-the-third-checkbox', 'Description of the third checkbox')\"\n      />\n    </FSCol>\n    <FSDivider />\n    <FSText>\n      {{ $tr(\"ui.examples.error-color\", \"Error color\") }}\n    </FSText>\n    <FSCol>\n      <FSCheckbox\n        v-model=\"value4\"\n        :color=\"ColorEnum.Error\"\n      />\n      <FSCheckbox\n        v-model=\"value5\"\n        :color=\"ColorEnum.Error\"\n        :label=\"$tr('ui.examples.second-checkbox', 'Second checkbox')\"\n      />\n      <FSCheckbox\n        v-model=\"value6\"\n        :color=\"ColorEnum.Error\"\n        :label=\"$tr('ui.examples.third-checkbox', 'Third checkbox')\"\n        :description=\"$tr('ui.examples.description-of-the-third-checkbox', 'Description of the third checkbox')\"\n      />\n    </FSCol>\n    <FSDivider />\n    <FSText>\n      {{ $tr(\"ui.examples.primary-color-disabled\", \"Primary color, disabled\") }}\n    </FSText>\n    <FSCol>\n      <FSCheckbox\n        :modelValue=\"false\"\n        :disabled=\"true\"\n      />\n      <FSCheckbox\n        :modelValue=\"true\"\n        :disabled=\"true\"\n        :label=\"$tr('ui.examples.second-checkbox-disabled', 'Second checkbox (disabled)')\"\n      />\n      <FSCheckbox\n        :modelValue=\"false\"\n        :disabled=\"true\"\n        :label=\"$tr('ui.examples.third-checkbox-disabled', 'Third checkbox (disabled)')\"\n        :description=\"$tr('ui.examples.description-of-the-third-checkbox', 'Description of the third checkbox')\"\n      />\n    </FSCol>\n  </FSCol>\n</template>\n\n<script lang=\"ts\">\nimport { defineComponent, ref } from \"vue\";\n\nimport { ColorEnum } from \"@dative-gpi/foundation-shared-components/models\";\n\nexport default defineComponent({\n  name: \"CheckboxVariations\",\n  setup() {\n    const value1 = ref(false);\n    const value2 = ref(false);\n    const value3 = ref(false);\n    const value4 = ref(true);\n    const value5 = ref(false);\n    const value6 = ref(false);\n\n    return {\n      ColorEnum,\n      value1,\n      value2,\n      value3,\n      value4,\n      value5,\n      value6\n    };\n  }\n});\n</script>\n"
         }
       }
     }

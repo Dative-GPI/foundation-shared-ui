@@ -5,15 +5,54 @@
       "name": "FSUserOrganisationTileUI",
       "path": "./src/stories/shared/tiles/UserOrganisation.stories.ts",
       "stories": {
+        "shared-components-tiles-userorganisation--default": {
+          "id": "shared-components-tiles-userorganisation--default",
+          "name": "Default",
+          "snippet": "<script lang=\"ts\" setup>\nimport FSUserOrganisationTileUI from '@dative-gpi/foundation-shared-components/components/tiles/FSUserOrganisationTileUI.vue';\n</script>\n\n<template>\n  <FSUserOrganisationTileUI\n    name=\"Jane Doe\"\n    roleIcon=\"mdi-shield-account\"\n    roleLabel=\"Administrator\"\n  />\n</template>",
+          "template": [
+            "<script lang=\"ts\" setup>\nimport FSUserOrganisationTileUI from '@dative-gpi/foundation-shared-components/components/tiles/FSUserOrganisationTileUI.vue';\n</script>\n\n<template>\n  <FSUserOrganisationTileUI",
+            {
+              "kind": "attr",
+              "arg": "name",
+              "text": "\n    name=\"Jane Doe\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "roleIcon",
+              "text": "\n    roleIcon=\"mdi-shield-account\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "roleLabel",
+              "text": "\n    roleLabel=\"Administrator\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "props",
+              "except": [
+                "name",
+                "roleIcon",
+                "roleLabel"
+              ],
+              "separator": "\n    ",
+              "spread": true,
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n</template>"
+          ]
+        },
         "shared-components-tiles-userorganisation--variations": {
           "id": "shared-components-tiles-userorganisation--variations",
           "name": "Variations",
-          "warning": "No static snippet: the `render` function could not be resolved statically."
+          "snippet": "<template>\n  <FSRow\n    gap=\"10px\"\n    width=\"100vw\"\n  >\n    <FSUserOrganisationTileUI\n      v-for=\"(userOrganisation, index) in values\"\n      :key=\"index\"\n      :imageId=\"userOrganisation.imageId\"\n      :name=\"userOrganisation.name\"\n      :roleIcon=\"userOrganisation.roleIcon\"\n      :roleLabel=\"userOrganisation.roleLabel\"\n      :admin=\"userOrganisation.admin\"\n      v-model=\"selected[index]\"\n    />\n  </FSRow>\n</template>\n\n<script lang=\"ts\">\nimport { defineComponent, ref } from \"vue\";\n\nexport default defineComponent({\n  name: \"UserOrganisationVariations\",\n  setup() {\n    const values = [{\n      id: \"1\",\n      imageId: \"1\",\n      name: \"Jean-Michel Quelqu'un\",\n      admin: true\n    }, {\n      id: \"2\",\n      imageId: \"1\",\n      name: \"Jean-Michel Personne\",\n      roleLabel: \"Red shirt\",\n      roleIcon: \"mdi-cog\",\n      admin: false\n    }, {\n      id: \"3\",\n      imageId: \"1\",\n      name: \"Maxence-Louis Charles-Edouard Lancelot Meniolles d'Hautuille de la Bintinaye de Saint Hugues de Montparnasse\",\n      roleLabel: \"User\",\n      roleIcon: \"mdi-account-outline\",\n      admin: false\n    }];\n    const selected = ref([\n      false,\n      false,\n      false\n    ]);\n\n    return {\n      selected,\n      values\n    };\n  }\n});\n</script>\n"
         },
         "shared-components-tiles-userorganisation--imageless": {
           "id": "shared-components-tiles-userorganisation--imageless",
           "name": "Imageless",
-          "warning": "No static snippet: the `render` function could not be resolved statically."
+          "snippet": "<template>\n  <FSRow\n    gap=\"10px\"\n    width=\"100vw\"\n  >\n    <FSUserOrganisationTileUI\n      v-for=\"(userOrganisation, index) in values\"\n      :key=\"index\"\n      :name=\"userOrganisation.name\"\n      :roleIcon=\"userOrganisation.roleIcon\"\n      :roleLabel=\"userOrganisation.roleLabel\"\n      :admin=\"userOrganisation.admin\"\n      v-model=\"selected[index]\"\n    />\n  </FSRow>\n</template>\n\n<script lang=\"ts\">\nimport { defineComponent, ref } from \"vue\";\n\nexport default defineComponent({\n  name: \"UserOrganisationImageless\",\n  setup() {\n    const values = [{\n      id: \"1\",\n      name: \"Jean-Michel Quelqu'un\",\n      admin: true\n    }, {\n      id: \"2\",\n      name: \"Jean-Michel Personne\",\n      roleLabel: \"Red shirt\",\n      roleIcon: \"mdi-cog\",\n      admin: false\n    }, {\n      id: \"3\",\n      name: \"Maxence-Louis Charles-Edouard Lancelot Meniolles d'Hautuille de la Bintinaye de Saint Hugues de Montparnasse\",\n      roleLabel: \"User\",\n      roleIcon: \"mdi-account-outline\",\n      admin: false\n    }];\n    const selected = ref([\n      false,\n      false\n    ]);\n\n    return {\n      selected,\n      values\n    };\n  }\n});\n</script>\n"
         }
       }
     }

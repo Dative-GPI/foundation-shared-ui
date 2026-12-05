@@ -5,10 +5,27 @@
       "name": "FSAggregationSelector",
       "path": "./src/stories/shared/selects/AggregationSelector.stories.ts",
       "stories": {
+        "shared-components-selects-aggregationselector--default": {
+          "id": "shared-components-selects-aggregationselector--default",
+          "name": "Default",
+          "snippet": "<script lang=\"ts\" setup>\nimport FSAggregationSelector from '@dative-gpi/foundation-shared-components/components/selects/chartSelectors/FSAggregationSelector.vue';\n</script>\n\n<template>\n  <FSAggregationSelector />\n</template>",
+          "template": [
+            "<script lang=\"ts\" setup>\nimport FSAggregationSelector from '@dative-gpi/foundation-shared-components/components/selects/chartSelectors/FSAggregationSelector.vue';\n</script>\n\n<template>\n  <FSAggregationSelector",
+            {
+              "kind": "props",
+              "except": [],
+              "separator": " ",
+              "spread": true,
+              "text": "",
+              "space": " "
+            },
+            " />\n</template>"
+          ]
+        },
         "shared-components-selects-aggregationselector--variations": {
           "id": "shared-components-selects-aggregationselector--variations",
           "name": "Variations",
-          "warning": "No static snippet: the `render` function could not be resolved statically."
+          "snippet": "<template>\n  <FSCol>\n    <FSAggregationSelector\n      v-model=\"value\"\n    />\n  </FSCol>\n</template>\n\n<script lang=\"ts\">\nimport { defineComponent, ref } from \"vue\";\n\nimport { AggregationType } from \"@dative-gpi/foundation-shared-domain/enums\";\n\nexport default defineComponent({\n  name: \"AggregationSelectorVariations\",\n  setup() {\n    const value = ref<AggregationType | null>(null);\n\n    return {\n      value\n    };\n  }\n});\n</script>\n"
         }
       }
     }

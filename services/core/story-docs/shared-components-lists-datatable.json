@@ -5,6 +5,73 @@
       "name": "FSDataTableUI",
       "path": "./src/stories/shared/lists/DataTable.stories.ts",
       "stories": {
+        "shared-components-lists-datatable--default": {
+          "id": "shared-components-lists-datatable--default",
+          "name": "Default",
+          "snippet": "<script lang=\"ts\" setup>\nimport { ref } from \"vue\";\nimport FSDataTableUI from '@dative-gpi/foundation-shared-components/components/lists/FSDataTableUI.vue';\n\nconst headers = ref([{\n  text: \"Column 1 - sortable\",\n  value: \"column1\",\n  index: 0,\n  hidden: false,\n  width: \"100px\",\n  sortable: true,\n  filterable: true\n}, {\n  text: \"Column 2\",\n  value: \"column2\",\n  index: 1,\n  hidden: false,\n  width: \"80px\"\n}, {\n  text: \"Column 3\",\n  value: \"column3\",\n  index: 2,\n  hidden: false,\n  width: \"120px\",\n  sortable: true,\n  filterable: true\n}]);\n\nconst modelValue = ref([]);\n</script>\n\n<template>\n  <FSDataTableUI v-model:headers=\"headers\" v-model=\"modelValue\" />\n</template>",
+          "template": [
+            "<script lang=\"ts\" setup>\nimport { ref } from \"vue\";\nimport FSDataTableUI from '@dative-gpi/foundation-shared-components/components/lists/FSDataTableUI.vue';\n\nconst headers = ref(",
+            {
+              "kind": "value",
+              "in": "script",
+              "arg": "headers",
+              "text": "[{\n  text: \"Column 1 - sortable\",\n  value: \"column1\",\n  index: 0,\n  hidden: false,\n  width: \"100px\",\n  sortable: true,\n  filterable: true\n}, {\n  text: \"Column 2\",\n  value: \"column2\",\n  index: 1,\n  hidden: false,\n  width: \"80px\"\n}, {\n  text: \"Column 3\",\n  value: \"column3\",\n  index: 2,\n  hidden: false,\n  width: \"120px\",\n  sortable: true,\n  filterable: true\n}]"
+            },
+            ");\n\nconst modelValue = ref(",
+            {
+              "kind": "value",
+              "in": "script",
+              "arg": "modelValue",
+              "text": "[]"
+            },
+            ");\n</script>\n\n<template>\n  <FSDataTableUI v-model:headers=\"headers\" v-model=\"modelValue\"",
+            {
+              "kind": "props",
+              "except": [
+                "headers",
+                "modelValue",
+                "prepend-toolbar",
+                "toolbar",
+                "append-toolbar",
+                "header.data-table-group",
+                "item.data-table-group",
+                "group-header",
+                "group-header-title",
+                "item.iterator",
+                "item.top",
+                "item.bottom",
+                "item.tile"
+              ],
+              "separator": " ",
+              "spread": true,
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "slots",
+              "slots": [
+                "prepend-toolbar",
+                "toolbar",
+                "append-toolbar",
+                "header.data-table-group",
+                "item.data-table-group",
+                "group-header",
+                "group-header-title",
+                "item.iterator",
+                "item.top",
+                "item.bottom",
+                "item.tile"
+              ],
+              "indent": "    ",
+              "spread": true,
+              "tag": "FSDataTableUI",
+              "closing": " />",
+              "text": " />"
+            },
+            "\n</template>"
+          ],
+          "warning": "Incomplete snippet: `items: Array.from(Array(80).keys()).map((i) => ({\n  id: i.toString(),\n  column1: `Row ${i % 3} - Column 1`,\n  column2: `Row ${i + 1} - Column 2`,\n  column3: { text: `Row ${i + 1} - Column 3`, value: i + 1 },\n  column4: i < 9 ? 1704067200000 : i < 13 ? 1704153600000 : i < 27 ? 1704240000000 : i < 36 ? 1704326400000 : i < 45 ? 1704412800000 : i < 54 ? 1704499200000 : i < 63 ? 1704585600000 : 1704672000000\n}))` could not be resolved statically."
+        },
         "shared-components-lists-datatable--group-by": {
           "id": "shared-components-lists-datatable--group-by",
           "name": "Group By",
@@ -28,27 +95,27 @@
         "shared-components-lists-datatable--router-test": {
           "id": "shared-components-lists-datatable--router-test",
           "name": "Router Test",
-          "warning": "No static snippet: the story template could not be resolved statically."
+          "snippet": "<template>\n  <FSCol>\n    <FSCard\n      padding=\"16px\"\n      :color=\"ColorEnum.Background\"\n    >\n      <FSCol>\n        <FSText\n          font=\"text-h3\"\n        >\n          {{ $tr(\"ui.examples.current-route\", \"Current route: {0}\", route.path) }}\n        </FSText>\n        <FSText>\n          {{ $tr(\"ui.examples.route-query\", \"Query: {0}\", routeQuery) }}\n        </FSText>\n      </FSCol>\n    </FSCard>\n    <FSDataTableUI\n      v-model:headers=\"headers\"\n      v-model=\"modelValue\"\n      :items=\"items\"\n      :selectable=\"true\"\n      :singleSelect=\"true\"\n      :sneakyHeaders=\"['column1']\"\n      :includeDraggable=\"false\"\n      :sortDraggable=\"false\"\n      :itemTo=\"routerLink\"\n    />\n  </FSCol>\n</template>\n\n<script lang=\"ts\">\nimport { computed, defineComponent, ref } from \"vue\";\nimport { type RouteLocationRaw, useRoute } from \"vue-router\";\n\nimport { ColorEnum } from \"@dative-gpi/foundation-shared-components/models\";\n\nconst items = Array.from(Array(25).keys()).map(i => ({\n  id: i.toString(),\n  column1: `${i}`,\n  column2: `${i}${String.fromCharCode(65 + i)}`,\n  column3: `${String.fromCharCode(65 + i)}`,\n  column4: (i % 5 !== 0) ? `${i}${String.fromCharCode(65 + i)}` : null\n}));\nconst routerLink = (item: { id: string }): RouteLocationRaw => {\n  return { name: \"Home\", query: { item: item.id } };\n};\nconst tableHeaders = [{\n  text: \"Column 1 - sortable\",\n  value: \"column1\",\n  index: 0,\n  hidden: false,\n  width: \"100px\",\n  sortable: true,\n  filterable: false\n}, {\n  text: \"Column 2\",\n  value: \"column2\",\n  index: 1,\n  hidden: false,\n  width: \"80px\",\n  sortable: true,\n  filterable: false\n}, {\n  text: \"Column 3\",\n  value: \"column3\",\n  index: 2,\n  hidden: false,\n  width: \"120px\",\n  sortable: true,\n  filterable: false\n}, {\n  text: \"Column 4\",\n  value: \"column4\",\n  index: 3,\n  hidden: false,\n  width: \"120px\",\n  sortable: true,\n  filterable: false\n}];\n\nexport default defineComponent({\n  name: \"DataTableRouterTest\",\n  setup() {\n    const route = useRoute();\n\n    const headers = ref(tableHeaders);\n    const modelValue = ref<string[]>([]);\n\n    const routeQuery = computed(() => JSON.stringify(route.query));\n\n    return {\n      ColorEnum,\n      headers,\n      items,\n      modelValue,\n      route,\n      routeQuery,\n      routerLink\n    };\n  }\n});\n</script>\n"
         },
         "shared-components-lists-datatable--with-toolbar-slot": {
           "id": "shared-components-lists-datatable--with-toolbar-slot",
           "name": "With Toolbar Slot",
-          "warning": "No static snippet: the story template could not be resolved statically."
+          "snippet": "<template>\n  <FSDataTableUI\n    :selectable=\"true\"\n    :items=\"items2\"\n    v-model:headers=\"headers\"\n    v-model=\"modelValue\"\n    :includeDraggable=\"true\"\n    :sortDraggable=\"true\"\n  >\n    <template\n      #toolbar\n    >\n      <FSButton\n        :label=\"$tr('ui.examples.toolbar-1', 'Toolbar 1')\"\n      />\n      <FSButton\n        :label=\"$tr('ui.examples.toolbar-button-2', 'Toolbar button 2')\"\n      />\n      <FSButton\n        :label=\"$tr('ui.examples.toolbar-button-3', 'Toolbar button 3')\"\n      />\n    </template>\n  </FSDataTableUI>\n</template>\n\n<script lang=\"ts\">\nimport { defineComponent, ref } from \"vue\";\n\nconst items2 = Array.from(Array(25).keys()).map(i => ({\n  id: i.toString(),\n  column1: `${i}`,\n  column2: `${i}${String.fromCharCode(65 + i)}`,\n  column3: `${String.fromCharCode(65 + i)}`,\n  column4: (i % 5 !== 0) ? `${i}${String.fromCharCode(65 + i)}` : null\n}));\nconst headers2 = [{\n  text: \"Column 1 - sortable\",\n  value: \"column1\",\n  index: 0,\n  hidden: false,\n  width: \"100px\",\n  sortable: true,\n  filterable: false\n}, {\n  text: \"Column 2\",\n  value: \"column2\",\n  index: 1,\n  hidden: false,\n  width: \"80px\",\n  sortable: true,\n  filterable: false\n}, {\n  text: \"Column 3\",\n  value: \"column3\",\n  index: 2,\n  hidden: false,\n  width: \"120px\",\n  sortable: true,\n  filterable: false\n}, {\n  text: \"Column 4\",\n  value: \"column4\",\n  index: 3,\n  hidden: false,\n  width: \"120px\",\n  sortable: true,\n  filterable: false\n}];\n\nexport default defineComponent({\n  name: \"DataTableWithToolbarSlot\",\n  setup() {\n    const headers = ref(headers2);\n    const modelValue = ref<string[]>([]);\n\n    return {\n      headers,\n      items2,\n      modelValue\n    };\n  }\n});\n</script>\n"
         },
         "shared-components-lists-datatable--with-append-toolbar-slot": {
           "id": "shared-components-lists-datatable--with-append-toolbar-slot",
           "name": "With Append Toolbar Slot",
-          "warning": "No static snippet: the story template could not be resolved statically."
+          "snippet": "<template>\n  <FSDataTableUI\n    :selectable=\"true\"\n    :items=\"items2\"\n    v-model:headers=\"headers\"\n    v-model=\"modelValue\"\n    :includeDraggable=\"true\"\n    :sortDraggable=\"true\"\n  >\n    <template\n      #append-toolbar\n    >\n      <FSButton\n        :label=\"$tr('ui.examples.append-toolbar-1', 'Append Toolbar 1')\"\n      />\n    </template>\n  </FSDataTableUI>\n</template>\n\n<script lang=\"ts\">\nimport { defineComponent, ref } from \"vue\";\n\nconst items2 = Array.from(Array(25).keys()).map(i => ({\n  id: i.toString(),\n  column1: `${i}`,\n  column2: `${i}${String.fromCharCode(65 + i)}`,\n  column3: `${String.fromCharCode(65 + i)}`,\n  column4: (i % 5 !== 0) ? `${i}${String.fromCharCode(65 + i)}` : null\n}));\nconst headers2 = [{\n  text: \"Column 1 - sortable\",\n  value: \"column1\",\n  index: 0,\n  hidden: false,\n  width: \"100px\",\n  sortable: true,\n  filterable: false\n}, {\n  text: \"Column 2\",\n  value: \"column2\",\n  index: 1,\n  hidden: false,\n  width: \"80px\",\n  sortable: true,\n  filterable: false\n}, {\n  text: \"Column 3\",\n  value: \"column3\",\n  index: 2,\n  hidden: false,\n  width: \"120px\",\n  sortable: true,\n  filterable: false\n}, {\n  text: \"Column 4\",\n  value: \"column4\",\n  index: 3,\n  hidden: false,\n  width: \"120px\",\n  sortable: true,\n  filterable: false\n}];\n\nexport default defineComponent({\n  name: \"DataTableWithAppendToolbarSlot\",\n  setup() {\n    const headers = ref(headers2);\n    const modelValue = ref<string[]>([]);\n\n    return {\n      headers,\n      items2,\n      modelValue\n    };\n  }\n});\n</script>\n"
         },
         "shared-components-lists-datatable--drag-and-drop": {
           "id": "shared-components-lists-datatable--drag-and-drop",
           "name": "Drag And Drop",
-          "warning": "No static snippet: the `render` function could not be resolved statically."
+          "snippet": "<template>\n  <FSCol\n    gap=\"10px\"\n  >\n    <FSDataTableUI\n      :selectable=\"true\"\n      :showSearch=\"false\"\n      :disableIterator=\"false\"\n      :disableTable=\"false\"\n      :includeDraggable=\"false\"\n      :sortDraggable=\"true\"\n      v-model:items=\"items\"\n      v-model:headers=\"headers\"\n      v-model=\"modelValue\"\n    />\n  </FSCol>\n</template>\n\n<script lang=\"ts\">\nimport { defineComponent, ref } from \"vue\";\n\nexport default defineComponent({\n  name: \"DataTableDragAndDrop\",\n  setup() {\n    const headers = ref([{\n      text: \"Label\",\n      value: \"column1\",\n      index: 0,\n      hidden: false,\n      sortable: true,\n      filterable: true,\n      loading: false\n    }]);\n    const items = ref(Array.from(Array(20).keys()).map((i) => ({\n      id: i.toString(),\n      column1: `Element ${i}`,\n    })));\n    const modelValue = ref<string[]>([]);\n\n    return {\n      headers,\n      items,\n      modelValue\n    };\n  }\n});\n</script>\n"
         },
         "shared-components-lists-datatable--carousel": {
           "id": "shared-components-lists-datatable--carousel",
           "name": "Carousel",
-          "warning": "No static snippet: the story template could not be resolved statically."
+          "snippet": "<template>\n  <FSCol\n    gap=\"10px\"\n  >\n    <FSDataTableUI\n      :selectable=\"true\"\n      :showSearch=\"false\"\n      :disableIterator=\"true\"\n      :items=\"items\"\n      :sneakyHeaders=\"['column1']\"\n      v-model:headers=\"headers\"\n      v-model=\"modelValue\"\n    >\n      <template\n        #toolbar\n      >\n        <FSButton\n          :label=\"$tr('ui.examples.toolbar-1', 'Toolbar 1')\"\n        />\n        <FSButton\n          :label=\"$tr('ui.examples.toolbar-button-2', 'Toolbar button 2')\"\n        />\n      </template>\n      <template\n        #item.statuses=\"{ item }\"\n      >\n        <FSStatusesCarousel\n          :modelStatuses=\"item.modelStatuses\"\n          :deviceStatuses=\"item.status.statuses\"\n        />\n      </template>\n    </FSDataTableUI>\n  </FSCol>\n</template>\n\n<script lang=\"ts\">\nimport { defineComponent, ref } from \"vue\";\n\nexport default defineComponent({\n  name: \"DataTableCarousel\",\n  setup() {\n    const headers = ref([{\n      text: \"Label\",\n      value: \"column1\",\n      index: 0,\n      hidden: false,\n      sortable: true,\n      filterable: true\n    }, {\n      text: \"Carousel\",\n      value: \"statuses\",\n      index: 1,\n      hidden: false\n    }, {\n      text: \"Other\",\n      value: \"column2\",\n      index: 2,\n      hidden: false\n    }, {\n      text: \"Miscellaneous\",\n      value: \"column3\",\n      index: 3,\n      hidden: false\n    }, {\n      text: \"Stuff\",\n      value: \"column4\",\n      index: 4,\n      hidden: false\n    }, {\n      text: \"Other stuff\",\n      value: \"column5\",\n      index: 5,\n      hidden: false\n    }, {\n      text: \"More stuff\",\n      value: \"column6\",\n      index: 6,\n      hidden: false\n    }, {\n      text: \"Even more stuff\",\n      value: \"column7\",\n      index: 7,\n      hidden: false\n    }, {\n      text: \"Last stuff\",\n      value: \"column8\",\n      index: 8,\n      hidden: false\n    }]);\n    const modelValue = ref<string[]>([]);\n    const items = Array.from(Array(20).keys()).map((i) => ({\n          id: i.toString(),\n          column1: `Row ${i} - Column 1`,\n          column2: `Row ${i} - Column 2`,\n          column3: `Row ${i} - Column 3`,\n          column4: `Row ${i} - Column 4`,\n          column5: `Row ${i} - Column 5`,\n          column6: `Row ${i} - Column 6`,\n          column7: `Row ${i} - Column 7`,\n          column8: `Row ${i} - Column 8`,\n          modelStatuses: [{\n            id: \"1\",\n            modelId: \"1\",\n            dataCategoryId: \"1\",\n            dataCategoryLabel: \"Category 1\",\n            dataDefinitionId: \"1\",\n            dataDefinitionLabel: \"Definition 1\",\n            label: \"Status 1\",\n            index: 0,\n            lifetime: 24 * 3600,\n            timeToLive: 7 * 24 * 3600,\n            showDefault: true,\n            iconDefault: \"mdi-power-standby\",\n            colorDefault: \"#E3E3E3\"\n          }, {\n            id: \"2\",\n            modelId: \"1\",\n            dataCategoryId: \"1\",\n            dataCategoryLabel: \"Category 1\",\n            dataDefinitionId: \"2\",\n            dataDefinitionLabel: \"Definition 2\",\n            label: \"Status 2\",\n            index: 0,\n            lifetime: 24 * 3600,\n            timeToLive: 7 * 24 * 3600,\n            showDefault: true,\n            iconDefault: \"mdi-thermometer-probe\",\n            colorDefault: \"#E3E3E3\"\n          }],\n          status: {\n            id: \"1\",\n            statuses: [{\n              modelStatusId: \"1\",\n              statusGroups: [{\n                sourceTimestamp: (new Date()).toISOString(),\n                enqueuedTimestamp: (new Date()).toISOString(),\n                processedTimestamp: (new Date()).toISOString(),\n                value: \"On\",\n                label: \"\",\n                icon: \"mdi-power-standby\",\n                color: \"#33FF33\"\n              }]\n            }, {\n              modelStatusId: \"2\",\n              statusGroups: Array.from(Array(5).keys()).map((i) => ({\n                sourceTimestamp: (new Date()).toISOString(),\n                enqueuedTimestamp: (new Date()).toISOString(),\n                processedTimestamp: (new Date()).toISOString(),\n                groupByValue: (i + 1).toString(),\n                value: (i * 100).toString(),\n                label: \"\",\n                icon: \"mdi-thermometer-probe\",\n                color: \"#33FF33\"\n              }))\n            }]\n          }\n        }));\n\n    return {\n      headers,\n      items,\n      modelValue\n    };\n  }\n});\n</script>\n"
         }
       }
     }
