@@ -5,15 +5,66 @@
       "name": "FSAutocompleteField",
       "path": "./src/stories/shared/inputFields/AutocompleteField.stories.ts",
       "stories": {
+        "shared-components-input-fields-autocompletefield--default": {
+          "id": "shared-components-input-fields-autocompletefield--default",
+          "name": "Default",
+          "snippet": "<script lang=\"ts\" setup>\nimport FSAutocompleteField from '@dative-gpi/foundation-shared-components/components/fields/FSAutocompleteField.vue';\n\nconst items = [\n  { id: \"1\", label: \"Option 1\" },\n  { id: \"2\", label: \"Option 2\" },\n  { id: \"3\", label: \"Option 3\" }\n];\n</script>\n\n<template>\n  <FSAutocompleteField :items=\"items\" label=\"Autocomplete\" />\n</template>",
+          "template": [
+            "<script lang=\"ts\" setup>\nimport FSAutocompleteField from '@dative-gpi/foundation-shared-components/components/fields/FSAutocompleteField.vue';\n\nconst items = ",
+            {
+              "kind": "value",
+              "in": "script",
+              "arg": "items",
+              "text": "[\n  { id: \"1\", label: \"Option 1\" },\n  { id: \"2\", label: \"Option 2\" },\n  { id: \"3\", label: \"Option 3\" }\n]"
+            },
+            ";\n</script>\n\n<template>\n  <FSAutocompleteField :items=\"items\"",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": " label=\"Autocomplete\"",
+              "space": " "
+            },
+            {
+              "kind": "props",
+              "except": [
+                "label",
+                "items",
+                "item-prepend",
+                "item-append",
+                "clear",
+                "append-inner"
+              ],
+              "separator": " ",
+              "spread": true,
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "slots",
+              "slots": [
+                "item-prepend",
+                "item-append",
+                "clear",
+                "append-inner"
+              ],
+              "indent": "    ",
+              "spread": true,
+              "tag": "FSAutocompleteField",
+              "closing": " />",
+              "text": " />"
+            },
+            "\n</template>"
+          ]
+        },
         "shared-components-input-fields-autocompletefield--variations": {
           "id": "shared-components-input-fields-autocompletefield--variations",
           "name": "Variations",
-          "warning": "No static snippet: `args: {\n  items: Array.from(Array(30).keys()).map(i => ({\n    id: i.toString(),\n    label: `Option ${i + 1}`\n  })),\n  value1: null,\n  value2: null,\n  value3: [\"0\", \"1\", \"2\"],\n  value4: \"2\",\n  value5: \"2\",\n  value6: null\n}` could not be resolved statically."
+          "snippet": "<template>\n  <FSCol>\n    <FSAutocompleteField\n      :label=\"$tr('ui.examples.autocomplete', 'Autocomplete')\"\n      :items=\"items\"\n      v-model=\"value1\"\n    />\n    <FSAutocompleteField\n      :label=\"$tr('ui.examples.autocomplete-with-suffix', 'Autocomplete with suffix')\"\n      :suffix=\"$tr('ui.examples.hello-there', 'Hello there')\"\n      :items=\"items\"\n      v-model=\"value2\"\n    />\n    <FSDivider />\n    <FSAutocompleteField\n      :label=\"$tr('ui.examples.multiple-select', 'Multiple select')\"\n      :items=\"items\"\n      :multiple=\"true\"\n      :maxWidth=\"null\"\n      v-model=\"value3\"\n    />\n    <FSDivider />\n    <FSAutocompleteField\n      :label=\"$tr('ui.examples.required-select-with-description', 'Required select, with description')\"\n      :description=\"$tr('ui.examples.description-for-this-field', 'Description for this field')\"\n      :required=\"true\"\n      :items=\"items\"\n      v-model=\"value3\"\n    />\n    <FSDivider />\n    <FSAutocompleteField\n      :label=\"$tr('ui.examples.disabled-select', 'Disabled select')\"\n      :disabled=\"true\"\n      :items=\"items\"\n      v-model=\"value5\"\n    />\n    <FSDivider />\n    <FSAutocompleteField\n      :label=\"$tr('ui.examples.with-toggle-set-enabled', 'With toggle set enabled')\"\n      :items=\"items\"\n      :toggleSet=\"true\"\n      v-model=\"value6\"\n    />\n  </FSCol>\n</template>\n\n<script lang=\"ts\">\nimport { defineComponent, ref } from \"vue\";\n\nexport default defineComponent({\n  name: \"AutocompleteFieldVariations\",\n  setup() {\n    const items = Array.from(Array(30).keys()).map(i => ({\n      id: i.toString(),\n      label: `Option ${i + 1}`\n    }));\n    const value1 = ref<string | null>(null);\n    const value2 = ref<string | null>(null);\n    const value3 = ref([\"0\", \"1\", \"2\"]);\n    const value5 = ref(\"2\");\n    const value6 = ref<string | null>(null);\n\n    return {\n      items,\n      value1,\n      value2,\n      value3,\n      value5,\n      value6\n    };\n  }\n});\n</script>\n"
         },
         "shared-components-input-fields-autocompletefield--rules": {
           "id": "shared-components-input-fields-autocompletefield--rules",
           "name": "Rules",
-          "warning": "No static snippet: `args: {\n  valid: false,\n  items: Array.from(Array(5).keys()).map(i => ({\n    id: i.toString(),\n    label: `Option ${international[i]}`\n  })),\n  value1: null,\n  value2: null,\n  value3: null,\n  value4: null,\n  rules: AutocompleteRules\n}`, `international` could not be resolved statically."
+          "snippet": "<template>\n  <FSForm\n    v-model=\"valid\"\n    variant=\"standard\"\n  >\n    <FSCol>\n      <FSRow>\n        <FSText>\n          Form validity: {{ valid ?? \"false\" }}\n        </FSText>\n      </FSRow>\n      <FSDivider />\n      <FSAutocompleteField\n        :label=\"$tr('ui.examples.rules-required', 'Rules: required')\"\n        :rules=\"[AutocompleteRules.required()]\"\n        :items=\"items\"\n        :required=\"true\"\n        v-model=\"value1\"\n      />\n      <FSDivider />\n      <FSAutocompleteField\n        :label=\"$tr('ui.examples.rules-min-2-options', 'Rules: min 2 options')\"\n        :rules=\"[AutocompleteRules.min(2)]\"\n        :toggleSet=\"true\"\n        :items=\"items\"\n        :multiple=\"true\"\n        :required=\"true\"\n        v-model=\"value2\"\n      />\n      <FSDivider />\n      <FSAutocompleteField\n        :label=\"$tr('ui.examples.rules-required-min-2-options-max', 'Rules: required & min 2 options & max 3 options')\"\n        :rules=\"[AutocompleteRules.required(), AutocompleteRules.min(2), AutocompleteRules.max(3)]\"\n        :items=\"items\"\n        :multiple=\"true\"\n        :required=\"true\"\n        v-model=\"value3\"\n      />\n      <FSDivider />\n      <FSAutocompleteField\n        :label=\"$tr('ui.examples.rules-required-min-2-options-max', 'Rules: required & min 2 options & max 3 options')\"\n        :rules=\"[AutocompleteRules.required(), AutocompleteRules.min(2), AutocompleteRules.max(3)]\"\n        :items=\"items\"\n        :multiple=\"true\"\n        :required=\"true\"\n        v-model=\"value4\"\n      />\n    </FSCol>\n  </FSForm>\n</template>\n\n<script lang=\"ts\">\nimport { defineComponent, ref } from \"vue\";\n\nimport { AutocompleteRules } from \"@dative-gpi/foundation-shared-components/models\";\n\nconst international = [\"Alpha\", \"Beta\", \"Charly\", \"Delta\", \"Echo\", \"Foxtrot\", \"Golf\", \"Hotel\", \"India\", \"Juliett\", \"Kilo\", \"Lima\", \"Mike\", \"November\", \"Oscar\", \"Papa\", \"Quebec\", \"Romeo\", \"Sierra\", \"Tango\", \"Uniform\", \"Victor\", \"Whiskey\", \"X-ray\", \"Yankee\", \"Zulu\"];\n\nexport default defineComponent({\n  name: \"AutocompleteFieldRules\",\n  setup() {\n    const valid = ref(false);\n    const items = Array.from(Array(5).keys()).map(i => ({\n      id: i.toString(),\n      label: `Option ${international[i]}`\n    }));\n    const value1 = ref<string | null>(null);\n    const value2 = ref<string[]>([]);\n    const value3 = ref<string[]>([]);\n    const value4 = ref<string[]>([]);\n\n    return {\n      AutocompleteRules,\n      items,\n      valid,\n      value1,\n      value2,\n      value3,\n      value4\n    };\n  }\n});\n</script>\n"
         }
       }
     }

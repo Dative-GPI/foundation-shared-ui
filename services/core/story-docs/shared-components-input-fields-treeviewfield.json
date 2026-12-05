@@ -5,15 +5,60 @@
       "name": "FSTreeViewField",
       "path": "./src/stories/shared/inputFields/TreeViewField.stories.ts",
       "stories": {
+        "shared-components-input-fields-treeviewfield--default": {
+          "id": "shared-components-input-fields-treeviewfield--default",
+          "name": "Default",
+          "snippet": "<script lang=\"ts\" setup>\nimport FSTreeViewField from '@dative-gpi/foundation-shared-components/components/fields/FSTreeViewField.vue';\n\nconst items = [\n  { id: 0, label: \"Group 1\", icon: \"mdi-account\" },\n  { id: 1, label: \"Group 2\" },\n  { id: 2, label: \"Child of group 1\", parentId: 0 }\n];\n</script>\n\n<template>\n  <FSTreeViewField :items=\"items\" label=\"Tree view\" />\n</template>",
+          "template": [
+            "<script lang=\"ts\" setup>\nimport FSTreeViewField from '@dative-gpi/foundation-shared-components/components/fields/FSTreeViewField.vue';\n\nconst items = ",
+            {
+              "kind": "value",
+              "in": "script",
+              "arg": "items",
+              "text": "[\n  { id: 0, label: \"Group 1\", icon: \"mdi-account\" },\n  { id: 1, label: \"Group 2\" },\n  { id: 2, label: \"Child of group 1\", parentId: 0 }\n]"
+            },
+            ";\n</script>\n\n<template>\n  <FSTreeViewField :items=\"items\"",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": " label=\"Tree view\"",
+              "space": " "
+            },
+            {
+              "kind": "props",
+              "except": [
+                "label",
+                "items",
+                "menu-prepend"
+              ],
+              "separator": " ",
+              "spread": true,
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "slots",
+              "slots": [
+                "menu-prepend"
+              ],
+              "indent": "    ",
+              "spread": true,
+              "tag": "FSTreeViewField",
+              "closing": " />",
+              "text": " />"
+            },
+            "\n</template>"
+          ]
+        },
         "shared-components-input-fields-treeviewfield--variations": {
           "id": "shared-components-input-fields-treeviewfield--variations",
           "name": "Variations",
-          "warning": "No static snippet: the `render` function could not be resolved statically."
+          "snippet": "<template>\n  <FSCol>\n    <FSTreeViewField\n      :label=\"$tr('ui.examples.tree-view', 'Tree view')\"\n      :items=\"items\"\n      v-model=\"value1\"\n    />\n    <FSDivider />\n    <FSTreeViewField\n      :label=\"$tr('ui.examples.multiple-tree-view', 'Multiple tree view')\"\n      :items=\"items\"\n      :multiple=\"true\"\n      v-model=\"value2\"\n    />\n    <FSDivider />\n    <FSTreeViewField\n      :label=\"$tr('ui.examples.required-tree-view-with-description', 'Required tree view, with description')\"\n      :description=\"$tr('ui.examples.description-for-this-field', 'Description for this field')\"\n      :required=\"true\"\n      :items=\"items\"\n      v-model=\"value3\"\n    />\n    <FSDivider />\n    <FSTreeViewField\n      :label=\"$tr('ui.examples.disabled-tree-view-with-description', 'Disabled tree view, with description')\"\n      :description=\"$tr('ui.examples.description', 'description')\"\n      :disabled=\"true\"\n      :items=\"items\"\n      v-model=\"value4\"\n    />\n  </FSCol>\n</template>\n\n<script lang=\"ts\">\nimport { defineComponent, ref } from \"vue\";\n\nexport default defineComponent({\n  name: \"TreeViewFieldVariations\",\n  setup() {\n    const items = [{\n      id: 0,\n      label: \"Group 1\",\n      icon: \"mdi-account\"\n    }, {\n      id: 1,\n      label: \"Group 2\"\n    }, {\n      id: 2,\n      label: \"Group 3\"\n    }, {\n      id: 3,\n      label: \"Group 4\",\n      parentId: 0\n    }, {\n      id: 4,\n      label: \"Group 5\",\n      parentId: 0\n    }, {\n      id: 5,\n      label: \"Group 6\",\n      parentId: 3\n    }];\n    const value1 = ref<number | null>(null);\n    const value2 = ref([\"0\", \"1\", \"2\"]);\n    const value3 = ref(\"2\");\n    const value4 = ref(\"2\");\n\n    return {\n      items,\n      value1,\n      value2,\n      value3,\n      value4\n    };\n  }\n});\n</script>\n"
         },
         "shared-components-input-fields-treeviewfield--rules": {
           "id": "shared-components-input-fields-treeviewfield--rules",
           "name": "Rules",
-          "warning": "No static snippet: `args: {\n  valid: false,\n  items: [{\n    id: 0,\n    label: \"Group 1\",\n    icon: \"mdi-account\"\n  }, {\n    id: 1,\n    label: \"Group 2\"\n  }, {\n    id: 2,\n    label: \"Group 3\"\n  }, {\n    id: 3,\n    label: \"Group 4\",\n    parentId: 0\n  }, {\n    id: 4,\n    label: \"Group 5\",\n    parentId: 0\n  }, {\n    id: 5,\n    label: \"Group 6\",\n    parentId: 3\n  }],\n  value1: null,\n  value2: null,\n  value3: null,\n  rules: TreeViewRules\n}` could not be resolved statically."
+          "snippet": "<template>\n  <FSForm\n    v-model=\"valid\"\n    variant=\"standard\"\n  >\n    <FSCol>\n      <FSRow>\n        <FSText>\n          Form validity: {{ valid ?? \"false\" }}\n        </FSText>\n      </FSRow>\n      <FSDivider />\n      <FSTreeViewField\n        :label=\"$tr('ui.examples.rules-required', 'Rules: required')\"\n        :rules=\"[TreeViewRules.required()]\"\n        :items=\"items\"\n        :required=\"true\"\n        v-model=\"value1\"\n      />\n      <FSDivider />\n      <FSTreeViewField\n        :label=\"$tr('ui.examples.rules-min-2-options', 'Rules: min 2 options')\"\n        :rules=\"[TreeViewRules.min(2)]\"\n        :items=\"items\"\n        :multiple=\"true\"\n        :required=\"true\"\n        v-model=\"value2\"\n      />\n      <FSDivider />\n      <FSTreeViewField\n        :label=\"$tr('ui.examples.rules-required-min-2-options-max', 'Rules: required & min 2 options & max 3 options')\"\n        :rules=\"[TreeViewRules.required(), TreeViewRules.min(2), TreeViewRules.max(3)]\"\n        :items=\"items\"\n        :multiple=\"true\"\n        :required=\"true\"\n        v-model=\"value3\"\n      />\n    </FSCol>\n  </FSForm>\n</template>\n\n<script lang=\"ts\">\nimport { defineComponent, ref } from \"vue\";\n\nimport { TreeViewRules } from \"@dative-gpi/foundation-shared-components/models\";\n\nexport default defineComponent({\n  name: \"TreeViewFieldRules\",\n  setup() {\n    const valid = ref(false);\n    const items = [{\n      id: 0,\n      label: \"Group 1\",\n      icon: \"mdi-account\"\n    }, {\n      id: 1,\n      label: \"Group 2\"\n    }, {\n      id: 2,\n      label: \"Group 3\"\n    }, {\n      id: 3,\n      label: \"Group 4\",\n      parentId: 0\n    }, {\n      id: 4,\n      label: \"Group 5\",\n      parentId: 0\n    }, {\n      id: 5,\n      label: \"Group 6\",\n      parentId: 3\n    }];\n    const value1 = ref<number | null>(null);\n    const value2 = ref<number[]>([]);\n    const value3 = ref<number[]>([]);\n\n    return {\n      TreeViewRules,\n      items,\n      valid,\n      value1,\n      value2,\n      value3\n    };\n  }\n});\n</script>\n"
         }
       }
     }

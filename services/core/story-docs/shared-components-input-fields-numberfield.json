@@ -5,15 +5,40 @@
       "name": "FSNumberField",
       "path": "./src/stories/shared/inputFields/NumberField.stories.ts",
       "stories": {
+        "shared-components-input-fields-numberfield--default": {
+          "id": "shared-components-input-fields-numberfield--default",
+          "name": "Default",
+          "snippet": "<script lang=\"ts\" setup>\nimport FSNumberField from '@dative-gpi/foundation-shared-components/components/fields/FSNumberField.vue';\n</script>\n\n<template>\n  <FSNumberField label=\"Number\" />\n</template>",
+          "template": [
+            "<script lang=\"ts\" setup>\nimport FSNumberField from '@dative-gpi/foundation-shared-components/components/fields/FSNumberField.vue';\n</script>\n\n<template>\n  <FSNumberField",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": " label=\"Number\"",
+              "space": " "
+            },
+            {
+              "kind": "props",
+              "except": [
+                "label"
+              ],
+              "separator": " ",
+              "spread": true,
+              "text": "",
+              "space": " "
+            },
+            " />\n</template>"
+          ]
+        },
         "shared-components-input-fields-numberfield--variations": {
           "id": "shared-components-input-fields-numberfield--variations",
           "name": "Variations",
-          "warning": "No static snippet: the `render` function could not be resolved statically."
+          "snippet": "<template>\n  <FSCol>\n    <FSNumberField\n      :label=\"$tr('ui.examples.number', 'Number')\"\n      v-model=\"value1\"\n    />\n    <FSDivider />\n    <FSNumberField\n      :label=\"$tr('ui.examples.required-number-with-description', 'Required number, with description')\"\n      :description=\"$tr('ui.examples.description-for-this-field', 'Description for this field')\"\n      :required=\"true\"\n      v-model=\"value2\"\n    />\n    <FSDivider />\n    <FSNumberField\n      :label=\"$tr('ui.examples.disabled-number-with-description', 'Disabled number, with description')\"\n      :disabled=\"true\"\n      v-model=\"value3\"\n    />\n  </FSCol>\n</template>\n\n<script lang=\"ts\">\nimport { defineComponent, ref } from \"vue\";\n\nexport default defineComponent({\n  name: \"NumberFieldVariations\",\n  setup() {\n    const value1 = ref(0);\n    const value2 = ref(500);\n    const value3 = ref(1500);\n\n    return {\n      value1,\n      value2,\n      value3\n    };\n  }\n});\n</script>\n"
         },
         "shared-components-input-fields-numberfield--rules": {
           "id": "shared-components-input-fields-numberfield--rules",
           "name": "Rules",
-          "warning": "No static snippet: `args: {\n  valid: false,\n  value1: 0,\n  value2: 500,\n  value3: 1500,\n  rules: NumberRules\n}` could not be resolved statically."
+          "snippet": "<template>\n  <FSForm\n    v-model=\"valid\"\n  >\n    <FSCol>\n      <FSRow>\n        <FSText>\n          Form validity: {{ valid ?? \"false\" }}\n        </FSText>\n      </FSRow>\n      <FSDivider />\n      <FSNumberField\n        :label=\"$tr('ui.examples.rules-required-min-10', 'Rules: required & min 10')\"\n        :rules=\"[NumberRules.required(), NumberRules.min(10)]\"\n        :required=\"true\"\n        v-model=\"value1\"\n      />\n      <FSDivider />\n      <FSNumberField\n        :label=\"$tr('ui.examples.rules-max-10', 'Rules: max 10')\"\n        :rules=\"[NumberRules.max(10)]\"\n        :required=\"true\"\n        v-model=\"value2\"\n      />\n      <FSDivider />\n      <FSNumberField\n        :label=\"$tr('ui.examples.rules-required-min-10-integer', 'Rules: required & min 10 & integer')\"\n        :rules=\"[NumberRules.required(), NumberRules.min(10), NumberRules.integer()]\"\n        :required=\"true\"\n        v-model=\"value3\"\n      />\n    </FSCol>\n  </FSForm>\n</template>\n\n<script lang=\"ts\">\nimport { defineComponent, ref } from \"vue\";\n\nimport { NumberRules } from \"@dative-gpi/foundation-shared-components/models\";\n\nexport default defineComponent({\n  name: \"NumberFieldRules\",\n  setup() {\n    const valid = ref(false);\n    const value1 = ref(0);\n    const value2 = ref(500);\n    const value3 = ref(1500);\n\n    return {\n      NumberRules,\n      valid,\n      value1,\n      value2,\n      value3\n    };\n  }\n});\n</script>\n"
         }
       }
     }

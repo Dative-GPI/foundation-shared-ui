@@ -5,10 +5,42 @@
       "name": "FSColorField",
       "path": "./src/stories/shared/inputFields/ColorField.stories.ts",
       "stories": {
+        "shared-components-input-fields-colorfield--default": {
+          "id": "shared-components-input-fields-colorfield--default",
+          "name": "Default",
+          "snippet": "<script lang=\"ts\" setup>\nimport FSColorField from '@dative-gpi/foundation-shared-components/components/fields/FSColorField.vue';\n</script>\n\n<template>\n  <FSColorField :allowOpacity=\"false\" label=\"Color\" />\n</template>",
+          "template": [
+            "<script lang=\"ts\" setup>\nimport FSColorField from '@dative-gpi/foundation-shared-components/components/fields/FSColorField.vue';\n</script>\n\n<template>\n  <FSColorField",
+            {
+              "kind": "attr",
+              "arg": "allowOpacity",
+              "text": " :allowOpacity=\"false\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": " label=\"Color\"",
+              "space": " "
+            },
+            {
+              "kind": "props",
+              "except": [
+                "label",
+                "allowOpacity"
+              ],
+              "separator": " ",
+              "spread": true,
+              "text": "",
+              "space": " "
+            },
+            " />\n</template>"
+          ]
+        },
         "shared-components-input-fields-colorfield--variations": {
           "id": "shared-components-input-fields-colorfield--variations",
           "name": "Variations",
-          "warning": "No static snippet: the `render` function could not be resolved statically."
+          "snippet": "<template>\n  <FSCol>\n    <FSColorField\n      :label=\"$tr('ui.examples.color', 'Color')\"\n      :allowOpacity=\"false\"\n      v-model=\"value1\"\n      v-model:opacityValue=\"opacity1\"\n    />\n    <FSDivider />\n    <FSColorField\n      :label=\"$tr('ui.examples.required-color-with-description', 'Required color, with description')\"\n      :description=\"$tr('ui.examples.description-for-this-field', 'Description for this field')\"\n      :required=\"true\"\n      maxWidth=\"300px\"\n      v-model=\"value2\"\n      v-model:opacityValue=\"opacity2\"\n    />\n    <FSDivider />\n    <FSColorField\n      :hideHeader=\"true\"\n      :onlyBaseColors=\"false\"\n      v-model=\"value3\"\n      v-model:opacityValue=\"opacity3\"\n    />\n    <FSDivider />\n    <FSColorField\n      :label=\"$tr('ui.examples.base-color-picker', 'Base color picker')\"\n      :disabled=\"true\"\n      :onlyBaseColors=\"false\"\n      :description=\"$tr('ui.examples.description-for-this-field', 'Description for this field')\"\n      v-model=\"value4\"\n      v-model:opacityValue=\"opacity4\"\n    />\n  </FSCol>\n</template>\n\n<script lang=\"ts\">\nimport { defineComponent, ref } from \"vue\";\n\nexport default defineComponent({\n  name: \"ColorFieldVariations\",\n  setup() {\n    const value1 = ref(\"something\");\n    const opacity1 = ref(1);\n    const value2 = ref(\"#00FF12\");\n    const opacity2 = ref(0.2);\n    const value3 = ref(\"primary\");\n    const opacity3 = ref(1);\n    const value4 = ref(\"primary\");\n    const opacity4 = ref(0.5);\n\n    return {\n      opacity1,\n      opacity2,\n      opacity3,\n      opacity4,\n      value1,\n      value2,\n      value3,\n      value4\n    };\n  }\n});\n</script>\n"
         }
       }
     }

@@ -5,15 +5,52 @@
       "name": "FSIconField",
       "path": "./src/stories/shared/inputFields/IconField.stories.ts",
       "stories": {
+        "shared-components-input-fields-iconfield--default": {
+          "id": "shared-components-input-fields-iconfield--default",
+          "name": "Default",
+          "snippet": "<script lang=\"ts\" setup>\nimport FSIconField from '@dative-gpi/foundation-shared-components/components/fields/FSIconField.vue';\n</script>\n\n<template>\n  <FSIconField label=\"Icon\" />\n</template>",
+          "template": [
+            "<script lang=\"ts\" setup>\nimport FSIconField from '@dative-gpi/foundation-shared-components/components/fields/FSIconField.vue';\n</script>\n\n<template>\n  <FSIconField",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": " label=\"Icon\"",
+              "space": " "
+            },
+            {
+              "kind": "props",
+              "except": [
+                "label",
+                "append-inner"
+              ],
+              "separator": " ",
+              "spread": true,
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "slots",
+              "slots": [
+                "append-inner"
+              ],
+              "indent": "    ",
+              "spread": true,
+              "tag": "FSIconField",
+              "closing": " />",
+              "text": " />"
+            },
+            "\n</template>"
+          ]
+        },
         "shared-components-input-fields-iconfield--variations": {
           "id": "shared-components-input-fields-iconfield--variations",
           "name": "Variations",
-          "warning": "No static snippet: the `render` function could not be resolved statically."
+          "snippet": "<template>\n  <FSCol>\n    <FSIconField\n      :label=\"$tr('ui.examples.icon-primary-active-color-light-button', 'Icon, primary active color, light button color')\"\n      v-model=\"value1\"\n    />\n    <FSDivider />\n    <FSIconField\n      :label=\"$tr('ui.examples.icon-light-active-color-primary-button', 'Icon, light active color, primary button color, with preselection')\"\n      :buttonColor=\"ColorEnum.Primary\"\n      :activeColor=\"ColorEnum.Light\"\n      :preSelection=\"['mdi-chef-hat', 'mdi-knife', 'mdi-stove', 'mdi-fridge-outline', 'mdi-food-steak', 'mdi-food-outline', 'mdi-food-halal', 'mdi-food-kosher']\"\n      v-model=\"value2\"\n    />\n    <FSDivider />\n    <FSIconField\n      :label=\"$tr('ui.examples.required-icon-error-active-color-warning', 'Required icon, error active color, warning button color, with description')\"\n      :description=\"$tr('ui.examples.description-for-this-field', 'Description for this field')\"\n      :buttonColor=\"ColorEnum.Warning\"\n      :activeColor=\"ColorEnum.Error\"\n      :required=\"true\"\n      v-model=\"value3\"\n    />\n    <FSDivider />\n    <FSIconField\n      :label=\"$tr('ui.examples.disabled-icon-with-description', 'Disabled icon, with description')\"\n      :maxWidth=\"null\"\n      :disabled=\"true\"\n      v-model=\"value4\"\n    />\n  </FSCol>\n</template>\n\n<script lang=\"ts\">\nimport { defineComponent, ref } from \"vue\";\n\nimport { ColorEnum } from \"@dative-gpi/foundation-shared-components/models\";\n\nexport default defineComponent({\n  name: \"IconFieldVariations\",\n  setup() {\n    const value1 = ref(\"mdi-account\");\n    const value2 = ref<string | null>(null);\n    const value3 = ref<string | null>(null);\n    const value4 = ref<string | null>(null);\n\n    return {\n      ColorEnum,\n      value1,\n      value2,\n      value3,\n      value4\n    };\n  }\n});\n</script>\n"
         },
         "shared-components-input-fields-iconfield--rules": {
           "id": "shared-components-input-fields-iconfield--rules",
           "name": "Rules",
-          "warning": "No static snippet: `args: {\n  valid: false,\n  value1: null,\n  rules: IconRules\n}` could not be resolved statically."
+          "snippet": "<template>\n  <FSForm\n    v-model=\"valid\"\n  >\n    <FSCol>\n      <FSRow>\n        <FSText>\n          Form validity: {{ valid ?? \"false\" }}\n        </FSText>\n      </FSRow>\n      <FSDivider />\n      <FSIconField\n        :label=\"$tr('ui.examples.rules-required', 'Rules: required')\"\n        :rules=\"[IconRules.required()]\"\n        :required=\"true\"\n        v-model=\"value1\"\n      />\n    </FSCol>\n  </FSForm>\n</template>\n\n<script lang=\"ts\">\nimport { defineComponent, ref } from \"vue\";\n\nimport { IconRules } from \"@dative-gpi/foundation-shared-components/models\";\n\nexport default defineComponent({\n  name: \"IconFieldRules\",\n  setup() {\n    const valid = ref(false);\n    const value1 = ref<string | null>(null);\n\n    return {\n      IconRules,\n      valid,\n      value1\n    };\n  }\n});\n</script>\n"
         }
       }
     }

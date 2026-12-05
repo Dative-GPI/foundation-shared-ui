@@ -5,15 +5,61 @@
       "name": "FSTranslateField",
       "path": "./src/stories/shared/inputFields/TranslateField.stories.ts",
       "stories": {
+        "shared-components-input-fields-translatefield--default": {
+          "id": "shared-components-input-fields-translatefield--default",
+          "name": "Default",
+          "snippet": "<script lang=\"ts\" setup>\nimport { ref } from \"vue\";\nimport FSTranslateField from '@dative-gpi/foundation-shared-components/components/fields/FSTranslateField.vue';\n\nconst modelValue = ref(\"Hello there\");\n</script>\n\n<template>\n  <FSTranslateField label=\"Translated text\" v-model=\"modelValue\" />\n</template>",
+          "template": [
+            "<script lang=\"ts\" setup>\nimport { ref } from \"vue\";\nimport FSTranslateField from '@dative-gpi/foundation-shared-components/components/fields/FSTranslateField.vue';\n\nconst modelValue = ref(",
+            {
+              "kind": "value",
+              "in": "script",
+              "arg": "modelValue",
+              "text": "\"Hello there\""
+            },
+            ");\n</script>\n\n<template>\n  <FSTranslateField",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": " label=\"Translated text\"",
+              "space": " "
+            },
+            " v-model=\"modelValue\"",
+            {
+              "kind": "props",
+              "except": [
+                "label",
+                "modelValue",
+                "append"
+              ],
+              "separator": " ",
+              "spread": true,
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "slots",
+              "slots": [
+                "append"
+              ],
+              "indent": "    ",
+              "spread": true,
+              "tag": "FSTranslateField",
+              "closing": " />",
+              "text": " />"
+            },
+            "\n</template>"
+          ]
+        },
         "shared-components-input-fields-translatefield--variations": {
           "id": "shared-components-input-fields-translatefield--variations",
           "name": "Variations",
-          "warning": "No static snippet: the `render` function could not be resolved statically."
+          "snippet": "<template>\n  <FSCol>\n    <FSTranslateField\n      :label=\"$tr('ui.examples.translation', 'Translation')\"\n      v-model=\"value1\"\n      v-model:translations=\"translations1\"\n    />\n    <FSDivider />\n    <FSTranslateField\n      :label=\"$tr('ui.examples.required-translation-with-description', 'Required translation, with description')\"\n      :description=\"$tr('ui.examples.description-for-this-field', 'Description for this field')\"\n      :required=\"true\"\n      v-model=\"value2\"\n      v-model:translations=\"translations2\"\n    />\n    <FSDivider />\n    <FSTranslateField\n      :label=\"$tr('ui.examples.disabled-translation-with-description', 'Disabled translation, with description')\"\n      :description=\"$tr('ui.examples.description', ' description')\"\n      :disabled=\"true\"\n      v-model=\"value3\"\n      v-model:translations=\"translations3\"\n    />\n  </FSCol>\n</template>\n\n<script lang=\"ts\">\nimport { defineComponent, ref } from \"vue\";\n\nimport type { Translation } from \"@dative-gpi/foundation-shared-components/models\";\n\nexport default defineComponent({\n  name: \"TranslateFieldVariations\",\n  setup() {\n    const value1 = ref<string | null>(null);\n    const translations1 = ref<Translation[]>([]);\n    const value2 = ref(\"Hello there\");\n    const translations2 = ref([{ languageCode: \"fr-FR\", label: \"Bonjour ici\" }]);\n    const value3 = ref(\"General Kenobi\");\n    const translations3 = ref<Translation[]>([]);\n\n    return {\n      translations1,\n      translations2,\n      translations3,\n      value1,\n      value2,\n      value3\n    };\n  }\n});\n</script>\n"
         },
         "shared-components-input-fields-translatefield--rules": {
           "id": "shared-components-input-fields-translatefield--rules",
           "name": "Rules",
-          "warning": "No static snippet: `args: {\n  valid: false,\n  value1: \"\",\n  translations1: null,\n  value2: \"\",\n  translations2: null,\n  rules: TextRules\n}` could not be resolved statically."
+          "snippet": "<template>\n  <FSForm\n    v-model=\"valid\"\n  >\n    <FSCol>\n      <FSRow>\n        <FSText>\n          Form validity: {{ valid ?? \"false\" }}\n        </FSText>\n      </FSRow>\n      <FSDivider />\n      <FSTranslateField\n        :label=\"$tr('ui.examples.rules-required-min-10-characters', 'Rules: required & min 10 characters')\"\n        :rules=\"[TextRules.required(), TextRules.min(10)]\"\n        :required=\"true\"\n        v-model=\"value1\"\n        v-model:translations=\"translations1\"\n      />\n      <FSDivider />\n      <FSTranslateField\n        :label=\"$tr('ui.examples.rules-max-10-characters', 'Rules: max 10 characters')\"\n        :rules=\"[TextRules.max(10)]\"\n        :required=\"true\"\n        v-model=\"value2\"\n        v-model:translations=\"translations2\"\n      />\n    </FSCol>\n  </FSForm>\n</template>\n\n<script lang=\"ts\">\nimport { defineComponent, ref } from \"vue\";\n\nimport { TextRules, type Translation } from \"@dative-gpi/foundation-shared-components/models\";\n\nexport default defineComponent({\n  name: \"TranslateFieldRules\",\n  setup() {\n    const valid = ref(false);\n    const value1 = ref(\"\");\n    const translations1 = ref<Translation[]>([]);\n    const value2 = ref(\"\");\n    const translations2 = ref<Translation[]>([]);\n\n    return {\n      TextRules,\n      translations1,\n      translations2,\n      valid,\n      value1,\n      value2\n    };\n  }\n});\n</script>\n"
         }
       }
     }

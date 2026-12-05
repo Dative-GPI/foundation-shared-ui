@@ -5,15 +5,53 @@
       "name": "FSDateTimeRangeField",
       "path": "./src/stories/shared/inputFields/DateTimeRangeField.stories.ts",
       "stories": {
+        "shared-components-input-fields-datetimerangefield--default": {
+          "id": "shared-components-input-fields-datetimerangefield--default",
+          "name": "Default",
+          "snippet": "<script lang=\"ts\" setup>\nimport FSDateTimeRangeField from '@dative-gpi/foundation-shared-components/components/fields/FSDateTimeRangeField.vue';\n\nconst label = \"Date & time range\";\n</script>\n\n<template>\n  <FSDateTimeRangeField :label=\"label\" />\n</template>",
+          "template": [
+            "<script lang=\"ts\" setup>\nimport FSDateTimeRangeField from '@dative-gpi/foundation-shared-components/components/fields/FSDateTimeRangeField.vue';\n\nconst label = ",
+            {
+              "kind": "value",
+              "in": "script",
+              "arg": "label",
+              "text": "\"Date & time range\""
+            },
+            ";\n</script>\n\n<template>\n  <FSDateTimeRangeField :label=\"label\"",
+            {
+              "kind": "props",
+              "except": [
+                "label",
+                "prepend-inner"
+              ],
+              "separator": " ",
+              "spread": true,
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "slots",
+              "slots": [
+                "prepend-inner"
+              ],
+              "indent": "    ",
+              "spread": true,
+              "tag": "FSDateTimeRangeField",
+              "closing": " />",
+              "text": " />"
+            },
+            "\n</template>"
+          ]
+        },
         "shared-components-input-fields-datetimerangefield--variations": {
           "id": "shared-components-input-fields-datetimerangefield--variations",
           "name": "Variations",
-          "warning": "No static snippet: `args: {\n  setTimeZone: useAppTimeZone().setAppTimeZone,\n  value1: null,\n  value2: [1704067200000, 1735603200000],\n  value3: [1704067200000, 1735603200000]\n}` could not be resolved statically."
+          "snippet": "<template>\n  <FSCol>\n    <FSRow>\n      <FSButton\n        :label=\"$tr('ui.examples.africa-abidjan', 'Africa/Abidjan')\"\n        @click=\"setTimeZone('Africa/Abidjan')\"\n      />\n      <FSButton\n        :label=\"$tr('ui.examples.europe-paris', 'Europe/Paris')\"\n        @click=\"setTimeZone('Europe/Paris')\"\n      />\n      <FSButton\n        :label=\"$tr('ui.examples.america-guatemala', 'America/Guatemala')\"\n        @click=\"setTimeZone('America/Guatemala')\"\n      />\n      <FSButton\n        :label=\"$tr('ui.examples.asia-kamchatka', 'Asia/Kamchatka')\"\n        @click=\"setTimeZone('Asia/Kamchatka')\"\n      />\n    </FSRow>\n    <FSDateTimeRangeField\n      :label=\"$tr('ui.examples.date-time-range-primary-color', 'Date & time range, primary color')\"\n      v-model=\"value1\"\n    />\n    <FSDivider />\n    <FSDateTimeRangeField\n      :label=\"$tr('ui.examples.required-date-time-range-warning-color', 'Required date & time range, warning color, with description')\"\n      :description=\"$tr('ui.examples.description-for-this-field', 'Description for this field')\"\n      :color=\"ColorEnum.Warning\"\n      :required=\"true\"\n      v-model=\"value2\"\n    />\n    <FSDivider />\n    <FSDateTimeRangeField\n      :label=\"$tr('ui.examples.disabled-date-time-range-error-color', 'Disabled date & time range, error color, with description')\"\n      :description=\"$tr('ui.examples.disabled-description', 'Disabled description')\"\n      :color=\"ColorEnum.Error\"\n      :disabled=\"true\"\n      v-model=\"value3\"\n    />\n  </FSCol>\n</template>\n\n<script lang=\"ts\">\nimport { defineComponent, ref } from \"vue\";\n\nimport { ColorEnum } from \"@dative-gpi/foundation-shared-components/models\";\nimport { useAppTimeZone } from \"@dative-gpi/foundation-shared-services/composables\";\n\nexport default defineComponent({\n  name: \"DateTimeRangeFieldVariations\",\n  setup() {\n    const setTimeZone = useAppTimeZone().setAppTimeZone;\n    const value1 = ref<number[] | null>(null);\n    const value2 = ref([1704067200000, 1735603200000]);\n    const value3 = ref([1704067200000, 1735603200000]);\n\n    return {\n      ColorEnum,\n      setTimeZone,\n      value1,\n      value2,\n      value3\n    };\n  }\n});\n</script>\n"
         },
         "shared-components-input-fields-datetimerangefield--rules": {
           "id": "shared-components-input-fields-datetimerangefield--rules",
           "name": "Rules",
-          "warning": "No static snippet: `args: {\n  valid: false,\n  value1: null,\n  value2: null,\n  value3: null,\n  rules: DateRules\n}` could not be resolved statically."
+          "snippet": "<template>\n  <FSForm\n    v-model=\"valid\"\n  >\n    <FSCol>\n      <FSRow>\n        <FSText>\n          Form validity: {{ valid ?? \"false\" }}\n        </FSText>\n      </FSRow>\n      <FSDivider />\n      <FSDateTimeRangeField\n        :label=\"$tr('ui.examples.rules-required', 'Rules: required')\"\n        :rules=\"[DateRules.required()]\"\n        :required=\"true\"\n        v-model=\"value1\"\n      />\n      <FSDivider />\n      <FSDateTimeRangeField\n        :label=\"$tr('ui.examples.rules-before-2024-01-31-00', 'Rules: before 2024-01-31 00:00')\"\n        :rules=\"[DateRules.max(1706738400000)]\"\n        :required=\"true\"\n        v-model=\"value2\"\n      />\n      <FSDivider />\n      <FSDateTimeRangeField\n        :label=\"$tr('ui.examples.rules-required-before-2024-01-31', 'Rules: required & before 2024-01-31 00:00 & after 2024-01-02 00:00')\"\n        :rules=\"[DateRules.required(), DateRules.max(1706738400000), DateRules.min(1704146400000)]\"\n        :required=\"true\"\n        v-model=\"value3\"\n      />\n    </FSCol>\n  </FSForm>\n</template>\n\n<script lang=\"ts\">\nimport { defineComponent, ref } from \"vue\";\n\nimport { DateRules } from \"@dative-gpi/foundation-shared-components/models\";\n\nexport default defineComponent({\n  name: \"DateTimeRangeFieldRules\",\n  setup() {\n    const valid = ref(false);\n    const value1 = ref<number[] | null>(null);\n    const value2 = ref<number[] | null>(null);\n    const value3 = ref<number[] | null>(null);\n\n    return {\n      DateRules,\n      valid,\n      value1,\n      value2,\n      value3\n    };\n  }\n});\n</script>\n"
         }
       }
     }

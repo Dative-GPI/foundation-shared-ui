@@ -620,7 +620,7 @@
 <header>
   <div class="wrap">
     <h1>Manifest Debugger</h1>
-    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">5/206 API errors</a><a class="filter-pill info" data-k="infos" href="#filter-infos">206/206 infos</a><a class="filter-pill" data-k="no-api" href="#filter-no-api">3/206 without API description</a><span class="filter-pill ok" aria-disabled="true">411 stories ok</span><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">265/411 incomplete snippets</a><a class="filter-pill ok" data-k="docs" href="#filter-docs">1 doc ok</a></div>
+    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">5/206 API errors</a><a class="filter-pill info" data-k="infos" href="#filter-infos">206/206 infos</a><a class="filter-pill" data-k="no-api" href="#filter-no-api">3/206 without API description</a><span class="filter-pill ok" aria-disabled="true">430 stories ok</span><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">229/430 incomplete snippets</a><a class="filter-pill ok" data-k="docs" href="#filter-docs">1 doc ok</a></div>
   </div>
 </header>
 <main>
@@ -2716,8 +2716,6 @@ export type FSAutocompleteChartProps = {
   label?: string | null;
   /** @default false */
   multiple?: boolean;
-  /** @default false */
-  toggleSetDisabled?: boolean;
   /** @default null */
   chartOrganisationTypeFilters?: ChartOrganisationTypeFilters;
   /** @default null */
@@ -2726,6 +2724,8 @@ export type FSAutocompleteChartProps = {
   ignoreChartOrganisationTypes?: boolean;
   /** @default false */
   ignoreChartOrganisations?: boolean;
+  /** @default false */
+  toggleSetDisabled?: boolean;
 }
 ```
 
@@ -2857,6 +2857,8 @@ export type FSAutocompleteDashboardProps = {
   label?: string | null;
   /** @default false */
   multiple?: boolean;
+  /** @default false */
+  toggleSetDisabled?: boolean;
   /** @default null */
   dashboardOrganisationTypeFilters?: DashboardOrganisationTypeFilters;
   /** @default null */
@@ -2867,8 +2869,6 @@ export type FSAutocompleteDashboardProps = {
   ignoreDashboardOrganisationTypes?: boolean;
   /** @default false */
   ignoreDashboardOrganisations?: boolean;
-  /** @default false */
-  toggleSetDisabled?: boolean;
 }
 ```
 
@@ -2998,10 +2998,10 @@ export type FSAutocompleteDashboardOrganisationProps = {
   label?: string | null;
   /** @default false */
   multiple?: boolean;
-  /** @default null */
-  dashboardOrganisationFilters?: DashboardOrganisationFilters;
   /** @default false */
   toggleSetDisabled?: boolean;
+  /** @default null */
+  dashboardOrganisationFilters?: DashboardOrganisationFilters;
 }
 ```
 
@@ -3319,7 +3319,7 @@ export type FSAutocompleteDataDefinitionExposed = {
   no-error
   has-info
   no-story-error
-  has-story-warning
+  no-story-warning
   
   no-doc-error"
   role="listitem"
@@ -3330,7 +3330,7 @@ export type FSAutocompleteDataDefinitionExposed = {
       <div class="badges">
         <label for="c-13-shared-components-input-fields-autocompletefield-props" class="badge ok as-toggle">API description</label>
         <label for="c-13-shared-components-input-fields-autocompletefield-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-13-shared-components-input-fields-autocompletefield-stories" class="badge ok as-toggle">2 stories · 2 incomplete</label>
+        <label for="c-13-shared-components-input-fields-autocompletefield-stories" class="badge ok as-toggle">3 stories</label>
         
         
       </div>
@@ -3490,45 +3490,201 @@ export type FSAutocompleteFieldExposed = {
           
             <div class="note ok">
               <div class="row">
-                <span class="ex-name">Variations</span>
-                <span class="badge info">incomplete example</span>
+                <span class="ex-name">Default</span>
+                <span class="badge ok">story ok</span>
               </div>
               
               
+              <pre><code>&lt;script lang=&quot;ts&quot; setup&gt;
+import FSAutocompleteField from &#39;@dative-gpi/foundation-shared-components/components/fields/FSAutocompleteField.vue&#39;;
+
+const items = [
+  { id: &quot;1&quot;, label: &quot;Option 1&quot; },
+  { id: &quot;2&quot;, label: &quot;Option 2&quot; },
+  { id: &quot;3&quot;, label: &quot;Option 3&quot; }
+];
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;FSAutocompleteField :items=&quot;items&quot; label=&quot;Autocomplete&quot; /&gt;
+&lt;/template&gt;</code></pre>
               
-              <div class="snippet-warning">No static snippet: `args: {
-  items: Array.from(Array(30).keys()).map(i =&gt; ({
-    id: i.toString(),
-    label: `Option ${i + 1}`
-  })),
-  value1: null,
-  value2: null,
-  value3: [&quot;0&quot;, &quot;1&quot;, &quot;2&quot;],
-  value4: &quot;2&quot;,
-  value5: &quot;2&quot;,
-  value6: null
-}` could not be resolved statically.</div>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Variations</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>&lt;template&gt;
+  &lt;FSCol&gt;
+    &lt;FSAutocompleteField
+      :label=&quot;$tr(&#39;ui.examples.autocomplete&#39;, &#39;Autocomplete&#39;)&quot;
+      :items=&quot;items&quot;
+      v-model=&quot;value1&quot;
+    /&gt;
+    &lt;FSAutocompleteField
+      :label=&quot;$tr(&#39;ui.examples.autocomplete-with-suffix&#39;, &#39;Autocomplete with suffix&#39;)&quot;
+      :suffix=&quot;$tr(&#39;ui.examples.hello-there&#39;, &#39;Hello there&#39;)&quot;
+      :items=&quot;items&quot;
+      v-model=&quot;value2&quot;
+    /&gt;
+    &lt;FSDivider /&gt;
+    &lt;FSAutocompleteField
+      :label=&quot;$tr(&#39;ui.examples.multiple-select&#39;, &#39;Multiple select&#39;)&quot;
+      :items=&quot;items&quot;
+      :multiple=&quot;true&quot;
+      :maxWidth=&quot;null&quot;
+      v-model=&quot;value3&quot;
+    /&gt;
+    &lt;FSDivider /&gt;
+    &lt;FSAutocompleteField
+      :label=&quot;$tr(&#39;ui.examples.required-select-with-description&#39;, &#39;Required select, with description&#39;)&quot;
+      :description=&quot;$tr(&#39;ui.examples.description-for-this-field&#39;, &#39;Description for this field&#39;)&quot;
+      :required=&quot;true&quot;
+      :items=&quot;items&quot;
+      v-model=&quot;value3&quot;
+    /&gt;
+    &lt;FSDivider /&gt;
+    &lt;FSAutocompleteField
+      :label=&quot;$tr(&#39;ui.examples.disabled-select&#39;, &#39;Disabled select&#39;)&quot;
+      :disabled=&quot;true&quot;
+      :items=&quot;items&quot;
+      v-model=&quot;value5&quot;
+    /&gt;
+    &lt;FSDivider /&gt;
+    &lt;FSAutocompleteField
+      :label=&quot;$tr(&#39;ui.examples.with-toggle-set-enabled&#39;, &#39;With toggle set enabled&#39;)&quot;
+      :items=&quot;items&quot;
+      :toggleSet=&quot;true&quot;
+      v-model=&quot;value6&quot;
+    /&gt;
+  &lt;/FSCol&gt;
+&lt;/template&gt;
+
+&lt;script lang=&quot;ts&quot;&gt;
+import { defineComponent, ref } from &quot;vue&quot;;
+
+export default defineComponent({
+  name: &quot;AutocompleteFieldVariations&quot;,
+  setup() {
+    const items = Array.from(Array(30).keys()).map(i =&gt; ({
+      id: i.toString(),
+      label: `Option ${i + 1}`
+    }));
+    const value1 = ref&lt;string | null&gt;(null);
+    const value2 = ref&lt;string | null&gt;(null);
+    const value3 = ref([&quot;0&quot;, &quot;1&quot;, &quot;2&quot;]);
+    const value5 = ref(&quot;2&quot;);
+    const value6 = ref&lt;string | null&gt;(null);
+
+    return {
+      items,
+      value1,
+      value2,
+      value3,
+      value5,
+      value6
+    };
+  }
+});
+&lt;/script&gt;
+</code></pre>
+              
             </div>
             <div class="note ok">
               <div class="row">
                 <span class="ex-name">Rules</span>
-                <span class="badge info">incomplete example</span>
+                <span class="badge ok">story ok</span>
               </div>
               
               
+              <pre><code>&lt;template&gt;
+  &lt;FSForm
+    v-model=&quot;valid&quot;
+    variant=&quot;standard&quot;
+  &gt;
+    &lt;FSCol&gt;
+      &lt;FSRow&gt;
+        &lt;FSText&gt;
+          Form validity: {{ valid ?? &quot;false&quot; }}
+        &lt;/FSText&gt;
+      &lt;/FSRow&gt;
+      &lt;FSDivider /&gt;
+      &lt;FSAutocompleteField
+        :label=&quot;$tr(&#39;ui.examples.rules-required&#39;, &#39;Rules: required&#39;)&quot;
+        :rules=&quot;[AutocompleteRules.required()]&quot;
+        :items=&quot;items&quot;
+        :required=&quot;true&quot;
+        v-model=&quot;value1&quot;
+      /&gt;
+      &lt;FSDivider /&gt;
+      &lt;FSAutocompleteField
+        :label=&quot;$tr(&#39;ui.examples.rules-min-2-options&#39;, &#39;Rules: min 2 options&#39;)&quot;
+        :rules=&quot;[AutocompleteRules.min(2)]&quot;
+        :toggleSet=&quot;true&quot;
+        :items=&quot;items&quot;
+        :multiple=&quot;true&quot;
+        :required=&quot;true&quot;
+        v-model=&quot;value2&quot;
+      /&gt;
+      &lt;FSDivider /&gt;
+      &lt;FSAutocompleteField
+        :label=&quot;$tr(&#39;ui.examples.rules-required-min-2-options-max&#39;, &#39;Rules: required &amp; min 2 options &amp; max 3 options&#39;)&quot;
+        :rules=&quot;[AutocompleteRules.required(), AutocompleteRules.min(2), AutocompleteRules.max(3)]&quot;
+        :items=&quot;items&quot;
+        :multiple=&quot;true&quot;
+        :required=&quot;true&quot;
+        v-model=&quot;value3&quot;
+      /&gt;
+      &lt;FSDivider /&gt;
+      &lt;FSAutocompleteField
+        :label=&quot;$tr(&#39;ui.examples.rules-required-min-2-options-max&#39;, &#39;Rules: required &amp; min 2 options &amp; max 3 options&#39;)&quot;
+        :rules=&quot;[AutocompleteRules.required(), AutocompleteRules.min(2), AutocompleteRules.max(3)]&quot;
+        :items=&quot;items&quot;
+        :multiple=&quot;true&quot;
+        :required=&quot;true&quot;
+        v-model=&quot;value4&quot;
+      /&gt;
+    &lt;/FSCol&gt;
+  &lt;/FSForm&gt;
+&lt;/template&gt;
+
+&lt;script lang=&quot;ts&quot;&gt;
+import { defineComponent, ref } from &quot;vue&quot;;
+
+import { AutocompleteRules } from &quot;@dative-gpi/foundation-shared-components/models&quot;;
+
+const international = [&quot;Alpha&quot;, &quot;Beta&quot;, &quot;Charly&quot;, &quot;Delta&quot;, &quot;Echo&quot;, &quot;Foxtrot&quot;, &quot;Golf&quot;, &quot;Hotel&quot;, &quot;India&quot;, &quot;Juliett&quot;, &quot;Kilo&quot;, &quot;Lima&quot;, &quot;Mike&quot;, &quot;November&quot;, &quot;Oscar&quot;, &quot;Papa&quot;, &quot;Quebec&quot;, &quot;Romeo&quot;, &quot;Sierra&quot;, &quot;Tango&quot;, &quot;Uniform&quot;, &quot;Victor&quot;, &quot;Whiskey&quot;, &quot;X-ray&quot;, &quot;Yankee&quot;, &quot;Zulu&quot;];
+
+export default defineComponent({
+  name: &quot;AutocompleteFieldRules&quot;,
+  setup() {
+    const valid = ref(false);
+    const items = Array.from(Array(5).keys()).map(i =&gt; ({
+      id: i.toString(),
+      label: `Option ${international[i]}`
+    }));
+    const value1 = ref&lt;string | null&gt;(null);
+    const value2 = ref&lt;string[]&gt;([]);
+    const value3 = ref&lt;string[]&gt;([]);
+    const value4 = ref&lt;string[]&gt;([]);
+
+    return {
+      AutocompleteRules,
+      items,
+      valid,
+      value1,
+      value2,
+      value3,
+      value4
+    };
+  }
+});
+&lt;/script&gt;
+</code></pre>
               
-              <div class="snippet-warning">No static snippet: `args: {
-  valid: false,
-  items: Array.from(Array(5).keys()).map(i =&gt; ({
-    id: i.toString(),
-    label: `Option ${international[i]}`
-  })),
-  value1: null,
-  value2: null,
-  value3: null,
-  value4: null,
-  rules: AutocompleteRules
-}`, `international` could not be resolved statically.</div>
             </div>
         </div>
     
@@ -13951,7 +14107,7 @@ export default defineComponent({
   no-error
   has-info
   no-story-error
-  has-story-warning
+  no-story-warning
   
   no-doc-error"
   role="listitem"
@@ -13962,7 +14118,7 @@ export default defineComponent({
       <div class="badges">
         <label for="c-71-shared-components-input-fields-colorfield-props" class="badge ok as-toggle">API description</label>
         <label for="c-71-shared-components-input-fields-colorfield-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-71-shared-components-input-fields-colorfield-stories" class="badge ok as-toggle">1 story · 1 incomplete</label>
+        <label for="c-71-shared-components-input-fields-colorfield-stories" class="badge ok as-toggle">2 stories</label>
         
         
       </div>
@@ -14078,13 +14234,93 @@ export type FSColorFieldExposed = {
           
             <div class="note ok">
               <div class="row">
-                <span class="ex-name">Variations</span>
-                <span class="badge info">incomplete example</span>
+                <span class="ex-name">Default</span>
+                <span class="badge ok">story ok</span>
               </div>
               
               
+              <pre><code>&lt;script lang=&quot;ts&quot; setup&gt;
+import FSColorField from &#39;@dative-gpi/foundation-shared-components/components/fields/FSColorField.vue&#39;;
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;FSColorField :allowOpacity=&quot;false&quot; label=&quot;Color&quot; /&gt;
+&lt;/template&gt;</code></pre>
               
-              <div class="snippet-warning">No static snippet: the `render` function could not be resolved statically.</div>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Variations</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>&lt;template&gt;
+  &lt;FSCol&gt;
+    &lt;FSColorField
+      :label=&quot;$tr(&#39;ui.examples.color&#39;, &#39;Color&#39;)&quot;
+      :allowOpacity=&quot;false&quot;
+      v-model=&quot;value1&quot;
+      v-model:opacityValue=&quot;opacity1&quot;
+    /&gt;
+    &lt;FSDivider /&gt;
+    &lt;FSColorField
+      :label=&quot;$tr(&#39;ui.examples.required-color-with-description&#39;, &#39;Required color, with description&#39;)&quot;
+      :description=&quot;$tr(&#39;ui.examples.description-for-this-field&#39;, &#39;Description for this field&#39;)&quot;
+      :required=&quot;true&quot;
+      maxWidth=&quot;300px&quot;
+      v-model=&quot;value2&quot;
+      v-model:opacityValue=&quot;opacity2&quot;
+    /&gt;
+    &lt;FSDivider /&gt;
+    &lt;FSColorField
+      :hideHeader=&quot;true&quot;
+      :onlyBaseColors=&quot;false&quot;
+      v-model=&quot;value3&quot;
+      v-model:opacityValue=&quot;opacity3&quot;
+    /&gt;
+    &lt;FSDivider /&gt;
+    &lt;FSColorField
+      :label=&quot;$tr(&#39;ui.examples.base-color-picker&#39;, &#39;Base color picker&#39;)&quot;
+      :disabled=&quot;true&quot;
+      :onlyBaseColors=&quot;false&quot;
+      :description=&quot;$tr(&#39;ui.examples.description-for-this-field&#39;, &#39;Description for this field&#39;)&quot;
+      v-model=&quot;value4&quot;
+      v-model:opacityValue=&quot;opacity4&quot;
+    /&gt;
+  &lt;/FSCol&gt;
+&lt;/template&gt;
+
+&lt;script lang=&quot;ts&quot;&gt;
+import { defineComponent, ref } from &quot;vue&quot;;
+
+export default defineComponent({
+  name: &quot;ColorFieldVariations&quot;,
+  setup() {
+    const value1 = ref(&quot;something&quot;);
+    const opacity1 = ref(1);
+    const value2 = ref(&quot;#00FF12&quot;);
+    const opacity2 = ref(0.2);
+    const value3 = ref(&quot;primary&quot;);
+    const opacity3 = ref(1);
+    const value4 = ref(&quot;primary&quot;);
+    const opacity4 = ref(0.5);
+
+    return {
+      opacity1,
+      opacity2,
+      opacity3,
+      opacity4,
+      value1,
+      value2,
+      value3,
+      value4
+    };
+  }
+});
+&lt;/script&gt;
+</code></pre>
+              
             </div>
         </div>
     
@@ -14860,7 +15096,7 @@ export type FSDataTableUIExposed = {
   no-error
   has-info
   no-story-error
-  has-story-warning
+  no-story-warning
   
   no-doc-error"
   role="listitem"
@@ -14871,7 +15107,7 @@ export type FSDataTableUIExposed = {
       <div class="badges">
         <label for="c-76-shared-components-input-fields-datefield-props" class="badge ok as-toggle">API description</label>
         <label for="c-76-shared-components-input-fields-datefield-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-76-shared-components-input-fields-datefield-stories" class="badge ok as-toggle">2 stories · 2 incomplete</label>
+        <label for="c-76-shared-components-input-fields-datefield-stories" class="badge ok as-toggle">3 stories</label>
         
         
       </div>
@@ -14993,34 +15229,164 @@ export type FSDateFieldExposed = {
           
             <div class="note ok">
               <div class="row">
-                <span class="ex-name">Variations</span>
-                <span class="badge info">incomplete example</span>
+                <span class="ex-name">Default</span>
+                <span class="badge ok">story ok</span>
               </div>
               
               
+              <pre><code>&lt;script lang=&quot;ts&quot; setup&gt;
+import FSDateField from &#39;@dative-gpi/foundation-shared-components/components/fields/FSDateField.vue&#39;;
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;FSDateField label=&quot;Date&quot; /&gt;
+&lt;/template&gt;</code></pre>
               
-              <div class="snippet-warning">No static snippet: `args: {
-  setTimeZone: useAppTimeZone().setAppTimeZone,
-  value1: null,
-  value2: 1701208800000,
-  value3: 1701208800000
-}` could not be resolved statically.</div>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Variations</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>&lt;template&gt;
+  &lt;FSCol&gt;
+    &lt;FSRow&gt;
+      &lt;FSButton
+        :label=&quot;$tr(&#39;ui.examples.africa-abidjan&#39;, &#39;Africa/Abidjan&#39;)&quot;
+        @click=&quot;setTimeZone(&#39;Africa/Abidjan&#39;)&quot;
+      /&gt;
+      &lt;FSButton
+        :label=&quot;$tr(&#39;ui.examples.europe-paris&#39;, &#39;Europe/Paris&#39;)&quot;
+        @click=&quot;setTimeZone(&#39;Europe/Paris&#39;)&quot;
+      /&gt;
+      &lt;FSButton
+        :label=&quot;$tr(&#39;ui.examples.america-guatemala&#39;, &#39;America/Guatemala&#39;)&quot;
+        @click=&quot;setTimeZone(&#39;America/Guatemala&#39;)&quot;
+      /&gt;
+      &lt;FSButton
+        :label=&quot;$tr(&#39;ui.examples.asia-kamchatka&#39;, &#39;Asia/Kamchatka&#39;)&quot;
+        @click=&quot;setTimeZone(&#39;Asia/Kamchatka&#39;)&quot;
+      /&gt;
+    &lt;/FSRow&gt;
+    &lt;FSDateField
+      :label=&quot;$tr(&#39;ui.examples.date-primary-color&#39;, &#39;Date, primary color&#39;)&quot;
+      v-model=&quot;value1&quot;
+    /&gt;
+    &lt;FSDivider /&gt;
+    &lt;FSDateField
+      :label=&quot;$tr(&#39;ui.examples.required-date-warning-color-with-description&#39;, &#39;Required date, warning color, with description&#39;)&quot;
+      :description=&quot;$tr(&#39;ui.examples.description-for-this-field&#39;, &#39;Description for this field&#39;)&quot;
+      :color=&quot;ColorEnum.Warning&quot;
+      :required=&quot;true&quot;
+      v-model=&quot;value2&quot;
+    /&gt;
+    &lt;FSDivider /&gt;
+    &lt;FSDateField
+      :label=&quot;$tr(&#39;ui.examples.disabled-date-error-color-with-description&#39;, &#39;Disabled date, error color, with description&#39;)&quot;
+      :color=&quot;ColorEnum.Error&quot;
+      :disabled=&quot;true&quot;
+      v-model=&quot;value3&quot;
+    /&gt;
+  &lt;/FSCol&gt;
+&lt;/template&gt;
+
+&lt;script lang=&quot;ts&quot;&gt;
+import { defineComponent, ref } from &quot;vue&quot;;
+
+import { ColorEnum } from &quot;@dative-gpi/foundation-shared-components/models&quot;;
+import { useAppTimeZone } from &quot;@dative-gpi/foundation-shared-services/composables&quot;;
+
+export default defineComponent({
+  name: &quot;DateFieldVariations&quot;,
+  setup() {
+    const setTimeZone = useAppTimeZone().setAppTimeZone;
+    const value1 = ref&lt;number | null&gt;(null);
+    const value2 = ref(1701208800000);
+    const value3 = ref(1701208800000);
+
+    return {
+      ColorEnum,
+      setTimeZone,
+      value1,
+      value2,
+      value3
+    };
+  }
+});
+&lt;/script&gt;
+</code></pre>
+              
             </div>
             <div class="note ok">
               <div class="row">
                 <span class="ex-name">Rules</span>
-                <span class="badge info">incomplete example</span>
+                <span class="badge ok">story ok</span>
               </div>
               
               
+              <pre><code>&lt;template&gt;
+  &lt;FSForm
+    v-model=&quot;valid&quot;
+    variant=&quot;standard&quot;
+  &gt;
+    &lt;FSCol&gt;
+      &lt;FSRow&gt;
+        &lt;FSText&gt;
+          Form validity: {{ valid ?? &quot;false&quot; }}
+        &lt;/FSText&gt;
+      &lt;/FSRow&gt;
+      &lt;FSDivider /&gt;
+      &lt;FSDateField
+        :label=&quot;$tr(&#39;ui.examples.rules-required&#39;, &#39;Rules: required&#39;)&quot;
+        :rules=&quot;[DateRules.required()]&quot;
+        :required=&quot;true&quot;
+        v-model=&quot;value1&quot;
+      /&gt;
+      &lt;FSDivider /&gt;
+      &lt;FSDateField
+        :label=&quot;$tr(&#39;ui.examples.rules-before-2024-01-31-00&#39;, &#39;Rules: before 2024-01-31 00:00&#39;)&quot;
+        :rules=&quot;[DateRules.max(1706738400000)]&quot;
+        :required=&quot;true&quot;
+        v-model=&quot;value2&quot;
+      /&gt;
+      &lt;FSDivider /&gt;
+      &lt;FSDateField
+        :label=&quot;$tr(&#39;ui.examples.rules-required-before-2024-01-31&#39;, &#39;Rules: required &amp; before 2024-01-31 00:00 &amp; after 2024-01-02 00:00&#39;)&quot;
+        :rules=&quot;[DateRules.required(), DateRules.max(1706738400000), DateRules.min(1704146400000)]&quot;
+        :required=&quot;true&quot;
+        v-model=&quot;value3&quot;
+      /&gt;
+    &lt;/FSCol&gt;
+  &lt;/FSForm&gt;
+&lt;/template&gt;
+
+&lt;script lang=&quot;ts&quot;&gt;
+import { defineComponent, ref } from &quot;vue&quot;;
+
+import { DateRules } from &quot;@dative-gpi/foundation-shared-components/models&quot;;
+
+export default defineComponent({
+  name: &quot;DateFieldRules&quot;,
+  setup() {
+    const valid = ref(false);
+    const value1 = ref&lt;number | null&gt;(null);
+    const value2 = ref&lt;number | null&gt;(null);
+    const value3 = ref&lt;number | null&gt;(null);
+
+    return {
+      DateRules,
+      valid,
+      value1,
+      value2,
+      value3
+    };
+  }
+});
+&lt;/script&gt;
+</code></pre>
               
-              <div class="snippet-warning">No static snippet: `args: {
-  valid: false,
-  value1: null,
-  value2: null,
-  value3: null,
-  rules: DateRules
-}` could not be resolved statically.</div>
             </div>
         </div>
     
@@ -15033,7 +15399,7 @@ export type FSDateFieldExposed = {
   no-error
   has-info
   no-story-error
-  has-story-warning
+  no-story-warning
   
   no-doc-error"
   role="listitem"
@@ -15044,7 +15410,7 @@ export type FSDateFieldExposed = {
       <div class="badges">
         <label for="c-77-shared-components-input-fields-daterangefield-props" class="badge ok as-toggle">API description</label>
         <label for="c-77-shared-components-input-fields-daterangefield-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-77-shared-components-input-fields-daterangefield-stories" class="badge ok as-toggle">2 stories · 2 incomplete</label>
+        <label for="c-77-shared-components-input-fields-daterangefield-stories" class="badge ok as-toggle">3 stories</label>
         
         
       </div>
@@ -15164,34 +15530,163 @@ export type FSDateRangeFieldExposed = {
           
             <div class="note ok">
               <div class="row">
-                <span class="ex-name">Variations</span>
-                <span class="badge info">incomplete example</span>
+                <span class="ex-name">Default</span>
+                <span class="badge ok">story ok</span>
               </div>
               
               
+              <pre><code>&lt;script lang=&quot;ts&quot; setup&gt;
+import FSDateRangeField from &#39;@dative-gpi/foundation-shared-components/components/fields/FSDateRangeField.vue&#39;;
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;FSDateRangeField label=&quot;Date range&quot; /&gt;
+&lt;/template&gt;</code></pre>
               
-              <div class="snippet-warning">No static snippet: `args: {
-  setTimeZone: useAppTimeZone().setAppTimeZone,
-  value1: null,
-  value2: [1704067200000, 1735603200000],
-  value3: [1704067200000, 1735603200000]
-}` could not be resolved statically.</div>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Variations</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>&lt;template&gt;
+  &lt;FSCol&gt;
+    &lt;FSRow&gt;
+      &lt;FSButton
+        :label=&quot;$tr(&#39;ui.examples.africa-abidjan&#39;, &#39;Africa/Abidjan&#39;)&quot;
+        @click=&quot;setTimeZone(&#39;Africa/Abidjan&#39;)&quot;
+      /&gt;
+      &lt;FSButton
+        :label=&quot;$tr(&#39;ui.examples.europe-paris&#39;, &#39;Europe/Paris&#39;)&quot;
+        @click=&quot;setTimeZone(&#39;Europe/Paris&#39;)&quot;
+      /&gt;
+      &lt;FSButton
+        :label=&quot;$tr(&#39;ui.examples.america-guatemala&#39;, &#39;America/Guatemala&#39;)&quot;
+        @click=&quot;setTimeZone(&#39;America/Guatemala&#39;)&quot;
+      /&gt;
+      &lt;FSButton
+        :label=&quot;$tr(&#39;ui.examples.asia-kamchatka&#39;, &#39;Asia/Kamchatka&#39;)&quot;
+        @click=&quot;setTimeZone(&#39;Asia/Kamchatka&#39;)&quot;
+      /&gt;
+    &lt;/FSRow&gt;
+    &lt;FSDateRangeField
+      :label=&quot;$tr(&#39;ui.examples.date-range-primary-color&#39;, &#39;Date range, primary color&#39;)&quot;
+      v-model=&quot;value1&quot;
+    /&gt;
+    &lt;FSDivider /&gt;
+    &lt;FSDateRangeField
+      :label=&quot;$tr(&#39;ui.examples.required-date-range-warning-color-with&#39;, &#39;Required date range, warning color, with description&#39;)&quot;
+      :description=&quot;$tr(&#39;ui.examples.description-for-this-field&#39;, &#39;Description for this field&#39;)&quot;
+      :color=&quot;ColorEnum.Warning&quot;
+      :required=&quot;true&quot;
+      v-model=&quot;value2&quot;
+    /&gt;
+    &lt;FSDivider /&gt;
+    &lt;FSDateRangeField
+      :label=&quot;$tr(&#39;ui.examples.disabled-date-range-error-color-with&#39;, &#39;Disabled date range, error color, with description&#39;)&quot;
+      :color=&quot;ColorEnum.Error&quot;
+      :disabled=&quot;true&quot;
+      v-model=&quot;value3&quot;
+    /&gt;
+  &lt;/FSCol&gt;
+&lt;/template&gt;
+
+&lt;script lang=&quot;ts&quot;&gt;
+import { defineComponent, ref } from &quot;vue&quot;;
+
+import { ColorEnum } from &quot;@dative-gpi/foundation-shared-components/models&quot;;
+import { useAppTimeZone } from &quot;@dative-gpi/foundation-shared-services/composables&quot;;
+
+export default defineComponent({
+  name: &quot;DateRangeFieldVariations&quot;,
+  setup() {
+    const setTimeZone = useAppTimeZone().setAppTimeZone;
+    const value1 = ref&lt;number[] | null&gt;(null);
+    const value2 = ref([1704067200000, 1735603200000]);
+    const value3 = ref([1704067200000, 1735603200000]);
+
+    return {
+      ColorEnum,
+      setTimeZone,
+      value1,
+      value2,
+      value3
+    };
+  }
+});
+&lt;/script&gt;
+</code></pre>
+              
             </div>
             <div class="note ok">
               <div class="row">
                 <span class="ex-name">Rules</span>
-                <span class="badge info">incomplete example</span>
+                <span class="badge ok">story ok</span>
               </div>
               
               
+              <pre><code>&lt;template&gt;
+  &lt;FSForm
+    v-model=&quot;valid&quot;
+  &gt;
+    &lt;FSCol&gt;
+      &lt;FSRow&gt;
+        &lt;FSText&gt;
+          Form validity: {{ valid ?? &quot;false&quot; }}
+        &lt;/FSText&gt;
+      &lt;/FSRow&gt;
+      &lt;FSDivider /&gt;
+      &lt;FSDateRangeField
+        :label=&quot;$tr(&#39;ui.examples.rules-required&#39;, &#39;Rules: required&#39;)&quot;
+        :rules=&quot;[DateRules.required()]&quot;
+        :required=&quot;true&quot;
+        v-model=&quot;value1&quot;
+      /&gt;
+      &lt;FSDivider /&gt;
+      &lt;FSDateRangeField
+        :label=&quot;$tr(&#39;ui.examples.rules-before-2024-01-31-00&#39;, &#39;Rules: before 2024-01-31 00:00&#39;)&quot;
+        :rules=&quot;[DateRules.max(1706738400000)]&quot;
+        :required=&quot;true&quot;
+        v-model=&quot;value2&quot;
+      /&gt;
+      &lt;FSDivider /&gt;
+      &lt;FSDateRangeField
+        :label=&quot;$tr(&#39;ui.examples.rules-required-before-2024-01-31&#39;, &#39;Rules: required &amp; before 2024-01-31 00:00 &amp; after 2024-01-02 00:00&#39;)&quot;
+        :rules=&quot;[DateRules.required(), DateRules.max(1706738400000), DateRules.min(1704146400000)]&quot;
+        :required=&quot;true&quot;
+        v-model=&quot;value3&quot;
+      /&gt;
+    &lt;/FSCol&gt;
+  &lt;/FSForm&gt;
+&lt;/template&gt;
+
+&lt;script lang=&quot;ts&quot;&gt;
+import { defineComponent, ref } from &quot;vue&quot;;
+
+import { DateRules } from &quot;@dative-gpi/foundation-shared-components/models&quot;;
+
+export default defineComponent({
+  name: &quot;DateRangeFieldRules&quot;,
+  setup() {
+    const valid = ref(false);
+    const value1 = ref&lt;number[] | null&gt;(null);
+    const value2 = ref&lt;number[] | null&gt;(null);
+    const value3 = ref&lt;number[] | null&gt;(null);
+
+    return {
+      DateRules,
+      valid,
+      value1,
+      value2,
+      value3
+    };
+  }
+});
+&lt;/script&gt;
+</code></pre>
               
-              <div class="snippet-warning">No static snippet: `args: {
-  valid: false,
-  value1: null,
-  value2: null,
-  value3: null,
-  rules: DateRules
-}` could not be resolved statically.</div>
             </div>
         </div>
     
@@ -15341,7 +15836,7 @@ export type FSDateSelectPresetConfigurationExposed = {
   no-error
   has-info
   no-story-error
-  has-story-warning
+  no-story-warning
   
   no-doc-error"
   role="listitem"
@@ -15352,7 +15847,7 @@ export type FSDateSelectPresetConfigurationExposed = {
       <div class="badges">
         <label for="c-79-shared-components-input-fields-datetimefield-props" class="badge ok as-toggle">API description</label>
         <label for="c-79-shared-components-input-fields-datetimefield-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-79-shared-components-input-fields-datetimefield-stories" class="badge ok as-toggle">2 stories · 2 incomplete</label>
+        <label for="c-79-shared-components-input-fields-datetimefield-stories" class="badge ok as-toggle">3 stories</label>
         
         
       </div>
@@ -15476,34 +15971,166 @@ export type FSDateTimeFieldExposed = {
           
             <div class="note ok">
               <div class="row">
-                <span class="ex-name">Variations</span>
-                <span class="badge info">incomplete example</span>
+                <span class="ex-name">Default</span>
+                <span class="badge ok">story ok</span>
               </div>
               
               
+              <pre><code>&lt;script lang=&quot;ts&quot; setup&gt;
+import FSDateTimeField from &#39;@dative-gpi/foundation-shared-components/components/fields/FSDateTimeField.vue&#39;;
+
+const label = &quot;Date &amp; time&quot;;
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;FSDateTimeField :label=&quot;label&quot; /&gt;
+&lt;/template&gt;</code></pre>
               
-              <div class="snippet-warning">No static snippet: `args: {
-  setTimeZone: useAppTimeZone().setAppTimeZone,
-  value1: null,
-  value2: 1701234000000,
-  value3: 1701234000000
-}` could not be resolved statically.</div>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Variations</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>&lt;template&gt;
+  &lt;FSCol&gt;
+    &lt;FSRow&gt;
+      &lt;FSButton
+        :label=&quot;$tr(&#39;ui.examples.africa-abidjan&#39;, &#39;Africa/Abidjan&#39;)&quot;
+        @click=&quot;setTimeZone(&#39;Africa/Abidjan&#39;)&quot;
+      /&gt;
+      &lt;FSButton
+        :label=&quot;$tr(&#39;ui.examples.europe-paris&#39;, &#39;Europe/Paris&#39;)&quot;
+        @click=&quot;setTimeZone(&#39;Europe/Paris&#39;)&quot;
+      /&gt;
+      &lt;FSButton
+        :label=&quot;$tr(&#39;ui.examples.america-guatemala&#39;, &#39;America/Guatemala&#39;)&quot;
+        @click=&quot;setTimeZone(&#39;America/Guatemala&#39;)&quot;
+      /&gt;
+      &lt;FSButton
+        :label=&quot;$tr(&#39;ui.examples.asia-kamchatka&#39;, &#39;Asia/Kamchatka&#39;)&quot;
+        @click=&quot;setTimeZone(&#39;Asia/Kamchatka&#39;)&quot;
+      /&gt;
+    &lt;/FSRow&gt;
+    &lt;FSDateTimeField
+      :label=&quot;$tr(&#39;ui.examples.date-time-primary-color&#39;, &#39;Date &amp; time, primary color&#39;)&quot;
+      v-model=&quot;value1&quot;
+    /&gt;
+    &lt;FSDivider /&gt;
+    &lt;FSDateTimeField
+      :label=&quot;$tr(&#39;ui.examples.required-date-time-warning-color-with&#39;, &#39;Required date &amp; time, warning color, with description&#39;)&quot;
+      :description=&quot;$tr(&#39;ui.examples.description-for-this-field&#39;, &#39;Description for this field&#39;)&quot;
+      :color=&quot;ColorEnum.Warning&quot;
+      :required=&quot;true&quot;
+      v-model=&quot;value2&quot;
+    /&gt;
+    &lt;FSDivider /&gt;
+    &lt;FSDateTimeField
+      :label=&quot;$tr(&#39;ui.examples.disabled-date-time-error-color-with&#39;, &#39;Disabled date &amp; time, error color, with description&#39;)&quot;
+      :description=&quot;$tr(&#39;ui.examples.disabled-description&#39;, &#39;Disabled description&#39;)&quot;
+      :color=&quot;ColorEnum.Error&quot;
+      :disabled=&quot;true&quot;
+      v-model=&quot;value3&quot;
+    /&gt;
+  &lt;/FSCol&gt;
+&lt;/template&gt;
+
+&lt;script lang=&quot;ts&quot;&gt;
+import { defineComponent, ref } from &quot;vue&quot;;
+
+import { ColorEnum } from &quot;@dative-gpi/foundation-shared-components/models&quot;;
+import { useAppTimeZone } from &quot;@dative-gpi/foundation-shared-services/composables&quot;;
+
+export default defineComponent({
+  name: &quot;DateTimeFieldVariations&quot;,
+  setup() {
+    const setTimeZone = useAppTimeZone().setAppTimeZone;
+    const value1 = ref&lt;number | null&gt;(null);
+    const value2 = ref(1701234000000);
+    const value3 = ref(1701234000000);
+
+    return {
+      ColorEnum,
+      setTimeZone,
+      value1,
+      value2,
+      value3
+    };
+  }
+});
+&lt;/script&gt;
+</code></pre>
+              
             </div>
             <div class="note ok">
               <div class="row">
                 <span class="ex-name">Rules</span>
-                <span class="badge info">incomplete example</span>
+                <span class="badge ok">story ok</span>
               </div>
               
               
+              <pre><code>&lt;template&gt;
+  &lt;FSForm
+    v-model=&quot;valid&quot;
+  &gt;
+    &lt;FSCol&gt;
+      &lt;FSRow&gt;
+        &lt;FSText&gt;
+          Form validity: {{ valid ?? &quot;false&quot; }}
+        &lt;/FSText&gt;
+      &lt;/FSRow&gt;
+      &lt;FSDivider /&gt;
+      &lt;FSDateTimeField
+        :label=&quot;$tr(&#39;ui.examples.rules-required&#39;, &#39;Rules: required&#39;)&quot;
+        :rules=&quot;[DateRules.required()]&quot;
+        :required=&quot;true&quot;
+        v-model=&quot;value1&quot;
+      /&gt;
+      &lt;FSDivider /&gt;
+      &lt;FSDateTimeField
+        :label=&quot;$tr(&#39;ui.examples.rules-before-2024-01-31-00&#39;, &#39;Rules: before 2024-01-31 00:00&#39;)&quot;
+        :rules=&quot;[DateRules.max(1706738400000)]&quot;
+        :required=&quot;true&quot;
+        v-model=&quot;value2&quot;
+      /&gt;
+      &lt;FSDivider /&gt;
+      &lt;FSDateTimeField
+        :label=&quot;$tr(&#39;ui.examples.rules-required-before-2024-01-31&#39;, &#39;Rules: required &amp; before 2024-01-31 00:00 &amp; after 2024-01-02 00:00&#39;)&quot;
+        :rules=&quot;[DateRules.required(), DateRules.max(1706738400000), DateRules.min(1704146400000)]&quot;
+        :required=&quot;true&quot;
+        v-model=&quot;value3&quot;
+      /&gt;
+    &lt;/FSCol&gt;
+  &lt;/FSForm&gt;
+&lt;/template&gt;
+
+&lt;script lang=&quot;ts&quot;&gt;
+import { defineComponent, ref } from &quot;vue&quot;;
+
+import { DateRules } from &quot;@dative-gpi/foundation-shared-components/models&quot;;
+
+export default defineComponent({
+  name: &quot;DateTimeFieldRules&quot;,
+  setup() {
+    const valid = ref(false);
+    const value1 = ref&lt;number | null&gt;(null);
+    const value2 = ref&lt;number | null&gt;(null);
+    const value3 = ref&lt;number | null&gt;(null);
+
+    return {
+      DateRules,
+      valid,
+      value1,
+      value2,
+      value3
+    };
+  }
+});
+&lt;/script&gt;
+</code></pre>
               
-              <div class="snippet-warning">No static snippet: `args: {
-  valid: false,
-  value1: null,
-  value2: null,
-  value3: null,
-  rules: DateRules
-}` could not be resolved statically.</div>
             </div>
         </div>
     
@@ -15516,7 +16143,7 @@ export type FSDateTimeFieldExposed = {
   no-error
   has-info
   no-story-error
-  has-story-warning
+  no-story-warning
   
   no-doc-error"
   role="listitem"
@@ -15527,7 +16154,7 @@ export type FSDateTimeFieldExposed = {
       <div class="badges">
         <label for="c-80-shared-components-input-fields-datetimerangefield-props" class="badge ok as-toggle">API description</label>
         <label for="c-80-shared-components-input-fields-datetimerangefield-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-80-shared-components-input-fields-datetimerangefield-stories" class="badge ok as-toggle">2 stories · 2 incomplete</label>
+        <label for="c-80-shared-components-input-fields-datetimerangefield-stories" class="badge ok as-toggle">3 stories</label>
         
         
       </div>
@@ -15646,34 +16273,166 @@ export type FSDateTimeRangeFieldExposed = {
           
             <div class="note ok">
               <div class="row">
-                <span class="ex-name">Variations</span>
-                <span class="badge info">incomplete example</span>
+                <span class="ex-name">Default</span>
+                <span class="badge ok">story ok</span>
               </div>
               
               
+              <pre><code>&lt;script lang=&quot;ts&quot; setup&gt;
+import FSDateTimeRangeField from &#39;@dative-gpi/foundation-shared-components/components/fields/FSDateTimeRangeField.vue&#39;;
+
+const label = &quot;Date &amp; time range&quot;;
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;FSDateTimeRangeField :label=&quot;label&quot; /&gt;
+&lt;/template&gt;</code></pre>
               
-              <div class="snippet-warning">No static snippet: `args: {
-  setTimeZone: useAppTimeZone().setAppTimeZone,
-  value1: null,
-  value2: [1704067200000, 1735603200000],
-  value3: [1704067200000, 1735603200000]
-}` could not be resolved statically.</div>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Variations</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>&lt;template&gt;
+  &lt;FSCol&gt;
+    &lt;FSRow&gt;
+      &lt;FSButton
+        :label=&quot;$tr(&#39;ui.examples.africa-abidjan&#39;, &#39;Africa/Abidjan&#39;)&quot;
+        @click=&quot;setTimeZone(&#39;Africa/Abidjan&#39;)&quot;
+      /&gt;
+      &lt;FSButton
+        :label=&quot;$tr(&#39;ui.examples.europe-paris&#39;, &#39;Europe/Paris&#39;)&quot;
+        @click=&quot;setTimeZone(&#39;Europe/Paris&#39;)&quot;
+      /&gt;
+      &lt;FSButton
+        :label=&quot;$tr(&#39;ui.examples.america-guatemala&#39;, &#39;America/Guatemala&#39;)&quot;
+        @click=&quot;setTimeZone(&#39;America/Guatemala&#39;)&quot;
+      /&gt;
+      &lt;FSButton
+        :label=&quot;$tr(&#39;ui.examples.asia-kamchatka&#39;, &#39;Asia/Kamchatka&#39;)&quot;
+        @click=&quot;setTimeZone(&#39;Asia/Kamchatka&#39;)&quot;
+      /&gt;
+    &lt;/FSRow&gt;
+    &lt;FSDateTimeRangeField
+      :label=&quot;$tr(&#39;ui.examples.date-time-range-primary-color&#39;, &#39;Date &amp; time range, primary color&#39;)&quot;
+      v-model=&quot;value1&quot;
+    /&gt;
+    &lt;FSDivider /&gt;
+    &lt;FSDateTimeRangeField
+      :label=&quot;$tr(&#39;ui.examples.required-date-time-range-warning-color&#39;, &#39;Required date &amp; time range, warning color, with description&#39;)&quot;
+      :description=&quot;$tr(&#39;ui.examples.description-for-this-field&#39;, &#39;Description for this field&#39;)&quot;
+      :color=&quot;ColorEnum.Warning&quot;
+      :required=&quot;true&quot;
+      v-model=&quot;value2&quot;
+    /&gt;
+    &lt;FSDivider /&gt;
+    &lt;FSDateTimeRangeField
+      :label=&quot;$tr(&#39;ui.examples.disabled-date-time-range-error-color&#39;, &#39;Disabled date &amp; time range, error color, with description&#39;)&quot;
+      :description=&quot;$tr(&#39;ui.examples.disabled-description&#39;, &#39;Disabled description&#39;)&quot;
+      :color=&quot;ColorEnum.Error&quot;
+      :disabled=&quot;true&quot;
+      v-model=&quot;value3&quot;
+    /&gt;
+  &lt;/FSCol&gt;
+&lt;/template&gt;
+
+&lt;script lang=&quot;ts&quot;&gt;
+import { defineComponent, ref } from &quot;vue&quot;;
+
+import { ColorEnum } from &quot;@dative-gpi/foundation-shared-components/models&quot;;
+import { useAppTimeZone } from &quot;@dative-gpi/foundation-shared-services/composables&quot;;
+
+export default defineComponent({
+  name: &quot;DateTimeRangeFieldVariations&quot;,
+  setup() {
+    const setTimeZone = useAppTimeZone().setAppTimeZone;
+    const value1 = ref&lt;number[] | null&gt;(null);
+    const value2 = ref([1704067200000, 1735603200000]);
+    const value3 = ref([1704067200000, 1735603200000]);
+
+    return {
+      ColorEnum,
+      setTimeZone,
+      value1,
+      value2,
+      value3
+    };
+  }
+});
+&lt;/script&gt;
+</code></pre>
+              
             </div>
             <div class="note ok">
               <div class="row">
                 <span class="ex-name">Rules</span>
-                <span class="badge info">incomplete example</span>
+                <span class="badge ok">story ok</span>
               </div>
               
               
+              <pre><code>&lt;template&gt;
+  &lt;FSForm
+    v-model=&quot;valid&quot;
+  &gt;
+    &lt;FSCol&gt;
+      &lt;FSRow&gt;
+        &lt;FSText&gt;
+          Form validity: {{ valid ?? &quot;false&quot; }}
+        &lt;/FSText&gt;
+      &lt;/FSRow&gt;
+      &lt;FSDivider /&gt;
+      &lt;FSDateTimeRangeField
+        :label=&quot;$tr(&#39;ui.examples.rules-required&#39;, &#39;Rules: required&#39;)&quot;
+        :rules=&quot;[DateRules.required()]&quot;
+        :required=&quot;true&quot;
+        v-model=&quot;value1&quot;
+      /&gt;
+      &lt;FSDivider /&gt;
+      &lt;FSDateTimeRangeField
+        :label=&quot;$tr(&#39;ui.examples.rules-before-2024-01-31-00&#39;, &#39;Rules: before 2024-01-31 00:00&#39;)&quot;
+        :rules=&quot;[DateRules.max(1706738400000)]&quot;
+        :required=&quot;true&quot;
+        v-model=&quot;value2&quot;
+      /&gt;
+      &lt;FSDivider /&gt;
+      &lt;FSDateTimeRangeField
+        :label=&quot;$tr(&#39;ui.examples.rules-required-before-2024-01-31&#39;, &#39;Rules: required &amp; before 2024-01-31 00:00 &amp; after 2024-01-02 00:00&#39;)&quot;
+        :rules=&quot;[DateRules.required(), DateRules.max(1706738400000), DateRules.min(1704146400000)]&quot;
+        :required=&quot;true&quot;
+        v-model=&quot;value3&quot;
+      /&gt;
+    &lt;/FSCol&gt;
+  &lt;/FSForm&gt;
+&lt;/template&gt;
+
+&lt;script lang=&quot;ts&quot;&gt;
+import { defineComponent, ref } from &quot;vue&quot;;
+
+import { DateRules } from &quot;@dative-gpi/foundation-shared-components/models&quot;;
+
+export default defineComponent({
+  name: &quot;DateTimeRangeFieldRules&quot;,
+  setup() {
+    const valid = ref(false);
+    const value1 = ref&lt;number[] | null&gt;(null);
+    const value2 = ref&lt;number[] | null&gt;(null);
+    const value3 = ref&lt;number[] | null&gt;(null);
+
+    return {
+      DateRules,
+      valid,
+      value1,
+      value2,
+      value3
+    };
+  }
+});
+&lt;/script&gt;
+</code></pre>
               
-              <div class="snippet-warning">No static snippet: `args: {
-  valid: false,
-  value1: null,
-  value2: null,
-  value3: null,
-  rules: DateRules
-}` could not be resolved statically.</div>
             </div>
         </div>
     
@@ -17227,40 +17986,53 @@ export type FSDurationFieldExposed = {
               </div>
               
               
-              <pre><code>&lt;script lang=&quot;ts&quot; setup&gt;
-import { ref } from &quot;vue&quot;;
-import FSCol from &#39;@dative-gpi/foundation-shared-components/components/FSCol.vue&#39;;
-import FSDurationField from &#39;@dative-gpi/foundation-shared-components/components/fields/FSDurationField.vue&#39;;
-
-const value1 = ref(0);
-const value2 = ref(5400000);
-const value3 = ref(9000000);
-const value4 = ref(28800000);
-&lt;/script&gt;
-
-&lt;template&gt;
-  &lt;FSCol gap=&quot;20px&quot;&gt;
+              <pre><code>&lt;template&gt;
+  &lt;FSCol
+    gap=&quot;20px&quot;
+  &gt;
     &lt;FSDurationField
       v-model=&quot;value1&quot;
     /&gt;
-    &lt;div style=&quot;width: 100%; border-bottom: 2px dotted lightgrey&quot; /&gt;
+    &lt;FSDivider /&gt;
     &lt;FSDurationField
       :required=&quot;true&quot;
       v-model=&quot;value2&quot;
     /&gt;
-    &lt;div style=&quot;width: 100%; border-bottom: 2px dotted lightgrey&quot; /&gt;
+    &lt;FSDivider /&gt;
     &lt;FSDurationField
       :disabled=&quot;true&quot;
       v-model=&quot;value3&quot;
     /&gt;
-    &lt;div style=&quot;width: 100%; border-bottom: 2px dotted lightgrey&quot; /&gt;
+    &lt;FSDivider /&gt;
     &lt;FSDurationField
       :minDuration=&quot;3600000&quot;
       :maxDuration=&quot;36000000&quot;
       v-model=&quot;value4&quot;
     /&gt;
   &lt;/FSCol&gt;
-&lt;/template&gt;</code></pre>
+&lt;/template&gt;
+
+&lt;script lang=&quot;ts&quot;&gt;
+import { defineComponent, ref } from &quot;vue&quot;;
+
+export default defineComponent({
+  name: &quot;DurationFieldVariations&quot;,
+  setup() {
+    const value1 = ref(0);
+    const value2 = ref(5400000);
+    const value3 = ref(9000000);
+    const value4 = ref(28800000);
+
+    return {
+      value1,
+      value2,
+      value3,
+      value4
+    };
+  }
+});
+&lt;/script&gt;
+</code></pre>
               
             </div>
         </div>
@@ -18518,7 +19290,7 @@ const modelValue = ref(false);
   no-error
   has-info
   no-story-error
-  has-story-warning
+  no-story-warning
   
   no-doc-error"
   role="listitem"
@@ -18529,7 +19301,7 @@ const modelValue = ref(false);
       <div class="badges">
         <label for="c-94-shared-components-input-fields-gradientfield-props" class="badge ok as-toggle">API description</label>
         <label for="c-94-shared-components-input-fields-gradientfield-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-94-shared-components-input-fields-gradientfield-stories" class="badge ok as-toggle">1 story · 1 incomplete</label>
+        <label for="c-94-shared-components-input-fields-gradientfield-stories" class="badge ok as-toggle">2 stories</label>
         
         
       </div>
@@ -18632,13 +19404,79 @@ export type FSGradientFieldExposed = {
           
             <div class="note ok">
               <div class="row">
-                <span class="ex-name">Variations</span>
-                <span class="badge info">incomplete example</span>
+                <span class="ex-name">Default</span>
+                <span class="badge ok">story ok</span>
               </div>
               
               
+              <pre><code>&lt;script lang=&quot;ts&quot; setup&gt;
+import { ref } from &quot;vue&quot;;
+import FSGradientField from &#39;@dative-gpi/foundation-shared-components/components/fields/FSGradientField.vue&#39;;
+
+const modelValue = ref([&quot;#FF0000&quot;, &quot;#0000FF&quot;]);
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;FSGradientField label=&quot;Gradient&quot; v-model=&quot;modelValue&quot; /&gt;
+&lt;/template&gt;</code></pre>
               
-              <div class="snippet-warning">No static snippet: the `render` function could not be resolved statically.</div>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Variations</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>&lt;template&gt;
+  &lt;FSCol&gt;
+    &lt;FSGradientField
+      v-model=&quot;value1&quot;
+    /&gt;
+    &lt;FSDivider /&gt;
+    &lt;FSGradientField
+      v-model=&quot;value2&quot;
+      :label=&quot;$tr(&#39;ui.examples.required-gradient&#39;, &#39;Required gradient&#39;)&quot;
+      :description=&quot;$tr(&#39;ui.examples.description-for-this-field&#39;, &#39;Description for this field&#39;)&quot;
+      :required=&quot;true&quot;
+    /&gt;
+    &lt;FSDivider /&gt;
+    &lt;FSGradientField
+      v-model=&quot;value3&quot;
+      :label=&quot;$tr(&#39;ui.examples.base-gradient-disabled&#39;, &#39;Base gradient disabled&#39;)&quot;
+      :disabled=&quot;true&quot;
+    /&gt;
+    &lt;FSDivider /&gt;
+    &lt;FSGradientField
+      v-model=&quot;value4&quot;
+      :colorCount=&quot;3&quot;
+      :label=&quot;$tr(&#39;ui.examples.gradient&#39;, &#39;Gradient&#39;)&quot;
+    /&gt;
+  &lt;/FSCol&gt;
+&lt;/template&gt;
+
+&lt;script lang=&quot;ts&quot;&gt;
+import { defineComponent, ref } from &quot;vue&quot;;
+
+export default defineComponent({
+  name: &quot;GradientFieldVariations&quot;,
+  setup() {
+    const value1 = ref([&quot;#008FFF&quot;, &quot;#FFFF00&quot;]);
+    const value2 = ref([&quot;primary&quot;, &quot;success&quot;]);
+    const value3 = ref([&quot;#FFF000&quot;, &quot;#FF0000&quot;]);
+    const value4 = ref([&quot;#FF0000&quot;, &quot;#8FA0F0&quot;, &quot;#8FA000&quot;]);
+
+    return {
+      value1,
+      value2,
+      value3,
+      value4
+    };
+  }
+});
+&lt;/script&gt;
+</code></pre>
+              
             </div>
         </div>
     
@@ -19560,7 +20398,7 @@ export default defineComponent({
   no-error
   has-info
   no-story-error
-  has-story-warning
+  no-story-warning
   
   no-doc-error"
   role="listitem"
@@ -19571,7 +20409,7 @@ export default defineComponent({
       <div class="badges">
         <label for="c-101-shared-components-input-fields-iconfield-props" class="badge ok as-toggle">API description</label>
         <label for="c-101-shared-components-input-fields-iconfield-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-101-shared-components-input-fields-iconfield-stories" class="badge ok as-toggle">2 stories · 2 incomplete</label>
+        <label for="c-101-shared-components-input-fields-iconfield-stories" class="badge ok as-toggle">3 stories</label>
         
         
       </div>
@@ -19699,27 +20537,135 @@ export type FSIconFieldExposed = {
           
             <div class="note ok">
               <div class="row">
-                <span class="ex-name">Variations</span>
-                <span class="badge info">incomplete example</span>
+                <span class="ex-name">Default</span>
+                <span class="badge ok">story ok</span>
               </div>
               
               
+              <pre><code>&lt;script lang=&quot;ts&quot; setup&gt;
+import FSIconField from &#39;@dative-gpi/foundation-shared-components/components/fields/FSIconField.vue&#39;;
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;FSIconField label=&quot;Icon&quot; /&gt;
+&lt;/template&gt;</code></pre>
               
-              <div class="snippet-warning">No static snippet: the `render` function could not be resolved statically.</div>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Variations</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>&lt;template&gt;
+  &lt;FSCol&gt;
+    &lt;FSIconField
+      :label=&quot;$tr(&#39;ui.examples.icon-primary-active-color-light-button&#39;, &#39;Icon, primary active color, light button color&#39;)&quot;
+      v-model=&quot;value1&quot;
+    /&gt;
+    &lt;FSDivider /&gt;
+    &lt;FSIconField
+      :label=&quot;$tr(&#39;ui.examples.icon-light-active-color-primary-button&#39;, &#39;Icon, light active color, primary button color, with preselection&#39;)&quot;
+      :buttonColor=&quot;ColorEnum.Primary&quot;
+      :activeColor=&quot;ColorEnum.Light&quot;
+      :preSelection=&quot;[&#39;mdi-chef-hat&#39;, &#39;mdi-knife&#39;, &#39;mdi-stove&#39;, &#39;mdi-fridge-outline&#39;, &#39;mdi-food-steak&#39;, &#39;mdi-food-outline&#39;, &#39;mdi-food-halal&#39;, &#39;mdi-food-kosher&#39;]&quot;
+      v-model=&quot;value2&quot;
+    /&gt;
+    &lt;FSDivider /&gt;
+    &lt;FSIconField
+      :label=&quot;$tr(&#39;ui.examples.required-icon-error-active-color-warning&#39;, &#39;Required icon, error active color, warning button color, with description&#39;)&quot;
+      :description=&quot;$tr(&#39;ui.examples.description-for-this-field&#39;, &#39;Description for this field&#39;)&quot;
+      :buttonColor=&quot;ColorEnum.Warning&quot;
+      :activeColor=&quot;ColorEnum.Error&quot;
+      :required=&quot;true&quot;
+      v-model=&quot;value3&quot;
+    /&gt;
+    &lt;FSDivider /&gt;
+    &lt;FSIconField
+      :label=&quot;$tr(&#39;ui.examples.disabled-icon-with-description&#39;, &#39;Disabled icon, with description&#39;)&quot;
+      :maxWidth=&quot;null&quot;
+      :disabled=&quot;true&quot;
+      v-model=&quot;value4&quot;
+    /&gt;
+  &lt;/FSCol&gt;
+&lt;/template&gt;
+
+&lt;script lang=&quot;ts&quot;&gt;
+import { defineComponent, ref } from &quot;vue&quot;;
+
+import { ColorEnum } from &quot;@dative-gpi/foundation-shared-components/models&quot;;
+
+export default defineComponent({
+  name: &quot;IconFieldVariations&quot;,
+  setup() {
+    const value1 = ref(&quot;mdi-account&quot;);
+    const value2 = ref&lt;string | null&gt;(null);
+    const value3 = ref&lt;string | null&gt;(null);
+    const value4 = ref&lt;string | null&gt;(null);
+
+    return {
+      ColorEnum,
+      value1,
+      value2,
+      value3,
+      value4
+    };
+  }
+});
+&lt;/script&gt;
+</code></pre>
+              
             </div>
             <div class="note ok">
               <div class="row">
                 <span class="ex-name">Rules</span>
-                <span class="badge info">incomplete example</span>
+                <span class="badge ok">story ok</span>
               </div>
               
               
+              <pre><code>&lt;template&gt;
+  &lt;FSForm
+    v-model=&quot;valid&quot;
+  &gt;
+    &lt;FSCol&gt;
+      &lt;FSRow&gt;
+        &lt;FSText&gt;
+          Form validity: {{ valid ?? &quot;false&quot; }}
+        &lt;/FSText&gt;
+      &lt;/FSRow&gt;
+      &lt;FSDivider /&gt;
+      &lt;FSIconField
+        :label=&quot;$tr(&#39;ui.examples.rules-required&#39;, &#39;Rules: required&#39;)&quot;
+        :rules=&quot;[IconRules.required()]&quot;
+        :required=&quot;true&quot;
+        v-model=&quot;value1&quot;
+      /&gt;
+    &lt;/FSCol&gt;
+  &lt;/FSForm&gt;
+&lt;/template&gt;
+
+&lt;script lang=&quot;ts&quot;&gt;
+import { defineComponent, ref } from &quot;vue&quot;;
+
+import { IconRules } from &quot;@dative-gpi/foundation-shared-components/models&quot;;
+
+export default defineComponent({
+  name: &quot;IconFieldRules&quot;,
+  setup() {
+    const valid = ref(false);
+    const value1 = ref&lt;string | null&gt;(null);
+
+    return {
+      IconRules,
+      valid,
+      value1
+    };
+  }
+});
+&lt;/script&gt;
+</code></pre>
               
-              <div class="snippet-warning">No static snippet: `args: {
-  valid: false,
-  value1: null,
-  rules: IconRules
-}` could not be resolved statically.</div>
             </div>
         </div>
     
@@ -23207,7 +24153,7 @@ export type FSModelTileExposed = {
   no-error
   has-info
   no-story-error
-  has-story-warning
+  no-story-warning
   
   no-doc-error"
   role="listitem"
@@ -23218,7 +24164,7 @@ export type FSModelTileExposed = {
       <div class="badges">
         <label for="c-120-shared-components-input-fields-numberfield-props" class="badge ok as-toggle">API description</label>
         <label for="c-120-shared-components-input-fields-numberfield-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-120-shared-components-input-fields-numberfield-stories" class="badge ok as-toggle">2 stories · 2 incomplete</label>
+        <label for="c-120-shared-components-input-fields-numberfield-stories" class="badge ok as-toggle">3 stories</label>
         
         
       </div>
@@ -23308,29 +24254,137 @@ export type FSNumberFieldExposed = {
           
             <div class="note ok">
               <div class="row">
-                <span class="ex-name">Variations</span>
-                <span class="badge info">incomplete example</span>
+                <span class="ex-name">Default</span>
+                <span class="badge ok">story ok</span>
               </div>
               
               
+              <pre><code>&lt;script lang=&quot;ts&quot; setup&gt;
+import FSNumberField from &#39;@dative-gpi/foundation-shared-components/components/fields/FSNumberField.vue&#39;;
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;FSNumberField label=&quot;Number&quot; /&gt;
+&lt;/template&gt;</code></pre>
               
-              <div class="snippet-warning">No static snippet: the `render` function could not be resolved statically.</div>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Variations</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>&lt;template&gt;
+  &lt;FSCol&gt;
+    &lt;FSNumberField
+      :label=&quot;$tr(&#39;ui.examples.number&#39;, &#39;Number&#39;)&quot;
+      v-model=&quot;value1&quot;
+    /&gt;
+    &lt;FSDivider /&gt;
+    &lt;FSNumberField
+      :label=&quot;$tr(&#39;ui.examples.required-number-with-description&#39;, &#39;Required number, with description&#39;)&quot;
+      :description=&quot;$tr(&#39;ui.examples.description-for-this-field&#39;, &#39;Description for this field&#39;)&quot;
+      :required=&quot;true&quot;
+      v-model=&quot;value2&quot;
+    /&gt;
+    &lt;FSDivider /&gt;
+    &lt;FSNumberField
+      :label=&quot;$tr(&#39;ui.examples.disabled-number-with-description&#39;, &#39;Disabled number, with description&#39;)&quot;
+      :disabled=&quot;true&quot;
+      v-model=&quot;value3&quot;
+    /&gt;
+  &lt;/FSCol&gt;
+&lt;/template&gt;
+
+&lt;script lang=&quot;ts&quot;&gt;
+import { defineComponent, ref } from &quot;vue&quot;;
+
+export default defineComponent({
+  name: &quot;NumberFieldVariations&quot;,
+  setup() {
+    const value1 = ref(0);
+    const value2 = ref(500);
+    const value3 = ref(1500);
+
+    return {
+      value1,
+      value2,
+      value3
+    };
+  }
+});
+&lt;/script&gt;
+</code></pre>
+              
             </div>
             <div class="note ok">
               <div class="row">
                 <span class="ex-name">Rules</span>
-                <span class="badge info">incomplete example</span>
+                <span class="badge ok">story ok</span>
               </div>
               
               
+              <pre><code>&lt;template&gt;
+  &lt;FSForm
+    v-model=&quot;valid&quot;
+  &gt;
+    &lt;FSCol&gt;
+      &lt;FSRow&gt;
+        &lt;FSText&gt;
+          Form validity: {{ valid ?? &quot;false&quot; }}
+        &lt;/FSText&gt;
+      &lt;/FSRow&gt;
+      &lt;FSDivider /&gt;
+      &lt;FSNumberField
+        :label=&quot;$tr(&#39;ui.examples.rules-required-min-10&#39;, &#39;Rules: required &amp; min 10&#39;)&quot;
+        :rules=&quot;[NumberRules.required(), NumberRules.min(10)]&quot;
+        :required=&quot;true&quot;
+        v-model=&quot;value1&quot;
+      /&gt;
+      &lt;FSDivider /&gt;
+      &lt;FSNumberField
+        :label=&quot;$tr(&#39;ui.examples.rules-max-10&#39;, &#39;Rules: max 10&#39;)&quot;
+        :rules=&quot;[NumberRules.max(10)]&quot;
+        :required=&quot;true&quot;
+        v-model=&quot;value2&quot;
+      /&gt;
+      &lt;FSDivider /&gt;
+      &lt;FSNumberField
+        :label=&quot;$tr(&#39;ui.examples.rules-required-min-10-integer&#39;, &#39;Rules: required &amp; min 10 &amp; integer&#39;)&quot;
+        :rules=&quot;[NumberRules.required(), NumberRules.min(10), NumberRules.integer()]&quot;
+        :required=&quot;true&quot;
+        v-model=&quot;value3&quot;
+      /&gt;
+    &lt;/FSCol&gt;
+  &lt;/FSForm&gt;
+&lt;/template&gt;
+
+&lt;script lang=&quot;ts&quot;&gt;
+import { defineComponent, ref } from &quot;vue&quot;;
+
+import { NumberRules } from &quot;@dative-gpi/foundation-shared-components/models&quot;;
+
+export default defineComponent({
+  name: &quot;NumberFieldRules&quot;,
+  setup() {
+    const valid = ref(false);
+    const value1 = ref(0);
+    const value2 = ref(500);
+    const value3 = ref(1500);
+
+    return {
+      NumberRules,
+      valid,
+      value1,
+      value2,
+      value3
+    };
+  }
+});
+&lt;/script&gt;
+</code></pre>
               
-              <div class="snippet-warning">No static snippet: `args: {
-  valid: false,
-  value1: 0,
-  value2: 500,
-  value3: 1500,
-  rules: NumberRules
-}` could not be resolved statically.</div>
             </div>
         </div>
     
@@ -24033,7 +25087,7 @@ export default defineComponent({
   no-error
   has-info
   no-story-error
-  has-story-warning
+  no-story-warning
   
   no-doc-error"
   role="listitem"
@@ -24044,7 +25098,7 @@ export default defineComponent({
       <div class="badges">
         <label for="c-124-shared-components-input-fields-passwordfield-props" class="badge ok as-toggle">API description</label>
         <label for="c-124-shared-components-input-fields-passwordfield-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-124-shared-components-input-fields-passwordfield-stories" class="badge ok as-toggle">2 stories · 2 incomplete</label>
+        <label for="c-124-shared-components-input-fields-passwordfield-stories" class="badge ok as-toggle">3 stories</label>
         
         
       </div>
@@ -24147,29 +25201,138 @@ export type FSPasswordFieldExposed = {
           
             <div class="note ok">
               <div class="row">
-                <span class="ex-name">Variations</span>
-                <span class="badge info">incomplete example</span>
+                <span class="ex-name">Default</span>
+                <span class="badge ok">story ok</span>
               </div>
               
               
+              <pre><code>&lt;script lang=&quot;ts&quot; setup&gt;
+import FSPasswordField from &#39;@dative-gpi/foundation-shared-components/components/fields/FSPasswordField.vue&#39;;
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;FSPasswordField label=&quot;Password&quot; /&gt;
+&lt;/template&gt;</code></pre>
               
-              <div class="snippet-warning">No static snippet: the `render` function could not be resolved statically.</div>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Variations</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>&lt;template&gt;
+  &lt;FSCol&gt;
+    &lt;FSPasswordField
+      :label=&quot;$tr(&#39;ui.examples.password&#39;, &#39;Password&#39;)&quot;
+      v-model=&quot;value1&quot;
+    /&gt;
+    &lt;FSDivider /&gt;
+    &lt;FSPasswordField
+      :label=&quot;$tr(&#39;ui.examples.required-password-with-description&#39;, &#39;Required password, with description&#39;)&quot;
+      :description=&quot;$tr(&#39;ui.examples.description-for-this-field&#39;, &#39;Description for this field&#39;)&quot;
+      :required=&quot;true&quot;
+      v-model=&quot;value2&quot;
+    /&gt;
+    &lt;FSDivider /&gt;
+    &lt;FSPasswordField
+      :label=&quot;$tr(&#39;ui.examples.disabled-password-with-description&#39;, &#39;Disabled password, with description&#39;)&quot;
+      :description=&quot;$tr(&#39;ui.examples.disabled-description&#39;, &#39;Disabled description&#39;)&quot;
+      :disabled=&quot;true&quot;
+      v-model=&quot;value3&quot;
+    /&gt;
+  &lt;/FSCol&gt;
+&lt;/template&gt;
+
+&lt;script lang=&quot;ts&quot;&gt;
+import { defineComponent, ref } from &quot;vue&quot;;
+
+export default defineComponent({
+  name: &quot;PasswordFieldVariations&quot;,
+  setup() {
+    const value1 = ref&lt;string | null&gt;(null);
+    const value2 = ref(&quot;Hello there&quot;);
+    const value3 = ref(&quot;General Kenobi&quot;);
+
+    return {
+      value1,
+      value2,
+      value3
+    };
+  }
+});
+&lt;/script&gt;
+</code></pre>
+              
             </div>
             <div class="note ok">
               <div class="row">
                 <span class="ex-name">Rules</span>
-                <span class="badge info">incomplete example</span>
+                <span class="badge ok">story ok</span>
               </div>
               
               
+              <pre><code>&lt;template&gt;
+  &lt;FSForm
+    v-model=&quot;valid&quot;
+  &gt;
+    &lt;FSCol&gt;
+      &lt;FSRow&gt;
+        &lt;FSText&gt;
+          Form validity: {{ valid ?? &quot;false&quot; }}
+        &lt;/FSText&gt;
+      &lt;/FSRow&gt;
+      &lt;FSDivider /&gt;
+      &lt;FSPasswordField
+        :label=&quot;$tr(&#39;ui.examples.rules-required-min-10-characters&#39;, &#39;Rules: required &amp; min 10 characters&#39;)&quot;
+        :rules=&quot;[TextRules.required(), TextRules.min(10)]&quot;
+        :required=&quot;true&quot;
+        v-model=&quot;value1&quot;
+      /&gt;
+      &lt;FSDivider /&gt;
+      &lt;FSPasswordField
+        :label=&quot;$tr(&#39;ui.examples.rules-max-10-characters&#39;, &#39;Rules: max 10 characters&#39;)&quot;
+        :rules=&quot;[TextRules.max(10)]&quot;
+        :required=&quot;true&quot;
+        v-model=&quot;value2&quot;
+      /&gt;
+      &lt;FSDivider /&gt;
+      &lt;FSPasswordField
+        :label=&quot;$tr(&#39;ui.examples.rules-required-min-10-characters-at&#39;, &#39;Rules: required &amp; min 10 characters &amp; at least one special &amp; at least one uppercase &amp; at least one lowercase &amp; at least one digit&#39;)&quot;
+        :rules=&quot;[TextRules.required(), TextRules.min(10), TextRules.special(), TextRules.uppercase(), TextRules.lowercase(), TextRules.digit()]&quot;
+        :required=&quot;true&quot;
+        v-model=&quot;value3&quot;
+      /&gt;
+    &lt;/FSCol&gt;
+  &lt;/FSForm&gt;
+&lt;/template&gt;
+
+&lt;script lang=&quot;ts&quot;&gt;
+import { defineComponent, ref } from &quot;vue&quot;;
+
+import { TextRules } from &quot;@dative-gpi/foundation-shared-components/models&quot;;
+
+export default defineComponent({
+  name: &quot;PasswordFieldRules&quot;,
+  setup() {
+    const valid = ref(false);
+    const value1 = ref(&quot;&quot;);
+    const value2 = ref(&quot;&quot;);
+    const value3 = ref(&quot;&quot;);
+
+    return {
+      TextRules,
+      valid,
+      value1,
+      value2,
+      value3
+    };
+  }
+});
+&lt;/script&gt;
+</code></pre>
               
-              <div class="snippet-warning">No static snippet: `args: {
-  valid: false,
-  value1: &quot;&quot;,
-  value2: &quot;&quot;,
-  value3: &quot;&quot;,
-  rules: TextRules
-}` could not be resolved statically.</div>
             </div>
         </div>
     
@@ -26892,7 +28055,7 @@ const dialogOpen = ref(false);
   no-error
   has-info
   no-story-error
-  has-story-warning
+  no-story-warning
   
   no-doc-error"
   role="listitem"
@@ -26903,7 +28066,7 @@ const dialogOpen = ref(false);
       <div class="badges">
         <label for="c-142-shared-components-input-fields-selectfield-props" class="badge ok as-toggle">API description</label>
         <label for="c-142-shared-components-input-fields-selectfield-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-142-shared-components-input-fields-selectfield-stories" class="badge ok as-toggle">2 stories · 2 incomplete</label>
+        <label for="c-142-shared-components-input-fields-selectfield-stories" class="badge ok as-toggle">3 stories</label>
         
         
       </div>
@@ -27052,43 +28215,181 @@ export type FSSelectFieldExposed = {
           
             <div class="note ok">
               <div class="row">
-                <span class="ex-name">Variations</span>
-                <span class="badge info">incomplete example</span>
+                <span class="ex-name">Default</span>
+                <span class="badge ok">story ok</span>
               </div>
               
               
+              <pre><code>&lt;script lang=&quot;ts&quot; setup&gt;
+import FSSelectField from &#39;@dative-gpi/foundation-shared-components/components/fields/FSSelectField.vue&#39;;
+
+const items = [
+  { id: &quot;1&quot;, label: &quot;Option 1&quot; },
+  { id: &quot;2&quot;, label: &quot;Option 2&quot; },
+  { id: &quot;3&quot;, label: &quot;Option 3&quot; }
+];
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;FSSelectField :items=&quot;items&quot; label=&quot;Select&quot; /&gt;
+&lt;/template&gt;</code></pre>
               
-              <div class="snippet-warning">No static snippet: `args: {
-  items: Array.from(Array(5).keys()).map(i =&gt; ({
-    id: i.toString(),
-    label: `Option ${i + 1}`
-  })),
-  value1: null,
-  value2: null,
-  value3: [&quot;0&quot;, &quot;1&quot;, &quot;2&quot;],
-  value4: &quot;2&quot;,
-  value5: &quot;2&quot;
-}` could not be resolved statically.</div>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Variations</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>&lt;template&gt;
+  &lt;FSCol&gt;
+    &lt;FSSelectField
+      :label=&quot;$tr(&#39;ui.examples.select&#39;, &#39;Select&#39;)&quot;
+      :items=&quot;items&quot;
+      v-model=&quot;value1&quot;
+    /&gt;
+    &lt;FSSelectField
+      :label=&quot;$tr(&#39;ui.examples.select-with-suffix&#39;, &#39;Select with suffix&#39;)&quot;
+      :suffix=&quot;$tr(&#39;ui.examples.hello-there&#39;, &#39;Hello there&#39;)&quot;
+      :items=&quot;items&quot;
+      v-model=&quot;value2&quot;
+    /&gt;
+    &lt;FSDivider /&gt;
+    &lt;FSSelectField
+      :label=&quot;$tr(&#39;ui.examples.multiple-select&#39;, &#39;Multiple select&#39;)&quot;
+      :items=&quot;items&quot;
+      :multiple=&quot;true&quot;
+      :maxWidth=&quot;200&quot;
+      v-model=&quot;value3&quot;
+    /&gt;
+    &lt;FSDivider /&gt;
+    &lt;FSSelectField
+      :label=&quot;$tr(&#39;ui.examples.required-select-with-description&#39;, &#39;Required select, with description&#39;)&quot;
+      :description=&quot;$tr(&#39;ui.examples.description-for-this-field&#39;, &#39;Description for this field&#39;)&quot;
+      :required=&quot;true&quot;
+      :items=&quot;items&quot;
+      v-model=&quot;value4&quot;
+    /&gt;
+    &lt;FSDivider /&gt;
+    &lt;FSSelectField
+      :label=&quot;$tr(&#39;ui.examples.disabled-select-with-description&#39;, &#39;Disabled select, with description&#39;)&quot;
+      :description=&quot;$tr(&#39;ui.examples.description&#39;, &#39;description&#39;)&quot;
+      :disabled=&quot;true&quot;
+      :items=&quot;items&quot;
+      v-model=&quot;value5&quot;
+    /&gt;
+  &lt;/FSCol&gt;
+&lt;/template&gt;
+
+&lt;script lang=&quot;ts&quot;&gt;
+import { defineComponent, ref } from &quot;vue&quot;;
+
+export default defineComponent({
+  name: &quot;SelectFieldVariations&quot;,
+  setup() {
+    const items = Array.from(Array(5).keys()).map(i =&gt; ({
+      id: i.toString(),
+      label: `Option ${i + 1}`
+    }));
+    const value1 = ref&lt;string | null&gt;(null);
+    const value2 = ref&lt;string | null&gt;(null);
+    const value3 = ref([&quot;0&quot;, &quot;1&quot;, &quot;2&quot;]);
+    const value4 = ref(&quot;2&quot;);
+    const value5 = ref(&quot;2&quot;);
+
+    return {
+      items,
+      value1,
+      value2,
+      value3,
+      value4,
+      value5
+    };
+  }
+});
+&lt;/script&gt;
+</code></pre>
+              
             </div>
             <div class="note ok">
               <div class="row">
                 <span class="ex-name">Rules</span>
-                <span class="badge info">incomplete example</span>
+                <span class="badge ok">story ok</span>
               </div>
               
               
+              <pre><code>&lt;template&gt;
+  &lt;FSForm
+    v-model=&quot;valid&quot;
+    variant=&quot;standard&quot;
+  &gt;
+    &lt;FSCol&gt;
+      &lt;FSRow&gt;
+        &lt;FSText&gt;
+          Form validity: {{ valid ?? &quot;false&quot; }}
+        &lt;/FSText&gt;
+      &lt;/FSRow&gt;
+      &lt;FSDivider /&gt;
+      &lt;FSSelectField
+        :label=&quot;$tr(&#39;ui.examples.rules-required&#39;, &#39;Rules: required&#39;)&quot;
+        :rules=&quot;[SelectRules.required()]&quot;
+        :items=&quot;items&quot;
+        :required=&quot;true&quot;
+        v-model=&quot;value1&quot;
+      /&gt;
+      &lt;FSDivider /&gt;
+      &lt;FSSelectField
+        :label=&quot;$tr(&#39;ui.examples.rules-min-2-options&#39;, &#39;Rules: min 2 options&#39;)&quot;
+        :rules=&quot;[SelectRules.min(2)]&quot;
+        :items=&quot;items&quot;
+        :multiple=&quot;true&quot;
+        :required=&quot;true&quot;
+        v-model=&quot;value2&quot;
+      /&gt;
+      &lt;FSDivider /&gt;
+      &lt;FSSelectField
+        :label=&quot;$tr(&#39;ui.examples.rules-required-min-2-options-max&#39;, &#39;Rules: required &amp; min 2 options &amp; max 3 options&#39;)&quot;
+        :rules=&quot;[SelectRules.required(), SelectRules.min(2), SelectRules.max(3)]&quot;
+        :items=&quot;items&quot;
+        :multiple=&quot;true&quot;
+        :required=&quot;true&quot;
+        v-model=&quot;value3&quot;
+      /&gt;
+    &lt;/FSCol&gt;
+  &lt;/FSForm&gt;
+&lt;/template&gt;
+
+&lt;script lang=&quot;ts&quot;&gt;
+import { defineComponent, ref } from &quot;vue&quot;;
+
+import { SelectRules } from &quot;@dative-gpi/foundation-shared-components/models&quot;;
+
+export default defineComponent({
+  name: &quot;SelectFieldRules&quot;,
+  setup() {
+    const valid = ref(false);
+    const items = Array.from(Array(5).keys()).map(i =&gt; ({
+      id: i.toString(),
+      label: `Option ${i + 1}`
+    }));
+    const value1 = ref&lt;string | null&gt;(null);
+    const value2 = ref&lt;string[]&gt;([]);
+    const value3 = ref&lt;string[]&gt;([]);
+
+    return {
+      SelectRules,
+      items,
+      valid,
+      value1,
+      value2,
+      value3
+    };
+  }
+});
+&lt;/script&gt;
+</code></pre>
               
-              <div class="snippet-warning">No static snippet: `args: {
-  valid: false,
-  items: Array.from(Array(5).keys()).map(i =&gt; ({
-    id: i.toString(),
-    label: `Option ${i + 1}`
-  })),
-  value1: null,
-  value2: null,
-  value3: null,
-  rules: SelectRules
-}` could not be resolved statically.</div>
             </div>
         </div>
     
@@ -32748,7 +34049,7 @@ export default defineComponent({
   no-error
   has-info
   no-story-error
-  has-story-warning
+  no-story-warning
   
   no-doc-error"
   role="listitem"
@@ -32759,7 +34060,7 @@ export default defineComponent({
       <div class="badges">
         <label for="c-171-shared-components-input-fields-tagfield-props" class="badge ok as-toggle">API description</label>
         <label for="c-171-shared-components-input-fields-tagfield-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-171-shared-components-input-fields-tagfield-stories" class="badge ok as-toggle">2 stories · 2 incomplete</label>
+        <label for="c-171-shared-components-input-fields-tagfield-stories" class="badge ok as-toggle">3 stories</label>
         
         
       </div>
@@ -32881,29 +34182,153 @@ export type FSTagFieldExposed = {
           
             <div class="note ok">
               <div class="row">
-                <span class="ex-name">Variations</span>
-                <span class="badge info">incomplete example</span>
+                <span class="ex-name">Default</span>
+                <span class="badge ok">story ok</span>
               </div>
               
               
+              <pre><code>&lt;script lang=&quot;ts&quot; setup&gt;
+import FSTagField from &#39;@dative-gpi/foundation-shared-components/components/fields/FSTagField.vue&#39;;
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;FSTagField label=&quot;Tags&quot; /&gt;
+&lt;/template&gt;</code></pre>
               
-              <div class="snippet-warning">No static snippet: the `render` function could not be resolved statically.</div>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Variations</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>&lt;template&gt;
+  &lt;FSCol&gt;
+    &lt;FSTagField
+      :label=&quot;$tr(&#39;ui.examples.tag-full-light-color&#39;, &#39;Tag, full, light color&#39;)&quot;
+      v-model=&quot;value1&quot;
+    /&gt;
+    &lt;FSDivider /&gt;
+    &lt;FSTagField
+      :label=&quot;$tr(&#39;ui.examples.tag-standard-light-color&#39;, &#39;Tag, standard, light color&#39;)&quot;
+      tagVariant=&quot;standard&quot;
+      maxWidth=&quot;200px&quot;
+      v-model=&quot;value2&quot;
+    /&gt;
+    &lt;FSDivider /&gt;
+    &lt;FSTagField
+      :label=&quot;$tr(&#39;ui.examples.required-tag-full-warning-color-with&#39;, &#39;Required tag, full, warning color, with description&#39;)&quot;
+      :description=&quot;$tr(&#39;ui.examples.description-for-this-field&#39;, &#39;Description for this field&#39;)&quot;
+      :tagColor=&quot;ColorEnum.Warning&quot;
+      :required=&quot;true&quot;
+      v-model=&quot;value3&quot;
+    /&gt;
+    &lt;FSDivider /&gt;
+    &lt;FSTagField
+      :label=&quot;$tr(&#39;ui.examples.disabled-tag-full-error-color-width&#39;, &#39;Disabled tag, full, error color, width description&#39;)&quot;
+      :description=&quot;$tr(&#39;ui.examples.description&#39;, &#39;description&#39;)&quot;
+      :tagColor=&quot;ColorEnum.Error&quot;
+      :disabled=&quot;true&quot;
+      v-model=&quot;value4&quot;
+    /&gt;
+  &lt;/FSCol&gt;
+&lt;/template&gt;
+
+&lt;script lang=&quot;ts&quot;&gt;
+import { defineComponent, ref } from &quot;vue&quot;;
+
+import { ColorEnum } from &quot;@dative-gpi/foundation-shared-components/models&quot;;
+
+export default defineComponent({
+  name: &quot;TagFieldVariations&quot;,
+  setup() {
+    const value1 = ref([&quot;full&quot;, &quot;tag&quot;, &quot;variant&quot;]);
+    const value2 = ref([&quot;standard&quot;, &quot;tag&quot;, &quot;variant&quot;]);
+    const value3 = ref&lt;string[]&gt;([]);
+    const value4 = ref([&quot;thou&quot;, &quot;shalt&quot;, &quot;not&quot;, &quot;edit&quot;]);
+
+    return {
+      ColorEnum,
+      value1,
+      value2,
+      value3,
+      value4
+    };
+  }
+});
+&lt;/script&gt;
+</code></pre>
+              
             </div>
             <div class="note ok">
               <div class="row">
                 <span class="ex-name">Rules</span>
-                <span class="badge info">incomplete example</span>
+                <span class="badge ok">story ok</span>
               </div>
               
               
+              <pre><code>&lt;template&gt;
+  &lt;FSForm
+    v-model=&quot;valid&quot;
+    variant=&quot;standard&quot;
+  &gt;
+    &lt;FSCol&gt;
+      &lt;FSRow&gt;
+        &lt;FSText&gt;
+          Form validity: {{ valid ?? &quot;false&quot; }}
+        &lt;/FSText&gt;
+      &lt;/FSRow&gt;
+      &lt;FSDivider /&gt;
+      &lt;FSTagField
+        :label=&quot;$tr(&#39;ui.examples.rules-required-min-2-tags&#39;, &#39;Rules: required &amp; min 2 tags&#39;)&quot;
+        :rules=&quot;[TagRules.required(), TagRules.min(2)]&quot;
+        :required=&quot;true&quot;
+        v-model=&quot;value1&quot;
+      /&gt;
+      &lt;FSDivider /&gt;
+      &lt;FSTagField
+        :label=&quot;$tr(&#39;ui.examples.rules-max-5-tags&#39;, &#39;Rules: max 5 tags&#39;)&quot;
+        :rules=&quot;[TagRules.max(5)]&quot;
+        :required=&quot;true&quot;
+        v-model=&quot;value2&quot;
+      /&gt;
+      &lt;FSDivider /&gt;
+      &lt;FSTagField
+        :label=&quot;$tr(&#39;ui.examples.rules-required-max-10-tags-min&#39;, &#39;Rules: required &amp; max 10 tags &amp; min 5 tags&#39;)&quot;
+        :rules=&quot;[TagRules.required(), TagRules.min(5), TagRules.max(10)]&quot;
+        :required=&quot;true&quot;
+        v-model=&quot;value3&quot;
+      /&gt;
+    &lt;/FSCol&gt;
+  &lt;/FSForm&gt;
+&lt;/template&gt;
+
+&lt;script lang=&quot;ts&quot;&gt;
+import { defineComponent, ref } from &quot;vue&quot;;
+
+import { TagRules } from &quot;@dative-gpi/foundation-shared-components/models&quot;;
+
+export default defineComponent({
+  name: &quot;TagFieldRules&quot;,
+  setup() {
+    const valid = ref(false);
+    const value1 = ref&lt;string[]&gt;([]);
+    const value2 = ref([&quot;a&quot;, &quot;b&quot;, &quot;c&quot;]);
+    const value3 = ref&lt;string[]&gt;([]);
+
+    return {
+      TagRules,
+      valid,
+      value1,
+      value2,
+      value3
+    };
+  }
+});
+&lt;/script&gt;
+</code></pre>
               
-              <div class="snippet-warning">No static snippet: `args: {
-  valid: false,
-  value1: [],
-  value2: [&quot;a&quot;, &quot;b&quot;, &quot;c&quot;],
-  value3: [],
-  rules: TagRules
-}` could not be resolved statically.</div>
             </div>
         </div>
     
@@ -32927,7 +34352,7 @@ export type FSTagFieldExposed = {
       <div class="badges">
         <label for="c-172-shared-components-input-fields-termfield-props" class="badge ok as-toggle">API description</label>
         <label for="c-172-shared-components-input-fields-termfield-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-172-shared-components-input-fields-termfield-stories" class="badge ok as-toggle">2 stories · 2 incomplete</label>
+        <label for="c-172-shared-components-input-fields-termfield-stories" class="badge ok as-toggle">2 stories · 1 incomplete</label>
         
         
       </div>
@@ -33064,12 +34489,99 @@ export type FSTermFieldExposed = {
             <div class="note ok">
               <div class="row">
                 <span class="ex-name">Use Date Expression</span>
-                <span class="badge info">incomplete example</span>
+                <span class="badge ok">story ok</span>
               </div>
               
               
+              <pre><code>&lt;template&gt;
+  &lt;FSCol
+    gap=&quot;20px&quot;
+  &gt;
+    &lt;FSTermField
+      v-model:startDate=&quot;startDate&quot;
+      v-model:endDate=&quot;endDate&quot;
+    /&gt;
+    &lt;FSDivider /&gt;
+    &lt;FSCol
+      gap=&quot;24px&quot;
+    &gt;
+      &lt;FSCol&gt;
+        &lt;FSText
+          font=&quot;text-h3&quot;
+        &gt;
+          {{ $tr(&quot;ui.examples.app-time-zone&quot;, &quot;App time zone&quot;) }}
+        &lt;/FSText&gt;
+        &lt;FSAutocompleteTimeZone
+          :modelValue=&quot;timeZone&quot;
+          @update:modelValue=&quot;setAppTimeZone&quot;
+        /&gt;
+      &lt;/FSCol&gt;
+      &lt;FSCol&gt;
+        &lt;FSText
+          font=&quot;text-h3&quot;
+        &gt;
+          {{ $tr(&quot;ui.examples.evaluated-dates&quot;, &quot;Start and end dates evaluated by useDateExpression&quot;) }}
+        &lt;/FSText&gt;
+        &lt;FSRow&gt;
+          &lt;FSText
+            font=&quot;text-button&quot;
+          &gt;
+            {{ startDate }}
+          &lt;/FSText&gt;
+          &lt;FSText&gt;
+            {{ convertedStartDate }} ({{ convertedStartEpoch }})
+          &lt;/FSText&gt;
+        &lt;/FSRow&gt;
+        &lt;FSRow&gt;
+          &lt;FSText
+            font=&quot;text-button&quot;
+          &gt;
+            {{ endDate }}
+          &lt;/FSText&gt;
+          &lt;FSText&gt;
+            {{ convertedEndDate }} ({{ convertedEndEpoch }})
+          &lt;/FSText&gt;
+        &lt;/FSRow&gt;
+      &lt;/FSCol&gt;
+    &lt;/FSCol&gt;
+  &lt;/FSCol&gt;
+&lt;/template&gt;
+
+&lt;script lang=&quot;ts&quot;&gt;
+import { computed, defineComponent, ref } from &quot;vue&quot;;
+
+import { useAppTimeZone, useDateExpression, useDateFormat } from &quot;@dative-gpi/foundation-shared-services/composables&quot;;
+
+export default defineComponent({
+  name: &quot;TermFieldUseDateExpression&quot;,
+  setup() {
+    const { setAppTimeZone, timeZone } = useAppTimeZone();
+    const { convert } = useDateExpression();
+    const { epochToLongTimeFormat } = useDateFormat();
+
+    const startDate = ref(&quot;now - 1d&quot;);
+    const endDate = ref(&quot;now&quot;);
+
+    const convertedStartEpoch = computed((): number =&gt; convert(startDate.value));
+    const convertedEndEpoch = computed((): number =&gt; convert(endDate.value));
+    const convertedStartDate = computed((): string =&gt; epochToLongTimeFormat(convertedStartEpoch.value));
+    const convertedEndDate = computed((): string =&gt; epochToLongTimeFormat(convertedEndEpoch.value));
+
+    return {
+      convertedEndDate,
+      convertedEndEpoch,
+      convertedStartDate,
+      convertedStartEpoch,
+      endDate,
+      startDate,
+      timeZone,
+      setAppTimeZone
+    };
+  }
+});
+&lt;/script&gt;
+</code></pre>
               
-              <div class="snippet-warning">No static snippet: `setup` references `args`, which the snippet cannot declare.</div>
             </div>
         </div>
     
@@ -33082,7 +34594,7 @@ export type FSTermFieldExposed = {
   no-error
   has-info
   no-story-error
-  has-story-warning
+  no-story-warning
   
   no-doc-error"
   role="listitem"
@@ -33093,7 +34605,7 @@ export type FSTermFieldExposed = {
       <div class="badges">
         <label for="c-173-shared-components-input-fields-textarea-props" class="badge ok as-toggle">API description</label>
         <label for="c-173-shared-components-input-fields-textarea-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-173-shared-components-input-fields-textarea-stories" class="badge ok as-toggle">2 stories · 2 incomplete</label>
+        <label for="c-173-shared-components-input-fields-textarea-stories" class="badge ok as-toggle">3 stories</label>
         
         
       </div>
@@ -33218,29 +34730,140 @@ export type FSTextAreaExposed = {
           
             <div class="note ok">
               <div class="row">
-                <span class="ex-name">Variations</span>
-                <span class="badge info">incomplete example</span>
+                <span class="ex-name">Default</span>
+                <span class="badge ok">story ok</span>
               </div>
               
               
+              <pre><code>&lt;script lang=&quot;ts&quot; setup&gt;
+import FSTextArea from &#39;@dative-gpi/foundation-shared-components/components/fields/FSTextArea.vue&#39;;
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;FSTextArea label=&quot;Text&quot; /&gt;
+&lt;/template&gt;</code></pre>
               
-              <div class="snippet-warning">No static snippet: the `render` function could not be resolved statically.</div>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Variations</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>&lt;template&gt;
+  &lt;FSCol&gt;
+    &lt;FSTextArea
+      :label=&quot;$tr(&#39;ui.examples.text-auto-grow&#39;, &#39;Text, auto grow&#39;)&quot;
+      v-model=&quot;value1&quot;
+    /&gt;
+    &lt;FSDivider /&gt;
+    &lt;FSTextArea
+      :label=&quot;$tr(&#39;ui.examples.text-2-rows&#39;, &#39;Text, 2 rows&#39;)&quot;
+      :autoGrow=&quot;false&quot;
+      :rows=&quot;2&quot;
+      v-model=&quot;value2&quot;
+    /&gt;
+    &lt;FSDivider /&gt;
+    &lt;FSTextArea
+      :label=&quot;$tr(&#39;ui.examples.disabled-text-1-row&#39;, &#39;Disabled text, 1 row&#39;)&quot;
+      :description=&quot;$tr(&#39;ui.examples.disabled-description&#39;, &#39;Disabled description&#39;)&quot;
+      :disabled=&quot;true&quot;
+      :autoGrow=&quot;false&quot;
+      :rows=&quot;1&quot;
+      v-model=&quot;value3&quot;
+    /&gt;
+  &lt;/FSCol&gt;
+&lt;/template&gt;
+
+&lt;script lang=&quot;ts&quot;&gt;
+import { defineComponent, ref } from &quot;vue&quot;;
+
+export default defineComponent({
+  name: &quot;TextAreaVariations&quot;,
+  setup() {
+    const value1 = ref&lt;string | null&gt;(null);
+    const value2 = ref(&quot;Hello there&quot;);
+    const value3 = ref(&quot;General Kenobi\r\nYou are a bold one!&quot;);
+
+    return {
+      value1,
+      value2,
+      value3
+    };
+  }
+});
+&lt;/script&gt;
+</code></pre>
+              
             </div>
             <div class="note ok">
               <div class="row">
                 <span class="ex-name">Rules</span>
-                <span class="badge info">incomplete example</span>
+                <span class="badge ok">story ok</span>
               </div>
               
               
+              <pre><code>&lt;template&gt;
+  &lt;FSForm
+    v-model=&quot;valid&quot;
+  &gt;
+    &lt;FSCol&gt;
+      &lt;FSRow&gt;
+        &lt;FSText&gt;
+          Form validity: {{ valid ?? &quot;false&quot; }}
+        &lt;/FSText&gt;
+      &lt;/FSRow&gt;
+      &lt;FSDivider /&gt;
+      &lt;FSTextArea
+        :label=&quot;$tr(&#39;ui.examples.rules-required-min-10-characters&#39;, &#39;Rules: required &amp; min 10 characters&#39;)&quot;
+        :rules=&quot;[TextRules.required(), TextRules.min(10)]&quot;
+        :required=&quot;true&quot;
+        v-model=&quot;value1&quot;
+      /&gt;
+      &lt;FSDivider /&gt;
+      &lt;FSTextArea
+        :label=&quot;$tr(&#39;ui.examples.rules-max-10-characters&#39;, &#39;Rules: max 10 characters&#39;)&quot;
+        :rules=&quot;[TextRules.max(10)]&quot;
+        :required=&quot;true&quot;
+        v-model=&quot;value2&quot;
+      /&gt;
+      &lt;FSDivider /&gt;
+      &lt;FSTextArea
+        :label=&quot;$tr(&#39;ui.examples.rules-required-min-10-characters-at&#39;, &#39;Rules: required &amp; min 10 characters &amp; at least one special &amp; at least one uppercase &amp; at least one lowercase &amp; at least one digit&#39;)&quot;
+        :rules=&quot;[TextRules.required(), TextRules.min(10), TextRules.special(), TextRules.uppercase(), TextRules.lowercase(), TextRules.digit()]&quot;
+        :required=&quot;true&quot;
+        v-model=&quot;value3&quot;
+      /&gt;
+    &lt;/FSCol&gt;
+  &lt;/FSForm&gt;
+&lt;/template&gt;
+
+&lt;script lang=&quot;ts&quot;&gt;
+import { defineComponent, ref } from &quot;vue&quot;;
+
+import { TextRules } from &quot;@dative-gpi/foundation-shared-components/models&quot;;
+
+export default defineComponent({
+  name: &quot;TextAreaRules&quot;,
+  setup() {
+    const valid = ref(false);
+    const value1 = ref(&quot;&quot;);
+    const value2 = ref(&quot;&quot;);
+    const value3 = ref(&quot;&quot;);
+
+    return {
+      TextRules,
+      valid,
+      value1,
+      value2,
+      value3
+    };
+  }
+});
+&lt;/script&gt;
+</code></pre>
               
-              <div class="snippet-warning">No static snippet: `args: {
-  valid: false,
-  value1: &quot;&quot;,
-  value2: &quot;&quot;,
-  value3: &quot;&quot;,
-  rules: TextRules
-}` could not be resolved statically.</div>
             </div>
         </div>
     
@@ -33253,7 +34876,7 @@ export type FSTextAreaExposed = {
   no-error
   has-info
   no-story-error
-  has-story-warning
+  no-story-warning
   
   no-doc-error"
   role="listitem"
@@ -33264,7 +34887,7 @@ export type FSTextAreaExposed = {
       <div class="badges">
         <label for="c-174-shared-components-input-fields-textfield-props" class="badge ok as-toggle">API description</label>
         <label for="c-174-shared-components-input-fields-textfield-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-174-shared-components-input-fields-textfield-stories" class="badge ok as-toggle">2 stories · 2 incomplete</label>
+        <label for="c-174-shared-components-input-fields-textfield-stories" class="badge ok as-toggle">3 stories</label>
         
         
       </div>
@@ -33386,29 +35009,147 @@ export type FSTextFieldExposed = {
           
             <div class="note ok">
               <div class="row">
-                <span class="ex-name">Variations</span>
-                <span class="badge info">incomplete example</span>
+                <span class="ex-name">Default</span>
+                <span class="badge ok">story ok</span>
               </div>
               
               
+              <pre><code>&lt;script lang=&quot;ts&quot; setup&gt;
+import FSTextField from &#39;@dative-gpi/foundation-shared-components/components/fields/FSTextField.vue&#39;;
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;FSTextField label=&quot;Text&quot; /&gt;
+&lt;/template&gt;</code></pre>
               
-              <div class="snippet-warning">No static snippet: the `render` function could not be resolved statically.</div>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Variations</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>&lt;template&gt;
+  &lt;FSCol&gt;
+    &lt;FSTextField
+      :label=&quot;$tr(&#39;ui.examples.text&#39;, &#39;Text&#39;)&quot;
+      v-model=&quot;value1&quot;
+    /&gt;
+    &lt;FSTextField
+      :label=&quot;$tr(&#39;ui.examples.text-with-suffix&#39;, &#39;Text with suffix&#39;)&quot;
+      :suffix=&quot;$tr(&#39;ui.examples.hello-there&#39;, &#39;Hello there&#39;)&quot;
+      v-model=&quot;value2&quot;
+    /&gt;
+    &lt;FSDivider /&gt;
+    &lt;FSTextField
+      :label=&quot;$tr(&#39;ui.examples.required-text-with-description&#39;, &#39;Required text, with description&#39;)&quot;
+      :description=&quot;$tr(&#39;ui.examples.description-for-this-field&#39;, &#39;Description for this field&#39;)&quot;
+      :required=&quot;true&quot;
+      :maxWidth=&quot;null&quot;
+      v-model=&quot;value3&quot;
+    /&gt;
+    &lt;FSDivider /&gt;
+    &lt;FSTextField
+      :label=&quot;$tr(&#39;ui.examples.disabled-text-with-description&#39;, &#39;Disabled text, with description&#39;)&quot;
+      :description=&quot;$tr(&#39;ui.examples.description&#39;, &#39;description&#39;)&quot;
+      :disabled=&quot;true&quot;
+      v-model=&quot;value4&quot;
+    /&gt;
+  &lt;/FSCol&gt;
+&lt;/template&gt;
+
+&lt;script lang=&quot;ts&quot;&gt;
+import { defineComponent, ref } from &quot;vue&quot;;
+
+export default defineComponent({
+  name: &quot;TextFieldVariations&quot;,
+  setup() {
+    const value1 = ref&lt;string | null&gt;(null);
+    const value2 = ref&lt;string | null&gt;(null);
+    const value3 = ref(&quot;Hello there&quot;);
+    const value4 = ref(&quot;General Kenobi&quot;);
+
+    return {
+      value1,
+      value2,
+      value3,
+      value4
+    };
+  }
+});
+&lt;/script&gt;
+</code></pre>
+              
             </div>
             <div class="note ok">
               <div class="row">
                 <span class="ex-name">Rules</span>
-                <span class="badge info">incomplete example</span>
+                <span class="badge ok">story ok</span>
               </div>
               
               
+              <pre><code>&lt;template&gt;
+  &lt;FSForm
+    v-model=&quot;valid&quot;
+    variant=&quot;standard&quot;
+  &gt;
+    &lt;FSCol&gt;
+      &lt;FSRow&gt;
+        &lt;FSText&gt;
+          Form validity: {{ valid ?? &quot;false&quot; }}
+        &lt;/FSText&gt;
+      &lt;/FSRow&gt;
+      &lt;FSDivider /&gt;
+      &lt;FSTextField
+        :label=&quot;$tr(&#39;ui.examples.rules-required-min-10-characters&#39;, &#39;Rules: required &amp; min 10 characters&#39;)&quot;
+        :rules=&quot;[TextRules.required(), TextRules.min(10)]&quot;
+        :required=&quot;true&quot;
+        v-model=&quot;value1&quot;
+      /&gt;
+      &lt;FSDivider /&gt;
+      &lt;FSTextField
+        :label=&quot;$tr(&#39;ui.examples.rules-max-10-characters&#39;, &#39;Rules: max 10 characters&#39;)&quot;
+        :rules=&quot;[TextRules.max(10)]&quot;
+        :required=&quot;true&quot;
+        v-model=&quot;value2&quot;
+      /&gt;
+      &lt;FSDivider /&gt;
+      &lt;FSTextField
+        :label=&quot;$tr(&#39;ui.examples.rules-required-min-10-characters-at&#39;, &#39;Rules: required &amp; min 10 characters &amp; at least one special &amp; at least one uppercase &amp; at least one lowercase &amp; at least one digit&#39;)&quot;
+        :rules=&quot;[TextRules.required(), TextRules.min(10), TextRules.special(), TextRules.uppercase(), TextRules.lowercase(), TextRules.digit()]&quot;
+        :required=&quot;true&quot;
+        v-model=&quot;value3&quot;
+      /&gt;
+    &lt;/FSCol&gt;
+  &lt;/FSForm&gt;
+&lt;/template&gt;
+
+&lt;script lang=&quot;ts&quot;&gt;
+import { defineComponent, ref } from &quot;vue&quot;;
+
+import { TextRules } from &quot;@dative-gpi/foundation-shared-components/models&quot;;
+
+export default defineComponent({
+  name: &quot;TextFieldRules&quot;,
+  setup() {
+    const valid = ref(false);
+    const value1 = ref(&quot;&quot;);
+    const value2 = ref(&quot;&quot;);
+    const value3 = ref(&quot;&quot;);
+
+    return {
+      TextRules,
+      valid,
+      value1,
+      value2,
+      value3
+    };
+  }
+});
+&lt;/script&gt;
+</code></pre>
               
-              <div class="snippet-warning">No static snippet: `args: {
-  valid: false,
-  value1: &quot;&quot;,
-  value2: &quot;&quot;,
-  value3: &quot;&quot;,
-  rules: TextRules
-}` could not be resolved statically.</div>
             </div>
         </div>
     
@@ -34935,7 +36676,7 @@ const userOrganisationFilters = {};
   no-error
   has-info
   no-story-error
-  has-story-warning
+  no-story-warning
   
   no-doc-error"
   role="listitem"
@@ -34946,7 +36687,7 @@ const userOrganisationFilters = {};
       <div class="badges">
         <label for="c-186-shared-components-input-fields-timefield-props" class="badge ok as-toggle">API description</label>
         <label for="c-186-shared-components-input-fields-timefield-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-186-shared-components-input-fields-timefield-stories" class="badge ok as-toggle">2 stories · 2 incomplete</label>
+        <label for="c-186-shared-components-input-fields-timefield-stories" class="badge ok as-toggle">3 stories</label>
         
         
       </div>
@@ -35057,29 +36798,146 @@ export type FSTimeFieldExposed = {
           
             <div class="note ok">
               <div class="row">
-                <span class="ex-name">Variations</span>
-                <span class="badge info">incomplete example</span>
+                <span class="ex-name">Default</span>
+                <span class="badge ok">story ok</span>
               </div>
               
               
+              <pre><code>&lt;script lang=&quot;ts&quot; setup&gt;
+import FSTimeField from &#39;@dative-gpi/foundation-shared-components/components/fields/FSTimeField.vue&#39;;
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;FSTimeField label=&quot;Time&quot; /&gt;
+&lt;/template&gt;</code></pre>
               
-              <div class="snippet-warning">No static snippet: the `render` function could not be resolved statically.</div>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Variations</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>&lt;template&gt;
+  &lt;FSCol&gt;
+    &lt;FSText
+      font=&quot;text-h2&quot;
+      :color=&quot;ColorEnum.Error&quot;
+    &gt;
+      {{ $tr(&quot;ui.examples.deprecated-use-fstimestepfield-instead&quot;, &quot;DEPRECATED : use FSTimeStepField instead&quot;) }}
+    &lt;/FSText&gt;
+    &lt;FSTimeField
+      :label=&quot;$tr(&#39;ui.examples.time&#39;, &#39;Time&#39;)&quot;
+      v-model=&quot;value1&quot;
+    /&gt;
+    &lt;FSDivider /&gt;
+    &lt;FSTimeField
+      :label=&quot;$tr(&#39;ui.examples.required-time-with-description&#39;, &#39;Required time, with description&#39;)&quot;
+      :description=&quot;$tr(&#39;ui.examples.description-for-this-field&#39;, &#39;Description for this field&#39;)&quot;
+      :required=&quot;true&quot;
+      v-model=&quot;value2&quot;
+    /&gt;
+    &lt;FSDivider /&gt;
+    &lt;FSTimeField
+      :label=&quot;$tr(&#39;ui.examples.disabled-time-with-description&#39;, &#39;Disabled time, with description&#39;)&quot;
+      :description=&quot;$tr(&#39;ui.examples.description&#39;, &#39;description&#39;)&quot;
+      :disabled=&quot;true&quot;
+      v-model=&quot;value3&quot;
+    /&gt;
+  &lt;/FSCol&gt;
+&lt;/template&gt;
+
+&lt;script lang=&quot;ts&quot;&gt;
+import { defineComponent, ref } from &quot;vue&quot;;
+
+import { ColorEnum } from &quot;@dative-gpi/foundation-shared-components/models&quot;;
+
+export default defineComponent({
+  name: &quot;TimeFieldVariations&quot;,
+  setup() {
+    const value1 = ref&lt;number | null&gt;(null);
+    const value2 = ref(3600);
+    const value3 = ref(691200);
+
+    return {
+      ColorEnum,
+      value1,
+      value2,
+      value3
+    };
+  }
+});
+&lt;/script&gt;
+</code></pre>
+              
             </div>
             <div class="note ok">
               <div class="row">
                 <span class="ex-name">Rules</span>
-                <span class="badge info">incomplete example</span>
+                <span class="badge ok">story ok</span>
               </div>
               
               
+              <pre><code>&lt;template&gt;
+  &lt;FSForm
+    v-model=&quot;valid&quot;
+  &gt;
+    &lt;FSCol&gt;
+      &lt;FSRow&gt;
+        &lt;FSText&gt;
+          Form validity: {{ valid ?? &quot;false&quot; }}
+        &lt;/FSText&gt;
+      &lt;/FSRow&gt;
+      &lt;FSDivider /&gt;
+      &lt;FSTimeField
+        :label=&quot;$tr(&#39;ui.examples.rules-required&#39;, &#39;Rules: required&#39;)&quot;
+        :rules=&quot;[TimeRules.required()]&quot;
+        :required=&quot;true&quot;
+        v-model=&quot;value1&quot;
+      /&gt;
+      &lt;FSDivider /&gt;
+      &lt;FSTimeField
+        :label=&quot;$tr(&#39;ui.examples.rules-max-120-seconds&#39;, &#39;Rules: max 120 seconds&#39;)&quot;
+        :rules=&quot;[TimeRules.max(120)]&quot;
+        v-model=&quot;value2&quot;
+      /&gt;
+      &lt;FSDivider /&gt;
+      &lt;FSTimeField
+        :label=&quot;$tr(&#39;ui.examples.rules-required-max-7200-seconds-min&#39;, &#39;Rules: required &amp; max 7200 seconds &amp; min 3600 seconds&#39;)&quot;
+        :rules=&quot;[TimeRules.required(), TimeRules.max(7200), TimeRules.min(3600)]&quot;
+        :required=&quot;true&quot;
+        v-model=&quot;value3&quot;
+      /&gt;
+    &lt;/FSCol&gt;
+  &lt;/FSForm&gt;
+&lt;/template&gt;
+
+&lt;script lang=&quot;ts&quot;&gt;
+import { defineComponent, ref } from &quot;vue&quot;;
+
+import { TimeRules } from &quot;@dative-gpi/foundation-shared-components/models&quot;;
+
+export default defineComponent({
+  name: &quot;TimeFieldRules&quot;,
+  setup() {
+    const valid = ref(false);
+    const value1 = ref&lt;number | null&gt;(null);
+    const value2 = ref(3660);
+    const value3 = ref&lt;number | null&gt;(null);
+
+    return {
+      TimeRules,
+      valid,
+      value1,
+      value2,
+      value3
+    };
+  }
+});
+&lt;/script&gt;
+</code></pre>
               
-              <div class="snippet-warning">No static snippet: `args: {
-  valid: false,
-  value1: null,
-  value2: 3660,
-  value3: null,
-  rules: TimeRules
-}` could not be resolved statically.</div>
             </div>
         </div>
     
@@ -35256,7 +37114,7 @@ export type FSTimelineItemSlots = {
   no-error
   has-info
   no-story-error
-  has-story-warning
+  no-story-warning
   
   no-doc-error"
   role="listitem"
@@ -35267,7 +37125,7 @@ export type FSTimelineItemSlots = {
       <div class="badges">
         <label for="c-188-shared-components-input-fields-timerangefield-props" class="badge ok as-toggle">API description</label>
         <label for="c-188-shared-components-input-fields-timerangefield-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-188-shared-components-input-fields-timerangefield-stories" class="badge ok as-toggle">1 story · 1 incomplete</label>
+        <label for="c-188-shared-components-input-fields-timerangefield-stories" class="badge ok as-toggle">2 stories</label>
         
         
       </div>
@@ -35385,13 +37243,106 @@ export type FSTimeRangeFieldExposed = {
           
             <div class="note ok">
               <div class="row">
-                <span class="ex-name">Variations</span>
-                <span class="badge info">incomplete example</span>
+                <span class="ex-name">Default</span>
+                <span class="badge ok">story ok</span>
               </div>
               
               
+              <pre><code>&lt;script lang=&quot;ts&quot; setup&gt;
+import { ref } from &quot;vue&quot;;
+import FSTimeRangeField from &#39;@dative-gpi/foundation-shared-components/components/fields/FSTimeRangeField.vue&#39;;
+
+const modelValue = ref({
+  startDay: 0,
+  startHour: 22,
+  startMinute: 0,
+  endDay: 0,
+  endHour: 6,
+  endMinute: 0,
+  variant: 2
+});
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;FSTimeRangeField label=&quot;Time range&quot; v-model=&quot;modelValue&quot; showVariant /&gt;
+&lt;/template&gt;</code></pre>
               
-              <div class="snippet-warning">No static snippet: the `render` function could not be resolved statically.</div>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Variations</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>&lt;template&gt;
+  &lt;FSCol&gt;
+    &lt;FSTimeRangeField
+      :label=&quot;$tr(&#39;ui.examples.time-range&#39;, &#39;Time Range&#39;)&quot;
+      :showVariant=&quot;true&quot;
+      v-model=&quot;value0&quot;
+    /&gt;
+    &lt;FSDivider /&gt;
+    &lt;FSTimeRangeField
+      :label=&quot;$tr(&#39;ui.examples.required-time-range-with-description&#39;, &#39;Required time Range, with description&#39;)&quot;
+      :description=&quot;$tr(&#39;ui.examples.description-for-this-field&#39;, &#39;Description for this field&#39;)&quot;
+      :required=&quot;true&quot;
+      v-model=&quot;value1&quot;
+    /&gt;
+    &lt;FSDivider /&gt;
+    &lt;FSTimeRangeField
+      :label=&quot;$tr(&#39;ui.examples.disabled-time-range-with-description&#39;, &#39;Disabled time Range, with description&#39;)&quot;
+      :description=&quot;$tr(&#39;ui.examples.description&#39;, &#39;description&#39;)&quot;
+      :disabled=&quot;true&quot;
+      v-model=&quot;value2&quot;
+    /&gt;
+  &lt;/FSCol&gt;
+&lt;/template&gt;
+
+&lt;script lang=&quot;ts&quot;&gt;
+import { defineComponent, ref } from &quot;vue&quot;;
+
+export default defineComponent({
+  name: &quot;TimeRangeFieldVariations&quot;,
+  setup() {
+    const value0 = ref({
+      startDay: 0,
+      startHour: 22,
+      startMinute: 0,
+      endDay: 0,
+      endHour: 0,
+      endMinute: 0,
+      variant: 2
+    });
+    const value1 = ref({
+      startDay: 0,
+      startHour: 0,
+      startMinute: 0,
+      endDay: 0,
+      endHour: 0,
+      endMinute: 0,
+      variant: 1
+    });
+    const value2 = ref({
+      startDay: 1,
+      startHour: 1,
+      startMinute: 0,
+      endDay: 2,
+      endHour: 2,
+      endMinute: 0,
+      variant: 1
+    });
+
+    return {
+      value0,
+      value1,
+      value2
+    };
+  }
+});
+&lt;/script&gt;
+</code></pre>
+              
             </div>
         </div>
     
@@ -35888,7 +37839,7 @@ export default defineComponent({
   no-error
   has-info
   no-story-error
-  has-story-warning
+  no-story-warning
   
   no-doc-error"
   role="listitem"
@@ -35899,7 +37850,7 @@ export default defineComponent({
       <div class="badges">
         <label for="c-191-shared-components-input-fields-translatefield-props" class="badge ok as-toggle">API description</label>
         <label for="c-191-shared-components-input-fields-translatefield-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-191-shared-components-input-fields-translatefield-stories" class="badge ok as-toggle">2 stories · 2 incomplete</label>
+        <label for="c-191-shared-components-input-fields-translatefield-stories" class="badge ok as-toggle">3 stories</label>
         
         
       </div>
@@ -36021,30 +37972,149 @@ export type FSTranslateFieldExposed = {
           
             <div class="note ok">
               <div class="row">
-                <span class="ex-name">Variations</span>
-                <span class="badge info">incomplete example</span>
+                <span class="ex-name">Default</span>
+                <span class="badge ok">story ok</span>
               </div>
               
               
+              <pre><code>&lt;script lang=&quot;ts&quot; setup&gt;
+import { ref } from &quot;vue&quot;;
+import FSTranslateField from &#39;@dative-gpi/foundation-shared-components/components/fields/FSTranslateField.vue&#39;;
+
+const modelValue = ref(&quot;Hello there&quot;);
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;FSTranslateField label=&quot;Translated text&quot; v-model=&quot;modelValue&quot; /&gt;
+&lt;/template&gt;</code></pre>
               
-              <div class="snippet-warning">No static snippet: the `render` function could not be resolved statically.</div>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Variations</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>&lt;template&gt;
+  &lt;FSCol&gt;
+    &lt;FSTranslateField
+      :label=&quot;$tr(&#39;ui.examples.translation&#39;, &#39;Translation&#39;)&quot;
+      v-model=&quot;value1&quot;
+      v-model:translations=&quot;translations1&quot;
+    /&gt;
+    &lt;FSDivider /&gt;
+    &lt;FSTranslateField
+      :label=&quot;$tr(&#39;ui.examples.required-translation-with-description&#39;, &#39;Required translation, with description&#39;)&quot;
+      :description=&quot;$tr(&#39;ui.examples.description-for-this-field&#39;, &#39;Description for this field&#39;)&quot;
+      :required=&quot;true&quot;
+      v-model=&quot;value2&quot;
+      v-model:translations=&quot;translations2&quot;
+    /&gt;
+    &lt;FSDivider /&gt;
+    &lt;FSTranslateField
+      :label=&quot;$tr(&#39;ui.examples.disabled-translation-with-description&#39;, &#39;Disabled translation, with description&#39;)&quot;
+      :description=&quot;$tr(&#39;ui.examples.description&#39;, &#39; description&#39;)&quot;
+      :disabled=&quot;true&quot;
+      v-model=&quot;value3&quot;
+      v-model:translations=&quot;translations3&quot;
+    /&gt;
+  &lt;/FSCol&gt;
+&lt;/template&gt;
+
+&lt;script lang=&quot;ts&quot;&gt;
+import { defineComponent, ref } from &quot;vue&quot;;
+
+import type { Translation } from &quot;@dative-gpi/foundation-shared-components/models&quot;;
+
+export default defineComponent({
+  name: &quot;TranslateFieldVariations&quot;,
+  setup() {
+    const value1 = ref&lt;string | null&gt;(null);
+    const translations1 = ref&lt;Translation[]&gt;([]);
+    const value2 = ref(&quot;Hello there&quot;);
+    const translations2 = ref([{ languageCode: &quot;fr-FR&quot;, label: &quot;Bonjour ici&quot; }]);
+    const value3 = ref(&quot;General Kenobi&quot;);
+    const translations3 = ref&lt;Translation[]&gt;([]);
+
+    return {
+      translations1,
+      translations2,
+      translations3,
+      value1,
+      value2,
+      value3
+    };
+  }
+});
+&lt;/script&gt;
+</code></pre>
+              
             </div>
             <div class="note ok">
               <div class="row">
                 <span class="ex-name">Rules</span>
-                <span class="badge info">incomplete example</span>
+                <span class="badge ok">story ok</span>
               </div>
               
               
+              <pre><code>&lt;template&gt;
+  &lt;FSForm
+    v-model=&quot;valid&quot;
+  &gt;
+    &lt;FSCol&gt;
+      &lt;FSRow&gt;
+        &lt;FSText&gt;
+          Form validity: {{ valid ?? &quot;false&quot; }}
+        &lt;/FSText&gt;
+      &lt;/FSRow&gt;
+      &lt;FSDivider /&gt;
+      &lt;FSTranslateField
+        :label=&quot;$tr(&#39;ui.examples.rules-required-min-10-characters&#39;, &#39;Rules: required &amp; min 10 characters&#39;)&quot;
+        :rules=&quot;[TextRules.required(), TextRules.min(10)]&quot;
+        :required=&quot;true&quot;
+        v-model=&quot;value1&quot;
+        v-model:translations=&quot;translations1&quot;
+      /&gt;
+      &lt;FSDivider /&gt;
+      &lt;FSTranslateField
+        :label=&quot;$tr(&#39;ui.examples.rules-max-10-characters&#39;, &#39;Rules: max 10 characters&#39;)&quot;
+        :rules=&quot;[TextRules.max(10)]&quot;
+        :required=&quot;true&quot;
+        v-model=&quot;value2&quot;
+        v-model:translations=&quot;translations2&quot;
+      /&gt;
+    &lt;/FSCol&gt;
+  &lt;/FSForm&gt;
+&lt;/template&gt;
+
+&lt;script lang=&quot;ts&quot;&gt;
+import { defineComponent, ref } from &quot;vue&quot;;
+
+import { TextRules, type Translation } from &quot;@dative-gpi/foundation-shared-components/models&quot;;
+
+export default defineComponent({
+  name: &quot;TranslateFieldRules&quot;,
+  setup() {
+    const valid = ref(false);
+    const value1 = ref(&quot;&quot;);
+    const translations1 = ref&lt;Translation[]&gt;([]);
+    const value2 = ref(&quot;&quot;);
+    const translations2 = ref&lt;Translation[]&gt;([]);
+
+    return {
+      TextRules,
+      translations1,
+      translations2,
+      valid,
+      value1,
+      value2
+    };
+  }
+});
+&lt;/script&gt;
+</code></pre>
               
-              <div class="snippet-warning">No static snippet: `args: {
-  valid: false,
-  value1: &quot;&quot;,
-  translations1: null,
-  value2: &quot;&quot;,
-  translations2: null,
-  rules: TextRules
-}` could not be resolved statically.</div>
             </div>
         </div>
     
@@ -36199,7 +38269,7 @@ export type FSTranslateRichTextFieldExposed = {
   no-error
   has-info
   no-story-error
-  has-story-warning
+  no-story-warning
   
   no-doc-error"
   role="listitem"
@@ -36210,7 +38280,7 @@ export type FSTranslateRichTextFieldExposed = {
       <div class="badges">
         <label for="c-193-shared-components-input-fields-translatetextarea-props" class="badge ok as-toggle">API description</label>
         <label for="c-193-shared-components-input-fields-translatetextarea-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-193-shared-components-input-fields-translatetextarea-stories" class="badge ok as-toggle">2 stories · 2 incomplete</label>
+        <label for="c-193-shared-components-input-fields-translatetextarea-stories" class="badge ok as-toggle">3 stories</label>
         
         
       </div>
@@ -36331,30 +38401,151 @@ export type FSTranslateTextAreaExposed = {
           
             <div class="note ok">
               <div class="row">
-                <span class="ex-name">Variations</span>
-                <span class="badge info">incomplete example</span>
+                <span class="ex-name">Default</span>
+                <span class="badge ok">story ok</span>
               </div>
               
               
+              <pre><code>&lt;script lang=&quot;ts&quot; setup&gt;
+import { ref } from &quot;vue&quot;;
+import FSTranslateTextArea from &#39;@dative-gpi/foundation-shared-components/components/fields/FSTranslateTextArea.vue&#39;;
+
+const modelValue = ref(&quot;Hello there&quot;);
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;FSTranslateTextArea label=&quot;Translated text&quot; v-model=&quot;modelValue&quot; /&gt;
+&lt;/template&gt;</code></pre>
               
-              <div class="snippet-warning">No static snippet: the `render` function could not be resolved statically.</div>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Variations</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>&lt;template&gt;
+  &lt;FSCol&gt;
+    &lt;FSTranslateTextArea
+      :label=&quot;$tr(&#39;ui.examples.translation&#39;, &#39;Translation&#39;)&quot;
+      v-model=&quot;value1&quot;
+      v-model:translations=&quot;translations1&quot;
+      :rows=&quot;4&quot;
+    /&gt;
+    &lt;FSDivider /&gt;
+    &lt;FSTranslateTextArea
+      :label=&quot;$tr(&#39;ui.examples.required-translation-with-description&#39;, &#39;Required translation, with description&#39;)&quot;
+      :description=&quot;$tr(&#39;ui.examples.description-for-this-field&#39;, &#39;Description for this field&#39;)&quot;
+      :required=&quot;true&quot;
+      :autoGrow=&quot;false&quot;
+      v-model=&quot;value2&quot;
+      v-model:translations=&quot;translations2&quot;
+    /&gt;
+    &lt;FSDivider /&gt;
+    &lt;FSTranslateTextArea
+      :label=&quot;$tr(&#39;ui.examples.disabled-translation-with-description&#39;, &#39;Disabled translation, with description&#39;)&quot;
+      :description=&quot;$tr(&#39;ui.examples.description&#39;, &#39;description&#39;)&quot;
+      :disabled=&quot;true&quot;
+      v-model=&quot;value3&quot;
+      v-model:translations=&quot;translations3&quot;
+    /&gt;
+  &lt;/FSCol&gt;
+&lt;/template&gt;
+
+&lt;script lang=&quot;ts&quot;&gt;
+import { defineComponent, ref } from &quot;vue&quot;;
+
+import type { Translation } from &quot;@dative-gpi/foundation-shared-components/models&quot;;
+
+export default defineComponent({
+  name: &quot;TranslateTextAreaVariations&quot;,
+  setup() {
+    const value1 = ref&lt;string | null&gt;(null);
+    const translations1 = ref&lt;Translation[]&gt;([]);
+    const value2 = ref(&quot;Hello there&quot;);
+    const translations2 = ref([{ languageCode: &quot;fr-FR&quot;, label: &quot;Bonjour ici&quot; }]);
+    const value3 = ref(&quot;General Kenobi&quot;);
+    const translations3 = ref&lt;Translation[]&gt;([]);
+
+    return {
+      translations1,
+      translations2,
+      translations3,
+      value1,
+      value2,
+      value3
+    };
+  }
+});
+&lt;/script&gt;
+</code></pre>
+              
             </div>
             <div class="note ok">
               <div class="row">
                 <span class="ex-name">Rules</span>
-                <span class="badge info">incomplete example</span>
+                <span class="badge ok">story ok</span>
               </div>
               
               
+              <pre><code>&lt;template&gt;
+  &lt;FSForm
+    v-model=&quot;valid&quot;
+  &gt;
+    &lt;FSCol&gt;
+      &lt;FSRow&gt;
+        &lt;FSText&gt;
+          Form validity: {{ valid ?? &quot;false&quot; }}
+        &lt;/FSText&gt;
+      &lt;/FSRow&gt;
+      &lt;FSDivider /&gt;
+      &lt;FSTranslateTextArea
+        :label=&quot;$tr(&#39;ui.examples.rules-required-min-10-characters&#39;, &#39;Rules: required &amp; min 10 characters&#39;)&quot;
+        :rules=&quot;[TextRules.required(), TextRules.min(10)]&quot;
+        :required=&quot;true&quot;
+        v-model=&quot;value1&quot;
+        v-model:translations=&quot;translations1&quot;
+      /&gt;
+      &lt;FSDivider /&gt;
+      &lt;FSTranslateTextArea
+        :label=&quot;$tr(&#39;ui.examples.rules-max-10-characters&#39;, &#39;Rules: max 10 characters&#39;)&quot;
+        :rules=&quot;[TextRules.max(10)]&quot;
+        :required=&quot;true&quot;
+        v-model=&quot;value2&quot;
+        v-model:translations=&quot;translations2&quot;
+      /&gt;
+    &lt;/FSCol&gt;
+  &lt;/FSForm&gt;
+&lt;/template&gt;
+
+&lt;script lang=&quot;ts&quot;&gt;
+import { defineComponent, ref } from &quot;vue&quot;;
+
+import { TextRules, type Translation } from &quot;@dative-gpi/foundation-shared-components/models&quot;;
+
+export default defineComponent({
+  name: &quot;TranslateTextAreaRules&quot;,
+  setup() {
+    const valid = ref(false);
+    const value1 = ref(&quot;&quot;);
+    const translations1 = ref&lt;Translation[]&gt;([]);
+    const value2 = ref(&quot;&quot;);
+    const translations2 = ref&lt;Translation[]&gt;([]);
+
+    return {
+      TextRules,
+      translations1,
+      translations2,
+      valid,
+      value1,
+      value2
+    };
+  }
+});
+&lt;/script&gt;
+</code></pre>
               
-              <div class="snippet-warning">No static snippet: `args: {
-  valid: false,
-  value1: &quot;&quot;,
-  translations1: null,
-  value2: &quot;&quot;,
-  translations2: null,
-  rules: TextRules
-}` could not be resolved statically.</div>
             </div>
         </div>
     
@@ -36569,7 +38760,7 @@ export default defineComponent({
   no-error
   has-info
   no-story-error
-  has-story-warning
+  no-story-warning
   
   no-doc-error"
   role="listitem"
@@ -36580,7 +38771,7 @@ export default defineComponent({
       <div class="badges">
         <label for="c-195-shared-components-input-fields-treeviewfield-props" class="badge ok as-toggle">API description</label>
         <label for="c-195-shared-components-input-fields-treeviewfield-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-195-shared-components-input-fields-treeviewfield-stories" class="badge ok as-toggle">2 stories · 2 incomplete</label>
+        <label for="c-195-shared-components-input-fields-treeviewfield-stories" class="badge ok as-toggle">3 stories</label>
         
         
       </div>
@@ -36722,52 +38913,210 @@ export type FSTreeViewFieldExposed = {
           
             <div class="note ok">
               <div class="row">
-                <span class="ex-name">Variations</span>
-                <span class="badge info">incomplete example</span>
+                <span class="ex-name">Default</span>
+                <span class="badge ok">story ok</span>
               </div>
               
               
+              <pre><code>&lt;script lang=&quot;ts&quot; setup&gt;
+import FSTreeViewField from &#39;@dative-gpi/foundation-shared-components/components/fields/FSTreeViewField.vue&#39;;
+
+const items = [
+  { id: 0, label: &quot;Group 1&quot;, icon: &quot;mdi-account&quot; },
+  { id: 1, label: &quot;Group 2&quot; },
+  { id: 2, label: &quot;Child of group 1&quot;, parentId: 0 }
+];
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;FSTreeViewField :items=&quot;items&quot; label=&quot;Tree view&quot; /&gt;
+&lt;/template&gt;</code></pre>
               
-              <div class="snippet-warning">No static snippet: the `render` function could not be resolved statically.</div>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Variations</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>&lt;template&gt;
+  &lt;FSCol&gt;
+    &lt;FSTreeViewField
+      :label=&quot;$tr(&#39;ui.examples.tree-view&#39;, &#39;Tree view&#39;)&quot;
+      :items=&quot;items&quot;
+      v-model=&quot;value1&quot;
+    /&gt;
+    &lt;FSDivider /&gt;
+    &lt;FSTreeViewField
+      :label=&quot;$tr(&#39;ui.examples.multiple-tree-view&#39;, &#39;Multiple tree view&#39;)&quot;
+      :items=&quot;items&quot;
+      :multiple=&quot;true&quot;
+      v-model=&quot;value2&quot;
+    /&gt;
+    &lt;FSDivider /&gt;
+    &lt;FSTreeViewField
+      :label=&quot;$tr(&#39;ui.examples.required-tree-view-with-description&#39;, &#39;Required tree view, with description&#39;)&quot;
+      :description=&quot;$tr(&#39;ui.examples.description-for-this-field&#39;, &#39;Description for this field&#39;)&quot;
+      :required=&quot;true&quot;
+      :items=&quot;items&quot;
+      v-model=&quot;value3&quot;
+    /&gt;
+    &lt;FSDivider /&gt;
+    &lt;FSTreeViewField
+      :label=&quot;$tr(&#39;ui.examples.disabled-tree-view-with-description&#39;, &#39;Disabled tree view, with description&#39;)&quot;
+      :description=&quot;$tr(&#39;ui.examples.description&#39;, &#39;description&#39;)&quot;
+      :disabled=&quot;true&quot;
+      :items=&quot;items&quot;
+      v-model=&quot;value4&quot;
+    /&gt;
+  &lt;/FSCol&gt;
+&lt;/template&gt;
+
+&lt;script lang=&quot;ts&quot;&gt;
+import { defineComponent, ref } from &quot;vue&quot;;
+
+export default defineComponent({
+  name: &quot;TreeViewFieldVariations&quot;,
+  setup() {
+    const items = [{
+      id: 0,
+      label: &quot;Group 1&quot;,
+      icon: &quot;mdi-account&quot;
+    }, {
+      id: 1,
+      label: &quot;Group 2&quot;
+    }, {
+      id: 2,
+      label: &quot;Group 3&quot;
+    }, {
+      id: 3,
+      label: &quot;Group 4&quot;,
+      parentId: 0
+    }, {
+      id: 4,
+      label: &quot;Group 5&quot;,
+      parentId: 0
+    }, {
+      id: 5,
+      label: &quot;Group 6&quot;,
+      parentId: 3
+    }];
+    const value1 = ref&lt;number | null&gt;(null);
+    const value2 = ref([&quot;0&quot;, &quot;1&quot;, &quot;2&quot;]);
+    const value3 = ref(&quot;2&quot;);
+    const value4 = ref(&quot;2&quot;);
+
+    return {
+      items,
+      value1,
+      value2,
+      value3,
+      value4
+    };
+  }
+});
+&lt;/script&gt;
+</code></pre>
+              
             </div>
             <div class="note ok">
               <div class="row">
                 <span class="ex-name">Rules</span>
-                <span class="badge info">incomplete example</span>
+                <span class="badge ok">story ok</span>
               </div>
               
               
+              <pre><code>&lt;template&gt;
+  &lt;FSForm
+    v-model=&quot;valid&quot;
+    variant=&quot;standard&quot;
+  &gt;
+    &lt;FSCol&gt;
+      &lt;FSRow&gt;
+        &lt;FSText&gt;
+          Form validity: {{ valid ?? &quot;false&quot; }}
+        &lt;/FSText&gt;
+      &lt;/FSRow&gt;
+      &lt;FSDivider /&gt;
+      &lt;FSTreeViewField
+        :label=&quot;$tr(&#39;ui.examples.rules-required&#39;, &#39;Rules: required&#39;)&quot;
+        :rules=&quot;[TreeViewRules.required()]&quot;
+        :items=&quot;items&quot;
+        :required=&quot;true&quot;
+        v-model=&quot;value1&quot;
+      /&gt;
+      &lt;FSDivider /&gt;
+      &lt;FSTreeViewField
+        :label=&quot;$tr(&#39;ui.examples.rules-min-2-options&#39;, &#39;Rules: min 2 options&#39;)&quot;
+        :rules=&quot;[TreeViewRules.min(2)]&quot;
+        :items=&quot;items&quot;
+        :multiple=&quot;true&quot;
+        :required=&quot;true&quot;
+        v-model=&quot;value2&quot;
+      /&gt;
+      &lt;FSDivider /&gt;
+      &lt;FSTreeViewField
+        :label=&quot;$tr(&#39;ui.examples.rules-required-min-2-options-max&#39;, &#39;Rules: required &amp; min 2 options &amp; max 3 options&#39;)&quot;
+        :rules=&quot;[TreeViewRules.required(), TreeViewRules.min(2), TreeViewRules.max(3)]&quot;
+        :items=&quot;items&quot;
+        :multiple=&quot;true&quot;
+        :required=&quot;true&quot;
+        v-model=&quot;value3&quot;
+      /&gt;
+    &lt;/FSCol&gt;
+  &lt;/FSForm&gt;
+&lt;/template&gt;
+
+&lt;script lang=&quot;ts&quot;&gt;
+import { defineComponent, ref } from &quot;vue&quot;;
+
+import { TreeViewRules } from &quot;@dative-gpi/foundation-shared-components/models&quot;;
+
+export default defineComponent({
+  name: &quot;TreeViewFieldRules&quot;,
+  setup() {
+    const valid = ref(false);
+    const items = [{
+      id: 0,
+      label: &quot;Group 1&quot;,
+      icon: &quot;mdi-account&quot;
+    }, {
+      id: 1,
+      label: &quot;Group 2&quot;
+    }, {
+      id: 2,
+      label: &quot;Group 3&quot;
+    }, {
+      id: 3,
+      label: &quot;Group 4&quot;,
+      parentId: 0
+    }, {
+      id: 4,
+      label: &quot;Group 5&quot;,
+      parentId: 0
+    }, {
+      id: 5,
+      label: &quot;Group 6&quot;,
+      parentId: 3
+    }];
+    const value1 = ref&lt;number | null&gt;(null);
+    const value2 = ref&lt;number[]&gt;([]);
+    const value3 = ref&lt;number[]&gt;([]);
+
+    return {
+      TreeViewRules,
+      items,
+      valid,
+      value1,
+      value2,
+      value3
+    };
+  }
+});
+&lt;/script&gt;
+</code></pre>
               
-              <div class="snippet-warning">No static snippet: `args: {
-  valid: false,
-  items: [{
-    id: 0,
-    label: &quot;Group 1&quot;,
-    icon: &quot;mdi-account&quot;
-  }, {
-    id: 1,
-    label: &quot;Group 2&quot;
-  }, {
-    id: 2,
-    label: &quot;Group 3&quot;
-  }, {
-    id: 3,
-    label: &quot;Group 4&quot;,
-    parentId: 0
-  }, {
-    id: 4,
-    label: &quot;Group 5&quot;,
-    parentId: 0
-  }, {
-    id: 5,
-    label: &quot;Group 6&quot;,
-    parentId: 3
-  }],
-  value1: null,
-  value2: null,
-  value3: null,
-  rules: TreeViewRules
-}` could not be resolved statically.</div>
             </div>
         </div>
     

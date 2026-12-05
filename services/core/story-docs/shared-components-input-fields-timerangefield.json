@@ -5,10 +5,51 @@
       "name": "FSTimeRangeField",
       "path": "./src/stories/shared/inputFields/TimeRangeField.stories.ts",
       "stories": {
+        "shared-components-input-fields-timerangefield--default": {
+          "id": "shared-components-input-fields-timerangefield--default",
+          "name": "Default",
+          "snippet": "<script lang=\"ts\" setup>\nimport { ref } from \"vue\";\nimport FSTimeRangeField from '@dative-gpi/foundation-shared-components/components/fields/FSTimeRangeField.vue';\n\nconst modelValue = ref({\n  startDay: 0,\n  startHour: 22,\n  startMinute: 0,\n  endDay: 0,\n  endHour: 6,\n  endMinute: 0,\n  variant: 2\n});\n</script>\n\n<template>\n  <FSTimeRangeField label=\"Time range\" v-model=\"modelValue\" showVariant />\n</template>",
+          "template": [
+            "<script lang=\"ts\" setup>\nimport { ref } from \"vue\";\nimport FSTimeRangeField from '@dative-gpi/foundation-shared-components/components/fields/FSTimeRangeField.vue';\n\nconst modelValue = ref(",
+            {
+              "kind": "value",
+              "in": "script",
+              "arg": "modelValue",
+              "text": "{\n  startDay: 0,\n  startHour: 22,\n  startMinute: 0,\n  endDay: 0,\n  endHour: 6,\n  endMinute: 0,\n  variant: 2\n}"
+            },
+            ");\n</script>\n\n<template>\n  <FSTimeRangeField",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": " label=\"Time range\"",
+              "space": " "
+            },
+            " v-model=\"modelValue\"",
+            {
+              "kind": "attr",
+              "arg": "showVariant",
+              "text": " showVariant",
+              "space": " "
+            },
+            {
+              "kind": "props",
+              "except": [
+                "label",
+                "showVariant",
+                "modelValue"
+              ],
+              "separator": " ",
+              "spread": true,
+              "text": "",
+              "space": " "
+            },
+            " />\n</template>"
+          ]
+        },
         "shared-components-input-fields-timerangefield--variations": {
           "id": "shared-components-input-fields-timerangefield--variations",
           "name": "Variations",
-          "warning": "No static snippet: the `render` function could not be resolved statically."
+          "snippet": "<template>\n  <FSCol>\n    <FSTimeRangeField\n      :label=\"$tr('ui.examples.time-range', 'Time Range')\"\n      :showVariant=\"true\"\n      v-model=\"value0\"\n    />\n    <FSDivider />\n    <FSTimeRangeField\n      :label=\"$tr('ui.examples.required-time-range-with-description', 'Required time Range, with description')\"\n      :description=\"$tr('ui.examples.description-for-this-field', 'Description for this field')\"\n      :required=\"true\"\n      v-model=\"value1\"\n    />\n    <FSDivider />\n    <FSTimeRangeField\n      :label=\"$tr('ui.examples.disabled-time-range-with-description', 'Disabled time Range, with description')\"\n      :description=\"$tr('ui.examples.description', 'description')\"\n      :disabled=\"true\"\n      v-model=\"value2\"\n    />\n  </FSCol>\n</template>\n\n<script lang=\"ts\">\nimport { defineComponent, ref } from \"vue\";\n\nexport default defineComponent({\n  name: \"TimeRangeFieldVariations\",\n  setup() {\n    const value0 = ref({\n      startDay: 0,\n      startHour: 22,\n      startMinute: 0,\n      endDay: 0,\n      endHour: 0,\n      endMinute: 0,\n      variant: 2\n    });\n    const value1 = ref({\n      startDay: 0,\n      startHour: 0,\n      startMinute: 0,\n      endDay: 0,\n      endHour: 0,\n      endMinute: 0,\n      variant: 1\n    });\n    const value2 = ref({\n      startDay: 1,\n      startHour: 1,\n      startMinute: 0,\n      endDay: 2,\n      endHour: 2,\n      endMinute: 0,\n      variant: 1\n    });\n\n    return {\n      value0,\n      value1,\n      value2\n    };\n  }\n});\n</script>\n"
         }
       }
     }

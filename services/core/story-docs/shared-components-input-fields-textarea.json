@@ -5,15 +5,40 @@
       "name": "FSTextArea",
       "path": "./src/stories/shared/inputFields/TextArea.stories.ts",
       "stories": {
+        "shared-components-input-fields-textarea--default": {
+          "id": "shared-components-input-fields-textarea--default",
+          "name": "Default",
+          "snippet": "<script lang=\"ts\" setup>\nimport FSTextArea from '@dative-gpi/foundation-shared-components/components/fields/FSTextArea.vue';\n</script>\n\n<template>\n  <FSTextArea label=\"Text\" />\n</template>",
+          "template": [
+            "<script lang=\"ts\" setup>\nimport FSTextArea from '@dative-gpi/foundation-shared-components/components/fields/FSTextArea.vue';\n</script>\n\n<template>\n  <FSTextArea",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": " label=\"Text\"",
+              "space": " "
+            },
+            {
+              "kind": "props",
+              "except": [
+                "label"
+              ],
+              "separator": " ",
+              "spread": true,
+              "text": "",
+              "space": " "
+            },
+            " />\n</template>"
+          ]
+        },
         "shared-components-input-fields-textarea--variations": {
           "id": "shared-components-input-fields-textarea--variations",
           "name": "Variations",
-          "warning": "No static snippet: the `render` function could not be resolved statically."
+          "snippet": "<template>\n  <FSCol>\n    <FSTextArea\n      :label=\"$tr('ui.examples.text-auto-grow', 'Text, auto grow')\"\n      v-model=\"value1\"\n    />\n    <FSDivider />\n    <FSTextArea\n      :label=\"$tr('ui.examples.text-2-rows', 'Text, 2 rows')\"\n      :autoGrow=\"false\"\n      :rows=\"2\"\n      v-model=\"value2\"\n    />\n    <FSDivider />\n    <FSTextArea\n      :label=\"$tr('ui.examples.disabled-text-1-row', 'Disabled text, 1 row')\"\n      :description=\"$tr('ui.examples.disabled-description', 'Disabled description')\"\n      :disabled=\"true\"\n      :autoGrow=\"false\"\n      :rows=\"1\"\n      v-model=\"value3\"\n    />\n  </FSCol>\n</template>\n\n<script lang=\"ts\">\nimport { defineComponent, ref } from \"vue\";\n\nexport default defineComponent({\n  name: \"TextAreaVariations\",\n  setup() {\n    const value1 = ref<string | null>(null);\n    const value2 = ref(\"Hello there\");\n    const value3 = ref(\"General Kenobi\\r\\nYou are a bold one!\");\n\n    return {\n      value1,\n      value2,\n      value3\n    };\n  }\n});\n</script>\n"
         },
         "shared-components-input-fields-textarea--rules": {
           "id": "shared-components-input-fields-textarea--rules",
           "name": "Rules",
-          "warning": "No static snippet: `args: {\n  valid: false,\n  value1: \"\",\n  value2: \"\",\n  value3: \"\",\n  rules: TextRules\n}` could not be resolved statically."
+          "snippet": "<template>\n  <FSForm\n    v-model=\"valid\"\n  >\n    <FSCol>\n      <FSRow>\n        <FSText>\n          Form validity: {{ valid ?? \"false\" }}\n        </FSText>\n      </FSRow>\n      <FSDivider />\n      <FSTextArea\n        :label=\"$tr('ui.examples.rules-required-min-10-characters', 'Rules: required & min 10 characters')\"\n        :rules=\"[TextRules.required(), TextRules.min(10)]\"\n        :required=\"true\"\n        v-model=\"value1\"\n      />\n      <FSDivider />\n      <FSTextArea\n        :label=\"$tr('ui.examples.rules-max-10-characters', 'Rules: max 10 characters')\"\n        :rules=\"[TextRules.max(10)]\"\n        :required=\"true\"\n        v-model=\"value2\"\n      />\n      <FSDivider />\n      <FSTextArea\n        :label=\"$tr('ui.examples.rules-required-min-10-characters-at', 'Rules: required & min 10 characters & at least one special & at least one uppercase & at least one lowercase & at least one digit')\"\n        :rules=\"[TextRules.required(), TextRules.min(10), TextRules.special(), TextRules.uppercase(), TextRules.lowercase(), TextRules.digit()]\"\n        :required=\"true\"\n        v-model=\"value3\"\n      />\n    </FSCol>\n  </FSForm>\n</template>\n\n<script lang=\"ts\">\nimport { defineComponent, ref } from \"vue\";\n\nimport { TextRules } from \"@dative-gpi/foundation-shared-components/models\";\n\nexport default defineComponent({\n  name: \"TextAreaRules\",\n  setup() {\n    const valid = ref(false);\n    const value1 = ref(\"\");\n    const value2 = ref(\"\");\n    const value3 = ref(\"\");\n\n    return {\n      TextRules,\n      valid,\n      value1,\n      value2,\n      value3\n    };\n  }\n});\n</script>\n"
         }
       }
     }

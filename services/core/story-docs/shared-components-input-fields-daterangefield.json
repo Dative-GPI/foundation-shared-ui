@@ -5,15 +5,52 @@
       "name": "FSDateRangeField",
       "path": "./src/stories/shared/inputFields/DateRangeField.stories.ts",
       "stories": {
+        "shared-components-input-fields-daterangefield--default": {
+          "id": "shared-components-input-fields-daterangefield--default",
+          "name": "Default",
+          "snippet": "<script lang=\"ts\" setup>\nimport FSDateRangeField from '@dative-gpi/foundation-shared-components/components/fields/FSDateRangeField.vue';\n</script>\n\n<template>\n  <FSDateRangeField label=\"Date range\" />\n</template>",
+          "template": [
+            "<script lang=\"ts\" setup>\nimport FSDateRangeField from '@dative-gpi/foundation-shared-components/components/fields/FSDateRangeField.vue';\n</script>\n\n<template>\n  <FSDateRangeField",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": " label=\"Date range\"",
+              "space": " "
+            },
+            {
+              "kind": "props",
+              "except": [
+                "label",
+                "prepend-inner"
+              ],
+              "separator": " ",
+              "spread": true,
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "slots",
+              "slots": [
+                "prepend-inner"
+              ],
+              "indent": "    ",
+              "spread": true,
+              "tag": "FSDateRangeField",
+              "closing": " />",
+              "text": " />"
+            },
+            "\n</template>"
+          ]
+        },
         "shared-components-input-fields-daterangefield--variations": {
           "id": "shared-components-input-fields-daterangefield--variations",
           "name": "Variations",
-          "warning": "No static snippet: `args: {\n  setTimeZone: useAppTimeZone().setAppTimeZone,\n  value1: null,\n  value2: [1704067200000, 1735603200000],\n  value3: [1704067200000, 1735603200000]\n}` could not be resolved statically."
+          "snippet": "<template>\n  <FSCol>\n    <FSRow>\n      <FSButton\n        :label=\"$tr('ui.examples.africa-abidjan', 'Africa/Abidjan')\"\n        @click=\"setTimeZone('Africa/Abidjan')\"\n      />\n      <FSButton\n        :label=\"$tr('ui.examples.europe-paris', 'Europe/Paris')\"\n        @click=\"setTimeZone('Europe/Paris')\"\n      />\n      <FSButton\n        :label=\"$tr('ui.examples.america-guatemala', 'America/Guatemala')\"\n        @click=\"setTimeZone('America/Guatemala')\"\n      />\n      <FSButton\n        :label=\"$tr('ui.examples.asia-kamchatka', 'Asia/Kamchatka')\"\n        @click=\"setTimeZone('Asia/Kamchatka')\"\n      />\n    </FSRow>\n    <FSDateRangeField\n      :label=\"$tr('ui.examples.date-range-primary-color', 'Date range, primary color')\"\n      v-model=\"value1\"\n    />\n    <FSDivider />\n    <FSDateRangeField\n      :label=\"$tr('ui.examples.required-date-range-warning-color-with', 'Required date range, warning color, with description')\"\n      :description=\"$tr('ui.examples.description-for-this-field', 'Description for this field')\"\n      :color=\"ColorEnum.Warning\"\n      :required=\"true\"\n      v-model=\"value2\"\n    />\n    <FSDivider />\n    <FSDateRangeField\n      :label=\"$tr('ui.examples.disabled-date-range-error-color-with', 'Disabled date range, error color, with description')\"\n      :color=\"ColorEnum.Error\"\n      :disabled=\"true\"\n      v-model=\"value3\"\n    />\n  </FSCol>\n</template>\n\n<script lang=\"ts\">\nimport { defineComponent, ref } from \"vue\";\n\nimport { ColorEnum } from \"@dative-gpi/foundation-shared-components/models\";\nimport { useAppTimeZone } from \"@dative-gpi/foundation-shared-services/composables\";\n\nexport default defineComponent({\n  name: \"DateRangeFieldVariations\",\n  setup() {\n    const setTimeZone = useAppTimeZone().setAppTimeZone;\n    const value1 = ref<number[] | null>(null);\n    const value2 = ref([1704067200000, 1735603200000]);\n    const value3 = ref([1704067200000, 1735603200000]);\n\n    return {\n      ColorEnum,\n      setTimeZone,\n      value1,\n      value2,\n      value3\n    };\n  }\n});\n</script>\n"
         },
         "shared-components-input-fields-daterangefield--rules": {
           "id": "shared-components-input-fields-daterangefield--rules",
           "name": "Rules",
-          "warning": "No static snippet: `args: {\n  valid: false,\n  value1: null,\n  value2: null,\n  value3: null,\n  rules: DateRules\n}` could not be resolved statically."
+          "snippet": "<template>\n  <FSForm\n    v-model=\"valid\"\n  >\n    <FSCol>\n      <FSRow>\n        <FSText>\n          Form validity: {{ valid ?? \"false\" }}\n        </FSText>\n      </FSRow>\n      <FSDivider />\n      <FSDateRangeField\n        :label=\"$tr('ui.examples.rules-required', 'Rules: required')\"\n        :rules=\"[DateRules.required()]\"\n        :required=\"true\"\n        v-model=\"value1\"\n      />\n      <FSDivider />\n      <FSDateRangeField\n        :label=\"$tr('ui.examples.rules-before-2024-01-31-00', 'Rules: before 2024-01-31 00:00')\"\n        :rules=\"[DateRules.max(1706738400000)]\"\n        :required=\"true\"\n        v-model=\"value2\"\n      />\n      <FSDivider />\n      <FSDateRangeField\n        :label=\"$tr('ui.examples.rules-required-before-2024-01-31', 'Rules: required & before 2024-01-31 00:00 & after 2024-01-02 00:00')\"\n        :rules=\"[DateRules.required(), DateRules.max(1706738400000), DateRules.min(1704146400000)]\"\n        :required=\"true\"\n        v-model=\"value3\"\n      />\n    </FSCol>\n  </FSForm>\n</template>\n\n<script lang=\"ts\">\nimport { defineComponent, ref } from \"vue\";\n\nimport { DateRules } from \"@dative-gpi/foundation-shared-components/models\";\n\nexport default defineComponent({\n  name: \"DateRangeFieldRules\",\n  setup() {\n    const valid = ref(false);\n    const value1 = ref<number[] | null>(null);\n    const value2 = ref<number[] | null>(null);\n    const value3 = ref<number[] | null>(null);\n\n    return {\n      DateRules,\n      valid,\n      value1,\n      value2,\n      value3\n    };\n  }\n});\n</script>\n"
         }
       }
     }
