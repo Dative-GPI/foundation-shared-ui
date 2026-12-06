@@ -5,9 +5,10 @@
     :submitButtonLabel="$tr('ui.common.validate', 'Validate')"
     :submitButtonColor="props.color"
     :modelValue="props.dialog"
-    :disabled="!canSave"
+    :disabled="!canSave || validForm === false"
     @update:modelValue="$emit('cancel')"
     @click:submitButton="onSubmit"
+    @update:isValidForm="validForm = $event"
   >
     <template
       #body
@@ -99,6 +100,8 @@ export default defineComponent({
     const { getUserOffset } = useAppTimeZone();
 
     const dialogFormRef = ref<InstanceType<typeof FSDialogForm> | null>(null);
+    // Après une soumission refusée, « Validate » reste désactivé tant que la saisie n'est pas valide.
+    const validForm = ref<boolean | null>(null);
 
     // FSClock donne des heures et minutes sans fuseau : l'heure d'un instant est celle du fuseau de l'utilisateur.
     const timeOf = (epoch: number): number => Math.floor((epoch + getUserOffset(epoch)) % (24 * 60 * 60 * 1000));
@@ -142,6 +145,7 @@ export default defineComponent({
       if (open) {
         edit();
         dialogFormRef.value?.resetFormValidation();
+        validForm.value = null;
       }
     });
 
@@ -154,6 +158,7 @@ export default defineComponent({
       rangeRules,
       canSave,
       dialogFormRef,
+      validForm,
       ColorEnum,
       onSubmit
     };

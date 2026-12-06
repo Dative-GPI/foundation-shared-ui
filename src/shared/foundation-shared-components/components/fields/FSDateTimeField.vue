@@ -77,6 +77,7 @@
               <FSForm
                 ref="formRef"
                 @submit="onSubmit"
+                v-model="validForm"
               >
                 <FSCol
                   width="hug"
@@ -97,7 +98,7 @@
                     width="100%"
                     :color="props.color"
                     :label="$tr('ui.common.validate', 'Validate')"
-                    :disabled="!canSave"
+                    :disabled="!canSave || validForm === false"
                   />
                 </FSCol>
               </FSForm>
@@ -197,6 +198,7 @@
               <FSForm
                 ref="formRef"
                 @submit="onSubmit"
+                v-model="validForm"
               >
                 <FSCol
                   width="hug"
@@ -217,7 +219,7 @@
                     width="100%"
                     :color="props.color"
                     :label="$tr('ui.common.validate', 'Validate')"
-                    :disabled="!canSave"
+                    :disabled="!canSave || validForm === false"
                   />
                 </FSCol>
               </FSForm>
@@ -313,6 +315,8 @@ export default defineComponent({
     const { isExtraSmall } = useBreakpoints();
 
     const formRef = ref<InstanceType<typeof FSForm> | null>(null);
+    // Après une soumission refusée, « Validate » reste désactivé tant que la saisie n'est pas valide.
+    const validForm = ref<boolean | null>(null);
     const dialog = ref(false);
     const menu = ref(false);
     const tabs = ref(0);
@@ -361,6 +365,7 @@ export default defineComponent({
       if (menu.value || dialog.value) {
         edit();
         formRef.value?.resetValidation();
+        validForm.value = null;
         return;
       }
       setTimeout(() => tabs.value = 0, 290);
@@ -374,6 +379,7 @@ export default defineComponent({
       actualParts,
       actualValue,
       formRef,
+      validForm,
       hasDate,
       canSave,
       messages,

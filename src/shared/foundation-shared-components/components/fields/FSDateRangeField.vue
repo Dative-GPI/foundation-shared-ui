@@ -46,8 +46,9 @@
     :title="props.label"
     :submitButtonLabel="$tr('ui.common.validate', 'Validate')"
     :submitButtonColor="props.color"
-    :disabled="!canSave"
+    :disabled="!canSave || validForm === false"
     @click:submitButton="onSubmit"
+    @update:isValidForm="validForm = $event"
     v-model="dialog"
   >
     <template
@@ -136,6 +137,8 @@ export default defineComponent({
     const { epochToShortDateFormat } = useDateFormat();
 
     const dialogFormRef = ref<InstanceType<typeof FSDialogForm> | null>(null);
+    // Après une soumission refusée, « Validate » reste désactivé tant que la saisie n'est pas valide.
+    const validForm = ref<boolean | null>(null);
     const dialog = ref(false);
 
     // Modification confirmée : la période se choisit dans le dialog sur une copie, reprise de la valeur à chaque ouverture ; le
@@ -180,6 +183,7 @@ export default defineComponent({
       if (open) {
         edit();
         dialogFormRef.value?.resetFormValidation();
+        validForm.value = null;
       }
     });
 
@@ -191,6 +195,7 @@ export default defineComponent({
       rangeRules,
       canSave,
       dialogFormRef,
+      validForm,
       validateOn,
       ColorEnum,
       messages,

@@ -72,9 +72,9 @@ export const ValidateKeepsValue: Story = {
   }
 };
 
-// Le menu est un formulaire, que le « Validate » de l'heure soumet : les règles portent sur la date et l'heure ensemble. Une
-// date-heure qu'elles refusent y affiche leur message, et le menu reste ouvert sans rien émettre. Rouvert, il repart de la
-// valeur du parent, sans message.
+// Le menu est un formulaire, que le « Validate » de l'heure soumet : les règles portent sur la date et l'heure
+// ensemble. Une date-heure qu'elles refusent y affiche leur message, le menu reste ouvert sans rien émettre, et
+// « Validate » reste désactivé. Rouvert, il repart de la valeur du parent, sans message.
 export const RulesCheckedOnValidate: Story = {
   args: {
     label: "Date & time",
@@ -91,6 +91,9 @@ export const RulesCheckedOnValidate: Story = {
     await expect(screen.queryByText("Too late")).toBeNull();
     await waitFor(async () => userEvent.click((await screen.findAllByRole("button", { name: "Validate" })).at(-1)!));
     await expect(await screen.findByText("Too late")).toBeVisible();
+    // Désactivé tant que la saisie n'est pas valide. Un FSButton désactivé n'a plus le rôle `button` : on le cherche par
+    // son texte.
+    await expect(((await screen.findAllByText("Validate")).at(-1)!).closest(".fs-card-disabled")).not.toBeNull();
     await expect(args["onUpdate:modelValue"]).not.toHaveBeenCalled();
     await userEvent.keyboard("{Escape}");
     await userEvent.click(canvas.getByRole("textbox"));

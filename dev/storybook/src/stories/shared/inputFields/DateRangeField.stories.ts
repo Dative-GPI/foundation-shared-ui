@@ -58,7 +58,8 @@ export const CancelKeepsRange: Story = {
 };
 
 // Le dialog est un formulaire, que « Validate » soumet : une période que les règles du champ refusent y affiche leur
-// message, et le dialog reste ouvert sans rien émettre. Rouvert, il repart de la valeur du parent, sans message.
+// message, le dialog reste ouvert sans rien émettre, et « Validate » reste désactivé. Rouvert, il repart de la valeur
+// du parent, sans message.
 export const RulesCheckedOnValidate: Story = {
   args: {
     label: "Date range",
@@ -73,6 +74,9 @@ export const RulesCheckedOnValidate: Story = {
     await expect(screen.queryByText("Too late")).toBeNull();
     await userEvent.click(screen.getByRole("button", { name: "Validate" }));
     await expect(await screen.findByText("Too late")).toBeVisible();
+    // Désactivé tant que la saisie n'est pas valide. Un FSButton désactivé n'a plus le rôle `button` : on le cherche par
+    // son texte.
+    await expect((await screen.findByText("Validate")).closest(".fs-card-disabled")).not.toBeNull();
     await expect(args["onUpdate:modelValue"]).not.toHaveBeenCalled();
     await userEvent.click(screen.getByRole("button", { name: "Cancel" }));
     await userEvent.click(canvas.getByRole("textbox"));
