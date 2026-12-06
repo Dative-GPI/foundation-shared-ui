@@ -81,8 +81,8 @@ export default defineComponent({
       default: null
     },
     foldersFilters: {
-      type: Object as PropType<FolderFilters>,
-      default: undefined,
+      type: Object as PropType<FolderFilters | null>,
+      default: null,
       required: false
     },
     itemTo: {
@@ -109,7 +109,7 @@ export default defineComponent({
     
     watch(() => props.foldersFilters, (next, previous) => {
       if ((!next && !previous) || !_.isEqual(next, previous)) {
-        getManyFolders(props.foldersFilters);
+        getManyFolders(props.foldersFilters ?? undefined);
       }
     }, { immediate: true });
 

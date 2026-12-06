@@ -51,7 +51,7 @@ export default defineComponent({
       default: null
     },
     appendInnerIcon: {
-      type: String as PropType<string | undefined>,
+      type: String as PropType<string | null>,
       required: false,
       default: "mdi-close"
     }

@@ -74,8 +74,9 @@ export default defineComponent({
       required: false,
     },
     text: {
-      type: String,
+      type: String as PropType<string | null>,
       required: false,
+      default: null
     },
     showCancelButton: {
       type: Boolean,
@@ -86,7 +87,7 @@ export default defineComponent({
   emits: ["submit","cancel"],
   setup(props, { emit }) {
 
-    const innertext = ref<string | undefined>(props.text);
+    const innertext = ref<string | null>(props.text);
 
     const onSubmit = () => {
       if (innertext.value) {

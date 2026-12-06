@@ -118,8 +118,8 @@ export default defineComponent({
       default: null
     },
     dashboardOrganisationTypeFilters: {
-      type: Object as PropType<DashboardOrganisationTypeFilters>,
-      default: undefined,
+      type: Object as PropType<DashboardOrganisationTypeFilters | null>,
+      default: null,
       required: false
     },
     itemTo: {
@@ -181,7 +181,7 @@ export default defineComponent({
 
     watch(() => props.dashboardOrganisationTypeFilters, (next, previous) => {
       if ((!next && !previous) || !_.isEqual(next, previous)) {
-        getDashboardOrganisationTypes(props.dashboardOrganisationTypeFilters);
+        getDashboardOrganisationTypes(props.dashboardOrganisationTypeFilters ?? undefined);
       }
     }, { immediate: true });
 
