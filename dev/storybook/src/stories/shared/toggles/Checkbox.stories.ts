@@ -1,5 +1,6 @@
 import { h } from "vue";
 import type { Meta, StoryObj } from '@storybook/vue3-vite';
+import { expect, fn } from "storybook/test";
 
 import FSCheckbox from "@dative-gpi/foundation-shared-components/components/FSCheckbox.vue";
 
@@ -18,10 +19,20 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
+// La story tient lieu de v-model : la valeur émise redescend dans le composant, qui se coche puis se décoche.
 export const Default: Story = {
   args: {
     label: "Checkbox",
-    modelValue: false
+    modelValue: false,
+    "onUpdate:modelValue": fn()
+  },
+  play: async ({ canvas, canvasElement, userEvent, args }) => {
+    await userEvent.click(canvas.getByText("Checkbox"));
+    await expect(args["onUpdate:modelValue"]).toHaveBeenLastCalledWith(true);
+    await expect(canvasElement.querySelector(".mdi-checkbox-marked")).not.toBeNull();
+    await userEvent.click(canvas.getByText("Checkbox"));
+    await expect(args["onUpdate:modelValue"]).toHaveBeenLastCalledWith(false);
+    await expect(canvasElement.querySelector(".mdi-checkbox-blank-outline")).not.toBeNull();
   }
 };
 
