@@ -620,13 +620,13 @@
 <header>
   <div class="wrap">
     <h1>Manifest Debugger</h1>
-    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">4/207 API errors</a><a class="filter-pill info" data-k="infos" href="#filter-infos">207/207 infos</a><a class="filter-pill" data-k="no-api" href="#filter-no-api">3/207 without API description</a><span class="filter-pill ok" aria-disabled="true">496 stories ok</span><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">216/496 incomplete snippets</a><a class="filter-pill ok" data-k="docs" href="#filter-docs">1 doc ok</a></div>
+    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">4/207 API errors</a><a class="filter-pill info" data-k="infos" href="#filter-infos">207/207 infos</a><a class="filter-pill" data-k="no-api" href="#filter-no-api">3/207 without API description</a><span class="filter-pill ok" aria-disabled="true">496 stories ok</span><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">217/496 incomplete snippets</a><a class="filter-pill ok" data-k="docs" href="#filter-docs">1 doc ok</a></div>
   </div>
 </header>
 <main>
   <div class="wrap">
     <div class="note ok" style="margin-bottom: 16px;">
-              Using <code>vue-component-meta</code>. Generation took <strong>0.0s</strong>.
+              Using <code>vue-component-meta</code>. Generation took <strong>0.1s</strong>.
             </div>
     <h2 class="section-title">Components</h2>
     <div class="grid" role="list">
@@ -13001,7 +13001,7 @@ export type FSChatBotUIExposed = {
   no-error
   has-info
   no-story-error
-  no-story-warning
+  has-story-warning
   
   no-doc-error"
   role="listitem"
@@ -13012,7 +13012,7 @@ export type FSChatBotUIExposed = {
       <div class="badges">
         <label for="c-64-shared-components-toggles-checkbox-props" class="badge ok as-toggle">API description</label>
         <label for="c-64-shared-components-toggles-checkbox-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-64-shared-components-toggles-checkbox-stories" class="badge ok as-toggle">2 stories</label>
+        <label for="c-64-shared-components-toggles-checkbox-stories" class="badge ok as-toggle">2 stories · 1 incomplete</label>
         
         
       </div>
@@ -13131,7 +13131,7 @@ export type FSCheckboxExposed = {
             <div class="note ok">
               <div class="row">
                 <span class="ex-name">Default</span>
-                <span class="badge ok">story ok</span>
+                <span class="badge info">incomplete example</span>
               </div>
               
               
@@ -13145,7 +13145,7 @@ const modelValue = ref(false);
 &lt;template&gt;
   &lt;FSCheckbox label=&quot;Checkbox&quot; v-model=&quot;modelValue&quot; /&gt;
 &lt;/template&gt;</code></pre>
-              
+              <div class="snippet-warning">Incomplete snippet: `onUpdate:modelValue: fn()` could not be resolved statically.</div>
             </div>
             <div class="note ok">
               <div class="row">

@@ -1,1 +1,0 @@
-import{r as c,_ as u,c as t}from"./iframe-CkC45jAy.js";const s=e=>{const a=c(e.fromValue(u.cloneDeep(e.modelValue()))),l=t(()=>e.toValue(a.value)),r=t(()=>l.value!=null);return{actualParts:a,actualValue:l,canSave:r,edit:()=>{a.value=e.fromValue(u.cloneDeep(e.modelValue()))},save:()=>r.value?(e.emit(u.cloneDeep(l.value)),!0):!1}};export{s as u};

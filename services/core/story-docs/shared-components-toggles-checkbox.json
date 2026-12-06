@@ -37,7 +37,8 @@
               "space": " "
             },
             " />\n</template>"
-          ]
+          ],
+          "warning": "Incomplete snippet: `onUpdate:modelValue: fn()` could not be resolved statically."
         },
         "shared-components-toggles-checkbox--variations": {
           "id": "shared-components-toggles-checkbox--variations",
