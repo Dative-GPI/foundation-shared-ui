@@ -118,8 +118,8 @@ export default defineComponent({
       default: null
     },
     dashboardOrganisationTypeFilters: {
-      type: Object as PropType<DashboardOrganisationTypeFilters>,
-      default: undefined,
+      type: Object as PropType<DashboardOrganisationTypeFilters | null>,
+      default: null,
       required: false
     },
     itemTo: {

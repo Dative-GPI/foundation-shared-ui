@@ -132,9 +132,9 @@ export default defineComponent({
       default: null
     },
     comment: {
-      type: String as PropType<string | undefined>,
+      type: String as PropType<string | null>,
       required: false,
-      default: undefined
+      default: null
     },
     edited: {
       type: Boolean,

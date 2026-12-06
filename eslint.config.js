@@ -64,7 +64,11 @@ export default tseslint.config(
       // « inner » ne dit rien : une copie locale d'une valeur s'appelle actualX, un état d'affichage par ce qu'il est
       // (displayedMonth). `innerAttrs`, les attributs de l'élément intérieur (pendant de `rootAttrs`), reste.
       "no-restricted-syntax": ["error",
-        { selector: "VariableDeclarator[id.name=/^inner(?!Attrs$)[A-Z]/], FunctionDeclaration[id.name=/^inner(?!Attrs$)[A-Z]/]", message: "Pas de nom inner… : actualX pour une copie locale d'une valeur, ou un nom qui dit ce que c'est (displayedMonth)." }
+        { selector: "VariableDeclarator[id.name=/^inner(?!Attrs$)[A-Z]/], FunctionDeclaration[id.name=/^inner(?!Attrs$)[A-Z]/]", message: "Pas de nom inner… : actualX pour une copie locale d'une valeur, ou un nom qui dit ce que c'est (displayedMonth)." },
+        // L'absence de valeur s'écrit null (components.md). Un undefined plus profond reste permis : le type des classes
+        // de Vue (`Record<string, boolean | null | undefined>`) l'exige.
+        { selector: "TSTypeReference[typeName.name='PropType'] > TSTypeParameterInstantiation > TSUndefinedKeyword, TSTypeReference[typeName.name='PropType'] > TSTypeParameterInstantiation > TSUnionType > TSUndefinedKeyword", message: "Une prop absente vaut null : PropType<X | null>, pas undefined." },
+        { selector: "Property[key.name='props'] Property[key.name='default'][value.type='Identifier'][value.name='undefined']", message: "Une prop absente vaut null : default: null, pas undefined." }
       ],
       // Les props se lisent par props.x (props renvoyé par setup) : typé avec les défauts appliqués, contrairement à $props.
       "vue/no-restricted-syntax": ["error",

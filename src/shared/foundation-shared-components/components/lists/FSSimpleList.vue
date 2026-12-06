@@ -183,9 +183,9 @@ export default defineComponent({
       default: false
     },
     maxHeight: {
-      type: [Array, String, Number] as PropType<string[] | number[] | string | number | null | undefined>,
+      type: [Array, String, Number] as PropType<string[] | number[] | string | number | null>,
       required: false,
-      default: undefined
+      default: null
     },
     direction: {
       type: String as PropType<"row" | "column" | "slided">,

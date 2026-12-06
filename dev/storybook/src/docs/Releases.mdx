@@ -386,4 +386,11 @@ after a refused submission until the form is valid; an `FSBaseField` with `:rule
   without a Vue warning, as `FSAggregationSelector` and `FSPlotPerSelector` give it (story
   `shared-components-selects-aggregationselector--selected`). Nothing to do: a cast or an `?? undefined` written to get
   past the types can go.
+- More props accept `null` and default to it instead of `undefined`: `FSCommentTileUI` `comment`, `FSCommentField`
+  `text`, `FSClosableSearchField` `appendInnerIcon` (`null`: no close icon; the default stays `mdi-close`),
+  `FSBaseFoldersList` `foldersFilters` and `FSBaseDashboardOrganisationTypesList` `dashboardOrganisationTypeFilters`
+  (`null`: no filter, as before). `FSFadeOut` `height` and `maxHeight`, `FSSimpleList` and `FSTileList` `maxHeight`,
+  `FSSimpleListItem` `width` no longer list `undefined` in their type; `FSTileList` `direction` takes a `ListDirections`
+  (default `column`). Rendering does not change. Nothing to do: leaving a prop out still works, and a cast or an
+  `?? undefined` written to get past the types can go.
 
