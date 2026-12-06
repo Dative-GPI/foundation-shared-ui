@@ -112,7 +112,7 @@ export default defineComponent({
 
     watch(() => props.roleOrganisationsFilters, (next, previous) => {
       if ((!next && !previous) || !_.isEqual(next, previous)) {
-        getManyRoleOrganisations(props.roleOrganisationsFilters ?? undefined);
+        getManyRoleOrganisations(props.roleOrganisationsFilters);
       }
     }, { immediate: true });
 
