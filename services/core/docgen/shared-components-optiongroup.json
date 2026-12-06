@@ -235,12 +235,13 @@
             "description": "",
             "tags": [],
             "required": false,
-            "type": "string | string[] | undefined",
+            "type": "string | string[] | null | undefined",
             "schema": {
               "kind": "enum",
-              "type": "string | string[] | undefined",
+              "type": "string | string[] | null | undefined",
               "schema": [
                 "undefined",
+                "null",
                 "string",
                 {
                   "kind": "array",
@@ -314,12 +315,13 @@
             "description": "",
             "tags": [],
             "required": false,
-            "type": "string | string[] | undefined",
+            "type": "string | string[] | null | undefined",
             "schema": {
               "kind": "enum",
-              "type": "string | string[] | undefined",
+              "type": "string | string[] | null | undefined",
               "schema": [
                 "undefined",
+                "null",
                 "string",
                 {
                   "kind": "array",
@@ -667,10 +669,10 @@
         "exposed": [
           {
             "name": "props",
-            "type": "LooseRequired<Readonly<ExtractPropTypes<{ values: { type: PropType<FSToggle[]>; required: false; default: () => never[]; }; border: { type: BooleanConstructor; required: false; default: boolean; }; borderRadius: { type: (StringConstructor | NumberConstructor)[]; required: false; default: string; }; variant: { type: PropType<\"wrap\" | \"slide\" | \"fullwidth\">; required: false; default: string; }; optionVariant: { type: PropType<\"background\" | \"standard\" | \"full\">; required: false; default: string; }; activeVariant: { type: PropType<\"background\" | \"standard\" | \"full\">; required: false; default: string; }; optionClass: { type: PropType<string | string[]>; required: false; default: null; }; activeClass: { type: PropType<string | string[]>; required: false; default: null; }; modelValue: { type: PropType<string | number | (string | number)[] | null>; required: false; default: null; }; optionColor: { type: PropType<string>; required: false; default: ColorEnum; }; activeColor: { type: PropType<string>; required: false; default: ColorEnum; }; singleColor: { type: BooleanConstructor; required: false; default: boolean; }; padding: { type: PropType<string | number | string[] | number[] | null>; required: false; default: string; }; optionPadding: { type: PropType<string | number | string[] | number[] | null>; required: false; default: string; }; gap: { type: PropType<string | number | string[] | number[] | null>; required: false; default: string; }; multiple: { type: BooleanConstructor; required: false; default: boolean; }; required: { type: BooleanConstructor; required: false; default: boolean; }; disabled: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>",
+            "type": "LooseRequired<Readonly<ExtractPropTypes<{ values: { type: PropType<FSToggle[]>; required: false; default: () => never[]; }; border: { type: BooleanConstructor; required: false; default: boolean; }; borderRadius: { type: (StringConstructor | NumberConstructor)[]; required: false; default: string; }; variant: { type: PropType<\"wrap\" | \"slide\" | \"fullwidth\">; required: false; default: string; }; optionVariant: { type: PropType<\"background\" | \"standard\" | \"full\">; required: false; default: string; }; activeVariant: { type: PropType<\"background\" | \"standard\" | \"full\">; required: false; default: string; }; optionClass: { type: PropType<string | string[] | null>; required: false; default: null; }; activeClass: { type: PropType<string | string[] | null>; required: false; default: null; }; modelValue: { type: PropType<string | number | (string | number)[] | null>; required: false; default: null; }; optionColor: { type: PropType<string>; required: false; default: ColorEnum; }; activeColor: { type: PropType<string>; required: false; default: ColorEnum; }; singleColor: { type: BooleanConstructor; required: false; default: boolean; }; padding: { type: PropType<string | number | string[] | number[] | null>; required: false; default: string; }; optionPadding: { type: PropType<string | number | string[] | number[] | null>; required: false; default: string; }; gap: { type: PropType<string | number | string[] | number[] | null>; required: false; default: string; }; multiple: { type: BooleanConstructor; required: false; default: boolean; }; required: { type: BooleanConstructor; required: false; default: boolean; }; disabled: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>",
             "description": "",
             "tags": [],
-            "schema": "LooseRequired<Readonly<ExtractPropTypes<{ values: { type: PropType<FSToggle[]>; required: false; default: () => never[]; }; border: { type: BooleanConstructor; required: false; default: boolean; }; borderRadius: { type: (StringConstructor | NumberConstructor)[]; required: false; default: string; }; variant: { type: PropType<\"wrap\" | \"slide\" | \"fullwidth\">; required: false; default: string; }; optionVariant: { type: PropType<\"background\" | \"standard\" | \"full\">; required: false; default: string; }; activeVariant: { type: PropType<\"background\" | \"standard\" | \"full\">; required: false; default: string; }; optionClass: { type: PropType<string | string[]>; required: false; default: null; }; activeClass: { type: PropType<string | string[]>; required: false; default: null; }; modelValue: { type: PropType<string | number | (string | number)[] | null>; required: false; default: null; }; optionColor: { type: PropType<string>; required: false; default: ColorEnum; }; activeColor: { type: PropType<string>; required: false; default: ColorEnum; }; singleColor: { type: BooleanConstructor; required: false; default: boolean; }; padding: { type: PropType<string | number | string[] | number[] | null>; required: false; default: string; }; optionPadding: { type: PropType<string | number | string[] | number[] | null>; required: false; default: string; }; gap: { type: PropType<string | number | string[] | number[] | null>; required: false; default: string; }; multiple: { type: BooleanConstructor; required: false; default: boolean; }; required: { type: BooleanConstructor; required: false; default: boolean; }; disabled: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>",
+            "schema": "LooseRequired<Readonly<ExtractPropTypes<{ values: { type: PropType<FSToggle[]>; required: false; default: () => never[]; }; border: { type: BooleanConstructor; required: false; default: boolean; }; borderRadius: { type: (StringConstructor | NumberConstructor)[]; required: false; default: string; }; variant: { type: PropType<\"wrap\" | \"slide\" | \"fullwidth\">; required: false; default: string; }; optionVariant: { type: PropType<\"background\" | \"standard\" | \"full\">; required: false; default: string; }; activeVariant: { type: PropType<\"background\" | \"standard\" | \"full\">; required: false; default: string; }; optionClass: { type: PropType<string | string[] | null>; required: false; default: null; }; activeClass: { type: PropType<string | string[] | null>; required: false; default: null; }; modelValue: { type: PropType<string | number | (string | number)[] | null>; required: false; default: null; }; optionColor: { type: PropType<string>; required: false; default: ColorEnum; }; activeColor: { type: PropType<string>; required: false; default: ColorEnum; }; singleColor: { type: BooleanConstructor; required: false; default: boolean; }; padding: { type: PropType<string | number | string[] | number[] | null>; required: false; default: string; }; optionPadding: { type: PropType<string | number | string[] | number[] | null>; required: false; default: string; }; gap: { type: PropType<string | number | string[] | number[] | null>; required: false; default: string; }; multiple: { type: BooleanConstructor; required: false; default: boolean; }; required: { type: BooleanConstructor; required: false; default: boolean; }; disabled: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>",
             "declarations": []
           },
           {
@@ -697,12 +699,12 @@
           },
           {
             "name": "getClass",
-            "type": "(value: FSToggle) => string | string[]",
+            "type": "(value: FSToggle) => string | string[] | null",
             "description": "",
             "tags": [],
             "schema": {
               "kind": "event",
-              "type": "(value: FSToggle): string | string[]"
+              "type": "(value: FSToggle): string | string[] | null"
             },
             "declarations": []
           },
@@ -989,6 +991,11 @@
             "name": "union",
             "value": [
               {
+                "name": "other",
+                "value": "null",
+                "required": false
+              },
+              {
                 "name": "string",
                 "required": false
               },
@@ -1002,7 +1009,7 @@
           },
           "table": {
             "type": {
-              "summary": "string | string[]"
+              "summary": "string | string[] | null"
             },
             "defaultValue": {
               "summary": "null"
@@ -1073,6 +1080,11 @@
             "name": "union",
             "value": [
               {
+                "name": "other",
+                "value": "null",
+                "required": false
+              },
+              {
                 "name": "string",
                 "required": false
               },
@@ -1086,7 +1098,7 @@
           },
           "table": {
             "type": {
-              "summary": "string | string[]"
+              "summary": "string | string[] | null"
             },
             "defaultValue": {
               "summary": "null"
@@ -1220,11 +1232,11 @@
           "description": "",
           "type": {
             "name": "other",
-            "value": "LooseRequired<Readonly<ExtractPropTypes<{ values: { type: PropType<FSToggle[]>; required: false; default: () => never[]; }; border: { type: BooleanConstructor; required: false; default: boolean; }; borderRadius: { type: (StringConstructor | NumberConstructor)[]; required: false; default: string; }; variant: { type: PropType<\"wrap\" | \"slide\" | \"fullwidth\">; required: false; default: string; }; optionVariant: { type: PropType<\"background\" | \"standard\" | \"full\">; required: false; default: string; }; activeVariant: { type: PropType<\"background\" | \"standard\" | \"full\">; required: false; default: string; }; optionClass: { type: PropType<string | string[]>; required: false; default: null; }; activeClass: { type: PropType<string | string[]>; required: false; default: null; }; modelValue: { type: PropType<string | number | (string | number)[] | null>; required: false; default: null; }; optionColor: { type: PropType<string>; required: false; default: ColorEnum; }; activeColor: { type: PropType<string>; required: false; default: ColorEnum; }; singleColor: { type: BooleanConstructor; required: false; default: boolean; }; padding: { type: PropType<string | number | string[] | number[] | null>; required: false; default: string; }; optionPadding: { type: PropType<string | number | string[] | number[] | null>; required: false; default: string; }; gap: { type: PropType<string | number | string[] | number[] | null>; required: false; default: string; }; multiple: { type: BooleanConstructor; required: false; default: boolean; }; required: { type: BooleanConstructor; required: false; default: boolean; }; disabled: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>"
+            "value": "LooseRequired<Readonly<ExtractPropTypes<{ values: { type: PropType<FSToggle[]>; required: false; default: () => never[]; }; border: { type: BooleanConstructor; required: false; default: boolean; }; borderRadius: { type: (StringConstructor | NumberConstructor)[]; required: false; default: string; }; variant: { type: PropType<\"wrap\" | \"slide\" | \"fullwidth\">; required: false; default: string; }; optionVariant: { type: PropType<\"background\" | \"standard\" | \"full\">; required: false; default: string; }; activeVariant: { type: PropType<\"background\" | \"standard\" | \"full\">; required: false; default: string; }; optionClass: { type: PropType<string | string[] | null>; required: false; default: null; }; activeClass: { type: PropType<string | string[] | null>; required: false; default: null; }; modelValue: { type: PropType<string | number | (string | number)[] | null>; required: false; default: null; }; optionColor: { type: PropType<string>; required: false; default: ColorEnum; }; activeColor: { type: PropType<string>; required: false; default: ColorEnum; }; singleColor: { type: BooleanConstructor; required: false; default: boolean; }; padding: { type: PropType<string | number | string[] | number[] | null>; required: false; default: string; }; optionPadding: { type: PropType<string | number | string[] | number[] | null>; required: false; default: string; }; gap: { type: PropType<string | number | string[] | number[] | null>; required: false; default: string; }; multiple: { type: BooleanConstructor; required: false; default: boolean; }; required: { type: BooleanConstructor; required: false; default: boolean; }; disabled: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>"
           },
           "table": {
             "type": {
-              "summary": "LooseRequired<Readonly<ExtractPropTypes<{ values: { type: PropType<FSToggle[]>; required: false; default: () => never[]; }; border: { type: BooleanConstructor; required: false; default: boolean; }; borderRadius: { type: (StringConstructor | NumberConstructor)[]; required: false; default: string; }; variant: { type: PropType<\"wrap\" | \"slide\" | \"fullwidth\">; required: false; default: string; }; optionVariant: { type: PropType<\"background\" | \"standard\" | \"full\">; required: false; default: string; }; activeVariant: { type: PropType<\"background\" | \"standard\" | \"full\">; required: false; default: string; }; optionClass: { type: PropType<string | string[]>; required: false; default: null; }; activeClass: { type: PropType<string | string[]>; required: false; default: null; }; modelValue: { type: PropType<string | number | (string | number)[] | null>; required: false; default: null; }; optionColor: { type: PropType<string>; required: false; default: ColorEnum; }; activeColor: { type: PropType<string>; required: false; default: ColorEnum; }; singleColor: { type: BooleanConstructor; required: false; default: boolean; }; padding: { type: PropType<string | number | string[] | number[] | null>; required: false; default: string; }; optionPadding: { type: PropType<string | number | string[] | number[] | null>; required: false; default: string; }; gap: { type: PropType<string | number | string[] | number[] | null>; required: false; default: string; }; multiple: { type: BooleanConstructor; required: false; default: boolean; }; required: { type: BooleanConstructor; required: false; default: boolean; }; disabled: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any); }> & {}>"
+              "summary": "LooseRequired<Readonly<ExtractPropTypes<{ values: { type: PropType<FSToggle[]>; required: false; default: () => never[]; }; border: { type: BooleanConstructor; required: false; default: boolean; }; borderRadius: { type: (StringConstructor | NumberConstructor)[]; required: false; default: string; }; variant: { type: PropType<\"wrap\" | \"slide\" | \"fullwidth\">; required: false; default: string; }; optionVariant: { type: PropType<\"background\" | \"standard\" | \"full\">; required: false; default: string; }; activeVariant: { type: PropType<\"background\" | \"standard\" | \"full\">; required: false; default: string; }; optionClass: { type: PropType<string | string[] | null>; required: false; default: null; }; activeClass: { type: PropType<string | string[] | null>; required: false; default: null; }; modelValue: { type: PropType<string | number | (string | number)[] | null>; required: false; default: null; }; optionColor: { type: PropType<string>; required: false; default: ColorEnum; }; activeColor: { type: PropType<string>; required: false; default: ColorEnum; }; singleColor: { type: BooleanConstructor; required: false; default: boolean; }; padding: { type: PropType<string | number | string[] | number[] | null>; required: false; default: string; }; optionPadding: { type: PropType<string | number | string[] | number[] | null>; required: false; default: string; }; gap: { type: PropType<string | number | string[] | number[] | null>; required: false; default: string; }; multiple: { type: BooleanConstructor; required: false; default: boolean; }; required: { type: BooleanConstructor; required: false; default: boolean; }; disabled: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any); }> & {}>"
             },
             "category": "exposed"
           },
@@ -1271,11 +1283,11 @@
           "description": "",
           "type": {
             "name": "other",
-            "value": "(value: FSToggle) => string | string[]"
+            "value": "(value: FSToggle) => string | string[] | null"
           },
           "table": {
             "type": {
-              "summary": "(value: FSToggle) => string | string[]"
+              "summary": "(value: FSToggle) => string | string[] | null"
             },
             "category": "exposed"
           },
@@ -1301,7 +1313,7 @@
           }
         }
       },
-      "apiDescription": "## Models\n\nTwo-way bindings. Bind each one with the `v-model` syntax shown next to it — do not pass the prop and listen to its `update:` event separately.\n\n```\nexport type FSOptionGroupModels = {\n  /** @default null */\n  modelValue?: string | number | (string | number)[] | null; // v-model=\"...\"\n}\n```\n\n## Props\n\n```\nexport type FSOptionGroupProps = {\n  /** @default true */\n  required?: boolean;\n  /** @default [] */\n  values?: FSToggle[];\n  /** @default \"3px\" */\n  padding?: string | number | string[] | number[] | null;\n  /** @default \"8px\" */\n  gap?: string | number | string[] | number[] | null;\n  /** @default false */\n  disabled?: boolean;\n  /** @default \"wrap\" */\n  variant?: \"wrap\" | \"slide\" | \"fullwidth\";\n  /** @default true */\n  border?: boolean;\n  /** @default \"4px\" */\n  borderRadius?: string | number;\n  /** @default \"full\" */\n  activeVariant?: \"background\" | \"standard\" | \"full\";\n  /** @default null */\n  activeClass?: string | string[];\n  /** @default ColorEnum.Primary */\n  activeColor?: string;\n  /** @default false */\n  multiple?: boolean;\n  /** @default \"standard\" */\n  optionVariant?: \"background\" | \"standard\" | \"full\";\n  /** @default null */\n  optionClass?: string | string[];\n  /** @default ColorEnum.Background */\n  optionColor?: string;\n  /** @default false */\n  singleColor?: boolean;\n  /** @default \"4px\" */\n  optionPadding?: string | number | string[] | number[] | null;\n}\n```\n\n## Events\n\n```\nexport type FSOptionGroupEvents = {\n  \"update:modelValue\": any[];\n}\n```\n\n## Slots\n\nEach slot is typed with the props it passes to its content.\n\n```\nexport type FSOptionGroupSlots = {\n  item: { item: unknown; toggle: unknown; getVariant: unknown; getColor: unknown; getClass: unknown };\n  default: { toggle: unknown; getVariant: unknown; getColor: unknown; getClass: unknown };\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSOptionGroupExposed = {\n  props: LooseRequired<Readonly<ExtractPropTypes<{ values: { type: PropType<FSToggle[]>; required: false; default: () => never[]; }; border: { type: BooleanConstructor; required: false; default: boolean; }; borderRadius: { type: (StringConstructor | NumberConstructor)[]; required: false; default: string; }; variant: { type: PropType<\"wrap\" | \"slide\" | \"fullwidth\">; required: false; default: string; }; optionVariant: { type: PropType<\"background\" | \"standard\" | \"full\">; required: false; default: string; }; activeVariant: { type: PropType<\"background\" | \"standard\" | \"full\">; required: false; default: string; }; optionClass: { type: PropType<string | string[]>; required: false; default: null; }; activeClass: { type: PropType<string | string[]>; required: false; default: null; }; modelValue: { type: PropType<string | number | (string | number)[] | null>; required: false; default: null; }; optionColor: { type: PropType<string>; required: false; default: ColorEnum; }; activeColor: { type: PropType<string>; required: false; default: ColorEnum; }; singleColor: { type: BooleanConstructor; required: false; default: boolean; }; padding: { type: PropType<string | number | string[] | number[] | null>; required: false; default: string; }; optionPadding: { type: PropType<string | number | string[] | number[] | null>; required: false; default: string; }; gap: { type: PropType<string | number | string[] | number[] | null>; required: false; default: string; }; multiple: { type: BooleanConstructor; required: false; default: boolean; }; required: { type: BooleanConstructor; required: false; default: boolean; }; disabled: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>;\n  getVariant: (value: FSToggle) => \"background\" | \"standard\" | \"full\";\n  getColor: (value: FSToggle) => string;\n  getClass: (value: FSToggle) => string | string[];\n  toggle: (value: FSToggle) => void;\n}\n```",
+      "apiDescription": "## Models\n\nTwo-way bindings. Bind each one with the `v-model` syntax shown next to it — do not pass the prop and listen to its `update:` event separately.\n\n```\nexport type FSOptionGroupModels = {\n  /** @default null */\n  modelValue?: string | number | (string | number)[] | null; // v-model=\"...\"\n}\n```\n\n## Props\n\n```\nexport type FSOptionGroupProps = {\n  /** @default true */\n  required?: boolean;\n  /** @default [] */\n  values?: FSToggle[];\n  /** @default \"3px\" */\n  padding?: string | number | string[] | number[] | null;\n  /** @default \"8px\" */\n  gap?: string | number | string[] | number[] | null;\n  /** @default false */\n  disabled?: boolean;\n  /** @default \"wrap\" */\n  variant?: \"wrap\" | \"slide\" | \"fullwidth\";\n  /** @default true */\n  border?: boolean;\n  /** @default \"4px\" */\n  borderRadius?: string | number;\n  /** @default \"full\" */\n  activeVariant?: \"background\" | \"standard\" | \"full\";\n  /** @default null */\n  activeClass?: string | string[] | null;\n  /** @default ColorEnum.Primary */\n  activeColor?: string;\n  /** @default false */\n  multiple?: boolean;\n  /** @default \"standard\" */\n  optionVariant?: \"background\" | \"standard\" | \"full\";\n  /** @default null */\n  optionClass?: string | string[] | null;\n  /** @default ColorEnum.Background */\n  optionColor?: string;\n  /** @default false */\n  singleColor?: boolean;\n  /** @default \"4px\" */\n  optionPadding?: string | number | string[] | number[] | null;\n}\n```\n\n## Events\n\n```\nexport type FSOptionGroupEvents = {\n  \"update:modelValue\": any[];\n}\n```\n\n## Slots\n\nEach slot is typed with the props it passes to its content.\n\n```\nexport type FSOptionGroupSlots = {\n  item: { item: unknown; toggle: unknown; getVariant: unknown; getColor: unknown; getClass: unknown };\n  default: { toggle: unknown; getVariant: unknown; getColor: unknown; getClass: unknown };\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSOptionGroupExposed = {\n  props: LooseRequired<Readonly<ExtractPropTypes<{ values: { type: PropType<FSToggle[]>; required: false; default: () => never[]; }; border: { type: BooleanConstructor; required: false; default: boolean; }; borderRadius: { type: (StringConstructor | NumberConstructor)[]; required: false; default: string; }; variant: { type: PropType<\"wrap\" | \"slide\" | \"fullwidth\">; required: false; default: string; }; optionVariant: { type: PropType<\"background\" | \"standard\" | \"full\">; required: false; default: string; }; activeVariant: { type: PropType<\"background\" | \"standard\" | \"full\">; required: false; default: string; }; optionClass: { type: PropType<string | string[] | null>; required: false; default: null; }; activeClass: { type: PropType<string | string[] | null>; required: false; default: null; }; modelValue: { type: PropType<string | number | (string | number)[] | null>; required: false; default: null; }; optionColor: { type: PropType<string>; required: false; default: ColorEnum; }; activeColor: { type: PropType<string>; required: false; default: ColorEnum; }; singleColor: { type: BooleanConstructor; required: false; default: boolean; }; padding: { type: PropType<string | number | string[] | number[] | null>; required: false; default: string; }; optionPadding: { type: PropType<string | number | string[] | number[] | null>; required: false; default: string; }; gap: { type: PropType<string | number | string[] | number[] | null>; required: false; default: string; }; multiple: { type: BooleanConstructor; required: false; default: boolean; }; required: { type: BooleanConstructor; required: false; default: boolean; }; disabled: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>;\n  getVariant: (value: FSToggle) => \"background\" | \"standard\" | \"full\";\n  getColor: (value: FSToggle) => string;\n  getClass: (value: FSToggle) => string | string[] | null;\n  toggle: (value: FSToggle) => void;\n}\n```",
       "renderer": "vue3"
     }
   }

@@ -74,12 +74,13 @@
             "description": "",
             "tags": [],
             "required": false,
-            "type": "number | undefined",
+            "type": "number | null | undefined",
             "schema": {
               "kind": "enum",
-              "type": "number | undefined",
+              "type": "number | null | undefined",
               "schema": [
                 "undefined",
+                "null",
                 "number"
               ]
             },
@@ -331,10 +332,10 @@
         "exposed": [
           {
             "name": "props",
-            "type": "LooseRequired<Readonly<ExtractPropTypes<{ groupingLabel: { type: PropType<string | null>; required: false; default: null; }; groupingIcon: { type: PropType<string | null>; required: false; default: null; }; groupingColor: { type: PropType<string>; required: false; default: ColorEnum; }; deviceOrganisationsCount: { type: NumberConstructor; required: false; default: null; }; }>> & Readonly<{}> & {}>",
+            "type": "LooseRequired<Readonly<ExtractPropTypes<{ groupingLabel: { type: PropType<string | null>; required: false; default: null; }; groupingIcon: { type: PropType<string | null>; required: false; default: null; }; groupingColor: { type: PropType<string>; required: false; default: ColorEnum; }; deviceOrganisationsCount: { type: PropType<number | null>; required: false; default: null; }; }>> & Readonly<{}> & {}>",
             "description": "",
             "tags": [],
-            "schema": "LooseRequired<Readonly<ExtractPropTypes<{ groupingLabel: { type: PropType<string | null>; required: false; default: null; }; groupingIcon: { type: PropType<string | null>; required: false; default: null; }; groupingColor: { type: PropType<string>; required: false; default: ColorEnum; }; deviceOrganisationsCount: { type: NumberConstructor; required: false; default: null; }; }>> & Readonly<{}> & {}>",
+            "schema": "LooseRequired<Readonly<ExtractPropTypes<{ groupingLabel: { type: PropType<string | null>; required: false; default: null; }; groupingIcon: { type: PropType<string | null>; required: false; default: null; }; groupingColor: { type: PropType<string>; required: false; default: ColorEnum; }; deviceOrganisationsCount: { type: PropType<number | null>; required: false; default: null; }; }>> & Readonly<{}> & {}>",
             "declarations": []
           },
           {
@@ -429,12 +430,23 @@
           "name": "deviceOrganisationsCount",
           "description": "",
           "type": {
-            "name": "number",
+            "name": "union",
+            "value": [
+              {
+                "name": "other",
+                "value": "null",
+                "required": false
+              },
+              {
+                "name": "number",
+                "required": false
+              }
+            ],
             "required": false
           },
           "table": {
             "type": {
-              "summary": "number"
+              "summary": "number | null"
             },
             "defaultValue": {
               "summary": "null"
@@ -447,11 +459,11 @@
           "description": "",
           "type": {
             "name": "other",
-            "value": "LooseRequired<Readonly<ExtractPropTypes<{ groupingLabel: { type: PropType<string | null>; required: false; default: null; }; groupingIcon: { type: PropType<string | null>; required: false; default: null; }; groupingColor: { type: PropType<string>; required: false; default: ColorEnum; }; deviceOrganisationsCount: { type: NumberConstructor; required: false; default: null; }; }>> & Readonly<{}> & {}>"
+            "value": "LooseRequired<Readonly<ExtractPropTypes<{ groupingLabel: { type: PropType<string | null>; required: false; default: null; }; groupingIcon: { type: PropType<string | null>; required: false; default: null; }; groupingColor: { type: PropType<string>; required: false; default: ColorEnum; }; deviceOrganisationsCount: { type: PropType<number | null>; required: false; default: null; }; }>> & Readonly<{}> & {}>"
           },
           "table": {
             "type": {
-              "summary": "LooseRequired<Readonly<ExtractPropTypes<{ groupingLabel: { type: PropType<string | null>; required: false; default: null; }; groupingIcon: { type: PropType<string | null>; required: false; default: null; }; groupingColor: { type: PropType<string>; required: false; default: ColorEnum; }; deviceOrganisationsCount: { type: NumberConstructor; required: false; default: null; }; }>> & Readonly<{}> & {}>"
+              "summary": "LooseRequired<Readonly<ExtractPropTypes<{ groupingLabel: { type: PropType<string | null>; required: false; default: null; }; groupingIcon: { type: PropType<string | null>; required: false; default: null; }; groupingColor: { type: PropType<string>; required: false; default: ColorEnum; }; deviceOrganisationsCount: { type: PropType<number | null>; required: false; default: null; }; }>> & Readonly<{}> & {}>"
             },
             "category": "exposed"
           },
@@ -477,7 +489,7 @@
           }
         }
       },
-      "apiDescription": "## Props\n\n```\nexport type FSSubgroupingTileUIProps = {\n  /** @default null */\n  groupingLabel?: string | null;\n  /** @default null */\n  groupingIcon?: string | null;\n  /** @default ColorEnum.Dark */\n  groupingColor?: string;\n  /** @default null */\n  deviceOrganisationsCount?: number;\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSSubgroupingTileUIExposed = {\n  props: LooseRequired<Readonly<ExtractPropTypes<{ groupingLabel: { type: PropType<string | null>; required: false; default: null; }; groupingIcon: { type: PropType<string | null>; required: false; default: null; }; groupingColor: { type: PropType<string>; required: false; default: ColorEnum; }; deviceOrganisationsCount: { type: NumberConstructor; required: false; default: null; }; }>> & Readonly<{}> & {}>;\n  ColorEnum: typeof ColorEnum;\n}\n```",
+      "apiDescription": "## Props\n\n```\nexport type FSSubgroupingTileUIProps = {\n  /** @default null */\n  groupingLabel?: string | null;\n  /** @default null */\n  groupingIcon?: string | null;\n  /** @default ColorEnum.Dark */\n  groupingColor?: string;\n  /** @default null */\n  deviceOrganisationsCount?: number | null;\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSSubgroupingTileUIExposed = {\n  props: LooseRequired<Readonly<ExtractPropTypes<{ groupingLabel: { type: PropType<string | null>; required: false; default: null; }; groupingIcon: { type: PropType<string | null>; required: false; default: null; }; groupingColor: { type: PropType<string>; required: false; default: ColorEnum; }; deviceOrganisationsCount: { type: PropType<number | null>; required: false; default: null; }; }>> & Readonly<{}> & {}>;\n  ColorEnum: typeof ColorEnum;\n}\n```",
       "renderer": "vue3"
     }
   }

@@ -39,12 +39,13 @@
             "description": "",
             "tags": [],
             "required": false,
-            "type": "GroupingFilters | undefined",
+            "type": "GroupingFilters | null | undefined",
             "schema": {
               "kind": "enum",
-              "type": "GroupingFilters | undefined",
+              "type": "GroupingFilters | null | undefined",
               "schema": [
                 "undefined",
+                "null",
                 {
                   "kind": "object",
                   "type": "GroupingFilters"
@@ -369,10 +370,10 @@
         "exposed": [
           {
             "name": "props",
-            "type": "LooseRequired<Readonly<ExtractPropTypes<{ itemTo: { type: PropType<(item: GroupingInfos) => RouteLocationRaw>; required: false; }; groupingFilters: { type: PropType<GroupingFilters>; required: false; default: null; }; selectable: { type: BooleanConstructor; required: false; default: boolean; }; singleSelect: { type: BooleanConstructor; required: false; default: boolean; }; modelValue: { type: PropType<string[]>; required: false; default: () => never[]; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>",
+            "type": "LooseRequired<Readonly<ExtractPropTypes<{ itemTo: { type: PropType<(item: GroupingInfos) => RouteLocationRaw>; required: false; }; groupingFilters: { type: PropType<GroupingFilters | null>; required: false; default: null; }; selectable: { type: BooleanConstructor; required: false; default: boolean; }; singleSelect: { type: BooleanConstructor; required: false; default: boolean; }; modelValue: { type: PropType<string[]>; required: false; default: () => never[]; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>",
             "description": "",
             "tags": [],
-            "schema": "LooseRequired<Readonly<ExtractPropTypes<{ itemTo: { type: PropType<(item: GroupingInfos) => RouteLocationRaw>; required: false; }; groupingFilters: { type: PropType<GroupingFilters>; required: false; default: null; }; selectable: { type: BooleanConstructor; required: false; default: boolean; }; singleSelect: { type: BooleanConstructor; required: false; default: boolean; }; modelValue: { type: PropType<string[]>; required: false; default: () => never[]; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>",
+            "schema": "LooseRequired<Readonly<ExtractPropTypes<{ itemTo: { type: PropType<(item: GroupingInfos) => RouteLocationRaw>; required: false; }; groupingFilters: { type: PropType<GroupingFilters | null>; required: false; default: null; }; selectable: { type: BooleanConstructor; required: false; default: boolean; }; singleSelect: { type: BooleanConstructor; required: false; default: boolean; }; modelValue: { type: PropType<string[]>; required: false; default: () => never[]; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>",
             "declarations": []
           },
           {
@@ -438,14 +439,24 @@
           "name": "groupingFilters",
           "description": "",
           "type": {
-            "name": "object",
-            "value": {},
+            "name": "union",
+            "value": [
+              {
+                "name": "other",
+                "value": "null",
+                "required": false
+              },
+              {
+                "name": "object",
+                "value": {},
+                "required": false
+              }
+            ],
             "required": false
           },
           "table": {
             "type": {
-              "summary": "GroupingFilters",
-              "detail": "GroupingFilters {\n  groupingsIds?: string[] | null\n  search?: string | null\n}"
+              "summary": "GroupingFilters | null"
             },
             "defaultValue": {
               "summary": "null"
@@ -524,11 +535,11 @@
           "description": "",
           "type": {
             "name": "other",
-            "value": "LooseRequired<Readonly<ExtractPropTypes<{ itemTo: { type: PropType<(item: GroupingInfos) => RouteLocationRaw>; required: false; }; groupingFilters: { type: PropType<GroupingFilters>; required: false; default: null; }; selectable: { type: BooleanConstructor; required: false; default: boolean; }; singleSelect: { type: BooleanConstructor; required: false; default: boolean; }; modelValue: { type: PropType<string[]>; required: false; default: () => never[]; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>"
+            "value": "LooseRequired<Readonly<ExtractPropTypes<{ itemTo: { type: PropType<(item: GroupingInfos) => RouteLocationRaw>; required: false; }; groupingFilters: { type: PropType<GroupingFilters | null>; required: false; default: null; }; selectable: { type: BooleanConstructor; required: false; default: boolean; }; singleSelect: { type: BooleanConstructor; required: false; default: boolean; }; modelValue: { type: PropType<string[]>; required: false; default: () => never[]; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>"
           },
           "table": {
             "type": {
-              "summary": "LooseRequired<Readonly<ExtractPropTypes<{ itemTo: { type: PropType<(item: GroupingInfos) => RouteLocationRaw>; required: false; }; groupingFilters: { type: PropType<GroupingFilters>; required: false; default: null; }; selectable: { type: BooleanConstructor; required: false; default: boolean; }; singleSelect: { type: BooleanConstructor; required: false; default: boolean; }; modelValue: { type: PropType<string[]>; required: false; default: () => never[]; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any); }> & {}>"
+              "summary": "LooseRequired<Readonly<ExtractPropTypes<{ itemTo: { type: PropType<(item: GroupingInfos) => RouteLocationRaw>; required: false; }; groupingFilters: { type: PropType<GroupingFilters | null>; required: false; default: null; }; selectable: { type: BooleanConstructor; required: false; default: boolean; }; singleSelect: { type: BooleanConstructor; required: false; default: boolean; }; modelValue: { type: PropType<string[]>; required: false; default: () => never[]; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any); }> & {}>"
             },
             "category": "exposed"
           },
@@ -588,7 +599,7 @@
           }
         }
       },
-      "apiDescription": "## Models\n\nTwo-way bindings. Bind each one with the `v-model` syntax shown next to it — do not pass the prop and listen to its `update:` event separately.\n\n```\nexport type FSBaseGroupingsListModels = {\n  /** @default [] */\n  modelValue?: string[]; // v-model=\"...\"\n}\n```\n\n## Props\n\n```\nexport type FSBaseGroupingsListProps = {\n  /** @default null */\n  groupingFilters?: GroupingFilters;\n  /** @default false */\n  selectable?: boolean;\n  /** @default false */\n  singleSelect?: boolean;\n  itemTo?: ((item: GroupingInfos) => RouteLocationRaw);\n}\n```\n\n## Events\n\n```\nexport type FSBaseGroupingsListEvents = {\n  \"update:modelValue\": any[];\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSBaseGroupingsListExposed = {\n  props: LooseRequired<Readonly<ExtractPropTypes<{ itemTo: { type: PropType<(item: GroupingInfos) => RouteLocationRaw>; required: false; }; groupingFilters: { type: PropType<GroupingFilters>; required: false; default: null; }; selectable: { type: BooleanConstructor; required: false; default: boolean; }; singleSelect: { type: BooleanConstructor; required: false; default: boolean; }; modelValue: { type: PropType<string[]>; required: false; default: () => never[]; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>;\n  fetchingGroupings: boolean;\n  groupings: GroupingInfos[];\n  isSelected: (id: string) => boolean;\n}\n```",
+      "apiDescription": "## Models\n\nTwo-way bindings. Bind each one with the `v-model` syntax shown next to it — do not pass the prop and listen to its `update:` event separately.\n\n```\nexport type FSBaseGroupingsListModels = {\n  /** @default [] */\n  modelValue?: string[]; // v-model=\"...\"\n}\n```\n\n## Props\n\n```\nexport type FSBaseGroupingsListProps = {\n  /** @default null */\n  groupingFilters?: GroupingFilters | null;\n  /** @default false */\n  selectable?: boolean;\n  /** @default false */\n  singleSelect?: boolean;\n  itemTo?: ((item: GroupingInfos) => RouteLocationRaw);\n}\n```\n\n## Events\n\n```\nexport type FSBaseGroupingsListEvents = {\n  \"update:modelValue\": any[];\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSBaseGroupingsListExposed = {\n  props: LooseRequired<Readonly<ExtractPropTypes<{ itemTo: { type: PropType<(item: GroupingInfos) => RouteLocationRaw>; required: false; }; groupingFilters: { type: PropType<GroupingFilters | null>; required: false; default: null; }; selectable: { type: BooleanConstructor; required: false; default: boolean; }; singleSelect: { type: BooleanConstructor; required: false; default: boolean; }; modelValue: { type: PropType<string[]>; required: false; default: () => never[]; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>;\n  fetchingGroupings: boolean;\n  groupings: GroupingInfos[];\n  isSelected: (id: string) => boolean;\n}\n```",
       "renderer": "vue3"
     }
   }

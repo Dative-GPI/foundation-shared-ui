@@ -96,12 +96,13 @@
             "description": "",
             "tags": [],
             "required": false,
-            "type": "ModelFilters | undefined",
+            "type": "ModelFilters | null | undefined",
             "schema": {
               "kind": "enum",
-              "type": "ModelFilters | undefined",
+              "type": "ModelFilters | null | undefined",
               "schema": [
                 "undefined",
+                "null",
                 {
                   "kind": "object",
                   "type": "ModelFilters"
@@ -388,10 +389,10 @@
         "exposed": [
           {
             "name": "props",
-            "type": "LooseRequired<Readonly<ExtractPropTypes<{ tableCode: { type: PropType<string | null>; required: false; default: null; }; modelsFilters: { type: PropType<ModelFilters>; required: false; default: null; }; itemTo: { type: PropType<(item: ModelInfos) => RouteLocationRaw>; required: false; }; selectable: { type: BooleanConstructor; required: false; default: boolean; }; singleSelect: { type: BooleanConstructor; required: false; default: boolean; }; modelValue: { type: PropType<string[]>; default: () => never[]; required: false; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>",
+            "type": "LooseRequired<Readonly<ExtractPropTypes<{ tableCode: { type: PropType<string | null>; required: false; default: null; }; modelsFilters: { type: PropType<ModelFilters | null>; required: false; default: null; }; itemTo: { type: PropType<(item: ModelInfos) => RouteLocationRaw>; required: false; }; selectable: { type: BooleanConstructor; required: false; default: boolean; }; singleSelect: { type: BooleanConstructor; required: false; default: boolean; }; modelValue: { type: PropType<string[]>; default: () => never[]; required: false; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>",
             "description": "",
             "tags": [],
-            "schema": "LooseRequired<Readonly<ExtractPropTypes<{ tableCode: { type: PropType<string | null>; required: false; default: null; }; modelsFilters: { type: PropType<ModelFilters>; required: false; default: null; }; itemTo: { type: PropType<(item: ModelInfos) => RouteLocationRaw>; required: false; }; selectable: { type: BooleanConstructor; required: false; default: boolean; }; singleSelect: { type: BooleanConstructor; required: false; default: boolean; }; modelValue: { type: PropType<string[]>; default: () => never[]; required: false; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>",
+            "schema": "LooseRequired<Readonly<ExtractPropTypes<{ tableCode: { type: PropType<string | null>; required: false; default: null; }; modelsFilters: { type: PropType<ModelFilters | null>; required: false; default: null; }; itemTo: { type: PropType<(item: ModelInfos) => RouteLocationRaw>; required: false; }; selectable: { type: BooleanConstructor; required: false; default: boolean; }; singleSelect: { type: BooleanConstructor; required: false; default: boolean; }; modelValue: { type: PropType<string[]>; default: () => never[]; required: false; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>",
             "declarations": []
           },
           {
@@ -530,14 +531,24 @@
           "name": "modelsFilters",
           "description": "",
           "type": {
-            "name": "object",
-            "value": {},
+            "name": "union",
+            "value": [
+              {
+                "name": "other",
+                "value": "null",
+                "required": false
+              },
+              {
+                "name": "object",
+                "value": {},
+                "required": false
+              }
+            ],
             "required": false
           },
           "table": {
             "type": {
-              "summary": "ModelFilters",
-              "detail": "ModelFilters {\n  modelsIds?: string[] | null\n  codes?: string[] | null\n  search?: string | null\n}"
+              "summary": "ModelFilters | null"
             },
             "defaultValue": {
               "summary": "null"
@@ -582,11 +593,11 @@
           "description": "",
           "type": {
             "name": "other",
-            "value": "LooseRequired<Readonly<ExtractPropTypes<{ tableCode: { type: PropType<string | null>; required: false; default: null; }; modelsFilters: { type: PropType<ModelFilters>; required: false; default: null; }; itemTo: { type: PropType<(item: ModelInfos) => RouteLocationRaw>; required: false; }; selectable: { type: BooleanConstructor; required: false; default: boolean; }; singleSelect: { type: BooleanConstructor; required: false; default: boolean; }; modelValue: { type: PropType<string[]>; default: () => never[]; required: false; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>"
+            "value": "LooseRequired<Readonly<ExtractPropTypes<{ tableCode: { type: PropType<string | null>; required: false; default: null; }; modelsFilters: { type: PropType<ModelFilters | null>; required: false; default: null; }; itemTo: { type: PropType<(item: ModelInfos) => RouteLocationRaw>; required: false; }; selectable: { type: BooleanConstructor; required: false; default: boolean; }; singleSelect: { type: BooleanConstructor; required: false; default: boolean; }; modelValue: { type: PropType<string[]>; default: () => never[]; required: false; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>"
           },
           "table": {
             "type": {
-              "summary": "LooseRequired<Readonly<ExtractPropTypes<{ tableCode: { type: PropType<string | null>; required: false; default: null; }; modelsFilters: { type: PropType<ModelFilters>; required: false; default: null; }; itemTo: { type: PropType<(item: ModelInfos) => RouteLocationRaw>; required: false; }; selectable: { type: BooleanConstructor; required: false; default: boolean; }; singleSelect: { type: BooleanConstructor; required: false; default: boolean; }; modelValue: { type: PropType<string[]>; default: () => never[]; required: false; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any); }> & {}>"
+              "summary": "LooseRequired<Readonly<ExtractPropTypes<{ tableCode: { type: PropType<string | null>; required: false; default: null; }; modelsFilters: { type: PropType<ModelFilters | null>; required: false; default: null; }; itemTo: { type: PropType<(item: ModelInfos) => RouteLocationRaw>; required: false; }; selectable: { type: BooleanConstructor; required: false; default: boolean; }; singleSelect: { type: BooleanConstructor; required: false; default: boolean; }; modelValue: { type: PropType<string[]>; default: () => never[]; required: false; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any); }> & {}>"
             },
             "category": "exposed"
           },
@@ -663,7 +674,7 @@
           }
         }
       },
-      "apiDescription": "## Models\n\nTwo-way bindings. Bind each one with the `v-model` syntax shown next to it — do not pass the prop and listen to its `update:` event separately.\n\n```\nexport type FSBaseModelsListModels = {\n  /** @default [] */\n  modelValue?: string[]; // v-model=\"...\"\n}\n```\n\n## Props\n\n```\nexport type FSBaseModelsListProps = {\n  /** @default true */\n  selectable?: boolean;\n  /** @default false */\n  singleSelect?: boolean;\n  /** @default null */\n  tableCode?: string | null;\n  /** @default null */\n  modelsFilters?: ModelFilters;\n  itemTo?: ((item: ModelInfos) => RouteLocationRaw);\n}\n```\n\n## Events\n\n```\nexport type FSBaseModelsListEvents = {\n  \"update:modelValue\": any[];\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSBaseModelsListExposed = {\n  props: LooseRequired<Readonly<ExtractPropTypes<{ tableCode: { type: PropType<string | null>; required: false; default: null; }; modelsFilters: { type: PropType<ModelFilters>; required: false; default: null; }; itemTo: { type: PropType<(item: ModelInfos) => RouteLocationRaw>; required: false; }; selectable: { type: BooleanConstructor; required: false; default: boolean; }; singleSelect: { type: BooleanConstructor; required: false; default: boolean; }; modelValue: { type: PropType<string[]>; default: () => never[]; required: false; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>;\n  fetchingModels: boolean;\n  ColorEnum: typeof ColorEnum;\n  models: ModelInfos[];\n  isSelected: (id: string) => boolean;\n}\n```",
+      "apiDescription": "## Models\n\nTwo-way bindings. Bind each one with the `v-model` syntax shown next to it — do not pass the prop and listen to its `update:` event separately.\n\n```\nexport type FSBaseModelsListModels = {\n  /** @default [] */\n  modelValue?: string[]; // v-model=\"...\"\n}\n```\n\n## Props\n\n```\nexport type FSBaseModelsListProps = {\n  /** @default true */\n  selectable?: boolean;\n  /** @default false */\n  singleSelect?: boolean;\n  /** @default null */\n  tableCode?: string | null;\n  /** @default null */\n  modelsFilters?: ModelFilters | null;\n  itemTo?: ((item: ModelInfos) => RouteLocationRaw);\n}\n```\n\n## Events\n\n```\nexport type FSBaseModelsListEvents = {\n  \"update:modelValue\": any[];\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSBaseModelsListExposed = {\n  props: LooseRequired<Readonly<ExtractPropTypes<{ tableCode: { type: PropType<string | null>; required: false; default: null; }; modelsFilters: { type: PropType<ModelFilters | null>; required: false; default: null; }; itemTo: { type: PropType<(item: ModelInfos) => RouteLocationRaw>; required: false; }; selectable: { type: BooleanConstructor; required: false; default: boolean; }; singleSelect: { type: BooleanConstructor; required: false; default: boolean; }; modelValue: { type: PropType<string[]>; default: () => never[]; required: false; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>;\n  fetchingModels: boolean;\n  ColorEnum: typeof ColorEnum;\n  models: ModelInfos[];\n  isSelected: (id: string) => boolean;\n}\n```",
       "renderer": "vue3",
       "subcomponents": {
         "FSDataTable": {

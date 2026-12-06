@@ -18,12 +18,13 @@
             "description": "",
             "tags": [],
             "required": false,
-            "type": "number | undefined",
+            "type": "number | null | undefined",
             "schema": {
               "kind": "enum",
-              "type": "number | undefined",
+              "type": "number | null | undefined",
               "schema": [
                 "undefined",
+                "null",
                 "number"
               ]
             },
@@ -275,10 +276,10 @@
         "exposed": [
           {
             "name": "props",
-            "type": "LooseRequired<Readonly<ExtractPropTypes<{ subgroupingCount: { type: NumberConstructor; required: false; default: null; }; }>> & Readonly<{}> & {}>",
+            "type": "LooseRequired<Readonly<ExtractPropTypes<{ subgroupingCount: { type: PropType<number | null>; required: false; default: null; }; }>> & Readonly<{}> & {}>",
             "description": "",
             "tags": [],
-            "schema": "LooseRequired<Readonly<ExtractPropTypes<{ subgroupingCount: { type: NumberConstructor; required: false; default: null; }; }>> & Readonly<{}> & {}>",
+            "schema": "LooseRequired<Readonly<ExtractPropTypes<{ subgroupingCount: { type: PropType<number | null>; required: false; default: null; }; }>> & Readonly<{}> & {}>",
             "declarations": []
           },
           {
@@ -300,12 +301,23 @@
           "name": "subgroupingCount",
           "description": "",
           "type": {
-            "name": "number",
+            "name": "union",
+            "value": [
+              {
+                "name": "other",
+                "value": "null",
+                "required": false
+              },
+              {
+                "name": "number",
+                "required": false
+              }
+            ],
             "required": false
           },
           "table": {
             "type": {
-              "summary": "number"
+              "summary": "number | null"
             },
             "defaultValue": {
               "summary": "null"
@@ -318,11 +330,11 @@
           "description": "",
           "type": {
             "name": "other",
-            "value": "LooseRequired<Readonly<ExtractPropTypes<{ subgroupingCount: { type: NumberConstructor; required: false; default: null; }; }>> & Readonly<{}> & {}>"
+            "value": "LooseRequired<Readonly<ExtractPropTypes<{ subgroupingCount: { type: PropType<number | null>; required: false; default: null; }; }>> & Readonly<{}> & {}>"
           },
           "table": {
             "type": {
-              "summary": "LooseRequired<Readonly<ExtractPropTypes<{ subgroupingCount: { type: NumberConstructor; required: false; default: null; }; }>> & Readonly<{}> & {}>"
+              "summary": "LooseRequired<Readonly<ExtractPropTypes<{ subgroupingCount: { type: PropType<number | null>; required: false; default: null; }; }>> & Readonly<{}> & {}>"
             },
             "category": "exposed"
           },
@@ -348,7 +360,7 @@
           }
         }
       },
-      "apiDescription": "## Props\n\n```\nexport type FSGroupingTileUIProps = {\n  /** @default null */\n  subgroupingCount?: number;\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSGroupingTileUIExposed = {\n  props: LooseRequired<Readonly<ExtractPropTypes<{ subgroupingCount: { type: NumberConstructor; required: false; default: null; }; }>> & Readonly<{}> & {}>;\n  ColorEnum: typeof ColorEnum;\n}\n```",
+      "apiDescription": "## Props\n\n```\nexport type FSGroupingTileUIProps = {\n  /** @default null */\n  subgroupingCount?: number | null;\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSGroupingTileUIExposed = {\n  props: LooseRequired<Readonly<ExtractPropTypes<{ subgroupingCount: { type: PropType<number | null>; required: false; default: null; }; }>> & Readonly<{}> & {}>;\n  ColorEnum: typeof ColorEnum;\n}\n```",
       "renderer": "vue3"
     }
   }

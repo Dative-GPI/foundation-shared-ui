@@ -18,13 +18,14 @@
             "description": "",
             "tags": [],
             "required": false,
-            "type": "Record<string, any> | undefined",
+            "type": "object | null | undefined",
             "schema": {
               "kind": "enum",
-              "type": "Record<string, any> | undefined",
+              "type": "object | null | undefined",
               "schema": [
                 "undefined",
-                "Record<string, any>"
+                "null",
+                "object"
               ]
             },
             "declarations": []
@@ -576,10 +577,10 @@
         "exposed": [
           {
             "name": "props",
-            "type": "LooseRequired<Readonly<ExtractPropTypes<{ entityType: { type: PropType<EntityType>; required: true; }; singleSelect: { type: BooleanConstructor; required: false; default: boolean; }; modelValue: { type: PropType<string[]>; required: false; default: () => never[]; }; filters: { type: ObjectConstructor; required: false; default: null; }; showRemove: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>",
+            "type": "LooseRequired<Readonly<ExtractPropTypes<{ entityType: { type: PropType<EntityType>; required: true; }; singleSelect: { type: BooleanConstructor; required: false; default: boolean; }; modelValue: { type: PropType<string[]>; required: false; default: () => never[]; }; filters: { type: PropType<object | null>; required: false; default: null; }; showRemove: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>",
             "description": "",
             "tags": [],
-            "schema": "LooseRequired<Readonly<ExtractPropTypes<{ entityType: { type: PropType<EntityType>; required: true; }; singleSelect: { type: BooleanConstructor; required: false; default: boolean; }; modelValue: { type: PropType<string[]>; required: false; default: () => never[]; }; filters: { type: ObjectConstructor; required: false; default: null; }; showRemove: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>",
+            "schema": "LooseRequired<Readonly<ExtractPropTypes<{ entityType: { type: PropType<EntityType>; required: true; }; singleSelect: { type: BooleanConstructor; required: false; default: boolean; }; modelValue: { type: PropType<string[]>; required: false; default: () => never[]; }; filters: { type: PropType<object | null>; required: false; default: null; }; showRemove: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>",
             "declarations": []
           },
           {
@@ -634,49 +635,49 @@
           },
           {
             "name": "baseTableAttrs",
-            "type": "{ deviceOrganisationFilters: Record<string, any>; } | { dashboardExplorerElementsFilters: Record<string, any>; } | { groupsFilters: Record<string, any>; } | { foldersFilters: Record<string, any>; } | { locationsFilters: Record<string, any>; } | { userOrganisationsFilters: Record<string, any>; } | { modelsFilters: Record<string, any>; } | { groupingFilters: Record<string, any>; } | { subgroupingFilters: Record<string, any>; } | null",
+            "type": "{ deviceOrganisationFilters: object | null; } | { dashboardExplorerElementsFilters: object | null; } | { groupsFilters: object | null; } | { foldersFilters: object | null; } | { locationsFilters: object | null; } | { userOrganisationsFilters: object | null; } | { modelsFilters: object | null; } | { groupingFilters: object | null; } | { subgroupingFilters: object | null; } | null",
             "description": "",
             "tags": [],
             "schema": {
               "kind": "enum",
-              "type": "{ deviceOrganisationFilters: Record<string, any>; } | { dashboardExplorerElementsFilters: Record<string, any>; } | { groupsFilters: Record<string, any>; } | { foldersFilters: Record<string, any>; } | { locationsFilters: Record<string, any>; } | { userOrganisationsFilters: Record<string, any>; } | { modelsFilters: Record<string, any>; } | { groupingFilters: Record<string, any>; } | { subgroupingFilters: Record<string, any>; } | null",
+              "type": "{ deviceOrganisationFilters: object | null; } | { dashboardExplorerElementsFilters: object | null; } | { groupsFilters: object | null; } | { foldersFilters: object | null; } | { locationsFilters: object | null; } | { userOrganisationsFilters: object | null; } | { modelsFilters: object | null; } | { groupingFilters: object | null; } | { subgroupingFilters: object | null; } | null",
               "schema": [
                 "null",
                 {
                   "kind": "object",
-                  "type": "{ deviceOrganisationFilters: Record<string, any>; }"
+                  "type": "{ deviceOrganisationFilters: object | null; }"
                 },
                 {
                   "kind": "object",
-                  "type": "{ dashboardExplorerElementsFilters: Record<string, any>; }"
+                  "type": "{ dashboardExplorerElementsFilters: object | null; }"
                 },
                 {
                   "kind": "object",
-                  "type": "{ groupsFilters: Record<string, any>; }"
+                  "type": "{ groupsFilters: object | null; }"
                 },
                 {
                   "kind": "object",
-                  "type": "{ foldersFilters: Record<string, any>; }"
+                  "type": "{ foldersFilters: object | null; }"
                 },
                 {
                   "kind": "object",
-                  "type": "{ locationsFilters: Record<string, any>; }"
+                  "type": "{ locationsFilters: object | null; }"
                 },
                 {
                   "kind": "object",
-                  "type": "{ userOrganisationsFilters: Record<string, any>; }"
+                  "type": "{ userOrganisationsFilters: object | null; }"
                 },
                 {
                   "kind": "object",
-                  "type": "{ modelsFilters: Record<string, any>; }"
+                  "type": "{ modelsFilters: object | null; }"
                 },
                 {
                   "kind": "object",
-                  "type": "{ groupingFilters: Record<string, any>; }"
+                  "type": "{ groupingFilters: object | null; }"
                 },
                 {
                   "kind": "object",
-                  "type": "{ subgroupingFilters: Record<string, any>; }"
+                  "type": "{ subgroupingFilters: object | null; }"
                 }
               ]
             },
@@ -733,13 +734,24 @@
           "name": "filters",
           "description": "",
           "type": {
-            "name": "other",
-            "value": "Record<string, any> | undefined",
+            "name": "union",
+            "value": [
+              {
+                "name": "other",
+                "value": "null",
+                "required": false
+              },
+              {
+                "name": "other",
+                "value": "object",
+                "required": false
+              }
+            ],
             "required": false
           },
           "table": {
             "type": {
-              "summary": "Record<string, any>"
+              "summary": "object | null"
             },
             "defaultValue": {
               "summary": "null"
@@ -973,11 +985,11 @@
           "description": "",
           "type": {
             "name": "other",
-            "value": "LooseRequired<Readonly<ExtractPropTypes<{ entityType: { type: PropType<EntityType>; required: true; }; singleSelect: { type: BooleanConstructor; required: false; default: boolean; }; modelValue: { type: PropType<string[]>; required: false; default: () => never[]; }; filters: { type: ObjectConstructor; required: false; default: null; }; showRemove: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>"
+            "value": "LooseRequired<Readonly<ExtractPropTypes<{ entityType: { type: PropType<EntityType>; required: true; }; singleSelect: { type: BooleanConstructor; required: false; default: boolean; }; modelValue: { type: PropType<string[]>; required: false; default: () => never[]; }; filters: { type: PropType<object | null>; required: false; default: null; }; showRemove: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>"
           },
           "table": {
             "type": {
-              "summary": "LooseRequired<Readonly<ExtractPropTypes<{ entityType: { type: PropType<EntityType>; required: true; }; singleSelect: { type: BooleanConstructor; required: false; default: boolean; }; modelValue: { type: PropType<string[]>; required: false; default: () => never[]; }; filters: { type: ObjectConstructor; required: false; default: null; }; showRemove: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any); }> & {}>"
+              "summary": "LooseRequired<Readonly<ExtractPropTypes<{ entityType: { type: PropType<EntityType>; required: true; }; singleSelect: { type: BooleanConstructor; required: false; default: boolean; }; modelValue: { type: PropType<string[]>; required: false; default: () => never[]; }; filters: { type: PropType<object | null>; required: false; default: null; }; showRemove: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any); }> & {}>"
             },
             "category": "exposed"
           },
@@ -1007,11 +1019,11 @@
           "description": "",
           "type": {
             "name": "other",
-            "value": "{ deviceOrganisationFilters: Record<string, any>; } | { dashboardExplorerElementsFilters: Record<string, any>; } | { groupsFilters: Record<string, any>; } | { foldersFilters: Record<string, any>; } | { locationsFilters: Record<string, any>; } | { userOrganisationsFilters: Record<string, any>; } | { modelsFilters: Record<string, any>; } | { groupingFilters: Record<string, any>; } | { subgroupingFilters: Record<string, any>; } | null"
+            "value": "{ deviceOrganisationFilters: object | null; } | { dashboardExplorerElementsFilters: object | null; } | { groupsFilters: object | null; } | { foldersFilters: object | null; } | { locationsFilters: object | null; } | { userOrganisationsFilters: object | null; } | { modelsFilters: object | null; } | { groupingFilters: object | null; } | { subgroupingFilters: object | null; } | null"
           },
           "table": {
             "type": {
-              "summary": "{ deviceOrganisationFilters: Record<string, any>; } | { dashboardExplorerElementsFilters: Record<string, any>; } | { groupsFilters: Record<string, any>; } | { foldersFilters: Record<string, any>; } | { locationsFilters: Record<string, any>; } | { userOrganisationsFilters: Record<string, any>; } | { modelsFilters: Record<string, any>; } | { groupingFilters: Record<string, any>; } | { subgroupingFilters: Record<string, any>; } | null"
+              "summary": "{ deviceOrganisationFilters: object | null; } | { dashboardExplorerElementsFilters: object | null; } | { groupsFilters: object | null; } | { foldersFilters: object | null; } | { locationsFilters: object | null; } | { userOrganisationsFilters: object | null; } | { modelsFilters: object | null; } | { groupingFilters: object | null; } | { subgroupingFilters: object | null; } | null"
             },
             "category": "exposed"
           },
@@ -1071,7 +1083,7 @@
           }
         }
       },
-      "apiDescription": "## Models\n\nTwo-way bindings. Bind each one with the `v-model` syntax shown next to it — do not pass the prop and listen to its `update:` event separately.\n\n```\nexport type FSSelectEntitiesListModels = {\n  /** @default [] */\n  modelValue?: string[]; // v-model=\"...\"\n}\n```\n\n## Props\n\n```\nexport type FSSelectEntitiesListProps = {\n  /** @default null */\n  filters?: Record<string, any>;\n  /** @default false */\n  singleSelect?: boolean;\n  /** @default false */\n  showRemove?: boolean;\n  entityType: EntityType;\n}\n```\n\n## Events\n\n```\nexport type FSSelectEntitiesListEvents = {\n  \"update:modelValue\": any[];\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSSelectEntitiesListExposed = {\n  props: LooseRequired<Readonly<ExtractPropTypes<{ entityType: { type: PropType<EntityType>; required: true; }; singleSelect: { type: BooleanConstructor; required: false; default: boolean; }; modelValue: { type: PropType<string[]>; required: false; default: () => never[]; }; filters: { type: ObjectConstructor; required: false; default: null; }; showRemove: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>;\n  simpleListFilters: { deviceOrganisationsIds: string[]; dashboardExplorerElementsIds?: undefined; groupsIds?: undefined; foldersIds?: undefined; locationsIds?: undefined; userOrganisationsIds?: undefined; modelsIds?: undefined; groupingsIds?: undefined; subgroupingsIds?: undefined; } | { dashboardExplorerElementsIds: string[]; deviceOrganisationsIds?: undefined; groupsIds?: undefined; foldersIds?: undefined; locationsIds?: undefined; userOrganisationsIds?: undefined; modelsIds?: undefined; groupingsIds?: undefined; subgroupingsIds?: undefined; } | { groupsIds: string[]; deviceOrganisationsIds?: undefined; dashboardExplorerElementsIds?: undefined; foldersIds?: undefined; locationsIds?: undefined; userOrganisationsIds?: undefined; modelsIds?: undefined; groupingsIds?: undefined; subgroupingsIds?: undefined; } | { foldersIds: string[]; deviceOrganisationsIds?: undefined; dashboardExplorerElementsIds?: undefined; groupsIds?: undefined; locationsIds?: undefined; userOrganisationsIds?: undefined; modelsIds?: undefined; groupingsIds?: undefined; subgroupingsIds?: undefined; } | { locationsIds: string[]; deviceOrganisationsIds?: undefined; dashboardExplorerElementsIds?: undefined; groupsIds?: undefined; foldersIds?: undefined; userOrganisationsIds?: undefined; modelsIds?: undefined; groupingsIds?: undefined; subgroupingsIds?: undefined; } | { userOrganisationsIds: string[]; deviceOrganisationsIds?: undefined; dashboardExplorerElementsIds?: undefined; groupsIds?: undefined; foldersIds?: undefined; locationsIds?: undefined; modelsIds?: undefined; groupingsIds?: undefined; subgroupingsIds?: undefined; } | { modelsIds: string[]; deviceOrganisationsIds?: undefined; dashboardExplorerElementsIds?: undefined; groupsIds?: undefined; foldersIds?: undefined; locationsIds?: undefined; userOrganisationsIds?: undefined; groupingsIds?: undefined; subgroupingsIds?: undefined; } | { groupingsIds: string[]; deviceOrganisationsIds?: undefined; dashboardExplorerElementsIds?: undefined; groupsIds?: undefined; foldersIds?: undefined; locationsIds?: undefined; userOrganisationsIds?: undefined; modelsIds?: undefined; subgroupingsIds?: undefined; } | { subgroupingsIds: string[]; deviceOrganisationsIds?: undefined; dashboardExplorerElementsIds?: undefined; groupsIds?: undefined; foldersIds?: undefined; locationsIds?: undefined; userOrganisationsIds?: undefined; modelsIds?: undefined; groupingsIds?: undefined; } | undefined;\n  baseTableAttrs: { deviceOrganisationFilters: Record<string, any>; } | { dashboardExplorerElementsFilters: Record<string, any>; } | { groupsFilters: Record<string, any>; } | { foldersFilters: Record<string, any>; } | { locationsFilters: Record<string, any>; } | { userOrganisationsFilters: Record<string, any>; } | { modelsFilters: Record<string, any>; } | { groupingFilters: Record<string, any>; } | { subgroupingFilters: Record<string, any>; } | null;\n  tableCode: \"ui.tables.device.select\" | \"ui.tables.dashboard-explorer-element.select\" | \"ui.tables.group.select\" | \"ui.tables.location.select\" | \"ui.tables.model.select\" | \"ui.tables.grouping.select\" | \"ui.tables.subgrouping.select\" | null;\n  onRemove: (id: string) => void;\n  getNameSlot: (name: string | number) => string;\n}\n```",
+      "apiDescription": "## Models\n\nTwo-way bindings. Bind each one with the `v-model` syntax shown next to it — do not pass the prop and listen to its `update:` event separately.\n\n```\nexport type FSSelectEntitiesListModels = {\n  /** @default [] */\n  modelValue?: string[]; // v-model=\"...\"\n}\n```\n\n## Props\n\n```\nexport type FSSelectEntitiesListProps = {\n  /** @default null */\n  filters?: object | null;\n  /** @default false */\n  singleSelect?: boolean;\n  /** @default false */\n  showRemove?: boolean;\n  entityType: EntityType;\n}\n```\n\n## Events\n\n```\nexport type FSSelectEntitiesListEvents = {\n  \"update:modelValue\": any[];\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSSelectEntitiesListExposed = {\n  props: LooseRequired<Readonly<ExtractPropTypes<{ entityType: { type: PropType<EntityType>; required: true; }; singleSelect: { type: BooleanConstructor; required: false; default: boolean; }; modelValue: { type: PropType<string[]>; required: false; default: () => never[]; }; filters: { type: PropType<object | null>; required: false; default: null; }; showRemove: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>;\n  simpleListFilters: { deviceOrganisationsIds: string[]; dashboardExplorerElementsIds?: undefined; groupsIds?: undefined; foldersIds?: undefined; locationsIds?: undefined; userOrganisationsIds?: undefined; modelsIds?: undefined; groupingsIds?: undefined; subgroupingsIds?: undefined; } | { dashboardExplorerElementsIds: string[]; deviceOrganisationsIds?: undefined; groupsIds?: undefined; foldersIds?: undefined; locationsIds?: undefined; userOrganisationsIds?: undefined; modelsIds?: undefined; groupingsIds?: undefined; subgroupingsIds?: undefined; } | { groupsIds: string[]; deviceOrganisationsIds?: undefined; dashboardExplorerElementsIds?: undefined; foldersIds?: undefined; locationsIds?: undefined; userOrganisationsIds?: undefined; modelsIds?: undefined; groupingsIds?: undefined; subgroupingsIds?: undefined; } | { foldersIds: string[]; deviceOrganisationsIds?: undefined; dashboardExplorerElementsIds?: undefined; groupsIds?: undefined; locationsIds?: undefined; userOrganisationsIds?: undefined; modelsIds?: undefined; groupingsIds?: undefined; subgroupingsIds?: undefined; } | { locationsIds: string[]; deviceOrganisationsIds?: undefined; dashboardExplorerElementsIds?: undefined; groupsIds?: undefined; foldersIds?: undefined; userOrganisationsIds?: undefined; modelsIds?: undefined; groupingsIds?: undefined; subgroupingsIds?: undefined; } | { userOrganisationsIds: string[]; deviceOrganisationsIds?: undefined; dashboardExplorerElementsIds?: undefined; groupsIds?: undefined; foldersIds?: undefined; locationsIds?: undefined; modelsIds?: undefined; groupingsIds?: undefined; subgroupingsIds?: undefined; } | { modelsIds: string[]; deviceOrganisationsIds?: undefined; dashboardExplorerElementsIds?: undefined; groupsIds?: undefined; foldersIds?: undefined; locationsIds?: undefined; userOrganisationsIds?: undefined; groupingsIds?: undefined; subgroupingsIds?: undefined; } | { groupingsIds: string[]; deviceOrganisationsIds?: undefined; dashboardExplorerElementsIds?: undefined; groupsIds?: undefined; foldersIds?: undefined; locationsIds?: undefined; userOrganisationsIds?: undefined; modelsIds?: undefined; subgroupingsIds?: undefined; } | { subgroupingsIds: string[]; deviceOrganisationsIds?: undefined; dashboardExplorerElementsIds?: undefined; groupsIds?: undefined; foldersIds?: undefined; locationsIds?: undefined; userOrganisationsIds?: undefined; modelsIds?: undefined; groupingsIds?: undefined; } | undefined;\n  baseTableAttrs: { deviceOrganisationFilters: object | null; } | { dashboardExplorerElementsFilters: object | null; } | { groupsFilters: object | null; } | { foldersFilters: object | null; } | { locationsFilters: object | null; } | { userOrganisationsFilters: object | null; } | { modelsFilters: object | null; } | { groupingFilters: object | null; } | { subgroupingFilters: object | null; } | null;\n  tableCode: \"ui.tables.device.select\" | \"ui.tables.dashboard-explorer-element.select\" | \"ui.tables.group.select\" | \"ui.tables.location.select\" | \"ui.tables.model.select\" | \"ui.tables.grouping.select\" | \"ui.tables.subgrouping.select\" | null;\n  onRemove: (id: string) => void;\n  getNameSlot: (name: string | number) => string;\n}\n```",
       "renderer": "vue3"
     }
   }

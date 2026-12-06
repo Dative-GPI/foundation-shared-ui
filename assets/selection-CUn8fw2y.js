@@ -1,1 +1,0 @@
-import{s as t}from"./iframe-DoguCnDT.js";t();const{expect:c,waitFor:s}=__STORYBOOK_MODULE_TEST__,n=o=>s(()=>{const e=o.querySelector(".fs-tile .fs-checkbox");return c(e).not.toBeNull(),e});export{n as f};

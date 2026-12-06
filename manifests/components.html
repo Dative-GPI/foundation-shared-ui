@@ -626,7 +626,7 @@
 <main>
   <div class="wrap">
     <div class="note ok" style="margin-bottom: 16px;">
-              Using <code>vue-component-meta</code>. Generation took <strong>0.0s</strong>.
+              Using <code>vue-component-meta</code>. Generation took <strong>0.1s</strong>.
             </div>
     <h2 class="section-title">Components</h2>
     <div class="grid" role="list">
@@ -2189,7 +2189,7 @@ export type FSAggregationSelectorModels = {
 ```
 export type FSAggregationSelectorProps = {
   /** @default null */
-  allowedAggregation?: AggregationType[];
+  allowedAggregation?: AggregationType[] | null;
   label?: string;
 }
 ```
@@ -2359,7 +2359,7 @@ export type FSAutoCompleteAddressModels = {
 ```
 export type FSAutoCompleteAddressProps = {
   /** @default null */
-  label?: string;
+  label?: string | null;
 }
 ```
 
@@ -2377,7 +2377,7 @@ Available on the component instance through a template ref.
 
 ```
 export type FSAutoCompleteAddressExposed = {
-  props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ modelValue: { type: () =&gt; Address | null; required: false; default: null; }; label: { type: StringConstructor; required: false; default: null; }; }&gt;&gt; &amp; Readonly&lt;{ &quot;onUpdate:modelValue&quot;?: ((...args: any[]) =&gt; any) | undefined; }&gt; &amp; {}&gt;;
+  props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ modelValue: { type: PropType&lt;Address | null&gt;; required: false; default: null; }; label: { type: PropType&lt;string | null&gt;; required: false; default: null; }; }&gt;&gt; &amp; Readonly&lt;{ &quot;onUpdate:modelValue&quot;?: ((...args: any[]) =&gt; any) | undefined; }&gt; &amp; {}&gt;;
   places: { id: string; label: string; }[];
   items: { id: string; label: string; }[];
   search: string;
@@ -2633,9 +2633,9 @@ export type FSAutocompleteChartProps = {
   /** @default false */
   multiple?: boolean;
   /** @default null */
-  chartOrganisationTypeFilters?: ChartOrganisationTypeFilters;
+  chartOrganisationTypeFilters?: ChartOrganisationTypeFilters | null;
   /** @default null */
-  chartOrganisationFilters?: ChartOrganisationFilters;
+  chartOrganisationFilters?: ChartOrganisationFilters | null;
   /** @default false */
   ignoreChartOrganisationTypes?: boolean;
   /** @default false */
@@ -2661,7 +2661,7 @@ Available on the component instance through a template ref.
 
 ```
 export type FSAutocompleteChartExposed = {
-  props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ chartOrganisationTypeFilters: { type: PropType&lt;ChartOrganisationTypeFilters&gt;; required: false; default: null; }; chartOrganisationFilters: { type: PropType&lt;ChartOrganisationFilters&gt;; required: false; default: null; }; modelValue: { type: PropType&lt;string | string[] | null&gt;; required: false; default: null; }; type: { type: PropType&lt;ChartOrigin | ChartOrigin[]&gt;; required: false; default: ChartOrigin; }; ignoreChartOrganisationTypes: { type: BooleanConstructor; required: false; default: boolean; }; ignoreChartOrganisations: { type: BooleanConstructor; required: false; default: boolean; }; multiple: { type: BooleanConstructor; required: false; default: boolean; }; toggleSetDisabled: { type: BooleanConstructor; required: false; default: boolean; }; label: { type: PropType&lt;string | null&gt;; required: false; default: null; }; }&gt;&gt; &amp; Readonly&lt;{ &quot;onUpdate:modelValue&quot;?: ((...args: any[]) =&gt; any) | undefined; onUpdate?: ((...args: any[]) =&gt; any) | undefined; &quot;onUpdate:type&quot;?: ((...args: any[]) =&gt; any) | undefined; }&gt; &amp; {}&gt;;
+  props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ chartOrganisationTypeFilters: { type: PropType&lt;ChartOrganisationTypeFilters | null&gt;; required: false; default: null; }; chartOrganisationFilters: { type: PropType&lt;ChartOrganisationFilters | null&gt;; required: false; default: null; }; modelValue: { type: PropType&lt;string | string[] | null&gt;; required: false; default: null; }; type: { type: PropType&lt;ChartOrigin | ChartOrigin[]&gt;; required: false; default: ChartOrigin; }; ignoreChartOrganisationTypes: { type: BooleanConstructor; required: false; default: boolean; }; ignoreChartOrganisations: { type: BooleanConstructor; required: false; default: boolean; }; multiple: { type: BooleanConstructor; required: false; default: boolean; }; toggleSetDisabled: { type: BooleanConstructor; required: false; default: boolean; }; label: { type: PropType&lt;string | null&gt;; required: false; default: null; }; }&gt;&gt; &amp; Readonly&lt;{ &quot;onUpdate:modelValue&quot;?: ((...args: any[]) =&gt; any) | undefined; onUpdate?: ((...args: any[]) =&gt; any) | undefined; &quot;onUpdate:type&quot;?: ((...args: any[]) =&gt; any) | undefined; }&gt; &amp; {}&gt;;
   placeholder: string | null;
   toggleSet: boolean;
   loading: boolean;
@@ -2776,11 +2776,11 @@ export type FSAutocompleteDashboardProps = {
   /** @default false */
   toggleSetDisabled?: boolean;
   /** @default null */
-  dashboardOrganisationTypeFilters?: DashboardOrganisationTypeFilters;
+  dashboardOrganisationTypeFilters?: DashboardOrganisationTypeFilters | null;
   /** @default null */
-  dashboardOrganisationFilters?: DashboardOrganisationFilters;
+  dashboardOrganisationFilters?: DashboardOrganisationFilters | null;
   /** @default null */
-  dashboardShallowFilters?: DashboardShallowFilters;
+  dashboardShallowFilters?: DashboardShallowFilters | null;
   /** @default false */
   ignoreDashboardOrganisationTypes?: boolean;
   /** @default false */
@@ -2804,7 +2804,7 @@ Available on the component instance through a template ref.
 
 ```
 export type FSAutocompleteDashboardExposed = {
-  props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ dashboardOrganisationTypeFilters: { type: PropType&lt;DashboardOrganisationTypeFilters&gt;; required: false; default: null; }; dashboardOrganisationFilters: { type: PropType&lt;DashboardOrganisationFilters&gt;; required: false; default: null; }; dashboardShallowFilters: { type: PropType&lt;DashboardShallowFilters&gt;; required: false; default: null; }; modelValue: { type: PropType&lt;string | string[] | null&gt;; required: false; default: null; }; type: { type: PropType&lt;DashboardType | DashboardType[]&gt;; required: false; default: DashboardType; }; ignoreDashboardOrganisationTypes: { type: BooleanConstructor; required: false; default: boolean; }; ignoreDashboardOrganisations: { type: BooleanConstructor; required: false; default: boolean; }; multiple: { type: BooleanConstructor; required: false; default: boolean; }; toggleSetDisabled: { type: BooleanConstructor; required: false; default: boolean; }; label: { type: PropType&lt;string | null&gt;; required: false; default: null; }; }&gt;&gt; &amp; Readonly&lt;{ &quot;onUpdate:modelValue&quot;?: ((...args: any[]) =&gt; any) | undefined; onUpdate?: ((...args: any[]) =&gt; any) | undefined; &quot;onUpdate:type&quot;?: ((...args: any[]) =&gt; any) | undefined; }&gt; &amp; {}&gt;;
+  props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ dashboardOrganisationTypeFilters: { type: PropType&lt;DashboardOrganisationTypeFilters | null&gt;; required: false; default: null; }; dashboardOrganisationFilters: { type: PropType&lt;DashboardOrganisationFilters | null&gt;; required: false; default: null; }; dashboardShallowFilters: { type: PropType&lt;DashboardShallowFilters | null&gt;; required: false; default: null; }; modelValue: { type: PropType&lt;string | string[] | null&gt;; required: false; default: null; }; type: { type: PropType&lt;DashboardType | DashboardType[]&gt;; required: false; default: DashboardType; }; ignoreDashboardOrganisationTypes: { type: BooleanConstructor; required: false; default: boolean; }; ignoreDashboardOrganisations: { type: BooleanConstructor; required: false; default: boolean; }; multiple: { type: BooleanConstructor; required: false; default: boolean; }; toggleSetDisabled: { type: BooleanConstructor; required: false; default: boolean; }; label: { type: PropType&lt;string | null&gt;; required: false; default: null; }; }&gt;&gt; &amp; Readonly&lt;{ &quot;onUpdate:modelValue&quot;?: ((...args: any[]) =&gt; any) | undefined; onUpdate?: ((...args: any[]) =&gt; any) | undefined; &quot;onUpdate:type&quot;?: ((...args: any[]) =&gt; any) | undefined; }&gt; &amp; {}&gt;;
   placeholder: string | null;
   dashboards: { id: string; icon: string; label: string; type: DashboardType; }[];
   toggleSet: boolean;
@@ -2917,7 +2917,7 @@ export type FSAutocompleteDashboardOrganisationProps = {
   /** @default false */
   toggleSetDisabled?: boolean;
   /** @default null */
-  dashboardOrganisationFilters?: DashboardOrganisationFilters;
+  dashboardOrganisationFilters?: DashboardOrganisationFilters | null;
 }
 ```
 
@@ -2935,7 +2935,7 @@ Available on the component instance through a template ref.
 
 ```
 export type FSAutocompleteDashboardOrganisationExposed = {
-  props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ dashboardOrganisationFilters: { type: PropType&lt;DashboardOrganisationFilters&gt;; required: false; default: null; }; modelValue: { type: PropType&lt;string | string[] | null&gt;; required: false; default: null; }; multiple: { type: BooleanConstructor; required: false; default: boolean; }; toggleSetDisabled: { type: BooleanConstructor; required: false; default: boolean; }; label: { type: PropType&lt;string | null&gt;; required: false; default: null; }; }&gt;&gt; &amp; Readonly&lt;{ &quot;onUpdate:modelValue&quot;?: ((...args: any[]) =&gt; any) | undefined; }&gt; &amp; {}&gt;;
+  props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ dashboardOrganisationFilters: { type: PropType&lt;DashboardOrganisationFilters | null&gt;; required: false; default: null; }; modelValue: { type: PropType&lt;string | string[] | null&gt;; required: false; default: null; }; multiple: { type: BooleanConstructor; required: false; default: boolean; }; toggleSetDisabled: { type: BooleanConstructor; required: false; default: boolean; }; label: { type: PropType&lt;string | null&gt;; required: false; default: null; }; }&gt;&gt; &amp; Readonly&lt;{ &quot;onUpdate:modelValue&quot;?: ((...args: any[]) =&gt; any) | undefined; }&gt; &amp; {}&gt;;
   dashboardOrganisations: DashboardOrganisationInfos[];
   placeholder: string | null;
   toggleSet: boolean;
@@ -3047,7 +3047,7 @@ export type FSAutocompleteDataCategoryProps = {
   /** @default false */
   toggleSetDisabled?: boolean;
   /** @default null */
-  dataCategoriesFilters?: DataCategoryFilters;
+  dataCategoriesFilters?: DataCategoryFilters | null;
 }
 ```
 
@@ -3065,7 +3065,7 @@ Available on the component instance through a template ref.
 
 ```
 export type FSAutocompleteDataCategoryExposed = {
-  props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ dataCategoriesFilters: { type: PropType&lt;DataCategoryFilters&gt;; required: false; default: null; }; modelValue: { type: PropType&lt;string | string[] | null&gt;; required: false; default: null; }; multiple: { type: BooleanConstructor; required: false; default: boolean; }; toggleSetDisabled: { type: BooleanConstructor; required: false; default: boolean; }; label: { type: PropType&lt;string | null&gt;; required: false; default: null; }; }&gt;&gt; &amp; Readonly&lt;{ &quot;onUpdate:modelValue&quot;?: ((...args: any[]) =&gt; any) | undefined; }&gt; &amp; {}&gt;;
+  props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ dataCategoriesFilters: { type: PropType&lt;DataCategoryFilters | null&gt;; required: false; default: null; }; modelValue: { type: PropType&lt;string | string[] | null&gt;; required: false; default: null; }; multiple: { type: BooleanConstructor; required: false; default: boolean; }; toggleSetDisabled: { type: BooleanConstructor; required: false; default: boolean; }; label: { type: PropType&lt;string | null&gt;; required: false; default: null; }; }&gt;&gt; &amp; Readonly&lt;{ &quot;onUpdate:modelValue&quot;?: ((...args: any[]) =&gt; any) | undefined; }&gt; &amp; {}&gt;;
   items: { id: string; label: string; correlated: boolean; }[];
   placeholder: string | null;
   ColorEnum: typeof ColorEnum;
@@ -3178,7 +3178,7 @@ export type FSAutocompleteDataDefinitionProps = {
   /** @default false */
   toggleSetDisabled?: boolean;
   /** @default null */
-  dataDefinitionFilters?: DataDefinitionFilters;
+  dataDefinitionFilters?: DataDefinitionFilters | null;
 }
 ```
 
@@ -3196,7 +3196,7 @@ Available on the component instance through a template ref.
 
 ```
 export type FSAutocompleteDataDefinitionExposed = {
-  props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ dataDefinitionFilters: { type: PropType&lt;DataDefinitionFilters&gt;; required: false; default: null; }; modelValue: { type: PropType&lt;string | string[] | null&gt;; required: false; default: null; }; multiple: { type: BooleanConstructor; required: false; default: boolean; }; toggleSetDisabled: { type: BooleanConstructor; required: false; default: boolean; }; label: { type: PropType&lt;string | null&gt;; required: false; default: null; }; }&gt;&gt; &amp; Readonly&lt;{ &quot;onUpdate:modelValue&quot;?: ((...args: any[]) =&gt; any) | undefined; }&gt; &amp; {}&gt;;
+  props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ dataDefinitionFilters: { type: PropType&lt;DataDefinitionFilters | null&gt;; required: false; default: null; }; modelValue: { type: PropType&lt;string | string[] | null&gt;; required: false; default: null; }; multiple: { type: BooleanConstructor; required: false; default: boolean; }; toggleSetDisabled: { type: BooleanConstructor; required: false; default: boolean; }; label: { type: PropType&lt;string | null&gt;; required: false; default: null; }; }&gt;&gt; &amp; Readonly&lt;{ &quot;onUpdate:modelValue&quot;?: ((...args: any[]) =&gt; any) | undefined; }&gt; &amp; {}&gt;;
   dataDefinitions: DataDefinitionInfos[];
   placeholder: string | null;
   toggleSet: boolean;
@@ -3312,7 +3312,7 @@ export type FSAutocompleteFieldProps = {
   /** @default false */
   hideHeader?: boolean;
   /** @default null */
-  messages?: string[];
+  messages?: string[] | null;
   /** @default [] */
   rules?: any[];
   /** @default false */
@@ -3368,7 +3368,7 @@ Available on the component instance through a template ref.
 
 ```
 export type FSAutocompleteFieldExposed = {
-  props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ label: { type: PropType&lt;string | null&gt;; required: false; default: null; }; placeholder: { type: PropType&lt;string | null&gt;; required: false; default: null; }; description: { type: PropType&lt;string | null&gt;; required: false; default: null; }; items: { type: PropType&lt;any[]&gt;; required: true; }; itemValue: { type: StringConstructor; required: false; default: string; }; itemTitle: { type: StringConstructor; required: false; default: string; }; modelValue: { type: PropType&lt;any&gt;; required: false; default: null; }; multiple: { type: BooleanConstructor; required: false; default: boolean; }; hideHeader: { type: BooleanConstructor; required: false; default: boolean; }; required: { type: BooleanConstructor; required: false; default: boolean; }; rules: { type: PropType&lt;any[]&gt;; required: false; default: () =&gt; never[]; }; messages: { type: PropType&lt;string[]&gt;; required: false; default: null; }; clearable: { type: BooleanConstructor; required: false; default: boolean; }; disabled: { type: BooleanConstructor; required: false; default: boolean; }; readonly: { type: BooleanConstructor; required: false; default: boolean; }; loading: { type: BooleanConstructor; required: false; default: boolean; }; toggleSet: { type: BooleanConstructor; required: false; default: boolean; }; showSearch: { type: BooleanConstructor; required: false; default: boolean; }; maxWidth: { type: PropType&lt;string | number | string[] | number[] | null&gt;; required: false; default: string; }; }&gt;&gt; &amp; Readonly&lt;{ &quot;onUpdate:modelValue&quot;?: ((...args: any[]) =&gt; any) | undefined; &quot;onUpdate:search&quot;?: ((...args: any[]) =&gt; any) | undefined; &quot;onAdd:item&quot;?: ((...args: any[]) =&gt; any) | undefined; }&gt; &amp; {}&gt;;
+  props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ label: { type: PropType&lt;string | null&gt;; required: false; default: null; }; placeholder: { type: PropType&lt;string | null&gt;; required: false; default: null; }; description: { type: PropType&lt;string | null&gt;; required: false; default: null; }; items: { type: PropType&lt;any[]&gt;; required: true; }; itemValue: { type: StringConstructor; required: false; default: string; }; itemTitle: { type: StringConstructor; required: false; default: string; }; modelValue: { type: PropType&lt;any&gt;; required: false; default: null; }; multiple: { type: BooleanConstructor; required: false; default: boolean; }; hideHeader: { type: BooleanConstructor; required: false; default: boolean; }; required: { type: BooleanConstructor; required: false; default: boolean; }; rules: { type: PropType&lt;any[]&gt;; required: false; default: () =&gt; never[]; }; messages: { type: PropType&lt;string[] | null&gt;; required: false; default: null; }; clearable: { type: BooleanConstructor; required: false; default: boolean; }; disabled: { type: BooleanConstructor; required: false; default: boolean; }; readonly: { type: BooleanConstructor; required: false; default: boolean; }; loading: { type: BooleanConstructor; required: false; default: boolean; }; toggleSet: { type: BooleanConstructor; required: false; default: boolean; }; showSearch: { type: BooleanConstructor; required: false; default: boolean; }; maxWidth: { type: PropType&lt;string | number | string[] | number[] | null&gt;; required: false; default: string; }; }&gt;&gt; &amp; Readonly&lt;{ &quot;onUpdate:modelValue&quot;?: ((...args: any[]) =&gt; any) | undefined; &quot;onUpdate:search&quot;?: ((...args: any[]) =&gt; any) | undefined; &quot;onAdd:item&quot;?: ((...args: any[]) =&gt; any) | undefined; }&gt; &amp; {}&gt;;
   autocompleteSlots: { [key: string]: Slot&lt;any&gt;; };
   toggleSetSlots: { [key: string]: Slot&lt;any&gt;; };
   selectedItems: any[];
@@ -3686,7 +3686,7 @@ export type FSAutocompleteGroupProps = {
   /** @default false */
   toggleSetDisabled?: boolean;
   /** @default null */
-  groupFilters?: GroupFilters;
+  groupFilters?: GroupFilters | null;
 }
 ```
 
@@ -3704,7 +3704,7 @@ Available on the component instance through a template ref.
 
 ```
 export type FSAutocompleteGroupExposed = {
-  props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ groupFilters: { type: PropType&lt;GroupFilters&gt;; required: false; default: null; }; modelValue: { type: PropType&lt;string | string[] | null&gt;; required: false; default: null; }; multiple: { type: BooleanConstructor; required: false; default: boolean; }; toggleSetDisabled: { type: BooleanConstructor; required: false; default: boolean; }; label: { type: PropType&lt;string | null&gt;; required: false; default: null; }; }&gt;&gt; &amp; Readonly&lt;{ &quot;onUpdate:modelValue&quot;?: ((...args: any[]) =&gt; any) | undefined; }&gt; &amp; {}&gt;;
+  props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ groupFilters: { type: PropType&lt;GroupFilters | null&gt;; required: false; default: null; }; modelValue: { type: PropType&lt;string | string[] | null&gt;; required: false; default: null; }; multiple: { type: BooleanConstructor; required: false; default: boolean; }; toggleSetDisabled: { type: BooleanConstructor; required: false; default: boolean; }; label: { type: PropType&lt;string | null&gt;; required: false; default: null; }; }&gt;&gt; &amp; Readonly&lt;{ &quot;onUpdate:modelValue&quot;?: ((...args: any[]) =&gt; any) | undefined; }&gt; &amp; {}&gt;;
   placeholder: string | null;
   toggleSet: boolean;
   loading: boolean;
@@ -3816,7 +3816,7 @@ export type FSAutocompleteGroupingProps = {
   /** @default false */
   toggleSetDisabled?: boolean;
   /** @default null */
-  groupingFilters?: GroupingFilters;
+  groupingFilters?: GroupingFilters | null;
 }
 ```
 
@@ -3834,7 +3834,7 @@ Available on the component instance through a template ref.
 
 ```
 export type FSAutocompleteGroupingExposed = {
-  props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ groupingFilters: { type: PropType&lt;GroupingFilters&gt;; required: false; default: null; }; modelValue: { type: PropType&lt;string | string[] | null&gt;; required: false; default: null; }; multiple: { type: BooleanConstructor; required: false; default: boolean; }; toggleSetDisabled: { type: BooleanConstructor; required: false; default: boolean; }; label: { type: PropType&lt;string | null&gt;; required: false; default: null; }; }&gt;&gt; &amp; Readonly&lt;{ &quot;onUpdate:modelValue&quot;?: ((...args: any[]) =&gt; any) | undefined; }&gt; &amp; {}&gt;;
+  props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ groupingFilters: { type: PropType&lt;GroupingFilters | null&gt;; required: false; default: null; }; modelValue: { type: PropType&lt;string | string[] | null&gt;; required: false; default: null; }; multiple: { type: BooleanConstructor; required: false; default: boolean; }; toggleSetDisabled: { type: BooleanConstructor; required: false; default: boolean; }; label: { type: PropType&lt;string | null&gt;; required: false; default: null; }; }&gt;&gt; &amp; Readonly&lt;{ &quot;onUpdate:modelValue&quot;?: ((...args: any[]) =&gt; any) | undefined; }&gt; &amp; {}&gt;;
   placeholder: string | null;
   groupings: GroupingInfos[];
   toggleSet: boolean;
@@ -3946,7 +3946,7 @@ export type FSAutocompleteLanguageProps = {
   /** @default false */
   toggleSetDisabled?: boolean;
   /** @default null */
-  languageFilters?: LanguageFilters;
+  languageFilters?: LanguageFilters | null;
 }
 ```
 
@@ -3964,7 +3964,7 @@ Available on the component instance through a template ref.
 
 ```
 export type FSAutocompleteLanguageExposed = {
-  props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ languageFilters: { type: PropType&lt;LanguageFilters&gt;; required: false; default: null; }; modelValue: { type: PropType&lt;string | string[] | null&gt;; required: false; default: null; }; multiple: { type: BooleanConstructor; required: false; default: boolean; }; toggleSetDisabled: { type: BooleanConstructor; required: false; default: boolean; }; label: { type: PropType&lt;string | null&gt;; required: false; default: null; }; }&gt;&gt; &amp; Readonly&lt;{ &quot;onUpdate:modelValue&quot;?: ((...args: any[]) =&gt; any) | undefined; }&gt; &amp; {}&gt;;
+  props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ languageFilters: { type: PropType&lt;LanguageFilters | null&gt;; required: false; default: null; }; modelValue: { type: PropType&lt;string | string[] | null&gt;; required: false; default: null; }; multiple: { type: BooleanConstructor; required: false; default: boolean; }; toggleSetDisabled: { type: BooleanConstructor; required: false; default: boolean; }; label: { type: PropType&lt;string | null&gt;; required: false; default: null; }; }&gt;&gt; &amp; Readonly&lt;{ &quot;onUpdate:modelValue&quot;?: ((...args: any[]) =&gt; any) | undefined; }&gt; &amp; {}&gt;;
   placeholder: string | null;
   languages: LanguageInfos[];
   toggleSet: boolean;
@@ -4140,7 +4140,7 @@ export type FSAutocompleteLocationProps = {
   /** @default false */
   toggleSetDisabled?: boolean;
   /** @default null */
-  locationFilters?: LocationFilters;
+  locationFilters?: LocationFilters | null;
 }
 ```
 
@@ -4158,7 +4158,7 @@ Available on the component instance through a template ref.
 
 ```
 export type FSAutocompleteLocationExposed = {
-  props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ locationFilters: { type: PropType&lt;LocationFilters&gt;; required: false; default: null; }; modelValue: { type: PropType&lt;string | string[] | null&gt;; required: false; default: null; }; multiple: { type: BooleanConstructor; required: false; default: boolean; }; toggleSetDisabled: { type: BooleanConstructor; required: false; default: boolean; }; label: { type: PropType&lt;string | null&gt;; required: false; default: null; }; }&gt;&gt; &amp; Readonly&lt;{ &quot;onUpdate:modelValue&quot;?: ((...args: any[]) =&gt; any) | undefined; }&gt; &amp; {}&gt;;
+  props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ locationFilters: { type: PropType&lt;LocationFilters | null&gt;; required: false; default: null; }; modelValue: { type: PropType&lt;string | string[] | null&gt;; required: false; default: null; }; multiple: { type: BooleanConstructor; required: false; default: boolean; }; toggleSetDisabled: { type: BooleanConstructor; required: false; default: boolean; }; label: { type: PropType&lt;string | null&gt;; required: false; default: null; }; }&gt;&gt; &amp; Readonly&lt;{ &quot;onUpdate:modelValue&quot;?: ((...args: any[]) =&gt; any) | undefined; }&gt; &amp; {}&gt;;
   placeholder: string | null;
   locations: LocationInfos[];
   toggleSet: boolean;
@@ -4270,7 +4270,7 @@ export type FSAutocompleteManufacturerProps = {
   /** @default false */
   toggleSetDisabled?: boolean;
   /** @default null */
-  manufacturerFilters?: ManufacturerFilters;
+  manufacturerFilters?: ManufacturerFilters | null;
 }
 ```
 
@@ -4288,7 +4288,7 @@ Available on the component instance through a template ref.
 
 ```
 export type FSAutocompleteManufacturerExposed = {
-  props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ manufacturerFilters: { type: PropType&lt;ManufacturerFilters&gt;; required: false; default: null; }; modelValue: { type: PropType&lt;string | string[] | null&gt;; required: false; default: null; }; multiple: { type: BooleanConstructor; required: false; default: boolean; }; toggleSetDisabled: { type: BooleanConstructor; required: false; default: boolean; }; label: { type: PropType&lt;string | null&gt;; required: false; default: null; }; }&gt;&gt; &amp; Readonly&lt;{ &quot;onUpdate:modelValue&quot;?: ((...args: any[]) =&gt; any) | undefined; }&gt; &amp; {}&gt;;
+  props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ manufacturerFilters: { type: PropType&lt;ManufacturerFilters | null&gt;; required: false; default: null; }; modelValue: { type: PropType&lt;string | string[] | null&gt;; required: false; default: null; }; multiple: { type: BooleanConstructor; required: false; default: boolean; }; toggleSetDisabled: { type: BooleanConstructor; required: false; default: boolean; }; label: { type: PropType&lt;string | null&gt;; required: false; default: null; }; }&gt;&gt; &amp; Readonly&lt;{ &quot;onUpdate:modelValue&quot;?: ((...args: any[]) =&gt; any) | undefined; }&gt; &amp; {}&gt;;
   manufacturers: ManufacturerInfos[];
   placeholder: string | null;
   toggleSet: boolean;
@@ -4400,7 +4400,7 @@ export type FSAutocompleteModelProps = {
   /** @default false */
   toggleSetDisabled?: boolean;
   /** @default null */
-  modelFilters?: ModelFilters;
+  modelFilters?: ModelFilters | null;
 }
 ```
 
@@ -4418,7 +4418,7 @@ Available on the component instance through a template ref.
 
 ```
 export type FSAutocompleteModelExposed = {
-  props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ modelFilters: { type: PropType&lt;ModelFilters&gt;; required: false; default: null; }; modelValue: { type: PropType&lt;string | string[] | null&gt;; required: false; default: null; }; multiple: { type: BooleanConstructor; required: false; default: boolean; }; toggleSetDisabled: { type: BooleanConstructor; required: false; default: boolean; }; label: { type: PropType&lt;string | null&gt;; required: false; default: null; }; }&gt;&gt; &amp; Readonly&lt;{ &quot;onUpdate:modelValue&quot;?: ((...args: any[]) =&gt; any) | undefined; }&gt; &amp; {}&gt;;
+  props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ modelFilters: { type: PropType&lt;ModelFilters | null&gt;; required: false; default: null; }; modelValue: { type: PropType&lt;string | string[] | null&gt;; required: false; default: null; }; multiple: { type: BooleanConstructor; required: false; default: boolean; }; toggleSetDisabled: { type: BooleanConstructor; required: false; default: boolean; }; label: { type: PropType&lt;string | null&gt;; required: false; default: null; }; }&gt;&gt; &amp; Readonly&lt;{ &quot;onUpdate:modelValue&quot;?: ((...args: any[]) =&gt; any) | undefined; }&gt; &amp; {}&gt;;
   placeholder: string | null;
   toggleSet: boolean;
   loading: boolean;
@@ -4530,7 +4530,7 @@ export type FSAutocompleteOrganisationTypeProps = {
   /** @default false */
   toggleSetDisabled?: boolean;
   /** @default null */
-  organisationTypeFilters?: OrganisationTypeFilters;
+  organisationTypeFilters?: OrganisationTypeFilters | null;
 }
 ```
 
@@ -4548,7 +4548,7 @@ Available on the component instance through a template ref.
 
 ```
 export type FSAutocompleteOrganisationTypeExposed = {
-  props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ organisationTypeFilters: { type: PropType&lt;OrganisationTypeFilters&gt;; required: false; default: null; }; modelValue: { type: PropType&lt;string | string[] | null&gt;; required: false; default: null; }; multiple: { type: BooleanConstructor; required: false; default: boolean; }; toggleSetDisabled: { type: BooleanConstructor; required: false; default: boolean; }; label: { type: PropType&lt;string | null&gt;; required: false; default: null; }; }&gt;&gt; &amp; Readonly&lt;{ &quot;onUpdate:modelValue&quot;?: ((...args: any[]) =&gt; any) | undefined; }&gt; &amp; {}&gt;;
+  props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ organisationTypeFilters: { type: PropType&lt;OrganisationTypeFilters | null&gt;; required: false; default: null; }; modelValue: { type: PropType&lt;string | string[] | null&gt;; required: false; default: null; }; multiple: { type: BooleanConstructor; required: false; default: boolean; }; toggleSetDisabled: { type: BooleanConstructor; required: false; default: boolean; }; label: { type: PropType&lt;string | null&gt;; required: false; default: null; }; }&gt;&gt; &amp; Readonly&lt;{ &quot;onUpdate:modelValue&quot;?: ((...args: any[]) =&gt; any) | undefined; }&gt; &amp; {}&gt;;
   organisationTypes: OrganisationTypeInfos[];
   placeholder: string | null;
   toggleSet: boolean;
@@ -4662,9 +4662,9 @@ export type FSAutocompleteRoleProps = {
   /** @default false */
   toggleSetDisabled?: boolean;
   /** @default null */
-  roleOrganisationTypeFilters?: RoleOrganisationTypeFilters;
+  roleOrganisationTypeFilters?: RoleOrganisationTypeFilters | null;
   /** @default null */
-  roleOrganisationFilters?: RoleOrganisationFilters;
+  roleOrganisationFilters?: RoleOrganisationFilters | null;
   /** @default false */
   ignoreRoleOrganisationTypes?: boolean;
   /** @default false */
@@ -4688,7 +4688,7 @@ Available on the component instance through a template ref.
 
 ```
 export type FSAutocompleteRoleExposed = {
-  props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ roleOrganisationTypeFilters: { type: PropType&lt;RoleOrganisationTypeFilters&gt;; required: false; default: null; }; roleOrganisationFilters: { type: PropType&lt;RoleOrganisationFilters&gt;; required: false; default: null; }; modelValue: { type: PropType&lt;string | string[] | null&gt;; required: false; default: null; }; type: { type: PropType&lt;RoleType | RoleType[]&gt;; required: false; default: RoleType; }; ignoreRoleOrganisationTypes: { type: BooleanConstructor; required: false; default: boolean; }; ignoreRoleOrganisations: { type: BooleanConstructor; required: false; default: boolean; }; multiple: { type: BooleanConstructor; required: false; default: boolean; }; toggleSetDisabled: { type: BooleanConstructor; required: false; default: boolean; }; label: { type: PropType&lt;string | null&gt;; required: false; default: null; }; }&gt;&gt; &amp; Readonly&lt;{ &quot;onUpdate:modelValue&quot;?: ((...args: any[]) =&gt; any) | undefined; onUpdate?: ((...args: any[]) =&gt; any) | undefined; &quot;onUpdate:type&quot;?: ((...args: any[]) =&gt; any) | undefined; }&gt; &amp; {}&gt;;
+  props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ roleOrganisationTypeFilters: { type: PropType&lt;RoleOrganisationTypeFilters | null&gt;; required: false; default: null; }; roleOrganisationFilters: { type: PropType&lt;RoleOrganisationFilters | null&gt;; required: false; default: null; }; modelValue: { type: PropType&lt;string | string[] | null&gt;; required: false; default: null; }; type: { type: PropType&lt;RoleType | RoleType[]&gt;; required: false; default: RoleType; }; ignoreRoleOrganisationTypes: { type: BooleanConstructor; required: false; default: boolean; }; ignoreRoleOrganisations: { type: BooleanConstructor; required: false; default: boolean; }; multiple: { type: BooleanConstructor; required: false; default: boolean; }; toggleSetDisabled: { type: BooleanConstructor; required: false; default: boolean; }; label: { type: PropType&lt;string | null&gt;; required: false; default: null; }; }&gt;&gt; &amp; Readonly&lt;{ &quot;onUpdate:modelValue&quot;?: ((...args: any[]) =&gt; any) | undefined; onUpdate?: ((...args: any[]) =&gt; any) | undefined; &quot;onUpdate:type&quot;?: ((...args: any[]) =&gt; any) | undefined; }&gt; &amp; {}&gt;;
   placeholder: string | null;
   toggleSet: boolean;
   RoleType: typeof RoleType;
@@ -4802,7 +4802,7 @@ export type FSAutocompleteServiceAccountOrganisationProps = {
   /** @default false */
   toggleSetDisabled?: boolean;
   /** @default null */
-  serviceAccountOrganisationFilters?: ServiceAccountOrganisationFilters;
+  serviceAccountOrganisationFilters?: ServiceAccountOrganisationFilters | null;
 }
 ```
 
@@ -4820,7 +4820,7 @@ Available on the component instance through a template ref.
 
 ```
 export type FSAutocompleteServiceAccountOrganisationExposed = {
-  props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ serviceAccountOrganisationFilters: { type: PropType&lt;ServiceAccountOrganisationFilters&gt;; required: false; default: null; }; modelValue: { type: PropType&lt;string | string[] | null&gt;; required: false; default: null; }; multiple: { type: BooleanConstructor; required: false; default: boolean; }; toggleSetDisabled: { type: BooleanConstructor; required: false; default: boolean; }; label: { type: PropType&lt;string | null&gt;; required: false; default: null; }; }&gt;&gt; &amp; Readonly&lt;{ &quot;onUpdate:modelValue&quot;?: ((...args: any[]) =&gt; any) | undefined; }&gt; &amp; {}&gt;;
+  props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ serviceAccountOrganisationFilters: { type: PropType&lt;ServiceAccountOrganisationFilters | null&gt;; required: false; default: null; }; modelValue: { type: PropType&lt;string | string[] | null&gt;; required: false; default: null; }; multiple: { type: BooleanConstructor; required: false; default: boolean; }; toggleSetDisabled: { type: BooleanConstructor; required: false; default: boolean; }; label: { type: PropType&lt;string | null&gt;; required: false; default: null; }; }&gt;&gt; &amp; Readonly&lt;{ &quot;onUpdate:modelValue&quot;?: ((...args: any[]) =&gt; any) | undefined; }&gt; &amp; {}&gt;;
   serviceAccountOrganisations: ServiceAccountOrganisationInfos[];
   placeholder: string | null;
   toggleSet: boolean;
@@ -4932,7 +4932,7 @@ export type FSAutocompleteServiceAccountRoleOrganisationProps = {
   /** @default false */
   toggleSetDisabled?: boolean;
   /** @default null */
-  serviceAccountRoleOrganisationsFilters?: ServiceAccountRoleOrganisationFilters;
+  serviceAccountRoleOrganisationsFilters?: ServiceAccountRoleOrganisationFilters | null;
 }
 ```
 
@@ -4950,7 +4950,7 @@ Available on the component instance through a template ref.
 
 ```
 export type FSAutocompleteServiceAccountRoleOrganisationExposed = {
-  props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ serviceAccountRoleOrganisationsFilters: { type: PropType&lt;ServiceAccountRoleOrganisationFilters&gt;; required: false; default: null; }; modelValue: { type: PropType&lt;string | string[] | null&gt;; required: false; default: null; }; multiple: { type: BooleanConstructor; required: false; default: boolean; }; toggleSetDisabled: { type: BooleanConstructor; required: false; default: boolean; }; label: { type: PropType&lt;string | null&gt;; required: false; default: null; }; }&gt;&gt; &amp; Readonly&lt;{ &quot;onUpdate:modelValue&quot;?: ((...args: any[]) =&gt; any) | undefined; }&gt; &amp; {}&gt;;
+  props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ serviceAccountRoleOrganisationsFilters: { type: PropType&lt;ServiceAccountRoleOrganisationFilters | null&gt;; required: false; default: null; }; modelValue: { type: PropType&lt;string | string[] | null&gt;; required: false; default: null; }; multiple: { type: BooleanConstructor; required: false; default: boolean; }; toggleSetDisabled: { type: BooleanConstructor; required: false; default: boolean; }; label: { type: PropType&lt;string | null&gt;; required: false; default: null; }; }&gt;&gt; &amp; Readonly&lt;{ &quot;onUpdate:modelValue&quot;?: ((...args: any[]) =&gt; any) | undefined; }&gt; &amp; {}&gt;;
   serviceAccountRoleOrganisations: ServiceAccountRoleOrganisationInfos[];
   placeholder: string | null;
   toggleSet: boolean;
@@ -5240,7 +5240,7 @@ export type FSAutocompleteTimeZoneProps = {
   /** @default false */
   toggleSetDisabled?: boolean;
   /** @default null */
-  timeZoneFilters?: TimeZoneFilters;
+  timeZoneFilters?: TimeZoneFilters | null;
 }
 ```
 
@@ -5258,7 +5258,7 @@ Available on the component instance through a template ref.
 
 ```
 export type FSAutocompleteTimeZoneExposed = {
-  props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ timeZoneFilters: { type: PropType&lt;TimeZoneFilters&gt;; required: false; default: null; }; modelValue: { type: PropType&lt;string | string[] | null&gt;; required: false; default: null; }; multiple: { type: BooleanConstructor; required: false; default: boolean; }; toggleSetDisabled: { type: BooleanConstructor; required: false; default: boolean; }; label: { type: PropType&lt;string | null&gt;; required: false; default: null; }; }&gt;&gt; &amp; Readonly&lt;{ &quot;onUpdate:modelValue&quot;?: ((...args: any[]) =&gt; any) | undefined; }&gt; &amp; {}&gt;;
+  props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ timeZoneFilters: { type: PropType&lt;TimeZoneFilters | null&gt;; required: false; default: null; }; modelValue: { type: PropType&lt;string | string[] | null&gt;; required: false; default: null; }; multiple: { type: BooleanConstructor; required: false; default: boolean; }; toggleSetDisabled: { type: BooleanConstructor; required: false; default: boolean; }; label: { type: PropType&lt;string | null&gt;; required: false; default: null; }; }&gt;&gt; &amp; Readonly&lt;{ &quot;onUpdate:modelValue&quot;?: ((...args: any[]) =&gt; any) | undefined; }&gt; &amp; {}&gt;;
   placeholder: string | null;
   ColorEnum: typeof ColorEnum;
   timeZones: TimeZoneInfos[];
@@ -5435,7 +5435,7 @@ export type FSAutocompleteUserOrganisationProps = {
   /** @default false */
   toggleSetDisabled?: boolean;
   /** @default null */
-  userOrganisationFilters?: UserOrganisationFilters;
+  userOrganisationFilters?: UserOrganisationFilters | null;
 }
 ```
 
@@ -5453,7 +5453,7 @@ Available on the component instance through a template ref.
 
 ```
 export type FSAutocompleteUserOrganisationExposed = {
-  props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ userOrganisationFilters: { type: PropType&lt;UserOrganisationFilters&gt;; required: false; default: null; }; modelValue: { type: PropType&lt;string | string[] | null&gt;; required: false; default: null; }; multiple: { type: BooleanConstructor; required: false; default: boolean; }; toggleSetDisabled: { type: BooleanConstructor; required: false; default: boolean; }; label: { type: PropType&lt;string | null&gt;; required: false; default: null; }; }&gt;&gt; &amp; Readonly&lt;{ &quot;onUpdate:modelValue&quot;?: ((...args: any[]) =&gt; any) | undefined; }&gt; &amp; {}&gt;;
+  props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ userOrganisationFilters: { type: PropType&lt;UserOrganisationFilters | null&gt;; required: false; default: null; }; modelValue: { type: PropType&lt;string | string[] | null&gt;; required: false; default: null; }; multiple: { type: BooleanConstructor; required: false; default: boolean; }; toggleSetDisabled: { type: BooleanConstructor; required: false; default: boolean; }; label: { type: PropType&lt;string | null&gt;; required: false; default: null; }; }&gt;&gt; &amp; Readonly&lt;{ &quot;onUpdate:modelValue&quot;?: ((...args: any[]) =&gt; any) | undefined; }&gt; &amp; {}&gt;;
   userOrganisations: UserOrganisationInfos[];
   placeholder: string | null;
   toggleSet: boolean;
@@ -5563,7 +5563,7 @@ export type FSBaseAlertsListProps = {
   /** @default null */
   tableCode?: string | null;
   /** @default null */
-  alertFilters?: AlertFilters;
+  alertFilters?: AlertFilters | null;
   notAcknowledged?: boolean;
   hidePending?: boolean;
   /** @default false */
@@ -5586,7 +5586,7 @@ Available on the component instance through a template ref.
 
 ```
 export type FSBaseAlertsListExposed = {
-  props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ tableCode: { type: PropType&lt;string | null&gt;; required: false; default: null; }; alertFilters: { type: PropType&lt;AlertFilters&gt;; required: false; default: null; }; notAcknowledged: { type: BooleanConstructor; required: false; }; hidePending: { type: BooleanConstructor; required: false; }; modelValue: { type: PropType&lt;string[]&gt;; required: false; default: () =&gt; never[]; }; allowAcknowledge: { type: BooleanConstructor; required: false; default: boolean; }; itemTo: { type: PropType&lt;(item: AlertInfos) =&gt; RouteLocationRaw&gt;; required: false; }; selectable: { type: BooleanConstructor; required: false; default: boolean; }; }&gt;&gt; &amp; Readonly&lt;{ &quot;onUpdate:modelValue&quot;?: ((...args: any[]) =&gt; any) | undefined; }&gt; &amp; {}&gt;;
+  props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ tableCode: { type: PropType&lt;string | null&gt;; required: false; default: null; }; alertFilters: { type: PropType&lt;AlertFilters | null&gt;; required: false; default: null; }; notAcknowledged: { type: BooleanConstructor; required: false; }; hidePending: { type: BooleanConstructor; required: false; }; modelValue: { type: PropType&lt;string[]&gt;; required: false; default: () =&gt; never[]; }; allowAcknowledge: { type: BooleanConstructor; required: false; default: boolean; }; itemTo: { type: PropType&lt;(item: AlertInfos) =&gt; RouteLocationRaw&gt;; required: false; }; selectable: { type: BooleanConstructor; required: false; default: boolean; }; }&gt;&gt; &amp; Readonly&lt;{ &quot;onUpdate:modelValue&quot;?: ((...args: any[]) =&gt; any) | undefined; }&gt; &amp; {}&gt;;
   fetchingAlerts: boolean;
   headersOptions: { currentStatus: { fixedFilters: { value: any; text: string; }[]; methodFilter: (value: AlertStatus, item: AlertStatus) =&gt; boolean; }; criticity: { fixedFilters: { value: any; text: string; }[]; methodFilter: (value: Criticity, item: Criticity) =&gt; boolean; }; acknowledged: { fixedFilters: { value: boolean; text: string; }[]; methodFilter: (value: boolean, item: boolean) =&gt; boolean; }; };
   alertsOrdered: AlertInfos[];
@@ -5851,7 +5851,7 @@ export type FSBaseChartOrganisationsListModels = {
 ```
 export type FSBaseChartOrganisationsListProps = {
   /** @default null */
-  chartOrganisationFilters?: ChartOrganisationFilters;
+  chartOrganisationFilters?: ChartOrganisationFilters | null;
   /** @default true */
   selectable?: boolean;
   /** @default false */
@@ -5876,7 +5876,7 @@ Available on the component instance through a template ref.
 
 ```
 export type FSBaseChartOrganisationsListExposed = {
-  props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ tableCode: { type: PropType&lt;string | null&gt;; required: false; default: null; }; chartOrganisationFilters: { type: PropType&lt;ChartOrganisationFilters&gt;; required: false; default: null; }; itemTo: { type: PropType&lt;(item: ChartOrganisationInfos) =&gt; RouteLocationRaw&gt;; required: false; }; modelValue: { type: PropType&lt;string[]&gt;; default: () =&gt; never[]; required: false; }; selectable: { type: BooleanConstructor; required: false; default: boolean; }; singleSelect: { type: BooleanConstructor; required: false; default: boolean; }; }&gt;&gt; &amp; Readonly&lt;{ &quot;onUpdate:modelValue&quot;?: ((...args: any[]) =&gt; any) | undefined; }&gt; &amp; {}&gt;;
+  props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ tableCode: { type: PropType&lt;string | null&gt;; required: false; default: null; }; chartOrganisationFilters: { type: PropType&lt;ChartOrganisationFilters | null&gt;; required: false; default: null; }; itemTo: { type: PropType&lt;(item: ChartOrganisationInfos) =&gt; RouteLocationRaw&gt;; required: false; }; modelValue: { type: PropType&lt;string[]&gt;; default: () =&gt; never[]; required: false; }; selectable: { type: BooleanConstructor; required: false; default: boolean; }; singleSelect: { type: BooleanConstructor; required: false; default: boolean; }; }&gt;&gt; &amp; Readonly&lt;{ &quot;onUpdate:modelValue&quot;?: ((...args: any[]) =&gt; any) | undefined; }&gt; &amp; {}&gt;;
   fetchingChartOrganisations: boolean;
   chartOrganisations: ChartOrganisationInfos[];
   headersOptions: { models: { fixedFilters: { value: string; text: string; }[]; methodFilter: (value: string, items: ModelInfos[]) =&gt; boolean; }; chartType: { fixedFilters: { value: any; text: string; }[]; methodFilter: (value: ChartType, item: ChartType) =&gt; boolean; }; };
@@ -5984,7 +5984,7 @@ export type FSBaseChartOrganisationTypesListModels = {
 ```
 export type FSBaseChartOrganisationTypesListProps = {
   /** @default null */
-  chartOrganisationTypeFilters?: ChartOrganisationTypeFilters;
+  chartOrganisationTypeFilters?: ChartOrganisationTypeFilters | null;
   /** @default true */
   selectable?: boolean;
   /** @default false */
@@ -6009,7 +6009,7 @@ Available on the component instance through a template ref.
 
 ```
 export type FSBaseChartOrganisationTypesListExposed = {
-  props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ tableCode: { type: PropType&lt;string | null&gt;; required: false; default: null; }; chartOrganisationTypeFilters: { type: PropType&lt;ChartOrganisationTypeFilters&gt;; required: false; default: null; }; itemTo: { type: PropType&lt;(item: ChartOrganisationTypeInfos) =&gt; RouteLocationRaw&gt;; required: false; }; modelValue: { type: PropType&lt;string[]&gt;; default: () =&gt; never[]; required: false; }; selectable: { type: BooleanConstructor; required: false; default: boolean; }; singleSelect: { type: BooleanConstructor; required: false; default: boolean; }; }&gt;&gt; &amp; Readonly&lt;{ &quot;onUpdate:modelValue&quot;?: ((...args: any[]) =&gt; any) | undefined; }&gt; &amp; {}&gt;;
+  props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ tableCode: { type: PropType&lt;string | null&gt;; required: false; default: null; }; chartOrganisationTypeFilters: { type: PropType&lt;ChartOrganisationTypeFilters | null&gt;; required: false; default: null; }; itemTo: { type: PropType&lt;(item: ChartOrganisationTypeInfos) =&gt; RouteLocationRaw&gt;; required: false; }; modelValue: { type: PropType&lt;string[]&gt;; default: () =&gt; never[]; required: false; }; selectable: { type: BooleanConstructor; required: false; default: boolean; }; singleSelect: { type: BooleanConstructor; required: false; default: boolean; }; }&gt;&gt; &amp; Readonly&lt;{ &quot;onUpdate:modelValue&quot;?: ((...args: any[]) =&gt; any) | undefined; }&gt; &amp; {}&gt;;
   fetchingChartOrganisationTypes: boolean;
   chartOrganisationTypes: ChartOrganisationTypeInfos[];
   headersOptions: { models: { fixedFilters: { value: string; text: string; }[]; methodFilter: (value: string, items: ModelInfos[]) =&gt; boolean; }; chartType: { fixedFilters: { value: any; text: string; }[]; methodFilter: (value: ChartType, item: ChartType) =&gt; boolean; }; };
@@ -6167,9 +6167,9 @@ export type FSBaseChartsListModels = {
 ```
 export type FSBaseChartsListProps = {
   /** @default null */
-  chartOrganisationTypeFilters?: ChartOrganisationTypeFilters;
+  chartOrganisationTypeFilters?: ChartOrganisationTypeFilters | null;
   /** @default null */
-  chartOrganisationFilters?: ChartOrganisationFilters;
+  chartOrganisationFilters?: ChartOrganisationFilters | null;
   /** @default true */
   selectable?: boolean;
   /** @default false */
@@ -6195,7 +6195,7 @@ Available on the component instance through a template ref.
 
 ```
 export type FSBaseChartsListExposed = {
-  props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ tableCode: { type: PropType&lt;string | null&gt;; required: false; default: null; }; chartOrganisationFilters: { type: PropType&lt;ChartOrganisationFilters&gt;; required: false; default: null; }; chartOrganisationTypeFilters: { type: PropType&lt;ChartOrganisationTypeFilters&gt;; required: false; default: null; }; modelValue: { type: PropType&lt;string[]&gt;; default: () =&gt; never[]; required: false; }; selectable: { type: BooleanConstructor; required: false; default: boolean; }; singleSelect: { type: BooleanConstructor; required: false; default: boolean; }; }&gt;&gt; &amp; Readonly&lt;{ &quot;onUpdate:modelValue&quot;?: ((...args: any[]) =&gt; any) | undefined; onUpdate?: ((...args: any[]) =&gt; any) | undefined; &quot;onUpdate:scope&quot;?: ((...args: any[]) =&gt; any) | undefined; }&gt; &amp; {}&gt;;
+  props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ tableCode: { type: PropType&lt;string | null&gt;; required: false; default: null; }; chartOrganisationFilters: { type: PropType&lt;ChartOrganisationFilters | null&gt;; required: false; default: null; }; chartOrganisationTypeFilters: { type: PropType&lt;ChartOrganisationTypeFilters | null&gt;; required: false; default: null; }; modelValue: { type: PropType&lt;string[]&gt;; default: () =&gt; never[]; required: false; }; selectable: { type: BooleanConstructor; required: false; default: boolean; }; singleSelect: { type: BooleanConstructor; required: false; default: boolean; }; }&gt;&gt; &amp; Readonly&lt;{ &quot;onUpdate:modelValue&quot;?: ((...args: any[]) =&gt; any) | undefined; onUpdate?: ((...args: any[]) =&gt; any) | undefined; &quot;onUpdate:scope&quot;?: ((...args: any[]) =&gt; any) | undefined; }&gt; &amp; {}&gt;;
   fetchingChartOrganisationTypes: boolean;
   fetchingChartOrganisations: boolean;
   chartOrganisationTypes: ChartOrganisationTypeInfos[];
@@ -6600,7 +6600,7 @@ export type FSBaseConnectivityScenariosListProps = {
   /** @default null */
   tableCode?: string | null;
   /** @default null */
-  connectivityScenarioFilters?: ConnectivityScenarioFilters;
+  connectivityScenarioFilters?: ConnectivityScenarioFilters | null;
 }
 ```
 
@@ -6618,7 +6618,7 @@ Available on the component instance through a template ref.
 
 ```
 export type FSBaseConnectivityScenariosListExposed = {
-  props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ tableCode: { type: PropType&lt;string | null&gt;; required: false; default: null; }; modelValue: { type: PropType&lt;string[]&gt;; default: () =&gt; never[]; required: false; }; connectivityScenarioFilters: { type: PropType&lt;ConnectivityScenarioFilters&gt;; required: false; default: null; }; }&gt;&gt; &amp; Readonly&lt;{ &quot;onUpdate:modelValue&quot;?: ((...args: any[]) =&gt; any) | undefined; }&gt; &amp; {}&gt;;
+  props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ tableCode: { type: PropType&lt;string | null&gt;; required: false; default: null; }; modelValue: { type: PropType&lt;string[]&gt;; default: () =&gt; never[]; required: false; }; connectivityScenarioFilters: { type: PropType&lt;ConnectivityScenarioFilters | null&gt;; required: false; default: null; }; }&gt;&gt; &amp; Readonly&lt;{ &quot;onUpdate:modelValue&quot;?: ((...args: any[]) =&gt; any) | undefined; }&gt; &amp; {}&gt;;
   fetchingConnectivityScenarios: boolean;
   connectivityScenarios: ConnectivityScenarioInfos[];
   ConnectivityStatus: typeof ConnectivityStatus;
@@ -7238,7 +7238,7 @@ export type FSBaseDataCategoriesListProps = {
   /** @default null */
   tableCode?: string | null;
   /** @default null */
-  dataCategoryFilters?: DataCategoryFilters;
+  dataCategoryFilters?: DataCategoryFilters | null;
 }
 ```
 
@@ -7258,7 +7258,7 @@ Available on the component instance through a template ref.
 export type FSBaseDataCategoriesListExposed = {
   innerAttrs: (attrs: Record&lt;string, unknown&gt;) =&gt; Record&lt;string, unknown&gt;;
   rootAttrs: (attrs: Record&lt;string, unknown&gt;) =&gt; Record&lt;string, unknown&gt;;
-  props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ tableCode: { type: PropType&lt;string | null&gt;; required: false; default: null; }; dataCategoryFilters: { type: PropType&lt;DataCategoryFilters&gt;; required: false; default: null; }; modelValue: { type: PropType&lt;string[]&gt;; default: () =&gt; never[]; required: false; }; }&gt;&gt; &amp; Readonly&lt;{ &quot;onUpdate:modelValue&quot;?: ((...args: any[]) =&gt; any) | undefined; }&gt; &amp; {}&gt;;
+  props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ tableCode: { type: PropType&lt;string | null&gt;; required: false; default: null; }; dataCategoryFilters: { type: PropType&lt;DataCategoryFilters | null&gt;; required: false; default: null; }; modelValue: { type: PropType&lt;string[]&gt;; default: () =&gt; never[]; required: false; }; }&gt;&gt; &amp; Readonly&lt;{ &quot;onUpdate:modelValue&quot;?: ((...args: any[]) =&gt; any) | undefined; }&gt; &amp; {}&gt;;
   fetchingDataCategories: boolean;
   dataCategories: DataCategoryInfos[];
   CardVariants: typeof CardVariants;
@@ -7366,7 +7366,7 @@ export type FSBaseDataDefinitionsListModels = {
 ```
 export type FSBaseDataDefinitionsListProps = {
   /** @default null */
-  dataDefinitionFilters?: DataDefinitionFilters;
+  dataDefinitionFilters?: DataDefinitionFilters | null;
   /** @default null */
   tableCode?: string | null;
 }
@@ -7386,7 +7386,7 @@ Available on the component instance through a template ref.
 
 ```
 export type FSBaseDataDefinitionsListExposed = {
-  props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ tableCode: { type: PropType&lt;string | null&gt;; required: false; default: null; }; dataDefinitionFilters: { type: PropType&lt;DataDefinitionFilters&gt;; required: false; default: null; }; modelValue: { type: PropType&lt;string[]&gt;; default: () =&gt; never[]; required: false; }; }&gt;&gt; &amp; Readonly&lt;{ &quot;onUpdate:modelValue&quot;?: ((...args: any[]) =&gt; any) | undefined; }&gt; &amp; {}&gt;;
+  props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ tableCode: { type: PropType&lt;string | null&gt;; required: false; default: null; }; dataDefinitionFilters: { type: PropType&lt;DataDefinitionFilters | null&gt;; required: false; default: null; }; modelValue: { type: PropType&lt;string[]&gt;; default: () =&gt; never[]; required: false; }; }&gt;&gt; &amp; Readonly&lt;{ &quot;onUpdate:modelValue&quot;?: ((...args: any[]) =&gt; any) | undefined; }&gt; &amp; {}&gt;;
   fetchingDataDefinitions: boolean;
   dataDefinitions: DataDefinitionInfos[];
   CardVariants: typeof CardVariants;
@@ -7496,9 +7496,9 @@ export type FSBaseDeviceOrganisationsListProps = {
   /** @default false */
   singleSelect?: boolean;
   /** @default null */
-  deviceOrganisationFilters?: DeviceOrganisationFilters;
+  deviceOrganisationFilters?: DeviceOrganisationFilters | null;
   /** @default null */
-  alertTo?: Function;
+  alertTo?: ((alertId: string) =&gt; RouteLocationRaw) | null;
   /** @default null */
   tableCode?: string | null;
   /** @default false */
@@ -7531,7 +7531,7 @@ Available on the component instance through a template ref.
 
 ```
 export type FSBaseDeviceOrganisationsListExposed = {
-  props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ tableCode: { type: PropType&lt;string | null&gt;; required: false; default: null; }; deviceOrganisationFilters: { type: PropType&lt;DeviceOrganisationFilters&gt;; required: false; default: null; }; connectedOnly: { type: BooleanConstructor; required: false; default: boolean; }; itemTo: { type: PropType&lt;(item: DeviceOrganisationInfos) =&gt; RouteLocationRaw&gt;; required: false; }; alertTo: { type: FunctionConstructor; required: false; default: null; }; selectable: { type: BooleanConstructor; required: false; default: boolean; }; singleSelect: { type: BooleanConstructor; required: false; default: boolean; }; modelValue: { type: PropType&lt;string[]&gt;; default: () =&gt; never[]; required: false; }; }&gt;&gt; &amp; Readonly&lt;{ &quot;onUpdate:modelValue&quot;?: ((...args: any[]) =&gt; any) | undefined; }&gt; &amp; {}&gt;;
+  props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ tableCode: { type: PropType&lt;string | null&gt;; required: false; default: null; }; deviceOrganisationFilters: { type: PropType&lt;DeviceOrganisationFilters | null&gt;; required: false; default: null; }; connectedOnly: { type: BooleanConstructor; required: false; default: boolean; }; itemTo: { type: PropType&lt;(item: DeviceOrganisationInfos) =&gt; RouteLocationRaw&gt;; required: false; }; alertTo: { type: PropType&lt;((alertId: string) =&gt; RouteLocationRaw) | null&gt;; required: false; default: null; }; selectable: { type: BooleanConstructor; required: false; default: boolean; }; singleSelect: { type: BooleanConstructor; required: false; default: boolean; }; modelValue: { type: PropType&lt;string[]&gt;; default: () =&gt; never[]; required: false; }; }&gt;&gt; &amp; Readonly&lt;{ &quot;onUpdate:modelValue&quot;?: ((...args: any[]) =&gt; any) | undefined; }&gt; &amp; {}&gt;;
   fetchingDeviceOrganisations: boolean;
   fecthingCustomProperties: boolean;
   deviceOrganisations: DeviceOrganisationInfos[];
@@ -7652,7 +7652,7 @@ export type FSBaseDevicesExplorerProps = {
   /** @default null */
   parentId?: string | null;
   /** @default null */
-  alertTo?: Function;
+  alertTo?: ((alertId: string) =&gt; RouteLocationRaw) | null;
   /** @default null */
   tableCode?: string | null;
   /** @default false */
@@ -7678,7 +7678,7 @@ Available on the component instance through a template ref.
 
 ```
 export type FSBaseDevicesExplorerExposed = {
-  props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ tableCode: { type: PropType&lt;string | null&gt;; required: false; default: null; }; recursiveSearch: { type: BooleanConstructor; required: false; default: boolean; }; parentId: { type: PropType&lt;string | null&gt;; required: false; default: null; }; root: { type: BooleanConstructor; required: false; default: boolean; }; connectedOnly: { type: BooleanConstructor; required: false; default: boolean; }; itemTo: { type: PropType&lt;(item: DeviceExplorerElementInfos) =&gt; RouteLocationRaw&gt;; required: false; }; alertTo: { type: FunctionConstructor; required: false; default: null; }; selectable: { type: BooleanConstructor; required: false; default: boolean; }; singleSelect: { type: BooleanConstructor; required: false; default: boolean; }; modelValue: { type: PropType&lt;string[]&gt;; default: () =&gt; never[]; required: false; }; }&gt;&gt; &amp; Readonly&lt;{ &quot;onUpdate:modelValue&quot;?: ((...args: any[]) =&gt; any) | undefined; &quot;onUpdate:types&quot;?: ((...args: any[]) =&gt; any) | undefined; }&gt; &amp; {}&gt;;
+  props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ tableCode: { type: PropType&lt;string | null&gt;; required: false; default: null; }; recursiveSearch: { type: BooleanConstructor; required: false; default: boolean; }; parentId: { type: PropType&lt;string | null&gt;; required: false; default: null; }; root: { type: BooleanConstructor; required: false; default: boolean; }; connectedOnly: { type: BooleanConstructor; required: false; default: boolean; }; itemTo: { type: PropType&lt;(item: DeviceExplorerElementInfos) =&gt; RouteLocationRaw&gt;; required: false; }; alertTo: { type: PropType&lt;((alertId: string) =&gt; RouteLocationRaw) | null&gt;; required: false; default: null; }; selectable: { type: BooleanConstructor; required: false; default: boolean; }; singleSelect: { type: BooleanConstructor; required: false; default: boolean; }; modelValue: { type: PropType&lt;string[]&gt;; default: () =&gt; never[]; required: false; }; }&gt;&gt; &amp; Readonly&lt;{ &quot;onUpdate:modelValue&quot;?: ((...args: any[]) =&gt; any) | undefined; &quot;onUpdate:types&quot;?: ((...args: any[]) =&gt; any) | undefined; }&gt; &amp; {}&gt;;
   fetchingDeviceExplorerElements: boolean;
   DeviceExplorerElementType: typeof DeviceExplorerElementType;
   deviceExplorerElements: DeviceExplorerElementInfos[];
@@ -7981,7 +7981,7 @@ export type FSBaseGroupingsListModels = {
 ```
 export type FSBaseGroupingsListProps = {
   /** @default null */
-  groupingFilters?: GroupingFilters;
+  groupingFilters?: GroupingFilters | null;
   /** @default false */
   selectable?: boolean;
   /** @default false */
@@ -8004,7 +8004,7 @@ Available on the component instance through a template ref.
 
 ```
 export type FSBaseGroupingsListExposed = {
-  props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ itemTo: { type: PropType&lt;(item: GroupingInfos) =&gt; RouteLocationRaw&gt;; required: false; }; groupingFilters: { type: PropType&lt;GroupingFilters&gt;; required: false; default: null; }; selectable: { type: BooleanConstructor; required: false; default: boolean; }; singleSelect: { type: BooleanConstructor; required: false; default: boolean; }; modelValue: { type: PropType&lt;string[]&gt;; required: false; default: () =&gt; never[]; }; }&gt;&gt; &amp; Readonly&lt;{ &quot;onUpdate:modelValue&quot;?: ((...args: any[]) =&gt; any) | undefined; }&gt; &amp; {}&gt;;
+  props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ itemTo: { type: PropType&lt;(item: GroupingInfos) =&gt; RouteLocationRaw&gt;; required: false; }; groupingFilters: { type: PropType&lt;GroupingFilters | null&gt;; required: false; default: null; }; selectable: { type: BooleanConstructor; required: false; default: boolean; }; singleSelect: { type: BooleanConstructor; required: false; default: boolean; }; modelValue: { type: PropType&lt;string[]&gt;; required: false; default: () =&gt; never[]; }; }&gt;&gt; &amp; Readonly&lt;{ &quot;onUpdate:modelValue&quot;?: ((...args: any[]) =&gt; any) | undefined; }&gt; &amp; {}&gt;;
   fetchingGroupings: boolean;
   groupings: GroupingInfos[];
   isSelected: (id: string) =&gt; boolean;
@@ -8132,7 +8132,7 @@ export type FSBaseGroupsListProps = {
   /** @default null */
   tableCode?: string | null;
   /** @default null */
-  groupsFilters?: GroupFilters;
+  groupsFilters?: GroupFilters | null;
 }
 ```
 
@@ -8150,7 +8150,7 @@ Available on the component instance through a template ref.
 
 ```
 export type FSBaseGroupsListExposed = {
-  props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ tableCode: { type: PropType&lt;string | null&gt;; required: false; default: null; }; groupsFilters: { type: PropType&lt;GroupFilters&gt;; required: false; default: null; }; selectable: { type: BooleanConstructor; required: false; default: boolean; }; modelValue: { type: PropType&lt;string[]&gt;; required: false; default: () =&gt; never[]; }; }&gt;&gt; &amp; Readonly&lt;{ &quot;onUpdate:modelValue&quot;?: ((...args: any[]) =&gt; any) | undefined; }&gt; &amp; {}&gt;;
+  props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ tableCode: { type: PropType&lt;string | null&gt;; required: false; default: null; }; groupsFilters: { type: PropType&lt;GroupFilters | null&gt;; required: false; default: null; }; selectable: { type: BooleanConstructor; required: false; default: boolean; }; modelValue: { type: PropType&lt;string[]&gt;; required: false; default: () =&gt; never[]; }; }&gt;&gt; &amp; Readonly&lt;{ &quot;onUpdate:modelValue&quot;?: ((...args: any[]) =&gt; any) | undefined; }&gt; &amp; {}&gt;;
   fetchingGroups: boolean;
   groups: GroupInfos[];
   isSelected: (id: string) =&gt; boolean;
@@ -8322,7 +8322,7 @@ export type FSBaseLocationsListProps = {
   /** @default null */
   tableCode?: string | null;
   /** @default null */
-  locationsFilters?: LocationFilters;
+  locationsFilters?: LocationFilters | null;
   itemTo?: ((item: LocationInfos) =&gt; RouteLocationRaw);
 }
 ```
@@ -8341,7 +8341,7 @@ Available on the component instance through a template ref.
 
 ```
 export type FSBaseLocationsListExposed = {
-  props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ tableCode: { type: PropType&lt;string | null&gt;; required: false; default: null; }; locationsFilters: { type: PropType&lt;LocationFilters&gt;; required: false; default: null; }; selectable: { type: BooleanConstructor; required: false; default: boolean; }; itemTo: { type: PropType&lt;(item: LocationInfos) =&gt; RouteLocationRaw&gt;; required: false; }; singleSelect: { type: BooleanConstructor; required: false; default: boolean; }; modelValue: { type: PropType&lt;string[]&gt;; default: () =&gt; never[]; required: false; }; }&gt;&gt; &amp; Readonly&lt;{ &quot;onUpdate:modelValue&quot;?: ((...args: any[]) =&gt; any) | undefined; }&gt; &amp; {}&gt;;
+  props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ tableCode: { type: PropType&lt;string | null&gt;; required: false; default: null; }; locationsFilters: { type: PropType&lt;LocationFilters | null&gt;; required: false; default: null; }; selectable: { type: BooleanConstructor; required: false; default: boolean; }; itemTo: { type: PropType&lt;(item: LocationInfos) =&gt; RouteLocationRaw&gt;; required: false; }; singleSelect: { type: BooleanConstructor; required: false; default: boolean; }; modelValue: { type: PropType&lt;string[]&gt;; default: () =&gt; never[]; required: false; }; }&gt;&gt; &amp; Readonly&lt;{ &quot;onUpdate:modelValue&quot;?: ((...args: any[]) =&gt; any) | undefined; }&gt; &amp; {}&gt;;
   fetchingLocations: boolean;
   isSelected: (id: string) =&gt; boolean;
   locations: LocationInfos[];
@@ -8513,7 +8513,7 @@ export type FSBaseModelsListProps = {
   /** @default null */
   tableCode?: string | null;
   /** @default null */
-  modelsFilters?: ModelFilters;
+  modelsFilters?: ModelFilters | null;
   itemTo?: ((item: ModelInfos) =&gt; RouteLocationRaw);
 }
 ```
@@ -8532,7 +8532,7 @@ Available on the component instance through a template ref.
 
 ```
 export type FSBaseModelsListExposed = {
-  props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ tableCode: { type: PropType&lt;string | null&gt;; required: false; default: null; }; modelsFilters: { type: PropType&lt;ModelFilters&gt;; required: false; default: null; }; itemTo: { type: PropType&lt;(item: ModelInfos) =&gt; RouteLocationRaw&gt;; required: false; }; selectable: { type: BooleanConstructor; required: false; default: boolean; }; singleSelect: { type: BooleanConstructor; required: false; default: boolean; }; modelValue: { type: PropType&lt;string[]&gt;; default: () =&gt; never[]; required: false; }; }&gt;&gt; &amp; Readonly&lt;{ &quot;onUpdate:modelValue&quot;?: ((...args: any[]) =&gt; any) | undefined; }&gt; &amp; {}&gt;;
+  props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ tableCode: { type: PropType&lt;string | null&gt;; required: false; default: null; }; modelsFilters: { type: PropType&lt;ModelFilters | null&gt;; required: false; default: null; }; itemTo: { type: PropType&lt;(item: ModelInfos) =&gt; RouteLocationRaw&gt;; required: false; }; selectable: { type: BooleanConstructor; required: false; default: boolean; }; singleSelect: { type: BooleanConstructor; required: false; default: boolean; }; modelValue: { type: PropType&lt;string[]&gt;; default: () =&gt; never[]; required: false; }; }&gt;&gt; &amp; Readonly&lt;{ &quot;onUpdate:modelValue&quot;?: ((...args: any[]) =&gt; any) | undefined; }&gt; &amp; {}&gt;;
   fetchingModels: boolean;
   ColorEnum: typeof ColorEnum;
   models: ModelInfos[];
@@ -9085,7 +9085,7 @@ export type FSBaseScenarioOrganisationsListProps = {
   /** @default null */
   tableCode?: string | null;
   /** @default null */
-  scenarioOrganisationFilters?: ScenarioOrganisationFilters;
+  scenarioOrganisationFilters?: ScenarioOrganisationFilters | null;
   itemTo?: ((item: ScenarioOrganisationInfos) =&gt; RouteLocationRaw);
 }
 ```
@@ -9104,7 +9104,7 @@ Available on the component instance through a template ref.
 
 ```
 export type FSBaseScenarioOrganisationsListExposed = {
-  props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ tableCode: { type: PropType&lt;string | null&gt;; required: false; default: null; }; scenarioOrganisationFilters: { type: PropType&lt;ScenarioOrganisationFilters&gt;; required: false; default: null; }; itemTo: { type: PropType&lt;(item: ScenarioOrganisationInfos) =&gt; RouteLocationRaw&gt;; required: false; }; selectable: { type: BooleanConstructor; required: false; default: boolean; }; modelValue: { type: PropType&lt;string[]&gt;; default: () =&gt; never[]; required: false; }; }&gt;&gt; &amp; Readonly&lt;{ &quot;onUpdate:modelValue&quot;?: ((...args: any[]) =&gt; any) | undefined; }&gt; &amp; {}&gt;;
+  props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ tableCode: { type: PropType&lt;string | null&gt;; required: false; default: null; }; scenarioOrganisationFilters: { type: PropType&lt;ScenarioOrganisationFilters | null&gt;; required: false; default: null; }; itemTo: { type: PropType&lt;(item: ScenarioOrganisationInfos) =&gt; RouteLocationRaw&gt;; required: false; }; selectable: { type: BooleanConstructor; required: false; default: boolean; }; modelValue: { type: PropType&lt;string[]&gt;; default: () =&gt; never[]; required: false; }; }&gt;&gt; &amp; Readonly&lt;{ &quot;onUpdate:modelValue&quot;?: ((...args: any[]) =&gt; any) | undefined; }&gt; &amp; {}&gt;;
   fetchingScenarioOrganisations: boolean;
   scenarioOrganisations: ScenarioOrganisationInfos[];
   headersOptions: { criticity: { fixedFilters: { value: any; text: string; }[]; methodFilter: (value: Criticity, item: Criticity) =&gt; boolean; }; };
@@ -9276,7 +9276,7 @@ export type FSBaseScenarioOrganisationTypesListProps = {
   /** @default null */
   tableCode?: string | null;
   /** @default null */
-  scenarioOrganisationTypeFilters?: ScenarioOrganisationTypeFilters;
+  scenarioOrganisationTypeFilters?: ScenarioOrganisationTypeFilters | null;
   itemTo?: ((item: ScenarioOrganisationTypeInfos) =&gt; RouteLocationRaw);
 }
 ```
@@ -9295,7 +9295,7 @@ Available on the component instance through a template ref.
 
 ```
 export type FSBaseScenarioOrganisationTypesListExposed = {
-  props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ tableCode: { type: PropType&lt;string | null&gt;; required: false; default: null; }; scenarioOrganisationTypeFilters: { type: PropType&lt;ScenarioOrganisationTypeFilters&gt;; required: false; default: null; }; itemTo: { type: PropType&lt;(item: ScenarioOrganisationTypeInfos) =&gt; RouteLocationRaw&gt;; required: false; }; selectable: { type: BooleanConstructor; required: false; default: boolean; }; modelValue: { type: PropType&lt;string[]&gt;; default: () =&gt; never[]; required: false; }; }&gt;&gt; &amp; Readonly&lt;{ &quot;onUpdate:modelValue&quot;?: ((...args: any[]) =&gt; any) | undefined; }&gt; &amp; {}&gt;;
+  props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ tableCode: { type: PropType&lt;string | null&gt;; required: false; default: null; }; scenarioOrganisationTypeFilters: { type: PropType&lt;ScenarioOrganisationTypeFilters | null&gt;; required: false; default: null; }; itemTo: { type: PropType&lt;(item: ScenarioOrganisationTypeInfos) =&gt; RouteLocationRaw&gt;; required: false; }; selectable: { type: BooleanConstructor; required: false; default: boolean; }; modelValue: { type: PropType&lt;string[]&gt;; default: () =&gt; never[]; required: false; }; }&gt;&gt; &amp; Readonly&lt;{ &quot;onUpdate:modelValue&quot;?: ((...args: any[]) =&gt; any) | undefined; }&gt; &amp; {}&gt;;
   fetchingScenarioOrganisationTypes: boolean;
   scenarioOrganisationTypes: ScenarioOrganisationTypeInfos[];
   headersOptions: { criticity: { fixedFilters: { value: any; text: string; }[]; methodFilter: (value: Criticity, item: Criticity) =&gt; boolean; }; };
@@ -9467,9 +9467,9 @@ export type FSBaseScenariosListProps = {
   /** @default null */
   tableCode?: string | null;
   /** @default null */
-  scenarioOrganisationTypeFilters?: ScenarioOrganisationTypeFilters;
+  scenarioOrganisationTypeFilters?: ScenarioOrganisationTypeFilters | null;
   /** @default null */
-  scenarioOrganisationFilters?: ScenarioOrganisationFilters;
+  scenarioOrganisationFilters?: ScenarioOrganisationFilters | null;
   /** @default true */
   showAssociation?: boolean;
 }
@@ -9489,7 +9489,7 @@ Available on the component instance through a template ref.
 
 ```
 export type FSBaseScenariosListExposed = {
-  props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ tableCode: { type: PropType&lt;string | null&gt;; required: false; default: null; }; modelValue: { type: PropType&lt;string[]&gt;; default: () =&gt; never[]; required: false; }; scenarioOrganisationFilters: { type: PropType&lt;ScenarioOrganisationFilters&gt;; required: false; default: null; }; scenarioOrganisationTypeFilters: { type: PropType&lt;ScenarioOrganisationTypeFilters&gt;; required: false; default: null; }; showAssociation: { type: BooleanConstructor; required: false; default: boolean; }; scope: { type: PropType&lt;ApplicationScope&gt;; required: false; default: ApplicationScope; }; }&gt;&gt; &amp; Readonly&lt;{ &quot;onUpdate:modelValue&quot;?: ((...args: any[]) =&gt; any) | undefined; }&gt; &amp; {}&gt;;
+  props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ tableCode: { type: PropType&lt;string | null&gt;; required: false; default: null; }; modelValue: { type: PropType&lt;string[]&gt;; default: () =&gt; never[]; required: false; }; scenarioOrganisationFilters: { type: PropType&lt;ScenarioOrganisationFilters | null&gt;; required: false; default: null; }; scenarioOrganisationTypeFilters: { type: PropType&lt;ScenarioOrganisationTypeFilters | null&gt;; required: false; default: null; }; showAssociation: { type: BooleanConstructor; required: false; default: boolean; }; scope: { type: PropType&lt;ApplicationScope&gt;; required: false; default: ApplicationScope; }; }&gt;&gt; &amp; Readonly&lt;{ &quot;onUpdate:modelValue&quot;?: ((...args: any[]) =&gt; any) | undefined; }&gt; &amp; {}&gt;;
   fetchingScenarioOrganisationTypes: boolean;
   fetchingScenarioOrganisations: boolean;
   scenarioOrganisationTypes: ScenarioOrganisationTypeInfos[];
@@ -10012,7 +10012,7 @@ export type FSBaseSubgroupingsListProps = {
   /** @default false */
   singleSelect?: boolean;
   /** @default null */
-  subgroupingFilters?: SubgroupingFilters;
+  subgroupingFilters?: SubgroupingFilters | null;
   /** @default null */
   tableCode?: string | null;
   itemTo?: ((item: SubgroupingInfos) =&gt; RouteLocationRaw);
@@ -10033,7 +10033,7 @@ Available on the component instance through a template ref.
 
 ```
 export type FSBaseSubgroupingsListExposed = {
-  props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ tableCode: { type: PropType&lt;string | null&gt;; required: false; default: null; }; itemTo: { type: PropType&lt;(item: SubgroupingInfos) =&gt; RouteLocationRaw&gt;; required: false; }; subgroupingFilters: { type: PropType&lt;SubgroupingFilters&gt;; required: false; default: null; }; selectable: { type: BooleanConstructor; required: false; default: boolean; }; singleSelect: { type: BooleanConstructor; required: false; default: boolean; }; showSearch: { type: BooleanConstructor; required: false; default: boolean; }; modelValue: { type: PropType&lt;string[]&gt;; required: false; default: () =&gt; never[]; }; }&gt;&gt; &amp; Readonly&lt;{ &quot;onUpdate:modelValue&quot;?: ((...args: any[]) =&gt; any) | undefined; }&gt; &amp; {}&gt;;
+  props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ tableCode: { type: PropType&lt;string | null&gt;; required: false; default: null; }; itemTo: { type: PropType&lt;(item: SubgroupingInfos) =&gt; RouteLocationRaw&gt;; required: false; }; subgroupingFilters: { type: PropType&lt;SubgroupingFilters | null&gt;; required: false; default: null; }; selectable: { type: BooleanConstructor; required: false; default: boolean; }; singleSelect: { type: BooleanConstructor; required: false; default: boolean; }; showSearch: { type: BooleanConstructor; required: false; default: boolean; }; modelValue: { type: PropType&lt;string[]&gt;; required: false; default: () =&gt; never[]; }; }&gt;&gt; &amp; Readonly&lt;{ &quot;onUpdate:modelValue&quot;?: ((...args: any[]) =&gt; any) | undefined; }&gt; &amp; {}&gt;;
   fetchingSubgroupings: boolean;
   getGroupingLabel: (groupingId: string) =&gt; string;
   getGroupingColor: (groupingId: string) =&gt; string;
@@ -13073,7 +13073,7 @@ export type FSCheckboxProps = {
   /** @default null */
   description?: string | null;
   /** @default null */
-  messages?: string[];
+  messages?: string[] | null;
   /** @default [] */
   rules?: any[];
   /** @default false */
@@ -13112,7 +13112,7 @@ Available on the component instance through a template ref.
 export type FSCheckboxExposed = {
   innerAttrs: (attrs: Record&lt;string, unknown&gt;) =&gt; Record&lt;string, unknown&gt;;
   rootAttrs: (attrs: Record&lt;string, unknown&gt;) =&gt; Record&lt;string, unknown&gt;;
-  props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ label: { type: PropType&lt;string | null&gt;; required: false; default: null; }; description: { type: PropType&lt;string | null&gt;; required: false; default: null; }; modelValue: { type: BooleanConstructor; required: false; default: boolean; }; indeterminate: { type: BooleanConstructor; required: false; default: boolean; }; color: { type: PropType&lt;string&gt;; required: false; default: ColorEnum; }; rules: { type: PropType&lt;any[]&gt;; required: false; default: () =&gt; never[]; }; messages: { type: PropType&lt;string[]&gt;; required: false; default: null; }; disabled: { type: BooleanConstructor; required: false; default: boolean; }; }&gt;&gt; &amp; Readonly&lt;{ &quot;onUpdate:modelValue&quot;?: ((...args: any[]) =&gt; any) | undefined; }&gt; &amp; {}&gt;;
+  props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ label: { type: PropType&lt;string | null&gt;; required: false; default: null; }; description: { type: PropType&lt;string | null&gt;; required: false; default: null; }; modelValue: { type: BooleanConstructor; required: false; default: boolean; }; indeterminate: { type: BooleanConstructor; required: false; default: boolean; }; color: { type: PropType&lt;string&gt;; required: false; default: ColorEnum; }; rules: { type: PropType&lt;any[]&gt;; required: false; default: () =&gt; never[]; }; messages: { type: PropType&lt;string[] | null&gt;; required: false; default: null; }; disabled: { type: BooleanConstructor; required: false; default: boolean; }; }&gt;&gt; &amp; Readonly&lt;{ &quot;onUpdate:modelValue&quot;?: ((...args: any[]) =&gt; any) | undefined; }&gt; &amp; {}&gt;;
   validateOn: &quot;input&quot; | &quot;submit&quot;;
   icon: string;
   font: &quot;text-body&quot; | &quot;text-button&quot;;
@@ -15378,7 +15378,7 @@ export type FSDataTableUIProps = {
   /** @default false */
   singleSelect?: boolean;
   /** @default null */
-  itemTo?: ((item: any) =&gt; RouteLocationRaw);
+  itemTo?: ((item: any) =&gt; RouteLocationRaw) | null;
   /** @default [] */
   sneakyHeaders?: string[];
   /** @default null */
@@ -15398,7 +15398,7 @@ export type FSDataTableUIProps = {
   /** @default false */
   includeDraggable?: boolean;
   /** @default null */
-  rowColor?: Function;
+  rowColor?: ((item: any) =&gt; string) | null;
   /** @default &quot;0&quot; */
   rowGap?: string | number | string[] | number[] | null;
   /** @default &quot;4px&quot; */
@@ -15453,7 +15453,7 @@ Available on the component instance through a template ref.
 
 ```
 export type FSDataTableUIExposed = {
-  props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ headers: { type: PropType&lt;FSDataTableColumn[]&gt;; required: true; }; showFilters: { type: BooleanConstructor; required: false; default: boolean; }; filters: { type: PropType&lt;{ [key: string]: FSDataTableFilter[]; }&gt;; required: false; default: () =&gt; {}; }; sneakyHeaders: { type: PropType&lt;string[]&gt;; required: false; default: () =&gt; never[]; }; items: { type: PropType&lt;any[]&gt;; required: true; }; itemValue: { type: StringConstructor; required: false; default: string; }; itemTo: { type: PropType&lt;(item: any) =&gt; RouteLocationRaw&gt;; required: false; default: null; }; &quot;onClick:row&quot;: { type: FunctionConstructor; required: false; default: null; }; rowsPerPage: { type: NumberConstructor; required: false; default: number; }; page: { type: NumberConstructor; required: false; default: number; }; groupBy: { type: PropType&lt;FSDataTableOrder | null&gt;; required: false; default: null; }; sortBy: { type: PropType&lt;FSDataTableOrder | null&gt;; required: false; default: null; }; modelValue: { type: PropType&lt;string[]&gt;; required: false; default: () =&gt; never[]; }; color: { type: PropType&lt;ColorEnum&gt;; required: false; default: ColorEnum; }; selectable: { type: BooleanConstructor; required: false; default: boolean; }; showSearch: { type: BooleanConstructor; required: false; default: boolean; }; noSearch: { type: BooleanConstructor; required: false; default: boolean; }; singleSelect: { type: BooleanConstructor; required: false; default: boolean; }; selectedOnly: { type: BooleanConstructor; required: false; default: boolean; }; loading: { type: BooleanConstructor; required: false; default: boolean; }; mode: { type: PropType&lt;&quot;table&quot; | &quot;iterator&quot;&gt;; required: false; default: string; }; disableTable: { type: BooleanConstructor; required: false; default: boolean; }; disableIterator: { type: BooleanConstructor; required: false; default: boolean; }; sizeIterator: { type: NumberConstructor; required: false; default: number; }; sortDraggable: { type: BooleanConstructor; required: false; default: boolean; }; includeDraggable: { type: BooleanConstructor; required: false; default: boolean; }; rowColor: { type: FunctionConstructor; required: false; default: null; }; rowGap: { type: PropType&lt;string | number | string[] | number[] | null&gt;; required: false; default: string; }; rowBorderRadius: { type: (StringConstructor | NumberConstructor)[]; required: false; default: string; }; tileGap: { type: PropType&lt;string | number | string[] | number[] | null&gt;; required: false; default: string; }; }&gt;&gt; &amp; Readonly&lt;{ &quot;onUpdate:modelValue&quot;?: ((...args: any[]) =&gt; any) | undefined; &quot;onUpdate:search&quot;?: ((...args: any[]) =&gt; any) | undefined; &quot;onClick:row&quot;?: ((...args: any[]) =&gt; any) | undefined; &quot;onUpdate:headers&quot;?: ((...args: any[]) =&gt; any) | undefined; &quot;onUpdate:showFilters&quot;?: ((...args: any[]) =&gt; any) | undefined; &quot;onUpdate:filters&quot;?: ((...args: any[]) =&gt; any) | undefined; &quot;onUpdate:mode&quot;?: ((...args: any[]) =&gt; any) | undefined; &quot;onUpdate:sortBy&quot;?: ((...args: any[]) =&gt; any) | undefined; &quot;onUpdate:rowsPerPage&quot;?: ((...args: any[]) =&gt; any) | undefined; &quot;onUpdate:page&quot;?: ((...args: any[]) =&gt; any) | undefined; &quot;onUpdate:include&quot;?: ((...args: any[]) =&gt; any) | undefined; &quot;onUpdate:items&quot;?: ((...args: any[]) =&gt; any) | undefined; }&gt; &amp; {}&gt;;
+  props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ headers: { type: PropType&lt;FSDataTableColumn[]&gt;; required: true; }; showFilters: { type: BooleanConstructor; required: false; default: boolean; }; filters: { type: PropType&lt;{ [key: string]: FSDataTableFilter[]; }&gt;; required: false; default: () =&gt; {}; }; sneakyHeaders: { type: PropType&lt;string[]&gt;; required: false; default: () =&gt; never[]; }; items: { type: PropType&lt;any[]&gt;; required: true; }; itemValue: { type: StringConstructor; required: false; default: string; }; itemTo: { type: PropType&lt;((item: any) =&gt; RouteLocationRaw) | null&gt;; required: false; default: null; }; &quot;onClick:row&quot;: { type: PropType&lt;((item: any) =&gt; void) | null&gt;; required: false; default: null; }; rowsPerPage: { type: NumberConstructor; required: false; default: number; }; page: { type: NumberConstructor; required: false; default: number; }; groupBy: { type: PropType&lt;FSDataTableOrder | null&gt;; required: false; default: null; }; sortBy: { type: PropType&lt;FSDataTableOrder | null&gt;; required: false; default: null; }; modelValue: { type: PropType&lt;string[]&gt;; required: false; default: () =&gt; never[]; }; color: { type: PropType&lt;ColorEnum&gt;; required: false; default: ColorEnum; }; selectable: { type: BooleanConstructor; required: false; default: boolean; }; showSearch: { type: BooleanConstructor; required: false; default: boolean; }; noSearch: { type: BooleanConstructor; required: false; default: boolean; }; singleSelect: { type: BooleanConstructor; required: false; default: boolean; }; selectedOnly: { type: BooleanConstructor; required: false; default: boolean; }; loading: { type: BooleanConstructor; required: false; default: boolean; }; mode: { type: PropType&lt;&quot;table&quot; | &quot;iterator&quot;&gt;; required: false; default: string; }; disableTable: { type: BooleanConstructor; required: false; default: boolean; }; disableIterator: { type: BooleanConstructor; required: false; default: boolean; }; sizeIterator: { type: NumberConstructor; required: false; default: number; }; sortDraggable: { type: BooleanConstructor; required: false; default: boolean; }; includeDraggable: { type: BooleanConstructor; required: false; default: boolean; }; rowColor: { type: PropType&lt;((item: any) =&gt; string) | null&gt;; required: false; default: null; }; rowGap: { type: PropType&lt;string | number | string[] | number[] | null&gt;; required: false; default: string; }; rowBorderRadius: { type: (StringConstructor | NumberConstructor)[]; required: false; default: string; }; tileGap: { type: PropType&lt;string | number | string[] | number[] | null&gt;; required: false; default: string; }; }&gt;&gt; &amp; Readonly&lt;{ &quot;onUpdate:modelValue&quot;?: ((...args: any[]) =&gt; any) | undefined; &quot;onUpdate:search&quot;?: ((...args: any[]) =&gt; any) | undefined; &quot;onClick:row&quot;?: ((...args: any[]) =&gt; any) | undefined; &quot;onUpdate:headers&quot;?: ((...args: any[]) =&gt; any) | undefined; &quot;onUpdate:showFilters&quot;?: ((...args: any[]) =&gt; any) | undefined; &quot;onUpdate:filters&quot;?: ((...args: any[]) =&gt; any) | undefined; &quot;onUpdate:mode&quot;?: ((...args: any[]) =&gt; any) | undefined; &quot;onUpdate:sortBy&quot;?: ((...args: any[]) =&gt; any) | undefined; &quot;onUpdate:rowsPerPage&quot;?: ((...args: any[]) =&gt; any) | undefined; &quot;onUpdate:page&quot;?: ((...args: any[]) =&gt; any) | undefined; &quot;onUpdate:include&quot;?: ((...args: any[]) =&gt; any) | undefined; &quot;onUpdate:items&quot;?: ((...args: any[]) =&gt; any) | undefined; }&gt; &amp; {}&gt;;
   ColorEnum: typeof ColorEnum;
   forwardedSlots: { [label: string]: Slot&lt;any&gt;; };
   rowsPerPageOptions: { id: number; label: string; }[];
@@ -17914,7 +17914,7 @@ export type FSDeviceOrganisationTileProps = {
   /** @default true */
   selectable?: boolean;
   /** @default null */
-  alertTo?: Function;
+  alertTo?: ((alertId: string) =&gt; RouteLocationRaw) | null;
   deviceOrganisationId: string;
 }
 ```
@@ -17933,7 +17933,7 @@ Available on the component instance through a template ref.
 
 ```
 export type FSDeviceOrganisationTileExposed = {
-  props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ deviceOrganisationId: { type: StringConstructor; required: true; }; modelValue: { type: BooleanConstructor; required: false; default: boolean; }; selectable: { type: BooleanConstructor; required: false; default: boolean; }; alertTo: { type: FunctionConstructor; required: false; default: null; }; }&gt;&gt; &amp; Readonly&lt;{ &quot;onUpdate:modelValue&quot;?: ((...args: any[]) =&gt; any) | undefined; }&gt; &amp; {}&gt;;
+  props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ deviceOrganisationId: { type: StringConstructor; required: true; }; modelValue: { type: BooleanConstructor; required: false; default: boolean; }; selectable: { type: BooleanConstructor; required: false; default: boolean; }; alertTo: { type: PropType&lt;((alertId: string) =&gt; RouteLocationRaw) | null&gt;; required: false; default: null; }; }&gt;&gt; &amp; Readonly&lt;{ &quot;onUpdate:modelValue&quot;?: ((...args: any[]) =&gt; any) | undefined; }&gt; &amp; {}&gt;;
   getting: boolean;
   entity: DeviceOrganisationDetails | null;
 }
@@ -18110,7 +18110,7 @@ export type FSDeviceOrganisationTileUIProps = {
   /** @default null */
   deviceConnectivity?: FSDeviceConnectivity | null;
   /** @default null */
-  alertTo?: Function;
+  alertTo?: ((alertId: string) =&gt; RouteLocationRaw) | null;
   /** @default null */
   deviceWorstAlert?: FSDeviceAlert | null;
   /** @default [] */
@@ -18124,7 +18124,7 @@ Available on the component instance through a template ref.
 
 ```
 export type FSDeviceOrganisationTileUIExposed = {
-  props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ imageId: { type: PropType&lt;string | null&gt;; required: false; default: null; }; label: { type: PropType&lt;string | null&gt;; required: false; default: null; }; code: { type: PropType&lt;string | null&gt;; required: false; default: null; }; deviceConnectivity: { type: PropType&lt;FSDeviceConnectivity | null&gt;; required: false; default: null; }; deviceWorstAlert: { type: PropType&lt;FSDeviceAlert | null&gt;; required: false; default: null; }; deviceAlerts: { type: PropType&lt;FSDeviceAlert[]&gt;; required: false; default: () =&gt; never[]; }; modelStatuses: { type: PropType&lt;FSModelStatus[]&gt;; required: true; default: () =&gt; never[]; }; deviceStatuses: { type: PropType&lt;FSDeviceStatus[]&gt;; required: true; default: () =&gt; never[]; }; alertTo: { type: FunctionConstructor; required: false; default: null; }; width: { type: PropType&lt;string | number | string[] | number[] | null&gt;; required: false; default: () =&gt; number[]; }; modelValue: { type: BooleanConstructor; required: false; default: boolean; }; }&gt;&gt; &amp; Readonly&lt;{}&gt; &amp; {}&gt;;
+  props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ imageId: { type: PropType&lt;string | null&gt;; required: false; default: null; }; label: { type: PropType&lt;string | null&gt;; required: false; default: null; }; code: { type: PropType&lt;string | null&gt;; required: false; default: null; }; deviceConnectivity: { type: PropType&lt;FSDeviceConnectivity | null&gt;; required: false; default: null; }; deviceWorstAlert: { type: PropType&lt;FSDeviceAlert | null&gt;; required: false; default: null; }; deviceAlerts: { type: PropType&lt;FSDeviceAlert[]&gt;; required: false; default: () =&gt; never[]; }; modelStatuses: { type: PropType&lt;FSModelStatus[]&gt;; required: true; default: () =&gt; never[]; }; deviceStatuses: { type: PropType&lt;FSDeviceStatus[]&gt;; required: true; default: () =&gt; never[]; }; alertTo: { type: PropType&lt;((alertId: string) =&gt; RouteLocationRaw) | null&gt;; required: false; default: null; }; width: { type: PropType&lt;string | number | string[] | number[] | null&gt;; required: false; default: () =&gt; number[]; }; modelValue: { type: BooleanConstructor; required: false; default: boolean; }; }&gt;&gt; &amp; Readonly&lt;{}&gt; &amp; {}&gt;;
   carouselDeviceStatuses: FSDeviceStatus[];
   carouselModelStatuses: FSModelStatus[];
   singleDeviceStatuses: FSDeviceStatus[];
@@ -20047,7 +20047,7 @@ export type FSDurationFieldProps = {
   /** @default false */
   hideHeader?: boolean;
   /** @default null */
-  messages?: string[];
+  messages?: string[] | null;
   /** @default [] */
   rules?: any[];
   /** @default false */
@@ -20073,7 +20073,7 @@ Available on the component instance through a template ref.
 
 ```
 export type FSDurationFieldExposed = {
-  props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ label: { type: PropType&lt;string | null&gt;; required: false; default: null; }; description: { type: PropType&lt;string | null&gt;; required: false; default: null; }; modelValue: { type: PropType&lt;number | null&gt;; required: false; default: null; }; maxDuration: { type: PropType&lt;number | null&gt;; required: false; default: null; }; minDuration: { type: PropType&lt;number | null&gt;; required: false; default: null; }; hideHeader: { type: BooleanConstructor; required: false; default: boolean; }; required: { type: BooleanConstructor; required: false; default: boolean; }; rules: { type: PropType&lt;any[]&gt;; required: false; default: () =&gt; never[]; }; messages: { type: PropType&lt;string[]&gt;; required: false; default: null; }; disabled: { type: BooleanConstructor; required: false; default: boolean; }; }&gt;&gt; &amp; Readonly&lt;{ &quot;onUpdate:modelValue&quot;?: ((...args: any[]) =&gt; any) | undefined; }&gt; &amp; {}&gt;;
+  props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ label: { type: PropType&lt;string | null&gt;; required: false; default: null; }; description: { type: PropType&lt;string | null&gt;; required: false; default: null; }; modelValue: { type: PropType&lt;number | null&gt;; required: false; default: null; }; maxDuration: { type: PropType&lt;number | null&gt;; required: false; default: null; }; minDuration: { type: PropType&lt;number | null&gt;; required: false; default: null; }; hideHeader: { type: BooleanConstructor; required: false; default: boolean; }; required: { type: BooleanConstructor; required: false; default: boolean; }; rules: { type: PropType&lt;any[]&gt;; required: false; default: () =&gt; never[]; }; messages: { type: PropType&lt;string[] | null&gt;; required: false; default: null; }; disabled: { type: BooleanConstructor; required: false; default: boolean; }; }&gt;&gt; &amp; Readonly&lt;{ &quot;onUpdate:modelValue&quot;?: ((...args: any[]) =&gt; any) | undefined; }&gt; &amp; {}&gt;;
   NumberRules: { required: (message?: string | undefined) =&gt; (value: string) =&gt; string | true; min: (min: number, message?: string | undefined) =&gt; (value: string) =&gt; string | true; max: (max: number, message?: string | undefined) =&gt; (value: string) =&gt; string | true; integer: (message?: string | undefined) =&gt; (value: string) =&gt; string | true; };
   actualParts: { hours: number | null; minutes: number | null; };
   durationRules: any[];
@@ -20683,13 +20683,13 @@ export type FSEntityFieldProps = {
   /** @default false */
   hideHeader?: boolean;
   /** @default null */
-  messages?: string[];
+  messages?: string[] | null;
   /** @default [] */
   rules?: any[];
   /** @default false */
   disabled?: boolean;
   /** @default null */
-  filters?: Record&lt;string, any&gt;;
+  filters?: object | null;
   /** @default [] */
   allowedEntityTypes?: EntityType[];
   /** @default true */
@@ -20717,7 +20717,7 @@ Available on the component instance through a template ref.
 
 ```
 export type FSEntityFieldExposed = {
-  props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ label: { type: PropType&lt;string | null&gt;; required: false; default: null; }; description: { type: PropType&lt;string | null&gt;; required: false; default: null; }; modelValue: { type: PropType&lt;string[]&gt;; required: true; default: () =&gt; never[]; }; hideHeader: { type: BooleanConstructor; required: false; default: boolean; }; required: { type: BooleanConstructor; required: false; default: boolean; }; filters: { type: ObjectConstructor; required: false; default: () =&gt; null; }; rules: { type: PropType&lt;any[]&gt;; required: false; default: () =&gt; never[]; }; messages: { type: PropType&lt;string[]&gt;; required: false; default: null; }; disabled: { type: BooleanConstructor; required: false; default: boolean; }; entityType: { type: PropType&lt;EntityType&gt;; required: true; }; allowedEntityTypes: { type: PropType&lt;EntityType[]&gt;; required: false; default: () =&gt; never[]; }; showEntities: { type: BooleanConstructor; required: false; default: boolean; }; singleSelect: { type: BooleanConstructor; required: false; default: boolean; }; showCount: { type: BooleanConstructor; required: false; default: boolean; }; }&gt;&gt; &amp; Readonly&lt;{ &quot;onUpdate:modelValue&quot;?: ((...args: any[]) =&gt; any) | undefined; onUpdate?: ((...args: any[]) =&gt; any) | undefined; &quot;onUpdate:entityType&quot;?: ((...args: any[]) =&gt; any) | undefined; }&gt; &amp; {}&gt;;
+  props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ label: { type: PropType&lt;string | null&gt;; required: false; default: null; }; description: { type: PropType&lt;string | null&gt;; required: false; default: null; }; modelValue: { type: PropType&lt;string[]&gt;; required: true; default: () =&gt; never[]; }; hideHeader: { type: BooleanConstructor; required: false; default: boolean; }; required: { type: BooleanConstructor; required: false; default: boolean; }; filters: { type: PropType&lt;object | null&gt;; required: false; default: null; }; rules: { type: PropType&lt;any[]&gt;; required: false; default: () =&gt; never[]; }; messages: { type: PropType&lt;string[] | null&gt;; required: false; default: null; }; disabled: { type: BooleanConstructor; required: false; default: boolean; }; entityType: { type: PropType&lt;EntityType&gt;; required: true; }; allowedEntityTypes: { type: PropType&lt;EntityType[]&gt;; required: false; default: () =&gt; never[]; }; showEntities: { type: BooleanConstructor; required: false; default: boolean; }; singleSelect: { type: BooleanConstructor; required: false; default: boolean; }; showCount: { type: BooleanConstructor; required: false; default: boolean; }; }&gt;&gt; &amp; Readonly&lt;{ &quot;onUpdate:modelValue&quot;?: ((...args: any[]) =&gt; any) | undefined; onUpdate?: ((...args: any[]) =&gt; any) | undefined; &quot;onUpdate:entityType&quot;?: ((...args: any[]) =&gt; any) | undefined; }&gt; &amp; {}&gt;;
   dialog: boolean;
   simpleListFilters: { deviceOrganisationsIds: string[]; dashboardExplorerElementsIds?: undefined; groupsIds?: undefined; foldersIds?: undefined; locationsIds?: undefined; userOrganisationsIds?: undefined; modelsIds?: undefined; groupingsIds?: undefined; subgroupingsIds?: undefined; } | { dashboardExplorerElementsIds: string[]; deviceOrganisationsIds?: undefined; groupsIds?: undefined; foldersIds?: undefined; locationsIds?: undefined; userOrganisationsIds?: undefined; modelsIds?: undefined; groupingsIds?: undefined; subgroupingsIds?: undefined; } | { groupsIds: string[]; deviceOrganisationsIds?: undefined; dashboardExplorerElementsIds?: undefined; foldersIds?: undefined; locationsIds?: undefined; userOrganisationsIds?: undefined; modelsIds?: undefined; groupingsIds?: undefined; subgroupingsIds?: undefined; } | { foldersIds: string[]; deviceOrganisationsIds?: undefined; dashboardExplorerElementsIds?: undefined; groupsIds?: undefined; locationsIds?: undefined; userOrganisationsIds?: undefined; modelsIds?: undefined; groupingsIds?: undefined; subgroupingsIds?: undefined; } | { locationsIds: string[]; deviceOrganisationsIds?: undefined; dashboardExplorerElementsIds?: undefined; groupsIds?: undefined; foldersIds?: undefined; userOrganisationsIds?: undefined; modelsIds?: undefined; groupingsIds?: undefined; subgroupingsIds?: undefined; } | { userOrganisationsIds: string[]; deviceOrganisationsIds?: undefined; dashboardExplorerElementsIds?: undefined; groupsIds?: undefined; foldersIds?: undefined; locationsIds?: undefined; modelsIds?: undefined; groupingsIds?: undefined; subgroupingsIds?: undefined; } | { modelsIds: string[]; deviceOrganisationsIds?: undefined; dashboardExplorerElementsIds?: undefined; groupsIds?: undefined; foldersIds?: undefined; locationsIds?: undefined; userOrganisationsIds?: undefined; groupingsIds?: undefined; subgroupingsIds?: undefined; } | { groupingsIds: string[]; deviceOrganisationsIds?: undefined; dashboardExplorerElementsIds?: undefined; groupsIds?: undefined; foldersIds?: undefined; locationsIds?: undefined; userOrganisationsIds?: undefined; modelsIds?: undefined; subgroupingsIds?: undefined; } | { subgroupingsIds: string[]; deviceOrganisationsIds?: undefined; dashboardExplorerElementsIds?: undefined; groupsIds?: undefined; foldersIds?: undefined; locationsIds?: undefined; userOrganisationsIds?: undefined; modelsIds?: undefined; groupingsIds?: undefined; } | undefined;
   onRemove: (id: string) =&gt; void;
@@ -22576,7 +22576,7 @@ export type FSGroupingTileExposed = {
 ```
 export type FSGroupingTileUIProps = {
   /** @default null */
-  subgroupingCount?: number;
+  subgroupingCount?: number | null;
 }
 ```
 
@@ -22586,7 +22586,7 @@ Available on the component instance through a template ref.
 
 ```
 export type FSGroupingTileUIExposed = {
-  props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ subgroupingCount: { type: NumberConstructor; required: false; default: null; }; }&gt;&gt; &amp; Readonly&lt;{}&gt; &amp; {}&gt;;
+  props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ subgroupingCount: { type: PropType&lt;number | null&gt;; required: false; default: null; }; }&gt;&gt; &amp; Readonly&lt;{}&gt; &amp; {}&gt;;
   ColorEnum: typeof ColorEnum;
 }
 ```</code></pre>
@@ -23148,7 +23148,7 @@ export type FSIconCardProps = {
   /** @default true */
   border?: boolean;
   /** @default null */
-  borderColor?: string;
+  borderColor?: string | null;
   /** @default &quot;mdi-shape&quot; */
   icon?: string;
   /** @default null */
@@ -23158,8 +23158,9 @@ export type FSIconCardProps = {
   /** @default &quot;background&quot; */
   backgroundVariant?: &quot;background&quot; | &quot;standard&quot; | &quot;full&quot; | &quot;gradient&quot;;
   /** @default null */
+  iconColor?: string | null;
+  /** @default null */
   iconVariant?: ColorBaseVariations | null;
-  iconColor?: string;
 }
 ```
 
@@ -23169,7 +23170,7 @@ Available on the component instance through a template ref.
 
 ```
 export type FSIconCardExposed = {
-  props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ size: { type: PropType&lt;string | number | string[] | number[] | null&gt;; required: false; default: null; }; backgroundColor: { type: PropType&lt;string | string[]&gt;; required: false; default: ColorEnum; }; backgroundVariant: { type: PropType&lt;&quot;background&quot; | &quot;standard&quot; | &quot;full&quot; | &quot;gradient&quot;&gt;; required: false; default: string; }; icon: { type: PropType&lt;string&gt;; required: false; default: string; }; iconColor: { type: PropType&lt;string&gt;; required: false; }; iconVariant: { type: PropType&lt;ColorBaseVariations | null&gt;; required: false; default: null; }; iconSize: { type: PropType&lt;string | number | string[] | number[] | null&gt;; required: false; default: null; }; border: { type: BooleanConstructor; required: false; default: boolean; }; borderColor: { type: PropType&lt;string&gt;; required: false; default: null; }; }&gt;&gt; &amp; Readonly&lt;{}&gt; &amp; {}&gt;;
+  props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ size: { type: PropType&lt;string | number | string[] | number[] | null&gt;; required: false; default: null; }; backgroundColor: { type: PropType&lt;string | string[]&gt;; required: false; default: ColorEnum; }; backgroundVariant: { type: PropType&lt;&quot;background&quot; | &quot;standard&quot; | &quot;full&quot; | &quot;gradient&quot;&gt;; required: false; default: string; }; icon: { type: PropType&lt;string&gt;; required: false; default: string; }; iconColor: { type: PropType&lt;string | null&gt;; required: false; default: null; }; iconVariant: { type: PropType&lt;ColorBaseVariations | null&gt;; required: false; default: null; }; iconSize: { type: PropType&lt;string | number | string[] | number[] | null&gt;; required: false; default: null; }; border: { type: BooleanConstructor; required: false; default: boolean; }; borderColor: { type: PropType&lt;string | null&gt;; required: false; default: null; }; }&gt;&gt; &amp; Readonly&lt;{}&gt; &amp; {}&gt;;
   actualIconSize: string | number | string[] | number[];
   ColorEnum: typeof ColorEnum;
 }
@@ -23349,7 +23350,7 @@ export type FSIconFieldProps = {
   /** @default ColorEnum.Primary */
   activeColor?: string;
   /** @default null */
-  preSelection?: string[];
+  preSelection?: string[] | null;
 }
 ```
 
@@ -23379,7 +23380,7 @@ Available on the component instance through a template ref.
 export type FSIconFieldExposed = {
   innerAttrs: (attrs: Record&lt;string, unknown&gt;) =&gt; Record&lt;string, unknown&gt;;
   rootAttrs: (attrs: Record&lt;string, unknown&gt;) =&gt; Record&lt;string, unknown&gt;;
-  props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ label: { type: PropType&lt;string | null&gt;; required: false; default: null; }; description: { type: PropType&lt;string | null&gt;; required: false; default: null; }; preSelection: { type: PropType&lt;string[]&gt;; required: false; default: null; }; buttonVariant: { type: PropType&lt;&quot;standard&quot; | &quot;full&quot; | &quot;icon&quot;&gt;; required: false; default: string; }; activeVariant: { type: PropType&lt;&quot;standard&quot; | &quot;full&quot; | &quot;icon&quot;&gt;; required: false; default: string; }; modelValue: { type: PropType&lt;string | null&gt;; required: false; default: null; }; buttonColor: { type: PropType&lt;string&gt;; required: false; default: ColorEnum; }; activeColor: { type: PropType&lt;string&gt;; required: false; default: ColorEnum; }; hideHeader: { type: BooleanConstructor; required: false; default: boolean; }; required: { type: BooleanConstructor; required: false; default: boolean; }; rules: { type: PropType&lt;any[]&gt;; required: false; default: () =&gt; never[]; }; disabled: { type: BooleanConstructor; required: false; default: boolean; }; maxWidth: { type: PropType&lt;string | number | string[] | number[] | null&gt;; required: false; default: string; }; }&gt;&gt; &amp; Readonly&lt;{ &quot;onUpdate:modelValue&quot;?: ((...args: any[]) =&gt; any) | undefined; }&gt; &amp; {}&gt;;
+  props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ label: { type: PropType&lt;string | null&gt;; required: false; default: null; }; description: { type: PropType&lt;string | null&gt;; required: false; default: null; }; preSelection: { type: PropType&lt;string[] | null&gt;; required: false; default: null; }; buttonVariant: { type: PropType&lt;&quot;standard&quot; | &quot;full&quot; | &quot;icon&quot;&gt;; required: false; default: string; }; activeVariant: { type: PropType&lt;&quot;standard&quot; | &quot;full&quot; | &quot;icon&quot;&gt;; required: false; default: string; }; modelValue: { type: PropType&lt;string | null&gt;; required: false; default: null; }; buttonColor: { type: PropType&lt;string&gt;; required: false; default: ColorEnum; }; activeColor: { type: PropType&lt;string&gt;; required: false; default: ColorEnum; }; hideHeader: { type: BooleanConstructor; required: false; default: boolean; }; required: { type: BooleanConstructor; required: false; default: boolean; }; rules: { type: PropType&lt;any[]&gt;; required: false; default: () =&gt; never[]; }; disabled: { type: BooleanConstructor; required: false; default: boolean; }; maxWidth: { type: PropType&lt;string | number | string[] | number[] | null&gt;; required: false; default: string; }; }&gt;&gt; &amp; Readonly&lt;{ &quot;onUpdate:modelValue&quot;?: ((...args: any[]) =&gt; any) | undefined; }&gt; &amp; {}&gt;;
   toggleSetRef: HTMLElement | null;
   search: string | null;
   validateOn: &quot;input&quot; | &quot;submit&quot;;
@@ -24192,7 +24193,7 @@ export type FSInstantPickerProps = {
   /** @default null */
   maxWidth?: string | null;
   /** @default null */
-  description?: string;
+  description?: string | null;
   /** @default false */
   hideHeader?: boolean;
   /** @default false */
@@ -24223,7 +24224,7 @@ Available on the component instance through a template ref.
 
 ```
 export type FSInstantPickerExposed = {
-  props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ label: { type: StringConstructor; required: false; }; modelValue: { type: NumberConstructor; required: false; }; startDate: { type: PropType&lt;string | null&gt;; required: false; default: null; }; endDate: { type: PropType&lt;string | null&gt;; required: false; default: null; }; description: { type: StringConstructor; required: false; default: null; }; hideHeader: { type: BooleanConstructor; required: false; default: boolean; }; required: { type: BooleanConstructor; required: false; default: boolean; }; disabled: { type: BooleanConstructor; required: false; default: boolean; }; playable: { type: BooleanConstructor; required: false; default: boolean; }; stepTime: { type: NumberConstructor; required: false; default: number; }; playingStepDuration: { type: NumberConstructor; required: false; default: number; }; maxWidth: { type: PropType&lt;string | null&gt;; required: false; default: null; }; }&gt;&gt; &amp; Readonly&lt;{ &quot;onUpdate:modelValue&quot;?: ((...args: any[]) =&gt; any) | undefined; &quot;onUpdate:startDate&quot;?: ((...args: any[]) =&gt; any) | undefined; &quot;onUpdate:endDate&quot;?: ((...args: any[]) =&gt; any) | undefined; }&gt; &amp; {}&gt;;
+  props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ label: { type: StringConstructor; required: false; }; modelValue: { type: NumberConstructor; required: false; }; startDate: { type: PropType&lt;string | null&gt;; required: false; default: null; }; endDate: { type: PropType&lt;string | null&gt;; required: false; default: null; }; description: { type: PropType&lt;string | null&gt;; required: false; default: null; }; hideHeader: { type: BooleanConstructor; required: false; default: boolean; }; required: { type: BooleanConstructor; required: false; default: boolean; }; disabled: { type: BooleanConstructor; required: false; default: boolean; }; playable: { type: BooleanConstructor; required: false; default: boolean; }; stepTime: { type: NumberConstructor; required: false; default: number; }; playingStepDuration: { type: NumberConstructor; required: false; default: number; }; maxWidth: { type: PropType&lt;string | null&gt;; required: false; default: null; }; }&gt;&gt; &amp; Readonly&lt;{ &quot;onUpdate:modelValue&quot;?: ((...args: any[]) =&gt; any) | undefined; &quot;onUpdate:startDate&quot;?: ((...args: any[]) =&gt; any) | undefined; &quot;onUpdate:endDate&quot;?: ((...args: any[]) =&gt; any) | undefined; }&gt; &amp; {}&gt;;
   ticks: number[];
   playing: boolean;
   ColorEnum: typeof ColorEnum;
@@ -27550,7 +27551,7 @@ export type FSNumberFieldProps = {
   /** @default false */
   hideHeader?: boolean;
   /** @default null */
-  messages?: string[];
+  messages?: string[] | null;
   /** @default [] */
   rules?: any[];
   /** @default false */
@@ -27578,7 +27579,7 @@ Available on the component instance through a template ref.
 
 ```
 export type FSNumberFieldExposed = {
-  props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ modelValue: { type: PropType&lt;number | null&gt;; required: false; default: null; }; label: { type: PropType&lt;string | null&gt;; required: boolean; default: null; }; required: { type: BooleanConstructor; required: boolean; default: boolean; }; type: { type: PropType&lt;&quot;number&quot; | &quot;text&quot; | &quot;password&quot;&gt;; required: boolean; default: string; }; description: { type: PropType&lt;string | null&gt;; required: boolean; default: null; }; hideHeader: { type: BooleanConstructor; required: boolean; default: boolean; }; messages: { type: PropType&lt;string[]&gt;; required: boolean; default: null; }; rules: { type: PropType&lt;any[]&gt;; required: boolean; default: () =&gt; never[]; }; disabled: { type: BooleanConstructor; required: boolean; default: boolean; }; clearable: { type: BooleanConstructor; required: boolean; default: boolean; }; }&gt;&gt; &amp; Readonly&lt;{ onClick?: ((event: MouseEvent) =&gt; any) | undefined; &quot;onUpdate:modelValue&quot;?: ((value: number | null) =&gt; any) | undefined; onKeydown?: ((event: KeyboardEvent) =&gt; any) | undefined; onKeypress?: ((event: KeyboardEvent) =&gt; any) | undefined; &quot;onClick:appendInner&quot;?: ((event: MouseEvent) =&gt; any) | undefined; }&gt; &amp; {}&gt;;
+  props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ modelValue: { type: PropType&lt;number | null&gt;; required: false; default: null; }; label: { type: PropType&lt;string | null&gt;; required: boolean; default: null; }; required: { type: BooleanConstructor; required: boolean; default: boolean; }; type: { type: PropType&lt;&quot;number&quot; | &quot;text&quot; | &quot;password&quot;&gt;; required: boolean; default: string; }; description: { type: PropType&lt;string | null&gt;; required: boolean; default: null; }; hideHeader: { type: BooleanConstructor; required: boolean; default: boolean; }; messages: { type: PropType&lt;string[] | null&gt;; required: boolean; default: null; }; rules: { type: PropType&lt;any[]&gt;; required: boolean; default: () =&gt; never[]; }; disabled: { type: BooleanConstructor; required: boolean; default: boolean; }; clearable: { type: BooleanConstructor; required: boolean; default: boolean; }; }&gt;&gt; &amp; Readonly&lt;{ onClick?: ((event: MouseEvent) =&gt; any) | undefined; &quot;onUpdate:modelValue&quot;?: ((value: number | null) =&gt; any) | undefined; onKeydown?: ((event: KeyboardEvent) =&gt; any) | undefined; onKeypress?: ((event: KeyboardEvent) =&gt; any) | undefined; &quot;onClick:appendInner&quot;?: ((event: MouseEvent) =&gt; any) | undefined; }&gt; &amp; {}&gt;;
   textFieldProps: Record&lt;string, unknown&gt;;
   actualParts: { text: string | null; };
   update: (changes: Partial&lt;{ text: string | null; }&gt;, context: void) =&gt; Promise&lt;void&gt;;
@@ -27844,7 +27845,7 @@ export type FSOptionGroupProps = {
   /** @default &quot;full&quot; */
   activeVariant?: &quot;background&quot; | &quot;standard&quot; | &quot;full&quot;;
   /** @default null */
-  activeClass?: string | string[];
+  activeClass?: string | string[] | null;
   /** @default ColorEnum.Primary */
   activeColor?: string;
   /** @default false */
@@ -27852,7 +27853,7 @@ export type FSOptionGroupProps = {
   /** @default &quot;standard&quot; */
   optionVariant?: &quot;background&quot; | &quot;standard&quot; | &quot;full&quot;;
   /** @default null */
-  optionClass?: string | string[];
+  optionClass?: string | string[] | null;
   /** @default ColorEnum.Background */
   optionColor?: string;
   /** @default false */
@@ -27887,10 +27888,10 @@ Available on the component instance through a template ref.
 
 ```
 export type FSOptionGroupExposed = {
-  props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ values: { type: PropType&lt;FSToggle[]&gt;; required: false; default: () =&gt; never[]; }; border: { type: BooleanConstructor; required: false; default: boolean; }; borderRadius: { type: (StringConstructor | NumberConstructor)[]; required: false; default: string; }; variant: { type: PropType&lt;&quot;wrap&quot; | &quot;slide&quot; | &quot;fullwidth&quot;&gt;; required: false; default: string; }; optionVariant: { type: PropType&lt;&quot;background&quot; | &quot;standard&quot; | &quot;full&quot;&gt;; required: false; default: string; }; activeVariant: { type: PropType&lt;&quot;background&quot; | &quot;standard&quot; | &quot;full&quot;&gt;; required: false; default: string; }; optionClass: { type: PropType&lt;string | string[]&gt;; required: false; default: null; }; activeClass: { type: PropType&lt;string | string[]&gt;; required: false; default: null; }; modelValue: { type: PropType&lt;string | number | (string | number)[] | null&gt;; required: false; default: null; }; optionColor: { type: PropType&lt;string&gt;; required: false; default: ColorEnum; }; activeColor: { type: PropType&lt;string&gt;; required: false; default: ColorEnum; }; singleColor: { type: BooleanConstructor; required: false; default: boolean; }; padding: { type: PropType&lt;string | number | string[] | number[] | null&gt;; required: false; default: string; }; optionPadding: { type: PropType&lt;string | number | string[] | number[] | null&gt;; required: false; default: string; }; gap: { type: PropType&lt;string | number | string[] | number[] | null&gt;; required: false; default: string; }; multiple: { type: BooleanConstructor; required: false; default: boolean; }; required: { type: BooleanConstructor; required: false; default: boolean; }; disabled: { type: BooleanConstructor; required: false; default: boolean; }; }&gt;&gt; &amp; Readonly&lt;{ &quot;onUpdate:modelValue&quot;?: ((...args: any[]) =&gt; any) | undefined; }&gt; &amp; {}&gt;;
+  props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ values: { type: PropType&lt;FSToggle[]&gt;; required: false; default: () =&gt; never[]; }; border: { type: BooleanConstructor; required: false; default: boolean; }; borderRadius: { type: (StringConstructor | NumberConstructor)[]; required: false; default: string; }; variant: { type: PropType&lt;&quot;wrap&quot; | &quot;slide&quot; | &quot;fullwidth&quot;&gt;; required: false; default: string; }; optionVariant: { type: PropType&lt;&quot;background&quot; | &quot;standard&quot; | &quot;full&quot;&gt;; required: false; default: string; }; activeVariant: { type: PropType&lt;&quot;background&quot; | &quot;standard&quot; | &quot;full&quot;&gt;; required: false; default: string; }; optionClass: { type: PropType&lt;string | string[] | null&gt;; required: false; default: null; }; activeClass: { type: PropType&lt;string | string[] | null&gt;; required: false; default: null; }; modelValue: { type: PropType&lt;string | number | (string | number)[] | null&gt;; required: false; default: null; }; optionColor: { type: PropType&lt;string&gt;; required: false; default: ColorEnum; }; activeColor: { type: PropType&lt;string&gt;; required: false; default: ColorEnum; }; singleColor: { type: BooleanConstructor; required: false; default: boolean; }; padding: { type: PropType&lt;string | number | string[] | number[] | null&gt;; required: false; default: string; }; optionPadding: { type: PropType&lt;string | number | string[] | number[] | null&gt;; required: false; default: string; }; gap: { type: PropType&lt;string | number | string[] | number[] | null&gt;; required: false; default: string; }; multiple: { type: BooleanConstructor; required: false; default: boolean; }; required: { type: BooleanConstructor; required: false; default: boolean; }; disabled: { type: BooleanConstructor; required: false; default: boolean; }; }&gt;&gt; &amp; Readonly&lt;{ &quot;onUpdate:modelValue&quot;?: ((...args: any[]) =&gt; any) | undefined; }&gt; &amp; {}&gt;;
   getVariant: (value: FSToggle) =&gt; &quot;background&quot; | &quot;standard&quot; | &quot;full&quot;;
   getColor: (value: FSToggle) =&gt; string;
-  getClass: (value: FSToggle) =&gt; string | string[];
+  getClass: (value: FSToggle) =&gt; string | string[] | null;
   toggle: (value: FSToggle) =&gt; void;
 }
 ```</code></pre>
@@ -28524,7 +28525,7 @@ export type FSPasswordFieldProps = {
   /** @default false */
   hideHeader?: boolean;
   /** @default null */
-  messages?: string[];
+  messages?: string[] | null;
   /** @default [] */
   rules?: any[];
   /** @default false */
@@ -28562,7 +28563,7 @@ Available on the component instance through a template ref.
 
 ```
 export type FSPasswordFieldExposed = {
-  props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;Omit&lt;{ label: { type: PropType&lt;string | null&gt;; required: boolean; default: null; }; description: { type: PropType&lt;string | null&gt;; required: boolean; default: null; }; type: { type: PropType&lt;&quot;number&quot; | &quot;text&quot; | &quot;password&quot;&gt;; required: boolean; default: string; }; modelValue: { type: PropType&lt;string | null&gt;; required: boolean; default: null; }; hideHeader: { type: BooleanConstructor; required: boolean; default: boolean; }; required: { type: BooleanConstructor; required: boolean; default: boolean; }; rules: { type: PropType&lt;any[]&gt;; required: boolean; default: () =&gt; never[]; }; messages: { type: PropType&lt;string[]&gt;; required: boolean; default: null; }; clearable: { type: BooleanConstructor; required: boolean; default: boolean; }; disabled: { type: BooleanConstructor; required: boolean; default: boolean; }; }, &quot;type&quot;&gt;&gt;&gt; &amp; Readonly&lt;{ onClick?: ((event: MouseEvent) =&gt; any) | undefined; &quot;onUpdate:modelValue&quot;?: ((value: string | null) =&gt; any) | undefined; onKeydown?: ((event: KeyboardEvent) =&gt; any) | undefined; onKeypress?: ((event: KeyboardEvent) =&gt; any) | undefined; &quot;onClick:appendInner&quot;?: ((event: MouseEvent) =&gt; any) | undefined; }&gt; &amp; {}&gt;;
+  props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;Omit&lt;{ label: { type: PropType&lt;string | null&gt;; required: boolean; default: null; }; description: { type: PropType&lt;string | null&gt;; required: boolean; default: null; }; type: { type: PropType&lt;&quot;number&quot; | &quot;text&quot; | &quot;password&quot;&gt;; required: boolean; default: string; }; modelValue: { type: PropType&lt;string | null&gt;; required: boolean; default: null; }; hideHeader: { type: BooleanConstructor; required: boolean; default: boolean; }; required: { type: BooleanConstructor; required: boolean; default: boolean; }; rules: { type: PropType&lt;any[]&gt;; required: boolean; default: () =&gt; never[]; }; messages: { type: PropType&lt;string[] | null&gt;; required: boolean; default: null; }; clearable: { type: BooleanConstructor; required: boolean; default: boolean; }; disabled: { type: BooleanConstructor; required: boolean; default: boolean; }; }, &quot;type&quot;&gt;&gt;&gt; &amp; Readonly&lt;{ onClick?: ((event: MouseEvent) =&gt; any) | undefined; &quot;onUpdate:modelValue&quot;?: ((value: string | null) =&gt; any) | undefined; onKeydown?: ((event: KeyboardEvent) =&gt; any) | undefined; onKeypress?: ((event: KeyboardEvent) =&gt; any) | undefined; &quot;onClick:appendInner&quot;?: ((event: MouseEvent) =&gt; any) | undefined; }&gt; &amp; {}&gt;;
   ColorEnum: typeof ColorEnum;
   type: &quot;text&quot; | &quot;password&quot;;
   textFieldProps: Record&lt;string, unknown&gt;;
@@ -29963,14 +29964,13 @@ export type FSRadioGroupModels = {
 
 ```
 export type FSRadioGroupProps = {
-  /** @default null */
-  values: { value: string | number | boolean; label?: string; description?: string | undefined; item: any; }[] | undefined;
   /** @default &quot;8px&quot; */
   gap?: string | number | string[] | number[] | null;
   /** @default false */
   disabled?: boolean;
   /** @default ColorEnum.Primary */
   color?: string;
+  values: { value: string | number | boolean; label?: string; description?: string | undefined; item: any; }[];
 }
 ```
 
@@ -29988,7 +29988,7 @@ Available on the component instance through a template ref.
 
 ```
 export type FSRadioGroupExposed = {
-  props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ gap: { type: PropType&lt;string | number | string[] | number[] | null&gt;; required: false; default: string; }; values: { type: PropType&lt;{ value: string | number | boolean; label?: string | undefined; description?: string | undefined; item: any; }[]&gt;; required: true; default: null; }; modelValue: { type: PropType&lt;string | number | boolean | null&gt;; required: false; default: number; }; color: { type: PropType&lt;string&gt;; required: false; default: ColorEnum; }; disabled: { type: BooleanConstructor; required: false; default: boolean; }; }&gt;&gt; &amp; Readonly&lt;{ &quot;onUpdate:modelValue&quot;?: ((...args: any[]) =&gt; any) | undefined; }&gt; &amp; {}&gt;;
+  props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ gap: { type: PropType&lt;string | number | string[] | number[] | null&gt;; required: false; default: string; }; values: { type: PropType&lt;{ value: string | number | boolean; label?: string | undefined; description?: string | undefined; item: any; }[]&gt;; required: true; }; modelValue: { type: PropType&lt;string | number | boolean | null&gt;; required: false; default: number; }; color: { type: PropType&lt;string&gt;; required: false; default: ColorEnum; }; disabled: { type: BooleanConstructor; required: false; default: boolean; }; }&gt;&gt; &amp; Readonly&lt;{ &quot;onUpdate:modelValue&quot;?: ((...args: any[]) =&gt; any) | undefined; }&gt; &amp; {}&gt;;
   isSelected: (item: string | number | boolean) =&gt; boolean;
   onToggle: (item: string | number | boolean) =&gt; void;
 }
@@ -30182,7 +30182,7 @@ export type FSRangePickerProps = {
   /** @default null */
   maxWidth?: string | null;
   /** @default null */
-  description?: string;
+  description?: string | null;
   /** @default false */
   hideHeader?: boolean;
   /** @default false */
@@ -30215,7 +30215,7 @@ Available on the component instance through a template ref.
 
 ```
 export type FSRangePickerExposed = {
-  props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ label: { type: StringConstructor; required: false; }; mode: { type: () =&gt; &quot;single&quot; | &quot;range&quot;; required: false; default: string; }; modelValue: { type: () =&gt; [number, number]; required: true; }; startDate: { type: PropType&lt;string | null&gt;; required: false; default: null; }; endDate: { type: PropType&lt;string | null&gt;; required: false; default: null; }; description: { type: StringConstructor; required: false; default: null; }; hideHeader: { type: BooleanConstructor; required: false; default: boolean; }; required: { type: BooleanConstructor; required: false; default: boolean; }; disabled: { type: BooleanConstructor; required: false; default: boolean; }; playable: { type: BooleanConstructor; required: false; default: boolean; }; stepTime: { type: NumberConstructor; required: false; default: number; }; playingStepDuration: { type: NumberConstructor; required: false; default: number; }; maxWidth: { type: PropType&lt;string | null&gt;; required: false; default: null; }; }&gt;&gt; &amp; Readonly&lt;{ &quot;onUpdate:modelValue&quot;?: ((...args: any[]) =&gt; any) | undefined; &quot;onUpdate:startDate&quot;?: ((...args: any[]) =&gt; any) | undefined; &quot;onUpdate:endDate&quot;?: ((...args: any[]) =&gt; any) | undefined; }&gt; &amp; {}&gt;;
+  props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ label: { type: StringConstructor; required: false; }; mode: { type: () =&gt; &quot;single&quot; | &quot;range&quot;; required: false; default: string; }; modelValue: { type: () =&gt; [number, number]; required: true; }; startDate: { type: PropType&lt;string | null&gt;; required: false; default: null; }; endDate: { type: PropType&lt;string | null&gt;; required: false; default: null; }; description: { type: PropType&lt;string | null&gt;; required: false; default: null; }; hideHeader: { type: BooleanConstructor; required: false; default: boolean; }; required: { type: BooleanConstructor; required: false; default: boolean; }; disabled: { type: BooleanConstructor; required: false; default: boolean; }; playable: { type: BooleanConstructor; required: false; default: boolean; }; stepTime: { type: NumberConstructor; required: false; default: number; }; playingStepDuration: { type: NumberConstructor; required: false; default: number; }; maxWidth: { type: PropType&lt;string | null&gt;; required: false; default: null; }; }&gt;&gt; &amp; Readonly&lt;{ &quot;onUpdate:modelValue&quot;?: ((...args: any[]) =&gt; any) | undefined; &quot;onUpdate:startDate&quot;?: ((...args: any[]) =&gt; any) | undefined; &quot;onUpdate:endDate&quot;?: ((...args: any[]) =&gt; any) | undefined; }&gt; &amp; {}&gt;;
   ticks: number[];
   playing: boolean;
   ColorEnum: typeof ColorEnum;
@@ -30734,7 +30734,7 @@ export type FSSearchFieldProps = {
   /** @default false */
   hideHeader?: boolean;
   /** @default null */
-  messages?: string[];
+  messages?: string[] | null;
   /** @default [] */
   rules?: any[];
   /** @default false */
@@ -30764,7 +30764,7 @@ Available on the component instance through a template ref.
 
 ```
 export type FSSearchFieldExposed = {
-  props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ placeholder: { type: PropType&lt;string | null&gt;; required: false; default: null; }; label: { type: PropType&lt;string | null&gt;; required: boolean; default: null; }; description: { type: PropType&lt;string | null&gt;; required: boolean; default: null; }; type: { type: PropType&lt;&quot;number&quot; | &quot;text&quot; | &quot;password&quot;&gt;; required: boolean; default: string; }; modelValue: { type: PropType&lt;string | null&gt;; required: boolean; default: null; }; hideHeader: { type: BooleanConstructor; required: boolean; default: boolean; }; required: { type: BooleanConstructor; required: boolean; default: boolean; }; rules: { type: PropType&lt;any[]&gt;; required: boolean; default: () =&gt; never[]; }; messages: { type: PropType&lt;string[]&gt;; required: boolean; default: null; }; clearable: { type: BooleanConstructor; required: boolean; default: boolean; }; disabled: { type: BooleanConstructor; required: boolean; default: boolean; }; }&gt;&gt; &amp; Readonly&lt;{ onClick?: ((event: MouseEvent) =&gt; any) | undefined; &quot;onUpdate:modelValue&quot;?: ((value: string | null) =&gt; any) | undefined; onKeydown?: ((event: KeyboardEvent) =&gt; any) | undefined; onKeypress?: ((event: KeyboardEvent) =&gt; any) | undefined; &quot;onClick:appendInner&quot;?: ((event: MouseEvent) =&gt; any) | undefined; }&gt; &amp; {}&gt;;
+  props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ placeholder: { type: PropType&lt;string | null&gt;; required: false; default: null; }; label: { type: PropType&lt;string | null&gt;; required: boolean; default: null; }; description: { type: PropType&lt;string | null&gt;; required: boolean; default: null; }; type: { type: PropType&lt;&quot;number&quot; | &quot;text&quot; | &quot;password&quot;&gt;; required: boolean; default: string; }; modelValue: { type: PropType&lt;string | null&gt;; required: boolean; default: null; }; hideHeader: { type: BooleanConstructor; required: boolean; default: boolean; }; required: { type: BooleanConstructor; required: boolean; default: boolean; }; rules: { type: PropType&lt;any[]&gt;; required: boolean; default: () =&gt; never[]; }; messages: { type: PropType&lt;string[] | null&gt;; required: boolean; default: null; }; clearable: { type: BooleanConstructor; required: boolean; default: boolean; }; disabled: { type: BooleanConstructor; required: boolean; default: boolean; }; }&gt;&gt; &amp; Readonly&lt;{ onClick?: ((event: MouseEvent) =&gt; any) | undefined; &quot;onUpdate:modelValue&quot;?: ((value: string | null) =&gt; any) | undefined; onKeydown?: ((event: KeyboardEvent) =&gt; any) | undefined; onKeypress?: ((event: KeyboardEvent) =&gt; any) | undefined; &quot;onClick:appendInner&quot;?: ((event: MouseEvent) =&gt; any) | undefined; }&gt; &amp; {}&gt;;
   textFieldProps: Record&lt;string, unknown&gt;;
   textFieldListeners: Record&lt;string, (...args: unknown[]) =&gt; void&gt;;
 }
@@ -31241,7 +31241,7 @@ export type FSSelectEntitiesFieldModels = {
 ```
 export type FSSelectEntitiesFieldProps = {
   /** @default null */
-  filters?: GroupFilters | LocationFilters | ModelFilters | DeviceOrganisationFilters;
+  filters?: GroupFilters | LocationFilters | ModelFilters | DeviceOrganisationFilters | null;
   /** @default false */
   singleEntity?: boolean;
   /** @default null */
@@ -31265,7 +31265,7 @@ Available on the component instance through a template ref.
 
 ```
 export type FSSelectEntitiesFieldExposed = {
-  props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ singleEntity: { type: BooleanConstructor; required: false; default: boolean; }; entityType: { type: PropType&lt;EntityType&gt;; required: false; default: EntityType; }; entitiesFilters: { type: PropType&lt;string | null&gt;; required: false; default: null; }; entitiesIds: { type: PropType&lt;string[]&gt;; required: false; default: () =&gt; never[]; }; filters: { type: PropType&lt;GroupFilters | LocationFilters | ModelFilters | DeviceOrganisationFilters&gt;; required: false; default: null; }; }&gt;&gt; &amp; Readonly&lt;{ onUpdate?: ((...args: any[]) =&gt; any) | undefined; &quot;onUpdate:entityType&quot;?: ((...args: any[]) =&gt; any) | undefined; &quot;onUpdate:entitiesIds&quot;?: ((...args: any[]) =&gt; any) | undefined; }&gt; &amp; {}&gt;;
+  props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ singleEntity: { type: BooleanConstructor; required: false; default: boolean; }; entityType: { type: PropType&lt;EntityType&gt;; required: false; default: EntityType; }; entitiesFilters: { type: PropType&lt;string | null&gt;; required: false; default: null; }; entitiesIds: { type: PropType&lt;string[]&gt;; required: false; default: () =&gt; never[]; }; filters: { type: PropType&lt;GroupFilters | LocationFilters | ModelFilters | DeviceOrganisationFilters | null&gt;; required: false; default: null; }; }&gt;&gt; &amp; Readonly&lt;{ onUpdate?: ((...args: any[]) =&gt; any) | undefined; &quot;onUpdate:entityType&quot;?: ((...args: any[]) =&gt; any) | undefined; &quot;onUpdate:entitiesIds&quot;?: ((...args: any[]) =&gt; any) | undefined; }&gt; &amp; {}&gt;;
   EntityType: typeof EntityType;
   ColorEnum: typeof ColorEnum;
   dialog: boolean;
@@ -31400,7 +31400,7 @@ export type FSSelectEntitiesListModels = {
 ```
 export type FSSelectEntitiesListProps = {
   /** @default null */
-  filters?: Record&lt;string, any&gt;;
+  filters?: object | null;
   /** @default false */
   singleSelect?: boolean;
   /** @default false */
@@ -31423,9 +31423,9 @@ Available on the component instance through a template ref.
 
 ```
 export type FSSelectEntitiesListExposed = {
-  props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ entityType: { type: PropType&lt;EntityType&gt;; required: true; }; singleSelect: { type: BooleanConstructor; required: false; default: boolean; }; modelValue: { type: PropType&lt;string[]&gt;; required: false; default: () =&gt; never[]; }; filters: { type: ObjectConstructor; required: false; default: null; }; showRemove: { type: BooleanConstructor; required: false; default: boolean; }; }&gt;&gt; &amp; Readonly&lt;{ &quot;onUpdate:modelValue&quot;?: ((...args: any[]) =&gt; any) | undefined; }&gt; &amp; {}&gt;;
+  props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ entityType: { type: PropType&lt;EntityType&gt;; required: true; }; singleSelect: { type: BooleanConstructor; required: false; default: boolean; }; modelValue: { type: PropType&lt;string[]&gt;; required: false; default: () =&gt; never[]; }; filters: { type: PropType&lt;object | null&gt;; required: false; default: null; }; showRemove: { type: BooleanConstructor; required: false; default: boolean; }; }&gt;&gt; &amp; Readonly&lt;{ &quot;onUpdate:modelValue&quot;?: ((...args: any[]) =&gt; any) | undefined; }&gt; &amp; {}&gt;;
   simpleListFilters: { deviceOrganisationsIds: string[]; dashboardExplorerElementsIds?: undefined; groupsIds?: undefined; foldersIds?: undefined; locationsIds?: undefined; userOrganisationsIds?: undefined; modelsIds?: undefined; groupingsIds?: undefined; subgroupingsIds?: undefined; } | { dashboardExplorerElementsIds: string[]; deviceOrganisationsIds?: undefined; groupsIds?: undefined; foldersIds?: undefined; locationsIds?: undefined; userOrganisationsIds?: undefined; modelsIds?: undefined; groupingsIds?: undefined; subgroupingsIds?: undefined; } | { groupsIds: string[]; deviceOrganisationsIds?: undefined; dashboardExplorerElementsIds?: undefined; foldersIds?: undefined; locationsIds?: undefined; userOrganisationsIds?: undefined; modelsIds?: undefined; groupingsIds?: undefined; subgroupingsIds?: undefined; } | { foldersIds: string[]; deviceOrganisationsIds?: undefined; dashboardExplorerElementsIds?: undefined; groupsIds?: undefined; locationsIds?: undefined; userOrganisationsIds?: undefined; modelsIds?: undefined; groupingsIds?: undefined; subgroupingsIds?: undefined; } | { locationsIds: string[]; deviceOrganisationsIds?: undefined; dashboardExplorerElementsIds?: undefined; groupsIds?: undefined; foldersIds?: undefined; userOrganisationsIds?: undefined; modelsIds?: undefined; groupingsIds?: undefined; subgroupingsIds?: undefined; } | { userOrganisationsIds: string[]; deviceOrganisationsIds?: undefined; dashboardExplorerElementsIds?: undefined; groupsIds?: undefined; foldersIds?: undefined; locationsIds?: undefined; modelsIds?: undefined; groupingsIds?: undefined; subgroupingsIds?: undefined; } | { modelsIds: string[]; deviceOrganisationsIds?: undefined; dashboardExplorerElementsIds?: undefined; groupsIds?: undefined; foldersIds?: undefined; locationsIds?: undefined; userOrganisationsIds?: undefined; groupingsIds?: undefined; subgroupingsIds?: undefined; } | { groupingsIds: string[]; deviceOrganisationsIds?: undefined; dashboardExplorerElementsIds?: undefined; groupsIds?: undefined; foldersIds?: undefined; locationsIds?: undefined; userOrganisationsIds?: undefined; modelsIds?: undefined; subgroupingsIds?: undefined; } | { subgroupingsIds: string[]; deviceOrganisationsIds?: undefined; dashboardExplorerElementsIds?: undefined; groupsIds?: undefined; foldersIds?: undefined; locationsIds?: undefined; userOrganisationsIds?: undefined; modelsIds?: undefined; groupingsIds?: undefined; } | undefined;
-  baseTableAttrs: { deviceOrganisationFilters: Record&lt;string, any&gt;; } | { dashboardExplorerElementsFilters: Record&lt;string, any&gt;; } | { groupsFilters: Record&lt;string, any&gt;; } | { foldersFilters: Record&lt;string, any&gt;; } | { locationsFilters: Record&lt;string, any&gt;; } | { userOrganisationsFilters: Record&lt;string, any&gt;; } | { modelsFilters: Record&lt;string, any&gt;; } | { groupingFilters: Record&lt;string, any&gt;; } | { subgroupingFilters: Record&lt;string, any&gt;; } | null;
+  baseTableAttrs: { deviceOrganisationFilters: object | null; } | { dashboardExplorerElementsFilters: object | null; } | { groupsFilters: object | null; } | { foldersFilters: object | null; } | { locationsFilters: object | null; } | { userOrganisationsFilters: object | null; } | { modelsFilters: object | null; } | { groupingFilters: object | null; } | { subgroupingFilters: object | null; } | null;
   tableCode: &quot;ui.tables.device.select&quot; | &quot;ui.tables.dashboard-explorer-element.select&quot; | &quot;ui.tables.group.select&quot; | &quot;ui.tables.location.select&quot; | &quot;ui.tables.model.select&quot; | &quot;ui.tables.grouping.select&quot; | &quot;ui.tables.subgrouping.select&quot; | null;
   onRemove: (id: string) =&gt; void;
   getNameSlot: (name: string | number) =&gt; string;
@@ -31797,7 +31797,7 @@ export type FSSelectFieldProps = {
   /** @default false */
   hideHeader?: boolean;
   /** @default null */
-  messages?: string[];
+  messages?: string[] | null;
   /** @default [] */
   rules?: any[];
   /** @default false */
@@ -31851,7 +31851,7 @@ Available on the component instance through a template ref.
 export type FSSelectFieldExposed = {
   innerAttrs: (attrs: Record&lt;string, unknown&gt;) =&gt; Record&lt;string, unknown&gt;;
   rootAttrs: (attrs: Record&lt;string, unknown&gt;) =&gt; Record&lt;string, unknown&gt;;
-  props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ label: { type: PropType&lt;string | null&gt;; required: false; default: null; }; placeholder: { type: PropType&lt;string | null&gt;; required: false; default: null; }; description: { type: PropType&lt;string | null&gt;; required: false; default: null; }; items: { type: PropType&lt;any[]&gt;; required: true; }; itemValue: { type: StringConstructor; required: false; default: string; }; itemTitle: { type: StringConstructor; required: false; default: string; }; modelValue: { type: PropType&lt;any&gt;; required: false; default: null; }; multiple: { type: BooleanConstructor; required: false; default: boolean; }; hideHeader: { type: BooleanConstructor; required: false; default: boolean; }; required: { type: BooleanConstructor; required: false; default: boolean; }; rules: { type: PropType&lt;any[]&gt;; required: false; default: () =&gt; never[]; }; messages: { type: PropType&lt;string[]&gt;; required: false; default: null; }; clearable: { type: BooleanConstructor; required: false; default: boolean; }; disabled: { type: BooleanConstructor; required: false; default: boolean; }; readonly: { type: BooleanConstructor; required: false; default: boolean; }; loading: { type: BooleanConstructor; required: false; default: boolean; }; toggleSet: { type: BooleanConstructor; required: false; default: boolean; }; }&gt;&gt; &amp; Readonly&lt;{ &quot;onUpdate:modelValue&quot;?: ((...args: any[]) =&gt; any) | undefined; }&gt; &amp; {}&gt;;
+  props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ label: { type: PropType&lt;string | null&gt;; required: false; default: null; }; placeholder: { type: PropType&lt;string | null&gt;; required: false; default: null; }; description: { type: PropType&lt;string | null&gt;; required: false; default: null; }; items: { type: PropType&lt;any[]&gt;; required: true; }; itemValue: { type: StringConstructor; required: false; default: string; }; itemTitle: { type: StringConstructor; required: false; default: string; }; modelValue: { type: PropType&lt;any&gt;; required: false; default: null; }; multiple: { type: BooleanConstructor; required: false; default: boolean; }; hideHeader: { type: BooleanConstructor; required: false; default: boolean; }; required: { type: BooleanConstructor; required: false; default: boolean; }; rules: { type: PropType&lt;any[]&gt;; required: false; default: () =&gt; never[]; }; messages: { type: PropType&lt;string[] | null&gt;; required: false; default: null; }; clearable: { type: BooleanConstructor; required: false; default: boolean; }; disabled: { type: BooleanConstructor; required: false; default: boolean; }; readonly: { type: BooleanConstructor; required: false; default: boolean; }; loading: { type: BooleanConstructor; required: false; default: boolean; }; toggleSet: { type: BooleanConstructor; required: false; default: boolean; }; }&gt;&gt; &amp; Readonly&lt;{ &quot;onUpdate:modelValue&quot;?: ((...args: any[]) =&gt; any) | undefined; }&gt; &amp; {}&gt;;
   toggleSetSlots: { [key: string]: Slot&lt;any&gt;; };
   selectedItems: any[];
   isExtraSmall: boolean;
@@ -32144,7 +32144,7 @@ export type FSSelectFieldProps = {
   /** @default false */
   hideHeader?: boolean;
   /** @default null */
-  messages?: string[];
+  messages?: string[] | null;
   /** @default [] */
   rules?: any[];
   /** @default false */
@@ -32198,7 +32198,7 @@ Available on the component instance through a template ref.
 export type FSSelectFieldExposed = {
   innerAttrs: (attrs: Record&lt;string, unknown&gt;) =&gt; Record&lt;string, unknown&gt;;
   rootAttrs: (attrs: Record&lt;string, unknown&gt;) =&gt; Record&lt;string, unknown&gt;;
-  props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ label: { type: PropType&lt;string | null&gt;; required: false; default: null; }; placeholder: { type: PropType&lt;string | null&gt;; required: false; default: null; }; description: { type: PropType&lt;string | null&gt;; required: false; default: null; }; items: { type: PropType&lt;any[]&gt;; required: true; }; itemValue: { type: StringConstructor; required: false; default: string; }; itemTitle: { type: StringConstructor; required: false; default: string; }; modelValue: { type: PropType&lt;any&gt;; required: false; default: null; }; multiple: { type: BooleanConstructor; required: false; default: boolean; }; hideHeader: { type: BooleanConstructor; required: false; default: boolean; }; required: { type: BooleanConstructor; required: false; default: boolean; }; rules: { type: PropType&lt;any[]&gt;; required: false; default: () =&gt; never[]; }; messages: { type: PropType&lt;string[]&gt;; required: false; default: null; }; clearable: { type: BooleanConstructor; required: false; default: boolean; }; disabled: { type: BooleanConstructor; required: false; default: boolean; }; readonly: { type: BooleanConstructor; required: false; default: boolean; }; loading: { type: BooleanConstructor; required: false; default: boolean; }; toggleSet: { type: BooleanConstructor; required: false; default: boolean; }; }&gt;&gt; &amp; Readonly&lt;{ &quot;onUpdate:modelValue&quot;?: ((...args: any[]) =&gt; any) | undefined; }&gt; &amp; {}&gt;;
+  props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ label: { type: PropType&lt;string | null&gt;; required: false; default: null; }; placeholder: { type: PropType&lt;string | null&gt;; required: false; default: null; }; description: { type: PropType&lt;string | null&gt;; required: false; default: null; }; items: { type: PropType&lt;any[]&gt;; required: true; }; itemValue: { type: StringConstructor; required: false; default: string; }; itemTitle: { type: StringConstructor; required: false; default: string; }; modelValue: { type: PropType&lt;any&gt;; required: false; default: null; }; multiple: { type: BooleanConstructor; required: false; default: boolean; }; hideHeader: { type: BooleanConstructor; required: false; default: boolean; }; required: { type: BooleanConstructor; required: false; default: boolean; }; rules: { type: PropType&lt;any[]&gt;; required: false; default: () =&gt; never[]; }; messages: { type: PropType&lt;string[] | null&gt;; required: false; default: null; }; clearable: { type: BooleanConstructor; required: false; default: boolean; }; disabled: { type: BooleanConstructor; required: false; default: boolean; }; readonly: { type: BooleanConstructor; required: false; default: boolean; }; loading: { type: BooleanConstructor; required: false; default: boolean; }; toggleSet: { type: BooleanConstructor; required: false; default: boolean; }; }&gt;&gt; &amp; Readonly&lt;{ &quot;onUpdate:modelValue&quot;?: ((...args: any[]) =&gt; any) | undefined; }&gt; &amp; {}&gt;;
   toggleSetSlots: { [key: string]: Slot&lt;any&gt;; };
   selectedItems: any[];
   isExtraSmall: boolean;
@@ -32433,7 +32433,7 @@ export type FSSelectFieldProps = {
   /** @default false */
   hideHeader?: boolean;
   /** @default null */
-  messages?: string[];
+  messages?: string[] | null;
   /** @default [] */
   rules?: any[];
   /** @default false */
@@ -32487,7 +32487,7 @@ Available on the component instance through a template ref.
 export type FSSelectFieldExposed = {
   innerAttrs: (attrs: Record&lt;string, unknown&gt;) =&gt; Record&lt;string, unknown&gt;;
   rootAttrs: (attrs: Record&lt;string, unknown&gt;) =&gt; Record&lt;string, unknown&gt;;
-  props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ label: { type: PropType&lt;string | null&gt;; required: false; default: null; }; placeholder: { type: PropType&lt;string | null&gt;; required: false; default: null; }; description: { type: PropType&lt;string | null&gt;; required: false; default: null; }; items: { type: PropType&lt;any[]&gt;; required: true; }; itemValue: { type: StringConstructor; required: false; default: string; }; itemTitle: { type: StringConstructor; required: false; default: string; }; modelValue: { type: PropType&lt;any&gt;; required: false; default: null; }; multiple: { type: BooleanConstructor; required: false; default: boolean; }; hideHeader: { type: BooleanConstructor; required: false; default: boolean; }; required: { type: BooleanConstructor; required: false; default: boolean; }; rules: { type: PropType&lt;any[]&gt;; required: false; default: () =&gt; never[]; }; messages: { type: PropType&lt;string[]&gt;; required: false; default: null; }; clearable: { type: BooleanConstructor; required: false; default: boolean; }; disabled: { type: BooleanConstructor; required: false; default: boolean; }; readonly: { type: BooleanConstructor; required: false; default: boolean; }; loading: { type: BooleanConstructor; required: false; default: boolean; }; toggleSet: { type: BooleanConstructor; required: false; default: boolean; }; }&gt;&gt; &amp; Readonly&lt;{ &quot;onUpdate:modelValue&quot;?: ((...args: any[]) =&gt; any) | undefined; }&gt; &amp; {}&gt;;
+  props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ label: { type: PropType&lt;string | null&gt;; required: false; default: null; }; placeholder: { type: PropType&lt;string | null&gt;; required: false; default: null; }; description: { type: PropType&lt;string | null&gt;; required: false; default: null; }; items: { type: PropType&lt;any[]&gt;; required: true; }; itemValue: { type: StringConstructor; required: false; default: string; }; itemTitle: { type: StringConstructor; required: false; default: string; }; modelValue: { type: PropType&lt;any&gt;; required: false; default: null; }; multiple: { type: BooleanConstructor; required: false; default: boolean; }; hideHeader: { type: BooleanConstructor; required: false; default: boolean; }; required: { type: BooleanConstructor; required: false; default: boolean; }; rules: { type: PropType&lt;any[]&gt;; required: false; default: () =&gt; never[]; }; messages: { type: PropType&lt;string[] | null&gt;; required: false; default: null; }; clearable: { type: BooleanConstructor; required: false; default: boolean; }; disabled: { type: BooleanConstructor; required: false; default: boolean; }; readonly: { type: BooleanConstructor; required: false; default: boolean; }; loading: { type: BooleanConstructor; required: false; default: boolean; }; toggleSet: { type: BooleanConstructor; required: false; default: boolean; }; }&gt;&gt; &amp; Readonly&lt;{ &quot;onUpdate:modelValue&quot;?: ((...args: any[]) =&gt; any) | undefined; }&gt; &amp; {}&gt;;
   toggleSetSlots: { [key: string]: Slot&lt;any&gt;; };
   selectedItems: any[];
   isExtraSmall: boolean;
@@ -32858,7 +32858,7 @@ export type FSSelectFieldProps = {
   /** @default false */
   hideHeader?: boolean;
   /** @default null */
-  messages?: string[];
+  messages?: string[] | null;
   /** @default [] */
   rules?: any[];
   /** @default false */
@@ -32912,7 +32912,7 @@ Available on the component instance through a template ref.
 export type FSSelectFieldExposed = {
   innerAttrs: (attrs: Record&lt;string, unknown&gt;) =&gt; Record&lt;string, unknown&gt;;
   rootAttrs: (attrs: Record&lt;string, unknown&gt;) =&gt; Record&lt;string, unknown&gt;;
-  props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ label: { type: PropType&lt;string | null&gt;; required: false; default: null; }; placeholder: { type: PropType&lt;string | null&gt;; required: false; default: null; }; description: { type: PropType&lt;string | null&gt;; required: false; default: null; }; items: { type: PropType&lt;any[]&gt;; required: true; }; itemValue: { type: StringConstructor; required: false; default: string; }; itemTitle: { type: StringConstructor; required: false; default: string; }; modelValue: { type: PropType&lt;any&gt;; required: false; default: null; }; multiple: { type: BooleanConstructor; required: false; default: boolean; }; hideHeader: { type: BooleanConstructor; required: false; default: boolean; }; required: { type: BooleanConstructor; required: false; default: boolean; }; rules: { type: PropType&lt;any[]&gt;; required: false; default: () =&gt; never[]; }; messages: { type: PropType&lt;string[]&gt;; required: false; default: null; }; clearable: { type: BooleanConstructor; required: false; default: boolean; }; disabled: { type: BooleanConstructor; required: false; default: boolean; }; readonly: { type: BooleanConstructor; required: false; default: boolean; }; loading: { type: BooleanConstructor; required: false; default: boolean; }; toggleSet: { type: BooleanConstructor; required: false; default: boolean; }; }&gt;&gt; &amp; Readonly&lt;{ &quot;onUpdate:modelValue&quot;?: ((...args: any[]) =&gt; any) | undefined; }&gt; &amp; {}&gt;;
+  props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ label: { type: PropType&lt;string | null&gt;; required: false; default: null; }; placeholder: { type: PropType&lt;string | null&gt;; required: false; default: null; }; description: { type: PropType&lt;string | null&gt;; required: false; default: null; }; items: { type: PropType&lt;any[]&gt;; required: true; }; itemValue: { type: StringConstructor; required: false; default: string; }; itemTitle: { type: StringConstructor; required: false; default: string; }; modelValue: { type: PropType&lt;any&gt;; required: false; default: null; }; multiple: { type: BooleanConstructor; required: false; default: boolean; }; hideHeader: { type: BooleanConstructor; required: false; default: boolean; }; required: { type: BooleanConstructor; required: false; default: boolean; }; rules: { type: PropType&lt;any[]&gt;; required: false; default: () =&gt; never[]; }; messages: { type: PropType&lt;string[] | null&gt;; required: false; default: null; }; clearable: { type: BooleanConstructor; required: false; default: boolean; }; disabled: { type: BooleanConstructor; required: false; default: boolean; }; readonly: { type: BooleanConstructor; required: false; default: boolean; }; loading: { type: BooleanConstructor; required: false; default: boolean; }; toggleSet: { type: BooleanConstructor; required: false; default: boolean; }; }&gt;&gt; &amp; Readonly&lt;{ &quot;onUpdate:modelValue&quot;?: ((...args: any[]) =&gt; any) | undefined; }&gt; &amp; {}&gt;;
   toggleSetSlots: { [key: string]: Slot&lt;any&gt;; };
   selectedItems: any[];
   isExtraSmall: boolean;
@@ -37355,7 +37355,7 @@ export type FSSubgroupingTileUIProps = {
   /** @default ColorEnum.Dark */
   groupingColor?: string;
   /** @default null */
-  deviceOrganisationsCount?: number;
+  deviceOrganisationsCount?: number | null;
 }
 ```
 
@@ -37365,7 +37365,7 @@ Available on the component instance through a template ref.
 
 ```
 export type FSSubgroupingTileUIExposed = {
-  props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ groupingLabel: { type: PropType&lt;string | null&gt;; required: false; default: null; }; groupingIcon: { type: PropType&lt;string | null&gt;; required: false; default: null; }; groupingColor: { type: PropType&lt;string&gt;; required: false; default: ColorEnum; }; deviceOrganisationsCount: { type: NumberConstructor; required: false; default: null; }; }&gt;&gt; &amp; Readonly&lt;{}&gt; &amp; {}&gt;;
+  props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ groupingLabel: { type: PropType&lt;string | null&gt;; required: false; default: null; }; groupingIcon: { type: PropType&lt;string | null&gt;; required: false; default: null; }; groupingColor: { type: PropType&lt;string&gt;; required: false; default: ColorEnum; }; deviceOrganisationsCount: { type: PropType&lt;number | null&gt;; required: false; default: null; }; }&gt;&gt; &amp; Readonly&lt;{}&gt; &amp; {}&gt;;
   ColorEnum: typeof ColorEnum;
 }
 ```</code></pre>
@@ -37513,7 +37513,7 @@ export type FSSwitchProps = {
   /** @default null */
   description?: string | null;
   /** @default null */
-  messages?: string[];
+  messages?: string[] | null;
   /** @default [] */
   rules?: any[];
   /** @default false */
@@ -37551,7 +37551,7 @@ Available on the component instance through a template ref.
 export type FSSwitchExposed = {
   innerAttrs: (attrs: Record&lt;string, unknown&gt;) =&gt; Record&lt;string, unknown&gt;;
   rootAttrs: (attrs: Record&lt;string, unknown&gt;) =&gt; Record&lt;string, unknown&gt;;
-  props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ label: { type: PropType&lt;string | null&gt;; required: false; default: null; }; description: { type: PropType&lt;string | null&gt;; required: false; default: null; }; modelValue: { type: PropType&lt;boolean | null&gt;; required: false; default: boolean; }; variant: { type: PropType&lt;&quot;left&quot; | &quot;right&quot;&gt;; required: false; default: string; }; color: { type: PropType&lt;string&gt;; required: false; default: ColorEnum; }; rules: { type: PropType&lt;any[]&gt;; required: false; default: () =&gt; never[]; }; messages: { type: PropType&lt;string[]&gt;; required: false; default: null; }; disabled: { type: BooleanConstructor; required: false; default: boolean; }; }&gt;&gt; &amp; Readonly&lt;{ &quot;onUpdate:modelValue&quot;?: ((...args: any[]) =&gt; any) | undefined; }&gt; &amp; {}&gt;;
+  props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ label: { type: PropType&lt;string | null&gt;; required: false; default: null; }; description: { type: PropType&lt;string | null&gt;; required: false; default: null; }; modelValue: { type: PropType&lt;boolean | null&gt;; required: false; default: boolean; }; variant: { type: PropType&lt;&quot;left&quot; | &quot;right&quot;&gt;; required: false; default: string; }; color: { type: PropType&lt;string&gt;; required: false; default: ColorEnum; }; rules: { type: PropType&lt;any[]&gt;; required: false; default: () =&gt; never[]; }; messages: { type: PropType&lt;string[] | null&gt;; required: false; default: null; }; disabled: { type: BooleanConstructor; required: false; default: boolean; }; }&gt;&gt; &amp; Readonly&lt;{ &quot;onUpdate:modelValue&quot;?: ((...args: any[]) =&gt; any) | undefined; }&gt; &amp; {}&gt;;
   validateOn: &quot;input&quot; | &quot;submit&quot;;
   font: &quot;text-body&quot; | &quot;text-button&quot;;
   onToggle: () =&gt; void;
@@ -39335,7 +39335,7 @@ export type FSTermFieldProps = {
   /** @default false */
   hideHeader?: boolean;
   /** @default null */
-  messages?: string[];
+  messages?: string[] | null;
   /** @default [] */
   rules?: any[];
   /** @default false */
@@ -39363,7 +39363,7 @@ Available on the component instance through a template ref.
 
 ```
 export type FSTermFieldExposed = {
-  props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ label: { type: PropType&lt;string | null&gt;; required: false; default: null; }; description: { type: PropType&lt;string | null&gt;; required: false; default: null; }; startDate: { type: PropType&lt;string | null&gt;; required: false; default: null; }; endDate: { type: PropType&lt;string | null&gt;; required: false; default: null; }; variant: { type: PropType&lt;Variant&gt;; required: false; default: string; }; hideHeader: { type: BooleanConstructor; required: false; default: boolean; }; lastPeriod: { type: BooleanConstructor; required: false; default: boolean; }; required: { type: BooleanConstructor; required: false; default: boolean; }; rules: { type: PropType&lt;any[]&gt;; required: false; default: () =&gt; never[]; }; messages: { type: PropType&lt;string[]&gt;; required: false; default: null; }; disabled: { type: BooleanConstructor; required: false; default: boolean; }; }&gt;&gt; &amp; Readonly&lt;{ onUpdate?: ((value: { startDate: string | null; endDate: string | null; }) =&gt; any) | undefined; &quot;onUpdate:startDate&quot;?: ((value: string | null) =&gt; any) | undefined; &quot;onUpdate:endDate&quot;?: ((value: string | null) =&gt; any) | undefined; }&gt; &amp; {}&gt;;
+  props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ label: { type: PropType&lt;string | null&gt;; required: false; default: null; }; description: { type: PropType&lt;string | null&gt;; required: false; default: null; }; startDate: { type: PropType&lt;string | null&gt;; required: false; default: null; }; endDate: { type: PropType&lt;string | null&gt;; required: false; default: null; }; variant: { type: PropType&lt;Variant&gt;; required: false; default: string; }; hideHeader: { type: BooleanConstructor; required: false; default: boolean; }; lastPeriod: { type: BooleanConstructor; required: false; default: boolean; }; required: { type: BooleanConstructor; required: false; default: boolean; }; rules: { type: PropType&lt;any[]&gt;; required: false; default: () =&gt; never[]; }; messages: { type: PropType&lt;string[] | null&gt;; required: false; default: null; }; disabled: { type: BooleanConstructor; required: false; default: boolean; }; }&gt;&gt; &amp; Readonly&lt;{ onUpdate?: ((value: { startDate: string | null; endDate: string | null; }) =&gt; any) | undefined; &quot;onUpdate:startDate&quot;?: ((value: string | null) =&gt; any) | undefined; &quot;onUpdate:endDate&quot;?: ((value: string | null) =&gt; any) | undefined; }&gt; &amp; {}&gt;;
   dateTimeRangeDialog: boolean;
   actualParts: TermParts;
   countedSettings: (DateSetting | null)[];
@@ -39636,7 +39636,7 @@ export type FSTextAreaProps = {
   /** @default false */
   hideHeader?: boolean;
   /** @default null */
-  messages?: string[];
+  messages?: string[] | null;
   /** @default [] */
   rules?: any[];
   /** @default false */
@@ -39676,7 +39676,7 @@ Available on the component instance through a template ref.
 export type FSTextAreaExposed = {
   innerAttrs: (attrs: Record&lt;string, unknown&gt;) =&gt; Record&lt;string, unknown&gt;;
   rootAttrs: (attrs: Record&lt;string, unknown&gt;) =&gt; Record&lt;string, unknown&gt;;
-  props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ label: { type: PropType&lt;string | null&gt;; required: false; default: null; }; description: { type: PropType&lt;string | null&gt;; required: false; default: null; }; modelValue: { type: PropType&lt;string | null&gt;; required: false; default: null; }; rows: { type: NumberConstructor; required: false; default: number; }; autoGrow: { type: BooleanConstructor; required: false; default: boolean; }; hideHeader: { type: BooleanConstructor; required: false; default: boolean; }; required: { type: BooleanConstructor; required: false; default: boolean; }; rules: { type: PropType&lt;any[]&gt;; required: false; default: () =&gt; never[]; }; messages: { type: PropType&lt;string[]&gt;; required: false; default: null; }; clearable: { type: BooleanConstructor; required: false; default: boolean; }; disabled: { type: BooleanConstructor; required: false; default: boolean; }; maxWidth: { type: PropType&lt;string | number | string[] | number[] | null&gt;; required: false; default: string; }; }&gt;&gt; &amp; Readonly&lt;{ &quot;onUpdate:modelValue&quot;?: ((...args: any[]) =&gt; any) | undefined; }&gt; &amp; {}&gt;;
+  props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ label: { type: PropType&lt;string | null&gt;; required: false; default: null; }; description: { type: PropType&lt;string | null&gt;; required: false; default: null; }; modelValue: { type: PropType&lt;string | null&gt;; required: false; default: null; }; rows: { type: NumberConstructor; required: false; default: number; }; autoGrow: { type: BooleanConstructor; required: false; default: boolean; }; hideHeader: { type: BooleanConstructor; required: false; default: boolean; }; required: { type: BooleanConstructor; required: false; default: boolean; }; rules: { type: PropType&lt;any[]&gt;; required: false; default: () =&gt; never[]; }; messages: { type: PropType&lt;string[] | null&gt;; required: false; default: null; }; clearable: { type: BooleanConstructor; required: false; default: boolean; }; disabled: { type: BooleanConstructor; required: false; default: boolean; }; maxWidth: { type: PropType&lt;string | number | string[] | number[] | null&gt;; required: false; default: string; }; }&gt;&gt; &amp; Readonly&lt;{ &quot;onUpdate:modelValue&quot;?: ((...args: any[]) =&gt; any) | undefined; }&gt; &amp; {}&gt;;
   validateOn: &quot;input&quot; | &quot;submit&quot;;
   ColorEnum: typeof ColorEnum;
   classes: string[];
@@ -39918,7 +39918,7 @@ export type FSTextFieldProps = {
   /** @default false */
   hideHeader?: boolean;
   /** @default null */
-  messages?: string[];
+  messages?: string[] | null;
   /** @default [] */
   rules?: any[];
   /** @default false */
@@ -39960,7 +39960,7 @@ Available on the component instance through a template ref.
 export type FSTextFieldExposed = {
   innerAttrs: (attrs: Record&lt;string, unknown&gt;) =&gt; Record&lt;string, unknown&gt;;
   rootAttrs: (attrs: Record&lt;string, unknown&gt;) =&gt; Record&lt;string, unknown&gt;;
-  props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ label: { type: PropType&lt;string | null&gt;; required: boolean; default: null; }; description: { type: PropType&lt;string | null&gt;; required: boolean; default: null; }; type: { type: PropType&lt;&quot;number&quot; | &quot;text&quot; | &quot;password&quot;&gt;; required: boolean; default: string; }; modelValue: { type: PropType&lt;string | null&gt;; required: boolean; default: null; }; hideHeader: { type: BooleanConstructor; required: boolean; default: boolean; }; required: { type: BooleanConstructor; required: boolean; default: boolean; }; rules: { type: PropType&lt;any[]&gt;; required: boolean; default: () =&gt; never[]; }; messages: { type: PropType&lt;string[]&gt;; required: boolean; default: null; }; clearable: { type: BooleanConstructor; required: boolean; default: boolean; }; disabled: { type: BooleanConstructor; required: boolean; default: boolean; }; }&gt;&gt; &amp; Readonly&lt;{ onClick?: ((event: MouseEvent) =&gt; any) | undefined; &quot;onUpdate:modelValue&quot;?: ((value: string | null) =&gt; any) | undefined; onKeydown?: ((event: KeyboardEvent) =&gt; any) | undefined; onKeypress?: ((event: KeyboardEvent) =&gt; any) | undefined; &quot;onClick:appendInner&quot;?: ((event: MouseEvent) =&gt; any) | undefined; }&gt; &amp; {}&gt;;
+  props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ label: { type: PropType&lt;string | null&gt;; required: boolean; default: null; }; description: { type: PropType&lt;string | null&gt;; required: boolean; default: null; }; type: { type: PropType&lt;&quot;number&quot; | &quot;text&quot; | &quot;password&quot;&gt;; required: boolean; default: string; }; modelValue: { type: PropType&lt;string | null&gt;; required: boolean; default: null; }; hideHeader: { type: BooleanConstructor; required: boolean; default: boolean; }; required: { type: BooleanConstructor; required: boolean; default: boolean; }; rules: { type: PropType&lt;any[]&gt;; required: boolean; default: () =&gt; never[]; }; messages: { type: PropType&lt;string[] | null&gt;; required: boolean; default: null; }; clearable: { type: BooleanConstructor; required: boolean; default: boolean; }; disabled: { type: BooleanConstructor; required: boolean; default: boolean; }; }&gt;&gt; &amp; Readonly&lt;{ onClick?: ((event: MouseEvent) =&gt; any) | undefined; &quot;onUpdate:modelValue&quot;?: ((value: string | null) =&gt; any) | undefined; onKeydown?: ((event: KeyboardEvent) =&gt; any) | undefined; onKeypress?: ((event: KeyboardEvent) =&gt; any) | undefined; &quot;onClick:appendInner&quot;?: ((event: MouseEvent) =&gt; any) | undefined; }&gt; &amp; {}&gt;;
   validateOn: &quot;input&quot; | &quot;submit&quot;;
   ColorEnum: typeof ColorEnum;
   slots: { [label: string]: Slot&lt;any&gt;; };
@@ -41720,7 +41720,7 @@ export type FSTimeFieldProps = {
   /** @default false */
   hideHeader?: boolean;
   /** @default null */
-  messages?: string[];
+  messages?: string[] | null;
   /** @default [] */
   rules?: any[];
   /** @default false */
@@ -41744,7 +41744,7 @@ Available on the component instance through a template ref.
 export type FSTimeFieldExposed = {
   innerAttrs: (attrs: Record&lt;string, unknown&gt;) =&gt; Record&lt;string, unknown&gt;;
   rootAttrs: (attrs: Record&lt;string, unknown&gt;) =&gt; Record&lt;string, unknown&gt;;
-  props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ label: { type: PropType&lt;string | null&gt;; required: false; default: null; }; description: { type: PropType&lt;string | null&gt;; required: false; default: null; }; modelValue: { type: PropType&lt;number | null&gt;; required: false; default: null; }; hideHeader: { type: BooleanConstructor; required: false; default: boolean; }; required: { type: BooleanConstructor; required: false; default: boolean; }; rules: { type: PropType&lt;any[]&gt;; required: false; default: () =&gt; never[]; }; messages: { type: PropType&lt;string[]&gt;; required: false; default: null; }; disabled: { type: BooleanConstructor; required: false; default: boolean; }; }&gt;&gt; &amp; Readonly&lt;{ &quot;onUpdate:modelValue&quot;?: ((...args: any[]) =&gt; any) | undefined; }&gt; &amp; {}&gt;;
+  props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ label: { type: PropType&lt;string | null&gt;; required: false; default: null; }; description: { type: PropType&lt;string | null&gt;; required: false; default: null; }; modelValue: { type: PropType&lt;number | null&gt;; required: false; default: null; }; hideHeader: { type: BooleanConstructor; required: false; default: boolean; }; required: { type: BooleanConstructor; required: false; default: boolean; }; rules: { type: PropType&lt;any[]&gt;; required: false; default: () =&gt; never[]; }; messages: { type: PropType&lt;string[] | null&gt;; required: false; default: null; }; disabled: { type: BooleanConstructor; required: false; default: boolean; }; }&gt;&gt; &amp; Readonly&lt;{ &quot;onUpdate:modelValue&quot;?: ((...args: any[]) =&gt; any) | undefined; }&gt; &amp; {}&gt;;
   actualParts: { time: number | null; unit: number; };
   numberSlots: any;
   selectSlots: any;
@@ -42189,7 +42189,6 @@ Two-way bindings. Bind each one with the `v-model` syntax shown next to it — d
 
 ```
 export type FSTimeRangeFieldModels = {
-  /** @default null */
   modelValue: DateTimeRange; // v-model=&quot;...&quot;
 }
 ```
@@ -42209,7 +42208,7 @@ export type FSTimeRangeFieldProps = {
   /** @default false */
   hideHeader?: boolean;
   /** @default null */
-  messages?: string[];
+  messages?: string[] | null;
   /** @default [] */
   rules?: any[];
   /** @default false */
@@ -42233,7 +42232,7 @@ Available on the component instance through a template ref.
 
 ```
 export type FSTimeRangeFieldExposed = {
-  props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ label: { type: PropType&lt;string | null&gt;; required: false; default: null; }; description: { type: PropType&lt;string | null&gt;; required: false; default: null; }; modelValue: { type: PropType&lt;DateTimeRange&gt;; required: true; default: null; }; hideHeader: { type: BooleanConstructor; required: false; default: boolean; }; required: { type: BooleanConstructor; required: false; default: boolean; }; rules: { type: PropType&lt;any[]&gt;; required: false; default: () =&gt; never[]; }; messages: { type: PropType&lt;string[]&gt;; required: false; default: null; }; disabled: { type: BooleanConstructor; required: false; default: boolean; }; showVariant: { type: BooleanConstructor; required: false; default: boolean; }; maxWidth: { type: PropType&lt;string | number | string[] | number[] | null&gt;; required: false; default: null; }; }&gt;&gt; &amp; Readonly&lt;{ &quot;onUpdate:modelValue&quot;?: ((...args: any[]) =&gt; any) | undefined; }&gt; &amp; {}&gt;;
+  props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ label: { type: PropType&lt;string | null&gt;; required: false; default: null; }; description: { type: PropType&lt;string | null&gt;; required: false; default: null; }; modelValue: { type: PropType&lt;DateTimeRange&gt;; required: true; }; hideHeader: { type: BooleanConstructor; required: false; default: boolean; }; required: { type: BooleanConstructor; required: false; default: boolean; }; rules: { type: PropType&lt;any[]&gt;; required: false; default: () =&gt; never[]; }; messages: { type: PropType&lt;string[] | null&gt;; required: false; default: null; }; disabled: { type: BooleanConstructor; required: false; default: boolean; }; showVariant: { type: BooleanConstructor; required: false; default: boolean; }; maxWidth: { type: PropType&lt;string | number | string[] | number[] | null&gt;; required: false; default: null; }; }&gt;&gt; &amp; Readonly&lt;{ &quot;onUpdate:modelValue&quot;?: ((...args: any[]) =&gt; any) | undefined; }&gt; &amp; {}&gt;;
   dateTypeItems: { id: DateType; label: string; }[];
   validateOn: &quot;input&quot; | &quot;submit&quot;;
   daysItems: { id: number; label: string; }[];
@@ -42448,7 +42447,7 @@ export type FSTimeStepFieldProps = {
   /** @default false */
   hideHeader?: boolean;
   /** @default null */
-  messages?: string[];
+  messages?: string[] | null;
   /** @default [] */
   rules?: any[];
   /** @default false */
@@ -42476,7 +42475,7 @@ export type FSTimeStepFieldExposed = {
   update: (changes: Partial&lt;{ value: number | null; unit: TimeUnit; }&gt;, context: void) =&gt; Promise&lt;void&gt;;
   innerAttrs: (attrs: Record&lt;string, unknown&gt;) =&gt; Record&lt;string, unknown&gt;;
   rootAttrs: (attrs: Record&lt;string, unknown&gt;) =&gt; Record&lt;string, unknown&gt;;
-  props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ label: { type: PropType&lt;string | null&gt;; required: false; default: null; }; description: { type: PropType&lt;string | null&gt;; required: false; default: null; }; modelValue: { type: PropType&lt;{ value: number; unit: TimeUnit; } | null&gt;; required: false; default: null; }; allowedUnits: { type: PropType&lt;TimeUnit[]&gt;; required: false; default: () =&gt; never[]; }; hideHeader: { type: BooleanConstructor; required: false; default: boolean; }; required: { type: BooleanConstructor; required: false; default: boolean; }; rules: { type: PropType&lt;any[]&gt;; required: false; default: () =&gt; never[]; }; messages: { type: PropType&lt;string[]&gt;; required: false; default: null; }; disabled: { type: BooleanConstructor; required: false; default: boolean; }; }&gt;&gt; &amp; Readonly&lt;{ &quot;onUpdate:modelValue&quot;?: ((...args: any[]) =&gt; any) | undefined; }&gt; &amp; {}&gt;;
+  props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ label: { type: PropType&lt;string | null&gt;; required: false; default: null; }; description: { type: PropType&lt;string | null&gt;; required: false; default: null; }; modelValue: { type: PropType&lt;{ value: number; unit: TimeUnit; } | null&gt;; required: false; default: null; }; allowedUnits: { type: PropType&lt;TimeUnit[]&gt;; required: false; default: () =&gt; never[]; }; hideHeader: { type: BooleanConstructor; required: false; default: boolean; }; required: { type: BooleanConstructor; required: false; default: boolean; }; rules: { type: PropType&lt;any[]&gt;; required: false; default: () =&gt; never[]; }; messages: { type: PropType&lt;string[] | null&gt;; required: false; default: null; }; disabled: { type: BooleanConstructor; required: false; default: boolean; }; }&gt;&gt; &amp; Readonly&lt;{ &quot;onUpdate:modelValue&quot;?: ((...args: any[]) =&gt; any) | undefined; }&gt; &amp; {}&gt;;
   numberSlots: any;
   selectSlots: any;
   validateOn: &quot;input&quot; | &quot;submit&quot;;
@@ -42672,11 +42671,11 @@ export type FSToggleSetProps = {
   /** @default &quot;standard&quot; */
   errorVariant?: &quot;standard&quot; | &quot;full&quot; | &quot;icon&quot;;
   /** @default null */
-  buttonClass?: string | string[];
+  buttonClass?: string | string[] | null;
   /** @default null */
-  activeClass?: string | string[];
+  activeClass?: string | string[] | null;
   /** @default null */
-  errorClass?: string | string[];
+  errorClass?: string | string[] | null;
   /** @default ColorEnum.Light */
   buttonColor?: string;
   /** @default ColorEnum.Primary */
@@ -42713,12 +42712,12 @@ Available on the component instance through a template ref.
 
 ```
 export type FSToggleSetExposed = {
-  props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ padding: { type: PropType&lt;string | number | string[] | number[] | null&gt;; required: false; default: string; }; gap: { type: PropType&lt;string | number | string[] | number[] | null&gt;; required: false; default: string; }; values: { type: PropType&lt;FSToggle[]&gt;; required: false; default: () =&gt; never[]; }; variant: { type: PropType&lt;&quot;wrap&quot; | &quot;slide&quot;&gt;; required: false; default: string; }; buttonVariant: { type: PropType&lt;&quot;standard&quot; | &quot;full&quot; | &quot;icon&quot;&gt;; required: false; default: string; }; activeVariant: { type: PropType&lt;&quot;standard&quot; | &quot;full&quot; | &quot;icon&quot;&gt;; required: false; default: string; }; errorVariant: { type: PropType&lt;&quot;standard&quot; | &quot;full&quot; | &quot;icon&quot;&gt;; required: false; default: string; }; buttonClass: { type: PropType&lt;string | string[]&gt;; required: false; default: null; }; activeClass: { type: PropType&lt;string | string[]&gt;; required: false; default: null; }; errorClass: { type: PropType&lt;string | string[]&gt;; required: false; default: null; }; buttonColor: { type: PropType&lt;string&gt;; required: false; default: ColorEnum; }; activeColor: { type: PropType&lt;string&gt;; required: false; default: ColorEnum; }; errorColor: { type: PropType&lt;string&gt;; required: false; default: ColorEnum; }; rules: { type: PropType&lt;any[]&gt;; required: false; default: () =&gt; never[]; }; modelValue: { type: PropType&lt;string | number | (string | number)[] | null&gt;; required: false; default: null; }; multiple: { type: BooleanConstructor; required: false; default: boolean; }; required: { type: BooleanConstructor; required: false; default: boolean; }; disabled: { type: BooleanConstructor; required: false; default: boolean; }; }&gt;&gt; &amp; Readonly&lt;{ &quot;onUpdate:modelValue&quot;?: ((...args: any[]) =&gt; any) | undefined; }&gt; &amp; {}&gt;;
+  props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ padding: { type: PropType&lt;string | number | string[] | number[] | null&gt;; required: false; default: string; }; gap: { type: PropType&lt;string | number | string[] | number[] | null&gt;; required: false; default: string; }; values: { type: PropType&lt;FSToggle[]&gt;; required: false; default: () =&gt; never[]; }; variant: { type: PropType&lt;&quot;wrap&quot; | &quot;slide&quot;&gt;; required: false; default: string; }; buttonVariant: { type: PropType&lt;&quot;standard&quot; | &quot;full&quot; | &quot;icon&quot;&gt;; required: false; default: string; }; activeVariant: { type: PropType&lt;&quot;standard&quot; | &quot;full&quot; | &quot;icon&quot;&gt;; required: false; default: string; }; errorVariant: { type: PropType&lt;&quot;standard&quot; | &quot;full&quot; | &quot;icon&quot;&gt;; required: false; default: string; }; buttonClass: { type: PropType&lt;string | string[] | null&gt;; required: false; default: null; }; activeClass: { type: PropType&lt;string | string[] | null&gt;; required: false; default: null; }; errorClass: { type: PropType&lt;string | string[] | null&gt;; required: false; default: null; }; buttonColor: { type: PropType&lt;string&gt;; required: false; default: ColorEnum; }; activeColor: { type: PropType&lt;string&gt;; required: false; default: ColorEnum; }; errorColor: { type: PropType&lt;string&gt;; required: false; default: ColorEnum; }; rules: { type: PropType&lt;any[]&gt;; required: false; default: () =&gt; never[]; }; modelValue: { type: PropType&lt;string | number | (string | number)[] | null&gt;; required: false; default: null; }; multiple: { type: BooleanConstructor; required: false; default: boolean; }; required: { type: BooleanConstructor; required: false; default: boolean; }; disabled: { type: BooleanConstructor; required: false; default: boolean; }; }&gt;&gt; &amp; Readonly&lt;{ &quot;onUpdate:modelValue&quot;?: ((...args: any[]) =&gt; any) | undefined; }&gt; &amp; {}&gt;;
   toggleSetRef: null;
   getVariant: (value: FSToggle) =&gt; &quot;standard&quot; | &quot;full&quot; | &quot;icon&quot;;
   goToStart: () =&gt; void;
   getColor: (value: FSToggle) =&gt; string;
-  getClass: (value: FSToggle) =&gt; string | string[];
+  getClass: (value: FSToggle) =&gt; string | string[] | null;
   goToEnd: () =&gt; void;
   toggle: (value: FSToggle) =&gt; void;
 }
@@ -43010,7 +43009,7 @@ export type FSTranslateFieldProps = {
   /** @default false */
   hideHeader?: boolean;
   /** @default null */
-  messages?: string[];
+  messages?: string[] | null;
   /** @default [] */
   rules?: any[];
   /** @default false */
@@ -43063,7 +43062,7 @@ Available on the component instance through a template ref.
 export type FSTranslateFieldExposed = {
   textFieldProps: Record&lt;string, unknown&gt;;
   textFieldListeners: Record&lt;string, (...args: unknown[]) =&gt; void&gt;;
-  props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ buttonPrependIcon: { type: PropType&lt;string | null&gt;; required: false; default: string; }; buttonLabel: { type: PropType&lt;string | null&gt;; required: false; default: null; }; buttonAppendIcon: { type: PropType&lt;string | null&gt;; required: false; default: null; }; buttonVariant: { type: PropType&lt;&quot;standard&quot; | &quot;full&quot; | &quot;icon&quot;&gt;; required: false; default: string; }; property: { type: PropType&lt;string&gt;; required: false; default: string; }; translations: { type: PropType&lt;Translation[]&gt;; required: false; default: () =&gt; never[]; }; buttonColor: { type: PropType&lt;string&gt;; required: false; default: ColorEnum; }; label: { type: PropType&lt;string | null&gt;; required: boolean; default: null; }; description: { type: PropType&lt;string | null&gt;; required: boolean; default: null; }; type: { type: PropType&lt;&quot;number&quot; | &quot;text&quot; | &quot;password&quot;&gt;; required: boolean; default: string; }; modelValue: { type: PropType&lt;string | null&gt;; required: boolean; default: null; }; hideHeader: { type: BooleanConstructor; required: boolean; default: boolean; }; required: { type: BooleanConstructor; required: boolean; default: boolean; }; rules: { type: PropType&lt;any[]&gt;; required: boolean; default: () =&gt; never[]; }; messages: { type: PropType&lt;string[]&gt;; required: boolean; default: null; }; clearable: { type: BooleanConstructor; required: boolean; default: boolean; }; disabled: { type: BooleanConstructor; required: boolean; default: boolean; }; }&gt;&gt; &amp; Readonly&lt;{ onClick?: ((event: MouseEvent) =&gt; any) | undefined; &quot;onUpdate:modelValue&quot;?: ((value: string | null) =&gt; any) | undefined; onKeydown?: ((event: KeyboardEvent) =&gt; any) | undefined; onKeypress?: ((event: KeyboardEvent) =&gt; any) | undefined; &quot;onClick:appendInner&quot;?: ((event: MouseEvent) =&gt; any) | undefined; &quot;onUpdate:translations&quot;?: ((value: Translation[]) =&gt; any) | undefined; }&gt; &amp; {}&gt;;
+  props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ buttonPrependIcon: { type: PropType&lt;string | null&gt;; required: false; default: string; }; buttonLabel: { type: PropType&lt;string | null&gt;; required: false; default: null; }; buttonAppendIcon: { type: PropType&lt;string | null&gt;; required: false; default: null; }; buttonVariant: { type: PropType&lt;&quot;standard&quot; | &quot;full&quot; | &quot;icon&quot;&gt;; required: false; default: string; }; property: { type: PropType&lt;string&gt;; required: false; default: string; }; translations: { type: PropType&lt;Translation[]&gt;; required: false; default: () =&gt; never[]; }; buttonColor: { type: PropType&lt;string&gt;; required: false; default: ColorEnum; }; label: { type: PropType&lt;string | null&gt;; required: boolean; default: null; }; description: { type: PropType&lt;string | null&gt;; required: boolean; default: null; }; type: { type: PropType&lt;&quot;number&quot; | &quot;text&quot; | &quot;password&quot;&gt;; required: boolean; default: string; }; modelValue: { type: PropType&lt;string | null&gt;; required: boolean; default: null; }; hideHeader: { type: BooleanConstructor; required: boolean; default: boolean; }; required: { type: BooleanConstructor; required: boolean; default: boolean; }; rules: { type: PropType&lt;any[]&gt;; required: boolean; default: () =&gt; never[]; }; messages: { type: PropType&lt;string[] | null&gt;; required: boolean; default: null; }; clearable: { type: BooleanConstructor; required: boolean; default: boolean; }; disabled: { type: BooleanConstructor; required: boolean; default: boolean; }; }&gt;&gt; &amp; Readonly&lt;{ onClick?: ((event: MouseEvent) =&gt; any) | undefined; &quot;onUpdate:modelValue&quot;?: ((value: string | null) =&gt; any) | undefined; onKeydown?: ((event: KeyboardEvent) =&gt; any) | undefined; onKeypress?: ((event: KeyboardEvent) =&gt; any) | undefined; &quot;onClick:appendInner&quot;?: ((event: MouseEvent) =&gt; any) | undefined; &quot;onUpdate:translations&quot;?: ((value: Translation[]) =&gt; any) | undefined; }&gt; &amp; {}&gt;;
   actualTranslations: Translation[];
   ColorEnum: typeof ColorEnum;
   languages: { id: string; icon: string; code: string; label: string; }[] | undefined;
@@ -44052,7 +44051,7 @@ export type FSTreeViewFieldProps = {
   /** @default false */
   hideHeader?: boolean;
   /** @default null */
-  messages?: string[];
+  messages?: string[] | null;
   /** @default [] */
   rules?: any[];
   /** @default false */
@@ -44101,7 +44100,7 @@ Available on the component instance through a template ref.
 export type FSTreeViewFieldExposed = {
   innerAttrs: (attrs: Record&lt;string, unknown&gt;) =&gt; Record&lt;string, unknown&gt;;
   rootAttrs: (attrs: Record&lt;string, unknown&gt;) =&gt; Record&lt;string, unknown&gt;;
-  props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ label: { type: PropType&lt;string | null&gt;; required: false; default: null; }; description: { type: PropType&lt;string | null&gt;; required: false; default: null; }; items: { type: PropType&lt;any[]&gt;; required: true; }; itemValue: { type: StringConstructor; required: false; default: string; }; itemTitle: { type: StringConstructor; required: false; default: string; }; itemParent: { type: StringConstructor; required: false; default: string; }; exclude: { type: PropType&lt;string[]&gt;; required: false; default: () =&gt; never[]; }; modelValue: { type: PropType&lt;string | number | (string | number)[] | null&gt;; required: false; default: null; }; hideHeader: { type: BooleanConstructor; required: false; default: boolean; }; required: { type: BooleanConstructor; required: false; default: boolean; }; multiple: { type: BooleanConstructor; required: false; default: boolean; }; rules: { type: PropType&lt;any[]&gt;; required: false; default: () =&gt; never[]; }; messages: { type: PropType&lt;string[]&gt;; required: false; default: null; }; clearable: { type: BooleanConstructor; required: false; default: boolean; }; disabled: { type: BooleanConstructor; required: false; default: boolean; }; loading: { type: BooleanConstructor; required: false; default: boolean; }; }&gt;&gt; &amp; Readonly&lt;{ &quot;onUpdate:modelValue&quot;?: ((...args: any[]) =&gt; any) | undefined; }&gt; &amp; {}&gt;;
+  props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ label: { type: PropType&lt;string | null&gt;; required: false; default: null; }; description: { type: PropType&lt;string | null&gt;; required: false; default: null; }; items: { type: PropType&lt;any[]&gt;; required: true; }; itemValue: { type: StringConstructor; required: false; default: string; }; itemTitle: { type: StringConstructor; required: false; default: string; }; itemParent: { type: StringConstructor; required: false; default: string; }; exclude: { type: PropType&lt;string[]&gt;; required: false; default: () =&gt; never[]; }; modelValue: { type: PropType&lt;string | number | (string | number)[] | null&gt;; required: false; default: null; }; hideHeader: { type: BooleanConstructor; required: false; default: boolean; }; required: { type: BooleanConstructor; required: false; default: boolean; }; multiple: { type: BooleanConstructor; required: false; default: boolean; }; rules: { type: PropType&lt;any[]&gt;; required: false; default: () =&gt; never[]; }; messages: { type: PropType&lt;string[] | null&gt;; required: false; default: null; }; clearable: { type: BooleanConstructor; required: false; default: boolean; }; disabled: { type: BooleanConstructor; required: false; default: boolean; }; loading: { type: BooleanConstructor; required: false; default: boolean; }; }&gt;&gt; &amp; Readonly&lt;{ &quot;onUpdate:modelValue&quot;?: ((...args: any[]) =&gt; any) | undefined; }&gt; &amp; {}&gt;;
   isExtraSmall: boolean;
   selectedLabel: string | null;
   fieldSlots: Record&lt;string, Slot | undefined&gt;;
@@ -44415,7 +44414,7 @@ export type FSTreeViewFolderProps = {
   /** @default false */
   multiple?: boolean;
   /** @default null */
-  folderFilters?: FolderFilters;
+  folderFilters?: FolderFilters | null;
   /** @default null */
   exclude?: string | null;
 }
@@ -44435,7 +44434,7 @@ Available on the component instance through a template ref.
 
 ```
 export type FSTreeViewFolderExposed = {
-  props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ folderFilters: { type: PropType&lt;FolderFilters&gt;; required: false; default: null; }; exclude: { type: PropType&lt;string | null&gt;; required: false; default: null; }; modelValue: { type: PropType&lt;string | string[] | null&gt;; required: false; default: null; }; multiple: { type: BooleanConstructor; required: false; default: boolean; }; }&gt;&gt; &amp; Readonly&lt;{ &quot;onUpdate:modelValue&quot;?: ((...args: any[]) =&gt; any) | undefined; }&gt; &amp; {}&gt;;
+  props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ folderFilters: { type: PropType&lt;FolderFilters | null&gt;; required: false; default: null; }; exclude: { type: PropType&lt;string | null&gt;; required: false; default: null; }; modelValue: { type: PropType&lt;string | string[] | null&gt;; required: false; default: null; }; multiple: { type: BooleanConstructor; required: false; default: boolean; }; }&gt;&gt; &amp; Readonly&lt;{ &quot;onUpdate:modelValue&quot;?: ((...args: any[]) =&gt; any) | undefined; }&gt; &amp; {}&gt;;
   fetchingFolders: boolean;
   folders: FolderInfos[];
   onUpdate: (value: string | string[] | null) =&gt; void;
@@ -44598,7 +44597,7 @@ export type FSTreeViewGroupProps = {
   /** @default false */
   multiple?: boolean;
   /** @default null */
-  groupFilters?: GroupFilters;
+  groupFilters?: GroupFilters | null;
   /** @default null */
   exclude?: string | null;
 }
@@ -44618,7 +44617,7 @@ Available on the component instance through a template ref.
 
 ```
 export type FSTreeViewGroupExposed = {
-  props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ groupFilters: { type: PropType&lt;GroupFilters&gt;; required: false; default: null; }; exclude: { type: PropType&lt;string | null&gt;; required: false; default: null; }; modelValue: { type: PropType&lt;string | string[] | null&gt;; required: false; default: null; }; multiple: { type: BooleanConstructor; required: false; default: boolean; }; label: { type: PropType&lt;string | null&gt;; required: false; default: null; }; }&gt;&gt; &amp; Readonly&lt;{ &quot;onUpdate:modelValue&quot;?: ((...args: any[]) =&gt; any) | undefined; }&gt; &amp; {}&gt;;
+  props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ groupFilters: { type: PropType&lt;GroupFilters | null&gt;; required: false; default: null; }; exclude: { type: PropType&lt;string | null&gt;; required: false; default: null; }; modelValue: { type: PropType&lt;string | string[] | null&gt;; required: false; default: null; }; multiple: { type: BooleanConstructor; required: false; default: boolean; }; label: { type: PropType&lt;string | null&gt;; required: false; default: null; }; }&gt;&gt; &amp; Readonly&lt;{ &quot;onUpdate:modelValue&quot;?: ((...args: any[]) =&gt; any) | undefined; }&gt; &amp; {}&gt;;
   fetchingGroups: boolean;
   groups: GroupInfos[];
   onUpdate: (value: string | string[] | null) =&gt; void;
@@ -45146,7 +45145,7 @@ export type FSUserTileUIProps = {
   /** @default null */
   imageId?: string | null;
   /** @default null */
-  phoneNumber?: string;
+  phoneNumber?: string | null;
   firstName: string;
   lastName: string;
   email: string;
@@ -45167,7 +45166,7 @@ Available on the component instance through a template ref.
 
 ```
 export type FSUserTileUIExposed = {
-  props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ imageId: { type: PropType&lt;string | null&gt;; required: false; default: null; }; width: { type: PropType&lt;string | number | string[] | number[] | null&gt;; required: false; default: () =&gt; number[]; }; firstName: { type: StringConstructor; required: true; }; lastName: { type: StringConstructor; required: true; }; email: { type: StringConstructor; required: true; }; phoneNumber: { type: StringConstructor; required: false; default: null; }; modelValue: { type: BooleanConstructor; required: false; default: boolean; }; }&gt;&gt; &amp; Readonly&lt;{ &quot;onUpdate:modelValue&quot;?: ((...args: any[]) =&gt; any) | undefined; }&gt; &amp; {}&gt;;
+  props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ imageId: { type: PropType&lt;string | null&gt;; required: false; default: null; }; width: { type: PropType&lt;string | number | string[] | number[] | null&gt;; required: false; default: () =&gt; number[]; }; firstName: { type: StringConstructor; required: true; }; lastName: { type: StringConstructor; required: true; }; email: { type: StringConstructor; required: true; }; phoneNumber: { type: PropType&lt;string | null&gt;; required: false; default: null; }; modelValue: { type: BooleanConstructor; required: false; default: boolean; }; }&gt;&gt; &amp; Readonly&lt;{ &quot;onUpdate:modelValue&quot;?: ((...args: any[]) =&gt; any) | undefined; }&gt; &amp; {}&gt;;
   imageSize: number;
   infoWidth: string;
 }
@@ -48370,6 +48369,13 @@ after a refused submission until the form is valid; an `FSBaseField` with `:rule
   to 1.1.4. From 1.0.x, Bones 1.1 also changes `ComposableFactory`: an instance keeps only its last `get` / `getMany`
   call, `getMany` no longer takes a filter function, and `update` returns a `Ref`. A `filters ?? undefined` written
   for `getMany` can go.
+- 92 props whose default is `null` now accept `null` in their type (they refused it although they held it): the
+  filters of the `FSBase*List`, `FSBase*Explorer` and `FSSelectEntities*` components (`groupsFilters`,
+  `chartOrganisationFilters`…), `alertTo` of the device tiles and alerts, `itemTo`, `onClick:row` and `rowColor` of
+  `FSDataTableUI`, `messages` of the fields (`FSTextField`, `FSBaseField`, `FSAutocompleteField`…), colors (`ColorBase`),
+  and texts and numbers of tiles (`FSUserTileUI` `phoneNumber`, `FSGroupingTileUI` `subgroupingCount`…). Nothing to
+  do: a cast or an `?? undefined` written to pass `null` can go. `FSIconCard` `iconColor` defaults to `null`.
+  `FSTimeRangeField` `modelValue` and `FSRadioGroup` `values` are required and lose their unused `default`.
 - `FSChatBot`, `FSDialogChatBotUsageLimitBody`, `FSChatbotUsageMenu` emit `click:askForAuthorization` instead of
   `click:ask-for-authorization`. Nothing to do: `@click:ask-for-authorization` in a template still works.
 - `useMagicFieldProvider` and `useDataTables` move from `@dative-gpi/foundation-core-services` to

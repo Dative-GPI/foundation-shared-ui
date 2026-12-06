@@ -98,12 +98,13 @@
             "description": "",
             "tags": [],
             "required": false,
-            "type": "UserOrganisationFilters | undefined",
+            "type": "UserOrganisationFilters | null | undefined",
             "schema": {
               "kind": "enum",
-              "type": "UserOrganisationFilters | undefined",
+              "type": "UserOrganisationFilters | null | undefined",
               "schema": [
                 "undefined",
+                "null",
                 {
                   "kind": "object",
                   "type": "UserOrganisationFilters"
@@ -370,10 +371,10 @@
         "exposed": [
           {
             "name": "props",
-            "type": "LooseRequired<Readonly<ExtractPropTypes<{ userOrganisationFilters: { type: PropType<UserOrganisationFilters>; required: false; default: null; }; modelValue: { type: PropType<string | string[] | null>; required: false; default: null; }; multiple: { type: BooleanConstructor; required: false; default: boolean; }; toggleSetDisabled: { type: BooleanConstructor; required: false; default: boolean; }; label: { type: PropType<string | null>; required: false; default: null; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>",
+            "type": "LooseRequired<Readonly<ExtractPropTypes<{ userOrganisationFilters: { type: PropType<UserOrganisationFilters | null>; required: false; default: null; }; modelValue: { type: PropType<string | string[] | null>; required: false; default: null; }; multiple: { type: BooleanConstructor; required: false; default: boolean; }; toggleSetDisabled: { type: BooleanConstructor; required: false; default: boolean; }; label: { type: PropType<string | null>; required: false; default: null; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>",
             "description": "",
             "tags": [],
-            "schema": "LooseRequired<Readonly<ExtractPropTypes<{ userOrganisationFilters: { type: PropType<UserOrganisationFilters>; required: false; default: null; }; modelValue: { type: PropType<string | string[] | null>; required: false; default: null; }; multiple: { type: BooleanConstructor; required: false; default: boolean; }; toggleSetDisabled: { type: BooleanConstructor; required: false; default: boolean; }; label: { type: PropType<string | null>; required: false; default: null; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>",
+            "schema": "LooseRequired<Readonly<ExtractPropTypes<{ userOrganisationFilters: { type: PropType<UserOrganisationFilters | null>; required: false; default: null; }; modelValue: { type: PropType<string | string[] | null>; required: false; default: null; }; multiple: { type: BooleanConstructor; required: false; default: boolean; }; toggleSetDisabled: { type: BooleanConstructor; required: false; default: boolean; }; label: { type: PropType<string | null>; required: false; default: null; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>",
             "declarations": []
           },
           {
@@ -546,14 +547,24 @@
           "name": "userOrganisationFilters",
           "description": "",
           "type": {
-            "name": "object",
-            "value": {},
+            "name": "union",
+            "value": [
+              {
+                "name": "other",
+                "value": "null",
+                "required": false
+              },
+              {
+                "name": "object",
+                "value": {},
+                "required": false
+              }
+            ],
             "required": false
           },
           "table": {
             "type": {
-              "summary": "UserOrganisationFilters",
-              "detail": "UserOrganisationFilters {\n  userId?: string | null\n  userOrganisationsIds?: string[] | null\n  search?: string | null\n}"
+              "summary": "UserOrganisationFilters | null"
             },
             "defaultValue": {
               "summary": "null"
@@ -583,11 +594,11 @@
           "description": "",
           "type": {
             "name": "other",
-            "value": "LooseRequired<Readonly<ExtractPropTypes<{ userOrganisationFilters: { type: PropType<UserOrganisationFilters>; required: false; default: null; }; modelValue: { type: PropType<string | string[] | null>; required: false; default: null; }; multiple: { type: BooleanConstructor; required: false; default: boolean; }; toggleSetDisabled: { type: BooleanConstructor; required: false; default: boolean; }; label: { type: PropType<string | null>; required: false; default: null; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>"
+            "value": "LooseRequired<Readonly<ExtractPropTypes<{ userOrganisationFilters: { type: PropType<UserOrganisationFilters | null>; required: false; default: null; }; modelValue: { type: PropType<string | string[] | null>; required: false; default: null; }; multiple: { type: BooleanConstructor; required: false; default: boolean; }; toggleSetDisabled: { type: BooleanConstructor; required: false; default: boolean; }; label: { type: PropType<string | null>; required: false; default: null; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>"
           },
           "table": {
             "type": {
-              "summary": "LooseRequired<Readonly<ExtractPropTypes<{ userOrganisationFilters: { type: PropType<UserOrganisationFilters>; required: false; default: null; }; modelValue: { type: PropType<string | string[] | null>; required: false; default: null; }; multiple: { type: BooleanConstructor; required: false; default: boolean; }; toggleSetDisabled: { type: BooleanConstructor; required: false; default: boolean; }; label: { type: PropType<string | null>; required: false; default: null; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any); }> & {}>"
+              "summary": "LooseRequired<Readonly<ExtractPropTypes<{ userOrganisationFilters: { type: PropType<UserOrganisationFilters | null>; required: false; default: null; }; modelValue: { type: PropType<string | string[] | null>; required: false; default: null; }; multiple: { type: BooleanConstructor; required: false; default: boolean; }; toggleSetDisabled: { type: BooleanConstructor; required: false; default: boolean; }; label: { type: PropType<string | null>; required: false; default: null; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any); }> & {}>"
             },
             "category": "exposed"
           },
@@ -681,7 +692,7 @@
           }
         }
       },
-      "apiDescription": "## Models\n\nTwo-way bindings. Bind each one with the `v-model` syntax shown next to it — do not pass the prop and listen to its `update:` event separately.\n\n```\nexport type FSAutocompleteUserOrganisationModels = {\n  /** @default null */\n  modelValue?: string | string[] | null; // v-model=\"...\"\n}\n```\n\n## Props\n\n```\nexport type FSAutocompleteUserOrganisationProps = {\n  /** @default null */\n  label?: string | null;\n  /** @default false */\n  multiple?: boolean;\n  /** @default false */\n  toggleSetDisabled?: boolean;\n  /** @default null */\n  userOrganisationFilters?: UserOrganisationFilters;\n}\n```\n\n## Events\n\n```\nexport type FSAutocompleteUserOrganisationEvents = {\n  \"update:modelValue\": any[];\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSAutocompleteUserOrganisationExposed = {\n  props: LooseRequired<Readonly<ExtractPropTypes<{ userOrganisationFilters: { type: PropType<UserOrganisationFilters>; required: false; default: null; }; modelValue: { type: PropType<string | string[] | null>; required: false; default: null; }; multiple: { type: BooleanConstructor; required: false; default: boolean; }; toggleSetDisabled: { type: BooleanConstructor; required: false; default: boolean; }; label: { type: PropType<string | null>; required: false; default: null; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>;\n  userOrganisations: UserOrganisationInfos[];\n  placeholder: string | null;\n  toggleSet: boolean;\n  loading: boolean;\n  onUpdate: (value: string | string[] | null) => void;\n}\n```",
+      "apiDescription": "## Models\n\nTwo-way bindings. Bind each one with the `v-model` syntax shown next to it — do not pass the prop and listen to its `update:` event separately.\n\n```\nexport type FSAutocompleteUserOrganisationModels = {\n  /** @default null */\n  modelValue?: string | string[] | null; // v-model=\"...\"\n}\n```\n\n## Props\n\n```\nexport type FSAutocompleteUserOrganisationProps = {\n  /** @default null */\n  label?: string | null;\n  /** @default false */\n  multiple?: boolean;\n  /** @default false */\n  toggleSetDisabled?: boolean;\n  /** @default null */\n  userOrganisationFilters?: UserOrganisationFilters | null;\n}\n```\n\n## Events\n\n```\nexport type FSAutocompleteUserOrganisationEvents = {\n  \"update:modelValue\": any[];\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSAutocompleteUserOrganisationExposed = {\n  props: LooseRequired<Readonly<ExtractPropTypes<{ userOrganisationFilters: { type: PropType<UserOrganisationFilters | null>; required: false; default: null; }; modelValue: { type: PropType<string | string[] | null>; required: false; default: null; }; multiple: { type: BooleanConstructor; required: false; default: boolean; }; toggleSetDisabled: { type: BooleanConstructor; required: false; default: boolean; }; label: { type: PropType<string | null>; required: false; default: null; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>;\n  userOrganisations: UserOrganisationInfos[];\n  placeholder: string | null;\n  toggleSet: boolean;\n  loading: boolean;\n  onUpdate: (value: string | string[] | null) => void;\n}\n```",
       "renderer": "vue3"
     }
   }

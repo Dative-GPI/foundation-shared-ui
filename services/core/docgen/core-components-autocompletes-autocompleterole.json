@@ -134,12 +134,13 @@
             "description": "",
             "tags": [],
             "required": false,
-            "type": "RoleOrganisationTypeFilters | undefined",
+            "type": "RoleOrganisationTypeFilters | null | undefined",
             "schema": {
               "kind": "enum",
-              "type": "RoleOrganisationTypeFilters | undefined",
+              "type": "RoleOrganisationTypeFilters | null | undefined",
               "schema": [
                 "undefined",
+                "null",
                 {
                   "kind": "object",
                   "type": "RoleOrganisationTypeFilters"
@@ -155,12 +156,13 @@
             "description": "",
             "tags": [],
             "required": false,
-            "type": "RoleOrganisationFilters | undefined",
+            "type": "RoleOrganisationFilters | null | undefined",
             "schema": {
               "kind": "enum",
-              "type": "RoleOrganisationFilters | undefined",
+              "type": "RoleOrganisationFilters | null | undefined",
               "schema": [
                 "undefined",
+                "null",
                 {
                   "kind": "object",
                   "type": "RoleOrganisationFilters"
@@ -487,10 +489,10 @@
         "exposed": [
           {
             "name": "props",
-            "type": "LooseRequired<Readonly<ExtractPropTypes<{ roleOrganisationTypeFilters: { type: PropType<RoleOrganisationTypeFilters>; required: false; default: null; }; roleOrganisationFilters: { type: PropType<RoleOrganisationFilters>; required: false; default: null; }; modelValue: { type: PropType<string | string[] | null>; required: false; default: null; }; type: { type: PropType<RoleType | RoleType[]>; required: false; default: RoleType; }; ignoreRoleOrganisationTypes: { type: BooleanConstructor; required: false; default: boolean; }; ignoreRoleOrganisations: { type: BooleanConstructor; required: false; default: boolean; }; multiple: { type: BooleanConstructor; required: false; default: boolean; }; toggleSetDisabled: { type: BooleanConstructor; required: false; default: boolean; }; label: { type: PropType<string | null>; required: false; default: null; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; onUpdate?: ((...args: any[]) => any) | undefined; \"onUpdate:type\"?: ((...args: any[]) => any) | undefined; }> & {}>",
+            "type": "LooseRequired<Readonly<ExtractPropTypes<{ roleOrganisationTypeFilters: { type: PropType<RoleOrganisationTypeFilters | null>; required: false; default: null; }; roleOrganisationFilters: { type: PropType<RoleOrganisationFilters | null>; required: false; default: null; }; modelValue: { type: PropType<string | string[] | null>; required: false; default: null; }; type: { type: PropType<RoleType | RoleType[]>; required: false; default: RoleType; }; ignoreRoleOrganisationTypes: { type: BooleanConstructor; required: false; default: boolean; }; ignoreRoleOrganisations: { type: BooleanConstructor; required: false; default: boolean; }; multiple: { type: BooleanConstructor; required: false; default: boolean; }; toggleSetDisabled: { type: BooleanConstructor; required: false; default: boolean; }; label: { type: PropType<string | null>; required: false; default: null; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; onUpdate?: ((...args: any[]) => any) | undefined; \"onUpdate:type\"?: ((...args: any[]) => any) | undefined; }> & {}>",
             "description": "",
             "tags": [],
-            "schema": "LooseRequired<Readonly<ExtractPropTypes<{ roleOrganisationTypeFilters: { type: PropType<RoleOrganisationTypeFilters>; required: false; default: null; }; roleOrganisationFilters: { type: PropType<RoleOrganisationFilters>; required: false; default: null; }; modelValue: { type: PropType<string | string[] | null>; required: false; default: null; }; type: { type: PropType<RoleType | RoleType[]>; required: false; default: RoleType; }; ignoreRoleOrganisationTypes: { type: BooleanConstructor; required: false; default: boolean; }; ignoreRoleOrganisations: { type: BooleanConstructor; required: false; default: boolean; }; multiple: { type: BooleanConstructor; required: false; default: boolean; }; toggleSetDisabled: { type: BooleanConstructor; required: false; default: boolean; }; label: { type: PropType<string | null>; required: false; default: null; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; onUpdate?: ((...args: any[]) => any) | undefined; \"onUpdate:type\"?: ((...args: any[]) => any) | undefined; }> & {}>",
+            "schema": "LooseRequired<Readonly<ExtractPropTypes<{ roleOrganisationTypeFilters: { type: PropType<RoleOrganisationTypeFilters | null>; required: false; default: null; }; roleOrganisationFilters: { type: PropType<RoleOrganisationFilters | null>; required: false; default: null; }; modelValue: { type: PropType<string | string[] | null>; required: false; default: null; }; type: { type: PropType<RoleType | RoleType[]>; required: false; default: RoleType; }; ignoreRoleOrganisationTypes: { type: BooleanConstructor; required: false; default: boolean; }; ignoreRoleOrganisations: { type: BooleanConstructor; required: false; default: boolean; }; multiple: { type: BooleanConstructor; required: false; default: boolean; }; toggleSetDisabled: { type: BooleanConstructor; required: false; default: boolean; }; label: { type: PropType<string | null>; required: false; default: null; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; onUpdate?: ((...args: any[]) => any) | undefined; \"onUpdate:type\"?: ((...args: any[]) => any) | undefined; }> & {}>",
             "declarations": []
           },
           {
@@ -724,14 +726,24 @@
           "name": "roleOrganisationTypeFilters",
           "description": "",
           "type": {
-            "name": "object",
-            "value": {},
+            "name": "union",
+            "value": [
+              {
+                "name": "other",
+                "value": "null",
+                "required": false
+              },
+              {
+                "name": "object",
+                "value": {},
+                "required": false
+              }
+            ],
             "required": false
           },
           "table": {
             "type": {
-              "summary": "RoleOrganisationTypeFilters",
-              "detail": "RoleOrganisationTypeFilters {\n  search?: string | null\n}"
+              "summary": "RoleOrganisationTypeFilters | null"
             },
             "defaultValue": {
               "summary": "null"
@@ -743,14 +755,24 @@
           "name": "roleOrganisationFilters",
           "description": "",
           "type": {
-            "name": "object",
-            "value": {},
+            "name": "union",
+            "value": [
+              {
+                "name": "other",
+                "value": "null",
+                "required": false
+              },
+              {
+                "name": "object",
+                "value": {},
+                "required": false
+              }
+            ],
             "required": false
           },
           "table": {
             "type": {
-              "summary": "RoleOrganisationFilters",
-              "detail": "RoleOrganisationFilters {\n  search?: string | null\n}"
+              "summary": "RoleOrganisationFilters | null"
             },
             "defaultValue": {
               "summary": "null"
@@ -848,11 +870,11 @@
           "description": "",
           "type": {
             "name": "other",
-            "value": "LooseRequired<Readonly<ExtractPropTypes<{ roleOrganisationTypeFilters: { type: PropType<RoleOrganisationTypeFilters>; required: false; default: null; }; roleOrganisationFilters: { type: PropType<RoleOrganisationFilters>; required: false; default: null; }; modelValue: { type: PropType<string | string[] | null>; required: false; default: null; }; type: { type: PropType<RoleType | RoleType[]>; required: false; default: RoleType; }; ignoreRoleOrganisationTypes: { type: BooleanConstructor; required: false; default: boolean; }; ignoreRoleOrganisations: { type: BooleanConstructor; required: false; default: boolean; }; multiple: { type: BooleanConstructor; required: false; default: boolean; }; toggleSetDisabled: { type: BooleanConstructor; required: false; default: boolean; }; label: { type: PropType<string | null>; required: false; default: null; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; onUpdate?: ((...args: any[]) => any) | undefined; \"onUpdate:type\"?: ((...args: any[]) => any) | undefined; }> & {}>"
+            "value": "LooseRequired<Readonly<ExtractPropTypes<{ roleOrganisationTypeFilters: { type: PropType<RoleOrganisationTypeFilters | null>; required: false; default: null; }; roleOrganisationFilters: { type: PropType<RoleOrganisationFilters | null>; required: false; default: null; }; modelValue: { type: PropType<string | string[] | null>; required: false; default: null; }; type: { type: PropType<RoleType | RoleType[]>; required: false; default: RoleType; }; ignoreRoleOrganisationTypes: { type: BooleanConstructor; required: false; default: boolean; }; ignoreRoleOrganisations: { type: BooleanConstructor; required: false; default: boolean; }; multiple: { type: BooleanConstructor; required: false; default: boolean; }; toggleSetDisabled: { type: BooleanConstructor; required: false; default: boolean; }; label: { type: PropType<string | null>; required: false; default: null; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; onUpdate?: ((...args: any[]) => any) | undefined; \"onUpdate:type\"?: ((...args: any[]) => any) | undefined; }> & {}>"
           },
           "table": {
             "type": {
-              "summary": "LooseRequired<Readonly<ExtractPropTypes<{ roleOrganisationTypeFilters: { type: PropType<RoleOrganisationTypeFilters>; required: false; default: null; }; roleOrganisationFilters: { type: PropType<RoleOrganisationFilters>; required: false; default: null; }; modelValue: { type: PropType<string | string[] | null>; required: false; default: null; }; type: { type: PropType<RoleType | RoleType[]>; required: false; default: RoleType; }; ignoreRoleOrganisationTypes: { type: BooleanConstructor; required: false; default: boolean; }; ignoreRoleOrganisations: { type: BooleanConstructor; required: false; default: boolean; }; multiple: { type: BooleanConstructor; required: false; default: boolean; }; toggleSetDisabled: { type: BooleanConstructor; required: false; default: boolean; }; label: { type: PropType<string | null>; required: false; default: null; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any); onUpdate?: ((...args: any[]) => any) | undefined; \"onUpdate:type\"?: ((...args: any[]) => any) | undefined; }> & {}>"
+              "summary": "LooseRequired<Readonly<ExtractPropTypes<{ roleOrganisationTypeFilters: { type: PropType<RoleOrganisationTypeFilters | null>; required: false; default: null; }; roleOrganisationFilters: { type: PropType<RoleOrganisationFilters | null>; required: false; default: null; }; modelValue: { type: PropType<string | string[] | null>; required: false; default: null; }; type: { type: PropType<RoleType | RoleType[]>; required: false; default: RoleType; }; ignoreRoleOrganisationTypes: { type: BooleanConstructor; required: false; default: boolean; }; ignoreRoleOrganisations: { type: BooleanConstructor; required: false; default: boolean; }; multiple: { type: BooleanConstructor; required: false; default: boolean; }; toggleSetDisabled: { type: BooleanConstructor; required: false; default: boolean; }; label: { type: PropType<string | null>; required: false; default: null; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any); onUpdate?: ((...args: any[]) => any) | undefined; \"onUpdate:type\"?: ((...args: any[]) => any) | undefined; }> & {}>"
             },
             "category": "exposed"
           },
@@ -980,7 +1002,7 @@
           }
         }
       },
-      "apiDescription": "## Models\n\nTwo-way bindings. Bind each one with the `v-model` syntax shown next to it — do not pass the prop and listen to its `update:` event separately.\n\n```\nexport type FSAutocompleteRoleModels = {\n  /** @default RoleType.None */\n  type?: RoleType | RoleType[]; // v-model:type=\"...\"\n  /** @default null */\n  modelValue?: string | string[] | null; // v-model=\"...\"\n}\n```\n\n## Props\n\n```\nexport type FSAutocompleteRoleProps = {\n  /** @default null */\n  label?: string | null;\n  /** @default false */\n  multiple?: boolean;\n  /** @default false */\n  toggleSetDisabled?: boolean;\n  /** @default null */\n  roleOrganisationTypeFilters?: RoleOrganisationTypeFilters;\n  /** @default null */\n  roleOrganisationFilters?: RoleOrganisationFilters;\n  /** @default false */\n  ignoreRoleOrganisationTypes?: boolean;\n  /** @default false */\n  ignoreRoleOrganisations?: boolean;\n}\n```\n\n## Events\n\n```\nexport type FSAutocompleteRoleEvents = {\n  update: any[];\n  \"update:modelValue\": any[];\n  \"update:type\": any[];\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSAutocompleteRoleExposed = {\n  props: LooseRequired<Readonly<ExtractPropTypes<{ roleOrganisationTypeFilters: { type: PropType<RoleOrganisationTypeFilters>; required: false; default: null; }; roleOrganisationFilters: { type: PropType<RoleOrganisationFilters>; required: false; default: null; }; modelValue: { type: PropType<string | string[] | null>; required: false; default: null; }; type: { type: PropType<RoleType | RoleType[]>; required: false; default: RoleType; }; ignoreRoleOrganisationTypes: { type: BooleanConstructor; required: false; default: boolean; }; ignoreRoleOrganisations: { type: BooleanConstructor; required: false; default: boolean; }; multiple: { type: BooleanConstructor; required: false; default: boolean; }; toggleSetDisabled: { type: BooleanConstructor; required: false; default: boolean; }; label: { type: PropType<string | null>; required: false; default: null; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; onUpdate?: ((...args: any[]) => any) | undefined; \"onUpdate:type\"?: ((...args: any[]) => any) | undefined; }> & {}>;\n  placeholder: string | null;\n  toggleSet: boolean;\n  RoleType: typeof RoleType;\n  loading: boolean;\n  roles: { id: string; icon: string; label: string; type: RoleType; }[];\n  roleTypeColor: (type: RoleType) => string;\n  roleTypeLabel: (type: RoleType) => string;\n}\n```",
+      "apiDescription": "## Models\n\nTwo-way bindings. Bind each one with the `v-model` syntax shown next to it — do not pass the prop and listen to its `update:` event separately.\n\n```\nexport type FSAutocompleteRoleModels = {\n  /** @default RoleType.None */\n  type?: RoleType | RoleType[]; // v-model:type=\"...\"\n  /** @default null */\n  modelValue?: string | string[] | null; // v-model=\"...\"\n}\n```\n\n## Props\n\n```\nexport type FSAutocompleteRoleProps = {\n  /** @default null */\n  label?: string | null;\n  /** @default false */\n  multiple?: boolean;\n  /** @default false */\n  toggleSetDisabled?: boolean;\n  /** @default null */\n  roleOrganisationTypeFilters?: RoleOrganisationTypeFilters | null;\n  /** @default null */\n  roleOrganisationFilters?: RoleOrganisationFilters | null;\n  /** @default false */\n  ignoreRoleOrganisationTypes?: boolean;\n  /** @default false */\n  ignoreRoleOrganisations?: boolean;\n}\n```\n\n## Events\n\n```\nexport type FSAutocompleteRoleEvents = {\n  update: any[];\n  \"update:modelValue\": any[];\n  \"update:type\": any[];\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSAutocompleteRoleExposed = {\n  props: LooseRequired<Readonly<ExtractPropTypes<{ roleOrganisationTypeFilters: { type: PropType<RoleOrganisationTypeFilters | null>; required: false; default: null; }; roleOrganisationFilters: { type: PropType<RoleOrganisationFilters | null>; required: false; default: null; }; modelValue: { type: PropType<string | string[] | null>; required: false; default: null; }; type: { type: PropType<RoleType | RoleType[]>; required: false; default: RoleType; }; ignoreRoleOrganisationTypes: { type: BooleanConstructor; required: false; default: boolean; }; ignoreRoleOrganisations: { type: BooleanConstructor; required: false; default: boolean; }; multiple: { type: BooleanConstructor; required: false; default: boolean; }; toggleSetDisabled: { type: BooleanConstructor; required: false; default: boolean; }; label: { type: PropType<string | null>; required: false; default: null; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; onUpdate?: ((...args: any[]) => any) | undefined; \"onUpdate:type\"?: ((...args: any[]) => any) | undefined; }> & {}>;\n  placeholder: string | null;\n  toggleSet: boolean;\n  RoleType: typeof RoleType;\n  loading: boolean;\n  roles: { id: string; icon: string; label: string; type: RoleType; }[];\n  roleTypeColor: (type: RoleType) => string;\n  roleTypeLabel: (type: RoleType) => string;\n}\n```",
       "renderer": "vue3"
     }
   }

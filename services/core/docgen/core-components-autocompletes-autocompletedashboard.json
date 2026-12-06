@@ -139,12 +139,13 @@
             "description": "",
             "tags": [],
             "required": false,
-            "type": "DashboardOrganisationTypeFilters | undefined",
+            "type": "DashboardOrganisationTypeFilters | null | undefined",
             "schema": {
               "kind": "enum",
-              "type": "DashboardOrganisationTypeFilters | undefined",
+              "type": "DashboardOrganisationTypeFilters | null | undefined",
               "schema": [
                 "undefined",
+                "null",
                 {
                   "kind": "object",
                   "type": "DashboardOrganisationTypeFilters"
@@ -160,12 +161,13 @@
             "description": "",
             "tags": [],
             "required": false,
-            "type": "DashboardOrganisationFilters | undefined",
+            "type": "DashboardOrganisationFilters | null | undefined",
             "schema": {
               "kind": "enum",
-              "type": "DashboardOrganisationFilters | undefined",
+              "type": "DashboardOrganisationFilters | null | undefined",
               "schema": [
                 "undefined",
+                "null",
                 {
                   "kind": "object",
                   "type": "DashboardOrganisationFilters"
@@ -181,12 +183,13 @@
             "description": "",
             "tags": [],
             "required": false,
-            "type": "DashboardShallowFilters | undefined",
+            "type": "DashboardShallowFilters | null | undefined",
             "schema": {
               "kind": "enum",
-              "type": "DashboardShallowFilters | undefined",
+              "type": "DashboardShallowFilters | null | undefined",
               "schema": [
                 "undefined",
+                "null",
                 {
                   "kind": "object",
                   "type": "DashboardShallowFilters"
@@ -513,10 +516,10 @@
         "exposed": [
           {
             "name": "props",
-            "type": "LooseRequired<Readonly<ExtractPropTypes<{ dashboardOrganisationTypeFilters: { type: PropType<DashboardOrganisationTypeFilters>; required: false; default: null; }; dashboardOrganisationFilters: { type: PropType<DashboardOrganisationFilters>; required: false; default: null; }; dashboardShallowFilters: { type: PropType<DashboardShallowFilters>; required: false; default: null; }; modelValue: { type: PropType<string | string[] | null>; required: false; default: null; }; type: { type: PropType<DashboardType | DashboardType[]>; required: false; default: DashboardType; }; ignoreDashboardOrganisationTypes: { type: BooleanConstructor; required: false; default: boolean; }; ignoreDashboardOrganisations: { type: BooleanConstructor; required: false; default: boolean; }; multiple: { type: BooleanConstructor; required: false; default: boolean; }; toggleSetDisabled: { type: BooleanConstructor; required: false; default: boolean; }; label: { type: PropType<string | null>; required: false; default: null; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; onUpdate?: ((...args: any[]) => any) | undefined; \"onUpdate:type\"?: ((...args: any[]) => any) | undefined; }> & {}>",
+            "type": "LooseRequired<Readonly<ExtractPropTypes<{ dashboardOrganisationTypeFilters: { type: PropType<DashboardOrganisationTypeFilters | null>; required: false; default: null; }; dashboardOrganisationFilters: { type: PropType<DashboardOrganisationFilters | null>; required: false; default: null; }; dashboardShallowFilters: { type: PropType<DashboardShallowFilters | null>; required: false; default: null; }; modelValue: { type: PropType<string | string[] | null>; required: false; default: null; }; type: { type: PropType<DashboardType | DashboardType[]>; required: false; default: DashboardType; }; ignoreDashboardOrganisationTypes: { type: BooleanConstructor; required: false; default: boolean; }; ignoreDashboardOrganisations: { type: BooleanConstructor; required: false; default: boolean; }; multiple: { type: BooleanConstructor; required: false; default: boolean; }; toggleSetDisabled: { type: BooleanConstructor; required: false; default: boolean; }; label: { type: PropType<string | null>; required: false; default: null; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; onUpdate?: ((...args: any[]) => any) | undefined; \"onUpdate:type\"?: ((...args: any[]) => any) | undefined; }> & {}>",
             "description": "",
             "tags": [],
-            "schema": "LooseRequired<Readonly<ExtractPropTypes<{ dashboardOrganisationTypeFilters: { type: PropType<DashboardOrganisationTypeFilters>; required: false; default: null; }; dashboardOrganisationFilters: { type: PropType<DashboardOrganisationFilters>; required: false; default: null; }; dashboardShallowFilters: { type: PropType<DashboardShallowFilters>; required: false; default: null; }; modelValue: { type: PropType<string | string[] | null>; required: false; default: null; }; type: { type: PropType<DashboardType | DashboardType[]>; required: false; default: DashboardType; }; ignoreDashboardOrganisationTypes: { type: BooleanConstructor; required: false; default: boolean; }; ignoreDashboardOrganisations: { type: BooleanConstructor; required: false; default: boolean; }; multiple: { type: BooleanConstructor; required: false; default: boolean; }; toggleSetDisabled: { type: BooleanConstructor; required: false; default: boolean; }; label: { type: PropType<string | null>; required: false; default: null; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; onUpdate?: ((...args: any[]) => any) | undefined; \"onUpdate:type\"?: ((...args: any[]) => any) | undefined; }> & {}>",
+            "schema": "LooseRequired<Readonly<ExtractPropTypes<{ dashboardOrganisationTypeFilters: { type: PropType<DashboardOrganisationTypeFilters | null>; required: false; default: null; }; dashboardOrganisationFilters: { type: PropType<DashboardOrganisationFilters | null>; required: false; default: null; }; dashboardShallowFilters: { type: PropType<DashboardShallowFilters | null>; required: false; default: null; }; modelValue: { type: PropType<string | string[] | null>; required: false; default: null; }; type: { type: PropType<DashboardType | DashboardType[]>; required: false; default: DashboardType; }; ignoreDashboardOrganisationTypes: { type: BooleanConstructor; required: false; default: boolean; }; ignoreDashboardOrganisations: { type: BooleanConstructor; required: false; default: boolean; }; multiple: { type: BooleanConstructor; required: false; default: boolean; }; toggleSetDisabled: { type: BooleanConstructor; required: false; default: boolean; }; label: { type: PropType<string | null>; required: false; default: null; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; onUpdate?: ((...args: any[]) => any) | undefined; \"onUpdate:type\"?: ((...args: any[]) => any) | undefined; }> & {}>",
             "declarations": []
           },
           {
@@ -744,14 +747,24 @@
           "name": "dashboardOrganisationTypeFilters",
           "description": "",
           "type": {
-            "name": "object",
-            "value": {},
+            "name": "union",
+            "value": [
+              {
+                "name": "other",
+                "value": "null",
+                "required": false
+              },
+              {
+                "name": "object",
+                "value": {},
+                "required": false
+              }
+            ],
             "required": false
           },
           "table": {
             "type": {
-              "summary": "DashboardOrganisationTypeFilters",
-              "detail": "DashboardOrganisationTypeFilters {\n  dashboardOrganisationTypesIds?: string[] | null\n  search?: string | null\n  codes?: string[] | null\n}"
+              "summary": "DashboardOrganisationTypeFilters | null"
             },
             "defaultValue": {
               "summary": "null"
@@ -763,14 +776,24 @@
           "name": "dashboardOrganisationFilters",
           "description": "",
           "type": {
-            "name": "object",
-            "value": {},
+            "name": "union",
+            "value": [
+              {
+                "name": "other",
+                "value": "null",
+                "required": false
+              },
+              {
+                "name": "object",
+                "value": {},
+                "required": false
+              }
+            ],
             "required": false
           },
           "table": {
             "type": {
-              "summary": "DashboardOrganisationFilters",
-              "detail": "DashboardOrganisationFilters {\n  dashboardOrganisationsIds?: string[] | null\n  root?: boolean | null\n  folderId?: string | null\n  search?: string | null\n}"
+              "summary": "DashboardOrganisationFilters | null"
             },
             "defaultValue": {
               "summary": "null"
@@ -782,14 +805,24 @@
           "name": "dashboardShallowFilters",
           "description": "",
           "type": {
-            "name": "object",
-            "value": {},
+            "name": "union",
+            "value": [
+              {
+                "name": "other",
+                "value": "null",
+                "required": false
+              },
+              {
+                "name": "object",
+                "value": {},
+                "required": false
+              }
+            ],
             "required": false
           },
           "table": {
             "type": {
-              "summary": "DashboardShallowFilters",
-              "detail": "DashboardShallowFilters {\n  dashboardShallowsIds?: string[] | null\n  root?: boolean | null\n  folderId?: string | null\n  search?: string | null\n}"
+              "summary": "DashboardShallowFilters | null"
             },
             "defaultValue": {
               "summary": "null"
@@ -887,11 +920,11 @@
           "description": "",
           "type": {
             "name": "other",
-            "value": "LooseRequired<Readonly<ExtractPropTypes<{ dashboardOrganisationTypeFilters: { type: PropType<DashboardOrganisationTypeFilters>; required: false; default: null; }; dashboardOrganisationFilters: { type: PropType<DashboardOrganisationFilters>; required: false; default: null; }; dashboardShallowFilters: { type: PropType<DashboardShallowFilters>; required: false; default: null; }; modelValue: { type: PropType<string | string[] | null>; required: false; default: null; }; type: { type: PropType<DashboardType | DashboardType[]>; required: false; default: DashboardType; }; ignoreDashboardOrganisationTypes: { type: BooleanConstructor; required: false; default: boolean; }; ignoreDashboardOrganisations: { type: BooleanConstructor; required: false; default: boolean; }; multiple: { type: BooleanConstructor; required: false; default: boolean; }; toggleSetDisabled: { type: BooleanConstructor; required: false; default: boolean; }; label: { type: PropType<string | null>; required: false; default: null; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; onUpdate?: ((...args: any[]) => any) | undefined; \"onUpdate:type\"?: ((...args: any[]) => any) | undefined; }> & {}>"
+            "value": "LooseRequired<Readonly<ExtractPropTypes<{ dashboardOrganisationTypeFilters: { type: PropType<DashboardOrganisationTypeFilters | null>; required: false; default: null; }; dashboardOrganisationFilters: { type: PropType<DashboardOrganisationFilters | null>; required: false; default: null; }; dashboardShallowFilters: { type: PropType<DashboardShallowFilters | null>; required: false; default: null; }; modelValue: { type: PropType<string | string[] | null>; required: false; default: null; }; type: { type: PropType<DashboardType | DashboardType[]>; required: false; default: DashboardType; }; ignoreDashboardOrganisationTypes: { type: BooleanConstructor; required: false; default: boolean; }; ignoreDashboardOrganisations: { type: BooleanConstructor; required: false; default: boolean; }; multiple: { type: BooleanConstructor; required: false; default: boolean; }; toggleSetDisabled: { type: BooleanConstructor; required: false; default: boolean; }; label: { type: PropType<string | null>; required: false; default: null; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; onUpdate?: ((...args: any[]) => any) | undefined; \"onUpdate:type\"?: ((...args: any[]) => any) | undefined; }> & {}>"
           },
           "table": {
             "type": {
-              "summary": "LooseRequired<Readonly<ExtractPropTypes<{ dashboardOrganisationTypeFilters: { type: PropType<DashboardOrganisationTypeFilters>; required: false; default: null; }; dashboardOrganisationFilters: { type: PropType<DashboardOrganisationFilters>; required: false; default: null; }; dashboardShallowFilters: { type: PropType<DashboardShallowFilters>; required: false; default: null; }; modelValue: { type: PropType<string | string[] | null>; required: false; default: null; }; type: { type: PropType<DashboardType | DashboardType[]>; required: false; default: DashboardType; }; ignoreDashboardOrganisationTypes: { type: BooleanConstructor; required: false; default: boolean; }; ignoreDashboardOrganisations: { type: BooleanConstructor; required: false; default: boolean; }; multiple: { type: BooleanConstructor; required: false; default: boolean; }; toggleSetDisabled: { type: BooleanConstructor; required: false; default: boolean; }; label: { type: PropType<string | null>; required: false; default: null; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any); onUpdate?: ((...args: any[]) => any) | undefined; \"onUpdate:type\"?: ((...args: any[]) => any) | undefined; }> & {}>"
+              "summary": "LooseRequired<Readonly<ExtractPropTypes<{ dashboardOrganisationTypeFilters: { type: PropType<DashboardOrganisationTypeFilters | null>; required: false; default: null; }; dashboardOrganisationFilters: { type: PropType<DashboardOrganisationFilters | null>; required: false; default: null; }; dashboardShallowFilters: { type: PropType<DashboardShallowFilters | null>; required: false; default: null; }; modelValue: { type: PropType<string | string[] | null>; required: false; default: null; }; type: { type: PropType<DashboardType | DashboardType[]>; required: false; default: DashboardType; }; ignoreDashboardOrganisationTypes: { type: BooleanConstructor; required: false; default: boolean; }; ignoreDashboardOrganisations: { type: BooleanConstructor; required: false; default: boolean; }; multiple: { type: BooleanConstructor; required: false; default: boolean; }; toggleSetDisabled: { type: BooleanConstructor; required: false; default: boolean; }; label: { type: PropType<string | null>; required: false; default: null; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any); onUpdate?: ((...args: any[]) => any) | undefined; \"onUpdate:type\"?: ((...args: any[]) => any) | undefined; }> & {}>"
             },
             "category": "exposed"
           },
@@ -1002,7 +1035,7 @@
           }
         }
       },
-      "apiDescription": "## Models\n\nTwo-way bindings. Bind each one with the `v-model` syntax shown next to it — do not pass the prop and listen to its `update:` event separately.\n\n```\nexport type FSAutocompleteDashboardModels = {\n  /** @default DashboardType.None */\n  type?: DashboardType | DashboardType[]; // v-model:type=\"...\"\n  /** @default null */\n  modelValue?: string | string[] | null; // v-model=\"...\"\n}\n```\n\n## Props\n\n```\nexport type FSAutocompleteDashboardProps = {\n  /** @default null */\n  label?: string | null;\n  /** @default false */\n  multiple?: boolean;\n  /** @default false */\n  toggleSetDisabled?: boolean;\n  /** @default null */\n  dashboardOrganisationTypeFilters?: DashboardOrganisationTypeFilters;\n  /** @default null */\n  dashboardOrganisationFilters?: DashboardOrganisationFilters;\n  /** @default null */\n  dashboardShallowFilters?: DashboardShallowFilters;\n  /** @default false */\n  ignoreDashboardOrganisationTypes?: boolean;\n  /** @default false */\n  ignoreDashboardOrganisations?: boolean;\n}\n```\n\n## Events\n\n```\nexport type FSAutocompleteDashboardEvents = {\n  update: any[];\n  \"update:modelValue\": any[];\n  \"update:type\": any[];\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSAutocompleteDashboardExposed = {\n  props: LooseRequired<Readonly<ExtractPropTypes<{ dashboardOrganisationTypeFilters: { type: PropType<DashboardOrganisationTypeFilters>; required: false; default: null; }; dashboardOrganisationFilters: { type: PropType<DashboardOrganisationFilters>; required: false; default: null; }; dashboardShallowFilters: { type: PropType<DashboardShallowFilters>; required: false; default: null; }; modelValue: { type: PropType<string | string[] | null>; required: false; default: null; }; type: { type: PropType<DashboardType | DashboardType[]>; required: false; default: DashboardType; }; ignoreDashboardOrganisationTypes: { type: BooleanConstructor; required: false; default: boolean; }; ignoreDashboardOrganisations: { type: BooleanConstructor; required: false; default: boolean; }; multiple: { type: BooleanConstructor; required: false; default: boolean; }; toggleSetDisabled: { type: BooleanConstructor; required: false; default: boolean; }; label: { type: PropType<string | null>; required: false; default: null; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; onUpdate?: ((...args: any[]) => any) | undefined; \"onUpdate:type\"?: ((...args: any[]) => any) | undefined; }> & {}>;\n  placeholder: string | null;\n  dashboards: { id: string; icon: string; label: string; type: DashboardType; }[];\n  toggleSet: boolean;\n  loading: boolean;\n  dashboardTypeColor: (type: DashboardType) => string;\n  dashboardTypeLabel: (type: DashboardType) => string;\n}\n```",
+      "apiDescription": "## Models\n\nTwo-way bindings. Bind each one with the `v-model` syntax shown next to it — do not pass the prop and listen to its `update:` event separately.\n\n```\nexport type FSAutocompleteDashboardModels = {\n  /** @default DashboardType.None */\n  type?: DashboardType | DashboardType[]; // v-model:type=\"...\"\n  /** @default null */\n  modelValue?: string | string[] | null; // v-model=\"...\"\n}\n```\n\n## Props\n\n```\nexport type FSAutocompleteDashboardProps = {\n  /** @default null */\n  label?: string | null;\n  /** @default false */\n  multiple?: boolean;\n  /** @default false */\n  toggleSetDisabled?: boolean;\n  /** @default null */\n  dashboardOrganisationTypeFilters?: DashboardOrganisationTypeFilters | null;\n  /** @default null */\n  dashboardOrganisationFilters?: DashboardOrganisationFilters | null;\n  /** @default null */\n  dashboardShallowFilters?: DashboardShallowFilters | null;\n  /** @default false */\n  ignoreDashboardOrganisationTypes?: boolean;\n  /** @default false */\n  ignoreDashboardOrganisations?: boolean;\n}\n```\n\n## Events\n\n```\nexport type FSAutocompleteDashboardEvents = {\n  update: any[];\n  \"update:modelValue\": any[];\n  \"update:type\": any[];\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSAutocompleteDashboardExposed = {\n  props: LooseRequired<Readonly<ExtractPropTypes<{ dashboardOrganisationTypeFilters: { type: PropType<DashboardOrganisationTypeFilters | null>; required: false; default: null; }; dashboardOrganisationFilters: { type: PropType<DashboardOrganisationFilters | null>; required: false; default: null; }; dashboardShallowFilters: { type: PropType<DashboardShallowFilters | null>; required: false; default: null; }; modelValue: { type: PropType<string | string[] | null>; required: false; default: null; }; type: { type: PropType<DashboardType | DashboardType[]>; required: false; default: DashboardType; }; ignoreDashboardOrganisationTypes: { type: BooleanConstructor; required: false; default: boolean; }; ignoreDashboardOrganisations: { type: BooleanConstructor; required: false; default: boolean; }; multiple: { type: BooleanConstructor; required: false; default: boolean; }; toggleSetDisabled: { type: BooleanConstructor; required: false; default: boolean; }; label: { type: PropType<string | null>; required: false; default: null; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; onUpdate?: ((...args: any[]) => any) | undefined; \"onUpdate:type\"?: ((...args: any[]) => any) | undefined; }> & {}>;\n  placeholder: string | null;\n  dashboards: { id: string; icon: string; label: string; type: DashboardType; }[];\n  toggleSet: boolean;\n  loading: boolean;\n  dashboardTypeColor: (type: DashboardType) => string;\n  dashboardTypeLabel: (type: DashboardType) => string;\n}\n```",
       "renderer": "vue3"
     }
   }

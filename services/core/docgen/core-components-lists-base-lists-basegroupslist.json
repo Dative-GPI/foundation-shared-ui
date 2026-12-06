@@ -77,12 +77,13 @@
             "description": "",
             "tags": [],
             "required": false,
-            "type": "GroupFilters | undefined",
+            "type": "GroupFilters | null | undefined",
             "schema": {
               "kind": "enum",
-              "type": "GroupFilters | undefined",
+              "type": "GroupFilters | null | undefined",
               "schema": [
                 "undefined",
+                "null",
                 {
                   "kind": "object",
                   "type": "GroupFilters"
@@ -349,10 +350,10 @@
         "exposed": [
           {
             "name": "props",
-            "type": "LooseRequired<Readonly<ExtractPropTypes<{ tableCode: { type: PropType<string | null>; required: false; default: null; }; groupsFilters: { type: PropType<GroupFilters>; required: false; default: null; }; selectable: { type: BooleanConstructor; required: false; default: boolean; }; modelValue: { type: PropType<string[]>; required: false; default: () => never[]; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>",
+            "type": "LooseRequired<Readonly<ExtractPropTypes<{ tableCode: { type: PropType<string | null>; required: false; default: null; }; groupsFilters: { type: PropType<GroupFilters | null>; required: false; default: null; }; selectable: { type: BooleanConstructor; required: false; default: boolean; }; modelValue: { type: PropType<string[]>; required: false; default: () => never[]; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>",
             "description": "",
             "tags": [],
-            "schema": "LooseRequired<Readonly<ExtractPropTypes<{ tableCode: { type: PropType<string | null>; required: false; default: null; }; groupsFilters: { type: PropType<GroupFilters>; required: false; default: null; }; selectable: { type: BooleanConstructor; required: false; default: boolean; }; modelValue: { type: PropType<string[]>; required: false; default: () => never[]; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>",
+            "schema": "LooseRequired<Readonly<ExtractPropTypes<{ tableCode: { type: PropType<string | null>; required: false; default: null; }; groupsFilters: { type: PropType<GroupFilters | null>; required: false; default: null; }; selectable: { type: BooleanConstructor; required: false; default: boolean; }; modelValue: { type: PropType<string[]>; required: false; default: () => never[]; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>",
             "declarations": []
           },
           {
@@ -463,14 +464,24 @@
           "name": "groupsFilters",
           "description": "",
           "type": {
-            "name": "object",
-            "value": {},
+            "name": "union",
+            "value": [
+              {
+                "name": "other",
+                "value": "null",
+                "required": false
+              },
+              {
+                "name": "object",
+                "value": {},
+                "required": false
+              }
+            ],
             "required": false
           },
           "table": {
             "type": {
-              "summary": "GroupFilters",
-              "detail": "GroupFilters {\n  parentId?: string | null\n  root?: boolean | null\n  modelsIds?: string[] | null\n  groupsIds?: string[] | null\n  search?: string | null\n}"
+              "summary": "GroupFilters | null"
             },
             "defaultValue": {
               "summary": "null"
@@ -500,11 +511,11 @@
           "description": "",
           "type": {
             "name": "other",
-            "value": "LooseRequired<Readonly<ExtractPropTypes<{ tableCode: { type: PropType<string | null>; required: false; default: null; }; groupsFilters: { type: PropType<GroupFilters>; required: false; default: null; }; selectable: { type: BooleanConstructor; required: false; default: boolean; }; modelValue: { type: PropType<string[]>; required: false; default: () => never[]; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>"
+            "value": "LooseRequired<Readonly<ExtractPropTypes<{ tableCode: { type: PropType<string | null>; required: false; default: null; }; groupsFilters: { type: PropType<GroupFilters | null>; required: false; default: null; }; selectable: { type: BooleanConstructor; required: false; default: boolean; }; modelValue: { type: PropType<string[]>; required: false; default: () => never[]; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>"
           },
           "table": {
             "type": {
-              "summary": "LooseRequired<Readonly<ExtractPropTypes<{ tableCode: { type: PropType<string | null>; required: false; default: null; }; groupsFilters: { type: PropType<GroupFilters>; required: false; default: null; }; selectable: { type: BooleanConstructor; required: false; default: boolean; }; modelValue: { type: PropType<string[]>; required: false; default: () => never[]; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any); }> & {}>"
+              "summary": "LooseRequired<Readonly<ExtractPropTypes<{ tableCode: { type: PropType<string | null>; required: false; default: null; }; groupsFilters: { type: PropType<GroupFilters | null>; required: false; default: null; }; selectable: { type: BooleanConstructor; required: false; default: boolean; }; modelValue: { type: PropType<string[]>; required: false; default: () => never[]; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any); }> & {}>"
             },
             "category": "exposed"
           },
@@ -564,7 +575,7 @@
           }
         }
       },
-      "apiDescription": "## Models\n\nTwo-way bindings. Bind each one with the `v-model` syntax shown next to it — do not pass the prop and listen to its `update:` event separately.\n\n```\nexport type FSBaseGroupsListModels = {\n  /** @default [] */\n  modelValue?: string[]; // v-model=\"...\"\n}\n```\n\n## Props\n\n```\nexport type FSBaseGroupsListProps = {\n  /** @default true */\n  selectable?: boolean;\n  /** @default null */\n  tableCode?: string | null;\n  /** @default null */\n  groupsFilters?: GroupFilters;\n}\n```\n\n## Events\n\n```\nexport type FSBaseGroupsListEvents = {\n  \"update:modelValue\": any[];\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSBaseGroupsListExposed = {\n  props: LooseRequired<Readonly<ExtractPropTypes<{ tableCode: { type: PropType<string | null>; required: false; default: null; }; groupsFilters: { type: PropType<GroupFilters>; required: false; default: null; }; selectable: { type: BooleanConstructor; required: false; default: boolean; }; modelValue: { type: PropType<string[]>; required: false; default: () => never[]; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>;\n  fetchingGroups: boolean;\n  groups: GroupInfos[];\n  isSelected: (id: string) => boolean;\n}\n```",
+      "apiDescription": "## Models\n\nTwo-way bindings. Bind each one with the `v-model` syntax shown next to it — do not pass the prop and listen to its `update:` event separately.\n\n```\nexport type FSBaseGroupsListModels = {\n  /** @default [] */\n  modelValue?: string[]; // v-model=\"...\"\n}\n```\n\n## Props\n\n```\nexport type FSBaseGroupsListProps = {\n  /** @default true */\n  selectable?: boolean;\n  /** @default null */\n  tableCode?: string | null;\n  /** @default null */\n  groupsFilters?: GroupFilters | null;\n}\n```\n\n## Events\n\n```\nexport type FSBaseGroupsListEvents = {\n  \"update:modelValue\": any[];\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSBaseGroupsListExposed = {\n  props: LooseRequired<Readonly<ExtractPropTypes<{ tableCode: { type: PropType<string | null>; required: false; default: null; }; groupsFilters: { type: PropType<GroupFilters | null>; required: false; default: null; }; selectable: { type: BooleanConstructor; required: false; default: boolean; }; modelValue: { type: PropType<string[]>; required: false; default: () => never[]; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>;\n  fetchingGroups: boolean;\n  groups: GroupInfos[];\n  isSelected: (id: string) => boolean;\n}\n```",
       "renderer": "vue3",
       "subcomponents": {
         "FSDataTable": {

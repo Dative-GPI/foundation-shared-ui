@@ -12,27 +12,6 @@
         "type": 1,
         "props": [
           {
-            "name": "values",
-            "global": false,
-            "default": "null",
-            "description": "",
-            "tags": [],
-            "required": true,
-            "type": "{ value: string | number | boolean; label?: string | undefined; description?: string | undefined; item: any; }[] | undefined",
-            "schema": {
-              "kind": "enum",
-              "type": "{ value: string | number | boolean; label?: string | undefined; description?: string | undefined; item: any; }[] | undefined",
-              "schema": [
-                "undefined",
-                {
-                  "kind": "array",
-                  "type": "{ value: string | number | boolean; label?: string | undefined; description?: string | undefined; item: any; }[]"
-                }
-              ]
-            },
-            "declarations": []
-          },
-          {
             "name": "gap",
             "global": false,
             "default": "\"8px\"",
@@ -116,6 +95,19 @@
                 "false",
                 "true"
               ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "values",
+            "global": false,
+            "description": "",
+            "tags": [],
+            "required": true,
+            "type": "{ value: string | number | boolean; label?: string | undefined; description?: string | undefined; item: any; }[]",
+            "schema": {
+              "kind": "array",
+              "type": "{ value: string | number | boolean; label?: string | undefined; description?: string | undefined; item: any; }[]"
             },
             "declarations": []
           },
@@ -377,10 +369,10 @@
         "exposed": [
           {
             "name": "props",
-            "type": "LooseRequired<Readonly<ExtractPropTypes<{ gap: { type: PropType<string | number | string[] | number[] | null>; required: false; default: string; }; values: { type: PropType<{ value: string | number | boolean; label?: string | undefined; description?: string | undefined; item: any; }[]>; required: true; default: null; }; modelValue: { type: PropType<string | number | boolean | null>; required: false; default: number; }; color: { type: PropType<string>; required: false; default: ColorEnum; }; disabled: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>",
+            "type": "LooseRequired<Readonly<ExtractPropTypes<{ gap: { type: PropType<string | number | string[] | number[] | null>; required: false; default: string; }; values: { type: PropType<{ value: string | number | boolean; label?: string | undefined; description?: string | undefined; item: any; }[]>; required: true; }; modelValue: { type: PropType<string | number | boolean | null>; required: false; default: number; }; color: { type: PropType<string>; required: false; default: ColorEnum; }; disabled: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>",
             "description": "",
             "tags": [],
-            "schema": "LooseRequired<Readonly<ExtractPropTypes<{ gap: { type: PropType<string | number | string[] | number[] | null>; required: false; default: string; }; values: { type: PropType<{ value: string | number | boolean; label?: string | undefined; description?: string | undefined; item: any; }[]>; required: true; default: null; }; modelValue: { type: PropType<string | number | boolean | null>; required: false; default: number; }; color: { type: PropType<string>; required: false; default: ColorEnum; }; disabled: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>",
+            "schema": "LooseRequired<Readonly<ExtractPropTypes<{ gap: { type: PropType<string | number | string[] | number[] | null>; required: false; default: string; }; values: { type: PropType<{ value: string | number | boolean; label?: string | undefined; description?: string | undefined; item: any; }[]>; required: true; }; modelValue: { type: PropType<string | number | boolean | null>; required: false; default: number; }; color: { type: PropType<string>; required: false; default: ColorEnum; }; disabled: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>",
             "declarations": []
           },
           {
@@ -409,24 +401,6 @@
         "sourceFiles": "../../src/shared/foundation-shared-components/components/FSRadioGroup.vue"
       },
       "argTypes": {
-        "values": {
-          "name": "values",
-          "description": "",
-          "type": {
-            "name": "other",
-            "value": "{ value: string | number | boolean; label?: string | undefined; description?: string | undefined; item: any; }[] | undefined",
-            "required": true
-          },
-          "table": {
-            "type": {
-              "summary": "{ value: string | number | boolean; label?: string; description?: string | undefined; item: any; }[] | undefined"
-            },
-            "defaultValue": {
-              "summary": "null"
-            },
-            "category": "props"
-          }
-        },
         "gap": {
           "name": "gap",
           "description": "",
@@ -539,6 +513,21 @@
             "category": "props"
           }
         },
+        "values": {
+          "name": "values",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "{ value: string | number | boolean; label?: string | undefined; description?: string | undefined; item: any; }[]",
+            "required": true
+          },
+          "table": {
+            "type": {
+              "summary": "{ value: string | number | boolean; label?: string; description?: string | undefined; item: any; }[]"
+            },
+            "category": "props"
+          }
+        },
         "update:modelValue": {
           "name": "update:modelValue",
           "description": "",
@@ -561,11 +550,11 @@
           "description": "",
           "type": {
             "name": "other",
-            "value": "LooseRequired<Readonly<ExtractPropTypes<{ gap: { type: PropType<string | number | string[] | number[] | null>; required: false; default: string; }; values: { type: PropType<{ value: string | number | boolean; label?: string | undefined; description?: string | undefined; item: any; }[]>; required: true; default: null; }; modelValue: { type: PropType<string | number | boolean | null>; required: false; default: number; }; color: { type: PropType<string>; required: false; default: ColorEnum; }; disabled: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>"
+            "value": "LooseRequired<Readonly<ExtractPropTypes<{ gap: { type: PropType<string | number | string[] | number[] | null>; required: false; default: string; }; values: { type: PropType<{ value: string | number | boolean; label?: string | undefined; description?: string | undefined; item: any; }[]>; required: true; }; modelValue: { type: PropType<string | number | boolean | null>; required: false; default: number; }; color: { type: PropType<string>; required: false; default: ColorEnum; }; disabled: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>"
           },
           "table": {
             "type": {
-              "summary": "LooseRequired<Readonly<ExtractPropTypes<{ gap: { type: PropType<string | number | string[] | number[] | null>; required: false; default: string; }; values: { type: PropType<{ value: string | number | boolean; label?: string; description?: string | undefined; item: any; }[]>; required: true; default: null; }; modelValue: { type: PropType<string | number | boolean | null>; required: false; default: number; }; color: { type: PropType<string>; required: false; default: ColorEnum; }; disabled: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>"
+              "summary": "LooseRequired<Readonly<ExtractPropTypes<{ gap: { type: PropType<string | number | string[] | number[] | null>; required: false; default: string; }; values: { type: PropType<{ value: string | number | boolean; label?: string; description?: string | undefined; item: any; }[]>; required: true; }; modelValue: { type: PropType<string | number | boolean | null>; required: false; default: number; }; color: { type: PropType<string>; required: false; default: ColorEnum; }; disabled: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>"
             },
             "category": "exposed"
           },
@@ -608,7 +597,7 @@
           }
         }
       },
-      "apiDescription": "## Models\n\nTwo-way bindings. Bind each one with the `v-model` syntax shown next to it — do not pass the prop and listen to its `update:` event separately.\n\n```\nexport type FSRadioGroupModels = {\n  /** @default 0 */\n  modelValue?: string | number | boolean | null; // v-model=\"...\"\n}\n```\n\n## Props\n\n```\nexport type FSRadioGroupProps = {\n  /** @default null */\n  values: { value: string | number | boolean; label?: string; description?: string | undefined; item: any; }[] | undefined;\n  /** @default \"8px\" */\n  gap?: string | number | string[] | number[] | null;\n  /** @default false */\n  disabled?: boolean;\n  /** @default ColorEnum.Primary */\n  color?: string;\n}\n```\n\n## Events\n\n```\nexport type FSRadioGroupEvents = {\n  \"update:modelValue\": any[];\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSRadioGroupExposed = {\n  props: LooseRequired<Readonly<ExtractPropTypes<{ gap: { type: PropType<string | number | string[] | number[] | null>; required: false; default: string; }; values: { type: PropType<{ value: string | number | boolean; label?: string | undefined; description?: string | undefined; item: any; }[]>; required: true; default: null; }; modelValue: { type: PropType<string | number | boolean | null>; required: false; default: number; }; color: { type: PropType<string>; required: false; default: ColorEnum; }; disabled: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>;\n  isSelected: (item: string | number | boolean) => boolean;\n  onToggle: (item: string | number | boolean) => void;\n}\n```",
+      "apiDescription": "## Models\n\nTwo-way bindings. Bind each one with the `v-model` syntax shown next to it — do not pass the prop and listen to its `update:` event separately.\n\n```\nexport type FSRadioGroupModels = {\n  /** @default 0 */\n  modelValue?: string | number | boolean | null; // v-model=\"...\"\n}\n```\n\n## Props\n\n```\nexport type FSRadioGroupProps = {\n  /** @default \"8px\" */\n  gap?: string | number | string[] | number[] | null;\n  /** @default false */\n  disabled?: boolean;\n  /** @default ColorEnum.Primary */\n  color?: string;\n  values: { value: string | number | boolean; label?: string; description?: string | undefined; item: any; }[];\n}\n```\n\n## Events\n\n```\nexport type FSRadioGroupEvents = {\n  \"update:modelValue\": any[];\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSRadioGroupExposed = {\n  props: LooseRequired<Readonly<ExtractPropTypes<{ gap: { type: PropType<string | number | string[] | number[] | null>; required: false; default: string; }; values: { type: PropType<{ value: string | number | boolean; label?: string | undefined; description?: string | undefined; item: any; }[]>; required: true; }; modelValue: { type: PropType<string | number | boolean | null>; required: false; default: number; }; color: { type: PropType<string>; required: false; default: ColorEnum; }; disabled: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>;\n  isSelected: (item: string | number | boolean) => boolean;\n  onToggle: (item: string | number | boolean) => void;\n}\n```",
       "renderer": "vue3"
     }
   }

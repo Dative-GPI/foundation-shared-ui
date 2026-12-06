@@ -91,12 +91,13 @@
             "description": "",
             "tags": [],
             "required": false,
-            "type": "AggregationType[] | undefined",
+            "type": "AggregationType[] | null | undefined",
             "schema": {
               "kind": "enum",
-              "type": "AggregationType[] | undefined",
+              "type": "AggregationType[] | null | undefined",
               "schema": [
                 "undefined",
+                "null",
                 {
                   "kind": "array",
                   "type": "AggregationType[]"
@@ -476,13 +477,24 @@
           "name": "allowedAggregation",
           "description": "",
           "type": {
-            "name": "other",
-            "value": "AggregationType[] | undefined",
+            "name": "union",
+            "value": [
+              {
+                "name": "other",
+                "value": "null",
+                "required": false
+              },
+              {
+                "name": "other",
+                "value": "AggregationType[]",
+                "required": false
+              }
+            ],
             "required": false
           },
           "table": {
             "type": {
-              "summary": "AggregationType[]"
+              "summary": "AggregationType[] | null"
             },
             "defaultValue": {
               "summary": "null"
@@ -539,7 +551,7 @@
           }
         }
       },
-      "apiDescription": "## Models\n\nTwo-way bindings. Bind each one with the `v-model` syntax shown next to it — do not pass the prop and listen to its `update:` event separately.\n\n```\nexport type FSAggregationSelectorModels = {\n  /** @default null */\n  modelValue?: AggregationType | null; // v-model=\"...\"\n}\n```\n\n## Props\n\n```\nexport type FSAggregationSelectorProps = {\n  /** @default null */\n  allowedAggregation?: AggregationType[];\n  label?: string;\n}\n```\n\n## Events\n\n```\nexport type FSAggregationSelectorEvents = {\n  \"update:modelValue\": any[];\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSAggregationSelectorExposed = {\n  aggregationTypeItems: { id: any; label: string; }[];\n}\n```",
+      "apiDescription": "## Models\n\nTwo-way bindings. Bind each one with the `v-model` syntax shown next to it — do not pass the prop and listen to its `update:` event separately.\n\n```\nexport type FSAggregationSelectorModels = {\n  /** @default null */\n  modelValue?: AggregationType | null; // v-model=\"...\"\n}\n```\n\n## Props\n\n```\nexport type FSAggregationSelectorProps = {\n  /** @default null */\n  allowedAggregation?: AggregationType[] | null;\n  label?: string;\n}\n```\n\n## Events\n\n```\nexport type FSAggregationSelectorEvents = {\n  \"update:modelValue\": any[];\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSAggregationSelectorExposed = {\n  aggregationTypeItems: { id: any; label: string; }[];\n}\n```",
       "renderer": "vue3"
     }
   }

@@ -60,12 +60,13 @@
             "description": "",
             "tags": [],
             "required": false,
-            "type": "FolderFilters | undefined",
+            "type": "FolderFilters | null | undefined",
             "schema": {
               "kind": "enum",
-              "type": "FolderFilters | undefined",
+              "type": "FolderFilters | null | undefined",
               "schema": [
                 "undefined",
+                "null",
                 {
                   "kind": "object",
                   "type": "FolderFilters"
@@ -351,10 +352,10 @@
         "exposed": [
           {
             "name": "props",
-            "type": "LooseRequired<Readonly<ExtractPropTypes<{ folderFilters: { type: PropType<FolderFilters>; required: false; default: null; }; exclude: { type: PropType<string | null>; required: false; default: null; }; modelValue: { type: PropType<string | string[] | null>; required: false; default: null; }; multiple: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>",
+            "type": "LooseRequired<Readonly<ExtractPropTypes<{ folderFilters: { type: PropType<FolderFilters | null>; required: false; default: null; }; exclude: { type: PropType<string | null>; required: false; default: null; }; modelValue: { type: PropType<string | string[] | null>; required: false; default: null; }; multiple: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>",
             "description": "",
             "tags": [],
-            "schema": "LooseRequired<Readonly<ExtractPropTypes<{ folderFilters: { type: PropType<FolderFilters>; required: false; default: null; }; exclude: { type: PropType<string | null>; required: false; default: null; }; modelValue: { type: PropType<string | string[] | null>; required: false; default: null; }; multiple: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>",
+            "schema": "LooseRequired<Readonly<ExtractPropTypes<{ folderFilters: { type: PropType<FolderFilters | null>; required: false; default: null; }; exclude: { type: PropType<string | null>; required: false; default: null; }; modelValue: { type: PropType<string | string[] | null>; required: false; default: null; }; multiple: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>",
             "declarations": []
           },
           {
@@ -452,14 +453,24 @@
           "name": "folderFilters",
           "description": "",
           "type": {
-            "name": "object",
-            "value": {},
+            "name": "union",
+            "value": [
+              {
+                "name": "other",
+                "value": "null",
+                "required": false
+              },
+              {
+                "name": "object",
+                "value": {},
+                "required": false
+              }
+            ],
             "required": false
           },
           "table": {
             "type": {
-              "summary": "FolderFilters",
-              "detail": "FolderFilters {\n  parentId?: string | null\n  root?: boolean | null\n  search?: string | null\n  foldersIds?: string[] | null\n}"
+              "summary": "FolderFilters | null"
             },
             "defaultValue": {
               "summary": "null"
@@ -517,11 +528,11 @@
           "description": "",
           "type": {
             "name": "other",
-            "value": "LooseRequired<Readonly<ExtractPropTypes<{ folderFilters: { type: PropType<FolderFilters>; required: false; default: null; }; exclude: { type: PropType<string | null>; required: false; default: null; }; modelValue: { type: PropType<string | string[] | null>; required: false; default: null; }; multiple: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>"
+            "value": "LooseRequired<Readonly<ExtractPropTypes<{ folderFilters: { type: PropType<FolderFilters | null>; required: false; default: null; }; exclude: { type: PropType<string | null>; required: false; default: null; }; modelValue: { type: PropType<string | string[] | null>; required: false; default: null; }; multiple: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>"
           },
           "table": {
             "type": {
-              "summary": "LooseRequired<Readonly<ExtractPropTypes<{ folderFilters: { type: PropType<FolderFilters>; required: false; default: null; }; exclude: { type: PropType<string | null>; required: false; default: null; }; modelValue: { type: PropType<string | string[] | null>; required: false; default: null; }; multiple: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any); }> & {}>"
+              "summary": "LooseRequired<Readonly<ExtractPropTypes<{ folderFilters: { type: PropType<FolderFilters | null>; required: false; default: null; }; exclude: { type: PropType<string | null>; required: false; default: null; }; modelValue: { type: PropType<string | string[] | null>; required: false; default: null; }; multiple: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any); }> & {}>"
             },
             "category": "exposed"
           },
@@ -581,7 +592,7 @@
           }
         }
       },
-      "apiDescription": "## Models\n\nTwo-way bindings. Bind each one with the `v-model` syntax shown next to it — do not pass the prop and listen to its `update:` event separately.\n\n```\nexport type FSTreeViewFolderModels = {\n  /** @default null */\n  modelValue?: string | string[] | null; // v-model=\"...\"\n}\n```\n\n## Props\n\n```\nexport type FSTreeViewFolderProps = {\n  /** @default false */\n  multiple?: boolean;\n  /** @default null */\n  folderFilters?: FolderFilters;\n  /** @default null */\n  exclude?: string | null;\n}\n```\n\n## Events\n\n```\nexport type FSTreeViewFolderEvents = {\n  \"update:modelValue\": any[];\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSTreeViewFolderExposed = {\n  props: LooseRequired<Readonly<ExtractPropTypes<{ folderFilters: { type: PropType<FolderFilters>; required: false; default: null; }; exclude: { type: PropType<string | null>; required: false; default: null; }; modelValue: { type: PropType<string | string[] | null>; required: false; default: null; }; multiple: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>;\n  fetchingFolders: boolean;\n  folders: FolderInfos[];\n  onUpdate: (value: string | string[] | null) => void;\n}\n```",
+      "apiDescription": "## Models\n\nTwo-way bindings. Bind each one with the `v-model` syntax shown next to it — do not pass the prop and listen to its `update:` event separately.\n\n```\nexport type FSTreeViewFolderModels = {\n  /** @default null */\n  modelValue?: string | string[] | null; // v-model=\"...\"\n}\n```\n\n## Props\n\n```\nexport type FSTreeViewFolderProps = {\n  /** @default false */\n  multiple?: boolean;\n  /** @default null */\n  folderFilters?: FolderFilters | null;\n  /** @default null */\n  exclude?: string | null;\n}\n```\n\n## Events\n\n```\nexport type FSTreeViewFolderEvents = {\n  \"update:modelValue\": any[];\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSTreeViewFolderExposed = {\n  props: LooseRequired<Readonly<ExtractPropTypes<{ folderFilters: { type: PropType<FolderFilters | null>; required: false; default: null; }; exclude: { type: PropType<string | null>; required: false; default: null; }; modelValue: { type: PropType<string | string[] | null>; required: false; default: null; }; multiple: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>;\n  fetchingFolders: boolean;\n  folders: FolderInfos[];\n  onUpdate: (value: string | string[] | null) => void;\n}\n```",
       "renderer": "vue3"
     }
   }

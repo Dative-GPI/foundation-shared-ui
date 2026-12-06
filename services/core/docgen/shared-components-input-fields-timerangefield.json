@@ -122,12 +122,13 @@
             "description": "",
             "tags": [],
             "required": false,
-            "type": "string[] | undefined",
+            "type": "string[] | null | undefined",
             "schema": {
               "kind": "enum",
-              "type": "string[] | undefined",
+              "type": "string[] | null | undefined",
               "schema": [
                 "undefined",
+                "null",
                 {
                   "kind": "array",
                   "type": "string[]"
@@ -177,27 +178,6 @@
             "declarations": []
           },
           {
-            "name": "modelValue",
-            "global": false,
-            "default": "null",
-            "description": "",
-            "tags": [],
-            "required": true,
-            "type": "DateTimeRange | undefined",
-            "schema": {
-              "kind": "enum",
-              "type": "DateTimeRange | undefined",
-              "schema": [
-                "undefined",
-                {
-                  "kind": "object",
-                  "type": "DateTimeRange"
-                }
-              ]
-            },
-            "declarations": []
-          },
-          {
             "name": "showVariant",
             "global": false,
             "default": "false",
@@ -234,6 +214,19 @@
             "required": false,
             "type": "unknown",
             "schema": "unknown",
+            "declarations": []
+          },
+          {
+            "name": "modelValue",
+            "global": false,
+            "description": "",
+            "tags": [],
+            "required": true,
+            "type": "DateTimeRange",
+            "schema": {
+              "kind": "object",
+              "type": "DateTimeRange"
+            },
             "declarations": []
           },
           {
@@ -474,10 +467,10 @@
         "exposed": [
           {
             "name": "props",
-            "type": "LooseRequired<Readonly<ExtractPropTypes<{ label: { type: PropType<string | null>; required: false; default: null; }; description: { type: PropType<string | null>; required: false; default: null; }; modelValue: { type: PropType<DateTimeRange>; required: true; default: null; }; hideHeader: { type: BooleanConstructor; required: false; default: boolean; }; required: { type: BooleanConstructor; required: false; default: boolean; }; rules: { type: PropType<any[]>; required: false; default: () => never[]; }; messages: { type: PropType<string[]>; required: false; default: null; }; disabled: { type: BooleanConstructor; required: false; default: boolean; }; showVariant: { type: BooleanConstructor; required: false; default: boolean; }; maxWidth: { type: PropType<string | number | string[] | number[] | null>; required: false; default: null; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>",
+            "type": "LooseRequired<Readonly<ExtractPropTypes<{ label: { type: PropType<string | null>; required: false; default: null; }; description: { type: PropType<string | null>; required: false; default: null; }; modelValue: { type: PropType<DateTimeRange>; required: true; }; hideHeader: { type: BooleanConstructor; required: false; default: boolean; }; required: { type: BooleanConstructor; required: false; default: boolean; }; rules: { type: PropType<any[]>; required: false; default: () => never[]; }; messages: { type: PropType<string[] | null>; required: false; default: null; }; disabled: { type: BooleanConstructor; required: false; default: boolean; }; showVariant: { type: BooleanConstructor; required: false; default: boolean; }; maxWidth: { type: PropType<string | number | string[] | number[] | null>; required: false; default: null; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>",
             "description": "",
             "tags": [],
-            "schema": "LooseRequired<Readonly<ExtractPropTypes<{ label: { type: PropType<string | null>; required: false; default: null; }; description: { type: PropType<string | null>; required: false; default: null; }; modelValue: { type: PropType<DateTimeRange>; required: true; default: null; }; hideHeader: { type: BooleanConstructor; required: false; default: boolean; }; required: { type: BooleanConstructor; required: false; default: boolean; }; rules: { type: PropType<any[]>; required: false; default: () => never[]; }; messages: { type: PropType<string[]>; required: false; default: null; }; disabled: { type: BooleanConstructor; required: false; default: boolean; }; showVariant: { type: BooleanConstructor; required: false; default: boolean; }; maxWidth: { type: PropType<string | number | string[] | number[] | null>; required: false; default: null; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>",
+            "schema": "LooseRequired<Readonly<ExtractPropTypes<{ label: { type: PropType<string | null>; required: false; default: null; }; description: { type: PropType<string | null>; required: false; default: null; }; modelValue: { type: PropType<DateTimeRange>; required: true; }; hideHeader: { type: BooleanConstructor; required: false; default: boolean; }; required: { type: BooleanConstructor; required: false; default: boolean; }; rules: { type: PropType<any[]>; required: false; default: () => never[]; }; messages: { type: PropType<string[] | null>; required: false; default: null; }; disabled: { type: BooleanConstructor; required: false; default: boolean; }; showVariant: { type: BooleanConstructor; required: false; default: boolean; }; maxWidth: { type: PropType<string | number | string[] | number[] | null>; required: false; default: null; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>",
             "declarations": []
           },
           {
@@ -761,13 +754,24 @@
           "name": "messages",
           "description": "",
           "type": {
-            "name": "other",
-            "value": "string[] | undefined",
+            "name": "union",
+            "value": [
+              {
+                "name": "other",
+                "value": "null",
+                "required": false
+              },
+              {
+                "name": "other",
+                "value": "string[]",
+                "required": false
+              }
+            ],
             "required": false
           },
           "table": {
             "type": {
-              "summary": "string[]"
+              "summary": "string[] | null"
             },
             "defaultValue": {
               "summary": "null"
@@ -810,25 +814,6 @@
             "category": "props"
           }
         },
-        "modelValue": {
-          "name": "modelValue",
-          "description": "",
-          "type": {
-            "name": "object",
-            "value": {},
-            "required": true
-          },
-          "table": {
-            "type": {
-              "summary": "DateTimeRange",
-              "detail": "DateTimeRange {\n  startDay: Days\n  startHour: number\n  startMinute: number\n  endDay: Days\n  endHour: number\n  endMinute: number\n  variant?: DateType\n}"
-            },
-            "defaultValue": {
-              "summary": "null"
-            },
-            "category": "props"
-          }
-        },
         "showVariant": {
           "name": "showVariant",
           "description": "",
@@ -842,6 +827,22 @@
             },
             "defaultValue": {
               "summary": "false"
+            },
+            "category": "props"
+          }
+        },
+        "modelValue": {
+          "name": "modelValue",
+          "description": "",
+          "type": {
+            "name": "object",
+            "value": {},
+            "required": true
+          },
+          "table": {
+            "type": {
+              "summary": "DateTimeRange",
+              "detail": "DateTimeRange {\n  startDay: Days\n  startHour: number\n  startMinute: number\n  endDay: Days\n  endHour: number\n  endMinute: number\n  variant?: DateType\n}"
             },
             "category": "props"
           }
@@ -868,11 +869,11 @@
           "description": "",
           "type": {
             "name": "other",
-            "value": "LooseRequired<Readonly<ExtractPropTypes<{ label: { type: PropType<string | null>; required: false; default: null; }; description: { type: PropType<string | null>; required: false; default: null; }; modelValue: { type: PropType<DateTimeRange>; required: true; default: null; }; hideHeader: { type: BooleanConstructor; required: false; default: boolean; }; required: { type: BooleanConstructor; required: false; default: boolean; }; rules: { type: PropType<any[]>; required: false; default: () => never[]; }; messages: { type: PropType<string[]>; required: false; default: null; }; disabled: { type: BooleanConstructor; required: false; default: boolean; }; showVariant: { type: BooleanConstructor; required: false; default: boolean; }; maxWidth: { type: PropType<string | number | string[] | number[] | null>; required: false; default: null; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>"
+            "value": "LooseRequired<Readonly<ExtractPropTypes<{ label: { type: PropType<string | null>; required: false; default: null; }; description: { type: PropType<string | null>; required: false; default: null; }; modelValue: { type: PropType<DateTimeRange>; required: true; }; hideHeader: { type: BooleanConstructor; required: false; default: boolean; }; required: { type: BooleanConstructor; required: false; default: boolean; }; rules: { type: PropType<any[]>; required: false; default: () => never[]; }; messages: { type: PropType<string[] | null>; required: false; default: null; }; disabled: { type: BooleanConstructor; required: false; default: boolean; }; showVariant: { type: BooleanConstructor; required: false; default: boolean; }; maxWidth: { type: PropType<string | number | string[] | number[] | null>; required: false; default: null; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>"
           },
           "table": {
             "type": {
-              "summary": "LooseRequired<Readonly<ExtractPropTypes<{ label: { type: PropType<string | null>; required: false; default: null; }; description: { type: PropType<string | null>; required: false; default: null; }; modelValue: { type: PropType<DateTimeRange>; required: true; default: null; }; hideHeader: { type: BooleanConstructor; required: false; default: boolean; }; required: { type: BooleanConstructor; required: false; default: boolean; }; rules: { type: PropType<any[]>; required: false; default: () => never[]; }; messages: { type: PropType<string[]>; required: false; default: null; }; disabled: { type: BooleanConstructor; required: false; default: boolean; }; showVariant: { type: BooleanConstructor; required: false; default: boolean; }; maxWidth: { type: PropType<string | number | string[] | number[] | null>; required: false; default: null; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any); }> & {}>"
+              "summary": "LooseRequired<Readonly<ExtractPropTypes<{ label: { type: PropType<string | null>; required: false; default: null; }; description: { type: PropType<string | null>; required: false; default: null; }; modelValue: { type: PropType<DateTimeRange>; required: true; }; hideHeader: { type: BooleanConstructor; required: false; default: boolean; }; required: { type: BooleanConstructor; required: false; default: boolean; }; rules: { type: PropType<any[]>; required: false; default: () => never[]; }; messages: { type: PropType<string[] | null>; required: false; default: null; }; disabled: { type: BooleanConstructor; required: false; default: boolean; }; showVariant: { type: BooleanConstructor; required: false; default: boolean; }; maxWidth: { type: PropType<string | number | string[] | number[] | null>; required: false; default: null; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any); }> & {}>"
             },
             "category": "exposed"
           },
@@ -1102,7 +1103,7 @@
           }
         }
       },
-      "apiDescription": "## Models\n\nTwo-way bindings. Bind each one with the `v-model` syntax shown next to it — do not pass the prop and listen to its `update:` event separately.\n\n```\nexport type FSTimeRangeFieldModels = {\n  /** @default null */\n  modelValue: DateTimeRange; // v-model=\"...\"\n}\n```\n\n## Props\n\n```\nexport type FSTimeRangeFieldProps = {\n  /** @default null */\n  label?: string | null;\n  /** @default false */\n  required?: boolean;\n  /** @default null */\n  maxWidth?: string | number | string[] | number[] | null;\n  /** @default null */\n  description?: string | null;\n  /** @default false */\n  hideHeader?: boolean;\n  /** @default null */\n  messages?: string[];\n  /** @default [] */\n  rules?: any[];\n  /** @default false */\n  disabled?: boolean;\n  /** @default false */\n  showVariant?: boolean;\n}\n```\n\n## Events\n\n```\nexport type FSTimeRangeFieldEvents = {\n  \"update:modelValue\": any[];\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSTimeRangeFieldExposed = {\n  props: LooseRequired<Readonly<ExtractPropTypes<{ label: { type: PropType<string | null>; required: false; default: null; }; description: { type: PropType<string | null>; required: false; default: null; }; modelValue: { type: PropType<DateTimeRange>; required: true; default: null; }; hideHeader: { type: BooleanConstructor; required: false; default: boolean; }; required: { type: BooleanConstructor; required: false; default: boolean; }; rules: { type: PropType<any[]>; required: false; default: () => never[]; }; messages: { type: PropType<string[]>; required: false; default: null; }; disabled: { type: BooleanConstructor; required: false; default: boolean; }; showVariant: { type: BooleanConstructor; required: false; default: boolean; }; maxWidth: { type: PropType<string | number | string[] | number[] | null>; required: false; default: null; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>;\n  dateTypeItems: { id: DateType; label: string; }[];\n  validateOn: \"input\" | \"submit\";\n  daysItems: { id: number; label: string; }[];\n  ColorEnum: typeof ColorEnum;\n  startTime: number;\n  realTime: DateTimeRange;\n  DateType: typeof DateType;\n  endTime: number;\n  onChangeHourStart: (value: number) => void;\n  onChangeDayStart: (value: number) => void;\n  onChangeHourEnd: (value: number) => void;\n  onUpdateVariant: (value: DateType) => void;\n  onChangeDayEnd: (value: number) => void;\n}\n```",
+      "apiDescription": "## Models\n\nTwo-way bindings. Bind each one with the `v-model` syntax shown next to it — do not pass the prop and listen to its `update:` event separately.\n\n```\nexport type FSTimeRangeFieldModels = {\n  modelValue: DateTimeRange; // v-model=\"...\"\n}\n```\n\n## Props\n\n```\nexport type FSTimeRangeFieldProps = {\n  /** @default null */\n  label?: string | null;\n  /** @default false */\n  required?: boolean;\n  /** @default null */\n  maxWidth?: string | number | string[] | number[] | null;\n  /** @default null */\n  description?: string | null;\n  /** @default false */\n  hideHeader?: boolean;\n  /** @default null */\n  messages?: string[] | null;\n  /** @default [] */\n  rules?: any[];\n  /** @default false */\n  disabled?: boolean;\n  /** @default false */\n  showVariant?: boolean;\n}\n```\n\n## Events\n\n```\nexport type FSTimeRangeFieldEvents = {\n  \"update:modelValue\": any[];\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSTimeRangeFieldExposed = {\n  props: LooseRequired<Readonly<ExtractPropTypes<{ label: { type: PropType<string | null>; required: false; default: null; }; description: { type: PropType<string | null>; required: false; default: null; }; modelValue: { type: PropType<DateTimeRange>; required: true; }; hideHeader: { type: BooleanConstructor; required: false; default: boolean; }; required: { type: BooleanConstructor; required: false; default: boolean; }; rules: { type: PropType<any[]>; required: false; default: () => never[]; }; messages: { type: PropType<string[] | null>; required: false; default: null; }; disabled: { type: BooleanConstructor; required: false; default: boolean; }; showVariant: { type: BooleanConstructor; required: false; default: boolean; }; maxWidth: { type: PropType<string | number | string[] | number[] | null>; required: false; default: null; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>;\n  dateTypeItems: { id: DateType; label: string; }[];\n  validateOn: \"input\" | \"submit\";\n  daysItems: { id: number; label: string; }[];\n  ColorEnum: typeof ColorEnum;\n  startTime: number;\n  realTime: DateTimeRange;\n  DateType: typeof DateType;\n  endTime: number;\n  onChangeHourStart: (value: number) => void;\n  onChangeDayStart: (value: number) => void;\n  onChangeHourEnd: (value: number) => void;\n  onUpdateVariant: (value: DateType) => void;\n  onChangeDayEnd: (value: number) => void;\n}\n```",
       "renderer": "vue3"
     }
   }

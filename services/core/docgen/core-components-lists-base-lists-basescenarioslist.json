@@ -90,12 +90,13 @@
             "description": "",
             "tags": [],
             "required": false,
-            "type": "ScenarioOrganisationTypeFilters | undefined",
+            "type": "ScenarioOrganisationTypeFilters | null | undefined",
             "schema": {
               "kind": "enum",
-              "type": "ScenarioOrganisationTypeFilters | undefined",
+              "type": "ScenarioOrganisationTypeFilters | null | undefined",
               "schema": [
                 "undefined",
+                "null",
                 {
                   "kind": "object",
                   "type": "ScenarioOrganisationTypeFilters"
@@ -111,12 +112,13 @@
             "description": "",
             "tags": [],
             "required": false,
-            "type": "ScenarioOrganisationFilters | undefined",
+            "type": "ScenarioOrganisationFilters | null | undefined",
             "schema": {
               "kind": "enum",
-              "type": "ScenarioOrganisationFilters | undefined",
+              "type": "ScenarioOrganisationFilters | null | undefined",
               "schema": [
                 "undefined",
+                "null",
                 {
                   "kind": "object",
                   "type": "ScenarioOrganisationFilters"
@@ -402,10 +404,10 @@
         "exposed": [
           {
             "name": "props",
-            "type": "LooseRequired<Readonly<ExtractPropTypes<{ tableCode: { type: PropType<string | null>; required: false; default: null; }; modelValue: { type: PropType<string[]>; default: () => never[]; required: false; }; scenarioOrganisationFilters: { type: PropType<ScenarioOrganisationFilters>; required: false; default: null; }; scenarioOrganisationTypeFilters: { type: PropType<ScenarioOrganisationTypeFilters>; required: false; default: null; }; showAssociation: { type: BooleanConstructor; required: false; default: boolean; }; scope: { type: PropType<ApplicationScope>; required: false; default: ApplicationScope; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>",
+            "type": "LooseRequired<Readonly<ExtractPropTypes<{ tableCode: { type: PropType<string | null>; required: false; default: null; }; modelValue: { type: PropType<string[]>; default: () => never[]; required: false; }; scenarioOrganisationFilters: { type: PropType<ScenarioOrganisationFilters | null>; required: false; default: null; }; scenarioOrganisationTypeFilters: { type: PropType<ScenarioOrganisationTypeFilters | null>; required: false; default: null; }; showAssociation: { type: BooleanConstructor; required: false; default: boolean; }; scope: { type: PropType<ApplicationScope>; required: false; default: ApplicationScope; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>",
             "description": "",
             "tags": [],
-            "schema": "LooseRequired<Readonly<ExtractPropTypes<{ tableCode: { type: PropType<string | null>; required: false; default: null; }; modelValue: { type: PropType<string[]>; default: () => never[]; required: false; }; scenarioOrganisationFilters: { type: PropType<ScenarioOrganisationFilters>; required: false; default: null; }; scenarioOrganisationTypeFilters: { type: PropType<ScenarioOrganisationTypeFilters>; required: false; default: null; }; showAssociation: { type: BooleanConstructor; required: false; default: boolean; }; scope: { type: PropType<ApplicationScope>; required: false; default: ApplicationScope; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>",
+            "schema": "LooseRequired<Readonly<ExtractPropTypes<{ tableCode: { type: PropType<string | null>; required: false; default: null; }; modelValue: { type: PropType<string[]>; default: () => never[]; required: false; }; scenarioOrganisationFilters: { type: PropType<ScenarioOrganisationFilters | null>; required: false; default: null; }; scenarioOrganisationTypeFilters: { type: PropType<ScenarioOrganisationTypeFilters | null>; required: false; default: null; }; showAssociation: { type: BooleanConstructor; required: false; default: boolean; }; scope: { type: PropType<ApplicationScope>; required: false; default: ApplicationScope; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>",
             "declarations": []
           },
           {
@@ -633,14 +635,24 @@
           "name": "scenarioOrganisationTypeFilters",
           "description": "",
           "type": {
-            "name": "object",
-            "value": {},
+            "name": "union",
+            "value": [
+              {
+                "name": "other",
+                "value": "null",
+                "required": false
+              },
+              {
+                "name": "object",
+                "value": {},
+                "required": false
+              }
+            ],
             "required": false
           },
           "table": {
             "type": {
-              "summary": "ScenarioOrganisationTypeFilters",
-              "detail": "ScenarioOrganisationTypeFilters {\n  modelId?: string | null\n  draft?: boolean | null\n}"
+              "summary": "ScenarioOrganisationTypeFilters | null"
             },
             "defaultValue": {
               "summary": "null"
@@ -652,14 +664,24 @@
           "name": "scenarioOrganisationFilters",
           "description": "",
           "type": {
-            "name": "object",
-            "value": {},
+            "name": "union",
+            "value": [
+              {
+                "name": "other",
+                "value": "null",
+                "required": false
+              },
+              {
+                "name": "object",
+                "value": {},
+                "required": false
+              }
+            ],
             "required": false
           },
           "table": {
             "type": {
-              "summary": "ScenarioOrganisationFilters",
-              "detail": "ScenarioOrganisationFilters {\n  modelId?: string | null\n  draft?: boolean | null\n}"
+              "summary": "ScenarioOrganisationFilters | null"
             },
             "defaultValue": {
               "summary": "null"
@@ -706,11 +728,11 @@
           "description": "",
           "type": {
             "name": "other",
-            "value": "LooseRequired<Readonly<ExtractPropTypes<{ tableCode: { type: PropType<string | null>; required: false; default: null; }; modelValue: { type: PropType<string[]>; default: () => never[]; required: false; }; scenarioOrganisationFilters: { type: PropType<ScenarioOrganisationFilters>; required: false; default: null; }; scenarioOrganisationTypeFilters: { type: PropType<ScenarioOrganisationTypeFilters>; required: false; default: null; }; showAssociation: { type: BooleanConstructor; required: false; default: boolean; }; scope: { type: PropType<ApplicationScope>; required: false; default: ApplicationScope; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>"
+            "value": "LooseRequired<Readonly<ExtractPropTypes<{ tableCode: { type: PropType<string | null>; required: false; default: null; }; modelValue: { type: PropType<string[]>; default: () => never[]; required: false; }; scenarioOrganisationFilters: { type: PropType<ScenarioOrganisationFilters | null>; required: false; default: null; }; scenarioOrganisationTypeFilters: { type: PropType<ScenarioOrganisationTypeFilters | null>; required: false; default: null; }; showAssociation: { type: BooleanConstructor; required: false; default: boolean; }; scope: { type: PropType<ApplicationScope>; required: false; default: ApplicationScope; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>"
           },
           "table": {
             "type": {
-              "summary": "LooseRequired<Readonly<ExtractPropTypes<{ tableCode: { type: PropType<string | null>; required: false; default: null; }; modelValue: { type: PropType<string[]>; default: () => never[]; required: false; }; scenarioOrganisationFilters: { type: PropType<ScenarioOrganisationFilters>; required: false; default: null; }; scenarioOrganisationTypeFilters: { type: PropType<ScenarioOrganisationTypeFilters>; required: false; default: null; }; showAssociation: { type: BooleanConstructor; required: false; default: boolean; }; scope: { type: PropType<ApplicationScope>; required: false; default: ApplicationScope; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any); }> & {}>"
+              "summary": "LooseRequired<Readonly<ExtractPropTypes<{ tableCode: { type: PropType<string | null>; required: false; default: null; }; modelValue: { type: PropType<string[]>; default: () => never[]; required: false; }; scenarioOrganisationFilters: { type: PropType<ScenarioOrganisationFilters | null>; required: false; default: null; }; scenarioOrganisationTypeFilters: { type: PropType<ScenarioOrganisationTypeFilters | null>; required: false; default: null; }; showAssociation: { type: BooleanConstructor; required: false; default: boolean; }; scope: { type: PropType<ApplicationScope>; required: false; default: ApplicationScope; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any); }> & {}>"
             },
             "category": "exposed"
           },
@@ -906,7 +928,7 @@
           }
         }
       },
-      "apiDescription": "## Models\n\nTwo-way bindings. Bind each one with the `v-model` syntax shown next to it — do not pass the prop and listen to its `update:` event separately.\n\n```\nexport type FSBaseScenariosListModels = {\n  /** @default [] */\n  modelValue?: string[]; // v-model=\"...\"\n}\n```\n\n## Props\n\n```\nexport type FSBaseScenariosListProps = {\n  /** @default ApplicationScope.None */\n  scope?: ApplicationScope;\n  /** @default null */\n  tableCode?: string | null;\n  /** @default null */\n  scenarioOrganisationTypeFilters?: ScenarioOrganisationTypeFilters;\n  /** @default null */\n  scenarioOrganisationFilters?: ScenarioOrganisationFilters;\n  /** @default true */\n  showAssociation?: boolean;\n}\n```\n\n## Events\n\n```\nexport type FSBaseScenariosListEvents = {\n  \"update:modelValue\": any[];\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSBaseScenariosListExposed = {\n  props: LooseRequired<Readonly<ExtractPropTypes<{ tableCode: { type: PropType<string | null>; required: false; default: null; }; modelValue: { type: PropType<string[]>; default: () => never[]; required: false; }; scenarioOrganisationFilters: { type: PropType<ScenarioOrganisationFilters>; required: false; default: null; }; scenarioOrganisationTypeFilters: { type: PropType<ScenarioOrganisationTypeFilters>; required: false; default: null; }; showAssociation: { type: BooleanConstructor; required: false; default: boolean; }; scope: { type: PropType<ApplicationScope>; required: false; default: ApplicationScope; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>;\n  fetchingScenarioOrganisationTypes: boolean;\n  fetchingScenarioOrganisations: boolean;\n  scenarioOrganisationTypes: ScenarioOrganisationTypeInfos[];\n  scenarioOrganisations: ScenarioOrganisationInfos[];\n  headerAssociation: { columnId: string; text: string; value: string; sortable: boolean; filterable: boolean; index: number; hidden: boolean; }[] | undefined;\n  ApplicationScope: typeof ApplicationScope;\n  headersOptions: { criticity: { fixedFilters: { value: any; text: string; }[]; methodFilter: (value: Criticity, item: Criticity) => boolean; }; };\n  AlertTools: { statusIcon(value: AlertStatus): string; statusLabel(value: AlertStatus): string; statusAlternativeColor(value: AlertStatus): string; statusAlternativeIcon(value: AlertStatus): string; criticityColor(value: Criticity): ColorEnum; criticityIcon(value: Criticity): string; criticityLabel(value: Criticity): string; statusColor(status: AlertStatus): ColorEnum; formatValue(value: string): string | number; };\n  ColorEnum: typeof ColorEnum;\n  scenarios: { id: string; modelId: string | null; dataCategoryId: string | null; dataCategoryLabel: string; scenarioId: string; scope: ApplicationScope; label: string; modelLabel: string; code: string; icon: string; tags: string[]; criticity: Criticity; parameters: ScenarioParameter[]; }[];\n  routerLink: (item: any) => Partial<RouteLocation>;\n}\n```",
+      "apiDescription": "## Models\n\nTwo-way bindings. Bind each one with the `v-model` syntax shown next to it — do not pass the prop and listen to its `update:` event separately.\n\n```\nexport type FSBaseScenariosListModels = {\n  /** @default [] */\n  modelValue?: string[]; // v-model=\"...\"\n}\n```\n\n## Props\n\n```\nexport type FSBaseScenariosListProps = {\n  /** @default ApplicationScope.None */\n  scope?: ApplicationScope;\n  /** @default null */\n  tableCode?: string | null;\n  /** @default null */\n  scenarioOrganisationTypeFilters?: ScenarioOrganisationTypeFilters | null;\n  /** @default null */\n  scenarioOrganisationFilters?: ScenarioOrganisationFilters | null;\n  /** @default true */\n  showAssociation?: boolean;\n}\n```\n\n## Events\n\n```\nexport type FSBaseScenariosListEvents = {\n  \"update:modelValue\": any[];\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSBaseScenariosListExposed = {\n  props: LooseRequired<Readonly<ExtractPropTypes<{ tableCode: { type: PropType<string | null>; required: false; default: null; }; modelValue: { type: PropType<string[]>; default: () => never[]; required: false; }; scenarioOrganisationFilters: { type: PropType<ScenarioOrganisationFilters | null>; required: false; default: null; }; scenarioOrganisationTypeFilters: { type: PropType<ScenarioOrganisationTypeFilters | null>; required: false; default: null; }; showAssociation: { type: BooleanConstructor; required: false; default: boolean; }; scope: { type: PropType<ApplicationScope>; required: false; default: ApplicationScope; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>;\n  fetchingScenarioOrganisationTypes: boolean;\n  fetchingScenarioOrganisations: boolean;\n  scenarioOrganisationTypes: ScenarioOrganisationTypeInfos[];\n  scenarioOrganisations: ScenarioOrganisationInfos[];\n  headerAssociation: { columnId: string; text: string; value: string; sortable: boolean; filterable: boolean; index: number; hidden: boolean; }[] | undefined;\n  ApplicationScope: typeof ApplicationScope;\n  headersOptions: { criticity: { fixedFilters: { value: any; text: string; }[]; methodFilter: (value: Criticity, item: Criticity) => boolean; }; };\n  AlertTools: { statusIcon(value: AlertStatus): string; statusLabel(value: AlertStatus): string; statusAlternativeColor(value: AlertStatus): string; statusAlternativeIcon(value: AlertStatus): string; criticityColor(value: Criticity): ColorEnum; criticityIcon(value: Criticity): string; criticityLabel(value: Criticity): string; statusColor(status: AlertStatus): ColorEnum; formatValue(value: string): string | number; };\n  ColorEnum: typeof ColorEnum;\n  scenarios: { id: string; modelId: string | null; dataCategoryId: string | null; dataCategoryLabel: string; scenarioId: string; scope: ApplicationScope; label: string; modelLabel: string; code: string; icon: string; tags: string[]; criticity: Criticity; parameters: ScenarioParameter[]; }[];\n  routerLink: (item: any) => Partial<RouteLocation>;\n}\n```",
       "renderer": "vue3",
       "subcomponents": {
         "FSDataTable": {
