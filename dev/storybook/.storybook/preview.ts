@@ -1,4 +1,5 @@
 import { withVuetifyTheme } from "./withVuetifyTheme.decorator";
+import { withVModel } from "./withVModel.decorator";
 import { type Preview, setup } from "@storybook/vue3-vite";
 import { mockApp } from "../src/plugins/axiosmock";
 import type { App } from "vue";
@@ -73,5 +74,6 @@ export const globalTypes = {
   },
 };
 
-export const decorators = [withVuetifyTheme]
+// withVModel d'abord : il est le plus proche de la story, qui reçoit de lui les args et leurs mises à jour.
+export const decorators = [withVModel, withVuetifyTheme]
 export default preview;
