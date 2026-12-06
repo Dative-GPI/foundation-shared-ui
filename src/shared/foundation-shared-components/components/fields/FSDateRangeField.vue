@@ -56,8 +56,9 @@
         v-model="validForm"
       >
         <FSBaseField
+          :label="props.label"
+          :required="props.required"
           :maxWidth="null"
-          :hideHeader="validForm !== false"
           :rules="rangeRules"
           :validationValue="actualValue"
         >

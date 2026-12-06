@@ -15,8 +15,9 @@
         v-model="validForm"
       >
         <FSBaseField
+          :label="props.label"
+          :required="props.required"
           :maxWidth="null"
-          :hideHeader="validForm !== false"
           :rules="rangeRules"
           :validationValue="actualValue"
         >
@@ -89,6 +90,11 @@ export default defineComponent({
       type: String as PropType<ColorBase>,
       required: false,
       default: ColorEnum.Primary
+    },
+    required: {
+      type: Boolean,
+      required: false,
+      default: false
     },
     rules: {
       type: Array as PropType<any[]>,

@@ -42,9 +42,10 @@
     </template>
   </FSTextField>
   <FSDateTimeRangeDialog
-    :title="props.label"
+    :label="props.label"
     :submitButtonColor="props.color"
     :dialog="dialog"
+    :required="props.required"
     :rules="props.rules"
     :modelValue="props.modelValue"
     :color="props.color"

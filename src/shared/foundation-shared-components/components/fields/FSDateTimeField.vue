@@ -85,7 +85,6 @@
                   <FSBaseField
                     :label="props.label"
                     :required="props.required"
-                    :hideHeader="validForm !== false"
                     :rules="props.rules"
                     :validationValue="actualValue"
                   >
@@ -207,7 +206,6 @@
                   <FSBaseField
                     :label="props.label"
                     :required="props.required"
-                    :hideHeader="validForm !== false"
                     :rules="props.rules"
                     :validationValue="actualValue"
                   >

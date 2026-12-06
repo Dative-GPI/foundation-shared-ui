@@ -295,12 +295,14 @@ nothing reaches the parent before "Validate", and what you cancel is forgotten.
 - `FSDateTimeField`: "Validate" is disabled until a date is chosen. Validating a time alone emitted a date in 1970
   (story `…-datetimefield--validate-needs-date`).
 - `FSDateField`, `FSDateTimeField`, `FSDateRangeField`, `FSDateTimeRangeField`: the content of the dialog or menu is a
-  form, which "Validate" submits; they look as before. The field's `rules` are checked there: a date they reject shows their message in the dialog, which
+  form, which "Validate" submits. The field's label (and its `*` when required) shows above the calendar or the clock,
+  with the rules' messages next to it. The field's `rules` are checked there: a date they reject shows their message in the dialog, which
   stays open and emits nothing, and "Validate" is disabled until the date is valid again: you can no longer save a date
   the form then reports as invalid. Stories
   `…-datefield--rules-checked-on-validate`, `…-datetimefield--rules-checked-on-validate`,
   `…-daterangefield--rules-checked-on-validate`, `…-datetimerangefield--rules-checked-on-validate`.
-  `FSDateTimeRangeDialog` takes a `rules` prop for this.
+  `FSDateTimeRangeDialog` takes `rules` and `required` props for this, and `FSDateTimeRangeField` now passes it its
+  `label` (it passed a `title` attribute, which `FSDateTimeRangeDialog` does not declare).
 - `FSBaseField` takes `rules` and a `validationValue`: what it wraps (a calendar, a clock) is then checked by the form
   around it, which shows the messages as it does for any field. Without `rules`, nothing changes.
 
