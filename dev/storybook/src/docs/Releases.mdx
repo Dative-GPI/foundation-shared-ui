@@ -316,6 +316,12 @@ after a refused submission until the form is valid; an `FSBaseField` with `:rule
 
 ### Other fixes
 
+- `FSDateRangeField`, `FSDateTimeRangeField`: a range within its rules is valid when the form is submitted
+  ([#795](https://github.com/Dative-GPI/foundation-shared-ui/pull/795)). Each rule now applies to each date of the
+  range; the form compared the whole range to a date (`DateRules.max`, `DateRules.min`) and always refused it. A message
+  both dates get shows once under the field (it read "Too late, too late"). Stories
+  `shared-components-input-fields-daterangefield--rules-check-each-date`, `…-datetimerangefield--rules-check-each-date`,
+  `…-daterangefield--rule-message-shown-once`, `…-datetimerangefield--rule-message-shown-once`. Nothing to do.
 - `0` and `false` are values, not an empty field ([#793](https://github.com/Dative-GPI/foundation-shared-ui/pull/793)):
   `FSMetaField` saves a number custom property set to `0` as `"0"` and a boolean one turned off as `"false"` (both were
   saved as `null`, stories `core-components-customproperties-metafield--number-zero-is-a-value` and

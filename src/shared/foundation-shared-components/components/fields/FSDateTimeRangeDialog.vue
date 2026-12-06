@@ -142,9 +142,10 @@ export default defineComponent({
       emit: (value) => emit("update:modelValue", value)
     });
 
-    // Les règles du champ portent sur chacune des dates de la période.
-    const rangeRules = computed(() => props.rules.map((rule) => (range: number[] | null) =>
-      (range ?? []).map((date) => rule(date)).find((result) => result !== true) ?? true));
+    // Les règles du champ portent sur chacune des dates de la période ; sans période, sur la valeur vide (`required`).
+    const rangeRules = computed(() => props.rules.map((rule) => (range: unknown) => Array.isArray(range)
+      ? range.map((date) => rule(date)).find((result) => result !== true) ?? true
+      : rule(range)));
 
     const leftDate = computed((): number | null => actualParts.value.range?.[0] ?? null);
 

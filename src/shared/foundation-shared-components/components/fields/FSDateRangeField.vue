@@ -8,7 +8,7 @@
     :required="props.required"
     :disabled="props.disabled"
     :readonly="true"
-    :rules="props.rules"
+    :rules="rangeRules"
     :messages="messages"
     :validateOn="validateOn"
     :validationValue="props.modelValue"
@@ -158,10 +158,6 @@ export default defineComponent({
       emit: (value) => emit("update:modelValue", value)
     });
 
-    // Les règles du champ portent sur chacune des dates de la période.
-    const rangeRules = computed(() => props.rules.map((rule) => (range: number[] | null) =>
-      (range ?? []).map((date) => rule(date)).find((result) => result !== true) ?? true));
-
     const toShortDateFormat = computed((): string => {
       if (!props.modelValue || !Array.isArray(props.modelValue) || !props.modelValue.length) {
         return "";
@@ -169,7 +165,12 @@ export default defineComponent({
       return props.modelValue.map((epoch) => epochToShortDateFormat(epoch)).join(" - ");
     });
 
-    const messages = computed((): string[] => getMessages(props.modelValue, props.rules, true));
+    // Les règles du champ portent sur chacune des dates de la période ; sans période, sur la valeur vide (`required`).
+    const rangeRules = computed(() => props.rules.map((rule) => (range: unknown) => Array.isArray(range)
+      ? range.map((date) => rule(date)).find((result) => result !== true) ?? true
+      : rule(range)));
+
+    const messages = computed((): string[] => getMessages(props.modelValue, rangeRules.value));
 
     const onClick = (): void => {
       if (!props.disabled) {
