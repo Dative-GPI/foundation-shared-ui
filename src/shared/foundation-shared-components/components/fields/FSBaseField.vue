@@ -37,17 +37,29 @@
           :width="widths.messages"
         >
           <FSSpan
-            v-if="props.messages && props.messages.length > 0"
+            v-if="actualMessages.length > 0"
             class="fs-base-field-messages"
             font="text-overline"
             :style="style"
           >
-            {{ props.messages.join(", ") }}
+            {{ actualMessages.join(", ") }}
           </FSSpan>
         </FSRow>
       </FSRow>
     </slot>
-    <slot />
+    <v-input
+      v-if="props.rules.length > 0"
+      class="fs-base-field-input"
+      :hideDetails="true"
+      :rules="props.rules"
+      :validateOn="validateOn"
+      :modelValue="props.validationValue"
+    >
+      <slot />
+    </v-input>
+    <slot
+      v-else
+    />
     <slot
       name="description"
     >
@@ -66,7 +78,7 @@
 <script lang="ts">
 import { computed, defineComponent, type PropType, type StyleValue } from "vue";
 
-import { useColors, useSlots } from "@dative-gpi/foundation-shared-components/composables";
+import { useColors, useRules, useSlots } from "@dative-gpi/foundation-shared-components/composables";
 import { ColorEnum } from "@dative-gpi/foundation-shared-components/models";
 
 import FSSpan from "../FSSpan.vue";
@@ -102,9 +114,21 @@ export default defineComponent({
       default: false
     },
     messages: {
-      type: Array,
+      type: Array as PropType<string[]>,
       required: false,
       default: () => []
+    },
+    // Avec des règles, ce qu'entoure le champ (un calendrier, une horloge) s'inscrit au formulaire qui le contient : il
+    // vérifie `validationValue` à la soumission et en affiche les messages, comme un champ de saisie.
+    rules: {
+      type: Array as PropType<any[]>,
+      required: false,
+      default: () => []
+    },
+    validationValue: {
+      type: [Number, String, Array, Object] as PropType<any>,
+      required: false,
+      default: null
     },
     disabled: {
       type: Boolean,
@@ -123,6 +147,7 @@ export default defineComponent({
     }
   },
   setup(props) {
+    const { validateOn, getMessages } = useRules();
     const { getColors } = useColors();
     const { slots } = useSlots();
 
@@ -147,13 +172,19 @@ export default defineComponent({
       };
     });
 
+    const actualMessages = computed((): string[] => props.rules.length > 0
+      ? getMessages(props.validationValue, props.rules)
+      : props.messages ?? []);
+
     const widths = computed(() => ({
-      label: props.messages && props.messages.length ? "calc(50% - 40px)" : "100%",
-      messages: props.messages && props.messages.length ? "50%" : "0"
+      label: actualMessages.value.length ? "calc(50% - 40px)" : "100%",
+      messages: actualMessages.value.length ? "50%" : "0"
     }));
 
     return {
       props,
+      actualMessages,
+      validateOn,
       widths,
       style,
       slots

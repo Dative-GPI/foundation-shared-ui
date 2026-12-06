@@ -10,6 +10,9 @@ import TranslateFieldVariationsSource from "./examples/TranslateFieldVariations.
 import TranslateFieldRules from "./examples/TranslateFieldRules.vue";
 import TranslateFieldRulesSource from "./examples/TranslateFieldRules.vue?raw";
 
+import TranslateFieldCancel from "./examples/TranslateFieldCancel.vue";
+import TranslateFieldCancelSource from "./examples/TranslateFieldCancel.vue?raw";
+
 const meta = {
   title: 'Shared/Components/Input fields/TranslateField',
   component: FSTranslateField,
@@ -62,5 +65,20 @@ export const ClearTranslation: Story = {
     await userEvent.click(translation.closest(".v-field")!.querySelector<HTMLElement>(".v-field__clearable .v-icon")!);
     await userEvent.click(await screen.findByRole("button", { name: "Validate" }));
     await expect(args["onUpdate:translations"]).toHaveBeenCalledWith([{ languageCode: "fr-FR", label: "" }]);
+  }
+};
+
+// Brouillon : une traduction modifiée puis annulée ne change rien chez le parent, et le dialog rouvert montre la valeur.
+export const CancelKeepsTranslations: Story = {
+  render: () => h(TranslateFieldCancel),
+  parameters: { controls: { disable: true }, docs: { source: { code: TranslateFieldCancelSource } } },
+  play: async ({ canvas, canvasElement, userEvent }) => {
+    const openDialog = () => userEvent.click(canvasElement.querySelector<HTMLElement>(".mdi-translate")!.closest<HTMLElement>("button, .fs-button")!);
+    await openDialog();
+    await userEvent.type(await screen.findByDisplayValue("Bonjour"), " !");
+    await userEvent.click(await screen.findByRole("button", { name: "Cancel" }));
+    await expect(await canvas.findByText('Value: [{"languageCode":"fr-FR","label":"Bonjour"}]')).toBeVisible();
+    await openDialog();
+    await expect(await screen.findByDisplayValue("Bonjour")).toBeVisible();
   }
 };

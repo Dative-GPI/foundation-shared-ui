@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/vue3-vite';
+import { expect, fn } from "storybook/test";
 
 import FSTranslateRichTextField from "@dative-gpi/foundation-shared-components/components/fields/FSTranslateRichTextField.vue";
 import FSCol from "@dative-gpi/foundation-shared-components/components/FSCol.vue";
@@ -72,3 +73,36 @@ export const TranslationObject: Story = {
     </FSCol>`
   })
 }
+
+const bonjour = JSON.stringify({ root: { children: [{ children: [{ detail: 0, format: 0, mode: "normal", style: "", text: "Bonjour", type: "text", version: 1 }], direction: "ltr", format: "", indent: 0, type: "paragraph", version: 1 }], direction: "ltr", format: "", indent: 0, type: "root", version: 1 } });
+
+// Modification confirmée : une traduction modifiée puis annulée ne touche pas les traductions du parent, qui ne reçoit rien.
+export const CancelKeepsTranslations: Story = {
+  args: {
+    translationsExpanded: true,
+    modelValue: bonjour,
+    translations: [{ languageCode: "fr-FR", text: bonjour }],
+    property: "text",
+    "onUpdate:translations": fn()
+  },
+  render: (args) => ({
+    components: { FSTranslateRichTextField },
+    setup() {
+      return { args };
+    },
+    template: `
+    <FSTranslateRichTextField
+      v-model:translationsExpanded="args.translationsExpanded"
+      v-bind="args"
+    />`
+  }),
+  play: async ({ canvasElement, canvas, userEvent, args }) => {
+    const editor = (await canvas.findAllByText("Bonjour")).map((text) => text.closest<HTMLElement>("[contenteditable=true]")).find((element) => element != null)!;
+    await userEvent.click(editor);
+    await userEvent.keyboard(" toi");
+    await expect(canvasElement.textContent).toContain("toi");
+    await userEvent.click(canvas.getByRole("button", { name: "Cancel" }));
+    await expect(args["onUpdate:translations"]).not.toHaveBeenCalled();
+    await expect(args.translations).toEqual([{ languageCode: "fr-FR", text: bonjour }]);
+  }
+};
