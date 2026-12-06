@@ -37,7 +37,7 @@ export default defineComponent({
   },
   props: {
     folderFilters: {
-      type: Object as PropType<FolderFilters>,
+      type: Object as PropType<FolderFilters | null>,
       required: false,
       default: null
     },

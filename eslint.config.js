@@ -1,6 +1,7 @@
 import tseslint from "typescript-eslint";
 import pluginVue from "eslint-plugin-vue";
 import trKebabCaseRule from './dev/eslint/rules/eslint-plugin-tr-kebab-case.js';
+import nullDefaultPropsRule from './dev/eslint/rules/eslint-plugin-null-default-props.js';
 
 export default tseslint.config(
   // eslint.configs.recommended,
@@ -10,6 +11,7 @@ export default tseslint.config(
     plugins: {
       'typescript-eslint': tseslint.plugin,
       'tr-kebab-case': trKebabCaseRule,
+      'null-default-props': nullDefaultPropsRule,
     },
     languageOptions: {
       parserOptions: {
@@ -102,6 +104,7 @@ export default tseslint.config(
         }
       }],
       'tr-kebab-case/tr-kebab-case-tr': 'error',
+      'null-default-props/null-default-props': 'error',
     },
   }
 );

@@ -45,6 +45,7 @@
 
 <script lang="ts">
 import { computed, defineComponent, type PropType } from "vue";
+import { type RouteLocationRaw } from "vue-router";
 
 import { type FSDeviceAlert } from "@dative-gpi/foundation-shared-components/models";
 import { useDateFormat } from "@dative-gpi/foundation-shared-services/composables";
@@ -71,7 +72,7 @@ export default defineComponent({
       required: true
     },
     alertTo: {
-      type: Function,
+      type: [Function, null] as PropType<((alertId: string) => RouteLocationRaw) | null>,
       required: false,
       default: null
     }

@@ -16,7 +16,7 @@
 </template>
 
 <script lang="ts">
-import { defineComponent } from "vue";
+import { defineComponent, type PropType } from "vue";
 
 import { ColorEnum } from "@dative-gpi/foundation-shared-components/models";
 
@@ -31,7 +31,7 @@ export default defineComponent({
   },
   props: {
     subgroupingCount: {
-      type: Number,
+      type: Number as PropType<number | null>,
       required: false,
       default: null
     }

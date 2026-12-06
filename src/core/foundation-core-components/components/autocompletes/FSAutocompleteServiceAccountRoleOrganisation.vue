@@ -41,7 +41,7 @@ export default defineComponent({
   },
   props: {
     serviceAccountRoleOrganisationsFilters: {
-      type: Object as PropType<ServiceAccountRoleOrganisationFilters>,
+      type: Object as PropType<ServiceAccountRoleOrganisationFilters | null>,
       required: false,
       default: null
     },

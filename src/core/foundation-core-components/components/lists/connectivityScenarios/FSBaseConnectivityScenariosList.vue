@@ -96,7 +96,7 @@ export default defineComponent({
       required: false
     },
     connectivityScenarioFilters: {
-      type: Object as PropType<ConnectivityScenarioFilters>,
+      type: Object as PropType<ConnectivityScenarioFilters | null>,
       required: false,
       default: null
     }

@@ -70,7 +70,7 @@ export default defineComponent({
   },
   props: {
     userOrganisationFilters: {
-      type: Object as PropType<UserOrganisationFilters>,
+      type: Object as PropType<UserOrganisationFilters | null>,
       required: false,
       default: null
     },

@@ -69,7 +69,7 @@ export default defineComponent({
   },
   props: {
     manufacturerFilters: {
-      type: Object as PropType<ManufacturerFilters>,
+      type: Object as PropType<ManufacturerFilters | null>,
       required: false,
       default: null
     },

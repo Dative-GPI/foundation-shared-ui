@@ -1,8 +1,9 @@
 import { describe, expectTypeOf, it } from "vitest";
 
 import type { AggregationType } from "@dative-gpi/foundation-shared-domain/enums";
-import type { DashboardOrganisationTypeFilters, FolderFilters } from "@dative-gpi/foundation-core-domain/models";
-import type { FSDeviceConnectivity, FSDeviceStatusGroup, FSModelStatus } from "@dative-gpi/foundation-shared-components/models";
+import type { DashboardOrganisationTypeFilters, FolderFilters, GroupFilters } from "@dative-gpi/foundation-core-domain/models";
+import type { RouteLocationRaw } from "vue-router";
+import type { ColorBase, FSDeviceConnectivity, FSDeviceStatusGroup, FSModelStatus } from "@dative-gpi/foundation-shared-components/models";
 
 import type FSAggregationSelector from "@dative-gpi/foundation-shared-components/components/selects/chartSelectors/FSAggregationSelector.vue";
 import type FSDeviceOrganisationTileUI from "@dative-gpi/foundation-shared-components/components/tiles/FSDeviceOrganisationTileUI.vue";
@@ -14,6 +15,13 @@ import type FSCommentField from "@dative-gpi/foundation-shared-components/compon
 import type FSCommentTileUI from "@dative-gpi/foundation-shared-components/components/tiles/FSCommentTileUI.vue";
 import type FSBaseFoldersList from "@dative-gpi/foundation-core-components/components/lists/folders/FSBaseFoldersList.vue";
 import type FSBaseDashboardOrganisationTypesList from "@dative-gpi/foundation-core-components/components/lists/dashboardOrganisationTypes/FSBaseDashboardOrganisationTypesList.vue";
+import type FSBaseGroupsList from "@dative-gpi/foundation-core-components/components/lists/groups/FSBaseGroupsList.vue";
+import type FSWorstAlertCard from "@dative-gpi/foundation-shared-components/components/deviceOrganisations/FSWorstAlertCard.vue";
+import type FSDataTableUI from "@dative-gpi/foundation-shared-components/components/lists/FSDataTableUI.vue";
+import type FSIconCard from "@dative-gpi/foundation-shared-components/components/FSIconCard.vue";
+import type FSTextField from "@dative-gpi/foundation-shared-components/components/fields/FSTextField.vue";
+import type FSUserTileUI from "@dative-gpi/foundation-shared-components/components/tiles/FSUserTileUI.vue";
+import type FSGroupingTileUI from "@dative-gpi/foundation-shared-components/components/tiles/FSGroupingTileUI.vue";
 
 // Public props as a consumer's template sees them. `null` is how the library says "no value"
 // (.claude/rules/components.md): a prop that holds an optional value must accept it.
@@ -67,5 +75,36 @@ describe("props that hold an optional value accept null", () => {
   it("FSStatusRichCard.modelStatus is optional and accepts null", () => {
     expectTypeOf<FSModelStatus | null>().toExtend<PropsOf<typeof FSStatusRichCard>["modelStatus"]>();
     expectTypeOf<{}>().toExtend<PropsOf<typeof FSStatusRichCard>>();
+  });
+});
+
+// A prop whose default is null is null until a value is given: its type says so (ESLint null-default-props).
+describe("props whose default is null accept null", () => {
+  it("FSBaseGroupsList.groupsFilters (a list without filters)", () => {
+    expectTypeOf<GroupFilters | null>().toExtend<PropsOf<typeof FSBaseGroupsList>["groupsFilters"]>();
+  });
+
+  it("FSWorstAlertCard.alertTo (a function, or no link)", () => {
+    expectTypeOf<((alertId: string) => RouteLocationRaw) | null>().toExtend<PropsOf<typeof FSWorstAlertCard>["alertTo"]>();
+  });
+
+  it("FSDataTableUI.rowColor", () => {
+    expectTypeOf<((item: any) => ColorBase) | null>().toExtend<PropsOf<typeof FSDataTableUI>["rowColor"]>();
+  });
+
+  it("FSIconCard.iconColor", () => {
+    expectTypeOf<ColorBase | null>().toExtend<PropsOf<typeof FSIconCard>["iconColor"]>();
+  });
+
+  it("FSTextField.messages", () => {
+    expectTypeOf<string[] | null>().toExtend<PropsOf<typeof FSTextField>["messages"]>();
+  });
+
+  it("FSUserTileUI.phoneNumber", () => {
+    expectTypeOf<string | null>().toExtend<PropsOf<typeof FSUserTileUI>["phoneNumber"]>();
+  });
+
+  it("FSGroupingTileUI.subgroupingCount", () => {
+    expectTypeOf<number | null>().toExtend<PropsOf<typeof FSGroupingTileUI>["subgroupingCount"]>();
   });
 });

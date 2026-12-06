@@ -148,17 +148,17 @@ export default defineComponent({
       default: "standard"
     },
     buttonClass: {
-      type: [Array, String] as PropType<string[] | string>,
+      type: [Array, String] as PropType<string[] | string | null>,
       required: false,
       default: null
     },
     activeClass: {
-      type: [Array, String] as PropType<string[] | string>,
+      type: [Array, String] as PropType<string[] | string | null>,
       required: false,
       default: null
     },
     errorClass: {
-      type: [Array, String] as PropType<string[] | string>,
+      type: [Array, String] as PropType<string[] | string | null>,
       required: false,
       default: null
     },
@@ -227,7 +227,7 @@ export default defineComponent({
       return props.buttonColor;
     };
 
-    const getClass = (value: FSToggle): string[] | string => {
+    const getClass = (value: FSToggle): string[] | string | null => {
       if (Array.isArray(props.modelValue) && props.modelValue.some(v => v === value.id)) {
         return props.activeClass;
       }

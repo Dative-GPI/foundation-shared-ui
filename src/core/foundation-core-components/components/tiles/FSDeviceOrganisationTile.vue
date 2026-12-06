@@ -24,7 +24,8 @@
 </template>
 
 <script lang="ts">
-import { defineComponent, watch } from "vue";
+import { defineComponent, type PropType, watch } from "vue";
+import { type RouteLocationRaw } from "vue-router";
 
 import { useDeviceOrganisation } from "@dative-gpi/foundation-core-services/composables";
 
@@ -53,7 +54,7 @@ export default defineComponent({
       default: true
     },
     alertTo: {
-      type: Function,
+      type: [Function, null] as PropType<((alertId: string) => RouteLocationRaw) | null>,
       required: false,
       default: null
     }

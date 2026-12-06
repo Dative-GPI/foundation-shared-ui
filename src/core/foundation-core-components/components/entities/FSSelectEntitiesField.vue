@@ -48,7 +48,7 @@ export default defineComponent({
       default: () => []
     },
     filters: {
-      type: Object as PropType<DeviceOrganisationFilters | LocationFilters | GroupFilters | ModelFilters>,
+      type: Object as PropType<DeviceOrganisationFilters | LocationFilters | GroupFilters | ModelFilters | null>,
       required: false,
       default: null
     }

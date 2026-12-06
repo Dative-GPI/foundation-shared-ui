@@ -111,7 +111,7 @@ export default defineComponent({
       required: false
     },
     subgroupingFilters: {
-      type: Object as PropType<SubgroupingFilters>,
+      type: Object as PropType<SubgroupingFilters | null>,
       required: false,
       default: null
     },

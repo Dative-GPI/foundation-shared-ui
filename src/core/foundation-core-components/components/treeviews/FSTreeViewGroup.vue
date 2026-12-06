@@ -38,7 +38,7 @@ export default defineComponent({
   },
   props: {
     groupFilters: {
-      type: Object as PropType<GroupFilters>,
+      type: Object as PropType<GroupFilters | null>,
       required: false,
       default: null
     },

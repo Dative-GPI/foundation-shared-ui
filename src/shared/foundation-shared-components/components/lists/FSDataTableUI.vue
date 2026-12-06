@@ -734,7 +734,7 @@
 import { computed, defineComponent, nextTick, onMounted, onUnmounted, type PropType, type Ref, ref, type Slot, type StyleValue, watch } from "vue";
 import { useRouter, type RouteLocationRaw } from "vue-router";
 
-import { ColorEnum, type FSDataTableColumn, type FSDataTableFilter, type FSDataTableOrder, type FSToggle } from "@dative-gpi/foundation-shared-components/models";
+import { type ColorBase, ColorEnum, type FSDataTableColumn, type FSDataTableFilter, type FSDataTableOrder, type FSToggle } from "@dative-gpi/foundation-shared-components/models";
 import { useBreakpoints, useColors, useSlots } from "@dative-gpi/foundation-shared-components/composables";
 import { useTranslations as useTranslationsProvider } from "@dative-gpi/bones-ui/composables";
 import { useRouting } from "@dative-gpi/foundation-shared-services/composables";
@@ -817,12 +817,12 @@ export default defineComponent({
       default: "id"
     },
     itemTo: {
-      type: Function as PropType<(item: any) => RouteLocationRaw>,
+      type: [Function, null] as PropType<((item: any) => RouteLocationRaw) | null>,
       required: false,
       default: null
     },
     ["onClick:row"]: {
-      type: Function,
+      type: [Function, null] as PropType<((item: any) => void) | null>,
       required: false,
       default: null
     },
@@ -917,7 +917,7 @@ export default defineComponent({
       default: false
     },
     rowColor: {
-      type: Function,
+      type: [Function, null] as PropType<((item: any) => ColorBase) | null>,
       required: false,
       default: null
     },

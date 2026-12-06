@@ -105,7 +105,7 @@ export default defineComponent({
       default: () => []
     },
     filters: {
-      type: Object,
+      type: Object as PropType<object | null>,
       required: false,
       default: null
     },

@@ -140,7 +140,7 @@ export default defineComponent({
       default: null
     },
     chartOrganisationFilters: {
-      type: Object as PropType<ChartOrganisationFilters>,
+      type: Object as PropType<ChartOrganisationFilters | null>,
       required: false,
       default: null
     },

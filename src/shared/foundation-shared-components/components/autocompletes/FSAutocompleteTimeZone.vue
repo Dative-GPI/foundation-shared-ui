@@ -64,7 +64,7 @@ export default defineComponent({
   },
   props: {
     timeZoneFilters: {
-      type: Object as PropType<TimeZoneFilters>,
+      type: Object as PropType<TimeZoneFilters | null>,
       required: false,
       default: null
     },

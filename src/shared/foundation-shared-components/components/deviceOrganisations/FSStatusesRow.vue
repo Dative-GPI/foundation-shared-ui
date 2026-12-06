@@ -25,6 +25,7 @@
 
 <script lang="ts">
 import { computed, defineComponent, type PropType } from "vue";
+import { type RouteLocationRaw } from "vue-router";
 
 import type { FSDeviceAlert, FSDeviceConnectivity, FSDeviceStatus, FSDeviceStatusGroup, FSModelStatus } from "@dative-gpi/foundation-shared-components/models";
 import { ConnectivityStatus } from "@dative-gpi/foundation-shared-domain/enums";
@@ -67,7 +68,7 @@ export default defineComponent({
       required: true
     },
     alertTo: {
-      type: Function,
+      type: [Function, null] as PropType<((alertId: string) => RouteLocationRaw) | null>,
       required: false,
       default: null
     }

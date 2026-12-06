@@ -237,7 +237,7 @@ export default defineComponent({
       default: null
     },
     alertFilters: {
-      type: Object as PropType<AlertFilters>,
+      type: Object as PropType<AlertFilters | null>,
       required: false,
       default: null
     },

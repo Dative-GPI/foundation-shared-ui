@@ -61,8 +61,9 @@ export default defineComponent({
       default: "mdi-shape"
     },
     iconColor: {
-      type: String as PropType<ColorBase>,
-      required: false
+      type: String as PropType<ColorBase | null>,
+      required: false,
+      default: null
     },
     iconVariant: {
       type: String as PropType<ColorBaseVariations | null>,
@@ -80,7 +81,7 @@ export default defineComponent({
       default: true
     },
     borderColor: {
-      type: String as PropType<ColorBase>,
+      type: String as PropType<ColorBase | null>,
       required: false,
       default: null
     }

@@ -79,17 +79,17 @@ export default defineComponent({
   },
   props: {
     dashboardOrganisationTypeFilters: {
-      type: Object as PropType<DashboardOrganisationTypeFilters>,
+      type: Object as PropType<DashboardOrganisationTypeFilters | null>,
       required: false,
       default: null
     },
     dashboardOrganisationFilters: {
-      type: Object as PropType<DashboardOrganisationFilters>,
+      type: Object as PropType<DashboardOrganisationFilters | null>,
       required: false,
       default: null
     },
     dashboardShallowFilters: {
-      type: Object as PropType<DashboardShallowFilters>,
+      type: Object as PropType<DashboardShallowFilters | null>,
       required: false,
       default: null
     },
