@@ -109,7 +109,7 @@ export default defineComponent({
     
     watch(() => props.foldersFilters, (next, previous) => {
       if ((!next && !previous) || !_.isEqual(next, previous)) {
-        getManyFolders(props.foldersFilters ?? undefined);
+        getManyFolders(props.foldersFilters);
       }
     }, { immediate: true });
 

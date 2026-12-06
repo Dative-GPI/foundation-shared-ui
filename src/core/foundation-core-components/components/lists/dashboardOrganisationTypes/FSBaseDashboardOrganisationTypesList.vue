@@ -181,7 +181,7 @@ export default defineComponent({
 
     watch(() => props.dashboardOrganisationTypeFilters, (next, previous) => {
       if ((!next && !previous) || !_.isEqual(next, previous)) {
-        getDashboardOrganisationTypes(props.dashboardOrganisationTypeFilters ?? undefined);
+        getDashboardOrganisationTypes(props.dashboardOrganisationTypeFilters);
       }
     }, { immediate: true });
 
