@@ -48364,6 +48364,11 @@ after a refused submission until the form is valid; an `FSBaseField` with `:rule
 
 ### API changes
 
+- `@dative-gpi/foundation-core-components` needs `@dative-gpi/bones-ui` 1.1.4 or later (peer dependency, was `^1.0.0`).
+  The lists pass a `null` filter to `getMany`, which bones-ui accepts since 1.1.4. To do: upgrade `@dative-gpi/bones-ui`
+  to 1.1.4. From 1.0.x, Bones 1.1 also changes `ComposableFactory`: an instance keeps only its last `get` / `getMany`
+  call, `getMany` no longer takes a filter function, and `update` returns a `Ref`. A `filters ?? undefined` written
+  for `getMany` can go.
 - `FSChatBot`, `FSDialogChatBotUsageLimitBody`, `FSChatbotUsageMenu` emit `click:askForAuthorization` instead of
   `click:ask-for-authorization`. Nothing to do: `@click:ask-for-authorization` in a template still works.
 - `useMagicFieldProvider` and `useDataTables` move from `@dative-gpi/foundation-core-services` to
