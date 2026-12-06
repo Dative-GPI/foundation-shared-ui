@@ -14,7 +14,7 @@
   },
   "dependencies": {
     "@babel/types": "7.21.4",
-    "@dative-gpi/bones-ui": "1.1.3",
+    "@dative-gpi/bones-ui": "1.1.4",
     "@dative-gpi/foundation-core-components": "*",
     "@dative-gpi/foundation-shared-components": "*",
     "@dative-gpi/foundation-shared-loader": "*",
