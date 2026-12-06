@@ -175,7 +175,7 @@ export default defineComponent({
 
     watch(() => props.userOrganisationsFilters, (next, previous) => {
       if ((!next && !previous) || !_.isEqual(next, previous)) {
-        fetchUserOrganisations(props.userOrganisationsFilters ?? undefined);
+        fetchUserOrganisations(props.userOrganisationsFilters);
       }
     }, { immediate: true });
 
