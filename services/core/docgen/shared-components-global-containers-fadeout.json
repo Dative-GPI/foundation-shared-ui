@@ -14,7 +14,7 @@
           {
             "name": "height",
             "global": false,
-            "default": "undefined",
+            "default": "null",
             "description": "",
             "tags": [],
             "required": false,
@@ -98,7 +98,7 @@
           {
             "name": "maxHeight",
             "global": false,
-            "default": "undefined",
+            "default": "null",
             "description": "",
             "tags": [],
             "required": false,
@@ -576,7 +576,7 @@
               "summary": "string | number | string[] | number[] | null"
             },
             "defaultValue": {
-              "summary": "undefined"
+              "summary": "null"
             },
             "category": "props"
           }
@@ -702,7 +702,7 @@
               "summary": "string | number | string[] | number[] | null"
             },
             "defaultValue": {
-              "summary": "undefined"
+              "summary": "null"
             },
             "category": "props"
           }
@@ -900,7 +900,7 @@
           }
         }
       },
-      "apiDescription": "## Props\n\n```\nexport type FSFadeOutProps = {\n  /** @default undefined */\n  height?: string | number | string[] | number[] | null;\n  /** @default \"100%\" */\n  width?: string | number | string[] | number[] | null;\n  /** @default \"0\" */\n  padding?: string | number | string[] | number[] | null;\n  /** @default undefined */\n  maxHeight?: string | number | string[] | number[] | null;\n  /** @default \"64px\" */\n  maskHeight?: string | number | string[] | number[] | null;\n  /** @default true */\n  scrollOutside?: boolean;\n  /** @default true */\n  hideHorizontalOverflow?: boolean;\n  /** @default false */\n  disableTopMask?: boolean;\n  /** @default false */\n  disableBottomMask?: boolean;\n}\n```\n\n## Events\n\n```\nexport type FSFadeOutEvents = {\n  scroll: any[];\n}\n```\n\n## Slots\n\nEach slot is typed with the props it passes to its content.\n\n```\nexport type FSFadeOutSlots = {\n  default: {};\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSFadeOutExposed = {\n  fadeOutRef: HTMLElement | null;\n  elementId: string;\n  debounceMasks: () => void;\n}\n```",
+      "apiDescription": "## Props\n\n```\nexport type FSFadeOutProps = {\n  /** @default null */\n  height?: string | number | string[] | number[] | null;\n  /** @default \"100%\" */\n  width?: string | number | string[] | number[] | null;\n  /** @default \"0\" */\n  padding?: string | number | string[] | number[] | null;\n  /** @default null */\n  maxHeight?: string | number | string[] | number[] | null;\n  /** @default \"64px\" */\n  maskHeight?: string | number | string[] | number[] | null;\n  /** @default true */\n  scrollOutside?: boolean;\n  /** @default true */\n  hideHorizontalOverflow?: boolean;\n  /** @default false */\n  disableTopMask?: boolean;\n  /** @default false */\n  disableBottomMask?: boolean;\n}\n```\n\n## Events\n\n```\nexport type FSFadeOutEvents = {\n  scroll: any[];\n}\n```\n\n## Slots\n\nEach slot is typed with the props it passes to its content.\n\n```\nexport type FSFadeOutSlots = {\n  default: {};\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSFadeOutExposed = {\n  fadeOutRef: HTMLElement | null;\n  elementId: string;\n  debounceMasks: () => void;\n}\n```",
       "renderer": "vue3"
     }
   }

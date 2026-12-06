@@ -626,7 +626,7 @@
 <main>
   <div class="wrap">
     <div class="note ok" style="margin-bottom: 16px;">
-              Using <code>vue-component-meta</code>. Generation took <strong>0.2s</strong>.
+              Using <code>vue-component-meta</code>. Generation took <strong>0.0s</strong>.
             </div>
     <h2 class="section-title">Components</h2>
     <div class="grid" role="list">
@@ -6440,8 +6440,8 @@ export type FSCommentTileUIProps = {
   canEditRemove?: boolean;
   /** @default null */
   timestamp?: string | null;
-  /** @default undefined */
-  comment?: string;
+  /** @default null */
+  comment?: string | null;
   /** @default false */
   edited?: boolean;
 }
@@ -6462,7 +6462,7 @@ Available on the component instance through a template ref.
 
 ```
 export type FSCommentTileUIExposed = {
-  props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ id: { type: PropType&lt;string | null&gt;; required: false; default: null; }; userName: { type: PropType&lt;string | null&gt;; required: false; default: null; }; userImageId: { type: PropType&lt;string | null&gt;; required: false; default: null; }; canEditRemove: { type: BooleanConstructor; required: false; default: boolean; }; timestamp: { type: PropType&lt;string | null&gt;; required: false; default: null; }; comment: { type: PropType&lt;string | undefined&gt;; required: false; default: undefined; }; edited: { type: BooleanConstructor; required: false; default: boolean; }; removing: { type: BooleanConstructor; required: false; default: boolean; }; }&gt;&gt; &amp; Readonly&lt;{ onRemove?: ((...args: any[]) =&gt; any) | undefined; onEdit?: ((...args: any[]) =&gt; any) | undefined; }&gt; &amp; {}&gt;;
+  props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ id: { type: PropType&lt;string | null&gt;; required: false; default: null; }; userName: { type: PropType&lt;string | null&gt;; required: false; default: null; }; userImageId: { type: PropType&lt;string | null&gt;; required: false; default: null; }; canEditRemove: { type: BooleanConstructor; required: false; default: boolean; }; timestamp: { type: PropType&lt;string | null&gt;; required: false; default: null; }; comment: { type: PropType&lt;string | null&gt;; required: false; default: null; }; edited: { type: BooleanConstructor; required: false; default: boolean; }; removing: { type: BooleanConstructor; required: false; default: boolean; }; }&gt;&gt; &amp; Readonly&lt;{ onRemove?: ((...args: any[]) =&gt; any) | undefined; onEdit?: ((...args: any[]) =&gt; any) | undefined; }&gt; &amp; {}&gt;;
   showEditComment: boolean;
   removeDialog: boolean;
   ColorEnum: typeof ColorEnum;
@@ -6489,10 +6489,11 @@ export type FSCommentTileUIExposed = {
 
 ```
 export type FSCommentFieldProps = {
+  /** @default null */
+  text?: string | null;
   /** @default false */
   showCancelButton?: boolean;
   creating?: boolean;
-  text?: string;
   buttonLabel?: string;
   userImageId?: string | null;
 }
@@ -6513,8 +6514,8 @@ Available on the component instance through a template ref.
 
 ```
 export type FSCommentFieldExposed = {
-  props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ buttonLabel: { type: StringConstructor; required: false; }; creating: { type: BooleanConstructor; required: false; }; userImageId: { type: PropType&lt;string | null&gt;; required: false; }; text: { type: StringConstructor; required: false; }; showCancelButton: { type: BooleanConstructor; required: false; default: boolean; }; }&gt;&gt; &amp; Readonly&lt;{ onSubmit?: ((...args: any[]) =&gt; any) | undefined; onCancel?: ((...args: any[]) =&gt; any) | undefined; }&gt; &amp; {}&gt;;
-  innertext: string | undefined;
+  props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ buttonLabel: { type: StringConstructor; required: false; }; creating: { type: BooleanConstructor; required: false; }; userImageId: { type: PropType&lt;string | null&gt;; required: false; }; text: { type: PropType&lt;string | null&gt;; required: false; default: null; }; showCancelButton: { type: BooleanConstructor; required: false; default: boolean; }; }&gt;&gt; &amp; Readonly&lt;{ onSubmit?: ((...args: any[]) =&gt; any) | undefined; onCancel?: ((...args: any[]) =&gt; any) | undefined; }&gt; &amp; {}&gt;;
+  innertext: string | null;
   ColorEnum: typeof ColorEnum;
 }
 ```</code></pre>
@@ -6772,8 +6773,8 @@ export type FSBaseDashboardOrganisationTypesListModels = {
 
 ```
 export type FSBaseDashboardOrganisationTypesListProps = {
-  /** @default undefined */
-  dashboardOrganisationTypeFilters?: DashboardOrganisationTypeFilters;
+  /** @default null */
+  dashboardOrganisationTypeFilters?: DashboardOrganisationTypeFilters | null;
   /** @default true */
   selectable?: boolean;
   /** @default false */
@@ -6798,7 +6799,7 @@ Available on the component instance through a template ref.
 
 ```
 export type FSBaseDashboardOrganisationTypesListExposed = {
-  props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ tableCode: { type: PropType&lt;string | null&gt;; required: false; default: null; }; dashboardOrganisationTypeFilters: { type: PropType&lt;DashboardOrganisationTypeFilters&gt;; default: undefined; required: false; }; itemTo: { type: PropType&lt;(item: DashboardOrganisationTypeInfos) =&gt; RouteLocationRaw&gt;; required: false; }; modelValue: { type: PropType&lt;string[]&gt;; required: false; default: () =&gt; never[]; }; selectable: { type: BooleanConstructor; required: false; default: boolean; }; singleSelect: { type: BooleanConstructor; required: false; default: boolean; }; }&gt;&gt; &amp; Readonly&lt;{ &quot;onUpdate:modelValue&quot;?: ((...args: any[]) =&gt; any) | undefined; }&gt; &amp; {}&gt;;
+  props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ tableCode: { type: PropType&lt;string | null&gt;; required: false; default: null; }; dashboardOrganisationTypeFilters: { type: PropType&lt;DashboardOrganisationTypeFilters | null&gt;; default: null; required: false; }; itemTo: { type: PropType&lt;(item: DashboardOrganisationTypeInfos) =&gt; RouteLocationRaw&gt;; required: false; }; modelValue: { type: PropType&lt;string[]&gt;; required: false; default: () =&gt; never[]; }; selectable: { type: BooleanConstructor; required: false; default: boolean; }; singleSelect: { type: BooleanConstructor; required: false; default: boolean; }; }&gt;&gt; &amp; Readonly&lt;{ &quot;onUpdate:modelValue&quot;?: ((...args: any[]) =&gt; any) | undefined; }&gt; &amp; {}&gt;;
   fetchingDashboardOrganisationTypes: boolean;
   userOrganisationMainDashboardId: string | null;
   organisationMainDashboardId: string | null;
@@ -7797,8 +7798,8 @@ export type FSBaseFoldersListModels = {
 export type FSBaseFoldersListProps = {
   /** @default null */
   tableCode?: string | null;
-  /** @default undefined */
-  foldersFilters?: FolderFilters;
+  /** @default null */
+  foldersFilters?: FolderFilters | null;
   itemTo?: ((item: DashboardInfos) =&gt; RouteLocationRaw);
 }
 ```
@@ -7817,7 +7818,7 @@ Available on the component instance through a template ref.
 
 ```
 export type FSBaseFoldersListExposed = {
-  props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ tableCode: { type: PropType&lt;string | null&gt;; required: false; default: null; }; foldersFilters: { type: PropType&lt;FolderFilters&gt;; default: undefined; required: false; }; itemTo: { type: PropType&lt;(item: DashboardInfos) =&gt; RouteLocationRaw&gt;; required: false; }; modelValue: { type: PropType&lt;string[]&gt;; required: false; default: () =&gt; never[]; }; }&gt;&gt; &amp; Readonly&lt;{ &quot;onUpdate:modelValue&quot;?: ((...args: any[]) =&gt; any) | undefined; }&gt; &amp; {}&gt;;
+  props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ tableCode: { type: PropType&lt;string | null&gt;; required: false; default: null; }; foldersFilters: { type: PropType&lt;FolderFilters | null&gt;; default: null; required: false; }; itemTo: { type: PropType&lt;(item: DashboardInfos) =&gt; RouteLocationRaw&gt;; required: false; }; modelValue: { type: PropType&lt;string[]&gt;; required: false; default: () =&gt; never[]; }; }&gt;&gt; &amp; Readonly&lt;{ &quot;onUpdate:modelValue&quot;?: ((...args: any[]) =&gt; any) | undefined; }&gt; &amp; {}&gt;;
   fetchingFolders: boolean;
   folders: FolderInfos[];
   onSelect: (values: string[]) =&gt; void;
@@ -14265,7 +14266,7 @@ export type FSClosableSearchFieldProps = {
   /** @default true */
   clearOnClose?: boolean;
   /** @default &quot;mdi-close&quot; */
-  appendInnerIcon?: string;
+  appendInnerIcon?: string | null;
 }
 ```
 
@@ -14284,7 +14285,7 @@ Available on the component instance through a template ref.
 
 ```
 export type FSClosableSearchFieldExposed = {
-  props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ closable: { type: PropType&lt;boolean&gt;; required: false; default: boolean; }; unfocusOnClose: { type: PropType&lt;boolean&gt;; required: false; default: boolean; }; clearOnClose: { type: PropType&lt;boolean&gt;; required: false; default: boolean; }; modelValue: { type: PropType&lt;string | null&gt;; required: false; default: null; }; appendInnerIcon: { type: PropType&lt;string | undefined&gt;; required: false; default: string; }; }&gt;&gt; &amp; Readonly&lt;{ &quot;onUpdate:modelValue&quot;?: ((...args: any[]) =&gt; any) | undefined; onClose?: ((...args: any[]) =&gt; any) | undefined; }&gt; &amp; {}&gt;;
+  props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ closable: { type: PropType&lt;boolean&gt;; required: false; default: boolean; }; unfocusOnClose: { type: PropType&lt;boolean&gt;; required: false; default: boolean; }; clearOnClose: { type: PropType&lt;boolean&gt;; required: false; default: boolean; }; modelValue: { type: PropType&lt;string | null&gt;; required: false; default: null; }; appendInnerIcon: { type: PropType&lt;string | null&gt;; required: false; default: string; }; }&gt;&gt; &amp; Readonly&lt;{ &quot;onUpdate:modelValue&quot;?: ((...args: any[]) =&gt; any) | undefined; onClose?: ((...args: any[]) =&gt; any) | undefined; }&gt; &amp; {}&gt;;
   onCloseClicked: ($event: MouseEvent) =&gt; void;
 }
 ```</code></pre>
@@ -21539,13 +21540,13 @@ export default defineComponent({
 
 ```
 export type FSFadeOutProps = {
-  /** @default undefined */
+  /** @default null */
   height?: string | number | string[] | number[] | null;
   /** @default &quot;100%&quot; */
   width?: string | number | string[] | number[] | null;
   /** @default &quot;0&quot; */
   padding?: string | number | string[] | number[] | null;
-  /** @default undefined */
+  /** @default null */
   maxHeight?: string | number | string[] | number[] | null;
   /** @default &quot;64px&quot; */
   maskHeight?: string | number | string[] | number[] | null;
@@ -34144,7 +34145,7 @@ export type FSSimpleListModels = {
 export type FSSimpleListProps = {
   /** @default &quot;column&quot; */
   direction?: &quot;row&quot; | &quot;column&quot; | &quot;slided&quot;;
-  /** @default undefined */
+  /** @default null */
   maxHeight?: string | number | string[] | number[] | null;
   /** @default false */
   loading?: boolean;
@@ -34181,7 +34182,7 @@ Available on the component instance through a template ref.
 
 ```
 export type FSSimpleListExposed = {
-  props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ items: { type: PropType&lt;{ [index: string]: any; id: string; label?: string | undefined; icon?: string | undefined; imageId?: string | null | undefined; }[]&gt;; required: true; }; tileProps: { type: PropType&lt;(item: any) =&gt; Record&lt;string, any&gt;&gt;; required: false; }; showEdit: { type: BooleanConstructor; required: false; default: boolean; }; showRemove: { type: BooleanConstructor; required: false; default: boolean; }; showDraggable: { type: BooleanConstructor; required: false; default: boolean; }; searchable: { type: BooleanConstructor; required: false; default: boolean; }; search: { type: StringConstructor; required: false; default: string; }; noFilter: { type: BooleanConstructor; required: false; default: boolean; }; maxHeight: { type: PropType&lt;string | number | string[] | number[] | null | undefined&gt;; required: false; default: undefined; }; direction: { type: PropType&lt;&quot;row&quot; | &quot;column&quot; | &quot;slided&quot;&gt;; required: false; default: string; }; itemLabel: { type: PropType&lt;string&gt;; required: false; default: string; }; loading: { type: BooleanConstructor; required: false; default: boolean; }; }&gt;&gt; &amp; Readonly&lt;{ &quot;onUpdate:search&quot;?: ((...args: any[]) =&gt; any) | undefined; &quot;onClick:edit&quot;?: ((...args: any[]) =&gt; any) | undefined; &quot;onClick:remove&quot;?: ((...args: any[]) =&gt; any) | undefined; }&gt; &amp; {}&gt;;
+  props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ items: { type: PropType&lt;{ [index: string]: any; id: string; label?: string | undefined; icon?: string | undefined; imageId?: string | null | undefined; }[]&gt;; required: true; }; tileProps: { type: PropType&lt;(item: any) =&gt; Record&lt;string, any&gt;&gt;; required: false; }; showEdit: { type: BooleanConstructor; required: false; default: boolean; }; showRemove: { type: BooleanConstructor; required: false; default: boolean; }; showDraggable: { type: BooleanConstructor; required: false; default: boolean; }; searchable: { type: BooleanConstructor; required: false; default: boolean; }; search: { type: StringConstructor; required: false; default: string; }; noFilter: { type: BooleanConstructor; required: false; default: boolean; }; maxHeight: { type: PropType&lt;string | number | string[] | number[] | null&gt;; required: false; default: null; }; direction: { type: PropType&lt;&quot;row&quot; | &quot;column&quot; | &quot;slided&quot;&gt;; required: false; default: string; }; itemLabel: { type: PropType&lt;string&gt;; required: false; default: string; }; loading: { type: BooleanConstructor; required: false; default: boolean; }; }&gt;&gt; &amp; Readonly&lt;{ &quot;onUpdate:search&quot;?: ((...args: any[]) =&gt; any) | undefined; &quot;onClick:edit&quot;?: ((...args: any[]) =&gt; any) | undefined; &quot;onClick:remove&quot;?: ((...args: any[]) =&gt; any) | undefined; }&gt; &amp; {}&gt;;
   actualSearch: string | null;
   filteredItems: { [index: string]: any; id: string; label?: string | undefined; icon?: string | undefined; imageId?: string | null | undefined; }[];
   ColorEnum: typeof ColorEnum;
@@ -34349,7 +34350,7 @@ export type FSSimpleListModels = {
 export type FSSimpleListProps = {
   /** @default &quot;column&quot; */
   direction?: &quot;row&quot; | &quot;column&quot; | &quot;slided&quot;;
-  /** @default undefined */
+  /** @default null */
   maxHeight?: string | number | string[] | number[] | null;
   /** @default false */
   loading?: boolean;
@@ -34386,7 +34387,7 @@ Available on the component instance through a template ref.
 
 ```
 export type FSSimpleListExposed = {
-  props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ items: { type: PropType&lt;{ [index: string]: any; id: string; label?: string | undefined; icon?: string | undefined; imageId?: string | null | undefined; }[]&gt;; required: true; }; tileProps: { type: PropType&lt;(item: any) =&gt; Record&lt;string, any&gt;&gt;; required: false; }; showEdit: { type: BooleanConstructor; required: false; default: boolean; }; showRemove: { type: BooleanConstructor; required: false; default: boolean; }; showDraggable: { type: BooleanConstructor; required: false; default: boolean; }; searchable: { type: BooleanConstructor; required: false; default: boolean; }; search: { type: StringConstructor; required: false; default: string; }; noFilter: { type: BooleanConstructor; required: false; default: boolean; }; maxHeight: { type: PropType&lt;string | number | string[] | number[] | null | undefined&gt;; required: false; default: undefined; }; direction: { type: PropType&lt;&quot;row&quot; | &quot;column&quot; | &quot;slided&quot;&gt;; required: false; default: string; }; itemLabel: { type: PropType&lt;string&gt;; required: false; default: string; }; loading: { type: BooleanConstructor; required: false; default: boolean; }; }&gt;&gt; &amp; Readonly&lt;{ &quot;onUpdate:search&quot;?: ((...args: any[]) =&gt; any) | undefined; &quot;onClick:edit&quot;?: ((...args: any[]) =&gt; any) | undefined; &quot;onClick:remove&quot;?: ((...args: any[]) =&gt; any) | undefined; }&gt; &amp; {}&gt;;
+  props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ items: { type: PropType&lt;{ [index: string]: any; id: string; label?: string | undefined; icon?: string | undefined; imageId?: string | null | undefined; }[]&gt;; required: true; }; tileProps: { type: PropType&lt;(item: any) =&gt; Record&lt;string, any&gt;&gt;; required: false; }; showEdit: { type: BooleanConstructor; required: false; default: boolean; }; showRemove: { type: BooleanConstructor; required: false; default: boolean; }; showDraggable: { type: BooleanConstructor; required: false; default: boolean; }; searchable: { type: BooleanConstructor; required: false; default: boolean; }; search: { type: StringConstructor; required: false; default: string; }; noFilter: { type: BooleanConstructor; required: false; default: boolean; }; maxHeight: { type: PropType&lt;string | number | string[] | number[] | null&gt;; required: false; default: null; }; direction: { type: PropType&lt;&quot;row&quot; | &quot;column&quot; | &quot;slided&quot;&gt;; required: false; default: string; }; itemLabel: { type: PropType&lt;string&gt;; required: false; default: string; }; loading: { type: BooleanConstructor; required: false; default: boolean; }; }&gt;&gt; &amp; Readonly&lt;{ &quot;onUpdate:search&quot;?: ((...args: any[]) =&gt; any) | undefined; &quot;onClick:edit&quot;?: ((...args: any[]) =&gt; any) | undefined; &quot;onClick:remove&quot;?: ((...args: any[]) =&gt; any) | undefined; }&gt; &amp; {}&gt;;
   actualSearch: string | null;
   filteredItems: { [index: string]: any; id: string; label?: string | undefined; icon?: string | undefined; imageId?: string | null | undefined; }[];
   ColorEnum: typeof ColorEnum;
@@ -35011,7 +35012,7 @@ export type FSSimpleListModels = {
 export type FSSimpleListProps = {
   /** @default &quot;column&quot; */
   direction?: &quot;row&quot; | &quot;column&quot; | &quot;slided&quot;;
-  /** @default undefined */
+  /** @default null */
   maxHeight?: string | number | string[] | number[] | null;
   /** @default false */
   loading?: boolean;
@@ -35048,7 +35049,7 @@ Available on the component instance through a template ref.
 
 ```
 export type FSSimpleListExposed = {
-  props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ items: { type: PropType&lt;{ [index: string]: any; id: string; label?: string | undefined; icon?: string | undefined; imageId?: string | null | undefined; }[]&gt;; required: true; }; tileProps: { type: PropType&lt;(item: any) =&gt; Record&lt;string, any&gt;&gt;; required: false; }; showEdit: { type: BooleanConstructor; required: false; default: boolean; }; showRemove: { type: BooleanConstructor; required: false; default: boolean; }; showDraggable: { type: BooleanConstructor; required: false; default: boolean; }; searchable: { type: BooleanConstructor; required: false; default: boolean; }; search: { type: StringConstructor; required: false; default: string; }; noFilter: { type: BooleanConstructor; required: false; default: boolean; }; maxHeight: { type: PropType&lt;string | number | string[] | number[] | null | undefined&gt;; required: false; default: undefined; }; direction: { type: PropType&lt;&quot;row&quot; | &quot;column&quot; | &quot;slided&quot;&gt;; required: false; default: string; }; itemLabel: { type: PropType&lt;string&gt;; required: false; default: string; }; loading: { type: BooleanConstructor; required: false; default: boolean; }; }&gt;&gt; &amp; Readonly&lt;{ &quot;onUpdate:search&quot;?: ((...args: any[]) =&gt; any) | undefined; &quot;onClick:edit&quot;?: ((...args: any[]) =&gt; any) | undefined; &quot;onClick:remove&quot;?: ((...args: any[]) =&gt; any) | undefined; }&gt; &amp; {}&gt;;
+  props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ items: { type: PropType&lt;{ [index: string]: any; id: string; label?: string | undefined; icon?: string | undefined; imageId?: string | null | undefined; }[]&gt;; required: true; }; tileProps: { type: PropType&lt;(item: any) =&gt; Record&lt;string, any&gt;&gt;; required: false; }; showEdit: { type: BooleanConstructor; required: false; default: boolean; }; showRemove: { type: BooleanConstructor; required: false; default: boolean; }; showDraggable: { type: BooleanConstructor; required: false; default: boolean; }; searchable: { type: BooleanConstructor; required: false; default: boolean; }; search: { type: StringConstructor; required: false; default: string; }; noFilter: { type: BooleanConstructor; required: false; default: boolean; }; maxHeight: { type: PropType&lt;string | number | string[] | number[] | null&gt;; required: false; default: null; }; direction: { type: PropType&lt;&quot;row&quot; | &quot;column&quot; | &quot;slided&quot;&gt;; required: false; default: string; }; itemLabel: { type: PropType&lt;string&gt;; required: false; default: string; }; loading: { type: BooleanConstructor; required: false; default: boolean; }; }&gt;&gt; &amp; Readonly&lt;{ &quot;onUpdate:search&quot;?: ((...args: any[]) =&gt; any) | undefined; &quot;onClick:edit&quot;?: ((...args: any[]) =&gt; any) | undefined; &quot;onClick:remove&quot;?: ((...args: any[]) =&gt; any) | undefined; }&gt; &amp; {}&gt;;
   actualSearch: string | null;
   filteredItems: { [index: string]: any; id: string; label?: string | undefined; icon?: string | undefined; imageId?: string | null | undefined; }[];
   ColorEnum: typeof ColorEnum;
@@ -40827,7 +40828,7 @@ export type FSTileListModels = {
 export type FSTileListProps = {
   /** @default ListDirections.Column */
   direction?: ListDirections;
-  /** @default undefined */
+  /** @default null */
   maxHeight?: string | number | string[] | number[] | null;
   /** @default &quot;id&quot; */
   itemValue?: string;
@@ -40872,7 +40873,7 @@ Available on the component instance through a template ref.
 
 ```
 export type FSTileListExposed = {
-  props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ items: { type: PropType&lt;{ [index: string]: any; id: string; label?: string | undefined; icon?: string | undefined; imageId?: string | null | undefined; }[]&gt;; required: true; }; tileProps: { type: PropType&lt;(item: any) =&gt; Record&lt;string, any&gt;&gt;; required: false; }; searchable: { type: BooleanConstructor; required: false; default: boolean; }; search: { type: StringConstructor; required: false; default: string; }; disableFilter: { type: BooleanConstructor; required: false; default: boolean; }; maxHeight: { type: PropType&lt;string | number | string[] | number[] | null | undefined&gt;; required: false; default: undefined; }; direction: { type: PropType&lt;ListDirections | undefined&gt;; required: false; default: ListDirections; }; loading: { type: BooleanConstructor; required: false; default: boolean; }; selectable: { type: BooleanConstructor; required: false; default: boolean; }; singleSelect: { type: BooleanConstructor; required: false; default: boolean; }; itemValue: { type: StringConstructor; required: false; default: string; }; modelValue: { type: PropType&lt;string[]&gt;; default: () =&gt; never[]; required: false; }; }&gt;&gt; &amp; Readonly&lt;{ &quot;onUpdate:modelValue&quot;?: ((...args: any[]) =&gt; any) | undefined; &quot;onUpdate:search&quot;?: ((...args: any[]) =&gt; any) | undefined; }&gt; &amp; {}&gt;;
+  props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ items: { type: PropType&lt;{ [index: string]: any; id: string; label?: string | undefined; icon?: string | undefined; imageId?: string | null | undefined; }[]&gt;; required: true; }; tileProps: { type: PropType&lt;(item: any) =&gt; Record&lt;string, any&gt;&gt;; required: false; }; searchable: { type: BooleanConstructor; required: false; default: boolean; }; search: { type: StringConstructor; required: false; default: string; }; disableFilter: { type: BooleanConstructor; required: false; default: boolean; }; maxHeight: { type: PropType&lt;string | number | string[] | number[] | null&gt;; required: false; default: null; }; direction: { type: PropType&lt;ListDirections&gt;; required: false; default: ListDirections; }; loading: { type: BooleanConstructor; required: false; default: boolean; }; selectable: { type: BooleanConstructor; required: false; default: boolean; }; singleSelect: { type: BooleanConstructor; required: false; default: boolean; }; itemValue: { type: StringConstructor; required: false; default: string; }; modelValue: { type: PropType&lt;string[]&gt;; default: () =&gt; never[]; required: false; }; }&gt;&gt; &amp; Readonly&lt;{ &quot;onUpdate:modelValue&quot;?: ((...args: any[]) =&gt; any) | undefined; &quot;onUpdate:search&quot;?: ((...args: any[]) =&gt; any) | undefined; }&gt; &amp; {}&gt;;
   actualSearch: string | null;
   filteredItems: { [index: string]: any; id: string; label?: string | undefined; icon?: string | undefined; imageId?: string | null | undefined; }[];
   ListDirections: typeof ListDirections;
@@ -48402,6 +48403,13 @@ after a refused submission until the form is valid; an `FSBaseField` with `:rule
   without a Vue warning, as `FSAggregationSelector` and `FSPlotPerSelector` give it (story
   `shared-components-selects-aggregationselector--selected`). Nothing to do: a cast or an `?? undefined` written to get
   past the types can go.
+- More props accept `null` and default to it instead of `undefined`: `FSCommentTileUI` `comment`, `FSCommentField`
+  `text`, `FSClosableSearchField` `appendInnerIcon` (`null`: no close icon; the default stays `mdi-close`),
+  `FSBaseFoldersList` `foldersFilters` and `FSBaseDashboardOrganisationTypesList` `dashboardOrganisationTypeFilters`
+  (`null`: no filter, as before). `FSFadeOut` `height` and `maxHeight`, `FSSimpleList` and `FSTileList` `maxHeight`,
+  `FSSimpleListItem` `width` no longer list `undefined` in their type; `FSTileList` `direction` takes a `ListDirections`
+  (default `column`). Rendering does not change. Nothing to do: leaving a prop out still works, and a cast or an
+  `?? undefined` written to get past the types can go.
 
 </code></pre>
           </div>

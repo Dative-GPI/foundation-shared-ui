@@ -832,15 +832,26 @@
               "name": "comment",
               "description": "",
               "type": {
-                "name": "string",
+                "name": "union",
+                "value": [
+                  {
+                    "name": "other",
+                    "value": "null",
+                    "required": false
+                  },
+                  {
+                    "name": "string",
+                    "required": false
+                  }
+                ],
                 "required": false
               },
               "table": {
                 "type": {
-                  "summary": "string"
+                  "summary": "string | null"
                 },
                 "defaultValue": {
-                  "summary": "undefined"
+                  "summary": "null"
                 },
                 "category": "props"
               }
@@ -901,11 +912,11 @@
               "description": "",
               "type": {
                 "name": "other",
-                "value": "LooseRequired<Readonly<ExtractPropTypes<{ id: { type: PropType<string | null>; required: false; default: null; }; userName: { type: PropType<string | null>; required: false; default: null; }; userImageId: { type: PropType<string | null>; required: false; default: null; }; canEditRemove: { type: BooleanConstructor; required: false; default: boolean; }; timestamp: { type: PropType<string | null>; required: false; default: null; }; comment: { type: PropType<string | undefined>; required: false; default: undefined; }; edited: { type: BooleanConstructor; required: false; default: boolean; }; removing: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ onRemove?: ((...args: any[]) => any) | undefined; onEdit?: ((...args: any[]) => any) | undefined; }> & {}>"
+                "value": "LooseRequired<Readonly<ExtractPropTypes<{ id: { type: PropType<string | null>; required: false; default: null; }; userName: { type: PropType<string | null>; required: false; default: null; }; userImageId: { type: PropType<string | null>; required: false; default: null; }; canEditRemove: { type: BooleanConstructor; required: false; default: boolean; }; timestamp: { type: PropType<string | null>; required: false; default: null; }; comment: { type: PropType<string | null>; required: false; default: null; }; edited: { type: BooleanConstructor; required: false; default: boolean; }; removing: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ onRemove?: ((...args: any[]) => any) | undefined; onEdit?: ((...args: any[]) => any) | undefined; }> & {}>"
               },
               "table": {
                 "type": {
-                  "summary": "LooseRequired<Readonly<ExtractPropTypes<{ id: { type: PropType<string | null>; required: false; default: null; }; userName: { type: PropType<string | null>; required: false; default: null; }; userImageId: { type: PropType<string | null>; required: false; default: null; }; canEditRemove: { type: BooleanConstructor; required: false; default: boolean; }; timestamp: { type: PropType<string | null>; required: false; default: null; }; comment: { type: PropType<string>; required: false; default: undefined; }; edited: { type: BooleanConstructor; required: false; default: boolean; }; removing: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ onRemove?: ((...args: any[]) => any) | undefined; onEdit?: ((...args: any[]) => any) | undefined; }> & {}>"
+                  "summary": "LooseRequired<Readonly<ExtractPropTypes<{ id: { type: PropType<string | null>; required: false; default: null; }; userName: { type: PropType<string | null>; required: false; default: null; }; userImageId: { type: PropType<string | null>; required: false; default: null; }; canEditRemove: { type: BooleanConstructor; required: false; default: boolean; }; timestamp: { type: PropType<string | null>; required: false; default: null; }; comment: { type: PropType<string | null>; required: false; default: null; }; edited: { type: BooleanConstructor; required: false; default: boolean; }; removing: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ onRemove?: ((...args: any[]) => any); onEdit?: ((...args: any[]) => any) | undefined; }> & {}>"
                 },
                 "category": "exposed"
               },
@@ -982,7 +993,7 @@
               }
             }
           },
-          "apiDescription": "## Props\n\n```\nexport type FSCommentTileUIProps = {\n  /** @default null */\n  id?: string | null;\n  /** @default null */\n  userImageId?: string | null;\n  /** @default false */\n  removing?: boolean;\n  /** @default null */\n  userName?: string | null;\n  /** @default false */\n  canEditRemove?: boolean;\n  /** @default null */\n  timestamp?: string | null;\n  /** @default undefined */\n  comment?: string;\n  /** @default false */\n  edited?: boolean;\n}\n```\n\n## Events\n\n```\nexport type FSCommentTileUIEvents = {\n  remove: any[];\n  edit: any[];\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSCommentTileUIExposed = {\n  props: LooseRequired<Readonly<ExtractPropTypes<{ id: { type: PropType<string | null>; required: false; default: null; }; userName: { type: PropType<string | null>; required: false; default: null; }; userImageId: { type: PropType<string | null>; required: false; default: null; }; canEditRemove: { type: BooleanConstructor; required: false; default: boolean; }; timestamp: { type: PropType<string | null>; required: false; default: null; }; comment: { type: PropType<string | undefined>; required: false; default: undefined; }; edited: { type: BooleanConstructor; required: false; default: boolean; }; removing: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ onRemove?: ((...args: any[]) => any) | undefined; onEdit?: ((...args: any[]) => any) | undefined; }> & {}>;\n  showEditComment: boolean;\n  removeDialog: boolean;\n  ColorEnum: typeof ColorEnum;\n  updateComment: (comment: string) => void;\n}\n```",
+          "apiDescription": "## Props\n\n```\nexport type FSCommentTileUIProps = {\n  /** @default null */\n  id?: string | null;\n  /** @default null */\n  userImageId?: string | null;\n  /** @default false */\n  removing?: boolean;\n  /** @default null */\n  userName?: string | null;\n  /** @default false */\n  canEditRemove?: boolean;\n  /** @default null */\n  timestamp?: string | null;\n  /** @default null */\n  comment?: string | null;\n  /** @default false */\n  edited?: boolean;\n}\n```\n\n## Events\n\n```\nexport type FSCommentTileUIEvents = {\n  remove: any[];\n  edit: any[];\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSCommentTileUIExposed = {\n  props: LooseRequired<Readonly<ExtractPropTypes<{ id: { type: PropType<string | null>; required: false; default: null; }; userName: { type: PropType<string | null>; required: false; default: null; }; userImageId: { type: PropType<string | null>; required: false; default: null; }; canEditRemove: { type: BooleanConstructor; required: false; default: boolean; }; timestamp: { type: PropType<string | null>; required: false; default: null; }; comment: { type: PropType<string | null>; required: false; default: null; }; edited: { type: BooleanConstructor; required: false; default: boolean; }; removing: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ onRemove?: ((...args: any[]) => any) | undefined; onEdit?: ((...args: any[]) => any) | undefined; }> & {}>;\n  showEditComment: boolean;\n  removeDialog: boolean;\n  ColorEnum: typeof ColorEnum;\n  updateComment: (comment: string) => void;\n}\n```",
           "renderer": "vue3"
         },
         "FSCommentField": {
@@ -990,6 +1001,34 @@
           "path": "../../src/shared/foundation-shared-components/components/fields/FSCommentField.vue",
           "jsDocTags": {},
           "argTypes": {
+            "text": {
+              "name": "text",
+              "description": "",
+              "type": {
+                "name": "union",
+                "value": [
+                  {
+                    "name": "other",
+                    "value": "null",
+                    "required": false
+                  },
+                  {
+                    "name": "string",
+                    "required": false
+                  }
+                ],
+                "required": false
+              },
+              "table": {
+                "type": {
+                  "summary": "string | null"
+                },
+                "defaultValue": {
+                  "summary": "null"
+                },
+                "category": "props"
+              }
+            },
             "showCancelButton": {
               "name": "showCancelButton",
               "description": "",
@@ -1017,20 +1056,6 @@
               "table": {
                 "type": {
                   "summary": "boolean"
-                },
-                "category": "props"
-              }
-            },
-            "text": {
-              "name": "text",
-              "description": "",
-              "type": {
-                "name": "string",
-                "required": false
-              },
-              "table": {
-                "type": {
-                  "summary": "string"
                 },
                 "category": "props"
               }
@@ -1113,11 +1138,11 @@
               "description": "",
               "type": {
                 "name": "other",
-                "value": "LooseRequired<Readonly<ExtractPropTypes<{ buttonLabel: { type: StringConstructor; required: false; }; creating: { type: BooleanConstructor; required: false; }; userImageId: { type: PropType<string | null>; required: false; }; text: { type: StringConstructor; required: false; }; showCancelButton: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ onSubmit?: ((...args: any[]) => any) | undefined; onCancel?: ((...args: any[]) => any) | undefined; }> & {}>"
+                "value": "LooseRequired<Readonly<ExtractPropTypes<{ buttonLabel: { type: StringConstructor; required: false; }; creating: { type: BooleanConstructor; required: false; }; userImageId: { type: PropType<string | null>; required: false; }; text: { type: PropType<string | null>; required: false; default: null; }; showCancelButton: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ onSubmit?: ((...args: any[]) => any) | undefined; onCancel?: ((...args: any[]) => any) | undefined; }> & {}>"
               },
               "table": {
                 "type": {
-                  "summary": "LooseRequired<Readonly<ExtractPropTypes<{ buttonLabel: { type: StringConstructor; required: false; }; creating: { type: BooleanConstructor; required: false; }; userImageId: { type: PropType<string | null>; required: false; }; text: { type: StringConstructor; required: false; }; showCancelButton: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ onSubmit?: ((...args: any[]) => any); onCancel?: ((...args: any[]) => any) | undefined; }> & {}>"
+                  "summary": "LooseRequired<Readonly<ExtractPropTypes<{ buttonLabel: { type: StringConstructor; required: false; }; creating: { type: BooleanConstructor; required: false; }; userImageId: { type: PropType<string | null>; required: false; }; text: { type: PropType<string | null>; required: false; default: null; }; showCancelButton: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ onSubmit?: ((...args: any[]) => any); onCancel?: ((...args: any[]) => any) | undefined; }> & {}>"
                 },
                 "category": "exposed"
               },
@@ -1130,11 +1155,11 @@
               "description": "",
               "type": {
                 "name": "other",
-                "value": "string | undefined"
+                "value": "string | null"
               },
               "table": {
                 "type": {
-                  "summary": "string"
+                  "summary": "string | null"
                 },
                 "category": "exposed"
               },
@@ -1160,7 +1185,7 @@
               }
             }
           },
-          "apiDescription": "## Props\n\n```\nexport type FSCommentFieldProps = {\n  /** @default false */\n  showCancelButton?: boolean;\n  creating?: boolean;\n  text?: string;\n  buttonLabel?: string;\n  userImageId?: string | null;\n}\n```\n\n## Events\n\n```\nexport type FSCommentFieldEvents = {\n  cancel: any[];\n  submit: any[];\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSCommentFieldExposed = {\n  props: LooseRequired<Readonly<ExtractPropTypes<{ buttonLabel: { type: StringConstructor; required: false; }; creating: { type: BooleanConstructor; required: false; }; userImageId: { type: PropType<string | null>; required: false; }; text: { type: StringConstructor; required: false; }; showCancelButton: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ onSubmit?: ((...args: any[]) => any) | undefined; onCancel?: ((...args: any[]) => any) | undefined; }> & {}>;\n  innertext: string | undefined;\n  ColorEnum: typeof ColorEnum;\n}\n```",
+          "apiDescription": "## Props\n\n```\nexport type FSCommentFieldProps = {\n  /** @default null */\n  text?: string | null;\n  /** @default false */\n  showCancelButton?: boolean;\n  creating?: boolean;\n  buttonLabel?: string;\n  userImageId?: string | null;\n}\n```\n\n## Events\n\n```\nexport type FSCommentFieldEvents = {\n  cancel: any[];\n  submit: any[];\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSCommentFieldExposed = {\n  props: LooseRequired<Readonly<ExtractPropTypes<{ buttonLabel: { type: StringConstructor; required: false; }; creating: { type: BooleanConstructor; required: false; }; userImageId: { type: PropType<string | null>; required: false; }; text: { type: PropType<string | null>; required: false; default: null; }; showCancelButton: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ onSubmit?: ((...args: any[]) => any) | undefined; onCancel?: ((...args: any[]) => any) | undefined; }> & {}>;\n  innertext: string | null;\n  ColorEnum: typeof ColorEnum;\n}\n```",
           "renderer": "vue3"
         }
       }

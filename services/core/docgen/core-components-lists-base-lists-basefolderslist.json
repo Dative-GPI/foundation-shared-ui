@@ -54,16 +54,17 @@
           {
             "name": "foldersFilters",
             "global": false,
-            "default": "undefined",
+            "default": "null",
             "description": "",
             "tags": [],
             "required": false,
-            "type": "FolderFilters | undefined",
+            "type": "FolderFilters | null | undefined",
             "schema": {
               "kind": "enum",
-              "type": "FolderFilters | undefined",
+              "type": "FolderFilters | null | undefined",
               "schema": [
                 "undefined",
+                "null",
                 {
                   "kind": "object",
                   "type": "FolderFilters"
@@ -350,10 +351,10 @@
         "exposed": [
           {
             "name": "props",
-            "type": "LooseRequired<Readonly<ExtractPropTypes<{ tableCode: { type: PropType<string | null>; required: false; default: null; }; foldersFilters: { type: PropType<FolderFilters>; default: undefined; required: false; }; itemTo: { type: PropType<(item: DashboardInfos) => RouteLocationRaw>; required: false; }; modelValue: { type: PropType<string[]>; required: false; default: () => never[]; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>",
+            "type": "LooseRequired<Readonly<ExtractPropTypes<{ tableCode: { type: PropType<string | null>; required: false; default: null; }; foldersFilters: { type: PropType<FolderFilters | null>; default: null; required: false; }; itemTo: { type: PropType<(item: DashboardInfos) => RouteLocationRaw>; required: false; }; modelValue: { type: PropType<string[]>; required: false; default: () => never[]; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>",
             "description": "",
             "tags": [],
-            "schema": "LooseRequired<Readonly<ExtractPropTypes<{ tableCode: { type: PropType<string | null>; required: false; default: null; }; foldersFilters: { type: PropType<FolderFilters>; default: undefined; required: false; }; itemTo: { type: PropType<(item: DashboardInfos) => RouteLocationRaw>; required: false; }; modelValue: { type: PropType<string[]>; required: false; default: () => never[]; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>",
+            "schema": "LooseRequired<Readonly<ExtractPropTypes<{ tableCode: { type: PropType<string | null>; required: false; default: null; }; foldersFilters: { type: PropType<FolderFilters | null>; default: null; required: false; }; itemTo: { type: PropType<(item: DashboardInfos) => RouteLocationRaw>; required: false; }; modelValue: { type: PropType<string[]>; required: false; default: () => never[]; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>",
             "declarations": []
           },
           {
@@ -458,17 +459,27 @@
           "name": "foldersFilters",
           "description": "",
           "type": {
-            "name": "object",
-            "value": {},
+            "name": "union",
+            "value": [
+              {
+                "name": "other",
+                "value": "null",
+                "required": false
+              },
+              {
+                "name": "object",
+                "value": {},
+                "required": false
+              }
+            ],
             "required": false
           },
           "table": {
             "type": {
-              "summary": "FolderFilters",
-              "detail": "FolderFilters {\n  parentId?: string | null\n  root?: boolean | null\n  search?: string | null\n  foldersIds?: string[] | null\n}"
+              "summary": "FolderFilters | null"
             },
             "defaultValue": {
-              "summary": "undefined"
+              "summary": "null"
             },
             "category": "props"
           }
@@ -510,11 +521,11 @@
           "description": "",
           "type": {
             "name": "other",
-            "value": "LooseRequired<Readonly<ExtractPropTypes<{ tableCode: { type: PropType<string | null>; required: false; default: null; }; foldersFilters: { type: PropType<FolderFilters>; default: undefined; required: false; }; itemTo: { type: PropType<(item: DashboardInfos) => RouteLocationRaw>; required: false; }; modelValue: { type: PropType<string[]>; required: false; default: () => never[]; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>"
+            "value": "LooseRequired<Readonly<ExtractPropTypes<{ tableCode: { type: PropType<string | null>; required: false; default: null; }; foldersFilters: { type: PropType<FolderFilters | null>; default: null; required: false; }; itemTo: { type: PropType<(item: DashboardInfos) => RouteLocationRaw>; required: false; }; modelValue: { type: PropType<string[]>; required: false; default: () => never[]; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>"
           },
           "table": {
             "type": {
-              "summary": "LooseRequired<Readonly<ExtractPropTypes<{ tableCode: { type: PropType<string | null>; required: false; default: null; }; foldersFilters: { type: PropType<FolderFilters>; default: undefined; required: false; }; itemTo: { type: PropType<(item: DashboardInfos) => RouteLocationRaw>; required: false; }; modelValue: { type: PropType<string[]>; required: false; default: () => never[]; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any); }> & {}>"
+              "summary": "LooseRequired<Readonly<ExtractPropTypes<{ tableCode: { type: PropType<string | null>; required: false; default: null; }; foldersFilters: { type: PropType<FolderFilters | null>; default: null; required: false; }; itemTo: { type: PropType<(item: DashboardInfos) => RouteLocationRaw>; required: false; }; modelValue: { type: PropType<string[]>; required: false; default: () => never[]; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any); }> & {}>"
             },
             "category": "exposed"
           },
@@ -591,7 +602,7 @@
           }
         }
       },
-      "apiDescription": "## Models\n\nTwo-way bindings. Bind each one with the `v-model` syntax shown next to it — do not pass the prop and listen to its `update:` event separately.\n\n```\nexport type FSBaseFoldersListModels = {\n  /** @default [] */\n  modelValue?: string[]; // v-model=\"...\"\n}\n```\n\n## Props\n\n```\nexport type FSBaseFoldersListProps = {\n  /** @default null */\n  tableCode?: string | null;\n  /** @default undefined */\n  foldersFilters?: FolderFilters;\n  itemTo?: ((item: DashboardInfos) => RouteLocationRaw);\n}\n```\n\n## Events\n\n```\nexport type FSBaseFoldersListEvents = {\n  \"update:modelValue\": any[];\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSBaseFoldersListExposed = {\n  props: LooseRequired<Readonly<ExtractPropTypes<{ tableCode: { type: PropType<string | null>; required: false; default: null; }; foldersFilters: { type: PropType<FolderFilters>; default: undefined; required: false; }; itemTo: { type: PropType<(item: DashboardInfos) => RouteLocationRaw>; required: false; }; modelValue: { type: PropType<string[]>; required: false; default: () => never[]; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>;\n  fetchingFolders: boolean;\n  folders: FolderInfos[];\n  onSelect: (values: string[]) => void;\n  isSelected: (id: string) => boolean;\n}\n```",
+      "apiDescription": "## Models\n\nTwo-way bindings. Bind each one with the `v-model` syntax shown next to it — do not pass the prop and listen to its `update:` event separately.\n\n```\nexport type FSBaseFoldersListModels = {\n  /** @default [] */\n  modelValue?: string[]; // v-model=\"...\"\n}\n```\n\n## Props\n\n```\nexport type FSBaseFoldersListProps = {\n  /** @default null */\n  tableCode?: string | null;\n  /** @default null */\n  foldersFilters?: FolderFilters | null;\n  itemTo?: ((item: DashboardInfos) => RouteLocationRaw);\n}\n```\n\n## Events\n\n```\nexport type FSBaseFoldersListEvents = {\n  \"update:modelValue\": any[];\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSBaseFoldersListExposed = {\n  props: LooseRequired<Readonly<ExtractPropTypes<{ tableCode: { type: PropType<string | null>; required: false; default: null; }; foldersFilters: { type: PropType<FolderFilters | null>; default: null; required: false; }; itemTo: { type: PropType<(item: DashboardInfos) => RouteLocationRaw>; required: false; }; modelValue: { type: PropType<string[]>; required: false; default: () => never[]; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>;\n  fetchingFolders: boolean;\n  folders: FolderInfos[];\n  onSelect: (values: string[]) => void;\n  isSelected: (id: string) => boolean;\n}\n```",
       "renderer": "vue3",
       "subcomponents": {
         "FSDataTable": {
