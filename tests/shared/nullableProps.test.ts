@@ -1,6 +1,7 @@
 import { describe, expectTypeOf, it } from "vitest";
 
 import type { AggregationType } from "@dative-gpi/foundation-shared-domain/enums";
+import type { DashboardOrganisationTypeFilters, FolderFilters } from "@dative-gpi/foundation-core-domain/models";
 import type { FSDeviceConnectivity, FSDeviceStatusGroup, FSModelStatus } from "@dative-gpi/foundation-shared-components/models";
 
 import type FSAggregationSelector from "@dative-gpi/foundation-shared-components/components/selects/chartSelectors/FSAggregationSelector.vue";
@@ -8,6 +9,11 @@ import type FSDeviceOrganisationTileUI from "@dative-gpi/foundation-shared-compo
 import type FSStatusRichCard from "@dative-gpi/foundation-shared-components/components/deviceOrganisations/FSStatusRichCard.vue";
 import type FSRadioGroup from "@dative-gpi/foundation-shared-components/components/FSRadioGroup.vue";
 import type FSTimeStepField from "@dative-gpi/foundation-shared-components/components/fields/FSTimeStepField.vue";
+import type FSClosableSearchField from "@dative-gpi/foundation-shared-components/components/fields/FSClosableSearchField.vue";
+import type FSCommentField from "@dative-gpi/foundation-shared-components/components/fields/FSCommentField.vue";
+import type FSCommentTileUI from "@dative-gpi/foundation-shared-components/components/tiles/FSCommentTileUI.vue";
+import type FSBaseFoldersList from "@dative-gpi/foundation-core-components/components/lists/folders/FSBaseFoldersList.vue";
+import type FSBaseDashboardOrganisationTypesList from "@dative-gpi/foundation-core-components/components/lists/dashboardOrganisationTypes/FSBaseDashboardOrganisationTypesList.vue";
 
 // Public props as a consumer's template sees them. `null` is how the library says "no value"
 // (.claude/rules/components.md): a prop that holds an optional value must accept it.
@@ -33,6 +39,28 @@ describe("props that hold an optional value accept null", () => {
   it("FSStatusRichCard.statusGroup is optional and accepts null", () => {
     expectTypeOf<FSDeviceStatusGroup | null>().toExtend<PropsOf<typeof FSStatusRichCard>["statusGroup"]>();
     expectTypeOf<{ modelStatus: FSModelStatus }>().toExtend<PropsOf<typeof FSStatusRichCard>>();
+  });
+
+  // Without an icon, the field is not closable from its icon.
+  it("FSClosableSearchField.appendInnerIcon", () => {
+    expectTypeOf<string | null>().toExtend<PropsOf<typeof FSClosableSearchField>["appendInnerIcon"]>();
+  });
+
+  it("FSCommentTileUI.comment", () => {
+    expectTypeOf<string | null>().toExtend<PropsOf<typeof FSCommentTileUI>["comment"]>();
+  });
+
+  it("FSCommentField.text", () => {
+    expectTypeOf<string | null>().toExtend<PropsOf<typeof FSCommentField>["text"]>();
+  });
+
+  // Without filters, the list loads everything.
+  it("FSBaseFoldersList.foldersFilters", () => {
+    expectTypeOf<FolderFilters | null>().toExtend<PropsOf<typeof FSBaseFoldersList>["foldersFilters"]>();
+  });
+
+  it("FSBaseDashboardOrganisationTypesList.dashboardOrganisationTypeFilters", () => {
+    expectTypeOf<DashboardOrganisationTypeFilters | null>().toExtend<PropsOf<typeof FSBaseDashboardOrganisationTypesList>["dashboardOrganisationTypeFilters"]>();
   });
 
   // Not found yet (device not loaded) or no longer (status deleted): the card renders nothing.

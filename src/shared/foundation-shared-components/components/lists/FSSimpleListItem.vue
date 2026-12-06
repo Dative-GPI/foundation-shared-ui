@@ -105,9 +105,9 @@ export default defineComponent({
       default: false
     },
     width:{
-      type: [Array, String, Number] as PropType<string[] | number[] | string | number | null | undefined>,
+      type: [Array, String, Number] as PropType<string[] | number[] | string | number | null>,
       required: false,
-      default: undefined
+      default: null
     },
     id: {
       type: String,
