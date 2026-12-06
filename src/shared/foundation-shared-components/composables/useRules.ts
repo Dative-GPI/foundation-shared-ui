@@ -54,8 +54,10 @@ export const useRules = () => {
         }
       }
     }
-    // Sans doublon (une règle refusée par les deux dates d'une période), puis en une phrase : la suite en minuscules.
-    return [...new Set(messages)].map((message, index) => index === 0 ? message : message.toLowerCase());
+    for (let i = 1; i < messages.length; i++) {
+      messages[i] = messages[i].toLowerCase();
+    }
+    return [...new Set(messages)];
   }
 
   return {
