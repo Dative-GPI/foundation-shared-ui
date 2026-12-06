@@ -4,6 +4,6 @@ export default defineConfig({
   test: {
     name: "unit",
     environment: "node",
-    include: ["**/*.test.ts"]
+    include: ["**/*.test.ts", "**/*.test.js"]
   }
 });

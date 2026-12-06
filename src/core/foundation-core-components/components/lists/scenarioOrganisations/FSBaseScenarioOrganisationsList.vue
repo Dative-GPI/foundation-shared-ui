@@ -89,7 +89,7 @@ export default defineComponent({
       default: null
     },
     scenarioOrganisationFilters: {
-      type: Object as PropType<ScenarioOrganisationFilters>,
+      type: Object as PropType<ScenarioOrganisationFilters | null>,
       required: false,
       default: null
     },

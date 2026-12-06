@@ -41,7 +41,7 @@ export default defineComponent({
   },
   props: {
     locationFilters: {
-      type: Object as PropType<LocationFilters>,
+      type: Object as PropType<LocationFilters | null>,
       required: false,
       default: null
     },

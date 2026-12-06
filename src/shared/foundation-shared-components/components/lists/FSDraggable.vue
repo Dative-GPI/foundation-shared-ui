@@ -24,11 +24,11 @@ export default defineComponent({
   props: {
     elementSelector: {
       type: String,
-      default: null
+      required: true
     },
     item: {
       type: Object,
-      default: null
+      required: true
     },
     disabled: {
       type: Boolean,

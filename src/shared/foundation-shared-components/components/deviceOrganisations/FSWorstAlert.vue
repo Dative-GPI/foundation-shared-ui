@@ -33,6 +33,7 @@
 
 <script lang="ts">
 import { computed, defineComponent, type PropType, ref } from "vue";
+import { type RouteLocationRaw } from "vue-router";
 
 import { capNumberToString } from "@dative-gpi/foundation-shared-components/utils";
 import { AlertTools } from "@dative-gpi/foundation-shared-components/tools";
@@ -63,7 +64,7 @@ export default defineComponent({
       default: () => []
     },
     alertTo: {
-      type: Function,
+      type: [Function, null] as PropType<((alertId: string) => RouteLocationRaw) | null>,
       required: false,
       default: null
     },

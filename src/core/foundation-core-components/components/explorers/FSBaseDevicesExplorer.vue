@@ -229,7 +229,7 @@ export default defineComponent({
       required: false
     },
     alertTo: {
-      type: Function,
+      type: [Function, null] as PropType<((alertId: string) => RouteLocationRaw) | null>,
       required: false,
       default: null
     },

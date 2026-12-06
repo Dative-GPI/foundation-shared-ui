@@ -29,7 +29,7 @@ export default defineComponent({
   },
   props: {
     organisationTypeFilters: {
-      type: Object as PropType<OrganisationTypeFilters>,
+      type: Object as PropType<OrganisationTypeFilters | null>,
       required: false,
       default: null
     },

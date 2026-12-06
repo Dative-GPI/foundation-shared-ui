@@ -41,7 +41,7 @@ export default defineComponent({
   },
   props: {
     groupingFilters: {
-      type: Object as PropType<GroupingFilters>,
+      type: Object as PropType<GroupingFilters | null>,
       required: false,
       default: null
     },

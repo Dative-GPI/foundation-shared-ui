@@ -34,7 +34,7 @@ export default defineComponent({
       required: false
     },
     allowedAggregation: {
-      type: Array as PropType<AggregationType[]>,
+      type: Array as PropType<AggregationType[] | null>,
       required: false,
       default: null
     },

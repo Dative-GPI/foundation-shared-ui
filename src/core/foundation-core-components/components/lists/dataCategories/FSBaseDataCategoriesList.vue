@@ -121,7 +121,7 @@ export default defineComponent({
       default: null
     },
     dataCategoryFilters: {
-      type: Object as PropType<DataCategoryFilters>,
+      type: Object as PropType<DataCategoryFilters | null>,
       required: false,
       default: null
     },

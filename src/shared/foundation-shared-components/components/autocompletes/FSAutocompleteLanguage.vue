@@ -41,7 +41,7 @@ export default defineComponent({
   },
   props: {
     languageFilters: {
-      type: Object as PropType<LanguageFilters>,
+      type: Object as PropType<LanguageFilters | null>,
       required: false,
       default: null
     },

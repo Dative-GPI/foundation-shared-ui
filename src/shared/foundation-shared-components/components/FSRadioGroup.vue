@@ -50,8 +50,7 @@ export default defineComponent({
     },
     values: {
       type: Array as PropType<{ value: string | boolean | number, label?: string, description?: string, item: any | null }[]>,
-      required: true,
-      default: null
+      required: true
     },
     modelValue: {
       type: [String, Boolean, Number] as PropType<string | boolean | number | null>,

@@ -61,7 +61,7 @@ export default defineComponent({
       default: false
     },
     filters: {
-      type: Object,
+      type: Object as PropType<object | null>,
       required: false,
       default: null
     },

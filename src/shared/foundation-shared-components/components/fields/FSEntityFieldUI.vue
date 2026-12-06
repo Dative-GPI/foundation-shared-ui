@@ -166,7 +166,7 @@ export default defineComponent({
       default: () => []
     },
     messages: {
-      type: Array as PropType<string[]>,
+      type: Array as PropType<string[] | null>,
       required: false,
       default: null
     },

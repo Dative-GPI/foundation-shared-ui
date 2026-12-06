@@ -138,12 +138,12 @@ export default defineComponent({
       default: null
     },
     chartOrganisationFilters: {
-      type: Object as PropType<ChartOrganisationFilters>,
+      type: Object as PropType<ChartOrganisationFilters | null>,
       required: false,
       default: null
     },
     chartOrganisationTypeFilters: {
-      type: Object as PropType<ChartOrganisationTypeFilters>,
+      type: Object as PropType<ChartOrganisationTypeFilters | null>,
       required: false,
       default: null
     },

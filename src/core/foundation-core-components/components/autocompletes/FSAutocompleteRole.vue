@@ -78,12 +78,12 @@ export default defineComponent({
   },
   props: {
     roleOrganisationTypeFilters: {
-      type: Object as PropType<RoleOrganisationTypeFilters>,
+      type: Object as PropType<RoleOrganisationTypeFilters | null>,
       required: false,
       default: null
     },
     roleOrganisationFilters: {
-      type: Object as PropType<RoleOrganisationFilters>,
+      type: Object as PropType<RoleOrganisationFilters | null>,
       required: false,
       default: null
     },

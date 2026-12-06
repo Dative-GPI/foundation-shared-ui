@@ -83,9 +83,9 @@ export default defineComponent({
       default: false
     },
     filters: {
-      type: Object,
+      type: Object as PropType<object | null>,
       required: false,
-      default: () => null
+      default: null
     },
     rules: {
       type: Array as PropType<any[]>,
@@ -93,7 +93,7 @@ export default defineComponent({
       default: () => []
     },
     messages: {
-      type: Array as PropType<string[]>,
+      type: Array as PropType<string[] | null>,
       required: false,
       default: null
     },

@@ -31,7 +31,8 @@ function getControlType(propOptions: any): Record<string, any> {
   if (!propOptions?.type) return { type: "object" };
 
   const propTypeName = Array.isArray(propOptions.type)
-    ? propOptions.type.map((t: any) => t.name.toLowerCase()).join(",")
+    // `null` dans le tableau : la prop admet null (`[Function, null] as PropType<… | null>`), sans constructeur à nommer.
+    ? propOptions.type.filter((t: any) => t != null).map((t: any) => t.name.toLowerCase()).join(",")
     : propOptions.type.name.toLowerCase();
 
   if (propTypeName.includes("array")) return { type: "object" };

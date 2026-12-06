@@ -148,7 +148,7 @@ export default defineComponent({
       default: null
     },
     iconColor: {
-      type: String as PropType<ColorBase>,
+      type: String as PropType<ColorBase | null>,
       required: false,
       default: null
     },

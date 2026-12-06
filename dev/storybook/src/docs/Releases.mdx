@@ -348,6 +348,13 @@ after a refused submission until the form is valid; an `FSBaseField` with `:rule
 
 ### API changes
 
+- 92 props whose default is `null` now accept `null` in their type (they refused it although they held it): the
+  filters of the `FSBase*List`, `FSBase*Explorer` and `FSSelectEntities*` components (`groupsFilters`,
+  `chartOrganisationFilters`…), `alertTo` of the device tiles and alerts, `itemTo`, `onClick:row` and `rowColor` of
+  `FSDataTableUI`, `messages` of the fields (`FSTextField`, `FSBaseField`, `FSAutocompleteField`…), colors (`ColorBase`),
+  and texts and numbers of tiles (`FSUserTileUI` `phoneNumber`, `FSGroupingTileUI` `subgroupingCount`…). Nothing to
+  do: a cast or an `?? undefined` written to pass `null` can go. `FSIconCard` `iconColor` defaults to `null`.
+  `FSTimeRangeField` `modelValue` and `FSRadioGroup` `values` are required and lose their unused `default`.
 - `FSChatBot`, `FSDialogChatBotUsageLimitBody`, `FSChatbotUsageMenu` emit `click:askForAuthorization` instead of
   `click:ask-for-authorization`. Nothing to do: `@click:ask-for-authorization` in a template still works.
 - `useMagicFieldProvider` and `useDataTables` move from `@dative-gpi/foundation-core-services` to

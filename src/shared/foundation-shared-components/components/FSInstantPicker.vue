@@ -130,7 +130,7 @@ export default defineComponent({
       default: null
     },
     description: {
-      type: String,
+      type: String as PropType<string | null>,
       required: false,
       default: null
     },

@@ -101,8 +101,7 @@ export default defineComponent({
     },
     modelValue: {
       type: Object as PropType<DateTimeRange>,
-      required: true,
-      default: null
+      required: true
     },
     hideHeader: {
       type: Boolean,
@@ -120,7 +119,7 @@ export default defineComponent({
       default: () => []
     },
     messages: {
-      type: Array as PropType<string[]>,
+      type: Array as PropType<string[] | null>,
       required: false,
       default: null
     },

@@ -69,7 +69,7 @@ export default defineComponent({
   },
   props: {
     modelFilters: {
-      type: Object as PropType<ModelFilters>,
+      type: Object as PropType<ModelFilters | null>,
       required: false,
       default: null
     },

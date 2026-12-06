@@ -82,7 +82,7 @@ export default defineComponent({
       default: ColorEnum.Dark
     },
     deviceOrganisationsCount: {
-      type: Number,
+      type: Number as PropType<number | null>,
       required: false,
       default: null
     }

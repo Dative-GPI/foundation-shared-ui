@@ -98,7 +98,7 @@ export default defineComponent({
       default: null
     },
     groupsFilters: {
-      type: Object as PropType<GroupFilters>,
+      type: Object as PropType<GroupFilters | null>,
       required: false,
       default: null
     },

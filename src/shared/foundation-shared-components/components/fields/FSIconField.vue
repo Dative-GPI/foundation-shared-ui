@@ -80,7 +80,7 @@ export default defineComponent({
       default: null
     },
     preSelection: {
-      type: Array as PropType<string[]>,
+      type: Array as PropType<string[] | null>,
       required: false,
       default: null
     },

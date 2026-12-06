@@ -79,7 +79,7 @@ export default defineComponent({
   },
   props: {
     dataCategoriesFilters: {
-      type: Object as PropType<DataCategoryFilters>,
+      type: Object as PropType<DataCategoryFilters | null>,
       required: false,
       default: null
     },

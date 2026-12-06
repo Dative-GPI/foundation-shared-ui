@@ -5,7 +5,7 @@ export default defineCustomElement({
   name: "FSFormElement",
   props: {
     modelValue: {
-      type: Boolean,
+      type: Boolean as PropType<boolean | null>,
       required: false,
       default: null
     },

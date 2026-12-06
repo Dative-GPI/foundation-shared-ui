@@ -71,7 +71,7 @@ export default defineComponent({
       default: null
     },
     locationsFilters: {
-      type: Object as PropType<LocationFilters>,
+      type: Object as PropType<LocationFilters | null>,
       required: false,
       default: null
     },
