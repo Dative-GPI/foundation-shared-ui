@@ -51,6 +51,100 @@
           "id": "shared-components-input-fields-daterangefield--rules",
           "name": "Rules",
           "snippet": "<template>\n  <FSForm\n    v-model=\"valid\"\n  >\n    <FSCol>\n      <FSRow>\n        <FSText>\n          Form validity: {{ valid ?? \"false\" }}\n        </FSText>\n      </FSRow>\n      <FSDivider />\n      <FSDateRangeField\n        :label=\"$tr('ui.examples.rules-required', 'Rules: required')\"\n        :rules=\"[DateRules.required()]\"\n        :required=\"true\"\n        v-model=\"value1\"\n      />\n      <FSDivider />\n      <FSDateRangeField\n        :label=\"$tr('ui.examples.rules-before-2024-01-31-00', 'Rules: before 2024-01-31 00:00')\"\n        :rules=\"[DateRules.max(1706738400000)]\"\n        :required=\"true\"\n        v-model=\"value2\"\n      />\n      <FSDivider />\n      <FSDateRangeField\n        :label=\"$tr('ui.examples.rules-required-before-2024-01-31', 'Rules: required & before 2024-01-31 00:00 & after 2024-01-02 00:00')\"\n        :rules=\"[DateRules.required(), DateRules.max(1706738400000), DateRules.min(1704146400000)]\"\n        :required=\"true\"\n        v-model=\"value3\"\n      />\n    </FSCol>\n  </FSForm>\n</template>\n\n<script lang=\"ts\">\nimport { defineComponent, ref } from \"vue\";\n\nimport { DateRules } from \"@dative-gpi/foundation-shared-components/models\";\n\nexport default defineComponent({\n  name: \"DateRangeFieldRules\",\n  setup() {\n    const valid = ref(false);\n    const value1 = ref<number[] | null>(null);\n    const value2 = ref<number[] | null>(null);\n    const value3 = ref<number[] | null>(null);\n\n    return {\n      DateRules,\n      valid,\n      value1,\n      value2,\n      value3\n    };\n  }\n});\n</script>\n"
+        },
+        "shared-components-input-fields-daterangefield--cancel-keeps-range": {
+          "id": "shared-components-input-fields-daterangefield--cancel-keeps-range",
+          "name": "Cancel Keeps Range",
+          "snippet": "<script lang=\"ts\" setup>\nimport { ref } from \"vue\";\nimport FSDateRangeField from '@dative-gpi/foundation-shared-components/components/fields/FSDateRangeField.vue';\n\nconst modelValue = ref([new Date(2024, 0, 15).getTime(), new Date(2024, 0, 20).getTime()]);\n</script>\n\n<template>\n  <FSDateRangeField label=\"Date range\" v-model=\"modelValue\" />\n</template>",
+          "template": [
+            "<script lang=\"ts\" setup>\nimport { ref } from \"vue\";\nimport FSDateRangeField from '@dative-gpi/foundation-shared-components/components/fields/FSDateRangeField.vue';\n\nconst modelValue = ref(",
+            {
+              "kind": "value",
+              "in": "script",
+              "arg": "modelValue",
+              "text": "[new Date(2024, 0, 15).getTime(), new Date(2024, 0, 20).getTime()]"
+            },
+            ");\n</script>\n\n<template>\n  <FSDateRangeField",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": " label=\"Date range\"",
+              "space": " "
+            },
+            " v-model=\"modelValue\"",
+            {
+              "kind": "props",
+              "except": [
+                "label",
+                "modelValue",
+                "prepend-inner"
+              ],
+              "separator": " ",
+              "spread": true,
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "slots",
+              "slots": [
+                "prepend-inner"
+              ],
+              "indent": "    ",
+              "spread": true,
+              "tag": "FSDateRangeField",
+              "closing": " />",
+              "text": " />"
+            },
+            "\n</template>"
+          ],
+          "warning": "Incomplete snippet: `onUpdate:modelValue: fn()` could not be resolved statically."
+        },
+        "shared-components-input-fields-daterangefield--rules-checked-on-validate": {
+          "id": "shared-components-input-fields-daterangefield--rules-checked-on-validate",
+          "name": "Rules Checked On Validate",
+          "snippet": "<script lang=\"ts\" setup>\nimport { ref } from \"vue\";\nimport FSDateRangeField from '@dative-gpi/foundation-shared-components/components/fields/FSDateRangeField.vue';\n\nconst modelValue = ref([new Date(2024, 0, 15).getTime(), new Date(2024, 0, 20).getTime()]);\n</script>\n\n<template>\n  <FSDateRangeField label=\"Date range\" v-model=\"modelValue\" />\n</template>",
+          "template": [
+            "<script lang=\"ts\" setup>\nimport { ref } from \"vue\";\nimport FSDateRangeField from '@dative-gpi/foundation-shared-components/components/fields/FSDateRangeField.vue';\n\nconst modelValue = ref(",
+            {
+              "kind": "value",
+              "in": "script",
+              "arg": "modelValue",
+              "text": "[new Date(2024, 0, 15).getTime(), new Date(2024, 0, 20).getTime()]"
+            },
+            ");\n</script>\n\n<template>\n  <FSDateRangeField",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": " label=\"Date range\"",
+              "space": " "
+            },
+            " v-model=\"modelValue\"",
+            {
+              "kind": "props",
+              "except": [
+                "label",
+                "modelValue",
+                "prepend-inner"
+              ],
+              "separator": " ",
+              "spread": true,
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "slots",
+              "slots": [
+                "prepend-inner"
+              ],
+              "indent": "    ",
+              "spread": true,
+              "tag": "FSDateRangeField",
+              "closing": " />",
+              "text": " />"
+            },
+            "\n</template>"
+          ],
+          "warning": "Incomplete snippet: `rules: [DateRules.max(new Date(2024, 0, 25).getTime(), \"Too late\")]`, `onUpdate:modelValue: fn()` could not be resolved statically."
         }
       }
     }

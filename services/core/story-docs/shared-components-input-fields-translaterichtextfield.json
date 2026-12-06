@@ -14,6 +14,11 @@
           "id": "shared-components-input-fields-translaterichtextfield--translation-object",
           "name": "Translation Object",
           "warning": "No static snippet: the `render` function could not be resolved statically."
+        },
+        "shared-components-input-fields-translaterichtextfield--cancel-keeps-translations": {
+          "id": "shared-components-input-fields-translaterichtextfield--cancel-keeps-translations",
+          "name": "Cancel Keeps Translations",
+          "warning": "No static snippet: the story template could not be resolved statically."
         }
       }
     }

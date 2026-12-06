@@ -117,6 +117,11 @@
             "\n</template>"
           ],
           "warning": "Incomplete snippet: `onUpdate:translations: fn()` could not be resolved statically."
+        },
+        "shared-components-input-fields-translatefield--cancel-keeps-translations": {
+          "id": "shared-components-input-fields-translatefield--cancel-keeps-translations",
+          "name": "Cancel Keeps Translations",
+          "snippet": "<template>\n  <FSCol>\n    <FSTranslateField\n      :label=\"$tr('ui.examples.label', 'Label')\"\n      v-model=\"label\"\n      v-model:translations=\"translations\"\n    />\n    <FSText>\n      {{ $tr(\"ui.examples.value\", \"Value: {0}\", translationsLabel) }}\n    </FSText>\n  </FSCol>\n</template>\n\n<script lang=\"ts\">\nimport { computed, defineComponent, ref } from \"vue\";\n\n// Les traductions se modifient dans un dialog : rien ne change chez le parent avant « Validate ».\nexport default defineComponent({\n  name: \"TranslateFieldCancel\",\n  setup() {\n    const label = ref<string | null>(\"Hello\");\n    const translations = ref([{ languageCode: \"fr-FR\", label: \"Bonjour\" }]);\n\n    const translationsLabel = computed((): string => JSON.stringify(translations.value));\n\n    return {\n      label,\n      translations,\n      translationsLabel\n    };\n  }\n});\n</script>\n"
         }
       }
     }
