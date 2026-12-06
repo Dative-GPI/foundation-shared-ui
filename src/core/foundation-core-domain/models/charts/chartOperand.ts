@@ -6,7 +6,7 @@ export class ChartOperand {
   hiddenCode: string;
   chartSerieHiddenCode: string;
   name: string;
-  aggregation?: AggregationType;
+  aggregation: AggregationType | null;
   dataCategoryId: string;
   dataDefinitionId?: string;
   xAxisModifierHiddenCode?: string;
@@ -21,7 +21,7 @@ export class ChartOperand {
     this.hiddenCode = params.hiddenCode;
     this.chartSerieHiddenCode = params.chartSerieHiddenCode;
     this.name = params.name;
-    this.aggregation = (params.aggregation as AggregationType) ?? undefined;
+    this.aggregation = params.aggregation ?? null;
     this.dataCategoryId = params.dataCategoryId;
     this.dataDefinitionId = params.dataDefinitionId;
     this.xAxisModifierHiddenCode = params.xAxisModifierHiddenCode;
@@ -38,7 +38,7 @@ export interface ChartOperandDTO {
   hiddenCode: string;
   chartSerieHiddenCode: string;
   name: string;
-  aggregation?: number;
+  aggregation?: number | null;
   dataCategoryId: string;
   dataDefinitionId?: string;
   xAxisModifierHiddenCode?: string;
@@ -52,7 +52,7 @@ export interface CreateChartOperandDTO {
   hiddenCode: string;
   chartSerieHiddenCode: string;
   name: string;
-  aggregation?: number;
+  aggregation?: number | null;
   dataCategoryId: string;
   dataDefinitionId?: string;
   xAxisModifierHiddenCode?: string;

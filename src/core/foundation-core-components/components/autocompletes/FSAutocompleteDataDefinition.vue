@@ -104,7 +104,7 @@ export default defineComponent({
     });
 
     const fetch = (search: string | null) => {
-      return getManyDataDefinitions({ ...props.dataDefinitionFilters, search: search ?? undefined });
+      return getManyDataDefinitions({ ...props.dataDefinitionFilters, search: search });
     };
 
     const { toggleSet, init, onUpdate } = useAutocomplete(

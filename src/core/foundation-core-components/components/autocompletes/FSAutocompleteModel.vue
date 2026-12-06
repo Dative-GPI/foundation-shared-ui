@@ -111,7 +111,7 @@ export default defineComponent({
     });
 
     const fetch = (search: string | null) => {
-      return getManyModels({ ...props.modelFilters, search: search ?? undefined });
+      return getManyModels({ ...props.modelFilters, search: search });
     };
 
     const { toggleSet, init, onUpdate } = useAutocomplete(

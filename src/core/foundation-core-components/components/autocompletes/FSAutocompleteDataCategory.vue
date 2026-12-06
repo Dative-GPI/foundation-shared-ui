@@ -121,7 +121,7 @@ export default defineComponent({
     });
 
     const fetch = (search: string | null) => {
-      return getManyDataCategories({ ...props.dataCategoriesFilters, search: search ?? undefined });
+      return getManyDataCategories({ ...props.dataCategoriesFilters, search: search });
     };
 
     const items = computed(() => dataCategories.value.map((dataCategory) => {

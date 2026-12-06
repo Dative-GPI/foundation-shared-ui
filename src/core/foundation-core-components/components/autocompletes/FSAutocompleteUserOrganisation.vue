@@ -112,7 +112,7 @@ export default defineComponent({
     });
     
     const fetch = (search: string | null) => {
-      return getManyUserOrganisations({ ...props.userOrganisationFilters, search: search ?? undefined });
+      return getManyUserOrganisations({ ...props.userOrganisationFilters, search: search });
     };
 
     const { toggleSet, init, onUpdate } = useAutocomplete(

@@ -83,7 +83,7 @@ export default defineComponent({
     });
 
     const fetch = (search: string | null) => {
-      return getManyLocations({ ...props.locationFilters, search: search ?? undefined });
+      return getManyLocations({ ...props.locationFilters, search: search });
     };
 
     const { toggleSet, init, onUpdate } = useAutocomplete(

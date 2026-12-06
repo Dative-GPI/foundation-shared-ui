@@ -348,6 +348,10 @@ after a refused submission until the form is valid; an `FSBaseField` with `:rule
 
 ### API changes
 
+- `ChartOperand.aggregation` is `AggregationType | null` (was optional, `undefined` when the API sent none). To do:
+  a test `aggregation === undefined` becomes `aggregation == null`; `ChartOperandDTO` and `CreateChartOperandDTO`
+  accept `aggregation: null`. `useTimeDuration().getPeriodDuration` accepts `null` start and end dates: a
+  `?? undefined` written to call it can go.
 - `@dative-gpi/foundation-core-components` needs `@dative-gpi/bones-ui` 1.1.4 or later (peer dependency, was `^1.0.0`).
   The lists pass a `null` filter to `getMany`, which bones-ui accepts since 1.1.4. To do: upgrade `@dative-gpi/bones-ui`
   to 1.1.4. From 1.0.x, Bones 1.1 also changes `ComposableFactory`: an instance keeps only its last `get` / `getMany`

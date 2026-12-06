@@ -113,7 +113,7 @@ export default defineComponent({
     });
       
     const fetch = (search: string | null) => {
-      return getServiceAccountOrganisations({ ...props.serviceAccountOrganisationFilters, search: search ?? undefined });
+      return getServiceAccountOrganisations({ ...props.serviceAccountOrganisationFilters, search: search });
     };
   
     const { toggleSet, init, onUpdate } = useAutocomplete(

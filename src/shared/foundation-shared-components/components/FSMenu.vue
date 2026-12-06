@@ -2,7 +2,7 @@
   <v-menu
     :modelValue="props.modelValue"
     :scrollStrategy="props.scrollStrategy"
-    :offset="props.offset ?? undefined"
+    :offset="toVuetify(props.offset)"
     @update:modelValue="$emit('update:modelValue', $event)"
   >
     <template
@@ -20,6 +20,8 @@
 
 <script lang="ts">
 import { defineComponent, type PropType } from "vue";
+
+import { toVuetify } from "@dative-gpi/foundation-shared-components/utils/vuetify";
 
 export default defineComponent({
   name: "FSMenu",
@@ -42,6 +44,7 @@ export default defineComponent({
 
     return {
       props,
+      toVuetify
     };
   }
 });

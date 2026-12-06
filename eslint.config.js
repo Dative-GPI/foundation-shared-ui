@@ -70,11 +70,13 @@ export default tseslint.config(
         // L'absence de valeur s'écrit null (components.md). Un undefined plus profond reste permis : le type des classes
         // de Vue (`Record<string, boolean | null | undefined>`) l'exige.
         { selector: "TSTypeReference[typeName.name='PropType'] > TSTypeParameterInstantiation > TSUndefinedKeyword, TSTypeReference[typeName.name='PropType'] > TSTypeParameterInstantiation > TSUnionType > TSUndefinedKeyword", message: "Une prop absente vaut null : PropType<X | null>, pas undefined." },
-        { selector: "Property[key.name='props'] Property[key.name='default'][value.type='Identifier'][value.name='undefined']", message: "Une prop absente vaut null : default: null, pas undefined." }
+        { selector: "Property[key.name='props'] Property[key.name='default'][value.type='Identifier'][value.name='undefined']", message: "Une prop absente vaut null : default: null, pas undefined." },
+        { selector: "LogicalExpression[operator='??'][right.type='Identifier'][right.name='undefined']", message: "Pas de ?? undefined : une API qui refuse null se corrige à la source ; pour un type de Vuetify, toVuetify (utils/vuetify)." }
       ],
       // Les props se lisent par props.x (props renvoyé par setup) : typé avec les défauts appliqués, contrairement à $props.
       "vue/no-restricted-syntax": ["error",
         { selector: "Identifier[name='$props']", message: "Lire une prop par props.x (setup renvoie props), pas $props.x." },
+        { selector: "LogicalExpression[operator='??'][right.type='Identifier'][right.name='undefined']", message: "Pas de ?? undefined : une API qui refuse null se corrige à la source ; pour un type de Vuetify, toVuetify (utils/vuetify)." },
         { selector: "VSlotScopeExpression > Identifier[name='props'], VSlotScopeExpression > ObjectPattern > Property[shorthand=true] > Identifier.value[name='props']", message: "Une variable de slot nommée props masque les props du composant : la renommer ({ props: activatorProps })." }
       ],
       "vue/custom-event-name-casing": ["error", "camelCase", { "ignores": ["/^[a-z]+(:[a-z][a-zA-Z0-9]*)?$/"] }],
