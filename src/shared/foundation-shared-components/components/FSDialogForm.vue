@@ -18,7 +18,7 @@
         @click:cancelButton="$emit('update:modelValue', false)"
         @click:submitButton="$emit('click:submitButton')"
         @click:validateButton="onValidate"
-        @update:isValidForm="onUpdateIsValidForm"
+        @update:isValidForm="isValidForm = $event"
       >
         <template
           v-for="(_, name) in $slots"
@@ -74,22 +74,16 @@ export default defineComponent({
       default: "auto"
     }
   },
-  emits: ["update:modelValue", "update:isValidForm", "click:validateButton", "click:submitButton"],
+  emits: ["update:modelValue", "click:validateButton", "click:submitButton"],
   setup(props, { emit }) {
     const bodyRef = ref<typeof FSDialogFormBody | null>(null);
-    const isValidForm = ref<boolean | null>(false);
+    const isValidForm = ref(false);
 
     const onClose = () => {
       if (props.validation) {
         emit("click:validateButton");
       }
       emit("update:modelValue", false);
-    };
-
-    // La validité du formulaire : `null` avant toute vérification, puis `true` ou `false`.
-    const onUpdateIsValidForm = (value: boolean | null) => {
-      isValidForm.value = value;
-      emit("update:isValidForm", value);
     };
 
     const onValidate = () => {
@@ -114,7 +108,6 @@ export default defineComponent({
       resetFormValidation,
       validateForm,
       isValidForm,
-      onUpdateIsValidForm,
       onValidate,
       bodyRef,
       onClose

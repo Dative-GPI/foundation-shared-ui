@@ -1,47 +1,51 @@
 <template>
-  <FSDialogForm
-    ref="dialogFormRef"
+  <FSDialogSubmit
     :title="props.label"
-    :submitButtonLabel="$tr('ui.common.validate', 'Validate')"
     :submitButtonColor="props.color"
     :modelValue="props.dialog"
     :disabled="!canSave || validForm === false"
     @update:modelValue="$emit('cancel')"
     @click:submitButton="onSubmit"
-    @update:isValidForm="validForm = $event"
   >
     <template
       #body
     >
-      <FSBaseField
-        :rules="rangeRules"
-        :validationValue="actualValue"
+      <FSForm
+        ref="formRef"
+        v-model="validForm"
       >
-        <FSCol>
-          <FSCalendarTwin
-            :color="props.color"
-            v-model="actualParts.range"
-          />
-          <FSRow>
-            <FSCol>
-              <FSClock
-                :color="props.color"
-                :date="leftDate"
-                v-model="actualParts.timeLeft"
-              />
-            </FSCol>
-            <FSCol>
-              <FSClock
-                :color="props.color"
-                :date="rightDate"
-                v-model="actualParts.timeRight"
-              />
-            </FSCol>
-          </FSRow>
-        </FSCol>
-      </FSBaseField>
+        <FSBaseField
+          :maxWidth="null"
+          :hideHeader="validForm !== false"
+          :rules="rangeRules"
+          :validationValue="actualValue"
+        >
+          <FSCol>
+            <FSCalendarTwin
+              :color="props.color"
+              v-model="actualParts.range"
+            />
+            <FSRow>
+              <FSCol>
+                <FSClock
+                  :color="props.color"
+                  :date="leftDate"
+                  v-model="actualParts.timeLeft"
+                />
+              </FSCol>
+              <FSCol>
+                <FSClock
+                  :color="props.color"
+                  :date="rightDate"
+                  v-model="actualParts.timeRight"
+                />
+              </FSCol>
+            </FSRow>
+          </FSCol>
+        </FSBaseField>
+      </FSForm>
     </template>
-  </FSDialogForm>
+  </FSDialogSubmit>
 </template>
 
 <script lang="ts">
@@ -51,7 +55,8 @@ import { type ColorBase, ColorEnum } from "@dative-gpi/foundation-shared-compone
 import { useConfirmEdit } from "@dative-gpi/foundation-shared-components/composables";
 import { useAppTimeZone } from "@dative-gpi/foundation-shared-services/composables";
 
-import FSDialogForm from "../FSDialogForm.vue";
+import FSDialogSubmit from "../FSDialogSubmit.vue";
+import FSForm from "../FSForm.vue";
 import FSBaseField from "./FSBaseField.vue";
 import FSCalendarTwin from "../FSCalendarTwin.vue";
 import FSClock from "../FSClock.vue";
@@ -62,7 +67,8 @@ export default defineComponent({
   name: "FSDateTimeRangeDialog",
   components: {
     FSBaseField,
-    FSDialogForm,
+    FSDialogSubmit,
+    FSForm,
     FSCalendarTwin,
     FSClock,
     FSCol,
@@ -99,15 +105,16 @@ export default defineComponent({
   setup(props, { emit }) {
     const { getUserOffset } = useAppTimeZone();
 
-    const dialogFormRef = ref<InstanceType<typeof FSDialogForm> | null>(null);
-    // Après une soumission refusée, « Validate » reste désactivé tant que la saisie n'est pas valide.
+    const formRef = ref<InstanceType<typeof FSForm> | null>(null);
+    // `null` avant la première vérification. Après une soumission refusée (`false`), le message s'affiche et « Validate » reste
+    // désactivé tant que la saisie n'est pas valide.
     const validForm = ref<boolean | null>(null);
 
     // FSClock donne des heures et minutes sans fuseau : l'heure d'un instant est celle du fuseau de l'utilisateur.
     const timeOf = (epoch: number): number => Math.floor((epoch + getUserOffset(epoch)) % (24 * 60 * 60 * 1000));
 
     // Modification confirmée : la période et ses heures se choisissent dans le dialog sur une copie, reprise de la valeur à chaque
-    // ouverture ; le parent ne reçoit rien avant « Validate », désactivé tant que le début n'est pas avant la fin, et qui soumet
+    // ouverture ; le parent ne reçoit rien avant « Validate », désactivé tant que le début n'est pas avant la fin, et qui vérifie
     // le formulaire du dialog.
     const { actualParts, actualValue, canSave, edit, save } = useConfirmEdit<number[], { range: number[] | null, timeLeft: number, timeRight: number }>({
       modelValue: () => props.modelValue,
@@ -137,14 +144,17 @@ export default defineComponent({
 
     const rightDate = computed((): number | null => actualParts.value.range?.[1] ?? null);
 
-    const onSubmit = (): void => {
-      save();
+    const onSubmit = async (): Promise<void> => {
+      const result = await formRef.value?.validate();
+      if (result?.valid) {
+        save();
+      }
     };
 
     watch(() => props.dialog, (open) => {
       if (open) {
         edit();
-        dialogFormRef.value?.resetFormValidation();
+        formRef.value?.resetValidation();
         validForm.value = null;
       }
     });
@@ -157,7 +167,7 @@ export default defineComponent({
       actualValue,
       rangeRules,
       canSave,
-      dialogFormRef,
+      formRef,
       validForm,
       ColorEnum,
       onSubmit

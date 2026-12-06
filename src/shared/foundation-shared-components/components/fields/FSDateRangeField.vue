@@ -41,30 +41,34 @@
       />
     </template>
   </FSTextField>
-  <FSDialogForm
-    ref="dialogFormRef"
+  <FSDialogSubmit
     :title="props.label"
-    :submitButtonLabel="$tr('ui.common.validate', 'Validate')"
     :submitButtonColor="props.color"
     :disabled="!canSave || validForm === false"
     @click:submitButton="onSubmit"
-    @update:isValidForm="validForm = $event"
     v-model="dialog"
   >
     <template
       #body
     >
-      <FSBaseField
-        :rules="rangeRules"
-        :validationValue="actualValue"
+      <FSForm
+        ref="formRef"
+        v-model="validForm"
       >
-        <FSCalendarTwin
-          :color="props.color"
-          v-model="actualParts.range"
-        />
-      </FSBaseField>
+        <FSBaseField
+          :maxWidth="null"
+          :hideHeader="validForm !== false"
+          :rules="rangeRules"
+          :validationValue="actualValue"
+        >
+          <FSCalendarTwin
+            :color="props.color"
+            v-model="actualParts.range"
+          />
+        </FSBaseField>
+      </FSForm>
     </template>
-  </FSDialogForm>
+  </FSDialogSubmit>
 </template>
 
 <script lang="ts">
@@ -74,7 +78,8 @@ import { type ColorBase, ColorEnum } from "@dative-gpi/foundation-shared-compone
 import { useDateFormat } from "@dative-gpi/foundation-shared-services/composables";
 import { useRules, useConfirmEdit } from "@dative-gpi/foundation-shared-components/composables";
 
-import FSDialogForm from "../FSDialogForm.vue";
+import FSDialogSubmit from "../FSDialogSubmit.vue";
+import FSForm from "../FSForm.vue";
 import FSCalendarTwin from "../FSCalendarTwin.vue";
 import FSBaseField from "./FSBaseField.vue";
 import FSTextField from "./FSTextField.vue";
@@ -84,7 +89,8 @@ export default defineComponent({
   name: "FSDateRangeField",
   components: {
     FSBaseField,
-    FSDialogForm,
+    FSDialogSubmit,
+    FSForm,
     FSCalendarTwin,
     FSTextField,
     FSButton
@@ -136,13 +142,14 @@ export default defineComponent({
     const { validateOn, getMessages } = useRules();
     const { epochToShortDateFormat } = useDateFormat();
 
-    const dialogFormRef = ref<InstanceType<typeof FSDialogForm> | null>(null);
-    // Après une soumission refusée, « Validate » reste désactivé tant que la saisie n'est pas valide.
+    const formRef = ref<InstanceType<typeof FSForm> | null>(null);
+    // `null` avant la première vérification. Après une soumission refusée (`false`), le message s'affiche et « Validate » reste
+    // désactivé tant que la saisie n'est pas valide.
     const validForm = ref<boolean | null>(null);
     const dialog = ref(false);
 
     // Modification confirmée : la période se choisit dans le dialog sur une copie, reprise de la valeur à chaque ouverture ; le
-    // parent ne reçoit rien avant « Validate », qui soumet le formulaire du dialog.
+    // parent ne reçoit rien avant « Validate », qui vérifie le formulaire du dialog.
     const { actualParts, actualValue, canSave, edit, save } = useConfirmEdit<number[], { range: number[] | null }>({
       modelValue: () => props.modelValue,
       fromValue: (value) => ({ range: value }),
@@ -173,8 +180,9 @@ export default defineComponent({
       emit("update:modelValue", null);
     };
 
-    const onSubmit = (): void => {
-      if (save()) {
+    const onSubmit = async (): Promise<void> => {
+      const result = await formRef.value?.validate();
+      if (result?.valid && save()) {
         dialog.value = false;
       }
     };
@@ -182,7 +190,7 @@ export default defineComponent({
     watch(dialog, (open) => {
       if (open) {
         edit();
-        dialogFormRef.value?.resetFormValidation();
+        formRef.value?.resetValidation();
         validForm.value = null;
       }
     });
@@ -194,7 +202,7 @@ export default defineComponent({
       actualValue,
       rangeRules,
       canSave,
-      dialogFormRef,
+      formRef,
       validForm,
       validateOn,
       ColorEnum,

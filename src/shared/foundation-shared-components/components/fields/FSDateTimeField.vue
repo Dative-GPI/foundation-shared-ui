@@ -85,6 +85,7 @@
                   <FSBaseField
                     :label="props.label"
                     :required="props.required"
+                    :hideHeader="validForm !== false"
                     :rules="props.rules"
                     :validationValue="actualValue"
                   >
@@ -206,6 +207,7 @@
                   <FSBaseField
                     :label="props.label"
                     :required="props.required"
+                    :hideHeader="validForm !== false"
                     :rules="props.rules"
                     :validationValue="actualValue"
                   >
@@ -315,7 +317,8 @@ export default defineComponent({
     const { isExtraSmall } = useBreakpoints();
 
     const formRef = ref<InstanceType<typeof FSForm> | null>(null);
-    // Après une soumission refusée, « Validate » reste désactivé tant que la saisie n'est pas valide.
+    // `null` avant la première vérification. Après une soumission refusée (`false`), le message s'affiche et « Validate » reste
+    // désactivé tant que la saisie n'est pas valide.
     const validForm = ref<boolean | null>(null);
     const dialog = ref(false);
     const menu = ref(false);
