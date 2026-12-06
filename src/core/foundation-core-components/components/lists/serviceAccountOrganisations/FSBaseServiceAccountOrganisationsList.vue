@@ -140,7 +140,7 @@ export default defineComponent({
   
     watch(() => props.serviceAccountOrganisationsFilters, (next, previous) => {
       if ((!next && !previous) || !_.isEqual(next, previous)) {
-        getManyServiceAccountOrganisations(props.serviceAccountOrganisationsFilters ?? undefined);
+        getManyServiceAccountOrganisations(props.serviceAccountOrganisationsFilters);
       }
     }, { immediate: true });
   

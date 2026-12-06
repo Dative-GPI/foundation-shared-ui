@@ -66,7 +66,7 @@ export default defineComponent({
 
     watch(() => props.authTokensFilters, (next, previous) => {
       if ((!next && !previous) || !_.isEqual(next, previous)) {
-        fetchAuthTokens(props.authTokensFilters ?? undefined);
+        fetchAuthTokens(props.authTokensFilters);
       }
     }, { immediate: true });
 

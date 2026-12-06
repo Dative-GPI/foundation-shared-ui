@@ -14,10 +14,8 @@ export default tseslint.config(
     languageOptions: {
       parserOptions: {
         parser: tseslint.parser,
-        project: './tsconfig.app.json',
-        projectService: {
-          maximumDefaultProjectFileMatchCount_THIS_WILL_SLOW_DOWN_LINTING: 1000000000000000
-        },
+        // Aucune règle active ne lit les types : sans projectService, le lint ne construit pas de programme TypeScript
+        // (11 s au lieu de 149 s). Le remettre avec la première règle typée (`recommendedTypeChecked`, `strict-boolean-expressions`…).
         extraFileExtensions: ['.vue'],
         sourceType: 'module',
       },
