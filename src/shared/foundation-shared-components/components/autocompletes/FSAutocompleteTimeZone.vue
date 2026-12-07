@@ -106,7 +106,7 @@ export default defineComponent({
     });
 
     const fetch = (search: string | null) => {
-      return getManyTimeZones({ ...props.timeZoneFilters, search: search ?? undefined });
+      return getManyTimeZones({ ...props.timeZoneFilters, search: search });
     };
 
     const { toggleSet, init, onUpdate } = useAutocomplete(

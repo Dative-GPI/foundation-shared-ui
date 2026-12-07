@@ -111,7 +111,7 @@ export default defineComponent({
     });
 
     const fetch = (search: string | null) => {
-      return getManyManufacturers({ ...props.manufacturerFilters, search: search ?? undefined });
+      return getManyManufacturers({ ...props.manufacturerFilters, search: search });
     };
 
     const { toggleSet, init, onUpdate } = useAutocomplete(

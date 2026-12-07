@@ -83,7 +83,7 @@ export default defineComponent({
     });
 
     const fetch = (search: string | null) => {
-      return getManyServiceAccountRoleOrganisations({ ...props.serviceAccountRoleOrganisationsFilters, search: search ?? undefined })
+      return getManyServiceAccountRoleOrganisations({ ...props.serviceAccountRoleOrganisationsFilters, search: search })
     };
 
     const { toggleSet, init, onUpdate } = useAutocomplete(

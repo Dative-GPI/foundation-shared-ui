@@ -172,10 +172,10 @@ export default defineComponent({
     const fetch = (search: string | null) => {
       const promises = [];
       if (!props.ignoreRoleOrganisations) {
-        promises.push(getManyRoleOrganisations({ ...props.roleOrganisationFilters, search: search ?? undefined }));
+        promises.push(getManyRoleOrganisations({ ...props.roleOrganisationFilters, search: search }));
       }
       if (!props.ignoreRoleOrganisationTypes) {
-        promises.push(getManyRoleOrganisationTypes({ ...props.roleOrganisationTypeFilters, search: search ?? undefined }));
+        promises.push(getManyRoleOrganisationTypes({ ...props.roleOrganisationTypeFilters, search: search }));
       }
       return Promise.all(promises);
     };

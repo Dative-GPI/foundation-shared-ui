@@ -184,11 +184,11 @@ export default defineComponent({
     const fetch = (search: string | null) => {
       const promises = [];
       if (!props.ignoreDashboardOrganisationTypes) {
-        promises.push(getManyDashboardOrganisationTypes({ ...props.dashboardOrganisationTypeFilters, search: search ?? undefined }));
+        promises.push(getManyDashboardOrganisationTypes({ ...props.dashboardOrganisationTypeFilters, search: search }));
       }
       if (!props.ignoreDashboardOrganisations) {
-        promises.push(getManyDashboardOrganisations({ ...props.dashboardOrganisationFilters, search: search ?? undefined }));
-        promises.push(getManyDashboardShallows({ ...props.dashboardShallowFilters, search: search ?? undefined }));
+        promises.push(getManyDashboardOrganisations({ ...props.dashboardOrganisationFilters, search: search }));
+        promises.push(getManyDashboardShallows({ ...props.dashboardShallowFilters, search: search }));
       }
       return Promise.all(promises);
     };

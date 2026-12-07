@@ -83,7 +83,7 @@ export default defineComponent({
     });
 
     const fetch = (search: string | null) => {
-      return getManyGroupings({ ...props.groupingFilters, search: search ?? undefined });
+      return getManyGroupings({ ...props.groupingFilters, search: search });
     };
 
     const { toggleSet, init, onUpdate } = useAutocomplete(

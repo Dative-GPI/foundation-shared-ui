@@ -83,7 +83,7 @@ export default defineComponent({
     });
 
     const fetch = (search: string | null) => {
-      return getManyLanguages({ ...props.languageFilters, search: search ?? undefined });
+      return getManyLanguages({ ...props.languageFilters, search: search });
     };
 
     const { toggleSet, init, onUpdate } = useAutocomplete(

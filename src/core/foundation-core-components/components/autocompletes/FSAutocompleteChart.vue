@@ -171,10 +171,10 @@ export default defineComponent({
     const fetch = (search: string | null) => {
       const promises = [];
       if (!props.ignoreChartOrganisationTypes) {
-        promises.push(getManyChartOrganisationTypes({ ...props.chartOrganisationTypeFilters, search: search ?? undefined }));
+        promises.push(getManyChartOrganisationTypes({ ...props.chartOrganisationTypeFilters, search: search }));
       }
       if (!props.ignoreChartOrganisations) {
-        promises.push(getManyChartOrganisations({ ...props.chartOrganisationFilters, search: search ?? undefined }));
+        promises.push(getManyChartOrganisations({ ...props.chartOrganisationFilters, search: search }));
       }
       return Promise.all(promises);
     };

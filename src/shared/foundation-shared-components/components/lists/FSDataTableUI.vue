@@ -741,6 +741,7 @@ import { useRouting } from "@dative-gpi/foundation-shared-services/composables";
 import { uuidv4 } from "@dative-gpi/bones-ui/tools/uuid"
 
 import { alphanumericSort, containsSearchTerm, sizeToVar } from "../../utils";
+import { toVuetify } from "../../utils/vuetify";
 
 import FSDataIteratorItem from "./FSDataIteratorItem.vue";
 import FSSearchField from "../fields/FSSearchField.vue";
@@ -1093,14 +1094,14 @@ export default defineComponent({
       if (!props.groupBy?.key) {
         return [];
       }
-      return [{ key: props.groupBy.key, order: props.groupBy.order ?? undefined }];
+      return [{ key: props.groupBy.key, order: toVuetify(props.groupBy.order) }];
     });
 
     const vuetifySortBy = computed((): { key: string, order?: "asc" | "desc" }[] => {
       if (!actualSortBy.value?.key) {
         return [];
       }
-      return [{ key: actualSortBy.value.key, order: actualSortBy.value.order ?? undefined }];
+      return [{ key: actualSortBy.value.key, order: toVuetify(actualSortBy.value.order) }];
     });
 
     const filteredItems = computed((): any[] => {

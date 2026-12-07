@@ -71,7 +71,7 @@ export default defineComponent({
     });
 
     const fetch = (search: string | null) => {
-      return getManyOrganisationTypes({ ...props.organisationTypeFilters, search: search ?? undefined });
+      return getManyOrganisationTypes({ ...props.organisationTypeFilters, search: search });
     };
 
     const { toggleSet, init, onUpdate } = useAutocomplete(

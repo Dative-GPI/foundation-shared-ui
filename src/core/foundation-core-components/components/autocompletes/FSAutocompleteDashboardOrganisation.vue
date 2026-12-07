@@ -84,7 +84,7 @@ export default defineComponent({
     });
 
     const fetch = (search: string | null) => {
-      return getManyDashboardOrganisations({ ...props.dashboardOrganisationFilters, search: search ?? undefined });
+      return getManyDashboardOrganisations({ ...props.dashboardOrganisationFilters, search: search });
     };
 
     const { toggleSet, init, onUpdate } = useAutocomplete(
