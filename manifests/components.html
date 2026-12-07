@@ -2776,9 +2776,9 @@ export type FSAutocompleteDashboardProps = {
   /** @default false */
   toggleSetDisabled?: boolean;
   /** @default null */
-  dashboardOrganisationTypeFilters?: DashboardOrganisationTypeFilters | null;
-  /** @default null */
   dashboardOrganisationFilters?: DashboardOrganisationFilters | null;
+  /** @default null */
+  dashboardOrganisationTypeFilters?: DashboardOrganisationTypeFilters | null;
   /** @default null */
   dashboardShallowFilters?: DashboardShallowFilters | null;
   /** @default false */
@@ -30423,6 +30423,7 @@ Available on the component instance through a template ref.
 export type FSRangeSliderExposed = {
   innerAttrs: (attrs: Record&lt;string, unknown&gt;) =&gt; Record&lt;string, unknown&gt;;
   rootAttrs: (attrs: Record&lt;string, unknown&gt;) =&gt; Record&lt;string, unknown&gt;;
+  toVuetify: &lt;T&gt;(value: T | null | undefined) =&gt; T | undefined;
   props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ label: { type: PropType&lt;string | null&gt;; required: false; default: null; }; description: { type: PropType&lt;string | null&gt;; required: false; default: null; }; modelValue: { type: PropType&lt;[number, number] | null&gt;; required: false; default: null; }; color: { type: PropType&lt;string&gt;; required: false; default: ColorEnum; }; required: { type: BooleanConstructor; required: false; default: boolean; }; disabled: { type: BooleanConstructor; required: false; default: boolean; }; }&gt;&gt; &amp; Readonly&lt;{ &quot;onUpdate:modelValue&quot;?: ((...args: any[]) =&gt; any) | undefined; }&gt; &amp; {}&gt;;
 }
 ```</code></pre>
@@ -35552,6 +35553,7 @@ export type FSSliderExposed = {
   rootAttrs: (attrs: Record&lt;string, unknown&gt;) =&gt; Record&lt;string, unknown&gt;;
   props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ label: { type: PropType&lt;string | null&gt;; required: false; default: null; }; description: { type: PropType&lt;string | null&gt;; required: false; default: null; }; modelValue: { type: PropType&lt;string | number | null&gt;; required: false; default: null; }; color: { type: PropType&lt;string&gt;; required: false; default: ColorEnum; }; required: { type: BooleanConstructor; required: false; default: boolean; }; disabled: { type: BooleanConstructor; required: false; default: boolean; }; }&gt;&gt; &amp; Readonly&lt;{ &quot;onUpdate:modelValue&quot;?: ((...args: any[]) =&gt; any) | undefined; }&gt; &amp; {}&gt;;
   colors: ColorVariations;
+  toVuetify: &lt;T&gt;(value: T | null | undefined) =&gt; T | undefined;
 }
 ```</code></pre>
           </div>
@@ -48364,6 +48366,10 @@ after a refused submission until the form is valid; an `FSBaseField` with `:rule
 
 ### API changes
 
+- `ChartOperand.aggregation` is `AggregationType | null` (was optional, `undefined` when the API sent none). To do:
+  a test `aggregation === undefined` becomes `aggregation == null`; `ChartOperandDTO` and `CreateChartOperandDTO`
+  accept `aggregation: null`. `useTimeDuration().getPeriodDuration` accepts `null` start and end dates: a
+  `?? undefined` written to call it can go.
 - `@dative-gpi/foundation-core-components` needs `@dative-gpi/bones-ui` 1.1.4 or later (peer dependency, was `^1.0.0`).
   The lists pass a `null` filter to `getMany`, which bones-ui accepts since 1.1.4. To do: upgrade `@dative-gpi/bones-ui`
   to 1.1.4. From 1.0.x, Bones 1.1 also changes `ComposableFactory`: an instance keeps only its last `get` / `getMany`

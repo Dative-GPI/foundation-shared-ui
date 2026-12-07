@@ -421,6 +421,17 @@
               "type": "ColorVariations"
             },
             "declarations": []
+          },
+          {
+            "name": "toVuetify",
+            "type": "<T>(value: T | null | undefined) => T | undefined",
+            "description": "",
+            "tags": [],
+            "schema": {
+              "kind": "event",
+              "type": "<T>(value: T | null | undefined): T | undefined"
+            },
+            "declarations": []
           }
         ],
         "sourceFiles": "../../src/shared/foundation-shared-components/components/FSSlider.vue"
@@ -649,9 +660,26 @@
           "control": {
             "disable": true
           }
+        },
+        "toVuetify": {
+          "name": "toVuetify",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "<T>(value: T | null | undefined) => T | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "<T>(value: T | null) => T | undefined"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
         }
       },
-      "apiDescription": "## Models\n\nTwo-way bindings. Bind each one with the `v-model` syntax shown next to it — do not pass the prop and listen to its `update:` event separately.\n\n```\nexport type FSSliderModels = {\n  /** @default null */\n  modelValue?: string | number | null; // v-model=\"...\"\n}\n```\n\n## Props\n\n```\nexport type FSSliderProps = {\n  /** @default null */\n  label?: string | null;\n  /** @default false */\n  required?: boolean;\n  /** @default null */\n  description?: string | null;\n  /** @default false */\n  disabled?: boolean;\n  /** @default ColorEnum.Dark */\n  color?: string;\n}\n```\n\n## Events\n\n```\nexport type FSSliderEvents = {\n  \"update:modelValue\": any[];\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSSliderExposed = {\n  innerAttrs: (attrs: Record<string, unknown>) => Record<string, unknown>;\n  rootAttrs: (attrs: Record<string, unknown>) => Record<string, unknown>;\n  props: LooseRequired<Readonly<ExtractPropTypes<{ label: { type: PropType<string | null>; required: false; default: null; }; description: { type: PropType<string | null>; required: false; default: null; }; modelValue: { type: PropType<string | number | null>; required: false; default: null; }; color: { type: PropType<string>; required: false; default: ColorEnum; }; required: { type: BooleanConstructor; required: false; default: boolean; }; disabled: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>;\n  colors: ColorVariations;\n}\n```",
+      "apiDescription": "## Models\n\nTwo-way bindings. Bind each one with the `v-model` syntax shown next to it — do not pass the prop and listen to its `update:` event separately.\n\n```\nexport type FSSliderModels = {\n  /** @default null */\n  modelValue?: string | number | null; // v-model=\"...\"\n}\n```\n\n## Props\n\n```\nexport type FSSliderProps = {\n  /** @default null */\n  label?: string | null;\n  /** @default false */\n  required?: boolean;\n  /** @default null */\n  description?: string | null;\n  /** @default false */\n  disabled?: boolean;\n  /** @default ColorEnum.Dark */\n  color?: string;\n}\n```\n\n## Events\n\n```\nexport type FSSliderEvents = {\n  \"update:modelValue\": any[];\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSSliderExposed = {\n  innerAttrs: (attrs: Record<string, unknown>) => Record<string, unknown>;\n  rootAttrs: (attrs: Record<string, unknown>) => Record<string, unknown>;\n  props: LooseRequired<Readonly<ExtractPropTypes<{ label: { type: PropType<string | null>; required: false; default: null; }; description: { type: PropType<string | null>; required: false; default: null; }; modelValue: { type: PropType<string | number | null>; required: false; default: null; }; color: { type: PropType<string>; required: false; default: ColorEnum; }; required: { type: BooleanConstructor; required: false; default: boolean; }; disabled: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>;\n  colors: ColorVariations;\n  toVuetify: <T>(value: T | null | undefined) => T | undefined;\n}\n```",
       "renderer": "vue3"
     }
   }
