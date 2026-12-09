@@ -1,1 +1,0 @@
-import{a3 as n,c as r,R as u,p as l}from"./iframe-CpDIKE2Z.js";const f=l({eager:Boolean},"lazy");function m(e,o){const a=n(!1),s=r(()=>a.value||e.eager||o.value);u(o,()=>a.value=!0);function t(){e.eager||(a.value=!1)}return{isBooted:a,hasContent:s,onAfterLeave:t}}export{f as m,m as u};

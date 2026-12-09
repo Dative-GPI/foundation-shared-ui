@@ -29297,10 +29297,10 @@ export type FSPlotPerFieldProps = {
   hideHeader?: boolean;
   /** @default false */
   clearable?: boolean;
-  /** @default null */
-  allowedPlotPers?: PlotPer[] | null;
   /** @default false */
   hidePlotPer?: boolean;
+  /** @default null */
+  allowedPlotPers?: PlotPer[] | null;
 }
 ```
 
@@ -48366,6 +48366,12 @@ after a refused submission until the form is valid; an `FSBaseField` with `:rule
   a test `aggregation === undefined` becomes `aggregation == null`; `ChartOperandDTO` and `CreateChartOperandDTO`
   accept `aggregation: null`. `useTimeDuration().getPeriodDuration` accepts `null` start and end dates: a
   `?? undefined` written to call it can go.
+- `@dative-gpi/foundation-admin-services` takes `@dative-gpi/bones-ui` (`^1.0.0`), `@microsoft/signalr` (`^8.0.0`) and
+  `vue-router` (`^4.3.0`) as peer dependencies: it installed its own pinned copies (`bones-ui` 1.0.5, `signalr` 8.0.0,
+  `vue-router` 4.3.0), so an application could end up with two `bones-ui` and two `vue-router`
+  ([#752](https://github.com/Dative-GPI/foundation-shared-ui/pull/752)). Nothing to do with npm 7 or later, which installs
+  missing peer dependencies. With `--legacy-peer-deps` or yarn, declare the three packages in your `package.json`
+  (X-Controls `Controls.Admin.UI` declares `bones-ui` only).
 - `@dative-gpi/foundation-core-components` needs `@dative-gpi/bones-ui` 1.1.4 or later (peer dependency, was `^1.0.0`).
   The lists pass a `null` filter to `getMany`, which bones-ui accepts since 1.1.4. To do: upgrade `@dative-gpi/bones-ui`
   to 1.1.4. From 1.0.x, Bones 1.1 also changes `ComposableFactory`: an instance keeps only its last `get` / `getMany`
