@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/vue3';
+import type { Meta, StoryObj } from '@storybook/vue3-vite';
 
 import FSVirtualWrap from '@dative-gpi/foundation-shared-components/components/virtuals/FSVirtualWrap.vue';
 import FSText from '@dative-gpi/foundation-shared-components/components/FSText.vue';

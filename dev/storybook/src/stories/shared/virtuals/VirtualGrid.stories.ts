@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/vue3';
+import type { Meta, StoryObj } from '@storybook/vue3-vite';
 
 import FSVirtualGrid from '@dative-gpi/foundation-shared-components/components/virtuals/FSVirtualGrid.vue';
 import FSEntityView from "@dative-gpi/foundation-shared-components/components/views/FSEntityView.vue";
