@@ -49,8 +49,7 @@ export default defineComponent({
   props: {
     variant: {
       type: String as PropType<"default" | "entity">,
-      required: true,
-      default: "default"
+      required: true
     }
   },
   setup(props) {

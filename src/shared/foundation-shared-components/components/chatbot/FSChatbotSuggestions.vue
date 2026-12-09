@@ -57,8 +57,7 @@ export default defineComponent({
   props: {
     suggestions: {
       type: Array as PropType<ChatbotSuggestion[]>,
-      required: true,
-      default: () => []
+      required: true
     }
   },
   emits: ["select"],
