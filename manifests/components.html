@@ -2776,9 +2776,9 @@ export type FSAutocompleteDashboardProps = {
   /** @default false */
   toggleSetDisabled?: boolean;
   /** @default null */
-  dashboardOrganisationFilters?: DashboardOrganisationFilters | null;
-  /** @default null */
   dashboardOrganisationTypeFilters?: DashboardOrganisationTypeFilters | null;
+  /** @default null */
+  dashboardOrganisationFilters?: DashboardOrganisationFilters | null;
   /** @default null */
   dashboardShallowFilters?: DashboardShallowFilters | null;
   /** @default false */
@@ -18103,10 +18103,6 @@ export type FSDeviceOrganisationTileUIProps = {
   imageId?: string | null;
   /** @default null */
   code?: string | null;
-  /** @default [] */
-  modelStatuses: FSModelStatus[];
-  /** @default [] */
-  deviceStatuses: FSDeviceStatus[];
   /** @default null */
   deviceConnectivity?: FSDeviceConnectivity | null;
   /** @default null */
@@ -18115,6 +18111,8 @@ export type FSDeviceOrganisationTileUIProps = {
   deviceWorstAlert?: FSDeviceAlert | null;
   /** @default [] */
   deviceAlerts?: FSDeviceAlert[];
+  modelStatuses: FSModelStatus[];
+  deviceStatuses: FSDeviceStatus[];
 }
 ```
 
@@ -18124,7 +18122,7 @@ Available on the component instance through a template ref.
 
 ```
 export type FSDeviceOrganisationTileUIExposed = {
-  props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ imageId: { type: PropType&lt;string | null&gt;; required: false; default: null; }; label: { type: PropType&lt;string | null&gt;; required: false; default: null; }; code: { type: PropType&lt;string | null&gt;; required: false; default: null; }; deviceConnectivity: { type: PropType&lt;FSDeviceConnectivity | null&gt;; required: false; default: null; }; deviceWorstAlert: { type: PropType&lt;FSDeviceAlert | null&gt;; required: false; default: null; }; deviceAlerts: { type: PropType&lt;FSDeviceAlert[]&gt;; required: false; default: () =&gt; never[]; }; modelStatuses: { type: PropType&lt;FSModelStatus[]&gt;; required: true; default: () =&gt; never[]; }; deviceStatuses: { type: PropType&lt;FSDeviceStatus[]&gt;; required: true; default: () =&gt; never[]; }; alertTo: { type: PropType&lt;((alertId: string) =&gt; RouteLocationRaw) | null&gt;; required: false; default: null; }; width: { type: PropType&lt;string | number | string[] | number[] | null&gt;; required: false; default: () =&gt; number[]; }; modelValue: { type: BooleanConstructor; required: false; default: boolean; }; }&gt;&gt; &amp; Readonly&lt;{}&gt; &amp; {}&gt;;
+  props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ imageId: { type: PropType&lt;string | null&gt;; required: false; default: null; }; label: { type: PropType&lt;string | null&gt;; required: false; default: null; }; code: { type: PropType&lt;string | null&gt;; required: false; default: null; }; deviceConnectivity: { type: PropType&lt;FSDeviceConnectivity | null&gt;; required: false; default: null; }; deviceWorstAlert: { type: PropType&lt;FSDeviceAlert | null&gt;; required: false; default: null; }; deviceAlerts: { type: PropType&lt;FSDeviceAlert[]&gt;; required: false; default: () =&gt; never[]; }; modelStatuses: { type: PropType&lt;FSModelStatus[]&gt;; required: true; }; deviceStatuses: { type: PropType&lt;FSDeviceStatus[]&gt;; required: true; }; alertTo: { type: PropType&lt;((alertId: string) =&gt; RouteLocationRaw) | null&gt;; required: false; default: null; }; width: { type: PropType&lt;string | number | string[] | number[] | null&gt;; required: false; default: () =&gt; number[]; }; modelValue: { type: BooleanConstructor; required: false; default: boolean; }; }&gt;&gt; &amp; Readonly&lt;{}&gt; &amp; {}&gt;;
   carouselDeviceStatuses: FSDeviceStatus[];
   carouselModelStatuses: FSModelStatus[];
   singleDeviceStatuses: FSDeviceStatus[];
@@ -20664,7 +20662,6 @@ Two-way bindings. Bind each one with the `v-model` syntax shown next to it — d
 
 ```
 export type FSEntityFieldModels = {
-  /** @default [] */
   modelValue: string[]; // v-model=&quot;...&quot;
   entityType: EntityType; // v-model:entityType=&quot;...&quot;
 }
@@ -20717,7 +20714,7 @@ Available on the component instance through a template ref.
 
 ```
 export type FSEntityFieldExposed = {
-  props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ label: { type: PropType&lt;string | null&gt;; required: false; default: null; }; description: { type: PropType&lt;string | null&gt;; required: false; default: null; }; modelValue: { type: PropType&lt;string[]&gt;; required: true; default: () =&gt; never[]; }; hideHeader: { type: BooleanConstructor; required: false; default: boolean; }; required: { type: BooleanConstructor; required: false; default: boolean; }; filters: { type: PropType&lt;object | null&gt;; required: false; default: null; }; rules: { type: PropType&lt;any[]&gt;; required: false; default: () =&gt; never[]; }; messages: { type: PropType&lt;string[] | null&gt;; required: false; default: null; }; disabled: { type: BooleanConstructor; required: false; default: boolean; }; entityType: { type: PropType&lt;EntityType&gt;; required: true; }; allowedEntityTypes: { type: PropType&lt;EntityType[]&gt;; required: false; default: () =&gt; never[]; }; showEntities: { type: BooleanConstructor; required: false; default: boolean; }; singleSelect: { type: BooleanConstructor; required: false; default: boolean; }; showCount: { type: BooleanConstructor; required: false; default: boolean; }; }&gt;&gt; &amp; Readonly&lt;{ &quot;onUpdate:modelValue&quot;?: ((...args: any[]) =&gt; any) | undefined; onUpdate?: ((...args: any[]) =&gt; any) | undefined; &quot;onUpdate:entityType&quot;?: ((...args: any[]) =&gt; any) | undefined; }&gt; &amp; {}&gt;;
+  props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ label: { type: PropType&lt;string | null&gt;; required: false; default: null; }; description: { type: PropType&lt;string | null&gt;; required: false; default: null; }; modelValue: { type: PropType&lt;string[]&gt;; required: true; }; hideHeader: { type: BooleanConstructor; required: false; default: boolean; }; required: { type: BooleanConstructor; required: false; default: boolean; }; filters: { type: PropType&lt;object | null&gt;; required: false; default: null; }; rules: { type: PropType&lt;any[]&gt;; required: false; default: () =&gt; never[]; }; messages: { type: PropType&lt;string[] | null&gt;; required: false; default: null; }; disabled: { type: BooleanConstructor; required: false; default: boolean; }; entityType: { type: PropType&lt;EntityType&gt;; required: true; }; allowedEntityTypes: { type: PropType&lt;EntityType[]&gt;; required: false; default: () =&gt; never[]; }; showEntities: { type: BooleanConstructor; required: false; default: boolean; }; singleSelect: { type: BooleanConstructor; required: false; default: boolean; }; showCount: { type: BooleanConstructor; required: false; default: boolean; }; }&gt;&gt; &amp; Readonly&lt;{ &quot;onUpdate:modelValue&quot;?: ((...args: any[]) =&gt; any) | undefined; onUpdate?: ((...args: any[]) =&gt; any) | undefined; &quot;onUpdate:entityType&quot;?: ((...args: any[]) =&gt; any) | undefined; }&gt; &amp; {}&gt;;
   dialog: boolean;
   simpleListFilters: { deviceOrganisationsIds: string[]; dashboardExplorerElementsIds?: undefined; groupsIds?: undefined; foldersIds?: undefined; locationsIds?: undefined; userOrganisationsIds?: undefined; modelsIds?: undefined; groupingsIds?: undefined; subgroupingsIds?: undefined; } | { dashboardExplorerElementsIds: string[]; deviceOrganisationsIds?: undefined; groupsIds?: undefined; foldersIds?: undefined; locationsIds?: undefined; userOrganisationsIds?: undefined; modelsIds?: undefined; groupingsIds?: undefined; subgroupingsIds?: undefined; } | { groupsIds: string[]; deviceOrganisationsIds?: undefined; dashboardExplorerElementsIds?: undefined; foldersIds?: undefined; locationsIds?: undefined; userOrganisationsIds?: undefined; modelsIds?: undefined; groupingsIds?: undefined; subgroupingsIds?: undefined; } | { foldersIds: string[]; deviceOrganisationsIds?: undefined; dashboardExplorerElementsIds?: undefined; groupsIds?: undefined; locationsIds?: undefined; userOrganisationsIds?: undefined; modelsIds?: undefined; groupingsIds?: undefined; subgroupingsIds?: undefined; } | { locationsIds: string[]; deviceOrganisationsIds?: undefined; dashboardExplorerElementsIds?: undefined; groupsIds?: undefined; foldersIds?: undefined; userOrganisationsIds?: undefined; modelsIds?: undefined; groupingsIds?: undefined; subgroupingsIds?: undefined; } | { userOrganisationsIds: string[]; deviceOrganisationsIds?: undefined; dashboardExplorerElementsIds?: undefined; groupsIds?: undefined; foldersIds?: undefined; locationsIds?: undefined; modelsIds?: undefined; groupingsIds?: undefined; subgroupingsIds?: undefined; } | { modelsIds: string[]; deviceOrganisationsIds?: undefined; dashboardExplorerElementsIds?: undefined; groupsIds?: undefined; foldersIds?: undefined; locationsIds?: undefined; userOrganisationsIds?: undefined; groupingsIds?: undefined; subgroupingsIds?: undefined; } | { groupingsIds: string[]; deviceOrganisationsIds?: undefined; dashboardExplorerElementsIds?: undefined; groupsIds?: undefined; foldersIds?: undefined; locationsIds?: undefined; userOrganisationsIds?: undefined; modelsIds?: undefined; subgroupingsIds?: undefined; } | { subgroupingsIds: string[]; deviceOrganisationsIds?: undefined; dashboardExplorerElementsIds?: undefined; groupsIds?: undefined; foldersIds?: undefined; locationsIds?: undefined; userOrganisationsIds?: undefined; modelsIds?: undefined; groupingsIds?: undefined; } | undefined;
   onRemove: (id: string) =&gt; void;
@@ -28333,8 +28330,6 @@ import FSOptionsMenu from &#39;@dative-gpi/foundation-shared-components/componen
 
 ```
 export type FSPaginationProps = {
-  /** @default null */
-  width: string | number | string[] | number[] | null;
   /** @default &quot;4px&quot; */
   gap?: string | number | string[] | number[] | null;
   /** @default ColorEnum.Dark */
@@ -28343,6 +28338,7 @@ export type FSPaginationProps = {
   modelValue?: number;
   /** @default 1 */
   pages?: number;
+  width: string | number | string[] | number[] | null;
 }
 ```
 
@@ -28352,7 +28348,7 @@ Available on the component instance through a template ref.
 
 ```
 export type FSPaginationExposed = {
-  props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ width: { type: PropType&lt;string | number | string[] | number[] | null&gt;; required: true; default: null; }; gap: { type: PropType&lt;string | number | string[] | number[] | null&gt;; required: false; default: string; }; pages: { type: NumberConstructor; required: false; default: number; }; modelValue: { type: NumberConstructor; required: false; default: number; }; color: { type: PropType&lt;string&gt;; required: false; default: ColorEnum; }; }&gt;&gt; &amp; Readonly&lt;{}&gt; &amp; {}&gt;;
+  props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ width: { type: PropType&lt;string | number | string[] | number[] | null&gt;; required: true; }; gap: { type: PropType&lt;string | number | string[] | number[] | null&gt;; required: false; default: string; }; pages: { type: NumberConstructor; required: false; default: number; }; modelValue: { type: NumberConstructor; required: false; default: number; }; color: { type: PropType&lt;string&gt;; required: false; default: ColorEnum; }; }&gt;&gt; &amp; Readonly&lt;{}&gt; &amp; {}&gt;;
   classes: (page: number) =&gt; string[];
 }
 ```</code></pre>
@@ -29301,10 +29297,10 @@ export type FSPlotPerFieldProps = {
   hideHeader?: boolean;
   /** @default false */
   clearable?: boolean;
-  /** @default false */
-  hidePlotPer?: boolean;
   /** @default null */
   allowedPlotPers?: PlotPer[] | null;
+  /** @default false */
+  hidePlotPer?: boolean;
 }
 ```
 
@@ -48382,6 +48378,12 @@ after a refused submission until the form is valid; an `FSBaseField` with `:rule
   and texts and numbers of tiles (`FSUserTileUI` `phoneNumber`, `FSGroupingTileUI` `subgroupingCount`…). Nothing to
   do: a cast or an `?? undefined` written to pass `null` can go. `FSIconCard` `iconColor` defaults to `null`.
   `FSTimeRangeField` `modelValue` and `FSRadioGroup` `values` are required and lose their unused `default`.
+- Eight more required props lose their `default`, which only hid a forgotten prop behind a Vue warning:
+  `FSBaseView` `variant`, `FSChatbotSuggestions` `suggestions`, `FSChatbotUsageMenu` `usageAmount` and
+  `totalAuthorizedAmount`, `FSDeviceOrganisationTileUI` `modelStatuses` and `deviceStatuses`, `FSEntityField`
+  `modelValue`, `FSPagination` `width`. Nothing to do: every usage in DAT-Foundation and X-Controls passes them. A
+  value that can be missing at runtime (`status?.statuses` when `status` may not be loaded) needs its own fallback
+  (`?? []`), as the default no longer applies.
 - `FSChatBot`, `FSDialogChatBotUsageLimitBody`, `FSChatbotUsageMenu` emit `click:askForAuthorization` instead of
   `click:ask-for-authorization`. Nothing to do: `@click:ask-for-authorization` in a template still works.
 - `useMagicFieldProvider` and `useDataTables` move from `@dative-gpi/foundation-core-services` to

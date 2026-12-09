@@ -12,34 +12,6 @@
         "type": 1,
         "props": [
           {
-            "name": "width",
-            "global": false,
-            "default": "null",
-            "description": "",
-            "tags": [],
-            "required": true,
-            "type": "string | number | string[] | number[] | null | undefined",
-            "schema": {
-              "kind": "enum",
-              "type": "string | number | string[] | number[] | null | undefined",
-              "schema": [
-                "undefined",
-                "null",
-                "string",
-                "number",
-                {
-                  "kind": "array",
-                  "type": "string[]"
-                },
-                {
-                  "kind": "array",
-                  "type": "number[]"
-                }
-              ]
-            },
-            "declarations": []
-          },
-          {
             "name": "gap",
             "global": false,
             "default": "\"4px\"",
@@ -129,6 +101,32 @@
             "required": false,
             "type": "unknown",
             "schema": "unknown",
+            "declarations": []
+          },
+          {
+            "name": "width",
+            "global": false,
+            "description": "",
+            "tags": [],
+            "required": true,
+            "type": "string | number | string[] | number[] | null",
+            "schema": {
+              "kind": "enum",
+              "type": "string | number | string[] | number[] | null",
+              "schema": [
+                "null",
+                "string",
+                "number",
+                {
+                  "kind": "array",
+                  "type": "string[]"
+                },
+                {
+                  "kind": "array",
+                  "type": "number[]"
+                }
+              ]
+            },
             "declarations": []
           },
           {
@@ -367,10 +365,10 @@
         "exposed": [
           {
             "name": "props",
-            "type": "LooseRequired<Readonly<ExtractPropTypes<{ width: { type: PropType<string | number | string[] | number[] | null>; required: true; default: null; }; gap: { type: PropType<string | number | string[] | number[] | null>; required: false; default: string; }; pages: { type: NumberConstructor; required: false; default: number; }; modelValue: { type: NumberConstructor; required: false; default: number; }; color: { type: PropType<string>; required: false; default: ColorEnum; }; }>> & Readonly<{}> & {}>",
+            "type": "LooseRequired<Readonly<ExtractPropTypes<{ width: { type: PropType<string | number | string[] | number[] | null>; required: true; }; gap: { type: PropType<string | number | string[] | number[] | null>; required: false; default: string; }; pages: { type: NumberConstructor; required: false; default: number; }; modelValue: { type: NumberConstructor; required: false; default: number; }; color: { type: PropType<string>; required: false; default: ColorEnum; }; }>> & Readonly<{}> & {}>",
             "description": "",
             "tags": [],
-            "schema": "LooseRequired<Readonly<ExtractPropTypes<{ width: { type: PropType<string | number | string[] | number[] | null>; required: true; default: null; }; gap: { type: PropType<string | number | string[] | number[] | null>; required: false; default: string; }; pages: { type: NumberConstructor; required: false; default: number; }; modelValue: { type: NumberConstructor; required: false; default: number; }; color: { type: PropType<string>; required: false; default: ColorEnum; }; }>> & Readonly<{}> & {}>",
+            "schema": "LooseRequired<Readonly<ExtractPropTypes<{ width: { type: PropType<string | number | string[] | number[] | null>; required: true; }; gap: { type: PropType<string | number | string[] | number[] | null>; required: false; default: string; }; pages: { type: NumberConstructor; required: false; default: number; }; modelValue: { type: NumberConstructor; required: false; default: number; }; color: { type: PropType<string>; required: false; default: ColorEnum; }; }>> & Readonly<{}> & {}>",
             "declarations": []
           },
           {
@@ -388,48 +386,6 @@
         "sourceFiles": "../../src/shared/foundation-shared-components/components/FSPagination.vue"
       },
       "argTypes": {
-        "width": {
-          "name": "width",
-          "description": "",
-          "type": {
-            "name": "union",
-            "value": [
-              {
-                "name": "other",
-                "value": "null",
-                "required": false
-              },
-              {
-                "name": "string",
-                "required": false
-              },
-              {
-                "name": "number",
-                "required": false
-              },
-              {
-                "name": "other",
-                "value": "string[]",
-                "required": false
-              },
-              {
-                "name": "other",
-                "value": "number[]",
-                "required": false
-              }
-            ],
-            "required": true
-          },
-          "table": {
-            "type": {
-              "summary": "string | number | string[] | number[] | null"
-            },
-            "defaultValue": {
-              "summary": "null"
-            },
-            "category": "props"
-          }
-        },
         "gap": {
           "name": "gap",
           "description": "",
@@ -523,16 +479,55 @@
             "category": "props"
           }
         },
+        "width": {
+          "name": "width",
+          "description": "",
+          "type": {
+            "name": "union",
+            "value": [
+              {
+                "name": "other",
+                "value": "null",
+                "required": false
+              },
+              {
+                "name": "string",
+                "required": false
+              },
+              {
+                "name": "number",
+                "required": false
+              },
+              {
+                "name": "other",
+                "value": "string[]",
+                "required": false
+              },
+              {
+                "name": "other",
+                "value": "number[]",
+                "required": false
+              }
+            ],
+            "required": true
+          },
+          "table": {
+            "type": {
+              "summary": "string | number | string[] | number[] | null"
+            },
+            "category": "props"
+          }
+        },
         "props": {
           "name": "props",
           "description": "",
           "type": {
             "name": "other",
-            "value": "LooseRequired<Readonly<ExtractPropTypes<{ width: { type: PropType<string | number | string[] | number[] | null>; required: true; default: null; }; gap: { type: PropType<string | number | string[] | number[] | null>; required: false; default: string; }; pages: { type: NumberConstructor; required: false; default: number; }; modelValue: { type: NumberConstructor; required: false; default: number; }; color: { type: PropType<string>; required: false; default: ColorEnum; }; }>> & Readonly<{}> & {}>"
+            "value": "LooseRequired<Readonly<ExtractPropTypes<{ width: { type: PropType<string | number | string[] | number[] | null>; required: true; }; gap: { type: PropType<string | number | string[] | number[] | null>; required: false; default: string; }; pages: { type: NumberConstructor; required: false; default: number; }; modelValue: { type: NumberConstructor; required: false; default: number; }; color: { type: PropType<string>; required: false; default: ColorEnum; }; }>> & Readonly<{}> & {}>"
           },
           "table": {
             "type": {
-              "summary": "LooseRequired<Readonly<ExtractPropTypes<{ width: { type: PropType<string | number | string[] | number[] | null>; required: true; default: null; }; gap: { type: PropType<string | number | string[] | number[] | null>; required: false; default: string; }; pages: { type: NumberConstructor; required: false; default: number; }; modelValue: { type: NumberConstructor; required: false; default: number; }; color: { type: PropType<string>; required: false; default: ColorEnum; }; }>> & Readonly<{}> & {}>"
+              "summary": "LooseRequired<Readonly<ExtractPropTypes<{ width: { type: PropType<string | number | string[] | number[] | null>; required: true; }; gap: { type: PropType<string | number | string[] | number[] | null>; required: false; default: string; }; pages: { type: NumberConstructor; required: false; default: number; }; modelValue: { type: NumberConstructor; required: false; default: number; }; color: { type: PropType<string>; required: false; default: ColorEnum; }; }>> & Readonly<{}> & {}>"
             },
             "category": "exposed"
           },
@@ -558,7 +553,7 @@
           }
         }
       },
-      "apiDescription": "## Props\n\n```\nexport type FSPaginationProps = {\n  /** @default null */\n  width: string | number | string[] | number[] | null;\n  /** @default \"4px\" */\n  gap?: string | number | string[] | number[] | null;\n  /** @default ColorEnum.Dark */\n  color?: string;\n  /** @default 0 */\n  modelValue?: number;\n  /** @default 1 */\n  pages?: number;\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSPaginationExposed = {\n  props: LooseRequired<Readonly<ExtractPropTypes<{ width: { type: PropType<string | number | string[] | number[] | null>; required: true; default: null; }; gap: { type: PropType<string | number | string[] | number[] | null>; required: false; default: string; }; pages: { type: NumberConstructor; required: false; default: number; }; modelValue: { type: NumberConstructor; required: false; default: number; }; color: { type: PropType<string>; required: false; default: ColorEnum; }; }>> & Readonly<{}> & {}>;\n  classes: (page: number) => string[];\n}\n```",
+      "apiDescription": "## Props\n\n```\nexport type FSPaginationProps = {\n  /** @default \"4px\" */\n  gap?: string | number | string[] | number[] | null;\n  /** @default ColorEnum.Dark */\n  color?: string;\n  /** @default 0 */\n  modelValue?: number;\n  /** @default 1 */\n  pages?: number;\n  width: string | number | string[] | number[] | null;\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSPaginationExposed = {\n  props: LooseRequired<Readonly<ExtractPropTypes<{ width: { type: PropType<string | number | string[] | number[] | null>; required: true; }; gap: { type: PropType<string | number | string[] | number[] | null>; required: false; default: string; }; pages: { type: NumberConstructor; required: false; default: number; }; modelValue: { type: NumberConstructor; required: false; default: number; }; color: { type: PropType<string>; required: false; default: ColorEnum; }; }>> & Readonly<{}> & {}>;\n  classes: (page: number) => string[];\n}\n```",
       "renderer": "vue3"
     }
   }

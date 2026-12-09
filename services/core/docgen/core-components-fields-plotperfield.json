@@ -91,25 +91,6 @@
             "declarations": []
           },
           {
-            "name": "hidePlotPer",
-            "global": false,
-            "default": "false",
-            "description": "",
-            "tags": [],
-            "required": false,
-            "type": "boolean | undefined",
-            "schema": {
-              "kind": "enum",
-              "type": "boolean | undefined",
-              "schema": [
-                "undefined",
-                "false",
-                "true"
-              ]
-            },
-            "declarations": []
-          },
-          {
             "name": "allowedPlotPers",
             "global": false,
             "default": "null",
@@ -127,6 +108,25 @@
                   "kind": "array",
                   "type": "PlotPer[]"
                 }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "hidePlotPer",
+            "global": false,
+            "default": "false",
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "boolean | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "boolean | undefined",
+              "schema": [
+                "undefined",
+                "false",
+                "true"
               ]
             },
             "declarations": []
@@ -533,23 +533,6 @@
             "category": "props"
           }
         },
-        "hidePlotPer": {
-          "name": "hidePlotPer",
-          "description": "",
-          "type": {
-            "name": "boolean",
-            "required": false
-          },
-          "table": {
-            "type": {
-              "summary": "boolean"
-            },
-            "defaultValue": {
-              "summary": "false"
-            },
-            "category": "props"
-          }
-        },
         "allowedPlotPers": {
           "name": "allowedPlotPers",
           "description": "",
@@ -575,6 +558,23 @@
             },
             "defaultValue": {
               "summary": "null"
+            },
+            "category": "props"
+          }
+        },
+        "hidePlotPer": {
+          "name": "hidePlotPer",
+          "description": "",
+          "type": {
+            "name": "boolean",
+            "required": false
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
             },
             "category": "props"
           }
@@ -665,7 +665,7 @@
           }
         }
       },
-      "apiDescription": "## Models\n\nTwo-way bindings. Bind each one with the `v-model` syntax shown next to it — do not pass the prop and listen to its `update:` event separately.\n\n```\nexport type FSPlotPerFieldModels = {\n  /** @default null */\n  modelValue?: PlotPerValue | null; // v-model=\"...\"\n}\n```\n\n## Props\n\n```\nexport type FSPlotPerFieldProps = {\n  /** @default null */\n  label?: string | null;\n  /** @default false */\n  hideHeader?: boolean;\n  /** @default false */\n  clearable?: boolean;\n  /** @default false */\n  hidePlotPer?: boolean;\n  /** @default null */\n  allowedPlotPers?: PlotPer[] | null;\n}\n```\n\n## Events\n\n```\nexport type FSPlotPerFieldEvents = {\n  \"update:modelValue\": [value: PlotPerValue | null];\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSPlotPerFieldExposed = {\n  props: LooseRequired<Readonly<ExtractPropTypes<{ modelValue: { type: PropType<PlotPerValue | null>; required: false; default: null; }; allowedPlotPers: { type: PropType<PlotPer[] | null>; required: false; default: null; }; label: { type: PropType<string | null>; required: false; default: null; }; hideHeader: { type: BooleanConstructor; required: false; default: boolean; }; clearable: { type: BooleanConstructor; required: false; default: boolean; }; hidePlotPer: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((value: PlotPerValue | null) => any) | undefined; }> & {}>;\n  actualParts: { plotPer: PlotPer | null; groupingId: string | null; };\n  update: (changes: Partial<{ plotPer: PlotPer | null; groupingId: string | null; }>, context: void) => Promise<void>;\n  PlotPer: typeof PlotPer;\n}\n```",
+      "apiDescription": "## Models\n\nTwo-way bindings. Bind each one with the `v-model` syntax shown next to it — do not pass the prop and listen to its `update:` event separately.\n\n```\nexport type FSPlotPerFieldModels = {\n  /** @default null */\n  modelValue?: PlotPerValue | null; // v-model=\"...\"\n}\n```\n\n## Props\n\n```\nexport type FSPlotPerFieldProps = {\n  /** @default null */\n  label?: string | null;\n  /** @default false */\n  hideHeader?: boolean;\n  /** @default false */\n  clearable?: boolean;\n  /** @default null */\n  allowedPlotPers?: PlotPer[] | null;\n  /** @default false */\n  hidePlotPer?: boolean;\n}\n```\n\n## Events\n\n```\nexport type FSPlotPerFieldEvents = {\n  \"update:modelValue\": [value: PlotPerValue | null];\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSPlotPerFieldExposed = {\n  props: LooseRequired<Readonly<ExtractPropTypes<{ modelValue: { type: PropType<PlotPerValue | null>; required: false; default: null; }; allowedPlotPers: { type: PropType<PlotPer[] | null>; required: false; default: null; }; label: { type: PropType<string | null>; required: false; default: null; }; hideHeader: { type: BooleanConstructor; required: false; default: boolean; }; clearable: { type: BooleanConstructor; required: false; default: boolean; }; hidePlotPer: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((value: PlotPerValue | null) => any) | undefined; }> & {}>;\n  actualParts: { plotPer: PlotPer | null; groupingId: string | null; };\n  update: (changes: Partial<{ plotPer: PlotPer | null; groupingId: string | null; }>, context: void) => Promise<void>;\n  PlotPer: typeof PlotPer;\n}\n```",
       "renderer": "vue3"
     }
   }
