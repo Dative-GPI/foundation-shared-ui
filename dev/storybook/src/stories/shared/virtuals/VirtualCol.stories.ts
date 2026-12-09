@@ -3,7 +3,7 @@ import type { Meta, StoryObj } from "@storybook/vue3-vite";
 import { expect, waitFor } from "storybook/test";
 
 import { addSubcomponentsArgTypes } from "@/utils/properties";
-import { isInVisibleArea } from "@/utils/visibility";
+import { isInVisibleArea, rendersDownToVisibleBottom } from "@/utils/visibility";
 
 import FSVirtualCol from "@dative-gpi/foundation-shared-components/components/virtuals/FSVirtualCol.vue";
 import FSCol from "@dative-gpi/foundation-shared-components/components/FSCol.vue";
@@ -100,7 +100,18 @@ export const InPage: Story = {
 
 export const InEntityView: Story = {
   render: renderExample(VirtualColInEntityView),
-  parameters: { controls: { disable: true }, docs: { source: { code: VirtualColInEntityViewSource } } }
+  parameters: { controls: { disable: true }, docs: { source: { code: VirtualColInEntityViewSource } } },
+  // Masquer les blocs au-dessus fait remonter la liste sans aucun scroll : elle doit rendre ce qui apparaît en bas.
+  play: async ({ canvas, canvasElement, userEvent }) => {
+    const list = canvasElement.querySelector(".fs-virtual-col") as HTMLElement;
+    const items = () => [...list.querySelectorAll(".fs-virtual-col__container > div:not(.fs-virtual-anchor)")];
+
+    await userEvent.click(canvas.getByRole("button", { name: "Edit" }));
+    await waitFor(() => expect(rendersDownToVisibleBottom(list, items())).toBe(true));
+
+    await userEvent.click(canvas.getByRole("button", { name: "Remove" }));
+    await waitFor(() => expect(rendersDownToVisibleBottom(list, items())).toBe(true));
+  }
 };
 
 export const InFadeOut: Story = {

@@ -27,6 +27,7 @@ export function useElementPosition(root: Ref<any>, selectors: string[] = [".fs-f
   const viewportWidth = ref(0);
 
   let intersectionObserver: IntersectionObserver | null = null;
+  let resizeObserver: ResizeObserver | null = null;
   let parents: Element[] = [];
 
   // À appeler dans v-resize
@@ -92,6 +93,12 @@ export function useElementPosition(root: Ref<any>, selectors: string[] = [".fs-f
     // IntersectionObserver pour callback sur visibilité
     intersectionObserver = new IntersectionObserver(refresh, { root: null, threshold: Array.from({ length: 10 }, (_, i) => i / 10) });
     intersectionObserver.observe(element);
+    // L'élément peut bouger sans scroll ni changement de visibilité suffisant pour l'IntersectionObserver
+    // (un bloc masqué au-dessus de lui) : un de ses ancêtres change alors de taille.
+    resizeObserver = new ResizeObserver(refresh);
+    for (let node = element.parentElement; node; node = node.parentElement) {
+      resizeObserver.observe(node);
+    }
     // Scroll listeners
     document.addEventListener("scroll", refresh);
     for (const node of parents) {
@@ -102,6 +109,9 @@ export function useElementPosition(root: Ref<any>, selectors: string[] = [".fs-f
   onUnmounted(() => {
     if (intersectionObserver) {
       intersectionObserver.disconnect();
+    }
+    if (resizeObserver) {
+      resizeObserver.disconnect();
     }
     for (const node of parents) {
       node.removeEventListener("scroll", refresh);

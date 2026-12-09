@@ -10,3 +10,17 @@ export const isInVisibleArea = (element: Element, container: Element): boolean =
     && box.left >= Math.max(area.left, 0) - 1
     && box.right <= Math.min(area.right, window.innerWidth) + 1;
 };
+
+/**
+ * Les items rendus d'une liste virtuelle descendent jusqu'au bas de sa partie visible à l'écran :
+ * rien ne manque en bas après un déplacement de la liste (blocs masqués au-dessus d'elle).
+ */
+export const rendersDownToVisibleBottom = (list: Element, items: Element[]): boolean => {
+  const area = list.getBoundingClientRect();
+  const visibleTop = Math.max(area.top, 0);
+  const visibleBottom = Math.min(area.bottom, window.innerHeight);
+  if (visibleBottom <= visibleTop) {
+    return true;
+  }
+  return items.some(item => item.getBoundingClientRect().bottom >= visibleBottom - 1);
+};
