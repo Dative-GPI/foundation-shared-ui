@@ -18,6 +18,8 @@ import VirtualColInEntityView from "./examples/VirtualColInEntityView.vue";
 import VirtualColInEntityViewSource from "./examples/VirtualColInEntityView.vue?raw";
 import VirtualColInFadeOut from "./examples/VirtualColInFadeOut.vue";
 import VirtualColInFadeOutSource from "./examples/VirtualColInFadeOut.vue?raw";
+import VirtualColNested from "./examples/VirtualColNested.vue";
+import VirtualColNestedSource from "./examples/VirtualColNested.vue?raw";
 
 const items = Array.from({ length: 500 }, (_, index) => ({
   id: index.toString(),
@@ -89,4 +91,9 @@ export const InEntityView: Story = {
 export const InFadeOut: Story = {
   render: renderExample(VirtualColInFadeOut),
   parameters: { controls: { disable: true }, docs: { source: { code: VirtualColInFadeOutSource } } }
+};
+
+export const Nested: Story = {
+  render: renderExample(VirtualColNested),
+  parameters: { controls: { disable: true }, docs: { source: { code: VirtualColNestedSource } } }
 };

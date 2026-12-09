@@ -18,6 +18,8 @@ import VirtualWrapInEntityView from "./examples/VirtualWrapInEntityView.vue";
 import VirtualWrapInEntityViewSource from "./examples/VirtualWrapInEntityView.vue?raw";
 import VirtualWrapInFadeOut from "./examples/VirtualWrapInFadeOut.vue";
 import VirtualWrapInFadeOutSource from "./examples/VirtualWrapInFadeOut.vue?raw";
+import VirtualWrapNested from "./examples/VirtualWrapNested.vue";
+import VirtualWrapNestedSource from "./examples/VirtualWrapNested.vue?raw";
 
 const items = Array.from({ length: 500 }, (_, index) => ({
   id: index.toString(),
@@ -97,4 +99,9 @@ export const InEntityView: Story = {
 export const InFadeOut: Story = {
   render: renderExample(VirtualWrapInFadeOut),
   parameters: { controls: { disable: true }, docs: { source: { code: VirtualWrapInFadeOutSource } } }
+};
+
+export const Nested: Story = {
+  render: renderExample(VirtualWrapNested),
+  parameters: { controls: { disable: true }, docs: { source: { code: VirtualWrapNestedSource } } }
 };

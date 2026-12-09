@@ -15,6 +15,8 @@ import VirtualRowInEntityView from "./examples/VirtualRowInEntityView.vue";
 import VirtualRowInEntityViewSource from "./examples/VirtualRowInEntityView.vue?raw";
 import VirtualRowInFadeOut from "./examples/VirtualRowInFadeOut.vue";
 import VirtualRowInFadeOutSource from "./examples/VirtualRowInFadeOut.vue?raw";
+import VirtualRowNested from "./examples/VirtualRowNested.vue";
+import VirtualRowNestedSource from "./examples/VirtualRowNested.vue?raw";
 
 const items = Array.from({ length: 500 }, (_, index) => ({
   id: index.toString(),
@@ -82,4 +84,9 @@ export const InEntityView: Story = {
 export const InFadeOut: Story = {
   render: renderExample(VirtualRowInFadeOut),
   parameters: { controls: { disable: true }, docs: { source: { code: VirtualRowInFadeOutSource } } }
+};
+
+export const Nested: Story = {
+  render: renderExample(VirtualRowNested),
+  parameters: { controls: { disable: true }, docs: { source: { code: VirtualRowNestedSource } } }
 };

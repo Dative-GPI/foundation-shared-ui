@@ -3,62 +3,36 @@
     height="300"
     :hideHorizontalOverflow="false"
     :hideVerticalOverflow="true"
+    :scrollOutside="false"
   >
-    <FSRow
-      :wrap="false"
-      gap="32px"
-      width="hug"
+    <FSVirtualRow
+      :items="items"
+      :gap="10"
       height="100%"
     >
-      <FSCard
-        height="fill"
-        width="800"
-        variant="full"
-        :color="ColorEnum.Light"
+      <template
+        #item="{ item }"
       >
-        <FSText>
-          {{ $tr("ui.examples.before-the-list", "Before the list") }}
-        </FSText>
-      </FSCard>
-      <FSVirtualRow
-        :items="items"
-        :gap="10"
-        height="100%"
-      >
-        <template
-          #item="{ item }"
+        <FSCard
+          :width="item.width"
+          height="100%"
+          padding="0 12px"
+          variant="standard"
         >
-          <FSCard
-            :width="item.width"
-            height="100%"
-            padding="0 12px"
-            variant="standard"
+          <FSRow
+            align="center-left"
+            height="fill"
           >
-            <FSRow
-              align="center-left"
-              height="fill"
-            >
-              <FSIcon>
-                mdi-home
-              </FSIcon>
-              <FSText>
-                {{ item.label }}
-              </FSText>
-            </FSRow>
-          </FSCard>
-        </template>
-      </FSVirtualRow>
-      <FSCard
-        height="fill"
-        width="800"
-        variant="full"
-        :color="ColorEnum.Light"
-      >
-        <FSText>
-          {{ $tr("ui.examples.after-the-list", "After the list") }}
-        </FSText>
-      </FSCard>
-    </FSRow>
+            <FSIcon>
+              mdi-home
+            </FSIcon>
+            <FSText>
+              {{ item.label }}
+            </FSText>
+          </FSRow>
+        </FSCard>
+      </template>
+    </FSVirtualRow>
   </FSFadeOut>
 </template>
 
@@ -70,7 +44,7 @@ import { ColorEnum } from "@dative-gpi/foundation-shared-components/models";
 export default defineComponent({
   name: "VirtualRowInFadeOut",
   setup() {
-    const items = Array.from({ length: 2500 }, (_, index) => ({
+    const items = Array.from({ length: 25 }, (_, index) => ({
       id: index.toString(),
       label: `Item ${index}`,
       width: index % 3 === 0 ? 200 : 150

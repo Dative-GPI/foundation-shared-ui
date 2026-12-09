@@ -1,45 +1,23 @@
 <template>
   <FSFadeOut
-    height="800"
+    height="500"
   >
-    <FSCol
-      gap="32px"
+    <FSVirtualGrid
+      :items="items"
+      :columns="columns"
+      :rowHeight="40"
+      :gap="10"
     >
-      <FSCard
-        height="300"
-        width="100%"
-        variant="full"
-        :color="ColorEnum.Light"
+      <template
+        #cell.label="{ item }"
       >
-        <FSText>
-          {{ $tr("ui.examples.above-the-list", "Above the list") }}
-        </FSText>
-      </FSCard>
-      <FSVirtualGrid
-        :items="items"
-        :columns="columns"
-        :rowHeight="40"
-        :gap="10"
-      >
-        <template
-          #cell.label="{ item }"
+        <FSText
+          font="text-button"
         >
-          <FSText>
-            {{ item.label }}
-          </FSText>
-        </template>
-      </FSVirtualGrid>
-      <FSCard
-        height="300"
-        width="100%"
-        variant="full"
-        :color="ColorEnum.Light"
-      >
-        <FSText>
-          {{ $tr("ui.examples.below-the-list", "Below the list") }}
+          {{ item.label }}
         </FSText>
-      </FSCard>
-    </FSCol>
+      </template>
+    </FSVirtualGrid>
   </FSFadeOut>
 </template>
 
@@ -59,7 +37,7 @@ export default defineComponent({
       { text: "Status", value: "status", index: 4, hidden: false, width: 150 },
       { text: "Alerts", value: "alerts", index: 5, hidden: false, width: 150 }
     ];
-    const items = Array.from({ length: 2500 }, (_, index) => ({
+    const items = Array.from({ length: 1000 }, (_, index) => ({
       id: index.toString(),
       label: `Item ${index + 1}`,
       code: `item-${index + 1}`,
