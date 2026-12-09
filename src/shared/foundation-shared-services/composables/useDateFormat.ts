@@ -11,55 +11,60 @@ export const useDateFormat = () => {
   const { languageCode } = useAppLanguageCode();
   const { timeZone, getOffsetDifference, getMachineOffset } = useAppTimeZone();
 
-  const isEpochToday = (value: number | null | undefined): boolean => {
+  // Sans langue ni fuseau choisis, Intl prend ceux de la machine : `[]` pour la langue, pas de `timeZone` dans les options.
+  const toLocaleString = (date: Date, options: Intl.DateTimeFormatOptions): string => {
+    return date.toLocaleString(languageCode.value ?? [], timeZone.value != null ? { ...options, timeZone: timeZone.value } : options);
+  };
+
+  const isEpochToday = (value: number | null): boolean => {
     if (value == null || !isFinite(value)) {
       return false;
     }
     const date = new Date(value);
     const now = new Date();
-    return date.toLocaleString(languageCode.value, { ...OPTIONS.shortDate, timeZone: timeZone.value }) 
-      === now.toLocaleString(languageCode.value, { ...OPTIONS.shortDate, timeZone: timeZone.value });
+    return toLocaleString(date, OPTIONS.shortDate) 
+      === toLocaleString(now, OPTIONS.shortDate);
   }
 
-  const isEpochYesterday = (value: number | null | undefined): boolean => {
+  const isEpochYesterday = (value: number | null): boolean => {
     if (value == null || !isFinite(value)) {
       return false;
     }
     const date = new Date(value);
     const now = new Date();
-    return date.toLocaleString(languageCode.value, { ...OPTIONS.shortDate, timeZone: timeZone.value }) 
-      === subDays(now, 1).toLocaleString(languageCode.value, { ...OPTIONS.shortDate, timeZone: timeZone.value });
+    return toLocaleString(date, OPTIONS.shortDate) 
+      === toLocaleString(subDays(now, 1), OPTIONS.shortDate);
   }
 
   const dayToMillisecond = (value: number): number => {
     return value * 24 * 60 * 60 * 1000
   }
 
-  const epochToDayMonthLongOnly = (value: number | null | undefined): string => {
+  const epochToDayMonthLongOnly = (value: number | null): string => {
     if (value == null || !isFinite(value)) {
       return "";
     }
     const date = new Date(value);
-    return date.toLocaleString(languageCode.value, { ...OPTIONS.dayMonthLongOnly, timeZone: timeZone.value });
+    return toLocaleString(date, OPTIONS.dayMonthLongOnly);
   }
 
-  const epochToDayMonthShortOnly = (value: number | null | undefined): string => {
+  const epochToDayMonthShortOnly = (value: number | null): string => {
     if (value == null || !isFinite(value)) {
       return "";
     }
     const date = new Date(value);
-    return date.toLocaleString(languageCode.value, { ...OPTIONS.dayMonthShortOnly, timeZone: timeZone.value });
+    return toLocaleString(date, OPTIONS.dayMonthShortOnly);
   }
 
-  const epochToShortDateFormat = (value: number | null | undefined): string => {
+  const epochToShortDateFormat = (value: number | null): string => {
     if (value == null || !isFinite(value)) {
       return "";
     }
     const date = new Date(value);
-    return date.toLocaleString(languageCode.value, { ...OPTIONS.shortDate, timeZone: timeZone.value });
+    return toLocaleString(date, OPTIONS.shortDate);
   };
 
-  const epochToLongDateFormat = (value: number | null | undefined): string => {
+  const epochToLongDateFormat = (value: number | null): string => {
     if (value == null || !isFinite(value)) {
       return "";
     }
@@ -70,27 +75,27 @@ export const useDateFormat = () => {
     if (isEpochYesterday(value)) {
       return $tr("ui.common.yesterday", "Yesterday");
     }
-    const dateString = date.toLocaleString(languageCode.value, { ...OPTIONS.longDate, timeZone: timeZone.value });
+    const dateString = toLocaleString(date, OPTIONS.longDate);
     return dateString[0].toLocaleUpperCase() + dateString.slice(1);
   };
 
-  const epochToShortTimeFormat = (value: number | null | undefined): string => {
+  const epochToShortTimeFormat = (value: number | null): string => {
     if (value == null || !isFinite(value)) {
       return "";
     }
     const date = new Date(value);
-    return date.toLocaleString(languageCode.value, { ...OPTIONS.shortTime, timeZone: timeZone.value });
+    return toLocaleString(date, OPTIONS.shortTime);
   };
 
-  const epochToMonthShortTimeFormat = (value: number | null | undefined): string => {
+  const epochToMonthShortTimeFormat = (value: number | null): string => {
     if (value == null || !isFinite(value)) {
       return "";
     }
     const date = new Date(value);
-    return date.toLocaleString(languageCode.value, { ...OPTIONS.monthShortTime, timeZone: timeZone.value });
+    return toLocaleString(date, OPTIONS.monthShortTime);
   };
 
-  const epochToLocalDayStart = (value: number | null | undefined): number => {
+  const epochToLocalDayStart = (value: number | null): number => {
     if (value == null || !isFinite(value)) {
       return 0;
     }
@@ -98,7 +103,7 @@ export const useDateFormat = () => {
     return date.setHours(0, 0, 0, 0);
   }
 
-  const epochToLocalDayEnd = (value: number | null | undefined): number => {
+  const epochToLocalDayEnd = (value: number | null): number => {
     if (value == null || !isFinite(value)) {
       return 0;
     }
@@ -106,46 +111,46 @@ export const useDateFormat = () => {
     return date.setHours(23, 59, 59, 999);
   }
 
-  const epochToLongTimeFormat = (value: number | null | undefined): string => {
+  const epochToLongTimeFormat = (value: number | null): string => {
     if (value == null || !isFinite(value)) {
       return "";
     }
     const date = new Date(value);
     if (isEpochToday(value)) {
-      return `${$tr("ui.common.today-at", "Today at")} ${date.toLocaleString(languageCode.value, { ...OPTIONS.time, timeZone: timeZone.value })}`;
+      return `${$tr("ui.common.today-at", "Today at")} ${toLocaleString(date, OPTIONS.time)}`;
     }
     if (isEpochYesterday(value)) {
-      return `${$tr("ui.common.yesterday-at", "Yesterday at")} ${date.toLocaleString(languageCode.value, { ...OPTIONS.time, timeZone: timeZone.value })}`;
+      return `${$tr("ui.common.yesterday-at", "Yesterday at")} ${toLocaleString(date, OPTIONS.time)}`;
     }
-    const dateString = date.toLocaleString(languageCode.value, { ...OPTIONS.longTime, timeZone: timeZone.value });
+    const dateString = toLocaleString(date, OPTIONS.longTime);
     return dateString[0].toLocaleUpperCase() + dateString.slice(1);
   };
 
-  const epochToMonthYearOnlyFormat = (value: number | null | undefined): string => {
+  const epochToMonthYearOnlyFormat = (value: number | null): string => {
     if (value == null || !isFinite(value)) {
       return "";
     }
     const date = new Date(value);
-    return date.toLocaleString(languageCode.value, { ...OPTIONS.monthYearOnly, timeZone: timeZone.value });
+    return toLocaleString(date, OPTIONS.monthYearOnly);
   }
 
-  const epochToTimeOnlyFormat = (value: number | null | undefined): string => {
+  const epochToTimeOnlyFormat = (value: number | null): string => {
     if (value == null || !isFinite(value)) {
       return "";
     }
     const date = new Date(value);
-    return date.toLocaleString(languageCode.value, { ...OPTIONS.time, timeZone: timeZone.value });
+    return toLocaleString(date, OPTIONS.time);
   };
 
-  const epochToShortTimeOnlyFormat = (value: number | null | undefined): string => {
+  const epochToShortTimeOnlyFormat = (value: number | null): string => {
     if (value == null || !isFinite(value)) {
       return "";
     }
     const date = new Date(value);
-    return date.toLocaleString(languageCode.value, { ...OPTIONS.shortTimeOnly, timeZone: timeZone.value });
+    return toLocaleString(date, OPTIONS.shortTimeOnly);
   }
 
-  const epochToWeekNumber = (value: number | null | undefined): string => {
+  const epochToWeekNumber = (value: number | null): string => {
     if (value == null || !isFinite(value)) {
       return "";
     }
@@ -160,14 +165,14 @@ export const useDateFormat = () => {
     return new Date().getTime() + getOffsetDifference();
   };
 
-  const pickerToEpoch = (value: Date | null | undefined): number => {
+  const pickerToEpoch = (value: Date | null): number => {
     if (value != null) {
       return value.getTime() - getOffsetDifference(value.getTime());
     }
     return 0;
   };
 
-  const epochToPicker = (value: number | null | undefined): Date => {
+  const epochToPicker = (value: number | null): Date => {
     if (value != null) {
       return new Date(value + getOffsetDifference(value));
     }

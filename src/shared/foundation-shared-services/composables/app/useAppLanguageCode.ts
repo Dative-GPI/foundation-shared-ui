@@ -1,6 +1,6 @@
 import { computed, ref } from "vue";
 
-const languageCode = ref<string | undefined>(undefined);
+const languageCode = ref<string | null>(null);
 
 export const useAppLanguageCode = () => {
     const setAppLanguageCode = (payload: string) => {

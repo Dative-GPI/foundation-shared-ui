@@ -6,8 +6,8 @@ export class DeviceOrganisationAlert {
     label: string;
     status: AlertStatus;
     criticity: Criticity;
-    sourceTimestamp?: number;
-    enqueuedTimestamp?: number;
+    sourceTimestamp: number | null;
+    enqueuedTimestamp: number | null;
     actualTimestamp: number;
 
   constructor(params: DeviceOrganisationAlertDTO) {
@@ -15,8 +15,8 @@ export class DeviceOrganisationAlert {
     this.label = params.label;
     this.status = params.status;
     this.criticity = params.criticity;
-    this.sourceTimestamp = params.sourceTimestamp ? isoToEpoch(params.sourceTimestamp) : undefined;
-    this.enqueuedTimestamp = params.enqueuedTimestamp ? isoToEpoch(params.enqueuedTimestamp) : undefined;
+    this.sourceTimestamp = params.sourceTimestamp ? isoToEpoch(params.sourceTimestamp) : null;
+    this.enqueuedTimestamp = params.enqueuedTimestamp ? isoToEpoch(params.enqueuedTimestamp) : null;
     this.actualTimestamp =  isoToEpoch(params.actualTimestamp);
   }
 }
@@ -26,7 +26,7 @@ export interface DeviceOrganisationAlertDTO {
   label: string;
   status: AlertStatus;
   criticity: Criticity;
-  sourceTimestamp?: string;
-  enqueuedTimestamp?: string;
+  sourceTimestamp?: string | null;
+  enqueuedTimestamp?: string | null;
   actualTimestamp: string;
 }

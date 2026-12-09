@@ -1,6 +1,6 @@
 import { computed, ref } from "vue";
 
-const authToken = ref<string | undefined>(undefined);
+const authToken = ref<string | null>(null);
 
 export const useAppAuthToken = () => {
     const setAppAuthToken = (payload: string) => {

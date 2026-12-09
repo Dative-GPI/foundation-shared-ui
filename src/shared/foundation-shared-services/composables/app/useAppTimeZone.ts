@@ -1,6 +1,6 @@
 import { computed, ref } from "vue";
 
-const timeZone = ref<string | undefined>(undefined);
+const timeZone = ref<string | null>(null);
 
 const currentUserOffset = ref<number | null>(null);
 const currentMachineOffset = ref<number | null>(null);
@@ -10,15 +10,16 @@ export const useAppTimeZone = () => {
     timeZone.value = payload;
   };
 
+  // `[]` : la langue de la machine, comme l'absence de langue pour Intl. Seuls les décalages horaires sont lus ici.
   const getUserFormatter = (): Intl.DateTimeFormat => {
-    return new Intl.DateTimeFormat(undefined, {
+    return new Intl.DateTimeFormat([], {
       timeZone: timeZone.value || Intl.DateTimeFormat().resolvedOptions().timeZone,
       timeZoneName: "longOffset"
     });
   }
 
   const getMachineFormatter = (): Intl.DateTimeFormat => {
-    return new Intl.DateTimeFormat(undefined, {
+    return new Intl.DateTimeFormat([], {
       timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone,
       timeZoneName: "longOffset"
     });

@@ -1,6 +1,6 @@
 import { computed, ref } from "vue";
 
-const host = ref<string | undefined>(undefined);
+const host = ref<string | null>(null);
 
 export const useAppHost = () => {
   const setAppHost = (payload: string) => {

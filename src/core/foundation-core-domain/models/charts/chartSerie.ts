@@ -12,8 +12,8 @@ export class ChartSerie {
   chartPlotHiddenCode: string;
   serieType: number;
   plotPer?: number;
-  shift?: ChartTimeStep;
-  step?: ChartTimeStep;
+  shift: ChartTimeStep | null;
+  step: ChartTimeStep | null;
   stacked?: boolean;
   offsets?: number[];
   useOperation?: boolean;
@@ -54,8 +54,8 @@ export class ChartSerie {
     this.chartPlotHiddenCode = params.chartPlotHiddenCode;
     this.serieType = params.serieType;
     this.plotPer = params.plotPer;
-    this.shift = params.shift ? new ChartTimeStep(params.shift) : undefined;
-    this.step = params.step ? new ChartTimeStep(params.step) : undefined;
+    this.shift = params.shift ? new ChartTimeStep(params.shift) : null;
+    this.step = params.step ? new ChartTimeStep(params.step) : null;
     this.stacked = params.stacked;
     this.offsets = params.offsets;
     this.useOperation = params.useOperation;
@@ -98,8 +98,8 @@ export interface ChartSerieDTO {
   chartPlotHiddenCode: string;
   serieType: number;
   plotPer?: number;
-  shift?: ChartTimeStepDTO;
-  step?: ChartTimeStepDTO;
+  shift?: ChartTimeStepDTO | null;
+  step?: ChartTimeStepDTO | null;
   stacked?: boolean;
   offsets?: number[];
   useOperation?: boolean;
@@ -139,8 +139,8 @@ export interface CreateChartSerieDTO {
   chartPlotHiddenCode: string;
   serieType: number;
   plotPer?: number;
-  shift?: CreateChartTimeStepDTO;
-  step?: CreateChartTimeStepDTO;
+  shift?: CreateChartTimeStepDTO | null;
+  step?: CreateChartTimeStepDTO | null;
   stacked?: boolean;
   offsets?: number[];
   useOperation?: boolean;

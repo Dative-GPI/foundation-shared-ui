@@ -22,10 +22,10 @@ export const useAggregateValue = () => {
       entityType: filter.entityType,
       labelTemplate: "",
       aggregateByEntity: PlotPer.SinglePlot,
-      aggregationTimeStep: undefined,
+      aggregationTimeStep: null,
       duration: 0,
-      durationTimeStep: undefined,
-      durationDataDefinitionId: undefined,
+      durationTimeStep: null,
+      durationDataDefinitionId: null,
       durationDataScale: 0,
       dataDefinitions: [
         {
