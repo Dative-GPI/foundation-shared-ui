@@ -3,6 +3,7 @@ import type { Meta, StoryObj } from "@storybook/vue3-vite";
 import { expect, waitFor } from "storybook/test";
 
 import { addSubcomponentsArgTypes } from "@/utils/properties";
+import { isInVisibleArea } from "@/utils/visibility";
 
 import FSVirtualCol from "@dative-gpi/foundation-shared-components/components/virtuals/FSVirtualCol.vue";
 import FSCol from "@dative-gpi/foundation-shared-components/components/FSCol.vue";
@@ -19,6 +20,8 @@ import VirtualColInEntityView from "./examples/VirtualColInEntityView.vue";
 import VirtualColInEntityViewSource from "./examples/VirtualColInEntityView.vue?raw";
 import VirtualColInFadeOut from "./examples/VirtualColInFadeOut.vue";
 import VirtualColInFadeOutSource from "./examples/VirtualColInFadeOut.vue?raw";
+import VirtualColScrollToIndex from "./examples/VirtualColScrollToIndex.vue";
+import VirtualColScrollToIndexSource from "./examples/VirtualColScrollToIndex.vue?raw";
 import VirtualColNested from "./examples/VirtualColNested.vue";
 import VirtualColNestedSource from "./examples/VirtualColNested.vue?raw";
 
@@ -108,4 +111,18 @@ export const InFadeOut: Story = {
 export const Nested: Story = {
   render: renderExample(VirtualColNested),
   parameters: { controls: { disable: true }, docs: { source: { code: VirtualColNestedSource } } }
+};
+
+export const ScrollToIndex: Story = {
+  render: renderExample(VirtualColScrollToIndex),
+  parameters: { controls: { disable: true }, docs: { source: { code: VirtualColScrollToIndexSource } } },
+  // La liste est dans un FSFadeOut, lui-même dans la page : les deux défilent jusqu'à l'item.
+  play: async ({ canvas, canvasElement, userEvent }) => {
+    const scrollingArea = canvasElement.querySelector(".fs-fade-out") as HTMLElement;
+    await expect(canvas.queryByText("Item 1500")).toBeNull();
+
+    await userEvent.click(canvas.getByRole("button", { name: "Show item 1500" }));
+
+    await waitFor(() => expect(isInVisibleArea(canvas.getByText("Item 1500"), scrollingArea)).toBe(true));
+  }
 };

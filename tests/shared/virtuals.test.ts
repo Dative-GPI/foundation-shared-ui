@@ -17,6 +17,11 @@ describe("virtualItemKey", () => {
     expect(virtualItemKey({ label: "A" }, "id")).not.toBe(virtualItemKey({ label: "A" }, "id"));
   });
 
+  test("computes the key with a function", () => {
+    const item = { deviceId: "d1", dataDefinitionId: "dd2" };
+    expect(virtualItemKey(item, i => `${i.deviceId}-${i.dataDefinitionId}`)).toBe("d1-dd2");
+  });
+
   test("generates a key when the item's key is null", () => {
     const item = { id: null };
     expect(typeof virtualItemKey(item, "id")).toBe("string");
@@ -55,6 +60,16 @@ describe("keys of items without identifier", () => {
     const items = [first, second, third];
     expect(wrapLayout(items, 500, 100, 50, 0, "id").map(i => i.key))
       .toEqual(wrapLayout(items, 800, 100, 50, 0, "id").map(i => i.key));
+  });
+});
+
+describe("index of each item", () => {
+  const items = [{ id: "a" }, { id: "b" }, { id: "c" }];
+
+  test("is its position in the list, whatever the layout", () => {
+    expect(columnLayout(items, 50, 0, "id").map(i => i.index)).toEqual([0, 1, 2]);
+    expect(rowLayout(items, 50, 0, "id").map(i => i.index)).toEqual([0, 1, 2]);
+    expect(wrapLayout(items, 500, 100, 50, 0, "id").map(i => i.index)).toEqual([0, 1, 2]);
   });
 });
 

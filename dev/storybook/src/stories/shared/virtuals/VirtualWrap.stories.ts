@@ -3,6 +3,7 @@ import type { Meta, StoryObj } from "@storybook/vue3-vite";
 import { expect, waitFor } from "storybook/test";
 
 import { addSubcomponentsArgTypes } from "@/utils/properties";
+import { isInVisibleArea } from "@/utils/visibility";
 
 import FSVirtualWrap from "@dative-gpi/foundation-shared-components/components/virtuals/FSVirtualWrap.vue";
 import FSCol from "@dative-gpi/foundation-shared-components/components/FSCol.vue";
@@ -19,6 +20,8 @@ import VirtualWrapInEntityView from "./examples/VirtualWrapInEntityView.vue";
 import VirtualWrapInEntityViewSource from "./examples/VirtualWrapInEntityView.vue?raw";
 import VirtualWrapInFadeOut from "./examples/VirtualWrapInFadeOut.vue";
 import VirtualWrapInFadeOutSource from "./examples/VirtualWrapInFadeOut.vue?raw";
+import VirtualWrapScrollToIndex from "./examples/VirtualWrapScrollToIndex.vue";
+import VirtualWrapScrollToIndexSource from "./examples/VirtualWrapScrollToIndex.vue?raw";
 import VirtualWrapNested from "./examples/VirtualWrapNested.vue";
 import VirtualWrapNestedSource from "./examples/VirtualWrapNested.vue?raw";
 
@@ -116,4 +119,18 @@ export const InFadeOut: Story = {
 export const Nested: Story = {
   render: renderExample(VirtualWrapNested),
   parameters: { controls: { disable: true }, docs: { source: { code: VirtualWrapNestedSource } } }
+};
+
+export const ScrollToIndex: Story = {
+  render: renderExample(VirtualWrapScrollToIndex),
+  parameters: { controls: { disable: true }, docs: { source: { code: VirtualWrapScrollToIndexSource } } },
+  // La liste défile jusqu'à la rangée de l'item.
+  play: async ({ canvas, canvasElement, userEvent }) => {
+    const scrollingArea = canvasElement.querySelector(".fs-virtual-wrap .fs-fade-out") as HTMLElement;
+    await expect(canvas.queryByText("Item 400")).toBeNull();
+
+    await userEvent.click(canvas.getByRole("button", { name: "Show item 400" }));
+
+    await waitFor(() => expect(isInVisibleArea(canvas.getByText("Item 400"), scrollingArea)).toBe(true));
+  }
 };

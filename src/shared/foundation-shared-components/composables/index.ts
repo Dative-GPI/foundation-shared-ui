@@ -12,5 +12,6 @@ export * from "./useRules";
 export * from "./useSlots";
 export * from "./useTables";
 export * from "./useTreeView";
+export * from "./useVirtualAnchor";
 export * from "./useCompositeValue";
 export * from "./useConfirmEdit";

@@ -18,6 +18,12 @@
         :style="containerStyle"
       >
         <div
+          v-if="anchorBox"
+          ref="anchor"
+          class="fs-virtual-anchor"
+          :style="anchorStyle"
+        />
+        <div
           v-for="item in renderedItems"
           class="fs-virtual-wrap__item"
           :key="item.key"
@@ -42,8 +48,8 @@
 <script lang="ts">
 import { computed, defineComponent, ref, type PropType, type StyleValue } from "vue";
 
-import { isInWindow, sizeToVar, varToSize, wrapLayout } from "@dative-gpi/foundation-shared-components/utils";
-import { useElementPosition } from "@dative-gpi/foundation-shared-components/composables";
+import { isInWindow, sizeToVar, varToSize, wrapLayout, type VirtualItemKey } from "@dative-gpi/foundation-shared-components/utils";
+import { useElementPosition, useVirtualAnchor, type VirtualScrollOptions } from "@dative-gpi/foundation-shared-components/composables";
 
 import FSFadeOut from "@dative-gpi/foundation-shared-components/components/FSFadeOut.vue";
 import FSCol from "@dative-gpi/foundation-shared-components/components/FSCol.vue";
@@ -62,7 +68,7 @@ export default defineComponent({
       required: true
     },
     itemKey: {
-      type: String,
+      type: [String, Function] as PropType<VirtualItemKey>,
       required: false,
       default: "id"
     },
@@ -103,6 +109,7 @@ export default defineComponent({
     const {
       top, width, scrollTop, refresh, onScroll, viewportTop, viewportBottom
     } = useElementPosition(root, [".fs-fade-out", ...props.scrollableParentSelectors]);
+    const { anchor, anchorBox, anchorStyle, scrollToBox } = useVirtualAnchor("vertical");
 
     // calcul des positions de chaque item
     const computedItems = computed(() => wrapLayout(props.items, width.value, props.itemWidth, props.itemHeight, varToSize(props.gap), props.itemKey));
@@ -141,8 +148,21 @@ export default defineComponent({
       }
     });
 
+    // Amène l'item `index` dans la zone visible, même s'il n'est pas rendu ; ne fait rien hors de la liste.
+    const scrollToIndex = async (index: number, options: Partial<VirtualScrollOptions> = {}): Promise<void> => {
+      const item = computedItems.value[index];
+      if (!item) {
+        return;
+      }
+      await scrollToBox({ x: item.x, y: item.y, width: item.width, height: item.height, scrollMarginTop: 0 }, options);
+    };
+
     return {
       props,
+      anchor,
+      anchorBox,
+      anchorStyle,
+      scrollToIndex,
       root,
       renderedItems,
       containerStyle,

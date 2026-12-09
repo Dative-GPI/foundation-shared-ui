@@ -3,6 +3,7 @@ import type { Meta, StoryObj } from "@storybook/vue3-vite";
 import { expect, waitFor } from "storybook/test";
 
 import { addSubcomponentsArgTypes } from "@/utils/properties";
+import { isInVisibleArea } from "@/utils/visibility";
 
 import FSVirtualRow from "@dative-gpi/foundation-shared-components/components/virtuals/FSVirtualRow.vue";
 import FSRow from "@dative-gpi/foundation-shared-components/components/FSRow.vue";
@@ -16,6 +17,8 @@ import VirtualRowInEntityView from "./examples/VirtualRowInEntityView.vue";
 import VirtualRowInEntityViewSource from "./examples/VirtualRowInEntityView.vue?raw";
 import VirtualRowInFadeOut from "./examples/VirtualRowInFadeOut.vue";
 import VirtualRowInFadeOutSource from "./examples/VirtualRowInFadeOut.vue?raw";
+import VirtualRowScrollToIndex from "./examples/VirtualRowScrollToIndex.vue";
+import VirtualRowScrollToIndexSource from "./examples/VirtualRowScrollToIndex.vue?raw";
 import VirtualRowNested from "./examples/VirtualRowNested.vue";
 import VirtualRowNestedSource from "./examples/VirtualRowNested.vue?raw";
 
@@ -101,4 +104,18 @@ export const InFadeOut: Story = {
 export const Nested: Story = {
   render: renderExample(VirtualRowNested),
   parameters: { controls: { disable: true }, docs: { source: { code: VirtualRowNestedSource } } }
+};
+
+export const ScrollToIndex: Story = {
+  render: renderExample(VirtualRowScrollToIndex),
+  parameters: { controls: { disable: true }, docs: { source: { code: VirtualRowScrollToIndexSource } } },
+  // La liste défile horizontalement jusqu'à l'item.
+  play: async ({ canvas, canvasElement, userEvent }) => {
+    const scrollingArea = canvasElement.querySelector(".fs-virtual-row .fs-fade-out") as HTMLElement;
+    await expect(canvas.queryByText("Item 400")).toBeNull();
+
+    await userEvent.click(canvas.getByRole("button", { name: "Show item 400" }));
+
+    await waitFor(() => expect(isInVisibleArea(canvas.getByText("Item 400"), scrollingArea)).toBe(true));
+  }
 };

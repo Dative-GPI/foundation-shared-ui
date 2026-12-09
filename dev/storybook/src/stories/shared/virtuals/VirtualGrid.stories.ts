@@ -3,6 +3,7 @@ import type { Meta, StoryObj } from "@storybook/vue3-vite";
 import { expect, waitFor } from "storybook/test";
 
 import { addSubcomponentsArgTypes } from "@/utils/properties";
+import { isInVisibleArea } from "@/utils/visibility";
 
 import FSVirtualGrid from "@dative-gpi/foundation-shared-components/components/virtuals/FSVirtualGrid.vue";
 import FSCol from "@dative-gpi/foundation-shared-components/components/FSCol.vue";
@@ -15,6 +16,8 @@ import VirtualGridInEntityView from "./examples/VirtualGridInEntityView.vue";
 import VirtualGridInEntityViewSource from "./examples/VirtualGridInEntityView.vue?raw";
 import VirtualGridInFadeOut from "./examples/VirtualGridInFadeOut.vue";
 import VirtualGridInFadeOutSource from "./examples/VirtualGridInFadeOut.vue?raw";
+import VirtualGridScrollToIndex from "./examples/VirtualGridScrollToIndex.vue";
+import VirtualGridScrollToIndexSource from "./examples/VirtualGridScrollToIndex.vue?raw";
 import VirtualGridWideColumns from "./examples/VirtualGridWideColumns.vue";
 import VirtualGridWideColumnsSource from "./examples/VirtualGridWideColumns.vue?raw";
 import VirtualGridWideColumnsInFadeOut from "./examples/VirtualGridWideColumnsInFadeOut.vue";
@@ -175,5 +178,21 @@ export const WideColumnsInFadeOut: Story = {
       pixels => { scrollingArea.scrollTop += pixels; },
       () => { scrollingArea.scrollTop = scrollingArea.scrollHeight; }
     );
+  }
+};
+
+export const ScrollToIndex: Story = {
+  render: renderExample(VirtualGridScrollToIndex),
+  parameters: { controls: { disable: true }, docs: { source: { code: VirtualGridScrollToIndexSource } } },
+  // La grille défile jusqu'à la ligne, qui reste sous l'en-tête.
+  play: async ({ canvas, canvasElement, userEvent }) => {
+    const scrollingArea = canvasElement.querySelector(".fs-virtual-grid .fs-fade-out") as HTMLElement;
+    await expect(canvas.queryByText("Item 500")).toBeNull();
+
+    await userEvent.click(canvas.getByRole("button", { name: "Show item 500" }));
+
+    await waitFor(() => expect(isInVisibleArea(canvas.getByText("Item 500"), scrollingArea)).toBe(true));
+    const header = canvasElement.querySelector(".fs-virtual-grid__header") as HTMLElement;
+    await expect(canvas.getByText("Item 500").getBoundingClientRect().top).toBeGreaterThanOrEqual(header.getBoundingClientRect().bottom - 1);
   }
 };

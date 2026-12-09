@@ -19,6 +19,12 @@
       <div 
         class="fs-virtual-grid__container"
       >
+        <div
+          v-if="anchorBox"
+          ref="anchor"
+          class="fs-virtual-anchor"
+          :style="anchorStyle"
+        />
         <template
           v-if="props.showHeader"
         >
@@ -93,9 +99,9 @@
 
 <script lang="ts">
 import { ref, computed, defineComponent, type PropType, type StyleValue } from "vue";
-import { useColors, useElementPosition } from "@dative-gpi/foundation-shared-components/composables";
+import { useColors, useElementPosition, useVirtualAnchor, type VirtualScrollOptions } from "@dative-gpi/foundation-shared-components/composables";
 import { ColorEnum } from "@dative-gpi/foundation-shared-components/models";
-import { isInWindow, sizeToVar, varToSize, virtualItemKey } from "@dative-gpi/foundation-shared-components/utils";
+import { isInWindow, sizeToVar, varToSize, virtualItemKey, type VirtualItemKey } from "@dative-gpi/foundation-shared-components/utils";
 
 import FSFadeOut from "@dative-gpi/foundation-shared-components/components/FSFadeOut.vue";
 import FSCol from "@dative-gpi/foundation-shared-components/components/FSCol.vue";
@@ -112,7 +118,7 @@ export default defineComponent({
       required: true
     },
     itemKey: {
-      type: String,
+      type: [String, Function] as PropType<VirtualItemKey>,
       required: false,
       default: "id"
     },
@@ -167,7 +173,8 @@ export default defineComponent({
     const container = ref<typeof FSFadeOut | null>(null);
     const hover = ref(false);
 
-    const { top, scrollTop, refresh, onScroll, viewportTop, viewportBottom, width, height } = useElementPosition(root, [".fs-fade-out", ...props.scrollableParentSelectors]);
+    const { top, scrollTop, scrollLeft, refresh, onScroll, viewportTop, viewportBottom, width, height } = useElementPosition(root, [".fs-fade-out", ...props.scrollableParentSelectors]);
+    const { anchor, anchorBox, anchorStyle, scrollToBox } = useVirtualAnchor("vertical");
 
     const visibleWindow = computed(() => {
       const absTop = viewportTop.value - props.bufferHeight;
@@ -191,6 +198,7 @@ export default defineComponent({
         return {
           key: virtualItemKey(item, props.itemKey),
           row: index,
+          index,
           item: item
         }
       });
@@ -266,8 +274,29 @@ export default defineComponent({
       scrollbarDiv.scrollLeft = containerDiv.scrollLeft; 
     };
 
+    // Amène l'item `index` dans la zone visible, même s'il n'est pas rendu ; ne fait rien hors de la liste.
+    const scrollToIndex = async (index: number, options: Partial<VirtualScrollOptions> = {}): Promise<void> => {
+      const item = computedItems.value[index];
+      if (!item) {
+        return;
+      }
+      // Sous l'en-tête, qui occupe la première ligne de la grille ; à la position horizontale actuelle, qui ne change pas.
+      const rowSize = varToSize(props.rowHeight) + varToSize(props.gap);
+      await scrollToBox({
+        x: scrollLeft.value,
+        y: (item.row + 1) * rowSize,
+        width: 1,
+        height: props.rowHeight,
+        scrollMarginTop: props.showHeader ? rowSize : 0
+      }, options);
+    };
+
     return {
       props,
+      anchor,
+      anchorBox,
+      anchorStyle,
+      scrollToIndex,
       viewportTop,
       top,
       root,

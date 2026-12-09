@@ -5,13 +5,20 @@ import { uuidv4 } from "@dative-gpi/bones-ui/tools";
 // ne peut pas être exprimé ; avec `object`, une fonction typée sur sa classe (`(item: DeviceOrganisationInfos) => number`) serait refusée.
 export type VirtualItemSize = number | ((item: any) => number);
 
+/** Le champ qui identifie un item, ou une fonction qui calcule son identifiant (une clé composée de plusieurs champs). */
+export type VirtualItemKey = string | ((item: any) => string | number);
+
 const generatedKeys = new WeakMap<object, string>();
 
 /**
- * Clé d'un item : son champ `itemKey` quand il en a un, sinon un identifiant généré une seule fois pour cet objet.
- * La clé suit donc l'objet : un item ajouté ou supprimé au milieu de la liste ne change pas celle des autres.
+ * Clé d'un item : celle que calcule `itemKey` quand c'est une fonction, son champ `itemKey` quand il en a un,
+ * sinon un identifiant généré une seule fois pour cet objet. La clé suit donc l'objet : un item ajouté ou
+ * supprimé au milieu de la liste ne change pas celle des autres.
  */
-export const virtualItemKey = (item: object, itemKey: string): string | number => {
+export const virtualItemKey = (item: object, itemKey: VirtualItemKey): string | number => {
+  if (typeof itemKey === "function") {
+    return itemKey(item);
+  }
   const ownKey = (item as Record<string, unknown>)[itemKey];
   if (typeof ownKey === "string" || typeof ownKey === "number") {
     return ownKey;
@@ -27,22 +34,22 @@ export const virtualItemKey = (item: object, itemKey: string): string | number =
 const sizeOf = (size: VirtualItemSize, item: any): number => typeof size === "function" ? size(item) : size;
 
 /** Items empilés verticalement (`FSVirtualCol`). */
-export const columnLayout = (items: any[], itemHeight: VirtualItemSize, gap: number, itemKey: string) => {
+export const columnLayout = (items: any[], itemHeight: VirtualItemSize, gap: number, itemKey: VirtualItemKey) => {
   let y = 0;
-  return items.map(item => {
+  return items.map((item, index) => {
     const height = sizeOf(itemHeight, item);
-    const position = { key: virtualItemKey(item, itemKey), x: 0, y, width: "100%", height, item };
+    const position = { key: virtualItemKey(item, itemKey), index, x: 0, y, width: "100%", height, item };
     y += height + gap;
     return position;
   });
 };
 
 /** Items côte à côte (`FSVirtualRow`). */
-export const rowLayout = (items: any[], itemWidth: VirtualItemSize, gap: number, itemKey: string) => {
+export const rowLayout = (items: any[], itemWidth: VirtualItemSize, gap: number, itemKey: VirtualItemKey) => {
   let x = 0;
-  return items.map(item => {
+  return items.map((item, index) => {
     const width = sizeOf(itemWidth, item);
-    const position = { key: virtualItemKey(item, itemKey), x, y: 0, width, height: "100%", item };
+    const position = { key: virtualItemKey(item, itemKey), index, x, y: 0, width, height: "100%", item };
     x += width + gap;
     return position;
   });
@@ -54,7 +61,7 @@ const wrapItemsPerRow = (containerWidth: number, itemWidth: number, gap: number)
 };
 
 /** Items en rangées (`FSVirtualWrap`) : autant par rangée que la largeur le permet, étirés pour la remplir. */
-export const wrapLayout = (items: any[], containerWidth: number, itemWidth: number, itemHeight: number, gap: number, itemKey: string) => {
+export const wrapLayout = (items: any[], containerWidth: number, itemWidth: number, itemHeight: number, gap: number, itemKey: VirtualItemKey) => {
   const perRow = wrapItemsPerRow(containerWidth, itemWidth, gap);
   if (perRow === 0) {
     return [];
@@ -62,6 +69,7 @@ export const wrapLayout = (items: any[], containerWidth: number, itemWidth: numb
   const width = (containerWidth - (perRow - 1) * gap) / perRow;
   return items.map((item, index) => ({
     key: virtualItemKey(item, itemKey),
+    index,
     x: (index % perRow) * (width + gap),
     y: Math.floor(index / perRow) * (itemHeight + gap),
     width,
