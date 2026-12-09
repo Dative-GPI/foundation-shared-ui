@@ -93,7 +93,8 @@
 
 <script lang="ts">
 import { ref, computed, defineComponent, type PropType, type StyleValue } from "vue";
-import { useElementPosition } from "@dative-gpi/foundation-shared-components/composables";
+import { useColors, useElementPosition } from "@dative-gpi/foundation-shared-components/composables";
+import { ColorEnum } from "@dative-gpi/foundation-shared-components/models";
 import { sizeToVar, varToSize } from "@dative-gpi/foundation-shared-components/utils";
 
 import FSFadeOut from "@dative-gpi/foundation-shared-components/components/FSFadeOut.vue";
@@ -157,6 +158,10 @@ export default defineComponent({
     }
   },
   setup(props) {
+    const { getColors } = useColors();
+
+    const backgrounds = getColors(ColorEnum.Background);
+
     const root = ref<HTMLElement | null>(null);
     const scrollbar = ref<typeof FSFadeOut | null>(null);
     const container = ref<typeof FSFadeOut | null>(null);
@@ -241,6 +246,7 @@ export default defineComponent({
       "--fs-virtual-grid-template-columns": columnsWidth.value.map(size => sizeToVar(size)).join(" "),
       "--fs-virtual-grid-gap": sizeToVar(props.gap),
       "--fs-virtual-grid-height": sizeToVar(containerHeight.value),
+      "--fs-virtual-grid-header-background-color": backgrounds.base,
     }));
 
     const onFakeScroll = () => {
