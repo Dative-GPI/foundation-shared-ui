@@ -58,14 +58,18 @@ describe("useUnitFormat - v1 (préfixe SI naïf)", () => {
     });
 
     it("précision réactive (ref)", () => {
-      const precision = ref<number | undefined>(0);
+      const precision = ref<number | null>(0);
       const { format } = useUnitFormat(precision);
-      const { formattedText } = format(1234, "W");
+      const { formattedText } = format(123456, "W");
 
-      expect(formattedText.value).toBe("1 kW");
+      expect(formattedText.value).toBe("123 kW");
 
-      precision.value = 3;
-      expect(formattedText.value).toBe("1.234 kW");
+      precision.value = 1;
+      expect(formattedText.value).toBe("123.5 kW");
+
+      // null : plus de précision imposée, Intl revient à son défaut (3 décimales au plus)
+      precision.value = null;
+      expect(formattedText.value).toBe("123.456 kW");
     });
   });
 

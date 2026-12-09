@@ -40,10 +40,10 @@ export interface DataLeafDTO {
   entityType: EntityType;
   labelTemplate?: string;
   aggregateByEntity: PlotPer;
-  aggregationTimeStep?: TimeStepDTO;
+  aggregationTimeStep?: TimeStepDTO | null;
   duration: DurationType;
-  durationTimeStep?: TimeStepDTO;
-  durationDataDefinitionId?: string;
+  durationTimeStep?: TimeStepDTO | null;
+  durationDataDefinitionId?: string | null;
   durationDataScale: number;
   dataDefinitions: DataLeafDataItemDTO[];
   groupByDataDefinitionIds: string[];

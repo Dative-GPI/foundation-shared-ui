@@ -348,6 +348,21 @@ after a refused submission until the form is valid; an `FSBaseField` with `:rule
 
 ### API changes
 
+- The domain and services packages no longer hold `undefined`: an absent value is `null`.
+  - `ChartSerie` `shift` and `step` are `ChartTimeStep | null` (were optional), `DeviceOrganisationAlert`
+    `sourceTimestamp` and `enqueuedTimestamp` are `number | null`. Their DTOs (`ChartSerieDTO`, `CreateChartSerieDTO`,
+    `DeviceOrganisationAlertDTO`) and the time steps of `DataLeafDTO` accept `null`. To do in DAT-Foundation: a value
+    that receives a serie's `step` or `shift` takes `null` (`GraphSection` `innerStep`, the `shift` and `step` props of
+    `EditChartSerie`); a test `=== undefined` on these fields becomes `== null`.
+  - `useAppAuthToken`, `useAppHost`, `useAppLanguageCode`, `useAppLanguages`, `useAppTimeZone` hold `null` until the
+    application sets them (were `undefined`). Their `ready` is now `false` until then: it compared to `null` and was
+    always `true`. Nobody reads it today. To do: a value passed on to an API that takes `undefined` for "the machine's
+    one" needs a fallback, like `localeCompare(b, languageCode.value ?? [])` in `FBaseDashboard`; `` `${languageCode.value}` ``
+    gives `"null"` instead of `"undefined"` before the language is set.
+  - `useDateFormat`: the `epochTo…`, `isEpoch…` and `pickerToEpoch` functions take `number | null` (`Date | null`),
+    no longer `undefined`. Every call in DAT-Foundation and X-Controls already passes a `number` or `number | null`.
+  - `useUnitFormat(precision)` takes `number | null` (`null`, the default: no fixed number of decimals).
+    `FILE_URL`, `IMAGE_RAW_URL`, `IMAGE_THUMBNAIL_URL` take an `accessToken` of `string | null`.
 - `ChartOperand.aggregation` is `AggregationType | null` (was optional, `undefined` when the API sent none). To do:
   a test `aggregation === undefined` becomes `aggregation == null`; `ChartOperandDTO` and `CreateChartOperandDTO`
   accept `aggregation: null`. `useTimeDuration().getPeriodDuration` accepts `null` start and end dates: a

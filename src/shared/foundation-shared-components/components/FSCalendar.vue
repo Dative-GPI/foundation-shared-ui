@@ -53,7 +53,7 @@
         :style="style"
       />
       <v-locale-provider
-        :locale="languageCode"
+        :locale="locale"
       >
         <v-date-picker-month
           :month="displayedMonth"
@@ -77,6 +77,7 @@ import { computed, defineComponent, onMounted, type PropType, ref, type StyleVal
 import { useDateFormat, useAppLanguageCode } from "@dative-gpi/foundation-shared-services/composables";
 import { type ColorBase, ColorEnum } from "@dative-gpi/foundation-shared-components/models";
 import { useColors } from "@dative-gpi/foundation-shared-components/composables";
+import { toVuetify } from "@dative-gpi/foundation-shared-components/utils/vuetify";
 
 import FSSelectField from "./fields/FSSelectField.vue";
 import FSButton from "./FSButton.vue";
@@ -119,6 +120,9 @@ export default defineComponent({
     const displayedMonth = ref(new Date().getMonth());
     const displayedYear = ref(new Date().getFullYear());
 
+    // `[]` pour Intl et l'absence de locale pour Vuetify : la langue de la machine, tant qu'aucune n'est choisie.
+    const locale = computed(() => toVuetify(languageCode.value));
+
     const colors = computed(() => getColors(props.color));
     const backgrounds = getColors(ColorEnum.Background);
     const lights = getColors(ColorEnum.Light);
@@ -140,7 +144,7 @@ export default defineComponent({
       const date = new Date(0);
       date.setMonth(displayedMonth.value);
       date.setFullYear(displayedYear.value);
-      return new Intl.DateTimeFormat(languageCode.value, { month: "long", year: "numeric" }).format(date);
+      return new Intl.DateTimeFormat(languageCode.value ?? [], { month: "long", year: "numeric" }).format(date);
     });
 
     const years = computed((): any[] => {
@@ -222,7 +226,7 @@ export default defineComponent({
     return {
       props,
       ColorEnum,
-      languageCode,
+      locale,
       style,
       text,
       displayedMonth,

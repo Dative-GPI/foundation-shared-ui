@@ -112,7 +112,7 @@ export default defineComponent({
     const { fetch: fetchChatBudget, entity: chatBudget } = useCurrentChatBudget();
     const { epochToShortDateFormat } = useDateFormat();
     
-    const periodEndDate = computed(() => epochToShortDateFormat(chatBudget?.value?.periodEnd));
+    const periodEndDate = computed(() => epochToShortDateFormat(chatBudget.value?.periodEnd ?? null));
 
     const usageRate = computed(() => {
       if (!chatBudget?.value?.monthlyLimit) {
