@@ -332,12 +332,12 @@
           },
           {
             "name": "epochToLongTimeFormat",
-            "type": "(value: number | null | undefined) => string",
+            "type": "(value: number | null) => string",
             "description": "",
             "tags": [],
             "schema": {
               "kind": "event",
-              "type": "(value: number | null | undefined): string"
+              "type": "(value: number | null): string"
             },
             "declarations": []
           }
@@ -458,7 +458,7 @@
           "description": "",
           "type": {
             "name": "other",
-            "value": "(value: number | null | undefined) => string"
+            "value": "(value: number | null) => string"
           },
           "table": {
             "type": {
@@ -471,7 +471,7 @@
           }
         }
       },
-      "apiDescription": "## Props\n\n```\nexport type FSBaseAuthTokensListProps = {\n  /** @default null */\n  tableCode?: string | null;\n  /** @default null */\n  authTokensFilters?: AuthTokenFilters | null;\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSBaseAuthTokensListExposed = {\n  props: LooseRequired<Readonly<ExtractPropTypes<{ tableCode: { type: PropType<string | null>; required: false; default: null; }; authTokensFilters: { type: PropType<AuthTokenFilters | null>; required: false; default: null; }; }>> & Readonly<{}> & {}>;\n  authTokens: AuthTokenInfos[];\n  fetchingAuthTokens: boolean;\n  epochToLongTimeFormat: (value: number | null | undefined) => string;\n}\n```",
+      "apiDescription": "## Props\n\n```\nexport type FSBaseAuthTokensListProps = {\n  /** @default null */\n  tableCode?: string | null;\n  /** @default null */\n  authTokensFilters?: AuthTokenFilters | null;\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSBaseAuthTokensListExposed = {\n  props: LooseRequired<Readonly<ExtractPropTypes<{ tableCode: { type: PropType<string | null>; required: false; default: null; }; authTokensFilters: { type: PropType<AuthTokenFilters | null>; required: false; default: null; }; }>> & Readonly<{}> & {}>;\n  authTokens: AuthTokenInfos[];\n  fetchingAuthTokens: boolean;\n  epochToLongTimeFormat: (value: number | null) => string;\n}\n```",
       "renderer": "vue3",
       "subcomponents": {
         "FSDataTable": {

@@ -1,0 +1,11 @@
+import{s as n}from"./iframe-CKilQI4c.js";import{F as r}from"./FSSearchField-BXyyynRy.js";import{a as c}from"./properties-BMq2UD_t.js";import"./preload-helper-Dp1pzeXC.js";import"./FSTextField-DILkgZzN.js";import"./FSBaseField-yFApXu8A.js";import"./FSSpan-Cua4FIjD.js";import"./useBreakpoints-DTbx8TBI.js";import"./useSlots-D1QMvMfv.js";import"./FSCol-CZSh5uzs.js";import"./css-CACgQNej.js";import"./FSRow-DCBHNBHG.js";import"./useRules-D-fbIG61.js";import"./useColors-CFEi0U2U.js";import"./VInput-DvrF___V.js";import"./VIcon-D87a05-2.js";import"./color-BRfzNRlU.js";import"./size-DO0hS7yA.js";import"./index-BRZHt_Jf.js";import"./transition-BdvIprwd.js";import"./density-D8Fs-fK0.js";import"./FSButton-AWeELm6Z.js";import"./FSRouterLink-Cdem03Sr.js";import"./FSText-CIoynTuL.js";import"./FSIcon-BRKRp60x.js";import"./FSCard-CRAiuq5y.js";import"./VProgressCircular-KSA_5I51.js";import"./intersectionObserver-BEEqzo2X.js";import"./attrs-MHE5gvkP.js";import"./VTextField-CB5JHa9M.js";import"./VField-ClflXIo4.js";import"./VLabel-v9l0qirZ.js";import"./loader-Cx06MQxb.js";import"./VProgressLinear-A6G2TM2s.js";import"./anchor-iU8-btvJ.js";import"./rounded-BtzQ90Ch.js";import"./easing-DY7PVvcf.js";import"./VDefaultsProvider-DUKDRVoO.js";import"./forwardRefs-C-GTDzx5.js";import"./index-gWD5sSY8.js";import"./props-CkbQL5BV.js";n();const{expect:i,fn:l}=__STORYBOOK_MODULE_TEST__,$={title:"Shared/Components/Input fields/SearchField",component:r,tags:["autodocs"],argTypes:{...c(r)}},t={args:{label:"Search",onClick:l()},play:async({canvas:o,userEvent:m,args:s})=>{await i(await o.findByText("Search")).toBeVisible(),await m.click(o.getByRole("textbox")),await i(s.onClick).toHaveBeenCalledTimes(1)}},tt=["Default"];var e,a,p;t.parameters={...t.parameters,docs:{...(e=t.parameters)==null?void 0:e.docs,source:{originalSource:`{
+  args: {
+    label: "Search",
+    onClick: fn()
+  },
+  play: async ({ canvas, userEvent, args }) => {
+    await expect(await canvas.findByText("Search")).toBeVisible();
+    await userEvent.click(canvas.getByRole("textbox"));
+    await expect(args.onClick).toHaveBeenCalledTimes(1);
+  }
+}`,...(p=(a=t.parameters)==null?void 0:a.docs)==null?void 0:p.source}}};export{t as Default,tt as __namedExportsOrder,$ as default};

@@ -1,1 +1,0 @@
-import{r as d,R as f,_ as s}from"./iframe-BuabV4aR.js";const n=a=>{const e=d(a.fromValue(a.modelValue()));let u=a.modelValue(),t=0;const m=async(l,c)=>{e.value={...e.value,...l};const V=++t,r=await a.toValue(e.value,c);V!==t||s.isEqual(r,u)||(u=r,a.emit(r))};return f(a.modelValue,l=>{s.isEqual(l,u)||(u=l,t++,e.value=a.fromValue(l))}),{actualParts:e,update:m}};export{n as u};

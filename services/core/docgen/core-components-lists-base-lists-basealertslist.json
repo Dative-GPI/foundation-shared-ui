@@ -492,12 +492,12 @@
           },
           {
             "name": "epochToShortTimeFormat",
-            "type": "(value: number | null | undefined) => string",
+            "type": "(value: number | null) => string",
             "description": "",
             "tags": [],
             "schema": {
               "kind": "event",
-              "type": "(value: number | null | undefined): string"
+              "type": "(value: number | null): string"
             },
             "declarations": []
           },
@@ -814,7 +814,7 @@
           "description": "",
           "type": {
             "name": "other",
-            "value": "(value: number | null | undefined) => string"
+            "value": "(value: number | null) => string"
           },
           "table": {
             "type": {
@@ -878,7 +878,7 @@
           }
         }
       },
-      "apiDescription": "## Models\n\nTwo-way bindings. Bind each one with the `v-model` syntax shown next to it — do not pass the prop and listen to its `update:` event separately.\n\n```\nexport type FSBaseAlertsListModels = {\n  /** @default [] */\n  modelValue?: string[]; // v-model=\"...\"\n}\n```\n\n## Props\n\n```\nexport type FSBaseAlertsListProps = {\n  /** @default true */\n  selectable?: boolean;\n  /** @default null */\n  tableCode?: string | null;\n  /** @default null */\n  alertFilters?: AlertFilters | null;\n  notAcknowledged?: boolean;\n  hidePending?: boolean;\n  /** @default false */\n  allowAcknowledge?: boolean;\n  itemTo?: ((item: AlertInfos) => RouteLocationRaw);\n}\n```\n\n## Events\n\n```\nexport type FSBaseAlertsListEvents = {\n  \"update:modelValue\": any[];\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSBaseAlertsListExposed = {\n  props: LooseRequired<Readonly<ExtractPropTypes<{ tableCode: { type: PropType<string | null>; required: false; default: null; }; alertFilters: { type: PropType<AlertFilters | null>; required: false; default: null; }; notAcknowledged: { type: BooleanConstructor; required: false; }; hidePending: { type: BooleanConstructor; required: false; }; modelValue: { type: PropType<string[]>; required: false; default: () => never[]; }; allowAcknowledge: { type: BooleanConstructor; required: false; default: boolean; }; itemTo: { type: PropType<(item: AlertInfos) => RouteLocationRaw>; required: false; }; selectable: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>;\n  fetchingAlerts: boolean;\n  headersOptions: { currentStatus: { fixedFilters: { value: any; text: string; }[]; methodFilter: (value: AlertStatus, item: AlertStatus) => boolean; }; criticity: { fixedFilters: { value: any; text: string; }[]; methodFilter: (value: Criticity, item: Criticity) => boolean; }; acknowledged: { fixedFilters: { value: boolean; text: string; }[]; methodFilter: (value: boolean, item: boolean) => boolean; }; };\n  alertsOrdered: AlertInfos[];\n  AlertTools: { statusIcon(value: AlertStatus): string; statusLabel(value: AlertStatus): string; statusAlternativeColor(value: AlertStatus): string; statusAlternativeIcon(value: AlertStatus): string; criticityColor(value: Criticity): ColorEnum; criticityIcon(value: Criticity): string; criticityLabel(value: Criticity): string; statusColor(status: AlertStatus): ColorEnum; formatValue(value: string): string | number; };\n  ColorEnum: typeof ColorEnum;\n  epochToShortTimeFormat: (value: number | null | undefined) => string;\n  alertColorByCriticity: (criticity: number) => ColorEnum;\n  criticityColor: (row: any) => ColorEnum;\n  isSelected: (id: string) => boolean;\n}\n```",
+      "apiDescription": "## Models\n\nTwo-way bindings. Bind each one with the `v-model` syntax shown next to it — do not pass the prop and listen to its `update:` event separately.\n\n```\nexport type FSBaseAlertsListModels = {\n  /** @default [] */\n  modelValue?: string[]; // v-model=\"...\"\n}\n```\n\n## Props\n\n```\nexport type FSBaseAlertsListProps = {\n  /** @default true */\n  selectable?: boolean;\n  /** @default null */\n  tableCode?: string | null;\n  /** @default null */\n  alertFilters?: AlertFilters | null;\n  notAcknowledged?: boolean;\n  hidePending?: boolean;\n  /** @default false */\n  allowAcknowledge?: boolean;\n  itemTo?: ((item: AlertInfos) => RouteLocationRaw);\n}\n```\n\n## Events\n\n```\nexport type FSBaseAlertsListEvents = {\n  \"update:modelValue\": any[];\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSBaseAlertsListExposed = {\n  props: LooseRequired<Readonly<ExtractPropTypes<{ tableCode: { type: PropType<string | null>; required: false; default: null; }; alertFilters: { type: PropType<AlertFilters | null>; required: false; default: null; }; notAcknowledged: { type: BooleanConstructor; required: false; }; hidePending: { type: BooleanConstructor; required: false; }; modelValue: { type: PropType<string[]>; required: false; default: () => never[]; }; allowAcknowledge: { type: BooleanConstructor; required: false; default: boolean; }; itemTo: { type: PropType<(item: AlertInfos) => RouteLocationRaw>; required: false; }; selectable: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>;\n  fetchingAlerts: boolean;\n  headersOptions: { currentStatus: { fixedFilters: { value: any; text: string; }[]; methodFilter: (value: AlertStatus, item: AlertStatus) => boolean; }; criticity: { fixedFilters: { value: any; text: string; }[]; methodFilter: (value: Criticity, item: Criticity) => boolean; }; acknowledged: { fixedFilters: { value: boolean; text: string; }[]; methodFilter: (value: boolean, item: boolean) => boolean; }; };\n  alertsOrdered: AlertInfos[];\n  AlertTools: { statusIcon(value: AlertStatus): string; statusLabel(value: AlertStatus): string; statusAlternativeColor(value: AlertStatus): string; statusAlternativeIcon(value: AlertStatus): string; criticityColor(value: Criticity): ColorEnum; criticityIcon(value: Criticity): string; criticityLabel(value: Criticity): string; statusColor(status: AlertStatus): ColorEnum; formatValue(value: string): string | number; };\n  ColorEnum: typeof ColorEnum;\n  epochToShortTimeFormat: (value: number | null) => string;\n  alertColorByCriticity: (criticity: number) => ColorEnum;\n  criticityColor: (row: any) => ColorEnum;\n  isSelected: (id: string) => boolean;\n}\n```",
       "renderer": "vue3"
     }
   }

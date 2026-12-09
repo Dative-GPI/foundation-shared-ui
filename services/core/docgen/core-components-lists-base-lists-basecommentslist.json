@@ -390,12 +390,12 @@
           },
           {
             "name": "epochToLongTimeFormat",
-            "type": "(value: number | null | undefined) => string",
+            "type": "(value: number | null) => string",
             "description": "",
             "tags": [],
             "schema": {
               "kind": "event",
-              "type": "(value: number | null | undefined): string"
+              "type": "(value: number | null): string"
             },
             "declarations": []
           },
@@ -610,7 +610,7 @@
           "description": "",
           "type": {
             "name": "other",
-            "value": "(value: number | null | undefined) => string"
+            "value": "(value: number | null) => string"
           },
           "table": {
             "type": {
@@ -674,7 +674,7 @@
           }
         }
       },
-      "apiDescription": "## Props\n\n```\nexport type FSBaseCommentsListProps = {\n  /** @default false */\n  allowAlertComment?: boolean;\n  commentFilters: CommentFilters;\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSBaseCommentsListExposed = {\n  props: LooseRequired<Readonly<ExtractPropTypes<{ commentFilters: { type: PropType<CommentFilters>; required: true; }; allowAlertComment: { type: BooleanConstructor; default: boolean; }; }>> & Readonly<{}> & {}>;\n  creatingComment: boolean;\n  orderedComments: any;\n  currentUser: UserDetails | null;\n  ColorEnum: typeof ColorEnum;\n  comments: CommentInfos[];\n  removing: boolean;\n  error: string | null;\n  epochToLongTimeFormat: (value: number | null | undefined) => string;\n  createNewComment: (comment: string) => void;\n  updateComment: (payload: any) => void;\n  removeComment: (commentId: string) => Promise<void>;\n}\n```",
+      "apiDescription": "## Props\n\n```\nexport type FSBaseCommentsListProps = {\n  /** @default false */\n  allowAlertComment?: boolean;\n  commentFilters: CommentFilters;\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSBaseCommentsListExposed = {\n  props: LooseRequired<Readonly<ExtractPropTypes<{ commentFilters: { type: PropType<CommentFilters>; required: true; }; allowAlertComment: { type: BooleanConstructor; default: boolean; }; }>> & Readonly<{}> & {}>;\n  creatingComment: boolean;\n  orderedComments: any;\n  currentUser: UserDetails | null;\n  ColorEnum: typeof ColorEnum;\n  comments: CommentInfos[];\n  removing: boolean;\n  error: string | null;\n  epochToLongTimeFormat: (value: number | null) => string;\n  createNewComment: (comment: string) => void;\n  updateComment: (payload: any) => void;\n  removeComment: (commentId: string) => Promise<void>;\n}\n```",
       "renderer": "vue3",
       "subcomponents": {
         "FSCommentTileUI": {

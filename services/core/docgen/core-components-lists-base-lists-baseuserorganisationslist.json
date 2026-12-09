@@ -437,12 +437,12 @@
           },
           {
             "name": "epochToLongTimeFormat",
-            "type": "(value: number | null | undefined) => string",
+            "type": "(value: number | null) => string",
             "description": "",
             "tags": [],
             "schema": {
               "kind": "event",
-              "type": "(value: number | null | undefined): string"
+              "type": "(value: number | null): string"
             },
             "declarations": []
           }
@@ -681,7 +681,7 @@
           "description": "",
           "type": {
             "name": "other",
-            "value": "(value: number | null | undefined) => string"
+            "value": "(value: number | null) => string"
           },
           "table": {
             "type": {
@@ -694,7 +694,7 @@
           }
         }
       },
-      "apiDescription": "## Models\n\nTwo-way bindings. Bind each one with the `v-model` syntax shown next to it — do not pass the prop and listen to its `update:` event separately.\n\n```\nexport type FSBaseUserOrganisationsListModels = {\n  /** @default [] */\n  modelValue?: string[]; // v-model=\"...\"\n}\n```\n\n## Props\n\n```\nexport type FSBaseUserOrganisationsListProps = {\n  /** @default true */\n  selectable?: boolean;\n  /** @default null */\n  tableCode?: string | null;\n  /** @default null */\n  userOrganisationsFilters?: UserOrganisationFilters | null;\n  itemTo?: ((item: UserOrganisationInfos) => RouteLocationRaw);\n}\n```\n\n## Events\n\n```\nexport type FSBaseUserOrganisationsListEvents = {\n  \"update:modelValue\": any[];\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSBaseUserOrganisationsListExposed = {\n  props: LooseRequired<Readonly<ExtractPropTypes<{ tableCode: { type: PropType<string | null>; required: false; default: null; }; userOrganisationsFilters: { type: PropType<UserOrganisationFilters | null>; required: false; default: null; }; itemTo: { type: PropType<(item: UserOrganisationInfos) => RouteLocationRaw>; required: false; }; selectable: { type: BooleanConstructor; required: false; default: boolean; }; modelValue: { type: PropType<string[]>; required: false; default: () => never[]; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>;\n  fetchingUserOrganisations: boolean;\n  userOrganisations: UserOrganisationInfos[];\n  userValidityLabel: (validity: UserValidityState) => string;\n  userTypeLabel: (type: UserType) => string;\n  isSelected: (id: string) => boolean;\n  epochToLongTimeFormat: (value: number | null | undefined) => string;\n}\n```",
+      "apiDescription": "## Models\n\nTwo-way bindings. Bind each one with the `v-model` syntax shown next to it — do not pass the prop and listen to its `update:` event separately.\n\n```\nexport type FSBaseUserOrganisationsListModels = {\n  /** @default [] */\n  modelValue?: string[]; // v-model=\"...\"\n}\n```\n\n## Props\n\n```\nexport type FSBaseUserOrganisationsListProps = {\n  /** @default true */\n  selectable?: boolean;\n  /** @default null */\n  tableCode?: string | null;\n  /** @default null */\n  userOrganisationsFilters?: UserOrganisationFilters | null;\n  itemTo?: ((item: UserOrganisationInfos) => RouteLocationRaw);\n}\n```\n\n## Events\n\n```\nexport type FSBaseUserOrganisationsListEvents = {\n  \"update:modelValue\": any[];\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSBaseUserOrganisationsListExposed = {\n  props: LooseRequired<Readonly<ExtractPropTypes<{ tableCode: { type: PropType<string | null>; required: false; default: null; }; userOrganisationsFilters: { type: PropType<UserOrganisationFilters | null>; required: false; default: null; }; itemTo: { type: PropType<(item: UserOrganisationInfos) => RouteLocationRaw>; required: false; }; selectable: { type: BooleanConstructor; required: false; default: boolean; }; modelValue: { type: PropType<string[]>; required: false; default: () => never[]; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>;\n  fetchingUserOrganisations: boolean;\n  userOrganisations: UserOrganisationInfos[];\n  userValidityLabel: (validity: UserValidityState) => string;\n  userTypeLabel: (type: UserType) => string;\n  isSelected: (id: string) => boolean;\n  epochToLongTimeFormat: (value: number | null) => string;\n}\n```",
       "renderer": "vue3",
       "subcomponents": {
         "FSDataTable": {

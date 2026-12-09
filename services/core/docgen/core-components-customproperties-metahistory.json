@@ -346,12 +346,12 @@
           },
           {
             "name": "epochToLongTimeFormat",
-            "type": "(value: number | null | undefined) => string",
+            "type": "(value: number | null) => string",
             "description": "",
             "tags": [],
             "schema": {
               "kind": "event",
-              "type": "(value: number | null | undefined): string"
+              "type": "(value: number | null): string"
             },
             "declarations": []
           }
@@ -473,7 +473,7 @@
           "description": "",
           "type": {
             "name": "other",
-            "value": "(value: number | null | undefined) => string"
+            "value": "(value: number | null) => string"
           },
           "table": {
             "type": {
@@ -486,7 +486,7 @@
           }
         }
       },
-      "apiDescription": "## Props\n\n```\nexport type FSMetaHistoryProps = {\n  customProperty: CustomPropertyInfos;\n  entityType: PropertyEntity;\n  entityId: string;\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSMetaHistoryExposed = {\n  props: LooseRequired<Readonly<ExtractPropTypes<{ customProperty: { type: PropType<CustomPropertyInfos>; required: true; }; entityType: { type: PropType<PropertyEntity>; required: true; }; entityId: { type: StringConstructor; required: true; }; }>> & Readonly<{}> & {}>;\n  customPropertyValues: CustomPropertyValueInfos[] | null;\n  dialog: boolean;\n  epochToLongTimeFormat: (value: number | null | undefined) => string;\n}\n```",
+      "apiDescription": "## Props\n\n```\nexport type FSMetaHistoryProps = {\n  customProperty: CustomPropertyInfos;\n  entityType: PropertyEntity;\n  entityId: string;\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSMetaHistoryExposed = {\n  props: LooseRequired<Readonly<ExtractPropTypes<{ customProperty: { type: PropType<CustomPropertyInfos>; required: true; }; entityType: { type: PropType<PropertyEntity>; required: true; }; entityId: { type: StringConstructor; required: true; }; }>> & Readonly<{}> & {}>;\n  customPropertyValues: CustomPropertyValueInfos[] | null;\n  dialog: boolean;\n  epochToLongTimeFormat: (value: number | null) => string;\n}\n```",
       "renderer": "vue3"
     }
   }

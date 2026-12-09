@@ -1917,7 +1917,7 @@ export type FSAgendaHorizontalEventExposed = {
   props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ variant: { type: PropType&lt;&quot;past&quot; | &quot;future&quot; | &quot;current&quot;&gt;; default: string; }; label: { type: StringConstructor; required: true; }; start: { type: NumberConstructor; required: true; }; end: { type: NumberConstructor; required: true; }; icon: { type: StringConstructor; required: false; }; iconBis: { type: StringConstructor; required: false; }; id: { type: StringConstructor; required: true; }; color: { type: StringConstructor; required: true; }; dayStart: { type: NumberConstructor; required: true; }; now: { type: NumberConstructor; required: true; }; }&gt;&gt; &amp; Readonly&lt;{ onClick?: ((...args: any[]) =&gt; any) | undefined; }&gt; &amp; {}&gt;;
   width: number;
   endToday: boolean;
-  epochToShortTimeOnlyFormat: (value: number | null | undefined) =&gt; string;
+  epochToShortTimeOnlyFormat: (value: number | null) =&gt; string;
 }
 ```</code></pre>
       
@@ -1980,7 +1980,7 @@ Available on the component instance through a template ref.
 export type FSAgendaVerticalEventExposed = {
   props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ variant: { type: PropType&lt;&quot;past&quot; | &quot;future&quot; | &quot;current&quot;&gt;; default: string; }; label: { type: StringConstructor; required: true; }; start: { type: NumberConstructor; required: true; }; end: { type: NumberConstructor; required: true; }; icon: { type: StringConstructor; required: false; }; iconBis: { type: StringConstructor; required: false; }; id: { type: StringConstructor; required: true; }; color: { type: StringConstructor; required: true; }; dayStart: { type: NumberConstructor; required: true; }; now: { type: NumberConstructor; required: true; }; }&gt;&gt; &amp; Readonly&lt;{ onClick?: ((...args: any[]) =&gt; any) | undefined; }&gt; &amp; {}&gt;;
   height: number;
-  epochToShortTimeOnlyFormat: (value: number | null | undefined) =&gt; string;
+  epochToShortTimeOnlyFormat: (value: number | null) =&gt; string;
 }
 ```</code></pre>
       
@@ -5592,7 +5592,7 @@ export type FSBaseAlertsListExposed = {
   alertsOrdered: AlertInfos[];
   AlertTools: { statusIcon(value: AlertStatus): string; statusLabel(value: AlertStatus): string; statusAlternativeColor(value: AlertStatus): string; statusAlternativeIcon(value: AlertStatus): string; criticityColor(value: Criticity): ColorEnum; criticityIcon(value: Criticity): string; criticityLabel(value: Criticity): string; statusColor(status: AlertStatus): ColorEnum; formatValue(value: string): string | number; };
   ColorEnum: typeof ColorEnum;
-  epochToShortTimeFormat: (value: number | null | undefined) =&gt; string;
+  epochToShortTimeFormat: (value: number | null) =&gt; string;
   alertColorByCriticity: (criticity: number) =&gt; ColorEnum;
   criticityColor: (row: any) =&gt; ColorEnum;
   isSelected: (id: string) =&gt; boolean;
@@ -5700,7 +5700,7 @@ export type FSBaseAuthTokensListExposed = {
   props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ tableCode: { type: PropType&lt;string | null&gt;; required: false; default: null; }; authTokensFilters: { type: PropType&lt;AuthTokenFilters | null&gt;; required: false; default: null; }; }&gt;&gt; &amp; Readonly&lt;{}&gt; &amp; {}&gt;;
   authTokens: AuthTokenInfos[];
   fetchingAuthTokens: boolean;
-  epochToLongTimeFormat: (value: number | null | undefined) =&gt; string;
+  epochToLongTimeFormat: (value: number | null) =&gt; string;
 }
 ```</code></pre>
           </div>
@@ -6367,7 +6367,7 @@ export type FSBaseCommentsListExposed = {
   comments: CommentInfos[];
   removing: boolean;
   error: string | null;
-  epochToLongTimeFormat: (value: number | null | undefined) =&gt; string;
+  epochToLongTimeFormat: (value: number | null) =&gt; string;
   createNewComment: (comment: string) =&gt; void;
   updateComment: (payload: any) =&gt; void;
   removeComment: (commentId: string) =&gt; Promise&lt;void&gt;;
@@ -10375,7 +10375,7 @@ export type FSBaseUserOrganisationsListExposed = {
   userValidityLabel: (validity: UserValidityState) =&gt; string;
   userTypeLabel: (type: UserType) =&gt; string;
   isSelected: (id: string) =&gt; boolean;
-  epochToLongTimeFormat: (value: number | null | undefined) =&gt; string;
+  epochToLongTimeFormat: (value: number | null) =&gt; string;
 }
 ```</code></pre>
           </div>
@@ -14072,7 +14072,7 @@ export type FSClockExposed = {
   onChangeMinutes: (value: string) =&gt; void;
   onUpdateHours: (value: number) =&gt; void;
   onUpdateMinutes: (value: number) =&gt; void;
-  epochToLongDateFormat: (value: number | null | undefined) =&gt; string;
+  epochToLongDateFormat: (value: number | null) =&gt; string;
 }
 ```</code></pre>
           </div>
@@ -16287,7 +16287,7 @@ export type FSDateFieldExposed = {
   messages: string[];
   dialog: boolean;
   menu: boolean;
-  epochToLongDateFormat: (value: number | null | undefined) =&gt; string;
+  epochToLongDateFormat: (value: number | null) =&gt; string;
   openMobileOverlay: () =&gt; void;
   onSubmit: (valid: boolean) =&gt; void;
   onClear: () =&gt; void;
@@ -17184,7 +17184,7 @@ export type FSDateTimeFieldExposed = {
   dialog: boolean;
   menu: boolean;
   tabs: number;
-  epochToLongTimeFormat: (value: number | null | undefined) =&gt; string;
+  epochToLongTimeFormat: (value: number | null) =&gt; string;
   openMobileOverlay: () =&gt; void;
   onSubmit: (valid: boolean) =&gt; void;
   onClear: () =&gt; void;
@@ -24233,10 +24233,10 @@ export type FSInstantPickerExposed = {
   onPlayingChange: (value: boolean) =&gt; void;
   onClickForward: () =&gt; void;
   onClickBackward: () =&gt; void;
-  epochToShortDateFormat: (value: number | null | undefined) =&gt; string;
-  epochToShortTimeOnlyFormat: (value: number | null | undefined) =&gt; string;
-  epochToDayMonthShortOnly: (value: number | null | undefined) =&gt; string;
-  epochToMonthShortTimeFormat: (value: number | null | undefined) =&gt; string;
+  epochToShortDateFormat: (value: number | null) =&gt; string;
+  epochToShortTimeOnlyFormat: (value: number | null) =&gt; string;
+  epochToDayMonthShortOnly: (value: number | null) =&gt; string;
+  epochToMonthShortTimeFormat: (value: number | null) =&gt; string;
 }
 ```</code></pre>
           </div>
@@ -27146,7 +27146,7 @@ export type FSMetaHistoryExposed = {
   props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ customProperty: { type: PropType&lt;CustomPropertyInfos&gt;; required: true; }; entityType: { type: PropType&lt;PropertyEntity&gt;; required: true; }; entityId: { type: StringConstructor; required: true; }; }&gt;&gt; &amp; Readonly&lt;{}&gt; &amp; {}&gt;;
   customPropertyValues: CustomPropertyValueInfos[] | null;
   dialog: boolean;
-  epochToLongTimeFormat: (value: number | null | undefined) =&gt; string;
+  epochToLongTimeFormat: (value: number | null) =&gt; string;
 }
 ```</code></pre>
           </div>
@@ -30223,10 +30223,10 @@ export type FSRangePickerExposed = {
   onPlayingChange: (value: boolean) =&gt; void;
   onClickForward: () =&gt; void;
   onClickBackward: () =&gt; void;
-  epochToShortDateFormat: (value: number | null | undefined) =&gt; string;
-  epochToShortTimeOnlyFormat: (value: number | null | undefined) =&gt; string;
-  epochToDayMonthShortOnly: (value: number | null | undefined) =&gt; string;
-  epochToMonthShortTimeFormat: (value: number | null | undefined) =&gt; string;
+  epochToShortDateFormat: (value: number | null) =&gt; string;
+  epochToShortTimeOnlyFormat: (value: number | null) =&gt; string;
+  epochToDayMonthShortOnly: (value: number | null) =&gt; string;
+  epochToMonthShortTimeFormat: (value: number | null) =&gt; string;
 }
 ```</code></pre>
           </div>
@@ -43063,7 +43063,7 @@ export type FSTranslateFieldExposed = {
   props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ buttonPrependIcon: { type: PropType&lt;string | null&gt;; required: false; default: string; }; buttonLabel: { type: PropType&lt;string | null&gt;; required: false; default: null; }; buttonAppendIcon: { type: PropType&lt;string | null&gt;; required: false; default: null; }; buttonVariant: { type: PropType&lt;&quot;standard&quot; | &quot;full&quot; | &quot;icon&quot;&gt;; required: false; default: string; }; property: { type: PropType&lt;string&gt;; required: false; default: string; }; translations: { type: PropType&lt;Translation[]&gt;; required: false; default: () =&gt; never[]; }; buttonColor: { type: PropType&lt;string&gt;; required: false; default: ColorEnum; }; label: { type: PropType&lt;string | null&gt;; required: boolean; default: null; }; description: { type: PropType&lt;string | null&gt;; required: boolean; default: null; }; type: { type: PropType&lt;&quot;number&quot; | &quot;text&quot; | &quot;password&quot;&gt;; required: boolean; default: string; }; modelValue: { type: PropType&lt;string | null&gt;; required: boolean; default: null; }; hideHeader: { type: BooleanConstructor; required: boolean; default: boolean; }; required: { type: BooleanConstructor; required: boolean; default: boolean; }; rules: { type: PropType&lt;any[]&gt;; required: boolean; default: () =&gt; never[]; }; messages: { type: PropType&lt;string[] | null&gt;; required: boolean; default: null; }; clearable: { type: BooleanConstructor; required: boolean; default: boolean; }; disabled: { type: BooleanConstructor; required: boolean; default: boolean; }; }&gt;&gt; &amp; Readonly&lt;{ onClick?: ((event: MouseEvent) =&gt; any) | undefined; &quot;onUpdate:modelValue&quot;?: ((value: string | null) =&gt; any) | undefined; onKeydown?: ((event: KeyboardEvent) =&gt; any) | undefined; onKeypress?: ((event: KeyboardEvent) =&gt; any) | undefined; &quot;onClick:appendInner&quot;?: ((event: MouseEvent) =&gt; any) | undefined; &quot;onUpdate:translations&quot;?: ((value: Translation[]) =&gt; any) | undefined; }&gt; &amp; {}&gt;;
   actualTranslations: Translation[];
   ColorEnum: typeof ColorEnum;
-  languages: { id: string; icon: string; code: string; label: string; }[] | undefined;
+  languages: { id: string; icon: string; code: string; label: string; }[] | null;
   dialog: boolean;
   slots: { [label: string]: Slot&lt;any&gt;; };
   getTranslation: (languageCode: string) =&gt; string;
@@ -43400,7 +43400,7 @@ Available on the component instance through a template ref.
 ```
 export type FSTranslateRichTextFieldExposed = {
   props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ translationsExpanded: { type: BooleanConstructor; default: boolean; }; disabled: { type: BooleanConstructor; default: boolean; }; modelValue: { type: PropType&lt;string | { [key: string]: any; } | null&gt;; required: false; default: null; }; translations: { type: PropType&lt;RichTextTranslation[]&gt;; required: false; default: () =&gt; never[]; }; property: { type: PropType&lt;string&gt;; required: false; default: string; }; }&gt;&gt; &amp; Readonly&lt;{ &quot;onUpdate:modelValue&quot;?: ((...args: any[]) =&gt; any) | undefined; &quot;onUpdate:translations&quot;?: ((...args: any[]) =&gt; any) | undefined; &quot;onUpdate:translationsExpanded&quot;?: ((...args: any[]) =&gt; any) | undefined; }&gt; &amp; {}&gt;;
-  languages: { id: string; icon: string; code: string; label: string; }[] | undefined;
+  languages: { id: string; icon: string; code: string; label: string; }[] | null;
   onCancelTranslations: () =&gt; void;
   onSubmitTranslations: () =&gt; void;
   getTranslation: (languageCode: string) =&gt; string | object;
@@ -43571,7 +43571,7 @@ export type FSTranslateTextAreaExposed = {
   props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ buttonPrependIcon: { type: PropType&lt;string | null&gt;; required: false; default: string; }; buttonLabel: { type: PropType&lt;string | null&gt;; required: false; default: null; }; buttonAppendIcon: { type: PropType&lt;string | null&gt;; required: false; default: null; }; buttonVariant: { type: PropType&lt;&quot;standard&quot; | &quot;full&quot; | &quot;icon&quot;&gt;; required: false; default: string; }; modelValue: { type: PropType&lt;string | null&gt;; required: false; default: null; }; property: { type: PropType&lt;string&gt;; required: false; default: string; }; translations: { type: PropType&lt;Translation[]&gt;; required: false; default: () =&gt; never[]; }; buttonColor: { type: PropType&lt;string&gt;; required: false; default: ColorEnum; }; disabled: { type: BooleanConstructor; required: false; default: boolean; }; }&gt;&gt; &amp; Readonly&lt;{ &quot;onUpdate:modelValue&quot;?: ((...args: any[]) =&gt; any) | undefined; &quot;onUpdate:translations&quot;?: ((...args: any[]) =&gt; any) | undefined; }&gt; &amp; {}&gt;;
   actualTranslations: Translation[];
   ColorEnum: typeof ColorEnum;
-  languages: { id: string; icon: string; code: string; label: string; }[] | undefined;
+  languages: { id: string; icon: string; code: string; label: string; }[] | null;
   dialog: boolean;
   getTranslation: (languageCode: string) =&gt; string;
   setTranslation: (languageCode: string, value: string) =&gt; void;
@@ -48362,6 +48362,21 @@ after a refused submission until the form is valid; an `FSBaseField` with `:rule
 
 ### API changes
 
+- The domain and services packages no longer hold `undefined`: an absent value is `null`.
+  - `ChartSerie` `shift` and `step` are `ChartTimeStep | null` (were optional), `DeviceOrganisationAlert`
+    `sourceTimestamp` and `enqueuedTimestamp` are `number | null`. Their DTOs (`ChartSerieDTO`, `CreateChartSerieDTO`,
+    `DeviceOrganisationAlertDTO`) and the time steps of `DataLeafDTO` accept `null`. To do in DAT-Foundation: a value
+    that receives a serie&#39;s `step` or `shift` takes `null` (`GraphSection` `innerStep`, the `shift` and `step` props of
+    `EditChartSerie`); a test `=== undefined` on these fields becomes `== null`.
+  - `useAppAuthToken`, `useAppHost`, `useAppLanguageCode`, `useAppLanguages`, `useAppTimeZone` hold `null` until the
+    application sets them (were `undefined`). Their `ready` is now `false` until then: it compared to `null` and was
+    always `true`. Nobody reads it today. To do: a value passed on to an API that takes `undefined` for &quot;the machine&#39;s
+    one&quot; needs a fallback, like `localeCompare(b, languageCode.value ?? [])` in `FBaseDashboard`; `` `${languageCode.value}` ``
+    gives `&quot;null&quot;` instead of `&quot;undefined&quot;` before the language is set.
+  - `useDateFormat`: the `epochTo…`, `isEpoch…` and `pickerToEpoch` functions take `number | null` (`Date | null`),
+    no longer `undefined`. Every call in DAT-Foundation and X-Controls already passes a `number` or `number | null`.
+  - `useUnitFormat(precision)` takes `number | null` (`null`, the default: no fixed number of decimals).
+    `FILE_URL`, `IMAGE_RAW_URL`, `IMAGE_THUMBNAIL_URL` take an `accessToken` of `string | null`.
 - `ChartOperand.aggregation` is `AggregationType | null` (was optional, `undefined` when the API sent none). To do:
   a test `aggregation === undefined` becomes `aggregation == null`; `ChartOperandDTO` and `CreateChartOperandDTO`
   accept `aggregation: null`. `useTimeDuration().getPeriodDuration` accepts `null` start and end dates: a

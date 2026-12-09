@@ -682,45 +682,45 @@
           },
           {
             "name": "epochToShortDateFormat",
-            "type": "(value: number | null | undefined) => string",
+            "type": "(value: number | null) => string",
             "description": "",
             "tags": [],
             "schema": {
               "kind": "event",
-              "type": "(value: number | null | undefined): string"
+              "type": "(value: number | null): string"
             },
             "declarations": []
           },
           {
             "name": "epochToShortTimeOnlyFormat",
-            "type": "(value: number | null | undefined) => string",
+            "type": "(value: number | null) => string",
             "description": "",
             "tags": [],
             "schema": {
               "kind": "event",
-              "type": "(value: number | null | undefined): string"
+              "type": "(value: number | null): string"
             },
             "declarations": []
           },
           {
             "name": "epochToDayMonthShortOnly",
-            "type": "(value: number | null | undefined) => string",
+            "type": "(value: number | null) => string",
             "description": "",
             "tags": [],
             "schema": {
               "kind": "event",
-              "type": "(value: number | null | undefined): string"
+              "type": "(value: number | null): string"
             },
             "declarations": []
           },
           {
             "name": "epochToMonthShortTimeFormat",
-            "type": "(value: number | null | undefined) => string",
+            "type": "(value: number | null) => string",
             "description": "",
             "tags": [],
             "schema": {
               "kind": "event",
-              "type": "(value: number | null | undefined): string"
+              "type": "(value: number | null): string"
             },
             "declarations": []
           }
@@ -1252,7 +1252,7 @@
           "description": "",
           "type": {
             "name": "other",
-            "value": "(value: number | null | undefined) => string"
+            "value": "(value: number | null) => string"
           },
           "table": {
             "type": {
@@ -1269,7 +1269,7 @@
           "description": "",
           "type": {
             "name": "other",
-            "value": "(value: number | null | undefined) => string"
+            "value": "(value: number | null) => string"
           },
           "table": {
             "type": {
@@ -1286,7 +1286,7 @@
           "description": "",
           "type": {
             "name": "other",
-            "value": "(value: number | null | undefined) => string"
+            "value": "(value: number | null) => string"
           },
           "table": {
             "type": {
@@ -1303,7 +1303,7 @@
           "description": "",
           "type": {
             "name": "other",
-            "value": "(value: number | null | undefined) => string"
+            "value": "(value: number | null) => string"
           },
           "table": {
             "type": {
@@ -1316,7 +1316,7 @@
           }
         }
       },
-      "apiDescription": "## Models\n\nTwo-way bindings. Bind each one with the `v-model` syntax shown next to it — do not pass the prop and listen to its `update:` event separately.\n\n```\nexport type FSRangePickerModels = {\n  /** @default null */\n  startDate?: string | null; // v-model:startDate=\"...\"\n  /** @default null */\n  endDate?: string | null; // v-model:endDate=\"...\"\n  modelValue: [number, number]; // v-model=\"...\"\n}\n```\n\n## Props\n\n```\nexport type FSRangePickerProps = {\n  /** @default false */\n  required?: boolean;\n  /** @default null */\n  maxWidth?: string | null;\n  /** @default null */\n  description?: string | null;\n  /** @default false */\n  hideHeader?: boolean;\n  /** @default false */\n  disabled?: boolean;\n  /** @default \"single\" */\n  mode?: \"single\" | \"range\";\n  /** @default true */\n  playable?: boolean;\n  /** @default 60000 */\n  stepTime?: number;\n  /** @default 50 */\n  playingStepDuration?: number;\n  label?: string;\n}\n```\n\n## Events\n\n```\nexport type FSRangePickerEvents = {\n  \"update:startDate\": any[];\n  \"update:endDate\": any[];\n  \"update:modelValue\": any[];\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSRangePickerExposed = {\n  props: LooseRequired<Readonly<ExtractPropTypes<{ label: { type: StringConstructor; required: false; }; mode: { type: () => \"single\" | \"range\"; required: false; default: string; }; modelValue: { type: () => [number, number]; required: true; }; startDate: { type: PropType<string | null>; required: false; default: null; }; endDate: { type: PropType<string | null>; required: false; default: null; }; description: { type: PropType<string | null>; required: false; default: null; }; hideHeader: { type: BooleanConstructor; required: false; default: boolean; }; required: { type: BooleanConstructor; required: false; default: boolean; }; disabled: { type: BooleanConstructor; required: false; default: boolean; }; playable: { type: BooleanConstructor; required: false; default: boolean; }; stepTime: { type: NumberConstructor; required: false; default: number; }; playingStepDuration: { type: NumberConstructor; required: false; default: number; }; maxWidth: { type: PropType<string | null>; required: false; default: null; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; \"onUpdate:startDate\"?: ((...args: any[]) => any) | undefined; \"onUpdate:endDate\"?: ((...args: any[]) => any) | undefined; }> & {}>;\n  ticks: number[];\n  playing: boolean;\n  ColorEnum: typeof ColorEnum;\n  lightColors: ColorVariations;\n  bounds: { start: number; end: number; } | null;\n  TimePrecision: typeof TimePrecision;\n  tickPrecision: TimePrecision;\n  epochToISO: (epoch: number | null) => string;\n  onPlayingChange: (value: boolean) => void;\n  onClickForward: () => void;\n  onClickBackward: () => void;\n  epochToShortDateFormat: (value: number | null | undefined) => string;\n  epochToShortTimeOnlyFormat: (value: number | null | undefined) => string;\n  epochToDayMonthShortOnly: (value: number | null | undefined) => string;\n  epochToMonthShortTimeFormat: (value: number | null | undefined) => string;\n}\n```",
+      "apiDescription": "## Models\n\nTwo-way bindings. Bind each one with the `v-model` syntax shown next to it — do not pass the prop and listen to its `update:` event separately.\n\n```\nexport type FSRangePickerModels = {\n  /** @default null */\n  startDate?: string | null; // v-model:startDate=\"...\"\n  /** @default null */\n  endDate?: string | null; // v-model:endDate=\"...\"\n  modelValue: [number, number]; // v-model=\"...\"\n}\n```\n\n## Props\n\n```\nexport type FSRangePickerProps = {\n  /** @default false */\n  required?: boolean;\n  /** @default null */\n  maxWidth?: string | null;\n  /** @default null */\n  description?: string | null;\n  /** @default false */\n  hideHeader?: boolean;\n  /** @default false */\n  disabled?: boolean;\n  /** @default \"single\" */\n  mode?: \"single\" | \"range\";\n  /** @default true */\n  playable?: boolean;\n  /** @default 60000 */\n  stepTime?: number;\n  /** @default 50 */\n  playingStepDuration?: number;\n  label?: string;\n}\n```\n\n## Events\n\n```\nexport type FSRangePickerEvents = {\n  \"update:startDate\": any[];\n  \"update:endDate\": any[];\n  \"update:modelValue\": any[];\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSRangePickerExposed = {\n  props: LooseRequired<Readonly<ExtractPropTypes<{ label: { type: StringConstructor; required: false; }; mode: { type: () => \"single\" | \"range\"; required: false; default: string; }; modelValue: { type: () => [number, number]; required: true; }; startDate: { type: PropType<string | null>; required: false; default: null; }; endDate: { type: PropType<string | null>; required: false; default: null; }; description: { type: PropType<string | null>; required: false; default: null; }; hideHeader: { type: BooleanConstructor; required: false; default: boolean; }; required: { type: BooleanConstructor; required: false; default: boolean; }; disabled: { type: BooleanConstructor; required: false; default: boolean; }; playable: { type: BooleanConstructor; required: false; default: boolean; }; stepTime: { type: NumberConstructor; required: false; default: number; }; playingStepDuration: { type: NumberConstructor; required: false; default: number; }; maxWidth: { type: PropType<string | null>; required: false; default: null; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; \"onUpdate:startDate\"?: ((...args: any[]) => any) | undefined; \"onUpdate:endDate\"?: ((...args: any[]) => any) | undefined; }> & {}>;\n  ticks: number[];\n  playing: boolean;\n  ColorEnum: typeof ColorEnum;\n  lightColors: ColorVariations;\n  bounds: { start: number; end: number; } | null;\n  TimePrecision: typeof TimePrecision;\n  tickPrecision: TimePrecision;\n  epochToISO: (epoch: number | null) => string;\n  onPlayingChange: (value: boolean) => void;\n  onClickForward: () => void;\n  onClickBackward: () => void;\n  epochToShortDateFormat: (value: number | null) => string;\n  epochToShortTimeOnlyFormat: (value: number | null) => string;\n  epochToDayMonthShortOnly: (value: number | null) => string;\n  epochToMonthShortTimeFormat: (value: number | null) => string;\n}\n```",
       "renderer": "vue3"
     }
   }

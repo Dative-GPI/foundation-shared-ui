@@ -490,14 +490,14 @@
           },
           {
             "name": "languages",
-            "type": "{ id: string; icon: string; code: string; label: string; }[] | undefined",
+            "type": "{ id: string; icon: string; code: string; label: string; }[] | null",
             "description": "",
             "tags": [],
             "schema": {
               "kind": "enum",
-              "type": "{ id: string; icon: string; code: string; label: string; }[] | undefined",
+              "type": "{ id: string; icon: string; code: string; label: string; }[] | null",
               "schema": [
-                "undefined",
+                "null",
                 {
                   "kind": "array",
                   "type": "{ id: string; icon: string; code: string; label: string; }[]"
@@ -865,11 +865,11 @@
           "description": "",
           "type": {
             "name": "other",
-            "value": "{ id: string; icon: string; code: string; label: string; }[] | undefined"
+            "value": "{ id: string; icon: string; code: string; label: string; }[] | null"
           },
           "table": {
             "type": {
-              "summary": "{ id: string; icon: string; code: string; label: string; }[]"
+              "summary": "{ id: string; icon: string; code: string; label: string; }[] | null"
             },
             "category": "exposed"
           },
@@ -946,7 +946,7 @@
           }
         }
       },
-      "apiDescription": "## Models\n\nTwo-way bindings. Bind each one with the `v-model` syntax shown next to it — do not pass the prop and listen to its `update:` event separately.\n\n```\nexport type FSTranslateTextAreaModels = {\n  /** @default null */\n  modelValue?: string | null; // v-model=\"...\"\n  /** @default [] */\n  translations?: Translation[]; // v-model:translations=\"...\"\n}\n```\n\n## Props\n\n```\nexport type FSTranslateTextAreaProps = {\n  /** @default false */\n  disabled?: boolean;\n  /** @default \"standard\" */\n  buttonVariant?: \"standard\" | \"full\" | \"icon\";\n  /** @default ColorEnum.Primary */\n  buttonColor?: string;\n  /** @default \"mdi-translate\" */\n  buttonPrependIcon?: string | null;\n  /** @default null */\n  buttonLabel?: string | null;\n  /** @default null */\n  buttonAppendIcon?: string | null;\n  /** @default \"label\" */\n  property?: string;\n}\n```\n\n## Events\n\n```\nexport type FSTranslateTextAreaEvents = {\n  \"update:modelValue\": any[];\n  \"update:translations\": any[];\n}\n```\n\n## Slots\n\nEach slot is typed with the props it passes to its content.\n\n```\nexport type FSTranslateTextAreaSlots = {\n  append: {};\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSTranslateTextAreaExposed = {\n  props: LooseRequired<Readonly<ExtractPropTypes<{ buttonPrependIcon: { type: PropType<string | null>; required: false; default: string; }; buttonLabel: { type: PropType<string | null>; required: false; default: null; }; buttonAppendIcon: { type: PropType<string | null>; required: false; default: null; }; buttonVariant: { type: PropType<\"standard\" | \"full\" | \"icon\">; required: false; default: string; }; modelValue: { type: PropType<string | null>; required: false; default: null; }; property: { type: PropType<string>; required: false; default: string; }; translations: { type: PropType<Translation[]>; required: false; default: () => never[]; }; buttonColor: { type: PropType<string>; required: false; default: ColorEnum; }; disabled: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; \"onUpdate:translations\"?: ((...args: any[]) => any) | undefined; }> & {}>;\n  actualTranslations: Translation[];\n  ColorEnum: typeof ColorEnum;\n  languages: { id: string; icon: string; code: string; label: string; }[] | undefined;\n  dialog: boolean;\n  getTranslation: (languageCode: string) => string;\n  setTranslation: (languageCode: string, value: string) => void;\n  onSubmit: () => void;\n}\n```",
+      "apiDescription": "## Models\n\nTwo-way bindings. Bind each one with the `v-model` syntax shown next to it — do not pass the prop and listen to its `update:` event separately.\n\n```\nexport type FSTranslateTextAreaModels = {\n  /** @default null */\n  modelValue?: string | null; // v-model=\"...\"\n  /** @default [] */\n  translations?: Translation[]; // v-model:translations=\"...\"\n}\n```\n\n## Props\n\n```\nexport type FSTranslateTextAreaProps = {\n  /** @default false */\n  disabled?: boolean;\n  /** @default \"standard\" */\n  buttonVariant?: \"standard\" | \"full\" | \"icon\";\n  /** @default ColorEnum.Primary */\n  buttonColor?: string;\n  /** @default \"mdi-translate\" */\n  buttonPrependIcon?: string | null;\n  /** @default null */\n  buttonLabel?: string | null;\n  /** @default null */\n  buttonAppendIcon?: string | null;\n  /** @default \"label\" */\n  property?: string;\n}\n```\n\n## Events\n\n```\nexport type FSTranslateTextAreaEvents = {\n  \"update:modelValue\": any[];\n  \"update:translations\": any[];\n}\n```\n\n## Slots\n\nEach slot is typed with the props it passes to its content.\n\n```\nexport type FSTranslateTextAreaSlots = {\n  append: {};\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSTranslateTextAreaExposed = {\n  props: LooseRequired<Readonly<ExtractPropTypes<{ buttonPrependIcon: { type: PropType<string | null>; required: false; default: string; }; buttonLabel: { type: PropType<string | null>; required: false; default: null; }; buttonAppendIcon: { type: PropType<string | null>; required: false; default: null; }; buttonVariant: { type: PropType<\"standard\" | \"full\" | \"icon\">; required: false; default: string; }; modelValue: { type: PropType<string | null>; required: false; default: null; }; property: { type: PropType<string>; required: false; default: string; }; translations: { type: PropType<Translation[]>; required: false; default: () => never[]; }; buttonColor: { type: PropType<string>; required: false; default: ColorEnum; }; disabled: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; \"onUpdate:translations\"?: ((...args: any[]) => any) | undefined; }> & {}>;\n  actualTranslations: Translation[];\n  ColorEnum: typeof ColorEnum;\n  languages: { id: string; icon: string; code: string; label: string; }[] | null;\n  dialog: boolean;\n  getTranslation: (languageCode: string) => string;\n  setTranslation: (languageCode: string, value: string) => void;\n  onSubmit: () => void;\n}\n```",
       "renderer": "vue3"
     }
   }
