@@ -5,10 +5,12 @@
     :hideVerticalOverflow="true"
     :scrollOutside="false"
   >
+    <!-- La liste prend la largeur de son contenu : c'est ce FSFadeOut qui défile, pas celui de FSVirtualRow. -->
     <FSVirtualRow
       :items="items"
       :gap="10"
       height="100%"
+      style="min-width: fit-content"
     >
       <template
         #item="{ item }"

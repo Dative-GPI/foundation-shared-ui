@@ -13,11 +13,13 @@
         {{ $tr("ui.examples.before-the-list", "Before the list") }}
       </FSText>
     </FSCard>
+    <!-- Dans un parent en flex, la liste ne rétrécit sous la largeur de son contenu qu'avec min-width: 0. -->
     <FSVirtualRow
       :items="items"
       :gap="10"
       width="fill"
       height="300"
+      style="min-width: 0"
     >
       <template
         #item="{ item }"

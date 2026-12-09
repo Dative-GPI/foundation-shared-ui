@@ -13,12 +13,14 @@
         {{ $tr("ui.examples.above-the-list", "Above the list") }}
       </FSText>
     </FSCard>
+    <!-- Dans un parent en flex, la liste ne rétrécit sous la hauteur de son contenu qu'avec min-height: 0. -->
     <FSVirtualGrid
       :items="items"
       :columns="columns"
       :rowHeight="40"
       :gap="10"
       height="fill"
+      style="min-height: 0px"
     >
       <template
         #cell.label="{ item }"

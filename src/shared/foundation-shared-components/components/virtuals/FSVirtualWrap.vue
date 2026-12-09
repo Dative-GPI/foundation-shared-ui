@@ -42,6 +42,8 @@
 <script lang="ts">
 import { computed, defineComponent, ref, type PropType, type StyleValue } from "vue";
 
+import { uuidv4 } from "@dative-gpi/bones-ui";
+
 import { sizeToVar, varToSize } from "@dative-gpi/foundation-shared-components/utils";
 import { useElementPosition } from "@dative-gpi/foundation-shared-components/composables";
 
@@ -128,7 +130,7 @@ export default defineComponent({
         for(let j = 0; j < maxItemsPerRow.value && i + j < props.items.length; j++) {
           const item = props.items[i + j];
           result.push({
-            key: props.itemKey in item ? item[props.itemKey] as string : i + j,
+            key: props.itemKey in item ? item[props.itemKey] as string : uuidv4(),
             x: currentX,
             y: currentY,
             width: maxWidthPerItem.value,

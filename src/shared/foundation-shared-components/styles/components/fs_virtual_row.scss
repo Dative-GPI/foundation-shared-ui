@@ -1,8 +1,3 @@
-// Dans un parent en flex (width="fill"), la liste peut rétrécir sous la largeur de son contenu.
-.fs-virtual-row.fs-row-width-fill {
-    min-width: 0;
-}
-
 .fs-virtual-row__container {
     position: relative;
     height: 100%;

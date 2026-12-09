@@ -1,8 +1,3 @@
-// Dans un parent en flex (height="fill"), la liste peut rétrécir sous la hauteur de son contenu.
-.fs-virtual-wrap.fs-col-height-fill {
-    min-height: 0;
-}
-
 .fs-virtual-wrap__container {
     position: relative;
     width: 100%;

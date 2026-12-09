@@ -2,11 +2,6 @@
     position: relative;
 }
 
-// Dans un parent en flex (height="fill"), la grille peut rétrécir sous la hauteur de son contenu.
-.fs-virtual-grid.fs-col-height-fill {
-    min-height: 0;
-}
-
 .fs-virtual-grid__container {
     position: relative;
     display: grid;
@@ -22,7 +17,7 @@
     position: absolute;
     display: grid;
     z-index: 1;
-    background-color: var(--fs-virtual-grid-header-background-color);
+    background-color: white;
     
     top: var(--fs-virtual-grid-top);
 
