@@ -32,8 +32,7 @@ export default defineComponent({
   props: {
     width: {
       type: [Array, String, Number] as PropType<string[] | number[] | string | number | null>,
-      required: true,
-      default: null
+      required: true
     },
     gap: {
       type: [Array, String, Number] as PropType<string[] | number[] | string | number | null>,

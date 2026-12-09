@@ -125,13 +125,11 @@ export default defineComponent({
     },
     modelStatuses: {
       type: Array as PropType<FSModelStatus[]>,
-      required: true,
-      default: () => []
+      required: true
     },
     deviceStatuses: {
       type: Array as PropType<FSDeviceStatus[]>,
-      required: true,
-      default: () => []
+      required: true
     },
     alertTo: {
       type: [Function, null] as PropType<((alertId: string) => RouteLocationRaw) | null>,

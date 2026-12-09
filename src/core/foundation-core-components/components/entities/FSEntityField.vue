@@ -69,8 +69,7 @@ export default defineComponent({
     },
     modelValue: {
       type: Array as PropType<string[]>,
-      required: true,
-      default: () => []
+      required: true
     },
     hideHeader: {
       type: Boolean,

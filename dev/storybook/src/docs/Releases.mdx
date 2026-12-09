@@ -364,6 +364,12 @@ after a refused submission until the form is valid; an `FSBaseField` with `:rule
   and texts and numbers of tiles (`FSUserTileUI` `phoneNumber`, `FSGroupingTileUI` `subgroupingCount`…). Nothing to
   do: a cast or an `?? undefined` written to pass `null` can go. `FSIconCard` `iconColor` defaults to `null`.
   `FSTimeRangeField` `modelValue` and `FSRadioGroup` `values` are required and lose their unused `default`.
+- Eight more required props lose their `default`, which only hid a forgotten prop behind a Vue warning:
+  `FSBaseView` `variant`, `FSChatbotSuggestions` `suggestions`, `FSChatbotUsageMenu` `usageAmount` and
+  `totalAuthorizedAmount`, `FSDeviceOrganisationTileUI` `modelStatuses` and `deviceStatuses`, `FSEntityField`
+  `modelValue`, `FSPagination` `width`. Nothing to do: every usage in DAT-Foundation and X-Controls passes them. A
+  value that can be missing at runtime (`status?.statuses` when `status` may not be loaded) needs its own fallback
+  (`?? []`), as the default no longer applies.
 - `FSChatBot`, `FSDialogChatBotUsageLimitBody`, `FSChatbotUsageMenu` emit `click:askForAuthorization` instead of
   `click:ask-for-authorization`. Nothing to do: `@click:ask-for-authorization` in a template still works.
 - `useMagicFieldProvider` and `useDataTables` move from `@dative-gpi/foundation-core-services` to

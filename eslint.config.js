@@ -59,6 +59,8 @@ export default tseslint.config(
       }],
       "vue/require-v-for-key": "off",
       "vue/require-explicit-emits": "error",
+      // Une prop requise n'a pas de défaut : il ne servirait qu'à masquer son oubli (Vue avertit, puis l'applique).
+      "vue/no-required-prop-with-default": "error",
       "quotes": ["error", "double", { "avoidEscape": true }],
       "eqeqeq": ["error", "always", { "null": "ignore" }],
       // La lib tourne chez les consommateurs : pas de console.log de mise au point (warn et error restent permis).

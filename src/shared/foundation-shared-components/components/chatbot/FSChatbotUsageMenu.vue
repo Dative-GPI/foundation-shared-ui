@@ -94,13 +94,11 @@ export default defineComponent({
   props: {
     usageAmount: {
       type: Number,
-      required: true,
-      default: 0
+      required: true
     },
     totalAuthorizedAmount: {
       type: Number,
-      required: true,
-      default: 0
+      required: true
     },
     periodStart: {
       type: Number as PropType<number | null>,
