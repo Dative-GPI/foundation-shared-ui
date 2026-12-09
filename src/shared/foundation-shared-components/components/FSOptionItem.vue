@@ -1,11 +1,11 @@
 <template>
-  <FSClickable
-    :disabled="$props.disabled"
+  <FSCard
+    :disabled="props.disabled"
     :height="['32px', '28px']"
-    :padding="$props.padding"
-    :variant="$props.variant"
-    :color="$props.color"
-    :load="$props.load"
+    :padding="props.padding"
+    :variant="props.variant"
+    :color="props.color"
+    :load="props.load"
     :border="false"
     @click.stop="onClick"
     v-bind="$attrs"
@@ -17,37 +17,37 @@
     >
       <slot
         name="prepend"
-        v-bind="{ color: $props.color, colors }"
+        v-bind="{ color: props.color, colors }"
       >
         <FSIcon
-          v-if="$props.prependIcon || $props.icon"
+          v-if="props.prependIcon || props.icon"
           size="l"
         >
-          {{ $props.prependIcon ?? $props.icon }}
+          {{ props.prependIcon ?? props.icon }}
         </FSIcon>
       </slot>
       <slot
-        v-bind="{ color: $props.color, colors }"
+        v-bind="{ color: props.color, colors }"
       >
         <FSSpan
-          v-if="$props.label"
+          v-if="props.label"
         >
-          {{ $props.label }}
+          {{ props.label }}
         </FSSpan>
       </slot>
       <slot
         name="append"
-        v-bind="{ color: $props.color, colors }"
+        v-bind="{ color: props.color, colors }"
       >
         <FSIcon
-          v-if="$props.appendIcon"
+          v-if="props.appendIcon"
           size="l"
         >
-          {{ $props.appendIcon }}
+          {{ props.appendIcon }}
         </FSIcon>
       </slot>
     </FSRow>
-  </FSClickable>
+  </FSCard>
 </template>
 
 <script lang="ts">
@@ -56,7 +56,7 @@ import { computed, defineComponent, type PropType } from "vue";
 import { type ColorBase, ColorEnum } from "@dative-gpi/foundation-shared-components/models";
 import { useColors } from "@dative-gpi/foundation-shared-components/composables";
 
-import FSClickable from "./FSClickable.vue";
+import FSCard from "./FSCard.vue";
 import FSSpan from "./FSSpan.vue";
 import FSIcon from "./FSIcon.vue";
 import FSRow from "./FSRow.vue";
@@ -64,7 +64,7 @@ import FSRow from "./FSRow.vue";
 export default defineComponent({
   name: "FSOptionItem",
   components: {
-    FSClickable,
+    FSCard,
     FSSpan,
     FSIcon,
     FSRow
@@ -129,6 +129,7 @@ export default defineComponent({
     };
 
     return {
+      props,
       colors,
       onClick
     };

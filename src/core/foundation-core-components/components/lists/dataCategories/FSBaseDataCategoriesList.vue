@@ -1,5 +1,7 @@
 <template>
-  <FSCol>
+  <FSCol
+    v-bind="rootAttrs($attrs)"
+  >
     <FSRow
       align="bottom-center"
       width="50%"
@@ -22,12 +24,12 @@
         defaultMode="iterator"
         :loading="fetchingDataCategories"
         :items="dataCategories"
-        :modelValue="$props.modelValue"
+        :modelValue="props.modelValue"
         :showSearch="false"
-        :tableCode="$props.tableCode"
+        :tableCode="props.tableCode"
         :search="search"
         @update:modelValue="$emit('update:modelValue', $event)"
-        v-bind="$attrs"
+        v-bind="innerAttrs($attrs)"
       >
         <template
           v-for="(_, name) in $slots"
@@ -39,18 +41,20 @@
           />
         </template>
         <template
-          #item.tile="{ item }"
+          #item.tile="{ index, item }"
         >
-          <FSClickable
+          <FSCard
+            :key="index"
             padding="12px"
             height="60px"
             width="233px"
-            :color="isSelected(item.id) ? ColorEnum.Primary : ColorEnum.Dark"
+            :variant="isSelected(item.id) ? CardVariants.Standard : CardVariants.Background"
+            :color="ColorEnum.Primary"
             @click="$emit('update:modelValue', [item.id])"
-            v-bind="$attrs"
+            v-bind="innerAttrs($attrs)"
           >
             <template
-              #default
+              #default="{ contentVariant }"
             >
               <FSRow
                 align="center-center"
@@ -65,11 +69,11 @@
                 <FSIcon
                   :color="item.correlated ? ColorEnum.Primary : ColorEnum.Light"
                   :icon="item.correlated ? 'mdi-link' : 'mdi-link-off'"
-                  variant="dark"
+                  :variant="contentVariant"
                 />
               </FSRow>
             </template>
-          </FSClickable>
+          </FSCard>
         </template>
       </FSDataTable>
     </FSFadeOut>
@@ -80,7 +84,8 @@
 import { defineComponent, type PropType, ref, watch } from "vue";
 import _ from "lodash";
 
-import {ColorEnum} from "@dative-gpi/foundation-shared-components/models";
+import {CardVariants, ColorEnum} from "@dative-gpi/foundation-shared-components/models";
+import { innerAttrs, rootAttrs } from "@dative-gpi/foundation-shared-components/utils";
 
 import { useDataCategories } from "@dative-gpi/foundation-core-services/composables";
 import type { DataCategoryFilters } from "@dative-gpi/foundation-core-domain/models";
@@ -88,20 +93,21 @@ import type { DataCategoryFilters } from "@dative-gpi/foundation-core-domain/mod
 import FSDataTable from "../FSDataTable.vue";
 import FSCol from "@dative-gpi/foundation-shared-components/components/FSCol.vue";
 import FSRow from "@dative-gpi/foundation-shared-components/components/FSRow.vue";
+import FSCard from "@dative-gpi/foundation-shared-components/components/FSCard.vue";
 import FSIcon from "@dative-gpi/foundation-shared-components/components/FSIcon.vue";
 import FSSpan from "@dative-gpi/foundation-shared-components/components/FSSpan.vue";
 import FSFadeOut from "@dative-gpi/foundation-shared-components/components/FSFadeOut.vue";
-import FSClickable from "@dative-gpi/foundation-shared-components/components/FSClickable.vue";
 import FSSearchField from "@dative-gpi/foundation-shared-components/components/fields/FSSearchField.vue";
 import FSButtonCheckbox from "@dative-gpi/foundation-shared-components/components/buttons/FSButtonCheckbox.vue";
 
 export default defineComponent({
   name: "FSBaseDataCategoriesList",
+  inheritAttrs: false,
   components: {
     FSDataTable,
     FSCol,
     FSFadeOut,
-    FSClickable,
+    FSCard,
     FSRow,
     FSSpan,
     FSSearchField,
@@ -115,7 +121,7 @@ export default defineComponent({
       default: null
     },
     dataCategoryFilters: {
-      type: Object as PropType<DataCategoryFilters>,
+      type: Object as PropType<DataCategoryFilters | null>,
       required: false,
       default: null
     },
@@ -143,8 +149,12 @@ export default defineComponent({
     }, { immediate: true });
 
     return {
+      innerAttrs,
+      rootAttrs,
+      props,
       fetchingDataCategories,
       dataCategories,
+      CardVariants,
       ColorEnum,
       search,
       correlated,

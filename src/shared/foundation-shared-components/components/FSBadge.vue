@@ -1,8 +1,8 @@
 <template>
   <v-badge
-    v-if="$props.content"
-    :content="$props.content"
-    :color="$props.color"
+    v-if="props.content"
+    :content="props.content"
+    :color="props.color"
     :bordered="true"
   >
     <template
@@ -35,6 +35,11 @@ export default defineComponent({
       required: false,
       default: ColorEnum.Primary
     }
+  },
+  setup(props) {
+    return {
+      props
+    };
   }
 });
 </script>

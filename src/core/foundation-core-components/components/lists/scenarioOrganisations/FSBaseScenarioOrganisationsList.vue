@@ -1,11 +1,11 @@
 <template>
   <FSDataTable
     :items="scenarioOrganisations"
-    :itemTo="$props.itemTo"
+    :itemTo="props.itemTo"
     :loading="fetchingScenarioOrganisations"
-    :selectable="$props.selectable"
-    :tableCode="$props.tableCode"
-    :modelValue="$props.modelValue"
+    :selectable="props.selectable"
+    :tableCode="props.tableCode"
+    :modelValue="props.modelValue"
     :headersOptions="headersOptions"
     @update:modelValue="$emit('update:modelValue', $event)"
     v-bind="$attrs"
@@ -59,7 +59,7 @@
 
 <script lang="ts">
 import { computed, defineComponent, type PropType, watch } from "vue";
-import type { RouteLocation } from "vue-router";
+import type { RouteLocationRaw } from "vue-router";
 import _ from "lodash";
 
 import { Criticity } from "@dative-gpi/foundation-shared-domain/enums";
@@ -89,12 +89,12 @@ export default defineComponent({
       default: null
     },
     scenarioOrganisationFilters: {
-      type: Object as PropType<ScenarioOrganisationFilters>,
+      type: Object as PropType<ScenarioOrganisationFilters | null>,
       required: false,
       default: null
     },
     itemTo: {
-      type: Function as PropType<(item: ScenarioOrganisationInfos) => Partial<RouteLocation>>,
+      type: Function as PropType<(item: ScenarioOrganisationInfos) => RouteLocationRaw>,
       required: false
     },
     selectable: {
@@ -119,7 +119,7 @@ export default defineComponent({
           value: e.value,
           text: AlertTools.criticityLabel(e.value)
         })),
-        methodFilter: (value: Criticity, item: Criticity) => value == item
+        methodFilter: (value: Criticity, item: Criticity) => value === item
       }
     }));
 
@@ -134,6 +134,7 @@ export default defineComponent({
     }, { immediate: true });
 
     return {
+      props,
       fetchingScenarioOrganisations,
       scenarioOrganisations,
       headersOptions,

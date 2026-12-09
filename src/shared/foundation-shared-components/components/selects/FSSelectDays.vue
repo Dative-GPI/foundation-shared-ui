@@ -2,7 +2,7 @@
   <FSSelectField
     :clearable="false"
     :items="days"
-    :modelValue="$props.modelValue"
+    :modelValue="props.modelValue"
     @update:modelValue="$emit('update:modelValue', $event)"
     v-bind="$attrs"
   />
@@ -24,7 +24,7 @@ export default defineComponent({
   },
   props: {
     modelValue: {
-      type: Number as PropType<Days>,
+      type: [Number, Array] as PropType<Days | Days[]>,
       required: false,
       default: Days.Monday
     },
@@ -55,6 +55,7 @@ export default defineComponent({
     });
 
     return {
+      props,
       days
     };
   }

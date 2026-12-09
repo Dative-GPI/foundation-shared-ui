@@ -3,14 +3,14 @@
     v-model="expanded"
   >
     <template
-      #activator="{ props }"
+      #activator="{ props: activatorProps }"
     >
       <FSButton
         class="fs-header-button"
         icon="mdi-dots-vertical"
         variant="icon"
         :color="ColorEnum.Light"
-        v-bind="props"
+        v-bind="activatorProps"
       />
     </template>
     <FSCard
@@ -32,16 +32,18 @@
           <FSChip
             prependIcon="mdi-eye-off-outline"
             class="fs-header-button-chip"
-            variant="borderless"
+            variant="background"
+            :border="false"
             :label="$tr('data-table.hide-column', 'Hide column')"
             :height="[30, 24]"
             :clickable="true"
             @click="$emit('update:hide')"
           />
           <FSChip
-            v-if="!$props.first"
+            v-if="!props.first"
             class="fs-header-button-chip"
-            variant="borderless"
+            variant="background"
+            :border="false"
             prependIcon="mdi-chevron-left"
             :label="$tr('data-table.move-left', 'Move to the left')"
             :height="[30, 24]"
@@ -49,9 +51,10 @@
             @click="$emit('update:left')"
           />
           <FSChip
-            v-if="!$props.last"
+            v-if="!props.last"
             class="fs-header-button-chip"
-            variant="borderless"
+            variant="background"
+            :border="false"
             prependIcon="mdi-chevron-right"
             :label="$tr('data-table.move-right', 'Move to the right')"
             :height="[30, 24]"
@@ -73,7 +76,7 @@ import FSButton from "../FSButton.vue";
 import FSCard from "../FSCard.vue";
 import FSSpan from "../FSSpan.vue";
 import FSChip from "../FSChip.vue";
-import FSMenu from '../FSMenu.vue';
+import FSMenu from "../FSMenu.vue";
 import FSCol from "../FSCol.vue";
 
 export default defineComponent({
@@ -99,10 +102,11 @@ export default defineComponent({
     }
   },
   emits: ["update:hide", "update:left", "update:right"],
-  setup() {
+  setup(props) {
     const expanded = ref(false);
 
     return {
+      props,
       ColorEnum,
       expanded
     };

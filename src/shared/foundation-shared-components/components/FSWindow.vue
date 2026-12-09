@@ -4,11 +4,11 @@
   >
     <slot 
       name="error"
-      v-bind="{ goBack, width: $props.width, height: $props.height }"
+      v-bind="{ goBack, width: props.width, height: props.height }"
     >
       <FSRow
         padding="16px"
-        :width="$props.width"
+        :width="props.width"
       >
         <FSCol
           align="center-center"
@@ -48,7 +48,7 @@
     ref="windowRef"
     :touch="false"
     :style="style"
-    :modelValue="$props.modelValue"
+    :modelValue="props.modelValue"
     v-bind="$attrs"
   >
     <template
@@ -85,6 +85,7 @@ import FSButton from "./FSButton.vue";
 import FSCard from "./FSCard.vue";
 import FSIcon from "./FSIcon.vue";
 import FSText from "./FSText.vue";
+import FSCol from "./FSCol.vue";
 import FSRow from "./FSRow.vue";
 
 export default defineComponent({
@@ -94,6 +95,7 @@ export default defineComponent({
     FSCard,
     FSIcon,
     FSText,
+    FSCol,
     FSRow
   },
   props: {
@@ -122,7 +124,7 @@ export default defineComponent({
     const windowRef = ref<any | null>(null);
     
     const showOverflow = ref(true);
-    const overflowTimeout = ref<NodeJS.Timeout | null>(null);
+    const overflowTimeout = ref<ReturnType<typeof setTimeout> | null>(null);
 
     const style = computed((): StyleValue => ({
       "--fs-window-overflow": showOverflow.value ? "visible" : "hidden",
@@ -130,7 +132,7 @@ export default defineComponent({
       "--fs-window-width"   : sizeToVar(props.width)
     }));
 
-    const value = (component: VNode, index: number): any => {
+    const value = (component: VNode, index: string | number): any => {
       return component?.props?.value ?? index;
     };
 
@@ -175,6 +177,7 @@ export default defineComponent({
     };
 
     return {
+      props,
       ColorEnum,
       windowRef,
       showError,

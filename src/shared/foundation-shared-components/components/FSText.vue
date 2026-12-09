@@ -6,7 +6,7 @@
   >
     <span>
       <slot>
-        {{ $props.label }}
+        {{ props.label }}
       </slot>
     </span>
   </div>
@@ -27,7 +27,7 @@ export default defineComponent({
       default: null
     },
     font: {
-      type: String as PropType<"text-h1" | "text-h2" | "text-h3" | "text-h4" | "text-body" | "text-button" | "text-overline">,
+      type: String as PropType<"text-h1" | "text-h2" | "text-h3" | "text-body" | "text-button" | "text-overline" | "text-formula">,
       required: false,
       default: "text-body"
     },
@@ -50,7 +50,12 @@ export default defineComponent({
       type: String as PropType<"base" | "baseContrast" | "light" | "lightContrast" | "dark" | "darkContrast" | "soft" | "softContrast">,
       required: false,
       default: "base"
-    }
+    },
+    wordBreak: {
+      type: String as PropType<"normal" | "break-all" | "keep-all" | "break-word">,
+      required: false,
+      default: "normal"
+    },
   },
   setup(props) {
     const { fontStyles } = useBreakpoints();
@@ -62,6 +67,7 @@ export default defineComponent({
     const style = computed((): StyleValue => ({
       "--fs-span-line-clamp": props.lineClamp.toString(),
       "--fs-text-color"     : colors.value[props.variant]!,
+      "--fs-span-word-break": props.wordBreak,
       ...fontStyles.value
     }));
 
@@ -76,10 +82,14 @@ export default defineComponent({
       else if (props.ellipsis) {
         classNames.push("fs-span-ellipsis");
       }
+      if (props.wordBreak !== "normal") {
+        classNames.push("fs-span-word-break");
+      }
       return classNames;
     });
 
     return {
+      props,
       classes,
       style
     };

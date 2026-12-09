@@ -3,24 +3,23 @@ import { PermissionInfos } from "../permissions/permissionInfos";
 import type { OrganisationInfosDTO } from "./organisationInfos";
 import { OrganisationInfos } from "./organisationInfos";
 import type { DashboardType } from "../../enums/dashboards";
+import type { AddressDTO } from "@dative-gpi/foundation-shared-domain/models/locations";
 
 export class OrganisationDetails extends OrganisationInfos {
     code: string;
-    organisationTypeId: string;
     mainDashboardId: string | null;
     mainDashboardType: DashboardType;
     description: string;
     locationsCount: number;
     groupsCount: number;
     deviceOrganisationsCount: number;
-    alertsCount : number;
+    alertsCount: number;
     permissions: PermissionInfos[];
 
     constructor(params: OrganisationDetailsDTO) {
         super(params);
 
         this.code = params.code;
-        this.organisationTypeId = params.organisationTypeId;
         this.mainDashboardType = params.mainDashboardType;
         this.mainDashboardId = params.mainDashboardId;
         this.description = params.description;
@@ -34,18 +33,18 @@ export class OrganisationDetails extends OrganisationInfos {
 
 export interface OrganisationDetailsDTO extends OrganisationInfosDTO {
     code: string;
-    organisationTypeId: string;
     mainDashboardId: string | null;
     mainDashboardType: DashboardType;
     description: string;
     locationsCount: number;
     groupsCount: number;
     deviceOrganisationsCount: number;
-    alertsCount : number;
+    alertsCount: number;
     permissions: PermissionInfosDTO[];
 }
 
 export interface UpdateOrganisationDTO {
+    address: AddressDTO | null;
     imageId: string | null;
     image: string | null;
     label: string;

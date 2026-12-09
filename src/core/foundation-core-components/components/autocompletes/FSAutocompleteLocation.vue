@@ -1,12 +1,12 @@
 <template>
   <FSAutocompleteField
-    :label="$props.label ?? $tr('ui.common.location', 'Location')"
-    :toggleSet="!$props.toggleSetDisabled && toggleSet"
-    :multiple="$props.multiple"
+    :label="props.label ?? $tr('ui.common.location', 'Location')"
+    :toggleSet="!props.toggleSetDisabled && toggleSet"
+    :multiple="props.multiple"
     :placeholder="placeholder"
     :loading="loading"
     :items="locations"
-    :modelValue="$props.modelValue"
+    :modelValue="props.modelValue"
     @update:modelValue="onUpdate"
     v-bind="$attrs"
   >
@@ -41,7 +41,7 @@ export default defineComponent({
   },
   props: {
     locationFilters: {
-      type: Object as PropType<LocationFilters>,
+      type: Object as PropType<LocationFilters | null>,
       required: false,
       default: null
     },
@@ -83,7 +83,7 @@ export default defineComponent({
     });
 
     const fetch = (search: string | null) => {
-      return getManyLocations({ ...props.locationFilters, search: search ?? undefined });
+      return getManyLocations({ ...props.locationFilters, search: search });
     };
 
     const { toggleSet, init, onUpdate } = useAutocomplete(
@@ -94,6 +94,7 @@ export default defineComponent({
     );
 
     return {
+      props,
       placeholder,
       locations,
       toggleSet,

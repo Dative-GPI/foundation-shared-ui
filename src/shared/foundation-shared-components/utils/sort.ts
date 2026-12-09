@@ -4,7 +4,7 @@ const asString = (value: any): string => {
   }
   switch (typeof value) {
     case "string"  : return value;
-    case "boolean" : return value ? '1' : '0';
+    case "boolean" : return value ? "1" : "0";
     case "number"  :
     case "bigint"  :
     case "symbol"  :

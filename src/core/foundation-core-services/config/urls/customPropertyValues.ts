@@ -1,4 +1,4 @@
-import type { PropertyEntity } from "@dative-gpi/foundation-core-domain/models";
+import type { PropertyEntity } from "@dative-gpi/foundation-shared-domain/enums";
 
 import { CORE_URL } from "./base";
 

@@ -1,10 +1,11 @@
 <template>
   <FSBaseField
-    :description="$props.description"
-    :hideHeader="$props.hideHeader"
-    :required="$props.required"
-    :disabled="$props.disabled"
-    :label="$props.label"
+    :description="props.description"
+    :hideHeader="props.hideHeader"
+    :required="props.required"
+    :disabled="props.disabled"
+    :label="props.label"
+    :maxWidth="props.maxWidth"
   >
     <FSRow
       align="bottom-center"
@@ -13,33 +14,33 @@
       <FSTermField
         width="430px"
         :label="$tr('ui.instant-picker.analyze-period', 'Analyze Period')"
-        :startDate="$props.startDate"
-        :endDate="$props.endDate"
-        :disabled="$props.disabled"
+        :startDate="props.startDate"
+        :endDate="props.endDate"
+        :disabled="props.disabled"
         @update:startDate="$emit('update:startDate', $event)"
         @update:endDate="$emit('update:endDate', $event)"
       />
       <FSRow
+        v-if="bounds"
         padding="0 0 2px 0"
         align="center-center"
       >
-        <FSCol
-          width="fill"
-        >
+        <FSCol>
           <FSSlider
             minWidth='min(300px, 90vw)'
-            :disabled="$props.disabled"
+            :disabled="props.disabled"
             :color="ColorEnum.Light"
             :thumbColor="ColorEnum.Primary"
-            :thumbSize="18"
             :trackSize="8"
             thumb-label="always"
-            :step="$props.stepTime"
-            :min="startTimestamp"
-            :max="endTimestamp"
+            :step="props.stepTime"
+            :min="bounds.start"
+            :max="bounds.end"
+            :hideHeader="true"
+            :maxWidth="null"
             :ticks="ticks"
             showTicks="always"
-            :modelValue="$props.modelValue"
+            :modelValue="props.modelValue"
             @update:modelValue="$emit('update:modelValue', $event)"
           >
             <template
@@ -52,20 +53,14 @@
               </FSSpan>
             </template>
             <template
-              #tick-label="{ tick, index }"
+              #tick-label="{ tick }"
             >
-              <FSRow
-                v-if="index % Math.trunc(ticks.length / maximumTickToShow) === 0 || ticks.length < maximumTickToShow"
-              >
+              <FSRow>
                 <FSText
                   :color="lightColors.dark"
                   font="text-overline"
                 >
-                  {{ intervalTime <= 3600000
-                    ?
-                      epochToShortTimeOnlyFormat(tick.value)
-                    :
-                      epochToDayMonthShortOnly(tick.value)
+                  {{ tickPrecision === TimePrecision.Hours ? epochToShortTimeOnlyFormat(tick.value) : epochToDayMonthShortOnly(tick.value)
                   }}
                 </FSText>
               </FSRow>
@@ -73,8 +68,8 @@
           </FSSlider>
         </FSCol>
         <FSPlayButtons
-          v-if="$props.playable"
-          :disabled="$props.disabled"
+          v-if="props.playable"
+          :disabled="props.disabled"
           :modelValue="playing"
           @click:backward="onClickBackward"
           @click:forward="onClickForward"
@@ -86,31 +81,34 @@
 </template>
 
 <script lang="ts">
-import { computed, defineComponent, ref, watch } from "vue";
+import { computed, defineComponent, onUnmounted, ref, watch, type PropType } from "vue";
 
+import { useBreakpoints, useColors } from "@dative-gpi/foundation-shared-components/composables";
 import { useDateFormat, useDateExpression } from "@dative-gpi/foundation-shared-services/composables";
 
 import { ColorEnum } from "@dative-gpi/foundation-shared-components/models";
-import { useBreakpoints, useColors } from '@dative-gpi/foundation-shared-components/composables';
+import { computeTicks, TimePrecision } from "@dative-gpi/foundation-shared-components/utils";
 
-import FSCol from '@dative-gpi/foundation-shared-components/components/FSCol.vue';
-import FSSpan from '@dative-gpi/foundation-shared-components/components/FSSpan.vue';
-import FSText from '@dative-gpi/foundation-shared-components/components/FSText.vue';
-import FSSlider from '@dative-gpi/foundation-shared-components/components/FSSlider.vue';
-import FSBaseField from '@dative-gpi/foundation-shared-components/components/fields/FSBaseField.vue';
-import FSTermField from '@dative-gpi/foundation-shared-components/components/fields/FSTermField.vue';
-import FSPlayButtons from '@dative-gpi/foundation-shared-components/components/FSPlayButtons.vue';
+import FSCol from "@dative-gpi/foundation-shared-components/components/FSCol.vue";
+import FSRow from "@dative-gpi/foundation-shared-components/components/FSRow.vue";
+import FSSpan from "@dative-gpi/foundation-shared-components/components/FSSpan.vue";
+import FSText from "@dative-gpi/foundation-shared-components/components/FSText.vue";
+import FSSlider from "@dative-gpi/foundation-shared-components/components/FSSlider.vue";
+import FSPlayButtons from "@dative-gpi/foundation-shared-components/components/FSPlayButtons.vue";
+import FSBaseField from "@dative-gpi/foundation-shared-components/components/fields/FSBaseField.vue";
+import FSTermField from "@dative-gpi/foundation-shared-components/components/fields/FSTermField.vue";
 
 export default defineComponent({
   name: "FSInstantPicker",
   components: {
     FSCol,
+    FSRow,
     FSSpan,
     FSText,
     FSSlider,
     FSTermField,
     FSBaseField,
-    FSPlayButtons
+    FSPlayButtons,
   },
   props: {
     label: {
@@ -119,19 +117,20 @@ export default defineComponent({
     },
     modelValue: {
       type: Number,
-      required: false,
-      default: 0,
+      required: false
     },
     startDate: {
-      type: String,
-      required: true
+      type: String as PropType<string | null>,
+      required: false,
+      default: null
     },
     endDate: {
-      type: String,
-      required: true
+      type: String as PropType<string | null>,
+      required: false,
+      default: null
     },
     description: {
-      type: String,
+      type: String as PropType<string | null>,
       required: false,
       default: null
     },
@@ -164,10 +163,15 @@ export default defineComponent({
       type: Number,
       required: false,
       default: 50
+    },
+    maxWidth: {
+      type: String as PropType<string | null>,
+      required: false,
+      default: null
     }
   },
-  emits: ['update:modelValue', 'update:startDate', 'update:endDate'],
-  setup(props, { emit }) {
+  emits: ["update:modelValue", "update:startDate", "update:endDate"],
+  setup(props, { emit, expose }) {
     const { epochToShortTimeOnlyFormat, epochToShortDateFormat, epochToDayMonthShortOnly, epochToISO, epochToMonthShortTimeFormat } = useDateFormat();
     const { convert : convertTermToEpoch } = useDateExpression();
     const { isMobileSized, isExtraSmall } = useBreakpoints();
@@ -176,85 +180,99 @@ export default defineComponent({
     const lightColors = getColors(ColorEnum.Light);
     const playing = ref(false);
     const playingInterval = ref();
+    // Les bornes du curseur ; `null` sans période (période vidée dans le champ), le curseur est alors masqué.
+    const boundsOf = (): { start: number, end: number } | null => props.startDate == null || props.endDate == null
+      ? null
+      : { start: convertTermToEpoch(props.startDate), end: convertTermToEpoch(props.endDate) };
+    const bounds = ref(boundsOf());
 
-    const startTimestamp = computed(() => convertTermToEpoch(props.startDate));
-    const endTimestamp = computed(() => convertTermToEpoch(props.endDate));
-
-    const intervalTime = computed(() => {
-      const possibleIntervals = [60000, 3600000, 86400000];
-
-      const interval = possibleIntervals.find(interval => {
-        return (endTimestamp.value - startTimestamp.value) / interval < 100;
-      });
-
-      if (interval) {
-        return interval;
-      }
-      return 86400000;
+    const tickCount = computed(() => {
+      if (isExtraSmall.value) { return 3; }
+      if (isMobileSized.value) { return 4; }
+      return 5;
     });
 
-    const ticks = computed(() => {
-      const ticks: number[] = [];
-
-      const firstTick = Math.ceil(startTimestamp.value / intervalTime.value) * intervalTime.value;
-      for (let i = firstTick; i <= endTimestamp.value; i += intervalTime.value) {
-        ticks.push(i);
-      }
-      return ticks;
+    // Pour la précision, on peut rester sur l'heure ou le jour selon la plage
+    const tickPrecision = computed(() => {
+      const rangeDuration = bounds.value == null ? 0 : bounds.value.end - bounds.value.start;
+      if (rangeDuration <= 86400000 * tickCount.value) { return TimePrecision.Hours; }
+      if (rangeDuration <= 2592000000 * tickCount.value) { return TimePrecision.Days; }
+      return TimePrecision.Months;
     });
 
-    const maximumTickToShow = computed(() => {
-      if (isMobileSized.value) {
-        return 5;
-      }
-      if (isExtraSmall.value) {
-        return 4;
-      }
-      return 6;
-    });
+    const ticks = computed(() => bounds.value == null ? [] : computeTicks({
+      start: bounds.value.start,
+      end: bounds.value.end,
+      tickCount: tickCount.value,
+      precision: tickPrecision.value
+    }));
+
+    const refresh = () => {
+      bounds.value = boundsOf();
+    };
 
     const onPlayingChange = (value: boolean) => {
       playing.value = value;
     };
 
+    // Les boutons de lecture ne s'affichent qu'avec le curseur, donc avec une période.
     const onClickBackward = () => {
-      emit('update:modelValue', startTimestamp.value);
+      if (bounds.value != null) {
+        emit("update:modelValue", bounds.value.start);
+      }
     };
 
     const onClickForward = () => {
-      emit('update:modelValue', endTimestamp.value);
+      if (bounds.value != null) {
+        emit("update:modelValue", bounds.value.end);
+      }
     };
 
-    watch(() => [props.startDate, props.endDate], () => {
-      if(props.modelValue < startTimestamp.value || props.modelValue > endTimestamp.value) {
-        emit('update:modelValue', endTimestamp.value);
+    watch([() => props.startDate, () => props.endDate, () => props.modelValue], () => {
+      // Sans période, rien où ramener l'instant.
+      if (bounds.value != null && (!props.modelValue || props.modelValue < bounds.value.start || props.modelValue > bounds.value.end)) {
+        emit("update:modelValue", bounds.value.end);
       }
     }, { immediate: true });
 
+    watch([() => props.startDate, () => props.endDate], () => {
+      refresh();
+    }, { immediate: true });
+
     watch(playing, (value) => {
-      if(!value && playingInterval.value) {
-        clearInterval(playingInterval.value);
-      } else {
-        playingInterval.value = setInterval(() => {
-          if(props.modelValue + props.stepTime <= endTimestamp.value) {
-            emit('update:modelValue', props.modelValue + props.stepTime);
-          } else {
-            emit('update:modelValue', endTimestamp.value);
-            playing.value = false;
-          }
-        }, props.playingStepDuration);
+      clearInterval(playingInterval.value);
+      if (!value) {
+        return;
       }
+      playingInterval.value = setInterval(() => {
+        if (bounds.value == null) {
+          playing.value = false;
+        } else if (props.modelValue && props.modelValue + props.stepTime <= bounds.value.end) {
+          emit("update:modelValue", props.modelValue + props.stepTime);
+        } else {
+          emit("update:modelValue", bounds.value.end);
+          playing.value = false;
+        }
+      }, props.playingStepDuration);
+    });
+
+    onUnmounted(() => {
+      clearInterval(playingInterval.value);
+    });
+
+    expose({
+      refresh,
     });
 
     return {
+      props,
       ticks,
       playing,
       ColorEnum,
       lightColors,
-      intervalTime,
-      endTimestamp,
-      startTimestamp,
-      maximumTickToShow,
+      bounds,
+      TimePrecision,
+      tickPrecision,
       epochToISO,
       onPlayingChange,
       onClickForward,

@@ -2,8 +2,10 @@ import { DeviceConnectivityDetails, type DeviceConnectivityDetailsDTO } from "..
 import { DeviceStatusDetails, type DeviceStatusDetailsDTO } from "../deviceStatuses/deviceStatusDetails";
 import { DeviceOrganisationAlert, type DeviceOrganisationAlertDTO } from "./deviceOrganisationAlert";
 import { ModelStatusInfos, type ModelStatusInfosDTO } from "../modelStatuses/modelStatusInfos";
-import { type EntityType } from '@dative-gpi/foundation-shared-domain/enums';
+import { type EntityType } from "@dative-gpi/foundation-shared-domain/enums";
 import { PathCrumb, type PathCrumbDTO } from "../shared/pathCrumb";
+import { Address, type AddressDTO } from "@dative-gpi/foundation-shared-domain";
+import { SubgroupingInfos } from "../subgroupings";
 
 export class DeviceOrganisationInfos {
   id: string;
@@ -14,10 +16,12 @@ export class DeviceOrganisationInfos {
   longitude: number | null;
   articleId: string;
   articleLabel: string;
+  articleCode: string;
   modelId: string;
   modelLabel: string;
   ownerId: string | null;
   ownerLabel: string | null;
+  ownerAddress: Address | null;
   organisationId: string | null;
   managerId: string | null;
   managerName: string | null;
@@ -43,6 +47,7 @@ export class DeviceOrganisationInfos {
   connectivity: DeviceConnectivityDetails;
   alerts: DeviceOrganisationAlert[];
   worstAlert: DeviceOrganisationAlert | null;
+  subgroupings: SubgroupingInfos[];
 
   constructor(params: DeviceOrganisationInfosDTO) {
     this.id = params.id;
@@ -53,10 +58,12 @@ export class DeviceOrganisationInfos {
     this.longitude = params.longitude;
     this.articleId = params.articleId;
     this.articleLabel = params.articleLabel;
+    this.articleCode = params.articleCode;
     this.modelId = params.modelId;
     this.modelLabel = params.modelLabel;
     this.ownerId = params.ownerId;
     this.ownerLabel = params.ownerLabel;
+    this.ownerAddress = params.ownerAddress ? new Address(params.ownerAddress) : null;
     this.organisationId = params.organisationId;
     this.managerId = params.managerId;
     this.managerName = params.managerName;
@@ -83,6 +90,7 @@ export class DeviceOrganisationInfos {
     this.alerts = params.alerts.map(dto => new DeviceOrganisationAlert(dto));
     this.worstAlert = params.worstAlert != null ?
       new DeviceOrganisationAlert(params.worstAlert) : null;
+    this.subgroupings = params.subgroupings.map(dto => new SubgroupingInfos(dto));
   }
 }
 
@@ -95,10 +103,12 @@ export interface DeviceOrganisationInfosDTO {
   longitude: number | null;
   articleId: string;
   articleLabel: string;
+  articleCode: string;
   modelId: string;
   modelLabel: string;
   ownerId: string | null;
   ownerLabel: string | null;
+  ownerAddress?: AddressDTO | null;
   organisationId: string;
   managerId: string | null;
   managerName: string | null;
@@ -124,6 +134,7 @@ export interface DeviceOrganisationInfosDTO {
   connectivity: DeviceConnectivityDetailsDTO;
   alerts: DeviceOrganisationAlertDTO[];
   worstAlert: DeviceOrganisationAlertDTO | null;
+  subgroupings: SubgroupingInfos[];
 }
 
 export interface DeviceOrganisationFilters {

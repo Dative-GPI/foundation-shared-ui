@@ -1,6 +1,6 @@
 <template>
   <FSBaseDefaultDesktopView
-    v-if="$props.variant === 'default'"
+    v-if="props.variant === 'default'"
     v-bind="$attrs"
   >
     <template
@@ -15,7 +15,7 @@
   </FSBaseDefaultDesktopView>
 
   <FSBaseEntityDesktopView
-    v-if="$props.variant === 'entity'"
+    v-if="props.variant === 'entity'"
     v-bind="$attrs"
   >
     <template
@@ -48,6 +48,11 @@ export default defineComponent({
       required: false,
       default: "default"
     }
+  },
+  setup(props) {
+    return {
+      props
+    };
   }
 });
 </script>

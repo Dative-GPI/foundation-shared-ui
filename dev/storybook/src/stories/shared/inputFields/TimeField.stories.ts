@@ -1,14 +1,19 @@
-import type { Meta, StoryObj } from '@storybook/vue3';
+import { h } from "vue";
+import type { Meta, StoryObj } from '@storybook/vue3-vite';
+import { expect } from "storybook/test";
 
 import FSTimeField from "@dative-gpi/foundation-shared-components/components/fields/FSTimeField.vue";
-import FSForm from "@dative-gpi/foundation-shared-components/components/FSForm.vue";
-import FSCol from "@dative-gpi/foundation-shared-components/components/FSCol.vue";
-import FSRow from "@dative-gpi/foundation-shared-components/components/FSRow.vue";
 
-import { TimeRules } from "@dative-gpi/foundation-shared-components/models";
+import TimeFieldVariations from "./examples/TimeFieldVariations.vue";
+import TimeFieldVariationsSource from "./examples/TimeFieldVariations.vue?raw";
+import TimeFieldRules from "./examples/TimeFieldRules.vue";
+import TimeFieldRulesSource from "./examples/TimeFieldRules.vue?raw";
+
+import TimeFieldEmptiedPart from "./examples/TimeFieldEmptiedPart.vue";
+import TimeFieldEmptiedPartSource from "./examples/TimeFieldEmptiedPart.vue?raw";
 
 const meta = {
-  title: 'Foundation/Shared/Input fields/TimeField',
+  title: 'Shared/Components/Input fields/TimeField',
   component: FSTimeField,
   tags: ['autodocs'],
   argTypes: {
@@ -19,90 +24,37 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Variations: Story = {
+export const Default: Story = {
   args: {
-    args: {
-      value1: null,
-      value2: 3600,
-      value3: 691200,
-    }
-  },
-  render: (args, { argTypes }) => ({
-    components: { FSTimeField, FSCol },
-    props: Object.keys(argTypes),
-    setup() {
-      return { ...args };
-    },
-    template: `
-    <FSCol>
-      <div style="color: red" class="text-h2">DEPRECATED : use FSTimeStepField instead</div>
-      <FSTimeField
-        label="Time"
-        v-model="args.value1"
-      />
-      <div style="width: 100%; border-bottom: 2px dotted lightgrey" />
-      <FSTimeField
-        label="Required time, with description"
-        description="Description for this field"
-        :required="true"
-        v-model="args.value2"
-      />
-      <div style="width: 100%; border-bottom: 2px dotted lightgrey" />
-      <FSTimeField
-        label="Disabled time, with description"
-        description="description"
-        :disabled="true"
-        v-model="args.value3"
-      />
-    </FSCol>`
-  })
+    label: "Time"
+  }
+};
+
+export const Variations: Story = {
+  render: () => h(TimeFieldVariations),
+  parameters: { controls: { disable: true }, docs: { source: { code: TimeFieldVariationsSource } } }
 }
 
 export const Rules: Story = {
-  args: {
-    args: {
-      valid: false,
-      value1: null,
-      value2: 3660,
-      value3: null,
-      rules: TimeRules
-    }
-  },
-  render: (args, { argTypes }) => ({
-    components: { FSForm, FSTimeField, FSCol, FSRow },
-    props: Object.keys(argTypes),
-    setup() {
-      return { ...args };
-    },
-    template: `
-    <FSForm v-model="args.valid">
-      <FSCol>
-        <FSRow>
-          <div class="text-body">
-            Form validity: {{ args.valid ?? "false" }}
-          </div>
-        </FSRow>
-        <div style="width: 100%; border-bottom: 2px dotted lightgrey" />
-        <FSTimeField
-          label="Rules: required"
-          :rules="[args.rules.required()]"
-          :required="true"
-          v-model="args.value1"
-        />
-        <div style="width: 100%; border-bottom: 2px dotted lightgrey" />
-        <FSTimeField
-          label="Rules: max 120 seconds"
-          :rules="[args.rules.max(120)]"
-          v-model="args.value2"
-        />
-        <div style="width: 100%; border-bottom: 2px dotted lightgrey" />
-        <FSTimeField
-          label="Rules: required & max 7200 seconds & min 3600 seconds"
-          :rules="[args.rules.required(), args.rules.max(7200), args.rules.min(3600)]"
-          :required="true"
-          v-model="args.value3"
-        />
-      </FSCol>
-    </FSForm>`
-  })
+  render: () => h(TimeFieldRules),
+  parameters: { controls: { disable: true }, docs: { source: { code: TimeFieldRulesSource } } }
 }
+
+// Champ composé : vider une partie émet `null` et garde les autres affichées, la compléter émet la valeur entière ;
+// un `null` venu du parent (« Reset ») vide tout le champ.
+export const EmptiedPart: Story = {
+  render: () => h(TimeFieldEmptiedPart),
+  parameters: { controls: { disable: true }, docs: { source: { code: TimeFieldEmptiedPartSource } } },
+  play: async ({ canvas, userEvent }) => {
+    const time = await canvas.findByDisplayValue("3");
+    await userEvent.clear(time);
+    await expect(canvas.getByText("Value: null")).toBeVisible();
+    await expect(canvas.getByText(/^Days?$/)).toBeVisible();
+    await userEvent.type(time, "5");
+    await expect(await canvas.findByText("Value: 432000")).toBeVisible();
+    await userEvent.click(canvas.getByRole("button", { name: "Reset" }));
+    await expect(await canvas.findByText("Value: null")).toBeVisible();
+    await expect(time).toHaveValue("");
+    await expect(canvas.getByText(/^Seconds?$/)).toBeVisible();
+  }
+};

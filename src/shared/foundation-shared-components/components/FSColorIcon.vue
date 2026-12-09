@@ -1,16 +1,17 @@
 <template>
   <FSColor
     class="fs-color-icon"
-    :color="$props.color"
+    :color="props.color"
     :border="false"
     :height="actualSize"
     :width="actualSize"
+    :disableHoverStyle="true"
   >
     <FSRow
       align="center-center"
     >
       <FSIcon
-        :color="$props.color"
+        :color="props.color"
         :size="iconSize"
       >
         <slot />
@@ -78,6 +79,7 @@ export default defineComponent({
     });
 
     return {
+      props,
       actualSize,
       iconSize
     };

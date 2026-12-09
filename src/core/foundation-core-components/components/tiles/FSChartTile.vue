@@ -41,10 +41,10 @@ export default defineComponent({
     const { get : fetchChartOrganisation, entity : chartOrganisation } = useChartOrganisation();
 
     const chart = computed(() => {
-      if (props.scope == ApplicationScope.Organisation) {
+      if (props.scope === ApplicationScope.Organisation) {
         return chartOrganisation.value;
       }
-      else if (props.scope == ApplicationScope.OrganisationType) {
+      else if (props.scope === ApplicationScope.OrganisationType) {
         return chartOrganisationType.value;
       }
       else {
@@ -53,10 +53,10 @@ export default defineComponent({
     });
 
     watch(() => [props.chartId, props.scope], () => {
-      if (props.scope == ApplicationScope.Organisation) {
+      if (props.scope === ApplicationScope.Organisation) {
         fetchChartOrganisation(props.chartId);
       }
-      else if (props.scope == ApplicationScope.OrganisationType) {
+      else if (props.scope === ApplicationScope.OrganisationType) {
         fetchChartOrganisationType(props.chartId)
       }
     }, {immediate : true})

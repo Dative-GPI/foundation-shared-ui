@@ -4,9 +4,10 @@
     :wrap="false"
   >
     <FSRadioGroup
-      :values="availablePeriod"
-      :disabled="disabled"
-      v-model="selectedPeriod"
+      :values="availablePeriods"
+      :disabled="props.disabled"
+      :modelValue="actualParts.period"
+      @update:modelValue="onSelectPeriod"
     />
     <FSRow
       align="center-left"
@@ -18,37 +19,39 @@
         :vertical="true"
       />
       <FSPeriodicDailyField
-        v-if="selectedPeriod === 'daily'"
-        :disabled="disabled"
-        :modelValue="$props.modelValue.split(' ')"
-        @update:modelValue="$emit('update:modelValue', $event.join(' '))"
+        v-if="actualParts.period === CronPeriod.Daily"
+        :disabled="props.disabled"
+        :modelValue="cronParts"
+        @update:modelValue="update({ cron: $event?.join(' ') ?? null })"
       />
       <FSPeriodicWeeklyField
-        v-else-if="selectedPeriod === 'weekly'"
-        :disabled="disabled"
-        :modelValue="$props.modelValue.split(' ')"
-        @update:modelValue="$emit('update:modelValue', $event.join(' '))"
+        v-else-if="actualParts.period === CronPeriod.Weekly && cronParts"
+        :disabled="props.disabled"
+        :modelValue="cronParts"
+        @update:modelValue="update({ cron: $event?.join(' ') ?? null })"
       />
       <FSPeriodicMonthlyField
-        v-else-if="selectedPeriod === 'monthly'"
-        :disabled="disabled"
-        :modelValue="$props.modelValue.split(' ')"
-        @update:modelValue="$emit('update:modelValue', $event.join(' '))"
+        v-else-if="actualParts.period === CronPeriod.Monthly && cronParts"
+        :disabled="props.disabled"
+        :modelValue="cronParts"
+        @update:modelValue="update({ cron: $event?.join(' ') ?? null })"
       />
       <FSPeriodicYearlyField
-        v-else-if="selectedPeriod === 'yearly'"
-        :disabled="disabled"
-        :modelValue="$props.modelValue.split(' ')"
-        @update:modelValue="$emit('update:modelValue', $event.join(' '))"
+        v-else-if="actualParts.period === CronPeriod.Yearly"
+        :disabled="props.disabled"
+        :modelValue="cronParts"
+        @update:modelValue="update({ cron: $event?.join(' ') ?? null })"
       />
     </FSRow>
   </FSRow>
 </template>
 
 <script lang="ts">
-import { ref, defineComponent, type PropType, watch } from "vue";
+import { computed, defineComponent, type PropType } from "vue";
 
-import { useTranslations as useTranslationsProvider } from "@dative-gpi/bones-ui";
+import { CronPeriod } from "@dative-gpi/foundation-shared-domain/enums";
+import { availablePeriods, getCronPeriod } from "@dative-gpi/foundation-shared-components/tools";
+import { useCompositeValue } from "@dative-gpi/foundation-shared-components/composables";
 
 import FSPeriodicMonthlyField from "./FSPeriodicMonthlyField.vue";
 import FSPeriodicWeeklyField from "./FSPeriodicWeeklyField.vue";
@@ -57,6 +60,7 @@ import FSPeriodicDailyField from "./FSPeriodicDailyField.vue";
 import FSRadioGroup from "../../FSRadioGroup.vue";
 import FSDivider from "../../FSDivider.vue";
 import FSRow from "../../FSRow.vue";
+
 
 export default defineComponent({
   name: "FSPeriodicField",
@@ -71,8 +75,9 @@ export default defineComponent({
   },
   props: {
     modelValue: {
-      type: String as PropType<string>,
-      required: true
+      type: String as PropType<string | null>,
+      required: false,
+      default: null
     },
     disabled: {
       type: Boolean,
@@ -82,49 +87,33 @@ export default defineComponent({
   },
   emits: ["update:modelValue"],
   setup(props, { emit }) {
-    const { $tr } = useTranslationsProvider();
-
-    const availablePeriod = [
-      { label: $tr("ui.common.daily", "Daily")    , value: "daily"  , item: { default : "0 12 */1 * *"} },
-      { label: $tr("ui.common.weekly", "Weekly")  , value: "weekly" , item: { default : "0 12 * * 1"} },
-      { label: $tr("ui.common.monthly", "Monthly"), value: "monthly", item: { default : "0 12 1 * *"} },
-      { label: $tr("ui.common.yearly", "Yearly")  , value: "yearly" , item: { default : "0 12 1 1 *"} }
-    ];
-    
-    const selectedPeriod = ref("daily");
-
-    const getPeriod = (value: string) => {
-      const cronArray = value.split(" ");
-      if (cronArray[3] !== "*") {
-        return "yearly";
-      }
-      else if(!cronArray[2].includes("*") || cronArray[2].includes("-")) {
-        return "monthly";
-      }
-      else if(cronArray[4] !== "*") {
-        return "weekly";
-      }
-      return "daily";
-    };
-
-    watch(() => selectedPeriod.value, () => {
-      if (getPeriod(props.modelValue) === selectedPeriod.value) {
-        return;
-      }
-      const period = availablePeriod.find((item) => item.value === selectedPeriod.value);
-      if (!period) {
-        return;
-      }
-      emit('update:modelValue', period.item.default);
+    // Champ composé (période + cron) : le cron vaut `null` quand un sous-champ est vidé (nombre de jours…), et la
+    // période choisie reste affichée.
+    const { actualParts, update } = useCompositeValue<string, { period: CronPeriod, cron: string | null }>({
+      modelValue: () => props.modelValue,
+      fromValue: (value) => ({ period: value == null ? CronPeriod.Daily : getCronPeriod(value).value, cron: value }),
+      toValue: (parts) => parts.cron,
+      emit: (value) => emit("update:modelValue", value)
     });
 
-    watch(() => props.modelValue, () => {
-      selectedPeriod.value = getPeriod(props.modelValue);
-    }, { immediate: true });
+    const cronParts = computed((): string[] | null => actualParts.value.cron?.split(" ") ?? null);
+
+    // Une autre période : son cron par défaut.
+    const onSelectPeriod = (period: CronPeriod): void => {
+      const selected = availablePeriods.find((item) => item.value === period);
+      if (selected) {
+        update({ period, cron: selected.item.default });
+      }
+    };
 
     return {
-      availablePeriod,
-      selectedPeriod
+      props,
+      actualParts,
+      cronParts,
+      availablePeriods,
+      CronPeriod,
+      onSelectPeriod,
+      update
     };
   }
 });

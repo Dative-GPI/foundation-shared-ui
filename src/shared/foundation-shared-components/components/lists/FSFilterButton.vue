@@ -4,7 +4,7 @@
     v-model="expanded"
   >
     <template
-      #activator="{ props }"
+      #activator="{ props: activatorProps }"
     >
       <FSChip
         prependIcon="mdi-filter-variant"
@@ -14,7 +14,7 @@
         :color="ColorEnum.Dark"
         :clickable="true"
         :label="label"
-        v-bind="props"
+        v-bind="activatorProps"
       />
     </template>
     <FSCard
@@ -39,7 +39,8 @@
             :label="$tr('ui.common.all-values', 'All values')"
             :height="['30px', '24px']"
             :variant="getAllVariant()"
-            :color="$props.color"
+            :color="props.color"
+            align="center-left"
             :clickable="true"
             @click="onToggleAll"
           />
@@ -56,25 +57,35 @@
           <FSCol
             gap="6px"
           >
-            <FSChip
+            <template
               v-for="(filter, index) in searchedFilters"
-              class="fs-filter-button-chip"
-              :variant="getVariant(filter)"
-              :height="['30px', '24px']"
-              :color="$props.color"
-              :label="filter.text"
-              :clickable="true"
               :key="index"
-              @click="() => onToggle(filter)"
             >
-              <template
-                #default
+              <slot
+                name="custom"
+                v-bind="{ filter, toggle: () => onToggle(filter), variant: getVariant(filter) }"
               >
-                <slot
-                  v-bind="{ filter }"
-                />
-              </template>
-            </FSChip>
+                <FSChip
+                  class="fs-filter-button-chip"
+                  :variant="getVariant(filter)"
+                  :height="['30px', '24px']"
+                  :color="props.color"
+                  :label="filter.text"
+                  align="center-left"
+                  :clickable="true"
+                  :border="false"
+                  @click="() => onToggle(filter)"
+                >
+                  <template
+                    #default
+                  >
+                    <slot
+                      v-bind="{ filter }"
+                    />
+                  </template>
+                </FSChip>
+              </slot>
+            </template>
           </FSCol>
         </FSFadeOut>
       </FSCol>
@@ -85,7 +96,7 @@
 <script lang="ts">
 import { computed, defineComponent, type PropType, ref } from "vue";
 
-import { type ColorBase, ColorEnum, type FSDataTableColumn, type FSDataTableFilter } from "@dative-gpi/foundation-shared-components/models";
+import { type CardVariant, CardVariants, type ColorBase, ColorEnum, type FSDataTableColumn, type FSDataTableFilter } from "@dative-gpi/foundation-shared-components/models";
 import { useTranslations as useTranslationsProvider } from "@dative-gpi/bones-ui/composables";
 
 import FSSearchField from "../fields/FSSearchField.vue";
@@ -94,7 +105,7 @@ import FSDivider from "../FSDivider.vue";
 import FSCard from "../FSCard.vue";
 import FSChip from "../FSChip.vue";
 import FSSpan from "../FSSpan.vue";
-import FSMenu from '../FSMenu.vue';
+import FSMenu from "../FSMenu.vue";
 import FSCol from "../FSCol.vue";
 
 export default defineComponent({
@@ -153,21 +164,21 @@ export default defineComponent({
       return props.filters;
     });
 
-    const getVariant = (filter: FSDataTableFilter): "standard" | "full" | "borderless" => {
+    const getVariant = (filter: FSDataTableFilter): CardVariant => {
       if (singlePick.value || props.filters.filter(f => f.hidden).length > 0) {
         if (filter.hidden) {
-          return "borderless";
+          return CardVariants.Background;
         }
-        return "full";
+        return CardVariants.Full;
       }
-      return "borderless";
+      return CardVariants.Background;
     };
 
-    const getAllVariant = (): "standard" | "full" => {
+    const getAllVariant = (): CardVariant => {
       if (singlePick.value || props.filters.filter(f => f.hidden).length > 0) {
-        return "standard";
+        return CardVariants.Background;
       }
-      return "full";
+      return CardVariants.Full;
     };
 
     const onToggle = (filter: FSDataTableFilter): void => {
@@ -191,6 +202,7 @@ export default defineComponent({
     };
 
     return {
+      props,
       searchedFilters,
       singlePick,
       ColorEnum,

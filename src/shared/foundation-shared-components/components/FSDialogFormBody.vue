@@ -1,10 +1,10 @@
 <template>
   <template
-    v-if="!$props.validation"
+    v-if="!props.validation"
   >
     <FSForm
       ref="formRef"
-      :variant="$props.variant"
+      :variant="props.variant"
       @submit="onSubmit"
       v-model="isValidForm"
     >
@@ -23,29 +23,30 @@
             name="left-footer"
           />
           <FSRow
+            v-if="props.showCancelButton || props.showSubmitButton"
             class="fs-dialog-actions"
             align="top-right"
             :wrap="false"
           >
             <FSButton
-              v-if="$props.showCancelButton"
-              :prependIcon="$props.cancelButtonPrependIcon"
-              :appendIcon="$props.cancelButtonAppendIcon"
-              :variant="$props.cancelButtonVariant"
-              :color="$props.cancelButtonColor"
+              v-if="props.showCancelButton"
+              :prependIcon="props.cancelButtonPrependIcon"
+              :appendIcon="props.cancelButtonAppendIcon"
+              :variant="props.cancelButtonVariant"
+              :color="props.cancelButtonColor"
               :label="cancelLabel"
               @click="() => $emit('click:cancelButton', false)"
             />
             <FSButton
-              v-if="$props.showSubmitButton"
+              v-if="props.showSubmitButton"
               type="submit"
-              :prependIcon="$props.submitButtonPrependIcon"
-              :appendIcon="$props.submitButtonAppendIcon"
-              :variant="$props.submitButtonVariant"
-              :color="$props.submitButtonColor"
-              :disabled="$props.disabled"
+              :prependIcon="props.submitButtonPrependIcon"
+              :appendIcon="props.submitButtonAppendIcon"
+              :variant="props.submitButtonVariant"
+              :color="props.submitButtonColor"
+              :disabled="props.disabled"
               :label="submitLabel"
-              :load="$props.load"
+              :load="props.load"
             />
           </FSRow>
         </FSRow>
@@ -75,10 +76,10 @@
           :wrap="false"
         >
           <FSButton
-            :prependIcon="$props.validateButtonPrependIcon"
-            :appendIcon="$props.validateButtonAppendIcon"
-            :variant="$props.validateButtonVariant"
-            :color="$props.validateButtonColor"
+            :prependIcon="props.validateButtonPrependIcon"
+            :appendIcon="props.validateButtonAppendIcon"
+            :variant="props.validateButtonVariant"
+            :color="props.validateButtonColor"
             :label="validateLabel"
             @click="onValidate"
           />
@@ -98,6 +99,7 @@ import { useBreakpoints } from "@dative-gpi/foundation-shared-components/composa
 import FSFadeOut from "./FSFadeOut.vue";
 import FSButton from "./FSButton.vue";
 import FSForm from "./FSForm.vue";
+import FSCol from "./FSCol.vue";
 import FSRow from "./FSRow.vue";
 
 export default defineComponent({
@@ -106,6 +108,7 @@ export default defineComponent({
     FSFadeOut,
     FSButton,
     FSForm,
+    FSCol,
     FSRow
   },
   props: {
@@ -275,6 +278,7 @@ export default defineComponent({
     }, { immediate: true });
 
     return {
+      props,
       resetFormValidation,
       validateLabel,
       validateForm,

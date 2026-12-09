@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/vue3';
+import type { Meta, StoryObj } from '@storybook/vue3-vite';
 
 import { addComponentEmits } from '@/utils/properties';
 
@@ -6,7 +6,7 @@ import { PropertyDataType } from '@dative-gpi/foundation-shared-domain/enums';
 import FSMetaFormContent from "@dative-gpi/foundation-core-components/components/customProperties/FSMetaFormContent.vue";
 
 const meta: Meta<typeof FSMetaFormContent> = {
-  title: 'Foundation/Core/CustomProperties/MetaFormContent',
+  title: 'Core/Components/CustomProperties/MetaFormContent',
   component: FSMetaFormContent,
   tags: ['autodocs'],
   argTypes: {
@@ -130,11 +130,9 @@ export const Default: Story = {
       return { args };
     },
     template: `
-    <FSCol>
-      <FSMetaFormContent
-        v-model="args.modelValue"
-        v-bind="args"
-      />
-    </FSCol>`
+    <FSMetaFormContent
+      v-model="args.modelValue"
+      v-bind="args"
+    />`
   })
 }

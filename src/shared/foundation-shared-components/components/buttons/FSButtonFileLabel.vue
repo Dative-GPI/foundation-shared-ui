@@ -1,17 +1,19 @@
 <template>
-  <div>
+  <div
+    v-bind="rootAttrs($attrs)"
+  >
     <FSButton
       :label="$tr('ui.common.import-file', 'Import file')"
       :color="ColorEnum.Light"
       @click="onClick"
-      v-bind="$attrs"
+      v-bind="innerAttrs($attrs)"
     />
     <form>
       <input
         v-show="false"
         type="file"
         ref="input"
-        :accept="$props.accept"
+        :accept="props.accept"
         @input="onInput"
       />
     </form>
@@ -23,11 +25,13 @@ import { defineComponent, ref } from "vue";
 
 import { useFiles } from "@dative-gpi/foundation-shared-services/composables";
 import { ColorEnum } from "@dative-gpi/foundation-shared-components/models";
+import { innerAttrs, rootAttrs } from "@dative-gpi/foundation-shared-components/utils";
 
 import FSButton from "../FSButton.vue";
 
 export default defineComponent({
   name: "FSButtonFileLabel",
+  inheritAttrs: false,
   components: {
     FSButton
   },
@@ -80,6 +84,9 @@ export default defineComponent({
     };
 
     return {
+      innerAttrs,
+      rootAttrs,
+      props,
       ColorEnum,
       input,
       onClick,

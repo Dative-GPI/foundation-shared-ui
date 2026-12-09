@@ -2,7 +2,7 @@
   <FSDataTable
     :items="authTokens"
     :loading="fetchingAuthTokens"
-    :tableCode="$props.tableCode"
+    :tableCode="props.tableCode"
     :selectable="false"
     v-bind="$attrs"
   >
@@ -66,11 +66,12 @@ export default defineComponent({
 
     watch(() => props.authTokensFilters, (next, previous) => {
       if ((!next && !previous) || !_.isEqual(next, previous)) {
-        fetchAuthTokens(props.authTokensFilters ?? undefined);
+        fetchAuthTokens(props.authTokensFilters);
       }
     }, { immediate: true });
 
     return {
+      props,
       authTokens,
       fetchingAuthTokens,
       epochToLongTimeFormat

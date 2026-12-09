@@ -1,10 +1,13 @@
-import type { Meta, StoryObj } from '@storybook/vue3';
+import { h } from "vue";
+import type { Meta, StoryObj } from '@storybook/vue3-vite';
 
 import FSAutocompleteLanguage from "@dative-gpi/foundation-shared-components/components/autocompletes/FSAutocompleteLanguage.vue";
-import FSCol from "@dative-gpi/foundation-shared-components/components/FSCol.vue";
+
+import AutocompleteLanguageVariations from "./examples/AutocompleteLanguageVariations.vue";
+import AutocompleteLanguageVariationsSource from "./examples/AutocompleteLanguageVariations.vue?raw";
 
 const meta = {
-  title: 'Foundation/Shared/Autocompletes/AutocompleteLanguage',
+  title: 'Shared/Components/Autocompletes/AutocompleteLanguage',
   component: FSAutocompleteLanguage,
   tags: ['autodocs'],
   argTypes: {
@@ -15,46 +18,13 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Variations: Story = {
+export const Default: Story = {
   args: {
-    args: {
-      value1: null,
-      value2: null,
-      value3: null,
-      value4: null
-    }
-  },
-  render: (args, { argTypes }) => ({
-    components: { FSAutocompleteLanguage, FSCol },
-    props: Object.keys(argTypes),
-    setup() {
-      return { ...args };
-    },
-    template: `
-    <FSCol>
-      <FSAutocompleteLanguage
-        label="Language"
-        v-model="args.value1"
-      />
-      <div style="width: 100%; border-bottom: 2px dotted lightgrey" />
-      <FSAutocompleteLanguage
-        label="Language with toggleset disabled"
-        :toggleSetDisabled="true"
-        v-model="args.value2"
-      />
-      <div style="width: 100%; border-bottom: 2px dotted lightgrey" />
-      <FSAutocompleteLanguage
-        label="Language with multiple"
-        :multiple="true"
-        v-model="args.value3"
-      />
-      <div style="width: 100%; border-bottom: 2px dotted lightgrey" />
-      <FSAutocompleteLanguage
-        label="Language with multiple and toggleSet disabled"
-        :multiple="true"
-        :toggleSetDisabled="true"
-        v-model="args.value4"
-      />
-    </FSCol>`
-  })
+    label: "Language"
+  }
+};
+
+export const Variations: Story = {
+  render: () => h(AutocompleteLanguageVariations),
+  parameters: { controls: { disable: true }, docs: { source: { code: AutocompleteLanguageVariationsSource } } }
 }

@@ -19,29 +19,44 @@ import { aggregationTypeLabel } from "@dative-gpi/foundation-shared-components/t
 import FSAutocompleteField from "@dative-gpi/foundation-shared-components/components/fields/FSAutocompleteField.vue";
 
 export default defineComponent({
+  name: "FSAggregationSelector",
   components: {
     FSAutocompleteField
   },
   props: {
     modelValue : {
-      type: Number as PropType<AggregationType>,
-      required: false
+      type: Number as PropType<AggregationType | null>,
+      required: false,
+      default: null
     },
     label : {
       type: String,
       required: false
-    }
+    },
+    allowedAggregation: {
+      type: Array as PropType<AggregationType[] | null>,
+      required: false,
+      default: null
+    },
   },
-  emits: ['update:modelValue'],
-  setup() {
+  emits: ["update:modelValue"],
+  setup(props) {
 
     const aggregationTypeItems = computed(()=>{
-      return getEnumEntries(AggregationType).filter(f=>f.value != AggregationType.None).map((f)=>{
+      if (props.allowedAggregation != null) {
+        return props.allowedAggregation.map((f)=>{
+          return {
+            id: f,
+            label: aggregationTypeLabel(f)
+          }
+        })
+      }
+      return getEnumEntries(AggregationType).filter(f=>f.value !== AggregationType.None).map((f)=>{
         return {
           id: f.value,
           label: aggregationTypeLabel(f.value)
         }
-      })
+      });
     });
 
     return {

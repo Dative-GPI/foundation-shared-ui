@@ -2,13 +2,13 @@
   <FSDataTable
     defaultMode="iterator"
     :items="chartOrganisationTypes"
-    :itemTo="$props.itemTo"
+    :itemTo="props.itemTo"
     :loading="fetchingChartOrganisationTypes"
     :headersOptions="headersOptions"
-    :tableCode="$props.tableCode"
-    :modelValue="$props.modelValue"
-    :selectable="$props.selectable"
-    :singleSelect="$props.singleSelect"
+    :tableCode="props.tableCode"
+    :modelValue="props.modelValue"
+    :selectable="props.selectable"
+    :singleSelect="props.singleSelect"
     @update:modelValue="$emit('update:modelValue', $event)"
     v-bind="$attrs"
   >
@@ -70,29 +70,30 @@
       </FSRow>
     </template>
     <template
-      #item.modelsLabels="{ item }"
+      #item.models="{ item }"
     >
       <FSTagGroup
         variant="slide"
-        :tags="item.modelsLabels.map((d: any) => d.label)"
+        :tags="item.models.map((d: any) => d.label)"
         :showRemove="false"
       />
     </template>
     <template
-      #item.tile="{ item, toggleSelect}"
+      #item.tile="{ index, item, toggleSelect}"
     >
       <FSChartTileUI
+        :key="index"
         :label="item.label"
         :category-label="item.chartCategoryLabel"
-        :singleSelect="$props.singleSelect"
-        :selectable="$props.selectable"
+        :singleSelect="props.singleSelect"
+        :selectable="props.selectable"
         :icon="item.icon"
         :scope="item.scope"
         :imageId="item.imageId"
         :type="item.chartType"
         :modelValue="isSelected(item.id)"
         @update:modelValue="toggleSelect(item)"
-        :to="$props.itemTo && $props.itemTo(item)"
+        :to="props.itemTo && props.itemTo(item)"
       />
     </template>
   </FSDataTable>
@@ -100,7 +101,7 @@
 
 <script lang="ts">
 import { computed, defineComponent, type PropType, watch } from "vue";
-import type { RouteLocation } from "vue-router";
+import type { RouteLocationRaw } from "vue-router";
 import _ from "lodash";
 
 import { ChartType } from "@dative-gpi/foundation-shared-domain/enums";
@@ -108,7 +109,8 @@ import { getEnumEntries } from "@dative-gpi/foundation-shared-domain/tools";
 import { ColorEnum } from "@dative-gpi/foundation-shared-components/models";
 import { chartTypeLabel, chartIcon } from "@dative-gpi/foundation-shared-components/tools";
 
-import type { ChartModelLabel, ChartOrganisationTypeFilters, ChartOrganisationTypeInfos } from "@dative-gpi/foundation-core-domain/models";
+import type { ModelInfos } from "@dative-gpi/foundation-core-domain/models";
+import type { ChartOrganisationTypeFilters, ChartOrganisationTypeInfos } from "@dative-gpi/foundation-core-domain/models";
 import { useChartOrganisationTypes } from "@dative-gpi/foundation-core-services/composables";
 
 import FSChartTileUI from "@dative-gpi/foundation-shared-components/components/tiles/FSChartTileUI.vue";
@@ -138,12 +140,12 @@ export default defineComponent({
       default: null
     },
     chartOrganisationTypeFilters: {
-      type: Object as PropType<ChartOrganisationTypeFilters>,
+      type: Object as PropType<ChartOrganisationTypeFilters | null>,
       required: false,
       default: null
     },
     itemTo: {
-      type: Function as PropType<(item: ChartOrganisationTypeInfos) => Partial<RouteLocation>>,
+      type: Function as PropType<(item: ChartOrganisationTypeInfos) => RouteLocationRaw>,
       required: false
     },
     modelValue: {
@@ -167,8 +169,8 @@ export default defineComponent({
     const { entities: chartOrganisationTypes, fetching: fetchingChartOrganisationTypes, getMany: getManyChartOrganisationTypes } = useChartOrganisationTypes();
 
     const headersOptions = computed(() => ({
-      modelsLabels: {
-        fixedFilters: chartOrganisationTypes.value.map(c => c.modelsLabels).reduce((acc, models) => {
+      models: {
+        fixedFilters: chartOrganisationTypes.value.map(c => c.models).reduce((acc, models) => {
           for (const m of models) {
             if (!acc.map((m) => m.id).includes(m.id)) {
               acc.push(m);
@@ -179,17 +181,17 @@ export default defineComponent({
           value: m.id,
           text: m.label
         })).concat({
-          value: '',
-          text: '--'
+          value: "",
+          text: "--"
         }),
-        methodFilter: (value: string, items: ChartModelLabel[]) => (items.length == 0 && value == '') || (items.length  > 0 && items.some(ml => ml.id == value))
+        methodFilter: (value: string, items: ModelInfos[]) => (items.length === 0 && value === "") || (items.length  > 0 && items.some(ml => ml.id === value))
       },
       chartType: {
         fixedFilters: getEnumEntries(ChartType).map(e => ({
           value: e.value,
           text: chartTypeLabel(e.value)
         })),
-        methodFilter: (value: ChartType, item: ChartType) => value == item
+        methodFilter: (value: ChartType, item: ChartType) => value === item
       }
     }));
       
@@ -208,6 +210,7 @@ export default defineComponent({
     }, { immediate: true });
 
     return {
+      props,
       fetchingChartOrganisationTypes,
       chartOrganisationTypes,
       headersOptions,

@@ -1,12 +1,12 @@
-import type { Meta, StoryObj } from "@storybook/vue3";
-import { action } from "@storybook/addon-actions";
+import type { Meta, StoryObj } from "@storybook/vue3-vite";
+import { action } from "storybook/actions";
 
 import FSSimpleUserOrganisationsList from "@dative-gpi/foundation-core-components/components/lists/userOrganisations/FSSimpleUserOrganisationsList.vue";
 import FSSimpleList from "@dative-gpi/foundation-shared-components/components/lists/FSSimpleList.vue";
 import FSTile from "@dative-gpi/foundation-shared-components/components/tiles/FSTile.vue";
 
 const meta: Meta<typeof FSSimpleUserOrganisationsList> = {
-  title: "Foundation/Core/Lists/Simple Lists/SimpleUserOrganisationsList",
+  title: "Core/Components/Lists/Simple Lists/SimpleUserOrganisationsList",
   component: FSSimpleUserOrganisationsList,
   subcomponents: { FSSimpleList, FSTile },
   tags: ["autodocs"],

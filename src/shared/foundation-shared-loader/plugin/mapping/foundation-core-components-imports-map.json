@@ -1,13 +1,328 @@
 {
     "components": {
+        "FSTreeViewGroup": {
+            "from": "@dative-gpi/foundation-core-components/components/treeviews/FSTreeViewGroup.vue"
+        },
+        "FSTreeViewFolder": {
+            "from": "@dative-gpi/foundation-core-components/components/treeviews/FSTreeViewFolder.vue"
+        },
+        "FSEntitySelectPresetConfiguration": {
+            "from": "@dative-gpi/foundation-core-components/components/widgetConfigurations/FSEntitySelectPresetConfiguration.vue"
+        },
+        "FSBaseSelectPresetConfiguration": {
+            "from": "@dative-gpi/foundation-core-components/components/widgetConfigurations/FSBaseSelectPresetConfiguration.vue"
+        },
+        "FSBaseTitleConfiguration": {
+            "from": "@dative-gpi/foundation-core-components/components/widgetConfigurations/FSBaseTitleConfiguration.vue"
+        },
+        "FSDateSelectPresetConfiguration": {
+            "from": "@dative-gpi/foundation-core-components/components/widgetConfigurations/FSDateSelectPresetConfiguration.vue"
+        },
+        "FSAutocompleteModel": {
+            "from": "@dative-gpi/foundation-core-components/components/autocompletes/FSAutocompleteModel.vue"
+        },
+        "FSAutocompleteServiceAccountOrganisation": {
+            "from": "@dative-gpi/foundation-core-components/components/autocompletes/FSAutocompleteServiceAccountOrganisation.vue"
+        },
+        "FSAutocompleteDashboard": {
+            "from": "@dative-gpi/foundation-core-components/components/autocompletes/FSAutocompleteDashboard.vue"
+        },
+        "FSAutocompleteManufacturer": {
+            "from": "@dative-gpi/foundation-core-components/components/autocompletes/FSAutocompleteManufacturer.vue"
+        },
+        "FSAutocompleteChart": {
+            "from": "@dative-gpi/foundation-core-components/components/autocompletes/FSAutocompleteChart.vue"
+        },
+        "FSAutocompleteRole": {
+            "from": "@dative-gpi/foundation-core-components/components/autocompletes/FSAutocompleteRole.vue"
+        },
+        "FSAutocompleteUserOrganisation": {
+            "from": "@dative-gpi/foundation-core-components/components/autocompletes/FSAutocompleteUserOrganisation.vue"
+        },
+        "FSAutocompleteDataDefinition": {
+            "from": "@dative-gpi/foundation-core-components/components/autocompletes/FSAutocompleteDataDefinition.vue"
+        },
+        "FSAutocompleteServiceAccountRoleOrganisation": {
+            "from": "@dative-gpi/foundation-core-components/components/autocompletes/FSAutocompleteServiceAccountRoleOrganisation.vue"
+        },
+        "FSAutocompleteGroup": {
+            "from": "@dative-gpi/foundation-core-components/components/autocompletes/FSAutocompleteGroup.vue"
+        },
+        "FSAutocompleteGrouping": {
+            "from": "@dative-gpi/foundation-core-components/components/autocompletes/FSAutocompleteGrouping.vue"
+        },
+        "FSAutocompleteDataCategory": {
+            "from": "@dative-gpi/foundation-core-components/components/autocompletes/FSAutocompleteDataCategory.vue"
+        },
+        "FSAutocompleteOrganisationType": {
+            "from": "@dative-gpi/foundation-core-components/components/autocompletes/FSAutocompleteOrganisationType.vue"
+        },
+        "FSAutocompleteDashboardOrganisation": {
+            "from": "@dative-gpi/foundation-core-components/components/autocompletes/FSAutocompleteDashboardOrganisation.vue"
+        },
+        "FSAutocompleteLocation": {
+            "from": "@dative-gpi/foundation-core-components/components/autocompletes/FSAutocompleteLocation.vue"
+        },
+        "FSDialogSelectEntities": {
+            "from": "@dative-gpi/foundation-core-components/components/entities/FSDialogSelectEntities.vue"
+        },
+        "FSTileEntitiesList": {
+            "from": "@dative-gpi/foundation-core-components/components/entities/FSTileEntitiesList.vue"
+        },
+        "FSEntityField": {
+            "from": "@dative-gpi/foundation-core-components/components/entities/FSEntityField.vue"
+        },
+        "FSSimpleEntitiesList": {
+            "from": "@dative-gpi/foundation-core-components/components/entities/FSSimpleEntitiesList.vue"
+        },
+        "FSSelectEntitiesField": {
+            "from": "@dative-gpi/foundation-core-components/components/entities/FSSelectEntitiesField.vue"
+        },
+        "FSSelectEntitiesList": {
+            "from": "@dative-gpi/foundation-core-components/components/entities/FSSelectEntitiesList.vue"
+        },
+        "FSBaseEntitiesList": {
+            "from": "@dative-gpi/foundation-core-components/components/entities/FSBaseEntitiesList.vue"
+        },
+        "FSDataTable": {
+            "from": "@dative-gpi/foundation-core-components/components/lists/FSDataTable.vue"
+        },
+        "FSBaseChartOrganisationTypesList": {
+            "from": "@dative-gpi/foundation-core-components/components/lists/chartOrganisationTypes/FSBaseChartOrganisationTypesList.vue"
+        },
+        "FSBaseScenarioOrganisationTypesList": {
+            "from": "@dative-gpi/foundation-core-components/components/lists/scenarioOrganisationTypes/FSBaseScenarioOrganisationTypesList.vue"
+        },
+        "FSBaseConnectivityScenariosList": {
+            "from": "@dative-gpi/foundation-core-components/components/lists/connectivityScenarios/FSBaseConnectivityScenariosList.vue"
+        },
+        "FSBaseAuthTokensList": {
+            "from": "@dative-gpi/foundation-core-components/components/lists/authTokens/FSBaseAuthTokensList.vue"
+        },
+        "FSSubgroupingsChipGroup": {
+            "from": "@dative-gpi/foundation-core-components/components/lists/subgroupings/FSSubgroupingsChipGroup.vue"
+        },
+        "FSTileSubgroupingsList": {
+            "from": "@dative-gpi/foundation-core-components/components/lists/subgroupings/FSTileSubgroupingsList.vue"
+        },
+        "FSBaseSubgroupingsList": {
+            "from": "@dative-gpi/foundation-core-components/components/lists/subgroupings/FSBaseSubgroupingsList.vue"
+        },
+        "FSSimpleSubgroupingsList": {
+            "from": "@dative-gpi/foundation-core-components/components/lists/subgroupings/FSSimpleSubgroupingsList.vue"
+        },
+        "FSSimpleDashboardsList": {
+            "from": "@dative-gpi/foundation-core-components/components/lists/dashboards/FSSimpleDashboardsList.vue"
+        },
+        "FSTileDashboardsList": {
+            "from": "@dative-gpi/foundation-core-components/components/lists/dashboards/FSTileDashboardsList.vue"
+        },
+        "FSBaseDashboardsList": {
+            "from": "@dative-gpi/foundation-core-components/components/lists/dashboards/FSBaseDashboardsList.vue"
+        },
+        "FSBaseDataDefinitionsList": {
+            "from": "@dative-gpi/foundation-core-components/components/lists/dataDefinitions/FSBaseDataDefinitionsList.vue"
+        },
+        "FSTileDeviceOrganisationsList": {
+            "from": "@dative-gpi/foundation-core-components/components/lists/deviceOrganisations/FSTileDeviceOrganisationsList.vue"
+        },
+        "FSSimpleDeviceOrganisationsList": {
+            "from": "@dative-gpi/foundation-core-components/components/lists/deviceOrganisations/FSSimpleDeviceOrganisationsList.vue"
+        },
+        "FSBaseDeviceOrganisationsList": {
+            "from": "@dative-gpi/foundation-core-components/components/lists/deviceOrganisations/FSBaseDeviceOrganisationsList.vue"
+        },
+        "FSBaseCommentsList": {
+            "from": "@dative-gpi/foundation-core-components/components/lists/comments/FSBaseCommentsList.vue"
+        },
+        "FSBaseServiceAccountOrganisationsList": {
+            "from": "@dative-gpi/foundation-core-components/components/lists/serviceAccountOrganisations/FSBaseServiceAccountOrganisationsList.vue"
+        },
+        "FSSimpleServiceAccountOrganisationsList": {
+            "from": "@dative-gpi/foundation-core-components/components/lists/serviceAccountOrganisations/FSSimpleServiceAccountOrganisationsList.vue"
+        },
+        "FSBaseChartOrganisationsList": {
+            "from": "@dative-gpi/foundation-core-components/components/lists/chartOrganisations/FSBaseChartOrganisationsList.vue"
+        },
+        "FSUserOrganisationsChipGroup": {
+            "from": "@dative-gpi/foundation-core-components/components/lists/userOrganisations/FSUserOrganisationsChipGroup.vue"
+        },
+        "FSSimpleUserOrganisationsList": {
+            "from": "@dative-gpi/foundation-core-components/components/lists/userOrganisations/FSSimpleUserOrganisationsList.vue"
+        },
+        "FSTileUserOrganisationsList": {
+            "from": "@dative-gpi/foundation-core-components/components/lists/userOrganisations/FSTileUserOrganisationsList.vue"
+        },
+        "FSBaseUserOrganisationsList": {
+            "from": "@dative-gpi/foundation-core-components/components/lists/userOrganisations/FSBaseUserOrganisationsList.vue"
+        },
+        "FSTilePlaylistsList": {
+            "from": "@dative-gpi/foundation-core-components/components/lists/playlists/FSTilePlaylistsList.vue"
+        },
+        "FSSimplePlaylistsList": {
+            "from": "@dative-gpi/foundation-core-components/components/lists/playlists/FSSimplePlaylistsList.vue"
+        },
+        "FSBaseScenariosList": {
+            "from": "@dative-gpi/foundation-core-components/components/lists/scenarios/FSBaseScenariosList.vue"
+        },
+        "FSBaseScenarioOrganisationsList": {
+            "from": "@dative-gpi/foundation-core-components/components/lists/scenarioOrganisations/FSBaseScenarioOrganisationsList.vue"
+        },
+        "FSBaseChartsList": {
+            "from": "@dative-gpi/foundation-core-components/components/lists/charts/FSBaseChartsList.vue"
+        },
+        "FSBaseRoleOrganisationTypesList": {
+            "from": "@dative-gpi/foundation-core-components/components/lists/roleOrganisationTypes/FSBaseRoleOrganisationTypesList.vue"
+        },
+        "FSSimpleGroupsList": {
+            "from": "@dative-gpi/foundation-core-components/components/lists/groups/FSSimpleGroupsList.vue"
+        },
+        "FSBaseGroupsList": {
+            "from": "@dative-gpi/foundation-core-components/components/lists/groups/FSBaseGroupsList.vue"
+        },
+        "FSTileGroupsList": {
+            "from": "@dative-gpi/foundation-core-components/components/lists/groups/FSTileGroupsList.vue"
+        },
+        "FSBaseDashboardOrganisationTypesList": {
+            "from": "@dative-gpi/foundation-core-components/components/lists/dashboardOrganisationTypes/FSBaseDashboardOrganisationTypesList.vue"
+        },
+        "FSBaseDataCategoriesList": {
+            "from": "@dative-gpi/foundation-core-components/components/lists/dataCategories/FSBaseDataCategoriesList.vue"
+        },
+        "FSTileGroupingsList": {
+            "from": "@dative-gpi/foundation-core-components/components/lists/groupings/FSTileGroupingsList.vue"
+        },
+        "FSSimpleGroupingsList": {
+            "from": "@dative-gpi/foundation-core-components/components/lists/groupings/FSSimpleGroupingsList.vue"
+        },
+        "FSBaseGroupingsList": {
+            "from": "@dative-gpi/foundation-core-components/components/lists/groupings/FSBaseGroupingsList.vue"
+        },
+        "FSBaseServiceAccountRoleOrganisationsList": {
+            "from": "@dative-gpi/foundation-core-components/components/lists/serviceAccountRoleOrganisations/FSBaseServiceAccountRoleOrganisationsList.vue"
+        },
+        "FSTileLocationsList": {
+            "from": "@dative-gpi/foundation-core-components/components/lists/locations/FSTileLocationsList.vue"
+        },
+        "FSBaseLocationsList": {
+            "from": "@dative-gpi/foundation-core-components/components/lists/locations/FSBaseLocationsList.vue"
+        },
+        "FSSimpleLocationsList": {
+            "from": "@dative-gpi/foundation-core-components/components/lists/locations/FSSimpleLocationsList.vue"
+        },
+        "FSBaseRoleOrganisationsList": {
+            "from": "@dative-gpi/foundation-core-components/components/lists/roleOrganisations/FSBaseRoleOrganisationsList.vue"
+        },
+        "FSTileModelsList": {
+            "from": "@dative-gpi/foundation-core-components/components/lists/models/FSTileModelsList.vue"
+        },
+        "FSBaseModelsList": {
+            "from": "@dative-gpi/foundation-core-components/components/lists/models/FSBaseModelsList.vue"
+        },
+        "FSSimpleModelsList": {
+            "from": "@dative-gpi/foundation-core-components/components/lists/models/FSSimpleModelsList.vue"
+        },
+        "FSBaseAlertsList": {
+            "from": "@dative-gpi/foundation-core-components/components/lists/alerts/FSBaseAlertsList.vue"
+        },
+        "FSButtonAcknowledgeAlert": {
+            "from": "@dative-gpi/foundation-core-components/components/lists/alerts/FSButtonAcknowledgeAlert.vue"
+        },
+        "FSSimpleFoldersList": {
+            "from": "@dative-gpi/foundation-core-components/components/lists/folders/FSSimpleFoldersList.vue"
+        },
+        "FSBaseFoldersList": {
+            "from": "@dative-gpi/foundation-core-components/components/lists/folders/FSBaseFoldersList.vue"
+        },
+        "FSTileFoldersList": {
+            "from": "@dative-gpi/foundation-core-components/components/lists/folders/FSTileFoldersList.vue"
+        },
+        "FSGroupingTile": {
+            "from": "@dative-gpi/foundation-core-components/components/tiles/FSGroupingTile.vue"
+        },
+        "FSDashboardShallowTile": {
+            "from": "@dative-gpi/foundation-core-components/components/tiles/FSDashboardShallowTile.vue"
+        },
+        "FSSubgroupingTile": {
+            "from": "@dative-gpi/foundation-core-components/components/tiles/FSSubgroupingTile.vue"
+        },
         "FSGroupTile": {
             "from": "@dative-gpi/foundation-core-components/components/tiles/FSGroupTile.vue"
+        },
+        "FSServiceAccountOrganisationTile": {
+            "from": "@dative-gpi/foundation-core-components/components/tiles/FSServiceAccountOrganisationTile.vue"
         },
         "FSDeviceOrganisationTile": {
             "from": "@dative-gpi/foundation-core-components/components/tiles/FSDeviceOrganisationTile.vue"
         },
-        "FSDataTable": {
-            "from": "@dative-gpi/foundation-core-components/components/lists/FSDataTable.vue"
+        "FSModelTile": {
+            "from": "@dative-gpi/foundation-core-components/components/tiles/FSModelTile.vue"
+        },
+        "FSChartTile": {
+            "from": "@dative-gpi/foundation-core-components/components/tiles/FSChartTile.vue"
+        },
+        "FSDashboardOrganisationTile": {
+            "from": "@dative-gpi/foundation-core-components/components/tiles/FSDashboardOrganisationTile.vue"
+        },
+        "FSPlaylistTile": {
+            "from": "@dative-gpi/foundation-core-components/components/tiles/FSPlaylistTile.vue"
+        },
+        "FSDashboardOrganisationTypeTile": {
+            "from": "@dative-gpi/foundation-core-components/components/tiles/FSDashboardOrganisationTypeTile.vue"
+        },
+        "FSUserOrganisationTile": {
+            "from": "@dative-gpi/foundation-core-components/components/tiles/FSUserOrganisationTile.vue"
+        },
+        "FSLocationTile": {
+            "from": "@dative-gpi/foundation-core-components/components/tiles/FSLocationTile.vue"
+        },
+        "FSFolderTile": {
+            "from": "@dative-gpi/foundation-core-components/components/tiles/FSFolderTile.vue"
+        },
+        "FSDashboardExplorerElementTypeChip": {
+            "from": "@dative-gpi/foundation-core-components/components/explorers/FSDashboardExplorerElementTypeChip.vue"
+        },
+        "FSBaseDashboardsExplorer": {
+            "from": "@dative-gpi/foundation-core-components/components/explorers/FSBaseDashboardsExplorer.vue"
+        },
+        "FSBaseDevicesExplorer": {
+            "from": "@dative-gpi/foundation-core-components/components/explorers/FSBaseDevicesExplorer.vue"
+        },
+        "FSMagicField": {
+            "from": "@dative-gpi/foundation-core-components/components/fields/FSMagicField.vue"
+        },
+        "FSPlotPerField": {
+            "from": "@dative-gpi/foundation-core-components/components/fields/FSPlotPerField.vue"
+        },
+        "FSSelectDashboardEntityPreset": {
+            "from": "@dative-gpi/foundation-core-components/components/fields/FSSelectDashboardEntityPreset.vue"
+        },
+        "FSMagicConfigField": {
+            "from": "@dative-gpi/foundation-core-components/components/fields/FSMagicConfigField.vue"
+        },
+        "FSSelectDashboardDatePreset": {
+            "from": "@dative-gpi/foundation-core-components/components/fields/FSSelectDashboardDatePreset.vue"
+        },
+        "FSChatBot": {
+            "from": "@dative-gpi/foundation-core-components/components/chatbot/FSChatBot.vue"
+        },
+        "FSDialogChatBotUsageLimitBody": {
+            "from": "@dative-gpi/foundation-core-components/components/chatbot/FSDialogChatBotUsageLimitBody.vue"
+        },
+        "FSMetaValue": {
+            "from": "@dative-gpi/foundation-core-components/components/customProperties/FSMetaValue.vue"
+        },
+        "FSMetaField": {
+            "from": "@dative-gpi/foundation-core-components/components/customProperties/FSMetaField.vue"
+        },
+        "FSMetaHistory": {
+            "from": "@dative-gpi/foundation-core-components/components/customProperties/FSMetaHistory.vue"
+        },
+        "FSMetaGrid": {
+            "from": "@dative-gpi/foundation-core-components/components/customProperties/FSMetaGrid.vue"
+        },
+        "FSMetaFormContent": {
+            "from": "@dative-gpi/foundation-core-components/components/customProperties/FSMetaFormContent.vue"
         }
     },
     "directives": []

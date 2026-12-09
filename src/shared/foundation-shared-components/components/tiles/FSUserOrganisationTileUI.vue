@@ -1,8 +1,8 @@
 <template>
   <FSTile
     :activeColor="ColorEnum.Primary"
-    :width="$props.width"
-    :modelValue="$props.modelValue"
+    :width="props.width"
+    :modelValue="props.modelValue"
     v-bind="$attrs"
   >
     <FSCol
@@ -23,7 +23,7 @@
             font="text-button"
             :lineClamp="2"
           >
-            {{ $props.name }}
+            {{ props.name }}
           </FSSpan>
           <FSRow
             v-if="roleLabel"
@@ -47,8 +47,8 @@
           </FSRow>
         </FSCol>
         <FSImage
-          v-if="$props.imageId"
-          :imageId="$props.imageId"
+          v-if="props.imageId"
+          :imageId="props.imageId"
           :width="imageSize"
         />
       </FSRow>
@@ -65,6 +65,7 @@ import { ColorEnum } from "@dative-gpi/foundation-shared-components/models";
 
 import FSImage from "../FSImage.vue";
 import FSSpan from "../FSSpan.vue";
+import FSIcon from "../FSIcon.vue";
 import FSTile from "./FSTile.vue";
 import FSCol from "../FSCol.vue";
 import FSRow from "../FSRow.vue";
@@ -74,6 +75,7 @@ export default defineComponent({
   components: {
     FSImage,
     FSSpan,
+    FSIcon,
     FSTile,
     FSCol,
     FSRow
@@ -148,6 +150,7 @@ export default defineComponent({
     });
 
     return {
+      props,
       ColorEnum,
       imageSize,
       infoWidth,

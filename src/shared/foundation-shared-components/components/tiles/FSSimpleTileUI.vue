@@ -1,9 +1,10 @@
 <template>
   <FSTile 
-    :activeColor="$props.activeColor"
-    :bottomColor="$props.bottomColor"
-    :width="$props.width"
-    :modelValue="$props.modelValue"
+    :activeColor="props.activeColor"
+    :bottomColor="props.bottomColor"
+    :width="props.width"
+    :modelValue="props.modelValue"
+    @update:modelValue="$emit('update:modelValue', $event)"
     v-bind="$attrs"
   >
     <FSCol
@@ -27,13 +28,13 @@
               font="text-button"
               :lineClamp="2"
             >
-              {{ $props.label }}
+              {{ props.label }}
             </FSSpan>
             <FSSpan
               font="text-overline"
               variant="soft"
             >
-              {{ $props.code }}
+              {{ props.code }}
             </FSSpan>
           </FSCol>
           <slot
@@ -42,18 +43,18 @@
           />
         </FSCol>
         <FSImage
-          v-if="$props.imageId"
-          :imageId="$props.imageId"
+          v-if="props.imageId"
+          :imageId="props.imageId"
           :height="imageSize"
           :width="imageSize"
         />
         <FSIconCard
-          v-else-if="$props.icon"
-          :backgroundVariant="$props.iconBackgroundVariant"
-          :backgroundColor="$props.iconBackgroundColor"
-          :iconColor="$props.iconColor"
-          :border="$props.iconBorder"
-          :icon="$props.icon"
+          v-else-if="props.icon"
+          :backgroundVariant="props.iconBackgroundVariant"
+          :backgroundColor="props.iconBackgroundColor"
+          :iconColor="props.iconColor"
+          :border="props.iconBorder"
+          :icon="props.icon"
           :size="imageSize"
         />
       </FSRow>
@@ -128,7 +129,7 @@ export default defineComponent({
       default: ColorEnum.Primary
     },
     bottomColor: {
-      type: [Array, String] as PropType<ColorBase | ColorBase[]>,
+      type: [Array, String] as PropType<ColorBase | ColorBase[] | null>,
       required: false,
       default: ColorEnum.Light
     },
@@ -143,11 +144,12 @@ export default defineComponent({
       default: false
     }
   },
+  emits: ["update:modelValue"],
   setup(props) {
     const { isMobileSized } = useBreakpoints();
 
     const iconBackgroundColor = computed((): ColorBase | ColorBase[] => {
-      return props.iconBackgroundColor ? props.bottomColor : ColorEnum.Background;
+      return props.iconBackgroundColor ?? ColorEnum.Background;
     });
 
     const imageSize = computed((): number => {
@@ -159,6 +161,7 @@ export default defineComponent({
     });
 
     return {
+      props,
       iconBackgroundColor,
       ColorEnum,
       imageSize,

@@ -1,10 +1,16 @@
-import type { Meta, StoryObj } from '@storybook/vue3';
+import { h } from "vue";
+import type { Meta, StoryObj } from '@storybook/vue3-vite';
+import { expect } from "storybook/test";
+
+import { AggregationType } from "@dative-gpi/foundation-shared-domain/enums";
 
 import FSAggregationSelector from "@dative-gpi/foundation-shared-components/components/selects/chartSelectors/FSAggregationSelector.vue";
-import FSCol from "@dative-gpi/foundation-shared-components/components/FSCol.vue";
+
+import AggregationSelectorVariations from "./examples/AggregationSelectorVariations.vue";
+import AggregationSelectorVariationsSource from "./examples/AggregationSelectorVariations.vue?raw";
 
 const meta = {
-  title: 'Foundation/Shared/Selects/AggregationSelector',
+  title: 'Shared/Components/Selects/AggregationSelector',
   component: FSAggregationSelector,
   tags: ['autodocs'],
   argTypes: {
@@ -15,23 +21,21 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
+export const Default: Story = {
+  args: {}
+};
+
 export const Variations: Story = {
-  args: {
-    args: {
-      value: null,
-    }
-  },
-  render: (args, { argTypes }) => ({
-    components: { FSAggregationSelector, FSCol },
-    props: Object.keys(argTypes),
-    setup() {
-      return { ...args };
-    },
-    template: `
-    <FSCol>
-      <FSAggregationSelector
-        v-model="args.value"
-      />
-    </FSCol>`
-  })
+  render: () => h(AggregationSelectorVariations),
+  parameters: { controls: { disable: true }, docs: { source: { code: AggregationSelectorVariationsSource } } }
 }
+
+// Une agrégation est un nombre (`AggregationType`) : le champ l'affiche sans avertissement de Vue.
+export const Selected: Story = {
+  args: {
+    modelValue: AggregationType.Sum
+  },
+  play: async ({ canvas }) => {
+    await expect(await canvas.findByText("Sum")).toBeVisible();
+  }
+};

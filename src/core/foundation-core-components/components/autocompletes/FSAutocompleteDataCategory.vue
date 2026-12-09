@@ -1,12 +1,12 @@
 <template>
   <FSAutocompleteField
-    :label="$props.label ?? $tr('ui.common.data-category', 'Data category')"
-    :toggleSet="!$props.toggleSetDisabled && toggleSet"
-    :multiple="$props.multiple"
+    :label="props.label ?? $tr('ui.common.data-category', 'Data category')"
+    :toggleSet="!props.toggleSetDisabled && toggleSet"
+    :multiple="props.multiple"
     :placeholder="placeholder"
-    :items="dataCategories"
+    :items="items"
     :loading="loading"
-    :modelValue="$props.modelValue"
+    :modelValue="props.modelValue"
     @update:modelValue="onUpdate"
     v-bind="$attrs"
   >
@@ -27,20 +27,20 @@
       />
     </template>
     <template
-      #toggle-set-item="props"
+      #toggle-set-item="toggleSetItemProps"
     >
       <FSButton
-        :variant="props.getVariant(props.item)"
-        :color="props.getColor(props.item)"
-        :class="props.getClass(props.item)"
-        :label="props.item.label"
-        @click="props.toggle(props.item)"
+        :variant="toggleSetItemProps.getVariant(toggleSetItemProps.item)"
+        :color="toggleSetItemProps.getColor(toggleSetItemProps.item)"
+        :class="toggleSetItemProps.getClass(toggleSetItemProps.item)"
+        :label="toggleSetItemProps.item.label"
+        @click="toggleSetItemProps.toggle(toggleSetItemProps.item)"
       >
         <template
           #append
         >
           <FSChip
-            v-if="props.item.correlated"
+            v-if="toggleSetItemProps.item.correlated"
             prependIcon="mdi-link"
             :label="$tr('autocomplete.data-category.linked','Linked')"
             :color="ColorEnum.Success"
@@ -79,7 +79,7 @@ export default defineComponent({
   },
   props: {
     dataCategoriesFilters: {
-      type: Object as PropType<DataCategoryFilters>,
+      type: Object as PropType<DataCategoryFilters | null>,
       required: false,
       default: null
     },
@@ -121,8 +121,17 @@ export default defineComponent({
     });
 
     const fetch = (search: string | null) => {
-      return getManyDataCategories({ ...props.dataCategoriesFilters, search: search ?? undefined });
+      return getManyDataCategories({ ...props.dataCategoriesFilters, search: search });
     };
+
+    const items = computed(() => dataCategories.value.map((dataCategory) => {
+      const modelsLabel = dataCategory.models.map((m) => m.label).join(", ");
+      return {
+        id: dataCategory.id,
+        label: modelsLabel ? `${dataCategory.label} (${modelsLabel})` : dataCategory.label,
+        correlated: dataCategory.correlated
+      };
+    }));
 
     const { toggleSet, init, onUpdate } = useAutocomplete(
       dataCategories,
@@ -132,7 +141,8 @@ export default defineComponent({
     );
 
     return {
-      dataCategories,
+      props,
+      items,
       placeholder,
       ColorEnum,
       toggleSet,

@@ -3,9 +3,9 @@
     defaultMode="iterator"
     :loading="fetchingLocations"
     :items="locations"
-    :selectable="$props.selectable"
-    :tableCode="tableCode"
-    :modelValue="$props.modelValue"
+    :selectable="props.selectable"
+    :tableCode="props.tableCode"
+    :modelValue="props.modelValue"
     @update:modelValue="$emit('update:modelValue', $event)"
     v-bind="$attrs"
   >
@@ -27,17 +27,18 @@
     </template>
 
     <template
-      #item.tile="{ item, toggleSelect }"
+      #item.tile="{ index, item, toggleSelect }"
     >
       <FSLocationTileUI
+        :key="index"
         v-bind="item"
         :bottomColor="item.colors"
-        :address="item.address.placeLabel"
-        :selectable="$props.selectable"
-        :singleSelect="singleSelect"
+        :selectable="props.selectable"
+        :singleSelect="props.singleSelect"
         :modelValue="isSelected(item.id)"
-        :to="$props.itemTo && $props.itemTo(item)"
+        :to="props.itemTo && props.itemTo(item)"
         @update:modelValue="toggleSelect(item)"
+        :address="item.address.formattedAddress"
       />
     </template>
   </FSDataTable>
@@ -45,7 +46,7 @@
 
 <script lang="ts">
 import _ from "lodash";
-import type { RouteLocation } from "vue-router";
+import type { RouteLocationRaw } from "vue-router";
 import { defineComponent, type PropType, watch } from "vue";
 
 import { useLocations } from "@dative-gpi/foundation-core-services/composables";
@@ -70,7 +71,7 @@ export default defineComponent({
       default: null
     },
     locationsFilters: {
-      type: Object as PropType<LocationFilters>,
+      type: Object as PropType<LocationFilters | null>,
       required: false,
       default: null
     },
@@ -80,7 +81,7 @@ export default defineComponent({
       default: true
     },
     itemTo: {
-      type: Function as PropType<(item: LocationInfos) => Partial<RouteLocation>>,
+      type: Function as PropType<(item: LocationInfos) => RouteLocationRaw>,
       required: false
     },
     singleSelect: {
@@ -109,6 +110,7 @@ export default defineComponent({
     };
 
     return {
+      props,
       fetchingLocations,
       isSelected,
       locations

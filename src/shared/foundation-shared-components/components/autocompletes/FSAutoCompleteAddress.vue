@@ -1,14 +1,14 @@
 <template>
   <FSAutocompleteField
-    :label="$props.label ?? $tr('ui.common.address', 'Address')"
+    :label="props.label ?? $tr('ui.common.address', 'Address')"
     :clearable="false"
     :toggleSet="false"
     :multiple="false"
     :items="items"
     :customFilter="(_label: string, _query: string, item: any) => {
-      return item.value !== $props.modelValue?.placeId;
+      return item.value !== props.modelValue?.placeId;
     }"
-    :modelValue="$props.modelValue?.placeId"
+    :modelValue="props.modelValue?.placeId"
     @update:modelValue="onUpdate"
     v-model:search="search"
     v-bind="$attrs"
@@ -16,7 +16,7 @@
 </template>
 
 <script lang="ts">
-import { computed, defineComponent, ref } from "vue";
+import { computed, defineComponent, type PropType, ref } from "vue";
 
 import { type Address, type Place } from "@dative-gpi/foundation-shared-domain/models";
 import { useAutocomplete } from "@dative-gpi/foundation-shared-components/composables";
@@ -26,18 +26,18 @@ import { useAddress } from "../../composables/useAddress";
 import FSAutocompleteField from "@dative-gpi/foundation-shared-components/components/fields/FSAutocompleteField.vue";
 
 export default defineComponent({
-  name: "FSAutocompleteAddress",
+  name: "FSAutoCompleteAddress",
   components: {
     FSAutocompleteField
   },
   props: {
     modelValue: {
-      type: Object as () => Address | null,
+      type: Object as PropType<Address | null>,
       required: false,
       default: null
     },
     label: {
-      type: String,
+      type: String as PropType<string | null>,
       required: false,
       default: null
     }
@@ -99,6 +99,7 @@ export default defineComponent({
     };
 
     return {
+      props,
       places,
       items,
       search,

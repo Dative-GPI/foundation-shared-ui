@@ -15,7 +15,7 @@ export class UserOrganisationDetails extends UserOrganisationInfos {
 
     constructor(params: UserOrganisationDetailsDTO) {
         super(params);
-        
+
         this.mainDashboardType = params.mainDashboardType as DashboardType;
         this.mainDashboardId = params.mainDashboardId;
         this.mainDashboardLabel = params.mainDashboardLabel;
@@ -44,6 +44,7 @@ export interface CreateUserOrganisationDTO {
     phoneNumber: string;
     firstName: string;
     lastName: string;
+    startOnKioskMode: boolean;
     tags: string[];
 }
 
@@ -52,6 +53,7 @@ export interface UpdateUserOrganisationDTO {
     roleId: string | null;
     mainDashboardType: DashboardType;
     mainDashboardId: string | null;
+    startOnKioskMode: boolean;
     tags: string[];
 }
 

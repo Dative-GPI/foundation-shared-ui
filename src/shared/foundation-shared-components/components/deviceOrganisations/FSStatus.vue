@@ -5,22 +5,22 @@
     location="bottom center"
   >
     <template
-      #activator="{ props }"
+      #activator="{ props: activatorProps }"
     >
       <FSColorIcon
         class="fs-stopclick"
-        :size="$props.size"
-        :color="$props.statusGroup.color"
-        :padding="$props.padding"
+        :size="props.size"
+        :color="color"
+        :padding="props.padding"
         @click.prevent.stop
-        v-bind="props"
+        v-bind="activatorProps"
       >
-        {{ $props.statusGroup.icon }}
+        {{ icon }}
       </FSColorIcon>
     </template>
     <FSStatusCard
-      :modelStatus="$props.modelStatus"
-      :statusGroup="$props.statusGroup"
+      :modelStatus="props.modelStatus"
+      :statusGroup="props.statusGroup"
       @close="menu = false"
     />
   </FSMenu>
@@ -28,13 +28,13 @@
 
 <script lang="ts">
 import type { PropType} from "vue";
-import { defineComponent, ref } from "vue";
+import { computed, defineComponent, ref } from "vue";
 
-import type { FSDeviceStatusGroup, FSModelStatus } from "@dative-gpi/foundation-shared-components/models";
+import { ColorEnum, type FSDeviceStatusGroup, type FSModelStatus } from "@dative-gpi/foundation-shared-components/models";
 
 import FSStatusCard from "./FSStatusCard.vue";
 import FSColorIcon from "../FSColorIcon.vue";
-import FSMenu from '../FSMenu.vue';
+import FSMenu from "../FSMenu.vue";
 
 export default defineComponent({
   name: "FSStatus",
@@ -61,11 +61,22 @@ export default defineComponent({
       default: "8px"
     }
   },
-  setup() {
+  setup(props) {
     const menu = ref(false);
 
+    const icon = computed((): string => {
+      return props.statusGroup.icon || "mdi-information-outline";
+    });
+
+    const color = computed((): string => {
+      return props.statusGroup.color || ColorEnum.Dark;
+    });
+
     return {
-      menu
+      props,
+      menu,
+      icon,
+      color
     };
   }
 });

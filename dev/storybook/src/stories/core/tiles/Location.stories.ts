@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/vue3';
+import type { Meta, StoryObj } from '@storybook/vue3-vite';
 
 import FSTile from '@dative-gpi/foundation-shared-components/components/tiles/FSTile.vue';
 import FSLocationTileUI from '@dative-gpi/foundation-shared-components/components/tiles/FSLocationTileUI.vue';
@@ -6,7 +6,7 @@ import FSLocationTile from '@dative-gpi/foundation-core-components/components/ti
 import { addComponentEmits, addSubcomponentsArgTypes } from '@/utils/properties';
 
 const meta: Meta<typeof FSLocationTile> = {
-  title: 'Foundation/Core/Tiles/Location',
+  title: 'Core/Components/Tiles/Location',
   component: FSLocationTile,
   tags: ['autodocs'],
   argTypes: {

@@ -3,9 +3,9 @@
     defaultMode="iterator"
     :loading="fetchingGroups"
     :items="groups"
-    :selectable="$props.selectable"
-    :tableCode="$props.tableCode"
-    :modelValue="$props.modelValue"
+    :selectable="props.selectable"
+    :tableCode="props.tableCode"
+    :modelValue="props.modelValue"
     @update:modelValue="$emit('update:modelValue', $event)"
     v-bind="$attrs"
   >
@@ -53,10 +53,11 @@
       />
     </template>
     <template
-      #item.tile="{ item, toggleSelect }"
+      #item.tile="{ index, item, toggleSelect }"
     >
       <FSGroupTileUI
-        :selectable="$props.selectable"
+        :key="index"
+        :selectable="props.selectable"
         :modelValue="isSelected(item.id)"
         @update:modelValue="toggleSelect(item)"
         v-bind="item"
@@ -97,7 +98,7 @@ export default defineComponent({
       default: null
     },
     groupsFilters: {
-      type: Object as PropType<GroupFilters>,
+      type: Object as PropType<GroupFilters | null>,
       required: false,
       default: null
     },
@@ -127,6 +128,7 @@ export default defineComponent({
     }, { immediate: true });
 
     return {
+      props,
       fetchingGroups,
       groups,
       isSelected

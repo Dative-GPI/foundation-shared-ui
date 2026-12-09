@@ -1,14 +1,16 @@
-import type { Meta, StoryObj } from '@storybook/vue3';
+import { h } from "vue";
+import type { Meta, StoryObj } from '@storybook/vue3-vite';
 import { addComponentEmits, addSubcomponentsArgTypes } from '@/utils/properties';
 
 import { VMenu } from 'vuetify/components';
 import FSMenu from '@dative-gpi/foundation-shared-components/components/FSMenu.vue';
 import FSInformationsMenu from '@dative-gpi/foundation-shared-components/components/FSInformationsMenu.vue';
-import FSCard from '@dative-gpi/foundation-shared-components/components/FSCard.vue';
-import FSText from '@dative-gpi/foundation-shared-components/components/FSText.vue';
+
+import InformationsMenuInCardInformationsMenu from "./examples/InformationsMenuInCardInformationsMenu.vue";
+import InformationsMenuInCardInformationsMenuSource from "./examples/InformationsMenuInCardInformationsMenu.vue?raw";
 
 const meta: Meta<typeof FSInformationsMenu> = {
-  title: 'Foundation/Shared/InformationsMenu',
+  title: 'Shared/Components/Menu/InformationsMenu',
   component: FSInformationsMenu,
   tags: ['autodocs'],
   argTypes: {
@@ -38,34 +40,6 @@ export const Default: Story = {
 };
 
 export const InCardInformationsMenu: Story = {
-  render: (args) => ({
-    components: {
-      FSInformationsMenu,
-      FSText,
-      FSCard
-    },
-    setup() {
-      return { args };
-    },
-    template: `
-    <FSCard
-      width="120"
-      padding="8"
-    >
-      <FSText
-        :lineClamp="2"
-      >
-        I am a card with a really helpful text content.
-      </FSText>
-      <template #top-right>
-        <FSInformationsMenu
-          v-bind="args"
-        />
-      </template>
-    </FSCard>
-    `
-  }),
-  args: {
-    content: "I am an helpful text content. Allowed through 4 lines.",
-  },
+  render: () => h(InformationsMenuInCardInformationsMenu),
+  parameters: { controls: { disable: true }, docs: { source: { code: InformationsMenuInCardInformationsMenuSource } } }
 };

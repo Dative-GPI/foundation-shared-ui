@@ -1,5 +1,8 @@
 {
   "name": "@dative-gpi/foundation-admin-components",
+  "repository" : {
+    "url": "https://github.com/Dative-GPI/foundation-shared-ui.git"
+  },
   "sideEffects": false,
   "version": "1.0.0",
   "description": "",
@@ -13,7 +16,7 @@
     "@dative-gpi/foundation-admin-domain": "1.0.0",
     "@dative-gpi/foundation-admin-services": "1.0.0",
     "color": "4.2.3",
-    "vue": "3.4.38"
+    "vue": "3.5.26"
   },
   "devDependencies": {
     "@types/color": "3.0.6",

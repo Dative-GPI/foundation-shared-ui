@@ -1,4 +1,4 @@
-import type { StoryObj } from '@storybook/vue3';
+import type { StoryObj } from '@storybook/vue3-vite';
 
 import FSButton from "@dative-gpi/foundation-shared-components/components/FSButton.vue";
 import FSText from "@dative-gpi/foundation-shared-components/components/FSText.vue";
@@ -9,7 +9,7 @@ import { useAppTimeZone, useDateFormat } from "@dative-gpi/foundation-shared-ser
 import { isoToEpoch } from "@dative-gpi/foundation-shared-domain/tools";
 
 const meta = {
-  title: 'Foundation/Shared/Global/DateTimes',
+  title: 'Shared/Components/Global/DateTimes',
   tags: ['autodocs'],
   argTypes: {
     onClick: { action: 'clicked' }
@@ -45,9 +45,9 @@ export const DefaultTheme: Story = {  args: {
         }
     }
   },
-  render: (args, { argTypes }) => ({
+  render: (args) => ({
     components: { FSCol, FSRow, FSButton, FSText },
-    props: Object.keys(argTypes),
+    props: Object.keys(args),
     setup() {
       return { ...args };
     },

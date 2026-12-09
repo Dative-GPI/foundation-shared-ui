@@ -20,10 +20,10 @@
     />
     <FSText
       variant="soft"
-      :font="$props.font"
+      :font="props.font"
     >
       <slot>
-        {{ $props.label }}
+        {{ props.label }}
       </slot>
     </FSText>
     <FSCol
@@ -41,11 +41,15 @@ import { useColors, useSlots } from "@dative-gpi/foundation-shared-components/co
 import { sizeToVar } from "@dative-gpi/foundation-shared-components/utils";
 
 import FSText from "./FSText.vue";
+import FSCol from "./FSCol.vue";
+import FSRow from "./FSRow.vue";
 
 export default defineComponent({
   name: "FSDivider",
   components: {
-    FSText
+    FSText,
+    FSCol,
+    FSRow
   },
   props: {
     label: {
@@ -59,7 +63,7 @@ export default defineComponent({
       default: "100%"
     },
     font: {
-      type: String as PropType<"text-h1" | "text-h2" | "text-h3" | "text-h4" | "text-body" | "text-button" | "text-overline">,
+      type: String as PropType<"text-h1" | "text-h2" | "text-h3" | "text-body" | "text-button" | "text-overline">,
       required: false,
       default: "text-body"
     },
@@ -107,6 +111,7 @@ export default defineComponent({
     });
 
     return {
+      props,
       isEmpty,
       style
     };

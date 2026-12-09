@@ -2,8 +2,8 @@
   <FSTile
     :activeColor="ColorEnum.Primary"
     :bottomColor="ColorEnum.Primary"
-    :width="$props.width"
-    :modelValue="$props.modelValue"
+    :width="props.width"
+    :modelValue="props.modelValue"
     v-bind="$attrs"
   >
     <FSCol
@@ -27,27 +27,27 @@
               font="text-button"
               :lineClamp="2"
             >
-              {{ $props.label }}
+              {{ props.label }}
             </FSSpan>
             <FSSpan
               font="text-overline"
               variant="soft"
             >
-              {{ $props.code }}
+              {{ props.code }}
             </FSSpan>
           </FSCol>
           <FSStatusesRow
-            :deviceConnectivity="$props.deviceConnectivity"
-            :deviceWorstAlert="$props.deviceWorstAlert"
+            :deviceConnectivity="props.deviceConnectivity"
+            :deviceWorstAlert="props.deviceWorstAlert"
             :deviceStatuses="singleDeviceStatuses"
             :modelStatuses="singleModelStatuses"
-            :deviceAlerts="$props.deviceAlerts"
-            :alertTo="$props.alertTo"
+            :deviceAlerts="props.deviceAlerts"
+            :alertTo="props.alertTo"
           />
         </FSCol>
         <FSImage
-          v-if="$props.imageId"
-          :imageId="$props.imageId"
+          v-if="props.imageId"
+          :imageId="props.imageId"
           :width="imageSize"
         />
       </FSRow>
@@ -66,6 +66,7 @@
 
 <script lang="ts">
 import { computed, defineComponent, type PropType } from "vue";
+import { type RouteLocationRaw } from "vue-router";
 
 import { ColorEnum, type FSModelStatus, type FSDeviceStatus, type FSDeviceAlert, type FSDeviceConnectivity } from "@dative-gpi/foundation-shared-components/models";
 import { useBreakpoints } from "@dative-gpi/foundation-shared-components/composables";
@@ -108,12 +109,12 @@ export default defineComponent({
       default: null
     },
     deviceConnectivity: {
-      type: Object as PropType<FSDeviceConnectivity>,
+      type: Object as PropType<FSDeviceConnectivity | null>,
       required: false,
       default: null
     },
     deviceWorstAlert: {
-      type: Object as PropType<FSDeviceAlert>,
+      type: Object as PropType<FSDeviceAlert | null>,
       required: false,
       default: null
     },
@@ -124,16 +125,14 @@ export default defineComponent({
     },
     modelStatuses: {
       type: Array as PropType<FSModelStatus[]>,
-      required: true,
-      default: () => []
+      required: true
     },
     deviceStatuses: {
       type: Array as PropType<FSDeviceStatus[]>,
-      required: true,
-      default: () => []
+      required: true
     },
     alertTo: {
-      type: Function,
+      type: [Function, null] as PropType<((alertId: string) => RouteLocationRaw) | null>,
       required: false,
       default: null
     },
@@ -153,13 +152,10 @@ export default defineComponent({
 
     const singleModelStatuses = computed((): FSModelStatus[] => {
       return props.modelStatuses.filter(modelStatus => {
-        if (modelStatus.groupById != null) {
+        if (modelStatus.visible === false
+          || modelStatus.groupById != null
+          || (!modelStatus.showDefault && !props.deviceStatuses.some(deviceStatus => deviceStatus.modelStatusId === modelStatus.id))) {
           return false;
-        }
-        if (!modelStatus.showDefault) {
-          if (!props.deviceStatuses.some(deviceStatus => deviceStatus.modelStatusId === modelStatus.id)) {
-            return false;
-          }
         }
         return true;
       }).slice(0, 5).sort((a, b) => a.index - b.index);
@@ -173,6 +169,9 @@ export default defineComponent({
 
     const carouselModelStatuses = computed((): FSModelStatus[] => {
       return props.modelStatuses.filter(modelStatus => {
+        if (modelStatus.visible === false) {
+          return false;
+        }
         if (modelStatus.groupById == null) {
           return false;
         }
@@ -203,6 +202,7 @@ export default defineComponent({
     });
 
     return {
+      props,
       carouselDeviceStatuses,
       carouselModelStatuses,
       singleDeviceStatuses,

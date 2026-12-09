@@ -4,10 +4,10 @@
     :loading="fetchingChartOrganisationTypes || fetchingChartOrganisations"
     :headersOptions="headersOptions"
     :items="charts"
-    :selectable="$props.selectable"
-    :singleSelect="$props.singleSelect"
-    :tableCode="$props.tableCode"
-    :modelValue="$props.modelValue"
+    :selectable="props.selectable"
+    :singleSelect="props.singleSelect"
+    :tableCode="props.tableCode"
+    :modelValue="props.modelValue"
     @update:modelValue="onSelect"
     v-bind="$attrs"
   >
@@ -69,25 +69,26 @@
       </FSRow>
     </template>
     <template
-      #item.modelsLabels="{ item }"
+      #item.scope="{ item }"
     >
-      <FSTagGroup
-        :showRemove="false"
-        :tags="item.modelsLabels.map((d: any) => d.label)"
+      <FSChip
+        :label="applicationScopeLabel(item.scope)"
+        :color="ColorEnum.Light"
       />
     </template>
     <template
-      #item.tile="{ item }"
+      #item.tile="{ index, item }"
     >
       <FSChartTileUI
+        :key="index"
         :label="item.label"
         :categoryLabel="item.chartCategoryLabel"
         :icon="item.icon"
         :imageId="item.imageId"
         :type="item.chartType"
         :scope="item.scope"
-        :singleSelect="$props.singleSelect"
-        :selectable="$props.selectable"
+        :singleSelect="props.singleSelect"
+        :selectable="props.selectable"
         :modelValue="isSelected(item.id)"
         @update:modelValue="update(item.id)"
       />
@@ -99,18 +100,21 @@
 import { defineComponent, type PropType, watch, computed } from "vue";
 import _ from "lodash";
 
-import { ChartType } from "@dative-gpi/foundation-shared-domain/enums";
+import { chartTypeLabel, chartIcon, applicationScopeLabel } from "@dative-gpi/foundation-shared-components/tools";
+import { ChartOrigin, ChartType } from "@dative-gpi/foundation-shared-domain/enums";
 import { getEnumEntries } from "@dative-gpi/foundation-shared-domain/tools";
 import { ColorEnum } from "@dative-gpi/foundation-shared-components/models";
-import { chartTypeLabel, chartIcon } from "@dative-gpi/foundation-shared-components/tools";
 
-import type { ChartModelLabel, ChartOrganisationFilters, ChartOrganisationTypeFilters } from "@dative-gpi/foundation-core-domain/models";
+import type { ModelInfos } from "@dative-gpi/foundation-core-domain/models";
+import type { ChartOrganisationFilters, ChartOrganisationTypeFilters } from "@dative-gpi/foundation-core-domain/models";
 import { useChartOrganisations, useChartOrganisationTypes } from "@dative-gpi/foundation-core-services/composables";
 
 import FSChartTileUI from "@dative-gpi/foundation-shared-components/components/tiles/FSChartTileUI.vue";
 import FSTagGroup from "@dative-gpi/foundation-shared-components/components/FSTagGroup.vue";
 import FSImage from "@dative-gpi/foundation-shared-components/components/FSImage.vue";
 import FSIcon from "@dative-gpi/foundation-shared-components/components/FSIcon.vue";
+import FSChip from "@dative-gpi/foundation-shared-components/components/FSChip.vue";
+import FSText from "@dative-gpi/foundation-shared-components/components/FSText.vue";
 import FSRow from "@dative-gpi/foundation-shared-components/components/FSRow.vue";
 
 import FSDataTable from "../FSDataTable.vue";
@@ -122,6 +126,8 @@ export default defineComponent({
     FSDataTable,
     FSTagGroup,
     FSImage,
+    FSText,
+    FSChip,
     FSIcon,
     FSRow
   },
@@ -132,12 +138,12 @@ export default defineComponent({
       default: null
     },
     chartOrganisationFilters: {
-      type: Object as PropType<ChartOrganisationFilters>,
+      type: Object as PropType<ChartOrganisationFilters | null>,
       required: false,
       default: null
     },
     chartOrganisationTypeFilters: {
-      type: Object as PropType<ChartOrganisationTypeFilters>,
+      type: Object as PropType<ChartOrganisationTypeFilters | null>,
       required: false,
       default: null
     },
@@ -186,7 +192,7 @@ export default defineComponent({
         tags: c.tags,
         multiple: c.multiple,
         chartType: c.chartType,
-        modelsLabels: c.modelsLabels
+        models: c.models
       })).concat(chartOrganisationTypes.value.map(c => ({
         id: c.id,
         imageId: c.imageId,
@@ -201,13 +207,13 @@ export default defineComponent({
         tags: c.tags,
         multiple: c.multiple,
         chartType: c.chartType,
-        modelsLabels: c.modelsLabels
+        models: c.models
       })));
     });
 
     const headersOptions = computed(() => ({
-      modelsLabels: {
-        fixedFilters: chartOrganisationTypes.value.map(c => c.modelsLabels).reduce((acc, models) => {
+      models: {
+        fixedFilters: chartOrganisationTypes.value.map(c => c.models).reduce((acc, models) => {
           for(const m of models){
             if(!acc.map((m) => m.id).includes(m.id)){
               acc.push(m);
@@ -218,24 +224,32 @@ export default defineComponent({
           value: m.id,
           text: m.label
         })).concat({
-          value: '',
-          text: '--'
+          value: "",
+          text: "--"
         }),
-        methodFilter: (value: string, items: ChartModelLabel[]) => (items.length == 0 && value == '') || (items.length  > 0 && items.some(ml => ml.id == value))
+        methodFilter: (value: string, items: ModelInfos[]) => (items.length === 0 && value === "") || (items.length  > 0 && items.some(ml => ml.id === value))
       },
       chartType: {
         fixedFilters: getEnumEntries(ChartType).map(e => ({
           value: e.value,
           text: chartTypeLabel(e.value)
         })),
-        methodFilter: (value: ChartType, item: ChartType) => value == item
+        methodFilter: (value: ChartType, item: ChartType) => value === item
+      },
+      scope: {
+        fixedFilters: getEnumEntries(ChartOrigin).filter(e => e.value !== ChartOrigin.None).map(e => ({
+          value: e.value,
+          text: applicationScopeLabel(e.value)
+        })),
+        methodFilter: (value: ChartOrigin, item: ChartOrigin) => value === item
       }
+
     }));
 
     const update = (value : string) => {
       const isAlreadySelected = isSelected(value);
       if (isAlreadySelected) {
-        onSelect(props.modelValue.filter(m => m != value));
+        onSelect(props.modelValue.filter(m => m !== value));
       }
       else if(props.singleSelect){
         onSelect([value]);
@@ -267,6 +281,7 @@ export default defineComponent({
     }, { immediate: true });
     
     return {
+      props,
       fetchingChartOrganisationTypes,
       fetchingChartOrganisations,
       chartOrganisationTypes,
@@ -274,6 +289,7 @@ export default defineComponent({
       headersOptions,
       ColorEnum,
       charts,
+      applicationScopeLabel,
       chartTypeLabel,
       isSelected,
       chartIcon,

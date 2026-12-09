@@ -1,0 +1,434 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Foundation-UI/Releases" />
+
+# Releases
+
+What changes for an application that uses `@dative-gpi/foundation-*`, version by version, newest first.
+Each entry says what changed, what to check or change in your code, and which story shows it.
+
+The rest of this Storybook documents the latest `main`. An application pinned to an older version may not have
+what it shows yet: check here since which version a prop, an event or a behaviour exists.
+
+## Next version (unreleased, after 1.1.40)
+
+### Undeclared attributes reach a component once ([#761](https://github.com/Dative-GPI/foundation-shared-ui/pull/761))
+
+21 components relay their attributes to an inner element: the fields (`FSTextField`, `FSSelectField`, `FSTagField`,
+`FSTextArea`, `FSTimeField`, `FSTreeViewField`…), `FSCheckbox`, `FSRadio`, `FSSwitch`, `FSSlider`, `FSRangeSlider`, the
+`FSButtonFile*` buttons and `FSButton` with `variant="icon"`. Each attribute used to reach both the root and the inner
+element. Now:
+
+- an undeclared `class` or `style` applies to the **root only**;
+- an undeclared listener (`@keydown`, `@keyup`…) is bound to the **inner element only**, so it runs once instead of twice;
+- every other attribute (`id`, `name`, `aria-*`…) still reaches both.
+
+To check in your application:
+
+- a `style` or `class` that adds spacing or size: it applied twice, it now applies once. For example
+  `<FSSwitch style="padding-top: 32px">` moved the switch 32 px below its label; it now lines up with it;
+- a `style` that rotates or moves an icon button (`variant="icon"`): two rotations of 180° showed none, one now shows;
+- a handler that guarded against being called twice can drop the guard;
+- on mobile, select, autocomplete, date and tree-view fields open their overlay on a tap on the input, not on the label.
+
+### Parents receive each event once ([#762](https://github.com/Dative-GPI/foundation-shared-ui/pull/762))
+
+These components relayed an event without declaring it, so the parent's handler ran twice:
+
+- `update:modelValue`: `FSFolderTile`, `FSGroupTile`, `FSDashboardOrganisationTile`, `FSDashboardOrganisationTypeTile`,
+  `FSDashboardShallowTile`, `FSUserOrganisationTile`, `FSServiceAccountOrganisationTile`, `FSTilePlaylistsList`,
+  `FSTileUserOrganisationsList`, `FSSlider`;
+- `error`: `FSImageUI`.
+
+A handler that toggled a value cancelled itself; one that assigns the new value sees no difference:
+
+```vue
+<template>
+  <FSFolderTile
+    :folderId="folderId"
+    :modelValue="selected"
+    @update:modelValue="onSelect"
+  />
+</template>
+
+<script lang="ts">
+import { defineComponent, ref } from "vue";
+
+import FSFolderTile from "@dative-gpi/foundation-core-components/components/tiles/FSFolderTile.vue";
+
+export default defineComponent({
+  name: "FolderPicker",
+  components: { FSFolderTile },
+  props: {
+    folderId: { type: String, required: true }
+  },
+  setup() {
+    const selected = ref(false);
+
+    // Assign the value the event carries: right before and after this release.
+    // `selected.value = !selected.value` toggled twice before this release, so it did nothing.
+    const onSelect = (value: boolean): void => {
+      selected.value = value;
+    };
+
+    return { selected, onSelect };
+  }
+});
+</script>
+```
+
+Stories that check it: `core-components-tiles-folder--selection-emits-once`, `shared-components-slider--change-emits-once`,
+`shared-components-imageui--load-error-emits-once`.
+
+### An emptied field emits `null`, and keeps what else you entered ([#789](https://github.com/Dative-GPI/foundation-shared-ui/pull/789))
+
+`null` is the library's "no value". An emptied field now emits it, whether with its clear button or the keyboard, and the
+fields built on it pass it on instead of another value:
+
+| Component | Emptied, it emitted | It emits |
+|---|---|---|
+| `FSNumberField` (keyboard, or a text with no number such as `-`) | `0` | `null` |
+| `FSTimeField` | `0` | `null` |
+| `FSTimeStepField` | `{ value: 0, unit }` | `null` |
+| `FSPeriodicField` (number of days, day of the year) | a cron with `*/0` or `0` | `null` |
+| `FSMapAddressField` (latitude or longitude) | the address at coordinate `0` | `null` |
+
+These fields are built from several parts (a number and a unit, a latitude and a longitude, a number of days and a
+time). The parts you entered stay on screen while the value is `null`: empty the number of a `FSTimeStepField` set to
+"Day", and "Day" stays selected; type a number again, and the field emits it in days. A `null` your application sets
+itself (a form reset) empties the whole field. Also:
+
+- `FSNumberField` keeps the text you type (`45.` while you type `45.7`, `1,5`): a decimal point no longer disappears
+  when the page re-renders during typing;
+- `FSTimeField` and `FSTimeStepField` with no value show an empty number, not `0`;
+- `FSPeriodicField`: changing the number of days or the day of the year keeps the time you chose (it went back to 00:00).
+  Its `modelValue` is no longer required (default `null`, story `shared-components-input-fields-periodicfield--empty`);
+- `FSMapAddressField`: typing coordinates no longer raises unhandled promise rejections in the console, and its
+  `modelValue` defaults to `null`.
+
+The `update:modelValue` of `FSTextField` and of the fields built on it is typed with `| null`: a handler that does not
+expect it no longer compiles. To check in your application:
+
+- a handler of these fields' `update:modelValue` that calls a method on the value (`$event.toString()`) or declares
+  `(value: number)`: handle `null`. In DAT-Foundation: `ScenarioValueSelector` (`$event.toString()`, which threw when the
+  field was cleared), `GraphVariable`, `ChartVariablesTable`, `MapEditLocationAddress`;
+- a value bound with `v-model` to a number field can now be `null` after the user empties it.
+
+```vue
+<template>
+  <FSNumberField
+    :modelValue="threshold"
+    @update:modelValue="onUpdateThreshold"
+  />
+</template>
+
+<script lang="ts">
+import { defineComponent, ref } from "vue";
+
+export default defineComponent({
+  name: "ThresholdField",
+  setup() {
+    const threshold = ref<number | null>(null);
+
+    // An emptied field: no threshold.
+    const onUpdateThreshold = (value: number | null): void => {
+      threshold.value = value;
+    };
+
+    return { threshold, onUpdateThreshold };
+  }
+});
+</script>
+```
+
+Stories that check it: `shared-components-input-fields-numberfield--emptied-emits-null`, and the `emptied-part` story
+of `shared-components-input-fields-timefield`, `shared-components-input-fields-timestepfield`,
+`shared-components-input-fields-periodicfield` and `shared-components-mapaddressfield`.
+
+### More fields emit `null` when emptied ([#791](https://github.com/Dative-GPI/foundation-shared-ui/pull/791))
+
+The rule above now covers the other fields built from several parts:
+
+| Component | Emptied, it emitted | It emits |
+|---|---|---|
+| `FSDurationField` (hours and minutes) | `0` | `null` |
+| `FSTermField` (number of "Past x days", "x hours before"…) | the period with `1` (`now - 1d`) | `null` for `startDate` and `endDate` |
+| `FSTermField` (an empty or invalid expression) | nothing: the parent kept the previous period | `null` for `startDate` and `endDate` |
+
+`FSDurationField`: hours emptied with minutes left still give the minutes (`30` minutes). `FSTermField`: the setting
+stays selected while the period is `null`; type a number again and the field emits the period. "Pick dates" changes the
+setting once the dates are picked: cancelling the dialog leaves the previous setting.
+
+`FSTermField` `startDate` and `endDate` are optional and accept `null` (default `null`, the field then shows no
+setting). `FSRangePicker`, `FSInstantPicker` and `FSDateSelectPresetConfiguration` pass the `null` period on to your
+application, and accept it back: the pickers hide their slider until there is a period. `FSSelectDateSetting`
+`modelValue` accepts `null` (nothing selected).
+
+To check in your application: a period bound to one of these components can now be `null`. Decide what the screen does
+without a period, for example load nothing. In DAT-Foundation, `FSTermField` in `MainAlertsList`, `BaseAnalysis`,
+`GraphSectionEditable`, `GraphSectionNoEditable`, `DeviceOrganisationConnectivityAlertsList`,
+`MainConnectivityAlertsList`, `DashboardRightHeader`, `EditDashboardDatePreset`, `OptionDashboardDatePreset`,
+`ScenarioAlertInfo`, `DatePresetWidget`, `DashboardBaseView`; `FSDateSelectPresetConfiguration` in
+`AbsoluteProfitsConfiguration`, `ChartConfiguration`, `RelativeProfitsConfiguration`.
+
+```vue
+<template>
+  <FSTermField
+    v-model:startDate="startDate"
+    v-model:endDate="endDate"
+  />
+</template>
+
+<script lang="ts">
+import { computed, defineComponent, ref, watch } from "vue";
+
+import { useAlerts } from "@dative-gpi/foundation-core-services/composables";
+
+export default defineComponent({
+  name: "AlertsPeriod",
+  setup() {
+    const { getMany: getManyAlerts } = useAlerts();
+
+    const startDate = ref<string | null>("now - 1d");
+    const endDate = ref<string | null>("now");
+
+    // No period (a number or an expression emptied in the field): nothing to load.
+    const filters = computed(() => startDate.value == null || endDate.value == null
+      ? null
+      : { startDate: startDate.value, endDate: endDate.value });
+
+    watch(filters, () => {
+      if (filters.value != null) {
+        getManyAlerts(filters.value);
+      }
+    }, { immediate: true });
+
+    return { startDate, endDate };
+  }
+});
+</script>
+```
+
+Also, with nothing to do:
+
+- `FSClock` no longer emits back a value your application sets.
+- `FSColorField` follows an `opacityValue` changed alone (it waited for a `modelValue` change).
+
+Stories that check it: the `emptied-part` story of `shared-components-input-fields-durationfield` and
+`shared-components-input-fields-termfield`, and `shared-components-clock--emits-only-on-change`.
+
+### `FSPlotPerSelector` is replaced by `FSSelectPlotPer` and `FSPlotPerField` ([#792](https://github.com/Dative-GPI/foundation-shared-ui/pull/792))
+
+`FSPlotPerSelector` is removed: an application that uses it no longer compiles. Two components replace it:
+
+- `FSSelectPlotPer` (`foundation-shared-components`) chooses the mode only: `modelValue` is a `PlotPer` or `null`.
+  `allowedPlotPers`, `label`, `hideHeader`, `clearable` as before; other attributes (`required`, `rules`, `maxWidth`…)
+  reach the select. Its default slot receives the chosen mode (`#default="{ plotPer }"`), to show what depends on it
+  next to the select (story `shared-components-selects-selectplotper--with-slot`).
+- `FSPlotPerField` (`foundation-core-components`) chooses the mode and, for "Personalized", the grouping. Like the
+  other fields built from several parts, it emits a complete value or `null`: "Personalized" without a grouping, or no
+  mode, is `null` (it was `{ plotPer: PlotPer.Grouping, groupingId: null }`). The mode stays selected while the grouping
+  is empty (story `core-components-fields-plotperfield--emptied-part`). `hidePlotPer` shows the grouping only, the mode
+  being set by the value (it was `showSelector: false`, story `core-components-fields-plotperfield--hide-plot-per`).
+
+What to use instead:
+
+- only the mode (`allowedPlotPers` without `PlotPer.Grouping`, `$event.plotPer` read alone): `FSSelectPlotPer`, with the
+  mode as value. In DAT-Foundation: `EditChartSerie`, `ScenarioAlertInfo`;
+- the mode and the grouping: `FSPlotPerField`, and handle `null`. In DAT-Foundation: `GraphSectionEditable`,
+  `GraphSectionNoEditable`, `ChartConfiguration`;
+- `plotPerSelectorProps`, `groupingAutocompleteProps`, `showSelector` and `showGroupingAutocomplete` are removed.
+
+```vue
+<template>
+  <FSPlotPerField
+    :modelValue="plotPer"
+    @update:modelValue="onUpdatePlotPer"
+  />
+</template>
+
+<script lang="ts">
+import { defineComponent, ref } from "vue";
+
+import { PlotPer } from "@dative-gpi/foundation-shared-domain/enums";
+
+export default defineComponent({
+  name: "SeriePlotPer",
+  setup() {
+    const plotPer = ref<{ plotPer: PlotPer, groupingId: string | null } | null>({ plotPer: PlotPer.Device, groupingId: null });
+
+    // `null`: "Personalized" without a grouping yet, nothing to plot.
+    const onUpdatePlotPer = (value: { plotPer: PlotPer, groupingId: string | null } | null): void => {
+      plotPer.value = value;
+    };
+
+    return { plotPer, onUpdatePlotPer };
+  }
+});
+</script>
+```
+
+`FSMagicField` of type `PlotPerField` uses `FSPlotPerField`, and `FSSelectPlotPer` when `showGroupingAutocomplete` is
+`false`: a dashboard variable of a dashboard organisation type keeps "Personalized" without a grouping, chosen later in
+each dashboard (story `core-components-fields-magicfield--plot-per-without-grouping`). `showGroupingAutocomplete` is now
+a declared prop of `FSMagicField`; `meta.showSelector` works as before. Nothing to do in `PlotPerVariableConfiguration`.
+
+Also:
+
+- `FSMagicField`: an emptied field emits `null` once. It went on with `null` and threw (`null.toString()`) for a number,
+  a switch, a date or a time (story `core-components-fields-magicfield--emptied-number-emits-null`).
+- `FSMagicConfigField`: `0` and `false` are values, emitted alone. The field emitted `null` just before them (story
+  `core-components-input-fields-magicconfigfield--zero-is-a-value`).
+
+### A value chosen in a dialog changes only when you validate it ([#794](https://github.com/Dative-GPI/foundation-shared-ui/pull/794))
+
+The fields that edit their value in a dialog or a menu, then validate it, now work on a copy taken each time it opens:
+nothing reaches the parent before "Validate", and what you cancel is forgotten.
+
+- `FSTranslateField`, `FSTranslateTextArea`, `FSTranslateRichTextField`: an edited, then cancelled, translation no
+  longer changes the parent's `translations` (the dialog edited the parent's array and objects in place, so cancelling
+  kept the edit). Stories `shared-components-input-fields-translatefield--cancel-keeps-translations`,
+  `…-translatetextarea--cancel-keeps-translations`, `…-translaterichtextfield--cancel-keeps-translations`.
+- `FSDateField`, `FSDateRangeField`, `FSDateTimeRangeField`: a date chosen, then cancelled (or the menu closed), no
+  longer comes back when it opens again; "Validate" sends the parent's value as it was. Stories
+  `…-datefield--cancel-keeps-date`, `…-daterangefield--cancel-keeps-range`, `…-datetimerangefield--cancel-keeps-range`.
+- `FSDateTimeField`: "Validate" is disabled until a date is chosen. Validating a time alone emitted a date in 1970
+  (story `…-datetimefield--validate-needs-date`).
+- `FSDateField`, `FSDateTimeField`, `FSDateRangeField`, `FSDateTimeRangeField`: the content of the dialog or menu is a
+  form, which "Validate" submits. The field's label (and its `*` when required) shows above the calendar or the clock,
+  with the rules' messages next to it. The field's `rules` are checked there: a date they reject shows their message in the dialog, which
+  stays open and emits nothing, and "Validate" is disabled until the date is valid again: you can no longer save a date
+  the form then reports as invalid. Stories
+  `…-datefield--rules-checked-on-validate`, `…-datetimefield--rules-checked-on-validate`,
+  `…-daterangefield--rules-checked-on-validate`, `…-datetimerangefield--rules-checked-on-validate`.
+  `FSDateTimeRangeDialog` takes `rules` and `required` props for this, and `FSDateTimeRangeField` now passes it its
+  `label` (it passed a `title` attribute, which `FSDateTimeRangeDialog` does not declare).
+- `FSBaseField` takes `rules` and a `validationValue`: what it wraps (a calendar, a clock) is then checked by the form
+  around it, which shows the messages as it does for any field. Without `rules`, nothing changes.
+
+Nothing to do: every `FSTranslate*` usage in DAT-Foundation listens to `update:translations`, and the `FSDateTimeField`
+usages in X-Controls (`DialogLaunchScene`, `DialogUpdateSceneExecution`, `DialogUpdateSceneSchedule`) bind `v-model`. A
+component of your own that edits a value in a dialog can follow the same rule with `useConfirmEdit`
+(`@dative-gpi/foundation-shared-components/composables`, named after Vuetify's `VConfirmEdit`): `edit()` when it opens,
+`save()` when the `FSForm` around the dialog's content is submitted and valid, "Validate" disabled with `!canSave` and
+after a refused submission until the form is valid; an `FSBaseField` with `:rules="props.rules"` and
+`:validationValue="actualValue"` checks the field's rules in the dialog.
+
+### Other fixes
+
+- `FSDateRangeField`, `FSDateTimeRangeField`: a range within its rules is valid when the form is submitted
+  ([#795](https://github.com/Dative-GPI/foundation-shared-ui/pull/795)). Each rule now applies to each date of the
+  range; the form compared the whole range to a date (`DateRules.max`, `DateRules.min`) and always refused it. A message
+  both dates get shows once under the field (it read "Too late, too late"). Stories
+  `shared-components-input-fields-daterangefield--rules-check-each-date`, `…-datetimerangefield--rules-check-each-date`,
+  `…-daterangefield--rule-message-shown-once`, `…-datetimerangefield--rule-message-shown-once`. Nothing to do.
+- `0` and `false` are values, not an empty field ([#793](https://github.com/Dative-GPI/foundation-shared-ui/pull/793)):
+  `FSMetaField` saves a number custom property set to `0` as `"0"` and a boolean one turned off as `"false"` (both were
+  saved as `null`, stories `core-components-customproperties-metafield--number-zero-is-a-value` and
+  `--boolean-false-is-a-value`); `TimeRules.required()` accepts a duration of `0` (it answered "Required"). Nothing to do.
+- `FSInstantPicker`, `FSRangePicker`: the playback timer stops when the picker is unmounted (stories
+  `shared-components-instantpicker--stops-playing-when-unmounted`, `shared-components-rangepicker--stops-playing-when-unmounted`).
+- `FSFolderTile` shows its number of dashboards (it always showed 0).
+- `FSTranslateField`: a translation cleared with the clear button is saved as an empty string, not `null` (story
+  `shared-components-input-fields-translatefield--clear-translation`).
+- `FSDialog` applies a responsive width given as an array.
+- `FSCard` (and the components built on it: `FSTile`, `FSColorIcon`, `FSChip`…) takes two click listeners without a Vue
+  warning, as when a Vuetify menu activator binds its props next to an `@click` (`FSConnectivity`, `FSStatus`,
+  `FSWorstAlert` in the device tiles). Both were already called (story `shared-components-card--two-click-listeners`).
+- `WIDGET_TEMPLATE_URL` and `NOTIFICATION_URL` encode their id, like the other URL functions.
+- 25 components carried a wrong or no `name`: Vue warnings and devtools now show the right one.
+- `FSMapAddressField` compiles in an application whose `tsconfig` loads the Node types (`@types/node`), where `setTimeout`
+  returns a `NodeJS.Timeout` and not a `number`. Nothing to do.
+- `useElementVisibility` (and `useCountUp` with `startOnVisible`) no longer logs its target to the console, which
+  also raised a Vue warning (story `shared-animations-usecountup--start-on-visible`).
+- The sources type-check with an application's own tsconfig: the `DashboardShallowDatePreset*` models imported an enum
+  through this repository's `@/` path, `FSMapMarker` and `FSMapMarkerClusterGroup` did not load the
+  `leaflet.markercluster` types, `useAddress` and the maps plugin relied on a `window.initMap` declaration your tsconfig
+  does not include. A workaround (a `paths` entry, a copied declaration, `skipLibCheck`-like exclusions) can go.
+
+### API changes
+
+- The domain and services packages no longer hold `undefined`: an absent value is `null`.
+  - `ChartSerie` `shift` and `step` are `ChartTimeStep | null` (were optional), `DeviceOrganisationAlert`
+    `sourceTimestamp` and `enqueuedTimestamp` are `number | null`. Their DTOs (`ChartSerieDTO`, `CreateChartSerieDTO`,
+    `DeviceOrganisationAlertDTO`) and the time steps of `DataLeafDTO` accept `null`. To do in DAT-Foundation: a value
+    that receives a serie's `step` or `shift` takes `null` (`GraphSection` `innerStep`, the `shift` and `step` props of
+    `EditChartSerie`); a test `=== undefined` on these fields becomes `== null`.
+  - `useAppAuthToken`, `useAppHost`, `useAppLanguageCode`, `useAppLanguages`, `useAppTimeZone` hold `null` until the
+    application sets them (were `undefined`). Their `ready` is now `false` until then: it compared to `null` and was
+    always `true`. Nobody reads it today. To do: a value passed on to an API that takes `undefined` for "the machine's
+    one" needs a fallback, like `localeCompare(b, languageCode.value ?? [])` in `FBaseDashboard`; `` `${languageCode.value}` ``
+    gives `"null"` instead of `"undefined"` before the language is set.
+  - `useDateFormat`: the `epochTo…`, `isEpoch…` and `pickerToEpoch` functions take `number | null` (`Date | null`),
+    no longer `undefined`. Every call in DAT-Foundation and X-Controls already passes a `number` or `number | null`.
+  - `useUnitFormat(precision)` takes `number | null` (`null`, the default: no fixed number of decimals).
+    `FILE_URL`, `IMAGE_RAW_URL`, `IMAGE_THUMBNAIL_URL` take an `accessToken` of `string | null`.
+- `ChartOperand.aggregation` is `AggregationType | null` (was optional, `undefined` when the API sent none). To do:
+  a test `aggregation === undefined` becomes `aggregation == null`; `ChartOperandDTO` and `CreateChartOperandDTO`
+  accept `aggregation: null`. `useTimeDuration().getPeriodDuration` accepts `null` start and end dates: a
+  `?? undefined` written to call it can go.
+- `@dative-gpi/foundation-admin-services` takes `@dative-gpi/bones-ui` (`^1.0.0`), `@microsoft/signalr` (`^8.0.0`) and
+  `vue-router` (`^4.3.0`) as peer dependencies: it installed its own pinned copies (`bones-ui` 1.0.5, `signalr` 8.0.0,
+  `vue-router` 4.3.0), so an application could end up with two `bones-ui` and two `vue-router`
+  ([#752](https://github.com/Dative-GPI/foundation-shared-ui/pull/752)). Nothing to do with npm 7 or later, which installs
+  missing peer dependencies. With `--legacy-peer-deps` or yarn, declare the three packages in your `package.json`
+  (X-Controls `Controls.Admin.UI` declares `bones-ui` only).
+- `@dative-gpi/foundation-core-components` needs `@dative-gpi/bones-ui` 1.1.4 or later (peer dependency, was `^1.0.0`).
+  The lists pass a `null` filter to `getMany`, which bones-ui accepts since 1.1.4. To do: upgrade `@dative-gpi/bones-ui`
+  to 1.1.4. From 1.0.x, Bones 1.1 also changes `ComposableFactory`: an instance keeps only its last `get` / `getMany`
+  call, `getMany` no longer takes a filter function, and `update` returns a `Ref`. A `filters ?? undefined` written
+  for `getMany` can go.
+- 92 props whose default is `null` now accept `null` in their type (they refused it although they held it): the
+  filters of the `FSBase*List`, `FSBase*Explorer` and `FSSelectEntities*` components (`groupsFilters`,
+  `chartOrganisationFilters`…), `alertTo` of the device tiles and alerts, `itemTo`, `onClick:row` and `rowColor` of
+  `FSDataTableUI`, `messages` of the fields (`FSTextField`, `FSBaseField`, `FSAutocompleteField`…), colors (`ColorBase`),
+  and texts and numbers of tiles (`FSUserTileUI` `phoneNumber`, `FSGroupingTileUI` `subgroupingCount`…). Nothing to
+  do: a cast or an `?? undefined` written to pass `null` can go. `FSIconCard` `iconColor` defaults to `null`.
+  `FSTimeRangeField` `modelValue` and `FSRadioGroup` `values` are required and lose their unused `default`.
+- Eight more required props lose their `default`, which only hid a forgotten prop behind a Vue warning:
+  `FSBaseView` `variant`, `FSChatbotSuggestions` `suggestions`, `FSChatbotUsageMenu` `usageAmount` and
+  `totalAuthorizedAmount`, `FSDeviceOrganisationTileUI` `modelStatuses` and `deviceStatuses`, `FSEntityField`
+  `modelValue`, `FSPagination` `width`. Nothing to do: every usage in DAT-Foundation and X-Controls passes them. A
+  value that can be missing at runtime (`status?.statuses` when `status` may not be loaded) needs its own fallback
+  (`?? []`), as the default no longer applies.
+- `FSChatBot`, `FSDialogChatBotUsageLimitBody`, `FSChatbotUsageMenu` emit `click:askForAuthorization` instead of
+  `click:ask-for-authorization`. Nothing to do: `@click:ask-for-authorization` in a template still works.
+- `useMagicFieldProvider` and `useDataTables` move from `@dative-gpi/foundation-core-services` to
+  `@dative-gpi/foundation-core-components/composables`: change the import.
+- `FSEditImageUI` `aspectRatio` is a `number`.
+- `FSMenu` `scrollStrategy` takes Vuetify's values only.
+- `FSChip` `color` also takes an array of colors, as the `gradient` variant needs (like `FSCard`); a color string outside
+  `ColorEnum` still works (story `shared-components-chip--gradient`). The `color` its slots receive has the same type.
+  Nothing to do, unless a slot passes that `color` on to a prop that only takes one color.
+- `FSDataTable` `items` is declared and required.
+- `FSNumberField`, `FSPasswordField`, `FSSearchField` and `FSTranslateField` declare the props of `FSTextField` they pass
+  on (`label`, `description`, `hideHeader`, `required`, `rules`, `messages`, `clearable`, `disabled`; `FSPasswordField`
+  keeps its own `type`) and, like `FSTextField`, its events (`click`, `keydown`, `keypress`, `click:appendInner`). They
+  already worked as attributes: they are now typed and listed in the documentation, take the same defaults, and each
+  event reaches the parent once (story `shared-components-input-fields-numberfield--default`). Nothing to do.
+- Router targets take a `RouteLocationRaw`, like `<RouterLink :to>` and `router.push`: a path string, a named route with
+  params or a location object. `to` of `FSButton`, `FSCard`, `FSLink`, `FSRouterLink`, `FSMapMarker`, `FSTile` (a string
+  used to raise a Vue warning, story `shared-components-link--to-path`), and `itemTo` of the `FSBase*List`,
+  `FSBase*Explorer` and `FSSubgroupingsChipGroup` components (it returned a `Partial<RouteLocation>`). Nothing to do: a
+  cast written to get past the types can go.
+- `font="text-h4"` is removed from `FSText`, `FSLabel` and `FSDivider`, as from the design system: use another font.
+- `useRouting` also accepts any `RouteLocationRaw`. Nothing to do.
+- `FSStatusRichCard` `statusGroup` and `modelStatus` are optional (default `null`): a card shows its model status alone
+  without a Vue warning (story `shared-components-statusrichcard--clickable`), and renders nothing without a model status,
+  as when the device is not loaded yet (story `shared-components-statusrichcard--without-model-status`). Nothing to do; a
+  `| undefined` written in your code for these props can become `| null`.
+- Props that hold an optional value accept `null`, the library's "no value": `FSAggregationSelector` `modelValue`
+  (default `null`), `FSRadioGroup` `modelValue`, `FSDeviceOrganisationTileUI` `deviceConnectivity`, and
+  `FSTimeStepField` `modelValue`, which is no longer required (default `null`, story
+  `shared-components-input-fields-timestepfield--empty`). `FSAutocompleteField` takes a number `modelValue`
+  without a Vue warning, as `FSAggregationSelector` and `FSPlotPerSelector` give it (story
+  `shared-components-selects-aggregationselector--selected`). Nothing to do: a cast or an `?? undefined` written to get
+  past the types can go.
+- More props accept `null` and default to it instead of `undefined`: `FSCommentTileUI` `comment`, `FSCommentField`
+  `text`, `FSClosableSearchField` `appendInnerIcon` (`null`: no close icon; the default stays `mdi-close`),
+  `FSBaseFoldersList` `foldersFilters` and `FSBaseDashboardOrganisationTypesList` `dashboardOrganisationTypeFilters`
+  (`null`: no filter, as before). `FSFadeOut` `height` and `maxHeight`, `FSSimpleList` and `FSTileList` `maxHeight`,
+  `FSSimpleListItem` `width` no longer list `undefined` in their type; `FSTileList` `direction` takes a `ListDirections`
+  (default `column`). Rendering does not change. Nothing to do: leaving a prop out still works, and a cast or an
+  `?? undefined` written to get past the types can go.
+

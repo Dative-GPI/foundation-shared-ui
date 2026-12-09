@@ -4,7 +4,7 @@
     ref="imageRef"
     :height="computedHeight"
     :width="computedWidth"
-    :cover="$props.cover"
+    :cover="props.cover"
     :src="realSource"
     :style="style"
     @error="$emit('error')"
@@ -14,22 +14,22 @@
       #placeholder
     >
       <FSLoader
-        v-if="$props.loading"
+        v-if="props.loading"
         class="fs-image-load"
         height="100%"
         width="100%"
-        :borderRadius="$props.borderRadius"
+        :borderRadius="props.borderRadius"
       />
     </template>
     <template
       #error
     >
       <FSLoader
-        v-if="!$props.blurHash"
+        v-if="!props.blurHash"
         class="fs-image-load"
         height="100%"
         width="100%"
-        :borderRadius="$props.borderRadius"
+        :borderRadius="props.borderRadius"
       />
       <canvas
         ref="canvasRef"
@@ -99,6 +99,7 @@ export default defineComponent({
       default: false
     }
   },
+  emits: ["error"],
   setup(props) {
 
     const imageRef = ref<HTMLFormElement | null>(null);
@@ -200,6 +201,7 @@ export default defineComponent({
     });
 
     return {
+      props,
       computedHeight,
       computedWidth,
       realSource,

@@ -1,29 +1,17 @@
 <template>
-  <a
-    v-if="$props.href"
-    :href="$props.href"
-    :class="classes"
-    :style="style"
-  >
-    <slot>
-      <FSSpan>
-        {{ $props.label }}
-      </FSSpan>
-    </slot>
-  </a>
   <FSRouterLink
-    v-else-if="$props.to"
-    :to="$props.to"
+    :to="props.to"
+    :href="props.href"
     :class="classes"
     :style="style"
     v-bind="$attrs"
-    v-slot="props"
+    v-slot="slotProps"
   >
     <slot
-      v-bind="props"
+      v-bind="slotProps"
     >
       <FSSpan>
-        {{ $props.label }}
+        {{ props.label }}
       </FSSpan>
     </slot>
   </FSRouterLink>
@@ -31,7 +19,7 @@
 
 <script lang="ts">
 import { computed, defineComponent, type PropType, type StyleValue } from "vue";
-import { type RouteLocation } from "vue-router";
+import { type RouteLocationRaw } from "vue-router";
 
 import { useBreakpoints, useColors, useSlots } from "@dative-gpi/foundation-shared-components/composables";
 import { type ColorBase, ColorEnum } from "@dative-gpi/foundation-shared-components/models";
@@ -52,7 +40,7 @@ export default defineComponent({
       default: null
     },
     to: {
-      type: Object as PropType<RouteLocation | null>,
+      type: [String, Object] as PropType<RouteLocationRaw | null>,
       required: false,
       default: null
     },
@@ -129,6 +117,7 @@ export default defineComponent({
     });
 
     return {
+      props,
       classes,
       style
     };

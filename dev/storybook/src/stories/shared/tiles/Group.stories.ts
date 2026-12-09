@@ -1,13 +1,18 @@
-import type { Meta, StoryObj } from '@storybook/vue3';
+import { h } from "vue";
+import type { Meta, StoryObj } from '@storybook/vue3-vite';
 
 import { addSubcomponentsArgTypes } from '@/utils/properties';
 
 import FSTile from '@dative-gpi/foundation-shared-components/components/tiles/FSTile.vue';
 import FSGroupTileUI from "@dative-gpi/foundation-shared-components/components/tiles/FSGroupTileUI.vue";
-import FSLoadTile from '@dative-gpi/foundation-shared-components/components/tiles/FSLoadTile.vue';
+
+import GroupDefault from "./examples/GroupDefault.vue";
+import GroupDefaultSource from "./examples/GroupDefault.vue?raw";
+import GroupImageless from "./examples/GroupImageless.vue";
+import GroupImagelessSource from "./examples/GroupImageless.vue?raw";
 
 const meta = {
-  title: 'Foundation/Shared/Tiles/Group',
+  title: 'Shared/Components/Tiles/Group',
   component: FSGroupTileUI,
   tags: ['autodocs'],
   argTypes: {
@@ -18,84 +23,20 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
+export const Playground: Story = {
+  args: {
+    label: "Group",
+    code: "GRP-001",
+    icon: "mdi-folder-outline"
+  }
+};
+
 export const Default: Story = {
-    args: {
-      label: "Dynasties & Dystopia",
-      code: "Denzel Curry featuring Gizzle and Bren Joy",
-      icon: "mdi-group",
-      recursiveGroupsIds: Array.from(Array(50).keys()).map((i) => i.toString()),
-      recursiveDeviceOrganisationsIds: Array.from(Array(100).keys()).map((i) => i.toString()),
-    },
-    render: (args) => ({
-    components: { FSGroupTileUI, FSLoadTile },
-    setup() {
-      return { args };
-    },
-    template: `
-    Card : 
-    <FSGroupTileUI
-      v-model="args.modelValue"
-      v-bind="args"
-    />
-    Loading :
-    <FSLoadTile
-      v-bind="args"
-    />
-    `
-  })
+  render: () => h(GroupDefault),
+  parameters: { controls: { disable: true }, docs: { source: { code: GroupDefaultSource } } }
 }
 
 export const Imageless: Story = {
-  args: {
-    args: {
-      values: [{
-        id: "1",
-        label: "Can't hold us",
-        code: "Macklemore & Ryan Lewis",
-        recursiveGroupsIds: [],
-        recursiveDeviceOrganisationsIds: []
-      }, {
-        id: "2",
-        label: "Paint the town red",
-        code: "Doja Cat",
-        recursiveGroupsIds: Array.from(Array(4).keys()).map((i) => i.toString()),
-        recursiveDeviceOrganisationsIds: Array.from(Array(8).keys()).map((i) => i.toString()),
-      }, {
-        id: "3",
-        label: "Who's ready for tomorrow",
-        code: "Rat Boy",
-        recursiveGroupsIds: Array.from(Array(4).keys()).map((i) => i.toString()),
-        recursiveDeviceOrganisationsIds: Array.from(Array(16).keys()).map((i) => i.toString()),
-      }, {
-        id: "4",
-        label: "Dynasties & Dystopia",
-        code: "Denzel Curry featuring Gizzle and Bren Joy",
-        recursiveGroupsIds: Array.from(Array(100).keys()).map((i) => i.toString()),
-        recursiveDeviceOrganisationsIds: Array.from(Array(100).keys()).map((i) => i.toString()),
-      }],
-      selected: [
-        false,
-        false
-      ]
-    }
-  },
-  render: (args, { argTypes }) => ({
-  components: { FSGroupTileUI },
-  props: Object.keys(argTypes),
-  setup() {
-    return { ...args };
-  },
-  template: `
-  <div style="display: flex; gap: 10px; flex-wrap: wrap; width: 100vw;">
-    <FSGroupTileUI
-      v-for="(group, index) in args.values"
-      :key="index"
-      :label="group.label"
-      :code="group.code"
-      :recursiveGroupsIds="group.recursiveGroupsIds"
-      :recursiveDeviceOrganisationsIds="group.recursiveDeviceOrganisationsIds"
-      v-model="args.selected[index]"
-    />
-  </div>`
-})
+  render: () => h(GroupImageless),
+  parameters: { controls: { disable: true }, docs: { source: { code: GroupImagelessSource } } }
 }

@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/vue3';
+import type { Meta, StoryObj } from '@storybook/vue3-vite';
 
 import FSChartTileUI from "@dative-gpi/foundation-shared-components/components/tiles/FSChartTileUI.vue";
 import { addComponentEmits, addSubcomponentsArgTypes } from '@/utils/properties';
@@ -6,7 +6,7 @@ import FSSimpleTileUI from '@dative-gpi/foundation-shared-components/components/
 import { ChartType } from '@dative-gpi/foundation-shared-domain/enums';
 
 const meta = {
-  title: 'Foundation/Shared/Tiles/Chart',
+  title: 'Shared/Components/Tiles/Chart',
   component: FSChartTileUI,
   tags: ['autodocs'],
   argTypes: {

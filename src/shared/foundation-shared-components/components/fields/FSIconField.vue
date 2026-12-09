@@ -1,29 +1,30 @@
 <template>
   <FSCol
-    :maxWidth="$props.maxWidth"
+    :maxWidth="props.maxWidth"
+    v-bind="rootAttrs($attrs)"
   >
     <FSTextField
-      :label="$props.label"
-      :description="$props.description"
-      :hideHeader="$props.hideHeader"
-      :required="$props.required"
-      :disabled="$props.disabled"
-      :rules="$props.rules"
+      :label="props.label"
+      :description="props.description"
+      :hideHeader="props.hideHeader"
+      :required="props.required"
+      :disabled="props.disabled"
+      :rules="props.rules"
       :messages="messages"
       :validateOn="validateOn"
-      :validationValue="$props.modelValue"
+      :validationValue="props.modelValue"
       :maxWidth="null"
-      v-model="innerValue"
-      v-bind="$attrs"
+      v-model="search"
+      v-bind="innerAttrs($attrs)"
     >
       <template
         #append-inner
       >
         <FSIcon
-          v-if="$props.modelValue"
+          v-if="props.modelValue"
           size="l"
         >
-          {{ $props.modelValue }}
+          {{ props.modelValue }}
         </FSIcon>
         <slot
           name="append-inner"
@@ -33,11 +34,11 @@
     <FSToggleSet
       ref="toggleSetRef"
       variant="slide"
-      :buttonColor="$props.buttonColor"
-      :activeColor="$props.activeColor"
-      :modelValue="$props.modelValue"
-      :required="$props.required"
-      :disabled="$props.disabled"
+      :buttonColor="props.buttonColor"
+      :activeColor="props.activeColor"
+      :modelValue="props.modelValue"
+      :required="props.required"
+      :disabled="props.disabled"
       :values="icons"
       @update:modelValue="$emit('update:modelValue', $event)"
     />
@@ -48,7 +49,7 @@
 import type { PropType, StyleValue } from "vue";
 import { computed, defineComponent, ref, watch } from "vue";
 
-import { Icons, sortByLevenshteinDistance } from "@dative-gpi/foundation-shared-components/utils";
+import { Icons, sortByLevenshteinDistance, innerAttrs, rootAttrs } from "@dative-gpi/foundation-shared-components/utils";
 import { useColors, useRules } from "@dative-gpi/foundation-shared-components/composables";
 import { type ColorBase, ColorEnum } from "@dative-gpi/foundation-shared-components/models";
 import type { FSToggle } from "@dative-gpi/foundation-shared-components/models";
@@ -60,6 +61,7 @@ import FSCol from "../FSCol.vue";
 
 export default defineComponent({
   name: "FSIconField",
+  inheritAttrs: false,
   components: {
     FSToggleSet,
     FSTextField,
@@ -78,7 +80,7 @@ export default defineComponent({
       default: null
     },
     preSelection: {
-      type: Array as PropType<string[]>,
+      type: Array as PropType<string[] | null>,
       required: false,
       default: null
     },
@@ -143,7 +145,7 @@ export default defineComponent({
     const darks = getColors(ColorEnum.Dark);
 
     const toggleSetRef = ref<HTMLElement | null>(null);
-    const innerValue = ref<string | null>(null);
+    const search = ref<string | null>(null);
 
     const style = computed((): StyleValue => {
       if (props.disabled) {
@@ -158,16 +160,16 @@ export default defineComponent({
     });
 
     const icons = computed((): FSToggle[] => {
-      const innerIcons: FSToggle[] = [];
-      if (!innerValue.value || innerValue.value.length < 3) {
+      const result: FSToggle[] = [];
+      if (!search.value || search.value.length < 3) {
         if (props.preSelection && props.preSelection.length) {
-          innerIcons.push(...props.preSelection.map((icon: string) => ({
+          result.push(...props.preSelection.map((icon: string) => ({
             id: icon,
             prependIcon: icon
           })));
         }
         else {
-          innerIcons.push(...Icons.slice(0, 32).map((icon) => ({
+          result.push(...Icons.slice(0, 32).map((icon) => ({
             id: icon.name,
             prependIcon: icon.name
           })));
@@ -175,27 +177,27 @@ export default defineComponent({
       }
       else {
         const matchingIcons = Icons.filter((icon) => {
-          return icon.fullText.toLowerCase().includes(innerValue.value!.toLowerCase());
-        }).sort((a, b) => sortByLevenshteinDistance(a.name, b.name, innerValue.value!));
-        innerIcons.push(...matchingIcons.slice(0, Math.min(32, matchingIcons.length)).map((icon) => ({
+          return icon.fullText.toLowerCase().includes(search.value!.toLowerCase());
+        }).sort((a, b) => sortByLevenshteinDistance(a.name, b.name, search.value!));
+        result.push(...matchingIcons.slice(0, Math.min(32, matchingIcons.length)).map((icon) => ({
           id: icon.name,
           prependIcon: icon.name
         })));
       }
       if (props.modelValue) {
-        const selectedIcon = innerIcons.find((icon) => icon.id === props.modelValue);
+        const selectedIcon = result.find((icon) => icon.id === props.modelValue);
         if (selectedIcon) {
-          innerIcons.splice(innerIcons.indexOf(selectedIcon), 1);
-          innerIcons.unshift(selectedIcon);
+          result.splice(result.indexOf(selectedIcon), 1);
+          result.unshift(selectedIcon);
         }
         else {
-          innerIcons.unshift({
+          result.unshift({
             id: props.modelValue,
             prependIcon: props.modelValue
           });
         }
       }
-      return innerIcons;
+      return result;
     });
 
     const messages = computed((): string[] => getMessages(props.modelValue, props.rules));
@@ -207,8 +209,11 @@ export default defineComponent({
     });
 
     return {
+      innerAttrs,
+      rootAttrs,
+      props,
       toggleSetRef,
-      innerValue,
+      search,
       validateOn,
       messages,
       style,

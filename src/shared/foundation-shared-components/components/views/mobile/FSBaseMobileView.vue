@@ -1,6 +1,6 @@
 <template>
   <FSBaseDefaultMobileView
-    v-if="$props.variant === 'default'"
+    v-if="props.variant === 'default'"
     v-bind="$attrs"
   >
     <template
@@ -15,7 +15,7 @@
   </FSBaseDefaultMobileView>
 
   <FSBaseEntityMobileView
-    v-if="$props.variant === 'entity'"
+    v-if="props.variant === 'entity'"
     v-bind="$attrs"
   >
     <template
@@ -48,6 +48,11 @@ export default defineComponent({
       required: false,
       default: "default"
     }
+  },
+  setup(props) {
+    return {
+      props
+    };
   }
 });
 </script>

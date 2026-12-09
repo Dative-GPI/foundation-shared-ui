@@ -1,8 +1,8 @@
 <template>
-  <FSClickable
+  <FSCard
     class="fs-image-card"
-    :height="height"
-    :width="width"
+    :height="props.height"
+    :width="props.width"
     :style="style"
     v-bind="$attrs"
   >
@@ -18,24 +18,24 @@
         <FSSpan
           font="text-overline"
         >
-          {{ $props.label }}
+          {{ props.label }}
         </FSSpan>
       </FSRow>
     </FSRow>
-  </FSClickable>
+  </FSCard>
 </template>
 
 <script lang="ts">
 import { computed, defineComponent, type PropType, type StyleValue } from "vue";
 
-import FSClickable from "./FSClickable.vue";
+import FSCard from "./FSCard.vue";
 import FSSpan from "./FSSpan.vue";
 import FSRow from "./FSRow.vue";
 
 export default defineComponent({
   name: "FSImageCard",
   components: {
-    FSClickable,
+    FSCard,
     FSSpan,
     FSRow
   },
@@ -51,12 +51,12 @@ export default defineComponent({
     height: {
       type: [Array, String, Number] as PropType<string[] | number[] | string | number | null>,
       required: false,
-      default: '110px'
+      default: "110px"
     },
     width: {
       type: [Array, String, Number] as PropType<string[] | number[] | string | number | null>,
       required: false,
-      default: '200px'
+      default: "200px"
     }
   },
   setup(props) {
@@ -65,6 +65,7 @@ export default defineComponent({
     }));
 
     return {
+      props,
       style
     };
   }

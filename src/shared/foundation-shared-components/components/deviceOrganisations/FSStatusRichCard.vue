@@ -1,19 +1,18 @@
 <template>
-  <component
-    v-if="$props.modelStatus"
+  <FSCard
+    v-if="props.modelStatus"
     class="fs-status-rich-card"
     topRightPadding="2px"
     variant="standard"
-    :is="$attrs.onClick ? FSClickable : FSCard"
-    :padding="$props.padding"
-    :height="$props.height"
-    :width="$props.width"
+    :padding="props.padding"
+    :height="props.height"
+    :width="props.width"
     :color="color"
     :style="style"
   >
     <FSCol
       align="center-center"
-      :gap="$props.gap"
+      :gap="props.gap"
     >
       <FSRow
         align="top-center"
@@ -33,7 +32,7 @@
       <FSText
         font="text-overline"
         align="center"
-        :lineClamp="$props.titleClamp"
+        :lineClamp="props.titleClamp"
       >
         {{ title }}
       </FSText>
@@ -50,7 +49,7 @@
         v-bind="{ color }"
       />
     </template>
-  </component>
+  </FSCard>
 </template>
 
 <script lang="ts">
@@ -59,19 +58,19 @@ import { computed, defineComponent, type PropType, type StyleValue } from "vue";
 import { ColorEnum, type FSDeviceStatusGroup, type FSModelStatus } from "@dative-gpi/foundation-shared-components/models";
 import { useColors } from "@dative-gpi/foundation-shared-components/composables";
 
-import FSClickable from "../FSClickable.vue";
 import FSCard from "../FSCard.vue";
 import FSIcon from "../FSChip.vue";
 import FSText from "../FSText.vue";
+import FSRow from "../FSRow.vue";
 import FSCol from "../FSCol.vue";
 
 export default defineComponent({
   name: "FSStatusRichCard",
   components: {
-    FSClickable,
     FSCard,
     FSIcon,
     FSText,
+    FSRow,
     FSCol
   },
   props: {
@@ -116,12 +115,14 @@ export default defineComponent({
       default: false
     },
     modelStatus: {
-      type: Object as PropType<FSModelStatus | undefined>,
-      required: true
+      type: Object as PropType<FSModelStatus | null>,
+      required: false,
+      default: null
     },
     statusGroup: {
-      type: Object as PropType<FSDeviceStatusGroup | undefined>,
-      required: true
+      type: Object as PropType<FSDeviceStatusGroup | null>,
+      required: false,
+      default: null
     }
   },
   setup(props) {
@@ -158,8 +159,7 @@ export default defineComponent({
     }));
 
     return {
-      FSClickable,
-      FSCard,
+      props,
       color,
       style,
       title,

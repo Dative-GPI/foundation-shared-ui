@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/vue3';
+import type { Meta, StoryObj } from '@storybook/vue3-vite';
 
 import FSBaseChartOrganisationsList from "@dative-gpi/foundation-core-components/components/lists/chartOrganisations/FSBaseChartOrganisationsList.vue";
 import FSDataTable from '@dative-gpi/foundation-core-components/components/lists/FSDataTable.vue';
@@ -6,7 +6,7 @@ import { addComponentEmits, addSubcomponentsArgTypes } from '@/utils/properties'
 import FSDataTableUI from '@dative-gpi/foundation-shared-components/components/lists/FSDataTableUI.vue';
 
 const meta: Meta<typeof FSBaseChartOrganisationsList> = {
-  title: 'Foundation/Core/Lists/Base Lists/BaseChartOrganisationsList',
+  title: 'Core/Components/Lists/Base Lists/BaseChartOrganisationsList',
   component: FSBaseChartOrganisationsList,
   tags: ['autodocs'],
   argTypes: {

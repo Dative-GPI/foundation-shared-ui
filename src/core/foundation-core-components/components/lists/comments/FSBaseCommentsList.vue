@@ -1,6 +1,6 @@
 <template>
   <FSCol
-    v-if="$props.allowAlertComment"
+    v-if="props.allowAlertComment"
     padding="24px"
     gap="48px"
     align="center-center"
@@ -59,6 +59,7 @@ import FSCol from "@dative-gpi/foundation-shared-components/components/FSCol.vue
 import FSRow from "@dative-gpi/foundation-shared-components/components/FSRow.vue";
 
 export default defineComponent({
+  name: "FSBaseCommentsList",
   title: "FSBaseCommentsList",
   components: {
     FSText,
@@ -88,7 +89,7 @@ export default defineComponent({
     const error = ref<string | null>(null);
 
     const orderedComments = computed(()  => {
-      return _.orderBy(comments.value, ['timestamp'], ['desc']);
+      return _.orderBy(comments.value, ["timestamp"], ["desc"]);
     });
 
     onMounted(() => {
@@ -125,6 +126,7 @@ export default defineComponent({
     }, { immediate: true });
 
     return {
+      props,
       creatingComment,
       orderedComments,
       currentUser,

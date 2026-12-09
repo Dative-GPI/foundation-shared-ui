@@ -1,10 +1,10 @@
-import type { Meta, StoryObj } from '@storybook/vue3';
+import type { Meta, StoryObj } from '@storybook/vue3-vite';
 
 import { EntityType, FilterType, PropertyDataType } from '@dative-gpi/foundation-shared-domain/enums';
 import FSMetaHistory from "@dative-gpi/foundation-core-components/components/customProperties/FSMetaHistory.vue";
 
 const meta = {
-  title: 'Foundation/Core/CustomProperties/MetaHistory',
+  title: 'Core/Components/CustomProperties/MetaHistory',
   component: FSMetaHistory,
   tags: ['autodocs'],
   argTypes: {

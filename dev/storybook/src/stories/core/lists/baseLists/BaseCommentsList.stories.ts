@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/vue3';
+import type { Meta, StoryObj } from '@storybook/vue3-vite';
 
 import FSBaseCommentsList from "@dative-gpi/foundation-core-components/components/lists/comments/FSBaseCommentsList.vue";
 import FSCommentField from "@dative-gpi/foundation-shared-components/components/fields/FSCommentField.vue";
@@ -6,7 +6,7 @@ import FSCommentTileUI from "@dative-gpi/foundation-shared-components/components
 
 
 const meta: Meta<typeof FSBaseCommentsList> = {
-  title: 'Foundation/Core/Lists/Base Lists/BaseCommentsList',
+  title: 'Core/Components/Lists/Base Lists/BaseCommentsList',
   component: FSBaseCommentsList,
   subcomponents: { FSCommentTileUI, FSCommentField },
   tags: ['autodocs'],

@@ -1,37 +1,50 @@
 <template>
   <FSDialogSubmit
-    :title="$props.label"
-    :submitButtonColor="$props.color"
-    :modelValue="$props.dialog"
-    :disabled="!valid"
+    :title="props.label"
+    :submitButtonColor="props.color"
+    :modelValue="props.dialog"
+    :disabled="!canSave || validForm === false"
     @update:modelValue="$emit('cancel')"
     @click:submitButton="onSubmit"
   >
     <template
       #body
     >
-      <FSCol>
-        <FSCalendarTwin
-          :color="$props.color"
-          v-model="innerDateRange"
-        />
-        <FSRow>
+      <FSForm
+        ref="formRef"
+        v-model="validForm"
+      >
+        <FSBaseField
+          :label="props.label"
+          :required="props.required"
+          :maxWidth="null"
+          :rules="rangeRules"
+          :validationValue="actualValue"
+        >
           <FSCol>
-            <FSClock
-              :color="$props.color"
-              :date="innerDateLeft"
-              v-model="innerTimeLeft"
+            <FSCalendarTwin
+              :color="props.color"
+              v-model="actualParts.range"
             />
+            <FSRow>
+              <FSCol>
+                <FSClock
+                  :color="props.color"
+                  :date="leftDate"
+                  v-model="actualParts.timeLeft"
+                />
+              </FSCol>
+              <FSCol>
+                <FSClock
+                  :color="props.color"
+                  :date="rightDate"
+                  v-model="actualParts.timeRight"
+                />
+              </FSCol>
+            </FSRow>
           </FSCol>
-          <FSCol>
-            <FSClock
-              :color="$props.color"
-              :date="innerDateRight"
-              v-model="innerTimeRight"
-            />
-          </FSCol>
-        </FSRow>
-      </FSCol>
+        </FSBaseField>
+      </FSForm>
     </template>
   </FSDialogSubmit>
 </template>
@@ -40,9 +53,12 @@
 import { computed, defineComponent, type PropType, ref, watch } from "vue";
 
 import { type ColorBase, ColorEnum } from "@dative-gpi/foundation-shared-components/models";
+import { useConfirmEdit } from "@dative-gpi/foundation-shared-components/composables";
 import { useAppTimeZone } from "@dative-gpi/foundation-shared-services/composables";
 
 import FSDialogSubmit from "../FSDialogSubmit.vue";
+import FSForm from "../FSForm.vue";
+import FSBaseField from "./FSBaseField.vue";
 import FSCalendarTwin from "../FSCalendarTwin.vue";
 import FSClock from "../FSClock.vue";
 import FSCol from "../FSCol.vue";
@@ -51,7 +67,9 @@ import FSRow from "../FSRow.vue";
 export default defineComponent({
   name: "FSDateTimeRangeDialog",
   components: {
+    FSBaseField,
     FSDialogSubmit,
+    FSForm,
     FSCalendarTwin,
     FSClock,
     FSCol,
@@ -73,6 +91,16 @@ export default defineComponent({
       required: false,
       default: ColorEnum.Primary
     },
+    required: {
+      type: Boolean,
+      required: false,
+      default: false
+    },
+    rules: {
+      type: Array as PropType<any[]>,
+      required: false,
+      default: () => []
+    },
     dialog: {
       type: Boolean,
       required: false,
@@ -83,75 +111,71 @@ export default defineComponent({
   setup(props, { emit }) {
     const { getUserOffset } = useAppTimeZone();
 
-    const innerDateRange = ref<number[] | null>(null);
-    const innerTimeRight = ref(0);
-    const innerTimeLeft = ref(0);
+    const formRef = ref<InstanceType<typeof FSForm> | null>(null);
+    // `null` avant la première vérification. Après une soumission refusée (`false`), le message s'affiche et « Validate » reste
+    // désactivé tant que la saisie n'est pas valide.
+    const validForm = ref<boolean | null>(null);
 
-    const innerDateLeft = computed((): number | null => {
-      if (innerDateRange.value && Array.isArray(innerDateRange.value) && innerDateRange.value.length) {
-        return innerDateRange.value[0];
-      }
-      return null;
-    });
+    // FSClock donne des heures et minutes sans fuseau : l'heure d'un instant est celle du fuseau de l'utilisateur.
+    const timeOf = (epoch: number): number => Math.floor((epoch + getUserOffset(epoch)) % (24 * 60 * 60 * 1000));
 
-    const innerDateRight= computed((): number | null => {
-      if (innerDateRange.value && Array.isArray(innerDateRange.value) && innerDateRange.value.length > 1) {
-        return innerDateRange.value[1];
-      }
-      return null;
-    });
-
-    const valid = computed((): boolean => {
-      return !!innerDateRange.value && Array.isArray(innerDateRange.value) && innerDateRange.value.length > 1 &&
-        innerDateRange.value[0] + innerTimeLeft.value < innerDateRange.value[1] + innerTimeRight.value;
-    });
-
-    const reset = (): void => {
-      if (props.modelValue && Array.isArray(props.modelValue)) {
-        // FSClock just gives two numbers without consideration for the time zone
-        // We must adjust the time to the user's time zone
-        switch (props.modelValue.length) {
-          case 0: {
-            break;
-          }
-          case 1: {
-            innerTimeLeft.value = Math.floor((props.modelValue[0] + getUserOffset(props.modelValue[0])) % (24 * 60 * 60 * 1000));
-            innerDateRange.value = [props.modelValue[0] - innerTimeLeft.value];
-            break;
-          }
-          default: {
-            innerTimeLeft.value = Math.floor((props.modelValue[0] + getUserOffset(props.modelValue[0])) % (24 * 60 * 60 * 1000));
-            innerTimeRight.value = Math.floor((props.modelValue[1] + getUserOffset(props.modelValue[1])) % (24 * 60 * 60 * 1000));
-            innerDateRange.value = [props.modelValue[0] - innerTimeLeft.value, props.modelValue[1] - innerTimeRight.value];
-            break;
-          }
+    // Modification confirmée : la période et ses heures se choisissent dans le dialog sur une copie, reprise de la valeur à chaque
+    // ouverture ; le parent ne reçoit rien avant « Validate », désactivé tant que le début n'est pas avant la fin, et qui vérifie
+    // le formulaire du dialog.
+    const { actualParts, actualValue, canSave, edit, save } = useConfirmEdit<number[], { range: number[] | null, timeLeft: number, timeRight: number }>({
+      modelValue: () => props.modelValue,
+      fromValue: (value) => {
+        if (value == null || value.length < 2) {
+          return { range: null, timeLeft: 0, timeRight: 0 };
         }
-      }
-      else {
-        innerDateRange.value = null;
-        innerTimeLeft.value = 0;
-        innerTimeRight.value = 0;
+        const timeLeft = timeOf(value[0]);
+        const timeRight = timeOf(value[1]);
+        return { range: [value[0] - timeLeft, value[1] - timeRight], timeLeft, timeRight };
+      },
+      toValue: (parts) => {
+        if (parts.range == null || parts.range.length < 2) {
+          return null;
+        }
+        const range = [parts.range[0] + parts.timeLeft, parts.range[1] + parts.timeRight];
+        return range[0] < range[1] ? range : null;
+      },
+      emit: (value) => emit("update:modelValue", value)
+    });
+
+    // Les règles du champ portent sur chacune des dates de la période ; sans période, sur la valeur vide (`required`).
+    const rangeRules = computed(() => props.rules.map((rule) => (range: unknown) => Array.isArray(range)
+      ? range.map((date) => rule(date)).find((result) => result !== true) ?? true
+      : rule(range)));
+
+    const leftDate = computed((): number | null => actualParts.value.range?.[0] ?? null);
+
+    const rightDate = computed((): number | null => actualParts.value.range?.[1] ?? null);
+
+    const onSubmit = async (): Promise<void> => {
+      const result = await formRef.value?.validate();
+      if (result?.valid) {
+        save();
       }
     };
 
-    watch(() => props.modelValue, () => {
-      reset();
-    }, { immediate: true });
-
-    const onSubmit = (): void => {
-      if (valid.value) {
-        emit("update:modelValue", [innerDateRange.value![0] + innerTimeLeft.value, innerDateRange.value![1] + innerTimeRight.value]);
-        return;
+    watch(() => props.dialog, (open) => {
+      if (open) {
+        edit();
+        formRef.value?.resetValidation();
+        validForm.value = null;
       }
-    };
+    });
 
     return {
-      valid,
-      innerDateLeft,
-      innerTimeLeft,
-      innerDateRight,
-      innerTimeRight,
-      innerDateRange,
+      props,
+      leftDate,
+      rightDate,
+      actualParts,
+      actualValue,
+      rangeRules,
+      canSave,
+      formRef,
+      validForm,
       ColorEnum,
       onSubmit
     };

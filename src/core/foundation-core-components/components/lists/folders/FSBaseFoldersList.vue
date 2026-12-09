@@ -2,10 +2,10 @@
   <FSDataTable
     defaultMode="iterator"
     :items="folders"
-    :itemTo="$props.itemTo"
+    :itemTo="props.itemTo"
     :loading="fetchingFolders"
-    :tableCode="$props.tableCode"
-    :modelValue="$props.modelValue"
+    :tableCode="props.tableCode"
+    :modelValue="props.modelValue"
     @update:modelValue="$emit('update:modelValue', $event)"
     v-bind="$attrs"
   >
@@ -37,14 +37,15 @@
     </template>
 
     <template
-      #item.tile="{ item, toggleSelect }"
+      #item.tile="{ index, item, toggleSelect }"
     >
       <FSFolderTileUI
+        :key="index"
         :bottomColor="item.colors"
         v-bind="item"
         :modelValue="isSelected(item.id)"
         @update:modelValue="toggleSelect(item)"
-        :to="$props.itemTo && $props.itemTo(item)"
+        :to="props.itemTo && props.itemTo(item)"
       />
     </template>
   </FSDataTable>
@@ -52,13 +53,11 @@
 
 <script lang="ts">
 import _ from "lodash";
-import type { RouteLocation } from "vue-router";
+import type { RouteLocationRaw } from "vue-router";
 import { defineComponent, type PropType, watch } from "vue";
 
 import { useFolders } from "@dative-gpi/foundation-core-services/composables";
 
-import { DashboardType } from "@dative-gpi/foundation-shared-domain/enums";
-import { FoldersListType } from "@dative-gpi/foundation-core-components/utils";
 import type { FolderFilters, DashboardInfos } from "@dative-gpi/foundation-core-domain/models";
 
 import FSIcon from "@dative-gpi/foundation-shared-components/components/FSIcon.vue";
@@ -82,12 +81,12 @@ export default defineComponent({
       default: null
     },
     foldersFilters: {
-      type: Object as PropType<FolderFilters>,
-      default: undefined,
+      type: Object as PropType<FolderFilters | null>,
+      default: null,
       required: false
     },
     itemTo: {
-      type: Function as PropType<(item: DashboardInfos) => Partial<RouteLocation>>,
+      type: Function as PropType<(item: DashboardInfos) => RouteLocationRaw>,
       required: false
     },
     modelValue: {
@@ -110,17 +109,16 @@ export default defineComponent({
     
     watch(() => props.foldersFilters, (next, previous) => {
       if ((!next && !previous) || !_.isEqual(next, previous)) {
-        getManyFolders(props.foldersFilters, f => f.parentId == props.foldersFilters?.parentId);
+        getManyFolders(props.foldersFilters);
       }
     }, { immediate: true });
 
     return {
+      props,
       fetchingFolders,
       folders,
       onSelect,
-      isSelected,
-      FoldersListType,
-      DashboardType
+      isSelected
     };
   }
 });

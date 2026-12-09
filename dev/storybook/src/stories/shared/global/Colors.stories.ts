@@ -1,15 +1,12 @@
-import type { StoryObj } from '@storybook/vue3';
+import type { StoryObj } from '@storybook/vue3-vite';
 
 import FSColor from "@dative-gpi/foundation-shared-components/components/FSColor.vue";
 import FSRow from "@dative-gpi/foundation-shared-components/components/FSRow.vue";
 import FSSpan from '@dative-gpi/foundation-shared-components/components/FSSpan.vue';
 
 const meta = {
-  title: 'Foundation/Shared/Global/Colors',
-  tags: ['autodocs'],
-  argTypes: {
-    onClick: { action: 'clicked' }
-  }
+  title: 'Shared/Components/Global/Colors',
+  tags: ['autodocs']
 };
 
 export default meta;

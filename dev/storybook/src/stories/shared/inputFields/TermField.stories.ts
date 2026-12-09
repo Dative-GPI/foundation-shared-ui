@@ -1,21 +1,23 @@
-import type { Meta, StoryObj } from '@storybook/vue3';
-import { reactive, computed, ref } from 'vue';
-
-import { useDateFormat, useDateExpression } from '@dative-gpi/foundation-shared-services/composables';
-import { useAppTimeZone } from "@dative-gpi/foundation-shared-services/composables";
+import { h } from "vue";
+import type { Meta, StoryObj } from '@storybook/vue3-vite';
+import { expect } from "storybook/test";
 
 import { addComponentEmits } from '@/utils/properties';
 
-import FSCol from "@dative-gpi/foundation-shared-components/components/FSCol.vue";
-import FSText from '@dative-gpi/foundation-shared-components/components/FSText.vue';
-import FSDivider from '@dative-gpi/foundation-shared-components/components/FSDivider.vue';
 import FSTermField from "@dative-gpi/foundation-shared-components/components/fields/FSTermField.vue";
-import FSTextField from '@dative-gpi/foundation-shared-components/components/fields/FSTextField.vue';
-import FSAutocompleteTimeZone from '@dative-gpi/foundation-shared-components/components/autocompletes/FSAutocompleteTimeZone.vue';
+
+import TermFieldUseDateExpression from "./examples/TermFieldUseDateExpression.vue";
+import TermFieldUseDateExpressionSource from "./examples/TermFieldUseDateExpression.vue?raw";
+import TermFieldEmptiedPart from "./examples/TermFieldEmptiedPart.vue";
+import TermFieldEmptiedPartSource from "./examples/TermFieldEmptiedPart.vue?raw";
 
 const meta = {
-  title: 'Foundation/Shared/Input fields/TermField',
+  title: 'Shared/Components/Input fields/TermField',
   component: FSTermField,
+  args: {
+    startDate: 'now - 1d',
+    endDate: 'now'
+  },
   tags: ['autodocs'],
   argTypes: {
     ...addComponentEmits(FSTermField),
@@ -32,9 +34,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
   args: {
-    startDate: 'now - 1d',
-    endDate: 'now',
-    variant: 'default',
+    variant: 'default'
   },
   render: (args) => ({
     components: {
@@ -56,122 +56,25 @@ export const Default: Story = {
 };
 
 export const UseDateExpression: Story = {
-  args: {
-    startDate: 'now - 1d',
-    endDate: 'now',
-    variant: 'default',
-  },
-  render: (args) => ({
-    components: {
-      FSCol,
-      FSText,
-      FSDivider,
-      FSTermField,
-      FSTextField,
-      FSAutocompleteTimeZone
-    },
-    setup() {
-      
-      const localArgs = reactive({
-        ...args
-      });
-      
-      const { setAppTimeZone, timeZone } = useAppTimeZone();
-      const { convert } = useDateExpression();
-      const { epochToLongTimeFormat } = useDateFormat();
+  render: () => h(TermFieldUseDateExpression),
+  parameters: { controls: { disable: true }, docs: { source: { code: TermFieldUseDateExpressionSource } } }
+};
 
-      const variables = ref({
-        variable: 'now - 2d',
-      });
-
-      const convertedStartEpoch = computed(() => convert(localArgs.startDate, variables.value));
-      const convertedEndEpoch = computed(() => convert(localArgs.endDate, variables.value));
-
-      const convertedStartDate = computed(() => epochToLongTimeFormat(convertedStartEpoch.value));
-      const convertedEndDate = computed(() => epochToLongTimeFormat(convertedEndEpoch.value));
-
-      // Émet les événements d'update vers Storybook
-      const updateStartDate = (value: string) => {
-        localArgs.startDate = value;
-        args['onUpdate:startDate']?.(value);
-      };
-
-      const updateEndDate = (value: string) => {
-        localArgs.endDate = value;
-        args['onUpdate:endDate']?.(value);
-      };
-
-      return {
-        timeZone,
-        variables,
-        localArgs,
-        convertedEndDate,
-        convertedEndEpoch,
-        convertedStartDate,
-        convertedStartEpoch,
-        updateEndDate,
-        setAppTimeZone,
-        updateStartDate,
-      };
-    },
-    template: `
-      <FSCol
-        gap="20px"
-      >
-        <FSTermField
-          v-bind="localArgs"
-          v-model:startDate="localArgs.startDate"
-          v-model:endDate="localArgs.endDate"
-          @update="localArgs['onUpdate']"
-          @update:startDate="updateStartDate"
-          @update:endDate="updateEndDate"
-        />
-        <FSDivider />
-        <FSCol gap="24px">
-          <FSText
-            font="text-h2"
-          >
-            Outils supplémentaires:
-          </FSText>
-          <FSCol>
-            <FSText
-              font="text-h3"
-            >
-              App time zone:
-            </FSText>
-            <FSAutocompleteTimeZone
-              :modelValue="timeZone"
-              @update:modelValue="setAppTimeZone"
-            />
-          </FSCol>
-          <FSCol>
-            <FSText
-              font="text-h3"
-            >
-              Evaluation de la date de début et de fin avec useDateExpression:
-            </FSText>
-            <FSRow>
-              <FSText
-                font="text-button"
-              >
-                {{ localArgs.startDate }} :
-              </FSText>
-              <FSText>{{ convertedStartDate }} ( {{ convertedStartEpoch }} )</FSText>
-            </FSRow>
-            <FSRow>
-              <FSText
-                font="text-button"
-              >
-                {{ localArgs.endDate }} :
-              </FSText>
-              <FSText>{{ convertedEndDate }} ( {{ convertedEndEpoch }} )</FSText>
-            </FSRow>
-            <FSText>
-              Variables: {{ variables }}
-            </FSText>
-          <FSCol>
-        </FSCol>
-      </FSCol>
-    `
-  }),
+// Nombre vidé : pas de période (`null`, plus « now - 1d » inventé), « Past x days » reste choisi ; nombre saisi : la
+// période ; « Reset » vide le champ.
+export const EmptiedPart: Story = {
+  render: () => h(TermFieldEmptiedPart),
+  parameters: { controls: { disable: true }, docs: { source: { code: TermFieldEmptiedPartSource } } },
+  play: async ({ canvas, userEvent }) => {
+    const count = await canvas.findByDisplayValue("3");
+    await userEvent.clear(count);
+    await expect(await canvas.findByText("Value: [null,null]")).toBeVisible();
+    await expect(canvas.getByText("Past x days")).toBeVisible();
+    await expect(count).toHaveValue("");
+    await userEvent.type(count, "5");
+    await expect(await canvas.findByText('Value: ["now - 5d","now"]')).toBeVisible();
+    await userEvent.click(canvas.getByRole("button", { name: "Reset" }));
+    await expect(await canvas.findByText("Value: [null,null]")).toBeVisible();
+    await expect(canvas.queryByText("Past x days")).toBeNull();
+  }
 };

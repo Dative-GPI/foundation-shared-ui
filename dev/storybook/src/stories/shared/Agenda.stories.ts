@@ -1,5 +1,5 @@
-import type { Meta, StoryObj } from '@storybook/vue3';
-import { action } from '@storybook/addon-actions';
+import type { Meta, StoryObj } from '@storybook/vue3-vite';
+import { action } from 'storybook/actions';
 
 import { AgendaMode } from '@dative-gpi/foundation-shared-domain/enums';
 import { useDateFormat } from '@dative-gpi/foundation-shared-services/composables';
@@ -16,7 +16,7 @@ import FSAgendaVerticalEvent from '@dative-gpi/foundation-shared-components/comp
 import FSSelectAgendaMode from '@dative-gpi/foundation-shared-components/components/agenda/FSSelectAgendaMode.vue';
 
 const meta: Meta<typeof FSAgenda> = {
-  title: 'Foundation/Shared/Agenda',
+  title: 'Shared/Components/Agenda',
   component: FSAgenda,
   subcomponents: {
     FSAgendaDialogCalendar,

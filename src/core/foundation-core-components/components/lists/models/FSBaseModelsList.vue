@@ -1,12 +1,12 @@
 <template>
   <FSDataTable
     defaultMode="iterator"
-    :singleSelect="$props.singleSelect"
-    :selectable="$props.selectable"
-    :tableCode="$props.tableCode"
+    :singleSelect="props.singleSelect"
+    :selectable="props.selectable"
+    :tableCode="props.tableCode"
     :loading="fetchingModels"
     :items="models"
-    :modelValue="$props.modelValue"
+    :modelValue="props.modelValue"
     @update:modelValue="$emit('update:modelValue', $event)"
     v-bind="$attrs"
   >
@@ -59,12 +59,13 @@
       />
     </template>
     <template
-      #item.tile="{ item, toggleSelect }"
+      #item.tile="{ index, item, toggleSelect }"
     >
       <FSModelTileUI
-        :to="$props.itemTo && $props.itemTo(item)"
-        :selectable="$props.selectable"
-        :singleSelect="$props.singleSelect"
+        :key="index"
+        :to="props.itemTo && props.itemTo(item)"
+        :selectable="props.selectable"
+        :singleSelect="props.singleSelect"
         :imageId="item.imageId"
         :label="item.label"
         :modelValue="isSelected(item.id)"
@@ -77,7 +78,7 @@
 
 <script lang="ts">
 import _ from "lodash";
-import type { RouteLocation } from "vue-router";
+import type { RouteLocationRaw } from "vue-router";
 import { defineComponent, type PropType, watch } from "vue";
 
 import {ColorEnum} from "@dative-gpi/foundation-shared-components/models";
@@ -107,12 +108,12 @@ export default defineComponent({
       default: null
     },
     modelsFilters: {
-      type: Object as PropType<ModelFilters>,
+      type: Object as PropType<ModelFilters | null>,
       required: false,
       default: null
     },
     itemTo: {
-      type: Function as PropType<(item: ModelInfos) => Partial<RouteLocation>>,
+      type: Function as PropType<(item: ModelInfos) => RouteLocationRaw>,
       required: false
     },
     selectable: {
@@ -146,6 +147,7 @@ export default defineComponent({
     }, { immediate: true });
 
     return {
+      props,
       fetchingModels,
       ColorEnum,
       models,

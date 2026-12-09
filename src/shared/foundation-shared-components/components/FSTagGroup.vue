@@ -1,13 +1,13 @@
 <template>
   <FSWrapGroup
-    v-if="$props.variant === 'wrap'"
+    v-if="props.variant === 'wrap'"
     v-bind="$attrs"
   >
     <FSTag
-      v-for="(tag, index) in $props.tags"
-      :variant="$props.tagVariant"
-      :showRemove="$props.showRemove"
-      :color="$props.color"
+      v-for="(tag, index) in props.tags"
+      :variant="props.tagVariant"
+      :showRemove="props.showRemove"
+      :color="props.color"
       :label="tag"
       :key="index"
       @remove="() => $emit('remove', tag)"
@@ -15,14 +15,14 @@
     <slot />
   </FSWrapGroup>
   <FSSlideGroup
-    v-if="$props.variant === 'slide'"
+    v-else-if="props.variant === 'slide'"
     v-bind="$attrs"
   >
     <FSTag
-      v-for="(tag, index) in $props.tags"
-      :variant="$props.tagVariant"
-      :showRemove="$props.showRemove"
-      :color="$props.color"
+      v-for="(tag, index) in props.tags"
+      :variant="props.tagVariant"
+      :showRemove="props.showRemove"
+      :color="props.color"
       :label="tag"
       :key="index"
       @remove="() => $emit('remove', tag)"
@@ -36,12 +36,14 @@ import { defineComponent, type PropType } from "vue";
 
 import { type ColorBase, ColorEnum } from "@dative-gpi/foundation-shared-components/models";
 
+import FSSlideGroup from "@dative-gpi/foundation-shared-components/components/FSSlideGroup.vue";
 import FSWrapGroup from "./FSWrapGroup.vue";
 import FSTag from "./FSTag.vue";
 
 export default defineComponent({
   name: "FSTagGroup",
   components: {
+    FSSlideGroup,
     FSWrapGroup,
     FSTag
   },
@@ -71,6 +73,12 @@ export default defineComponent({
       required: false,
       default: true
     }
+  },
+  emits: ["remove"],
+  setup(props) {
+    return {
+      props
+    };
   }
 });
 </script>

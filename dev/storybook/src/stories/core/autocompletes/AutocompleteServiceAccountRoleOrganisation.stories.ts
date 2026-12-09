@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/vue3';
+import type { Meta, StoryObj } from '@storybook/vue3-vite';
 import { addComponentEmits, addSubcomponentsArgTypes } from '@/utils/properties';
 
 import { VAutocomplete } from 'vuetify/components';
@@ -6,7 +6,7 @@ import FSAutocompleteField from '@dative-gpi/foundation-shared-components/compon
 import FSAutocompleteServiceAccountRoleOrganisation from "@dative-gpi/foundation-core-components/components/autocompletes/FSAutocompleteServiceAccountRoleOrganisation.vue";
 
 const meta: Meta<typeof FSAutocompleteServiceAccountRoleOrganisation> = {
-  title: 'Foundation/Core/Autocompletes/AutocompleteServiceAccountRoleOrganisation',
+  title: 'Core/Components/Autocompletes/AutocompleteServiceAccountRoleOrganisation',
   component: FSAutocompleteServiceAccountRoleOrganisation,
   tags: ['autodocs'],
   argTypes: {

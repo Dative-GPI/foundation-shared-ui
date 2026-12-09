@@ -1,31 +1,41 @@
-import type { Meta, StoryObj } from '@storybook/vue3';
+import { h } from "vue";
+import type { Meta, StoryObj } from '@storybook/vue3-vite';
 
-import FSText from "@dative-gpi/foundation-shared-components/components/FSText.vue";
-import FSIcon from "@dative-gpi/foundation-shared-components/components/FSIcon.vue";
-import FSSpan from "@dative-gpi/foundation-shared-components/components/FSSpan.vue";
 import FSChipGroup from "@dative-gpi/foundation-shared-components/components/FSChipGroup.vue";
 
+import ChipGroupSlide from "./examples/ChipGroupSlide.vue";
+import ChipGroupSlideSource from "./examples/ChipGroupSlide.vue?raw";
+import ChipGroupWrap from "./examples/ChipGroupWrap.vue";
+import ChipGroupWrapSource from "./examples/ChipGroupWrap.vue?raw";
+import ChipGroupMenu from "./examples/ChipGroupMenu.vue";
+import ChipGroupMenuSource from "./examples/ChipGroupMenu.vue?raw";
+
 const meta = {
-  title: 'Foundation/Shared/ChipGroup',
+  title: 'Shared/Components/ChipGroup',
   component: FSChipGroup,
   tags: ['autodocs'],
-  argTypes: {
-    onClick: { action: 'clicked' }
-  },
 } satisfies Meta<typeof FSChipGroup>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Variations: Story = {
-  render: () => ({
-    components: { FSChipGroup, FSText, FSSpan, FSIcon },
-    template: `
-    <div style="display: flex; flex-direction: column; gap: 10px; width: 400px;">
-     <FSChipGroup
-      :labels="['Primary', 'Success', 'Warning', 'Error', 'Light', 'Dark']"
-      variant="slide"
-     />
-    </div>`
-  })
+export const Default: Story = {
+  args: {
+    items: ["Primary", "Success", "Warning", "Error"]
+  }
+};
+
+export const Slide: Story = {
+  render: () => h(ChipGroupSlide),
+  parameters: { controls: { disable: true }, docs: { source: { code: ChipGroupSlideSource } } }
+}
+
+export const Wrap: Story = {
+  render: () => h(ChipGroupWrap),
+  parameters: { controls: { disable: true }, docs: { source: { code: ChipGroupWrapSource } } }
+}
+
+export const Menu: Story = {
+  render: () => h(ChipGroupMenu),
+  parameters: { controls: { disable: true }, docs: { source: { code: ChipGroupMenuSource } } }
 }

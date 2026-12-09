@@ -1,7 +1,7 @@
 <template>
   <FSToggleSet
     :values="positions"
-    :modelValue="$props.modelValue"
+    :modelValue="props.modelValue"
     @update:modelValue="$emit('update:modelValue', $event)"
     v-bind="$attrs"
   >
@@ -24,8 +24,13 @@ import type { PropType } from "vue";
 import { useTranslations as useTranslationsProvider } from "@dative-gpi/bones-ui/composables";
 import { Position } from "@dative-gpi/foundation-shared-domain/enums";
 
+import FSToggleSet from "../FSToggleSet.vue";
+
 export default defineComponent({
   name: "FSToggleSetPosition",
+  components: {
+    FSToggleSet
+  },
   props: {
     modelValue: {
       type: Number as PropType<Position>,
@@ -54,6 +59,7 @@ export default defineComponent({
     });
 
     return {
+      props,
       positions
     };
   }

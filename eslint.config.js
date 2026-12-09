@@ -1,6 +1,7 @@
 import tseslint from "typescript-eslint";
 import pluginVue from "eslint-plugin-vue";
 import trKebabCaseRule from './dev/eslint/rules/eslint-plugin-tr-kebab-case.js';
+import nullDefaultPropsRule from './dev/eslint/rules/eslint-plugin-null-default-props.js';
 
 export default tseslint.config(
   // eslint.configs.recommended,
@@ -10,14 +11,13 @@ export default tseslint.config(
     plugins: {
       'typescript-eslint': tseslint.plugin,
       'tr-kebab-case': trKebabCaseRule,
+      'null-default-props': nullDefaultPropsRule,
     },
     languageOptions: {
       parserOptions: {
         parser: tseslint.parser,
-        project: './tsconfig.app.json',
-        projectService: {
-          maximumDefaultProjectFileMatchCount_THIS_WILL_SLOW_DOWN_LINTING: 1000000000000000
-        },
+        // Aucune règle active ne lit les types : sans projectService, le lint ne construit pas de programme TypeScript
+        // (11 s au lieu de 149 s). Le remettre avec la première règle typée (`recommendedTypeChecked`, `strict-boolean-expressions`…).
         extraFileExtensions: ['.vue'],
         sourceType: 'module',
       },
@@ -34,7 +34,8 @@ export default tseslint.config(
       '**/vite.config.ts',
       '**/tsconfig.app.json',
       '**/tsconfig.node.json',
-      '**/dev'
+      '**/dev',
+      '.verify-logs'
     ],
   },
   {
@@ -57,6 +58,31 @@ export default tseslint.config(
         "ignores": []
       }],
       "vue/require-v-for-key": "off",
+      "vue/require-explicit-emits": "error",
+      // Une prop requise n'a pas de défaut : il ne servirait qu'à masquer son oubli (Vue avertit, puis l'applique).
+      "vue/no-required-prop-with-default": "error",
+      "quotes": ["error", "double", { "avoidEscape": true }],
+      "eqeqeq": ["error", "always", { "null": "ignore" }],
+      // La lib tourne chez les consommateurs : pas de console.log de mise au point (warn et error restent permis).
+      "no-console": ["error", { "allow": ["warn", "error"] }],
+      // « inner » ne dit rien : une copie locale d'une valeur s'appelle actualX, un état d'affichage par ce qu'il est
+      // (displayedMonth). `innerAttrs`, les attributs de l'élément intérieur (pendant de `rootAttrs`), reste.
+      "no-restricted-syntax": ["error",
+        { selector: "VariableDeclarator[id.name=/^inner(?!Attrs$)[A-Z]/], FunctionDeclaration[id.name=/^inner(?!Attrs$)[A-Z]/]", message: "Pas de nom inner… : actualX pour une copie locale d'une valeur, ou un nom qui dit ce que c'est (displayedMonth)." },
+        // L'absence de valeur s'écrit null (components.md). Un undefined plus profond reste permis : le type des classes
+        // de Vue (`Record<string, boolean | null | undefined>`) l'exige.
+        { selector: "TSTypeReference[typeName.name='PropType'] > TSTypeParameterInstantiation > TSUndefinedKeyword, TSTypeReference[typeName.name='PropType'] > TSTypeParameterInstantiation > TSUnionType > TSUndefinedKeyword", message: "Une prop absente vaut null : PropType<X | null>, pas undefined." },
+        { selector: "Property[key.name='props'] Property[key.name='default'][value.type='Identifier'][value.name='undefined']", message: "Une prop absente vaut null : default: null, pas undefined." },
+        { selector: "LogicalExpression[operator='??'][right.type='Identifier'][right.name='undefined']", message: "Pas de ?? undefined : une API qui refuse null se corrige à la source ; pour un type de Vuetify, toVuetify (utils/vuetify)." }
+      ],
+      // Les props se lisent par props.x (props renvoyé par setup) : typé avec les défauts appliqués, contrairement à $props.
+      "vue/no-restricted-syntax": ["error",
+        { selector: "Identifier[name='$props']", message: "Lire une prop par props.x (setup renvoie props), pas $props.x." },
+        { selector: "LogicalExpression[operator='??'][right.type='Identifier'][right.name='undefined']", message: "Pas de ?? undefined : une API qui refuse null se corrige à la source ; pour un type de Vuetify, toVuetify (utils/vuetify)." },
+        { selector: "VSlotScopeExpression > Identifier[name='props'], VSlotScopeExpression > ObjectPattern > Property[shorthand=true] > Identifier.value[name='props']", message: "Une variable de slot nommée props masque les props du composant : la renommer ({ props: activatorProps })." }
+      ],
+      "vue/custom-event-name-casing": ["error", "camelCase", { "ignores": ["/^[a-z]+(:[a-z][a-zA-Z0-9]*)?$/"] }],
+      "vue/match-component-file-name": ["error", { "extensions": ["vue"], "shouldMatchCase": true }],
       "vue/valid-v-slot": "off",
       "vue/no-dupe-keys": "off",
       "vue/return-in-computed-property": "off",
@@ -82,6 +108,7 @@ export default tseslint.config(
         }
       }],
       'tr-kebab-case/tr-kebab-case-tr': 'error',
+      'null-default-props/null-default-props': 'error',
     },
   }
 );

@@ -1,9 +1,15 @@
-import type { Meta, StoryObj } from '@storybook/vue3';
+import { h } from "vue";
+import type { Meta, StoryObj } from '@storybook/vue3-vite';
 
 import FSServiceAccountOrganisationTileUI from "@dative-gpi/foundation-shared-components/components/tiles/FSServiceAccountOrganisationTileUI.vue";
 
+import ServiceAccountOrganisationVariations from "./examples/ServiceAccountOrganisationVariations.vue";
+import ServiceAccountOrganisationVariationsSource from "./examples/ServiceAccountOrganisationVariations.vue?raw";
+import ServiceAccountOrganisationImageless from "./examples/ServiceAccountOrganisationImageless.vue";
+import ServiceAccountOrganisationImagelessSource from "./examples/ServiceAccountOrganisationImageless.vue?raw";
+
 const meta = {
-  title: 'Foundation/Shared/Tiles/ServiceAccountOrganisation',
+  title: 'Shared/Components/Tiles/ServiceAccountOrganisation',
   component: FSServiceAccountOrganisationTileUI,
   tags: ['autodocs'],
   argTypes: {
@@ -14,99 +20,20 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Variations: Story = {
+export const Default: Story = {
   args: {
-    args: {
-      values: [{
-        id: "1",
-        label: "DB back-ups",
-        roleLabel: "Back up service serviceAccount",
-        roleIcon: "mdi-cog",
-        imageId: "1"
-      }, {
-        id: "2",
-        label: "TODO: delete",
-        roleLabel: "TODO: delete too",
-        roleIcon: "mdi-cog",
-        imageId: "1"
-      }, {
-        id: "3",
-        name: "This service account is used to make API calls to one of the third service apps we use",
-        serviceAccountType: 0,
-        roleLabel: "API service serviceAccount",
-        roleIcon: "mdi-cog",
-        imageId: "1"
-      }],
-      selected: [
-        false,
-        false,
-        false
-      ]
-    }
-  },
-  render: (args, { argTypes }) => ({
-  components: { FSServiceAccountOrganisationTileUI },
-  props: Object.keys(argTypes),
-  setup() {
-    return { ...args };
-  },
-  template: `
-    <div style="display: flex; gap: 10px; flex-wrap: wrap; width: 100vw;">
-      <FSServiceAccountOrganisationTileUI
-        v-for="(serviceAccountOrganisation, index) in args.values"
-        :key="index"
-        :imageId="serviceAccountOrganisation.imageId"
-        :label="serviceAccountOrganisation.label"
-        :roleIcon="serviceAccountOrganisation.roleIcon"
-        :roleLabel="serviceAccountOrganisation.roleLabel"
-        v-model="args.selected[index]"
-      />
-    </div>`
-  })
+    label: "Service account",
+    roleIcon: "mdi-shield-account",
+    roleLabel: "Administrator"
+  }
+};
+
+export const Variations: Story = {
+  render: () => h(ServiceAccountOrganisationVariations),
+  parameters: { controls: { disable: true }, docs: { source: { code: ServiceAccountOrganisationVariationsSource } } }
 }
 
 export const Imageless: Story = {
-  args: {
-    args: {
-      values: [{
-        id: "1",
-        label: "DB back-ups",
-        roleLabel: "Back up service serviceAccount",
-        roleIcon: "mdi-cog"
-      }, {
-        id: "2",
-        label: "TODO: delete",
-        roleLabel: "TODO: delete too",
-        roleIcon: "mdi-cog"
-      }, {
-        id: "3",
-        name: "This service account is used to make API calls to one of the third service apps we use",
-        serviceAccountType: 0,
-        roleLabel: "API service serviceAccount",
-        roleIcon: "mdi-cog"
-      }],
-      selected: [
-        false,
-        false
-      ]
-    }
-  },
-  render: (args, { argTypes }) => ({
-  components: { FSServiceAccountOrganisationTileUI },
-  props: Object.keys(argTypes),
-  setup() {
-    return { ...args };
-  },
-  template: `
-    <div style="display: flex; gap: 10px; flex-wrap: wrap; width: 100vw;">
-      <FSServiceAccountOrganisationTileUI
-        v-for="(serviceAccountOrganisation, index) in args.values"
-        :key="index"
-        :label="serviceAccountOrganisation.label"
-        :roleIcon="serviceAccountOrganisation.roleIcon"
-        :roleLabel="serviceAccountOrganisation.roleLabel"
-        v-model="args.selected[index]"
-      />
-    </div>`
-  })
+  render: () => h(ServiceAccountOrganisationImageless),
+  parameters: { controls: { disable: true }, docs: { source: { code: ServiceAccountOrganisationImagelessSource } } }
 }

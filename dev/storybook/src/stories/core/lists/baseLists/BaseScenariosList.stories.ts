@@ -1,10 +1,10 @@
-import type { Meta, StoryObj } from '@storybook/vue3';
+import type { Meta, StoryObj } from '@storybook/vue3-vite';
 
 import FSBaseScenariosList from "@dative-gpi/foundation-core-components/components/lists/scenarios/FSBaseScenariosList.vue";
 import FSDataTable from '@dative-gpi/foundation-core-components/components/lists/FSDataTable.vue';
 
 const meta: Meta<typeof FSBaseScenariosList> = {
-  title: 'Foundation/Core/Lists/Base Lists/BaseScenariosList',
+  title: 'Core/Components/Lists/Base Lists/BaseScenariosList',
   component: FSBaseScenariosList,
   subcomponents: { FSDataTable },
   tags: ['autodocs'],

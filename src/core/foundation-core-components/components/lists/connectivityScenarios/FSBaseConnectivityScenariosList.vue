@@ -1,9 +1,9 @@
 <template>
   <FSDataTable
     :loading="fetchingConnectivityScenarios"
-    :modelValue="$props.modelValue"
+    :modelValue="props.modelValue"
     :items="connectivityScenarios"
-    :tableCode="$props.tableCode"
+    :tableCode="props.tableCode"
     @update:modelValue="$emit('update:modelValue', $event)"
     v-bind="$attrs"
   >
@@ -96,7 +96,7 @@ export default defineComponent({
       required: false
     },
     connectivityScenarioFilters: {
-      type: Object as PropType<ConnectivityScenarioFilters>,
+      type: Object as PropType<ConnectivityScenarioFilters | null>,
       required: false,
       default: null
     }
@@ -117,6 +117,7 @@ export default defineComponent({
     
 
     return {
+      props,
       fetchingConnectivityScenarios,
       connectivityScenarios,
       ConnectivityStatus,

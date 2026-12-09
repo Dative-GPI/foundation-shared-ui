@@ -2,13 +2,13 @@
   <FSDataTable
     rowGap="6px"
     :rowColor="criticityColor"
-    :itemTo="$props.itemTo"
+    :itemTo="props.itemTo"
     :items="alertsOrdered"
     :loading="fetchingAlerts"
     :headersOptions="headersOptions"
-    :tableCode="$props.tableCode"
-    :modelValue="$props.modelValue"
-    :selectable="$props.selectable"
+    :tableCode="props.tableCode"
+    :modelValue="props.modelValue"
+    :selectable="props.selectable"
     @update:modelValue="$emit('update:modelValue', $event)"
     v-bind="$attrs"
   >
@@ -86,7 +86,7 @@
         {{ $tr('entity.alert.acknowledged', 'Acknowledged') }}
       </FSSpan>
       <FSButtonAcknowledgeAlert
-        v-else-if="!item.acknowledged && $props.allowAcknowledge"
+        v-else-if="!item.acknowledged && props.allowAcknowledge"
         :alertId="item.id"
       />
       <FSSpan
@@ -140,7 +140,7 @@
       <FSSpan
         font="text-overline"
       >
-        {{ epochToShortTimeFormat(item.triggerProcessedTimestamp) }}
+        {{ epochToShortTimeFormat(item.triggerActualTimestamp) }}
       </FSSpan>
     </template>
     <template
@@ -171,16 +171,17 @@
       </FSSpan>
     </template>
     <template
-      #item.tile="{ item, toggleSelect }"
+      #item.tile="{ index, item, toggleSelect }"
     >
       <FSAlertTileUI
+        :key="index"
         variant="standard"
         :label="item.label"
         :deviceOrganisationLabel="item.deviceOrganisationLabel"
         :icon="item.icon"
-        :selectable="$props.selectable"
-        :triggerProcessedTimestamp="item.triggerProcessedTimestamp"
-        :to="$props.itemTo && $props.itemTo(item)"
+        :selectable="props.selectable"
+        :triggerActualTimestamp="item.triggerActualTimestamp"
+        :to="props.itemTo && props.itemTo(item)"
         :modelValue="isSelected(item.id)"
         :color="alertColorByCriticity(item.criticity)"
         @update:modelValue="toggleSelect(item)"
@@ -191,7 +192,7 @@
 
 <script lang="ts">
 import type { PropType} from "vue";
-import type { RouteLocation } from "vue-router";
+import type { RouteLocationRaw } from "vue-router";
 import { computed, defineComponent, watch } from "vue";
 import _ from "lodash";
 
@@ -236,7 +237,7 @@ export default defineComponent({
       default: null
     },
     alertFilters: {
-      type: Object as PropType<AlertFilters>,
+      type: Object as PropType<AlertFilters | null>,
       required: false,
       default: null
     },
@@ -259,7 +260,7 @@ export default defineComponent({
       default: false
     },
     itemTo: {
-      type: Function as PropType<(item: AlertInfos) => Partial<RouteLocation>>,
+      type: Function as PropType<(item: AlertInfos) => RouteLocationRaw>,
       required: false
     },
     selectable: {
@@ -301,19 +302,19 @@ export default defineComponent({
           value: e.value,
           text: AlertTools.statusLabel(e.value)
         })),
-        methodFilter: (value: AlertStatus, item: AlertStatus) => value == item
+        methodFilter: (value: AlertStatus, item: AlertStatus) => value === item
       },
       criticity: {
         fixedFilters: getEnumEntries(Criticity).map(e => ({
           value: e.value,
           text: AlertTools.criticityLabel(e.value)
         })),
-        methodFilter: (value: Criticity, item: Criticity) => value == item
+        methodFilter: (value: Criticity, item: Criticity) => value === item
       },
       acknowledged: {
         fixedFilters: [
-          { value: true, text: $tr('entity.alert.acknowledged', 'Acknowledged') },
-          { value: false, text: $tr('ui.alert.not-acknowledged', 'Not acknowledged') }
+          { value: true, text: $tr("entity.alert.acknowledged", "Acknowledged") },
+          { value: false, text: $tr("ui.alert.not-acknowledged", "Not acknowledged") }
         ],
         methodFilter: (value: boolean, item: boolean) => value === item
       },
@@ -331,6 +332,7 @@ export default defineComponent({
 
 
     return {
+      props,
       fetchingAlerts,
       headersOptions,
       alertsOrdered,

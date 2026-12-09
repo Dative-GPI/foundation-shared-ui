@@ -5,13 +5,13 @@ const MinusOperator = "-";
  */
 const splitByOperators = (expression: string): string[] => {
   const tokens: string[] = [];
-  let current = '';
+  let current = "";
   let expectOperand = true;
 
   for (let i = 0; i < expression.length; i++) {
     const char = expression[i];
-    if ('+-*/'.includes(char)) {
-      const isUnaryMinus = char === '-' && expectOperand;
+    if ("+-*/".includes(char)) {
+      const isUnaryMinus = char === "-" && expectOperand;
       if (isUnaryMinus) {
         current += char;
         expectOperand = true;
@@ -20,9 +20,9 @@ const splitByOperators = (expression: string): string[] => {
           // 2 consecutive operators or operator at the start
           return [];
         }
-        if (current !== '') {
+        if (current !== "") {
           tokens.push(current);
-          current = '';
+          current = "";
         }
         tokens.push(char);
         expectOperand = true;
@@ -32,7 +32,7 @@ const splitByOperators = (expression: string): string[] => {
       expectOperand = false;
     }
   }
-  if (current !== '') {
+  if (current !== "") {
     tokens.push(current);
   }
   return tokens;
@@ -53,7 +53,7 @@ const validateBlock = (block: string, operands: string[] = [], variables: string
   if (tokens.length === 0) {
     return false;
   }
-  const components = tokens.filter(token => !'+-*/'.includes(token));
+  const components = tokens.filter(token => !"+-*/".includes(token));
 
   // Check if each bit is a valid operand
   for (let i = 0; i < components.length; i++) {
@@ -76,12 +76,12 @@ export const validateOperation = (rawOperation: string, operands: string[] = [],
   const parenthesis: number[] = [];
 
   for (let i = 0; i < operation.length; i++) {
-    if (operation[i] == '(') {
+    if (operation[i] === "(") {
       parenthesis.push(i);
     }
-    else if (operation[i] == ')') {
+    else if (operation[i] === ")") {
       if (parenthesis.length > 0) {
-        if (i == parenthesis.pop()! + 1) {
+        if (i === parenthesis.pop()! + 1) {
           return false;
         }
       }

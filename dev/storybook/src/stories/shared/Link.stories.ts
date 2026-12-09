@@ -1,41 +1,42 @@
-import type { Meta, StoryObj } from '@storybook/vue3';
+import { h } from "vue";
+import type { Meta, StoryObj } from '@storybook/vue3-vite';
+import { expect } from "storybook/test";
 
 import FSLink from "@dative-gpi/foundation-shared-components/components/FSLink.vue";
 
+import LinkVariations from "./examples/LinkVariations.vue";
+import LinkVariationsSource from "./examples/LinkVariations.vue?raw";
+
 const meta = {
-  title: 'Foundation/Shared/Link',
+  title: 'Shared/Components/Link',
   component: FSLink,
   tags: ['autodocs'],
   argTypes: {
-    onClick: { action: 'clicked' }
   }
 } satisfies Meta<typeof FSLink>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Variations: Story = {
+export const Default: Story = {
   args: {
-    args: {
-    }
+    label: "Dative",
+    href: "https://dative-gpi.com"
+  }
+};
+
+export const Variations: Story = {
+  render: () => h(LinkVariations),
+  parameters: { controls: { disable: true }, docs: { source: { code: LinkVariationsSource } } }
+};
+
+// `to` prend tout ce que prend `<RouterLink :to>`, un chemin en chaîne compris, sans avertissement de Vue.
+export const ToPath: Story = {
+  args: {
+    label: "Home",
+    to: "/"
   },
-  render: (args, { argTypes }) => ({
-    components: { FSLink },
-    props: Object.keys(argTypes),
-    setup() {
-      return { ...args };
-    },
-    template: `
-      <div style="display: flex; flex-direction: column; gap: 30px;">
-        <FSLink
-          :to="{ name: 'Home', query: { search: 'Device' } }"
-          label="Using RouteLocation from vue-router"
-        />
-        <FSLink
-          href="https://www.google.fr"
-          label="Using Google URL"
-        />
-      </div>
-    `,
-  })
+  play: async ({ canvas }) => {
+    await expect(await canvas.findByRole("link", { name: "Home" })).toHaveAttribute("href");
+  }
 };

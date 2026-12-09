@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/vue3';
+import type { Meta, StoryObj } from '@storybook/vue3-vite';
 import { addComponentEmits, addSubcomponentsArgTypes } from '@/utils/properties';
 
 import { VAutocomplete } from 'vuetify/components';
@@ -6,7 +6,7 @@ import FSAutocompleteField from '@dative-gpi/foundation-shared-components/compon
 import FSAutocompleteModel from "@dative-gpi/foundation-core-components/components/autocompletes/FSAutocompleteModel.vue";
 
 const meta: Meta<typeof FSAutocompleteModel> = {
-  title: 'Foundation/Core/Autocompletes/AutocompleteModel',
+  title: 'Core/Components/Autocompletes/AutocompleteModel',
   component: FSAutocompleteModel,
   tags: ['autodocs'],
   argTypes: {

@@ -1,9 +1,13 @@
-import type { Meta, StoryObj } from '@storybook/vue3';
+import { h } from "vue";
+import type { Meta, StoryObj } from '@storybook/vue3-vite';
 import FSSlideGroup from "@dative-gpi/foundation-shared-components/components/FSSlideGroup.vue";
-import FSRow from "@dative-gpi/foundation-shared-components/components/FSRow.vue";
+import FSChip from "@dative-gpi/foundation-shared-components/components/FSChip.vue";
+
+import SlideGroupDefault from "./examples/SlideGroupDefault.vue";
+import SlideGroupDefaultSource from "./examples/SlideGroupDefault.vue?raw";
 
 const meta: Meta<typeof FSSlideGroup> = {
-  title: 'Foundation/Shared/Global/Containers/SlideGroup',
+  title: 'Shared/Components/Global/Containers/SlideGroup',
   component: FSSlideGroup,
   tags: ['autodocs'],
   argTypes: {
@@ -13,29 +17,30 @@ const meta: Meta<typeof FSSlideGroup> = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Default: Story = {
+export const Playground: Story = {
+  args: {
+    width: "600px"
+  },
   render: (args) => ({
-    components: { FSSlideGroup, FSRow },
+    components: { FSSlideGroup, FSChip },
     setup() {
       return { args };
     },
     template: `
-      <div style="display: flex; flex-direction: column; border: 1px dotted black;">
-        <FSSlideGroup 
-          :width="args.width"
-          :height="args.height"
-        >
-          <FSRow :width="args.height" style="background-color: palegreen; padding: 4px;">
-            <div v-for="(item, index) in 10" :key="index" style="display: flex; width: 62px; height: 32px; padding: 4px; background-color: blanchedalmond;">
-              item {{ index + 1 }}
-            </div>
-          </FSRow>
-        </FSSlideGroup>
-      </div>
-    `,
-  }),
-  args: {
-    width: '600px',
-    height: 'fit-content',
-  },
+      <FSSlideGroup
+        v-bind="args"
+      >
+        <FSChip
+          v-for="index in 10"
+          :key="index"
+          :label="'Item ' + index"
+        />
+      </FSSlideGroup>
+    `
+  })
+};
+
+export const Default: Story = {
+  render: () => h(SlideGroupDefault),
+  parameters: { controls: { disable: true }, docs: { source: { code: SlideGroupDefaultSource } } }
 };

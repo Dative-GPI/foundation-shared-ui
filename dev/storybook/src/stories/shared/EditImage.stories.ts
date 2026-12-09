@@ -1,12 +1,12 @@
-import type { Meta, StoryObj } from '@storybook/vue3';
-import { action } from "@storybook/addon-actions";
+import type { Meta, StoryObj } from '@storybook/vue3-vite';
+import { action } from "storybook/actions";
 
 import FSButton from "@dative-gpi/foundation-shared-components/components/FSButton.vue";
 import FSEditImage from "@dative-gpi/foundation-shared-components/components/FSEditImage.vue";
 import FSEditImageUI from '@dative-gpi/foundation-shared-components/components/FSEditImageUI.vue';
 
 const meta = {
-  title: 'Foundation/Shared/EditImage/EditImage',
+  title: 'Shared/Components/EditImage/EditImage',
   component: FSEditImage,
   parameters: {
     docs: {
@@ -41,9 +41,9 @@ export const Default: Story = {
     required: false,
     "onUpdate:modelValue": action("onUpdate:modelValue")
   },
-  render: (args, { argTypes }) => ({
+  render: (args) => ({
     components: { FSEditImage, FSButton },
-    props: Object.keys(argTypes),
+    props: Object.keys(args),
     setup() {
       return { args };
     },

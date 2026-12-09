@@ -1,4 +1,4 @@
-import { AutoRefresh } from '../enums';
+import { AutoRefresh } from "../enums";
 
 export const autoRefreshToSeconds = (autoRefresh: AutoRefresh): number => {
   switch (autoRefresh) {

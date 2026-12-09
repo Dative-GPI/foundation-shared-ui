@@ -1,8 +1,8 @@
 <template>
   <FSLoadTile
     v-if="getting"
-    :selectable="$props.selectable"
-    :modelValue="modelValue"
+    :selectable="props.selectable"
+    :modelValue="props.modelValue"
     @update:modelValue="$emit('update:modelValue', $event)"
   />
   <FSUserOrganisationTileUI
@@ -12,15 +12,15 @@
     :roleLabel="entity.roleLabel"
     :roleIcon="entity.roleIcon"
     :admin="entity.admin"
-    :selectable="$props.selectable"
-    :modelValue="modelValue"
+    :selectable="props.selectable"
+    :modelValue="props.modelValue"
     @update:modelValue="$emit('update:modelValue', $event)"
     v-bind="$attrs"
   />
 </template>
   
 <script lang="ts">
-import { defineComponent, onMounted, watch } from "vue";
+import { defineComponent, watch } from "vue";
   
 import { useUserOrganisation } from "@dative-gpi/foundation-core-services/composables";
   
@@ -49,18 +49,16 @@ export default defineComponent({
       default: true
     }
   },
+  emits: ["update:modelValue"],
   setup(props) {
     const { get, getting, entity } = useUserOrganisation();
 
-    onMounted(() => {
-      get(props.userOrganisationId);
-    });
-
     watch(() => props.userOrganisationId, () => {
       get(props.userOrganisationId);
-    });
+    }, { immediate: true });
 
     return {
+      props,
       getting,
       entity
     };

@@ -4,7 +4,7 @@
       align="top-left"
     >
       <FSImage
-        :imageId="userImageId"
+        :imageId="props.userImageId"
         width="32px"
         height="32px"
         rounded="circle"
@@ -28,8 +28,8 @@
         <FSButton
           prependIcon="mdi-send-outline"
           :color="ColorEnum.Primary"
-          :loading="creating"
-          :label="buttonLabel ?? $tr('ui.common.publish','Publish')"
+          :loading="props.creating"
+          :label="props.buttonLabel ?? $tr('ui.common.publish','Publish')"
           @click="onSubmit"
         />
       </FSRow>
@@ -74,8 +74,9 @@ export default defineComponent({
       required: false,
     },
     text: {
-      type: String,
+      type: String as PropType<string | null>,
       required: false,
+      default: null
     },
     showCancelButton: {
       type: Boolean,
@@ -86,16 +87,17 @@ export default defineComponent({
   emits: ["submit","cancel"],
   setup(props, { emit }) {
 
-    const innertext = ref<string | undefined>(props.text);
+    const innertext = ref<string | null>(props.text);
 
     const onSubmit = () => {
       if (innertext.value) {
-        emit('submit', innertext.value);
-        innertext.value = '';
+        emit("submit", innertext.value);
+        innertext.value = "";
       }
     };
     
     return {
+      props,
       innertext,
       ColorEnum,
       onSubmit,

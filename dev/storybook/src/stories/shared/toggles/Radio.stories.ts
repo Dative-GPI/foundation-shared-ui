@@ -1,10 +1,13 @@
-import type { Meta, StoryObj } from '@storybook/vue3';
+import { h } from "vue";
+import type { Meta, StoryObj } from '@storybook/vue3-vite';
 
 import FSRadioGroup from "@dative-gpi/foundation-shared-components/components/FSRadioGroup.vue";
-import FSText from "@dative-gpi/foundation-shared-components/components/FSText.vue";
+
+import RadioVariations from "./examples/RadioVariations.vue";
+import RadioVariationsSource from "./examples/RadioVariations.vue?raw";
 
 const meta = {
-  title: 'Foundation/Shared/Toggles/Radio',
+  title: 'Shared/Components/Toggles/Radio',
   component: FSRadioGroup,
   tags: ['autodocs'],
   argTypes: {
@@ -15,45 +18,17 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Variations: Story = {
+export const Default: Story = {
   args: {
-    args: {
-      value1: null,
-      value2: 0,
-      value3: 1,
-      options1: [
-        { value: 0 },
-        { value: 1, label: "Second option" },
-        { value: 2, label: "Third option", description: "Description of the third option" }
+    values: [
+      { value: 0, label: "First option", item: null },
+      { value: 1, label: "Second option", item: null }
     ],
-      options2: [
-        { value: 0 },
-        { value: 1, label: "Second option" },
-        { value: 2, label: "Third option", description: "Description of the third option" }
-      ],
-      options3: [
-        { value: 0 },
-        { value: 1, label: "Second option" },
-        { value: 2, label: "Third option", description: "Description of the third option" }
-      ]
-    }
-  },
-  render: (args, { argTypes }) => ({
-    components: { FSRadioGroup, FSText },
-    props: Object.keys(argTypes),
-    setup() {
-      return { ...args };
-    },
-    template: `
-    <div style="display: flex; flex-direction: column; gap: 30px;">
-      <FSText> Primary color </FSText>
-      <FSRadioGroup :values="args.options1" v-model="args.value1" />
-      <div style="width: 100%; border-bottom: 2px dotted lightgrey" />
-      <FSText> Warning color </FSText>
-      <FSRadioGroup :values="args.options2" v-model="args.value2" color="warning" />
-      <div style="width: 100%; border-bottom: 2px dotted lightgrey" />
-      <FSText> Primary color, disabled </FSText>
-      <FSRadioGroup :values="args.options3" v-model="args.value3" :disabled="true" />
-    </div>`
-  })
+    modelValue: 0
+  }
+};
+
+export const Variations: Story = {
+  render: () => h(RadioVariations),
+  parameters: { controls: { disable: true }, docs: { source: { code: RadioVariationsSource } } }
 }

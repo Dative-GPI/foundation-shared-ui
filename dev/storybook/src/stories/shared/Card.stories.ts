@@ -1,73 +1,104 @@
-import type { Meta, StoryObj } from '@storybook/vue3';
+import { h } from "vue";
+import type { Meta, StoryObj } from '@storybook/vue3-vite';
+import { expect, fn } from "storybook/test";
 
-import { VDivider } from 'vuetify/lib/components/index.mjs';
-
-import FSButton from "@dative-gpi/foundation-shared-components/components/FSButton.vue";
 import FSCard from "@dative-gpi/foundation-shared-components/components/FSCard.vue";
-import FSText from "@dative-gpi/foundation-shared-components/components/FSText.vue";
-import FSRow from "@dative-gpi/foundation-shared-components/components/FSRow.vue";
+import FSSpan from "@dative-gpi/foundation-shared-components/components/FSSpan.vue";
+import { CardVariants } from '@dative-gpi/foundation-shared-components/models';
+import { addComponentEmits } from '@/utils/properties';
+
+import CardDefault from "./examples/CardDefault.vue";
+import CardDefaultSource from "./examples/CardDefault.vue?raw";
+import CardVariantsExample from "./examples/CardVariants.vue";
+import CardVariantsSource from "./examples/CardVariants.vue?raw";
+import CardClickables from "./examples/CardClickables.vue";
+import CardClickablesSource from "./examples/CardClickables.vue?raw";
 
 const meta = {
-  title: 'Foundation/Shared/Card',
+  title: 'Shared/Components/Card',
   component: FSCard,
   tags: ['autodocs'],
   argTypes: {
-    onClick: { action: 'clicked' }
+    variant: {
+      control: { type: 'select' },
+      options: [CardVariants.Standard, CardVariants.Background, CardVariants.Gradient, CardVariants.Full],
+      description: 'Mode of the agenda view',
+    },
+    clickable: {
+      control: { type: 'boolean' }
+    },
+    ...addComponentEmits(FSCard)
   },
 } satisfies Meta<typeof FSCard>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Variations: Story = {
-  render: () => ({
-    components: { VDivider, FSCard, FSText, FSRow, FSButton },
+export const Playground: Story = {
+  args: {
+    padding: "16px",
+    variant: CardVariants.Background
+  },
+  render: (args) => ({
+    components: { FSCard, FSSpan },
+    setup() {
+      return { args };
+    },
     template: `
-    <div style="display: flex; flex-direction: column; gap: 10px;">
-        <div style="display: flex; gap: 10px;">
-            <FSCard>
-                <template #header>
-                    <FSText font="text-button">Obiwan kenobi</FSText>
-                </template>
-                <template #body>
-                    <FSText> - Hello there!</FSText>
-                </template>
-            </FSCard>
-        </div>
-        <div style="display: flex; gap: 10px;">
-            <FSCard>
-                <template #header>
-                    <FSText font="text-button">General Grievous</FSText>
-                </template>
-                <template #body>
-                    <FSText> - General Kenobi!</FSText>
-                </template>
-                <template #footer>
-                    <FSText font="text-overline">(suprised)</FSText>
-                </template>
-            </FSCard>
-            <FSCard>
-                <template #header>
-                    <FSText font="text-button">General Grievous</FSText>
-                </template>
-                <template #body>
-                    <FSText> - You are a bold one.</FSText>
-                </template>
-            </FSCard>
-        </div>
-        <div style="width: 100%; border-bottom: 2px dotted lightgrey" />
-        <div style="display: flex; gap: 10px;">
-            <FSCard color="primary">
-                <FSRow>
-                    <FSButton color="primary" variant="icon" icon="mdi-format-header-1" />
-                    <FSButton color="primary" variant="icon" icon="mdi-format-header-2" />
-                    <FSButton color="primary" variant="icon" icon="mdi-format-header-3" />
-                    <v-divider vertical />
-                    <FSButton color="primary" variant="icon" icon="mdi-format-bold" />
-                    <FSButton color="primary" variant="icon" icon="mdi-format-italic" />
-                </FSRow>
-            </FSCard>
-        </div>
-    </div>`
+      <FSCard
+        v-bind="args"
+      >
+        <FSSpan>
+          I am a card content
+        </FSSpan>
+      </FSCard>
+    `
   })
-}
+};
+
+export const Default: Story = {
+  render: () => h(CardDefault),
+  parameters: { controls: { disable: true }, docs: { source: { code: CardDefaultSource } } }
+};
+
+export const Variants: Story = {
+  render: () => h(CardVariantsExample),
+  parameters: { controls: { disable: true }, docs: { source: { code: CardVariantsSource } } }
+};
+
+export const Clickables: Story = {
+  render: () => h(CardClickables),
+  parameters: { controls: { disable: true }, docs: { source: { code: CardClickablesSource } } }
+};
+
+// Deux écouteurs de clic sur la même carte (un `@click` et un `onClick` venu d'un `v-bind`, comme les
+// `activatorProps` d'un menu Vuetify) : Vue les fusionne en tableau. Les deux sont appelés, sans
+// avertissement de Vue sur la prop `onClick`.
+export const TwoClickListeners: Story = {
+  args: {
+    onFirst: fn(),
+    onSecond: fn()
+  } as Record<string, unknown>,
+  render: (args) => ({
+    components: { FSCard, FSSpan },
+    setup() {
+      return { args };
+    },
+    template: `
+      <FSCard
+        padding="16px"
+        v-bind="{ onClick: args.onFirst }"
+        @click="args.onSecond"
+      >
+        <FSSpan>
+          Click me
+        </FSSpan>
+      </FSCard>
+    `
+  }),
+  play: async ({ canvas, userEvent, args }) => {
+    await userEvent.click(await canvas.findByText("Click me"));
+    await expect(args.onFirst).toHaveBeenCalledTimes(1);
+    await expect(args.onSecond).toHaveBeenCalledTimes(1);
+  }
+};

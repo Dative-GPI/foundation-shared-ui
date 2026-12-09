@@ -1,6 +1,6 @@
 import { useTranslations as useTranslationsProvider } from "@dative-gpi/bones-ui/composables";
 import { AlertStatus, Criticity } from "@dative-gpi/foundation-shared-domain/enums";
-import { ColorEnum } from "../models"
+import { ColorEnum } from "../models";
 import { getTimeBestString } from "../utils";
 
 const { $tr } = useTranslationsProvider();
@@ -8,12 +8,12 @@ const { $tr } = useTranslationsProvider();
 export const AlertTools = {
   statusIcon(value: AlertStatus): string {
     switch (value) {
-      case AlertStatus.Pending: return "mdi-timer-outline";
-      case AlertStatus.Untriggered: return "mdi-timer-off-outline";
-      case AlertStatus.Unresolved: return "mdi-alert-circle-outline";
-      case AlertStatus.Resolved: return "mdi-check-circle-outline";
-      case AlertStatus.Expired: return "mdi-clock-outline";
-      case AlertStatus.Triggered: return "mdi-alert-circle-outline";
+      case AlertStatus.Pending: return "mdi-timer-sand";
+      case AlertStatus.Untriggered: return "mdi-close-octagon";
+      case AlertStatus.Unresolved: return "mdi-cancel";
+      case AlertStatus.Resolved: return "mdi-check-circle";
+      case AlertStatus.Expired: return "mdi-timeline-clock-outline";
+      case AlertStatus.Triggered: return "mdi-timer-sand";
       case AlertStatus.Abandoned: return "mdi-cancel"
       default: return "";
     }
@@ -21,19 +21,19 @@ export const AlertTools = {
   statusLabel(value: AlertStatus): string {
     switch (value) {
       case AlertStatus.Pending:
-        return $tr('ui.alert-status.pending', 'Pending');
+        return $tr("ui.alert-status.pending", "Pending");
       case AlertStatus.Untriggered:
-        return $tr('ui.alert-status.untriggered', 'Untriggered');
+        return $tr("ui.alert-status.untriggered", "Untriggered");
       case AlertStatus.Unresolved:
-        return $tr('ui.alert-status.unresolved', 'Unresolved');
+        return $tr("ui.alert-status.unresolved", "Unresolved");
       case AlertStatus.Resolved:
-        return $tr('ui.alert-status.resolved', 'Resolved');
+        return $tr("ui.alert-status.resolved", "Resolved");
       case AlertStatus.Expired:
-        return $tr('ui.alert-status.expired', 'Expired');
+        return $tr("ui.alert-status.expired", "Expired");
       case AlertStatus.Triggered:
-        return $tr('ui.alert-status.triggered', 'Triggered');
+        return $tr("ui.alert-status.triggered", "Triggered");
       case AlertStatus.Abandoned:
-        return $tr('ui.alert-status.abandoned', 'Abandoned');
+        return $tr("ui.alert-status.abandoned", "Abandoned");
       default: return "";
     }
   },
@@ -74,18 +74,19 @@ export const AlertTools = {
   },
   criticityLabel(value: Criticity): string {
     switch (value) {
-      case Criticity.Information: return $tr('ui.common.information', 'Information');
-      case Criticity.Warning: return $tr('ui.common.warning', 'Warning');
-      case Criticity.Error: return $tr('ui.common.error', 'Error');
+      case Criticity.Information: return $tr("ui.common.information", "Information");
+      case Criticity.Warning: return $tr("ui.common.warning", "Warning");
+      case Criticity.Error: return $tr("ui.common.error", "Error");
       default: return $tr("ui.common.none", "None");
     }
   },
   statusColor(status: AlertStatus): ColorEnum {
     switch (status) {
-      case AlertStatus.None:
       case AlertStatus.Pending:
-      case AlertStatus.Expired:
         return ColorEnum.Warning;
+      case AlertStatus.Expired:
+      case AlertStatus.Abandoned:
+        return ColorEnum.Dark;
       case AlertStatus.Unresolved:
       case AlertStatus.Triggered:
         return ColorEnum.Error;
@@ -122,8 +123,8 @@ export const prettyDuration = (n: number | undefined) => {
   const seconds = Math.floor(n - day * 24 * 60 * 60 - hours * 60 * 60 - minutes * 60);
 
   return day > 0 ?
-    `${getTimeBestString(day * 24 * 60 * 60)} ${hours > 0 ? getTimeBestString(hours * 60 * 60) : ''} ${minutes > 0 ? getTimeBestString(minutes * 60) : ''} ${getTimeBestString(seconds)}`
+    `${getTimeBestString(day * 24 * 60 * 60)} ${hours > 0 ? getTimeBestString(hours * 60 * 60) : ""} ${minutes > 0 ? getTimeBestString(minutes * 60) : ""} ${getTimeBestString(seconds)}`
     : hours > 0
-      ? `${getTimeBestString(hours * 60 * 60)} ${minutes > 0 ? getTimeBestString(minutes * 60) : ''} ${getTimeBestString(seconds)}`
-      : `${minutes > 0 ? getTimeBestString(minutes * 60) : ''} ${getTimeBestString(seconds)}`;
+      ? `${getTimeBestString(hours * 60 * 60)} ${minutes > 0 ? getTimeBestString(minutes * 60) : ""} ${getTimeBestString(seconds)}`
+      : `${minutes > 0 ? getTimeBestString(minutes * 60) : ""} ${getTimeBestString(seconds)}`;
 };

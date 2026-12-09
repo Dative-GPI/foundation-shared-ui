@@ -1,12 +1,12 @@
 import { ref, watch } from 'vue';
-import type { Meta, StoryObj } from '@storybook/vue3';
+import type { Meta, StoryObj } from '@storybook/vue3-vite';
 
 import { EntityType } from '@dative-gpi/foundation-shared-domain/enums';
 import FSEntityField from "@dative-gpi/foundation-core-components/components/entities/FSEntityField.vue";
 import { addComponentEmits } from '@/utils/properties';
 
 const meta = {
-  title: 'Foundation/Core/EntityField',
+  title: 'Core/Components/EntityField',
   component: FSEntityField,
   tags: ['autodocs'],
   argTypes: {

@@ -13,7 +13,10 @@ export const FOLDERS: FolderDetailsDTO[] = [
         imageId: "1",
         parentId: null,
         parentLabel: null,
-        parentIcon: null
+        parentIcon: null,
+        recursiveFoldersIds: ["folder1"],
+        recursiveDashboardOrganisationsIds: Array.from({ length: 112 }, (_, i) => `dashboard${i + 1}`),
+        recursiveDashboardShallowsIds: Array.from({ length: 0 }, (_, i) => `dashboard-shallow${i + 1}`),
     },
     {
         id: "folder2",
@@ -27,7 +30,10 @@ export const FOLDERS: FolderDetailsDTO[] = [
         imageId: null,
         parentId: null,
         parentLabel: null,
-        parentIcon: null
+        parentIcon: null,
+        recursiveFoldersIds: ["folder1"],
+        recursiveDashboardOrganisationsIds: Array.from({ length: 10 }, (_, i) => `dashboard${i + 1}`),
+        recursiveDashboardShallowsIds: Array.from({ length: 12 }, (_, i) => `dashboard-shallow${i + 1}`),
     },
     {
         id: "folder3",

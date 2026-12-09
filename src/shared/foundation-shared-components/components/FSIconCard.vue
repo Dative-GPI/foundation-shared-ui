@@ -1,11 +1,11 @@
 <template>
   <FSCard
-    :variant="$props.backgroundVariant"
-    :borderColor="$props.backgroundVariant === 'background' ? ColorEnum.Light : null"
-    :color="$props.backgroundColor"
-    :border="$props.border"
-    :height="$props.size"
-    :width="$props.size"
+    :variant="props.backgroundVariant"
+    :borderColor="props.backgroundVariant === 'background' ? ColorEnum.Light : props.borderColor"
+    :color="props.backgroundColor"
+    :border="props.border"
+    :height="props.size"
+    :width="props.size"
   >
     <FSRow
       align="center-center"
@@ -15,7 +15,7 @@
         :color="iconColor"
         :size="actualIconSize"
       >
-        {{ $props.icon }}
+        {{ props.icon }}
       </FSIcon>
     </FSRow>
   </FSCard>
@@ -30,12 +30,14 @@ import { sizeToVar } from "../utils";
 
 import FSCard from "./FSCard.vue";
 import FSIcon from "./FSIcon.vue";
+import FSRow from "./FSRow.vue";
 
 export default defineComponent({
   name: "FSIconCard",
   components: {
     FSCard,
-    FSIcon
+    FSIcon,
+    FSRow
   },
   props: {
     size: {
@@ -59,8 +61,9 @@ export default defineComponent({
       default: "mdi-shape"
     },
     iconColor: {
-      type: String as PropType<ColorBase>,
-      required: false
+      type: String as PropType<ColorBase | null>,
+      required: false,
+      default: null
     },
     iconVariant: {
       type: String as PropType<ColorBaseVariations | null>,
@@ -76,6 +79,11 @@ export default defineComponent({
       type: Boolean,
       required: false,
       default: true
+    },
+    borderColor: {
+      type: String as PropType<ColorBase | null>,
+      required: false,
+      default: null
     }
   },
   setup(props){
@@ -126,6 +134,7 @@ export default defineComponent({
     });
 
     return {
+      props,
       actualIconSize,
       iconVariant,
       ColorEnum,

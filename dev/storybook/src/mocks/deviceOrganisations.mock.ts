@@ -5,6 +5,7 @@ import { MANUFACTURERS } from "./manufacturers.mock";
 import { MODELSTATUSES } from "./modelStatuses.mock";
 import { ARTICLES } from "./articles.mock";
 import { MODELS } from "./models.mock";
+import { SUBGROUPINGS } from "./subgroupings.mock";
 
 const ONLINE_PROCESSED = new Date();
 const ONLINE_ENQUEUED = new Date(ONLINE_PROCESSED.getTime() - (5 * 60 * 1000));
@@ -56,21 +57,24 @@ const DEVICEALERTS: DeviceOrganisationAlertDTO[] = [{
     enqueuedTimestamp: OFFLINE_ENQUEUED.toISOString(),
     label: "Critical error",
     status: 3,
-    criticity: 3
+    criticity: 3,
+    actualTimestamp: ""
 }, {
     id: "3",
     sourceTimestamp: OFFLINE_DEVICE.toISOString(),
     enqueuedTimestamp: OFFLINE_ENQUEUED.toISOString(),
     label: "Warning",
     status: 3,
-    criticity: 2
+    criticity: 2,
+    actualTimestamp: ""
 }, {
     id: "3",
     sourceTimestamp: OFFLINE_DEVICE.toISOString(),
     enqueuedTimestamp: OFFLINE_ENQUEUED.toISOString(),
     label: "Information",
     status: 3,
-    criticity: 1
+    criticity: 1,
+    actualTimestamp: ""
 }];
 
 const DEVICESTATUS: DeviceStatusDetailsDTO[] = [{
@@ -233,7 +237,12 @@ export const DEVICEORGANISATIONS: DeviceOrganisationDetailsDTO[] = [{
     familyLabel: ARTICLES[0].familyLabel,
     description: "Organisation's first device",
     options: [],
-    path: []
+    path: [],
+    latitude: null,
+    longitude: null,
+    locationLatitude: null,
+    locationLongitude: null,
+    subgroupings: SUBGROUPINGS
 }, {
     id: "2",
     deviceId: "2",
@@ -254,7 +263,7 @@ export const DEVICEORGANISATIONS: DeviceOrganisationDetailsDTO[] = [{
     groupId: null,
     groupLabel: null,
     groupIcon: null,
-    label: "Device 2 with a very very very very long name",
+    label: "Device 2 with a very very very very long name Device 2 with a very very very very long name Device 2 with a very very very very long name Device 2 with a very very very very long name",
     code: "980002",
     imageId: "1",
     tags: [],
@@ -271,7 +280,12 @@ export const DEVICEORGANISATIONS: DeviceOrganisationDetailsDTO[] = [{
     familyLabel: ARTICLES[0].familyLabel,
     description: "Organisation's second device",
     options: [],
-    path: []
+    path: [],
+    latitude: null,
+    longitude: null,
+    locationLatitude: null,
+    locationLongitude: null,
+    subgroupings: []
 }, {
     id: "3",
     deviceId: "3",
@@ -309,7 +323,12 @@ export const DEVICEORGANISATIONS: DeviceOrganisationDetailsDTO[] = [{
     familyLabel: ARTICLES[0].familyLabel,
     description: "Organisation's third device",
     options: [],
-    path: []
+    path: [],
+    latitude: null,
+    longitude: null,
+    locationLatitude: null,
+    locationLongitude: null,
+    subgroupings: []
 }, {
     id: "4",
     deviceId: "4",
@@ -347,5 +366,10 @@ export const DEVICEORGANISATIONS: DeviceOrganisationDetailsDTO[] = [{
     familyLabel: ARTICLES[0].familyLabel,
     description: "Organisation's fourth device",
     options: [],
-    path: []
+    path: [],
+    latitude: null,
+    longitude: null,
+    locationLatitude: null,
+    locationLongitude: null,
+    subgroupings: [SUBGROUPINGS[0], SUBGROUPINGS[1]]
 }];

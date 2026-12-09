@@ -3,15 +3,16 @@
 </template>
 
 <script lang="ts">
-import { inject, provide, ref, type Ref, onUnmounted } from 'vue';
+import { inject, provide, ref, type Ref, onUnmounted } from "vue";
 
-import { LatLngBounds, type Map, MarkerClusterGroup, divIcon } from 'leaflet';
+import type {} from "leaflet.markercluster";
+import { LatLngBounds, type Map, MarkerClusterGroup, divIcon } from "leaflet";
 
-import { clusterMarkerHtml } from '../../utils/leafletMarkers';
-import { MAP } from './keys';
+import { clusterMarkerHtml } from "../../utils/leafletMarkers";
+import { MAP } from "./keys";
 
 export default {
-  name: 'FSMapMarkerClusterGroup',
+  name: "FSMapMarkerClusterGroup",
   props: {
     expectedLayers: {
       type: Number,
@@ -24,16 +25,17 @@ export default {
       required: false
     }
   },
+  emits: ["update:bounds"],
   setup(props, { emit }) {
     const map = inject<Ref<Map | null>>(MAP);
     let added = false;
     
     if(!map) {
-      throw new Error('FSMapMarkerClusterGroup must be used inside a FSMap component');
+      throw new Error("FSMapMarkerClusterGroup must be used inside a FSMap component");
     }
 
     if(!map.value) {
-      throw new Error('FSMapMarkerClusterGroup must be used inside a FSMap component with a map');
+      throw new Error("FSMapMarkerClusterGroup must be used inside a FSMap component with a map");
     }
 
     const markerClusterGroup = ref<MarkerClusterGroup>(new MarkerClusterGroup({
@@ -45,14 +47,14 @@ export default {
 
         return divIcon({
           html: clusterMarkerHtml(cluster.getChildCount()),
-          className: 'fs-map-marker fs-map-cluster-marker',
+          className: "fs-map-marker fs-map-cluster-marker",
           iconSize: [size, size],
           iconAnchor: [size / 2, size / 2],
         });
       }}
     ));
 
-    provide('markerClusterGroup', markerClusterGroup);
+    provide("markerClusterGroup", markerClusterGroup);
 
     const handleLayerChange = () => {
       if (!map.value) {

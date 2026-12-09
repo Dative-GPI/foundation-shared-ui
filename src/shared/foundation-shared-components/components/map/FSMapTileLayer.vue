@@ -3,14 +3,14 @@
 </template>
 
 <script lang="ts">
-import { inject, type PropType, onMounted, type Ref, watch, onUnmounted } from 'vue';
+import { inject, type PropType, onMounted, type Ref, watch, onUnmounted } from "vue";
 
-import type { Map, Layer } from 'leaflet';
+import type { Map, Layer } from "leaflet";
 
-import { MAP } from './keys';
+import { MAP } from "./keys";
 
 export default {
-  name: 'FSMapTileLayer',
+  name: "FSMapTileLayer",
   props: {
     layers: {
       type: Object as PropType<Layer[]>,
@@ -23,11 +23,11 @@ export default {
     let lastLayers = props.layers;
 
     if(!map) {
-      throw new Error('FSMapTileLayer must be used inside a FSMap component');
+      throw new Error("FSMapTileLayer must be used inside a FSMap component");
     }
 
     if(!map.value) {
-      throw new Error('FSMapTileLayer must be used inside a FSMap component with a map');
+      throw new Error("FSMapTileLayer must be used inside a FSMap component with a map");
     }
 
     const updateLayer = () => {
@@ -51,10 +51,11 @@ export default {
     onMounted(updateLayer);
 
     onUnmounted(() => {
-      if (lastLayers && map.value) {
+      const mapInstance = map.value;
+      if (lastLayers && mapInstance) {
         lastLayers.forEach(layer => {
-          if (map.value.hasLayer(layer)) {
-            map.value.removeLayer(layer);
+          if (mapInstance.hasLayer(layer)) {
+            mapInstance.removeLayer(layer);
           }
         });
         lastLayers = [];

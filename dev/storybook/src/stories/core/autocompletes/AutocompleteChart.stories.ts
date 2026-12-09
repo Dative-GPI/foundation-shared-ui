@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/vue3';
+import type { Meta, StoryObj } from '@storybook/vue3-vite';
 import { addComponentEmits, addSubcomponentsArgTypes } from '@/utils/properties';
 
 import { ChartOrigin } from '@dative-gpi/foundation-shared-domain/enums';
@@ -8,7 +8,7 @@ import FSAutocompleteField from '@dative-gpi/foundation-shared-components/compon
 import FSAutocompleteChart from "@dative-gpi/foundation-core-components/components/autocompletes/FSAutocompleteChart.vue";
 
 const meta: Meta<typeof FSAutocompleteChart> = {
-  title: 'Foundation/Core/Autocompletes/AutocompleteChart',
+  title: 'Core/Components/Autocompletes/AutocompleteChart',
   component: FSAutocompleteChart,
   tags: ['autodocs'],
   argTypes: {

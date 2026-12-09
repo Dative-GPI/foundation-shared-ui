@@ -1,14 +1,16 @@
 <template>
   <template
-    v-if="$props.loading"
+    v-if="props.loading"
   >
-    <FSCol>
+    <FSCol
+      v-bind="rootAttrs($attrs)"
+    >
       <FSLoader
-        v-if="!$props.hideHeader"
+        v-if="!props.hideHeader"
         variant="text-overline"
       />
       <FSLoader
-        v-if="$props.loading"
+        v-if="props.loading"
         width="100%"
         :height="['40px', '36px']"
       />
@@ -17,28 +19,30 @@
   <template
     v-else
   >
-    <FSCol>
+    <FSCol
+      v-bind="rootAttrs($attrs)"
+    >
       <template
         v-if="isExtraSmall"
       >
         <FSTextField
           class="fs-tree-view-field"
-          :validationValue="$props.modelValue"
-          :description="$props.description"
-          :hideHeader="$props.hideHeader"
-          :clearable="$props.clearable"
-          :disabled="$props.disabled"
-          :required="$props.required"
+          :validationValue="props.modelValue"
+          :description="props.description"
+          :hideHeader="props.hideHeader"
+          :clearable="props.clearable"
+          :disabled="props.disabled"
+          :required="props.required"
           :validateOn="validateOn"
-          :label="$props.label"
-          :rules="$props.rules"
+          :label="props.label"
+          :rules="props.rules"
           :messages="messages"
           :readonly="true"
           :style="style"
-          :modelValue="innerValue"
+          :modelValue="selectedLabel"
           @update:modelValue="$emit('update:modelValue', $event)"
           @click="openMobileOverlay"
-          v-bind="$attrs"
+          v-bind="innerAttrs($attrs)"
         >
           <template
             v-for="(_, name) in fieldSlots"
@@ -59,9 +63,9 @@
             <FSFadeOut
               :maxHeight="maxHeight"
             >
-              <v-treeview
-                :itemTitle="$props.itemTitle"
-                :itemValue="$props.itemValue"
+              <FSTreeView
+                :itemTitle="props.itemTitle"
+                :itemValue="props.itemValue"
                 :items="treeItems"
               >
                 <template
@@ -77,11 +81,11 @@
                   #prepend="{ item }"
                 >
                   <FSCheckbox
-                    v-if="$props.multiple"
-                    :class="listItemClass(item[$props.itemValue])"
-                    :disabled="$props.disabled"
-                    :modelValue="$props.modelValue?.includes(item[$props.itemValue])"
-                    @update:modelValue="() => onCheckboxChange(item[$props.itemValue])"
+                    v-if="props.multiple"
+                    :class="listItemClass(item[props.itemValue])"
+                    :disabled="props.disabled"
+                    :modelValue="isSelected(item[props.itemValue])"
+                    @update:modelValue="() => onCheckboxChange(item[itemValue])"
                   >
                     <template
                       #label="{ font }"
@@ -93,16 +97,16 @@
                       <FSSpan
                         :font="font"
                       >
-                        {{ item[$props.itemTitle] }}
+                        {{ item[props.itemTitle] }}
                       </FSSpan>
                     </template>
                   </FSCheckbox>
                   <FSRadio
-                    v-if="!$props.multiple"
-                    :selected="$props.modelValue === item[$props.itemValue]"
-                    :class="listItemClass(item[$props.itemValue])"
-                    :disabled="$props.disabled"
-                    :modelValue="item[$props.itemValue]"
+                    v-if="!props.multiple"
+                    :selected="props.modelValue === item[props.itemValue]"
+                    :class="listItemClass(item[props.itemValue])"
+                    :disabled="props.disabled"
+                    :modelValue="item[props.itemValue]"
                     @update:modelValue="onRadioChange"
                   >
                     <template
@@ -115,7 +119,7 @@
                       <FSSpan
                         :font="font"
                       >
-                        {{ item[$props.itemTitle] }}
+                        {{ item[props.itemTitle] }}
                       </FSSpan>
                     </template>
                   </FSRadio>
@@ -123,7 +127,7 @@
                 <template
                   #title
                 />
-              </v-treeview>
+              </FSTreeView>
             </FSFadeOut>
           </template>
         </FSDialogMenu>
@@ -133,29 +137,29 @@
       >
         <FSMenu
           :closeOnContentClick="false"
-          :modelValue="menu && !$props.disabled"
+          :modelValue="menu && !props.disabled"
           @update:modelValue="menu = $event"
         >
           <template
-            #activator="{ props }"
+            #activator="{ props: activatorProps }"
           >
             <FSTextField
               class="fs-tree-view-field"
-              :validationValue="$props.modelValue"
-              :description="$props.description"
-              :hideHeader="$props.hideHeader"
-              :clearable="$props.clearable"
-              :disabled="$props.disabled"
-              :required="$props.required"
+              :validationValue="props.modelValue"
+              :description="props.description"
+              :hideHeader="props.hideHeader"
+              :clearable="props.clearable"
+              :disabled="props.disabled"
+              :required="props.required"
               :validateOn="validateOn"
-              :label="$props.label"
-              :rules="$props.rules"
+              :label="props.label"
+              :rules="props.rules"
               :messages="messages"
               :readonly="true"
               :style="style"
-              :modelValue="innerValue"
+              :modelValue="selectedLabel"
               @update:modelValue="$emit('update:modelValue', $event)"
-              v-bind="{ ...$attrs, ...props }"
+              v-bind="{ ...innerAttrs($attrs), ...activatorProps }"
             >
               <template
                 v-for="(_, name) in fieldSlots"
@@ -168,9 +172,9 @@
               </template>
             </FSTextField>
           </template>
-          <v-treeview
-            :itemTitle="$props.itemTitle"
-            :itemValue="$props.itemValue"
+          <FSTreeView
+            :itemTitle="props.itemTitle"
+            :itemValue="props.itemValue"
             :items="treeItems"
           >
             <template
@@ -186,11 +190,11 @@
               #prepend="{ item }"
             >
               <FSCheckbox
-                v-if="$props.multiple"
-                :class="listItemClass(item[$props.itemValue])"
-                :disabled="$props.disabled"
-                :modelValue="$props.modelValue?.includes(item[$props.itemValue])"
-                @update:modelValue="() => onCheckboxChange(item[$props.itemValue])"
+                v-if="props.multiple"
+                :class="listItemClass(item[props.itemValue])"
+                :disabled="props.disabled"
+                :modelValue="isSelected(item[props.itemValue])"
+                @update:modelValue="() => onCheckboxChange(item[itemValue])"
               >
                 <template
                   #label="{ font }"
@@ -202,16 +206,16 @@
                   <FSSpan
                     :font="font"
                   >
-                    {{ item[$props.itemTitle] }}
+                    {{ item[props.itemTitle] }}
                   </FSSpan>
                 </template>
               </FSCheckbox>
               <FSRadio
-                v-if="!$props.multiple"
-                :selected="$props.modelValue === item[$props.itemValue]"
-                :class="listItemClass(item[$props.itemValue])"
-                :disabled="$props.disabled"
-                :modelValue="item[$props.itemValue]"
+                v-if="!props.multiple"
+                :selected="props.modelValue === item[props.itemValue]"
+                :class="listItemClass(item[props.itemValue])"
+                :disabled="props.disabled"
+                :modelValue="item[props.itemValue]"
                 @update:modelValue="onRadioChange"
               >
                 <template
@@ -224,7 +228,7 @@
                   <FSSpan
                     :font="font"
                   >
-                    {{ item[$props.itemTitle] }}
+                    {{ item[props.itemTitle] }}
                   </FSSpan>
                 </template>
               </FSRadio>
@@ -232,7 +236,7 @@
             <template
               #title
             />
-          </v-treeview>
+          </FSTreeView>
         </FSMenu>
       </template>
     </FSCol>
@@ -240,26 +244,28 @@
 </template>
 
 <script lang="ts">
-import { computed, defineComponent, type PropType, ref, type StyleValue } from "vue";
-import { VTreeview } from "vuetify/labs/VTreeview";
+import { computed, defineComponent, type PropType, ref, type Slot, type StyleValue } from "vue";
 
 import { useBreakpoints, useColors, useRules, useSlots } from "@dative-gpi/foundation-shared-components/composables";
+import { innerAttrs, rootAttrs } from "@dative-gpi/foundation-shared-components/utils";
 import { ColorEnum } from "@dative-gpi/foundation-shared-components/models";
 
 import FSDialogMenu from "../FSDialogMenu.vue";
 import FSTextField from "./FSTextField.vue";
 import FSCheckbox from "../FSCheckbox.vue";
+import FSTreeView from "../FSTreeView.vue";
 import FSFadeOut from "../FSFadeOut.vue";
 import FSLoader from "../FSLoader.vue";
 import FSRadio from "../FSRadio.vue";
 import FSSpan from "../FSSpan.vue";
-import FSMenu from '../FSMenu.vue';
+import FSMenu from "../FSMenu.vue";
 import FSCol from "../FSCol.vue";
 
 export default defineComponent({
   name: "FSTreeViewField",
+  inheritAttrs: false,
   components: {
-    VTreeview,
+    FSTreeView,
     FSDialogMenu,
     FSTextField,
     FSCheckbox,
@@ -331,7 +337,7 @@ export default defineComponent({
       default: () => []
     },
     messages: {
-      type: Array as PropType<string[]>,
+      type: Array as PropType<string[] | null>,
       required: false,
       default: null
     },
@@ -388,25 +394,25 @@ export default defineComponent({
       return `calc(100vh - 40px - ${other}px)`;
     });
 
-    const fieldSlots = computed((): any => {
+    const fieldSlots = computed((): Record<string, Slot | undefined> => {
       return Object.keys(slots).filter(k => !k.startsWith("menu-")).reduce((acc, key) => {
         acc[key] = slots[key];
         return acc;
-      }, {});
+      }, {} as Record<string, Slot | undefined>);
     });
 
-    const menuSlots = computed((): any => {
+    const menuSlots = computed((): Record<string, Slot | undefined> => {
       return Object.keys(slots).filter(k => k.startsWith("menu-")).reduce((acc, key) => {
         acc[key.substring("menu-".length)] = slots[key];
         return acc;
-      }, {});
+      }, {} as Record<string, Slot | undefined>);
     });
 
-    const innerValue = computed((): string | null => {
+    const selectedLabel = computed((): string | null => {
       if (props.multiple) {
         if (Array.isArray(props.modelValue)) {
           return props.modelValue.map((value: any) => {
-            const item = props.items.find((item: object) => item[props.itemValue] === value);
+            const item = props.items.find((item: any) => item[props.itemValue] === value);
             if (item) {
               return item[props.itemTitle];
             }
@@ -414,7 +420,7 @@ export default defineComponent({
         }
       }
       if (props.modelValue) {
-        const item = props.items.find((item: object) => item[props.itemValue] === props.modelValue);
+        const item = props.items.find((item: any) => item[props.itemValue] === props.modelValue);
         if (item) {
           return item[props.itemTitle];
         }
@@ -428,7 +434,7 @@ export default defineComponent({
           if (props.exclude.includes(item[props.itemValue])) {
             return false;
           }
-          return item[props.itemParent] == parentId;
+          return (item[props.itemParent] ?? null) === parentId;
         });
       });
       const process = ((item: any): any => {
@@ -498,9 +504,16 @@ export default defineComponent({
       }
     };
 
+    const isSelected = (value: string | number): boolean => {
+      return Array.isArray(props.modelValue) && props.modelValue.includes(value);
+    };
+
     return {
+      innerAttrs,
+      rootAttrs,
+      props,
       isExtraSmall,
-      innerValue,
+      selectedLabel,
       fieldSlots,
       validateOn,
       maxHeight,
@@ -513,7 +526,8 @@ export default defineComponent({
       openMobileOverlay,
       onCheckboxChange,
       onRadioChange,
-      listItemClass
+      listItemClass,
+      isSelected
     };
   }
 });

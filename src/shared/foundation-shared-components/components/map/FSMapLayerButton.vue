@@ -20,8 +20,8 @@
       >
         <FSImageCard
           v-for="layer in layers"
-          :variant="modelValue === layer.name ? 'full' : 'background'"
-          :color="modelValue === layer.name ? 'primary' : 'light'"
+          :variant="props.modelValue === layer.name ? 'full' : 'background'"
+          :color="props.modelValue === layer.name ? 'primary' : 'light'"
           :label="layer.label"
           :src="layer.image"
           :key="layer.name"
@@ -63,7 +63,7 @@ export default defineComponent({
     }
   },
   emits: ["update:modelValue"],
-  setup(_, { emit }) {
+  setup(props, { emit }) {
     const dialog = ref(false);
 
     const onLayerClick = (layer: string) => {
@@ -72,6 +72,7 @@ export default defineComponent({
     };
 
     return {
+      props,
       dialog,
       onLayerClick
     };

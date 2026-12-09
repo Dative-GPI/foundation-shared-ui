@@ -1,6 +1,6 @@
 <template>
   <FSGrid
-    :items="$props.items"
+    :items="props.items"
   >
     <template
       v-for="(_, name) in $slots"
@@ -20,7 +20,7 @@
       <FSMetaValue
         v-if="!metaItem.value.hideDefault && metaItem.customProperty"
         :customProperty="metaItem.customProperty"
-        :meta="meta"
+        :meta="props.meta"
       />
     </template>
     <template
@@ -31,7 +31,7 @@
       <FSMetaValue
         v-if="metaItem.value.hideDefault && metaItem.customProperty"
         :customProperty="metaItem.customProperty"
-        :meta="meta"
+        :meta="props.meta"
       />
     </template>
   </FSGrid>
@@ -42,7 +42,7 @@ import { computed, defineComponent, type PropType } from "vue";
 
 import { type FSGridItem } from "@dative-gpi/foundation-shared-components/models";
 
-import { type CustomPropertyInfos } from "../../../foundation-core-domain/models";
+import { type CustomPropertyInfos } from "@dative-gpi/foundation-core-domain/models";
 
 import FSGrid from "@dative-gpi/foundation-shared-components/components/FSGrid.vue";
 
@@ -83,6 +83,7 @@ export default defineComponent({
     };
 
     return {
+      props,
       metaItems
     };
   }

@@ -1,8 +1,8 @@
 <template>
   <FSCard
     class="fs-map"
-    :width="$props.width"
-    :height="$props.height"
+    :width="props.width"
+    :height="props.height"
     :style="style"
     v-bind="$attrs"
   >
@@ -27,10 +27,10 @@
     </div>
 
     <FSMapLayerButton
-      v-if="$props.allowedLayers?.length && $props.allowedLayers.length > 1"
-      :disabled="$props.disabled"
-      :layers="layers.filter((layer) => $props.allowedLayers?.includes(layer.name) ?? true)"
-      :modelValue="$props.currentLayer"
+      v-if="props.allowedLayers?.length && props.allowedLayers.length > 1"
+      :disabled="props.disabled"
+      :layers="layers.filter((layer) => props.allowedLayers?.includes(layer.name) ?? true)"
+      :modelValue="props.currentLayer"
       @update:model-value="$emit('update:currentLayer', $event)"
     />
 
@@ -39,8 +39,8 @@
       class="fs-map-control-buttons"
     >
       <FSButton
-        v-if="$props.showMyLocation"
-        :disabled="$props.disabled"
+        v-if="props.showMyLocation"
+        :disabled="props.disabled"
         icon="mdi-crosshairs-gps"
         color="primary"
         variant="full"
@@ -48,21 +48,21 @@
         @click="() => map!.locate()"
       />
       <FSCard
-        v-if="$props.showZoomButtons"
+        v-if="props.showZoomButtons"
         :elevation="true"
       >
         <FSCol
           gap="0"
         >
           <FSButton
-            :disabled="$props.disabled"
+            :disabled="props.disabled"
             class="fs-map-zoom-plus-button"
             icon="mdi-plus"
             @click="() => map!.zoomIn()"
             :border="false"
           />
           <FSButton
-            :disabled="$props.disabled"
+            :disabled="props.disabled"
             class="fs-map-zoom-minus-button"
             icon="mdi-minus"
             @click="() => map!.zoomOut()"
@@ -74,7 +74,7 @@
 
     <FSMapOverlay
       v-if="overlaySlots && Object.keys(overlaySlots).length"
-      :mode="$props.overlayMode"
+      :mode="props.overlayMode"
       @update:mode="$emit('update:overlayMode', $event)"
       @update:height="(height) => overlayHeight = height"
       @update:width="(width) => overlayWidth = width"
@@ -125,12 +125,12 @@ export default defineComponent({
     height: {
       type: [String, Number] as PropType<string | number | null>,
       required: false,
-      default: '400px'
+      default: "400px"
     },
     width: {
       type: [Array, String, Number] as PropType<string[] | number[] | string | number | null>,
       required: false,
-      default: '100%'
+      default: "100%"
     },
     disabled: {
       type: Boolean,
@@ -188,7 +188,7 @@ export default defineComponent({
       default: 16
     }
   },
-  emits: ['update:overlayMode', 'update:currentLayer', "click:latlng", "update:zoom", "update:center"],
+  emits: ["update:overlayMode", "update:currentLayer", "click:latlng", "update:zoom", "update:center"],
   setup(props, { emit }) {
     const { layers } = useMapLayers();
     const { isExtraSmall } = useBreakpoints();
@@ -201,7 +201,7 @@ export default defineComponent({
     const overlayHeight = ref<number>();
     const overlayWidth = ref<number>();
 
-    provide('map', map);
+    provide("map", map);
 
     const mapResizeObserver = new ResizeObserver(() => {
       if(!map.value) {
@@ -228,12 +228,12 @@ export default defineComponent({
       "--fs-map-location-pin-color": getColors(ColorEnum.Primary).base,
       "--fs-map-mylocation-pin-color": getColors(ColorEnum.Primary).base,
       "--fs-map-mylocation-pin-color-alpha": getColors(ColorEnum.Primary).base + "50",
-      "--fs-map-container-grayscale": props.grayscale ? '0.9' : '0',
+      "--fs-map-container-grayscale": props.grayscale ? "0.9" : "0",
       "--fs-map-control-buttons-margin-bottom": `${bottomOffset.value}px`,
     }));
 
     const actualLayer = computed(() => {
-      return layers.find((mapLayer) => mapLayer.name === props.currentLayer)?.layers ?? layers[0].layers;
+      return layers.value.find((mapLayer) => mapLayer.name === props.currentLayer)?.layers;
     });
 
     const overlaySlots = computed(() => {
@@ -322,29 +322,29 @@ export default defineComponent({
 
       map.value = markRaw(createMap(leafletContainer.value, mapOptions));
       
-      map.value.on('click', (e: L.LeafletMouseEvent) => {
-        emit('click:latlng', e.latlng);
+      map.value.on("click", (e: L.LeafletMouseEvent) => {
+        emit("click:latlng", e.latlng);
       });
 
-      map.value.on('zoomend', () => {
+      map.value.on("zoomend", () => {
         if(!map.value) {
           return;
         }
-        emit('update:zoom', map.value.getZoom());
+        emit("update:zoom", map.value.getZoom());
       });
 
-      map.value.on('moveend', () => {
+      map.value.on("moveend", () => {
         if(!map.value) {
           return;
         }
         const center = map.value.getCenter();
-        emit('update:center', [center.lat, center.lng]);
+        emit("update:center", [center.lat, center.lng]);
       });
 
       map.value.attributionControl.remove();
-      control.attribution({ position: 'bottomleft' }).addTo(map.value);
+      control.attribution({ position: "bottomleft" }).addTo(map.value);
 
-      map.value.on('locationfound', (e: L.LocationEvent) => {
+      map.value.on("locationfound", (e: L.LocationEvent) => {
         if(!e.latlng) {
           return;
         }
@@ -389,7 +389,7 @@ export default defineComponent({
       if(!map.value || !props.bounds) {
         return;
       }
-      fitBounds(props.bounds, { maxZoom: 14 });
+      fitBounds(props.bounds, { maxZoom: props.zoom });
     });
 
     watch(() => props.enableScrollWheelZoom, (newValue) => {
@@ -419,6 +419,7 @@ export default defineComponent({
     }, { immediate: true });
 
     return {
+      props,
       ColorEnum,
       leafletContainer,
       overlayHeight,

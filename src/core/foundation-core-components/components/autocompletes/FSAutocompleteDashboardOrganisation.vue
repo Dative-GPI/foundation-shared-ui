@@ -1,12 +1,12 @@
 <template>
   <FSAutocompleteField
-    :label="$props.label ?? $tr('ui.common.dashboard', 'Dashboard')"
-    :toggleSet="!$props.toggleSetDisabled && toggleSet"
+    :label="props.label ?? $tr('ui.common.dashboard', 'Dashboard')"
+    :toggleSet="!props.toggleSetDisabled && toggleSet"
     :items="dashboardOrganisations"
-    :multiple="$props.multiple"
+    :multiple="props.multiple"
     :placeholder="placeholder"
     :loading="loading"
-    :modelValue="$props.modelValue"
+    :modelValue="props.modelValue"
     @update:modelValue="onUpdate"
     v-bind="$attrs"
   >
@@ -35,14 +35,14 @@ import FSIcon from "@dative-gpi/foundation-shared-components/components/FSIcon.v
 
 
 export default defineComponent({
-  name: "FSAutocompleteDashboard",
+  name: "FSAutocompleteDashboardOrganisation",
   components: {
     FSAutocompleteField,
     FSIcon
   },
   props: {
     dashboardOrganisationFilters: {
-      type: Object as PropType<DashboardOrganisationFilters>,
+      type: Object as PropType<DashboardOrganisationFilters | null>,
       required: false,
       default: null
     },
@@ -84,7 +84,7 @@ export default defineComponent({
     });
 
     const fetch = (search: string | null) => {
-      return getManyDashboardOrganisations({ ...props.dashboardOrganisationFilters, search: search ?? undefined });
+      return getManyDashboardOrganisations({ ...props.dashboardOrganisationFilters, search: search });
     };
 
     const { toggleSet, init, onUpdate } = useAutocomplete(
@@ -95,6 +95,7 @@ export default defineComponent({
     );
 
     return {
+      props,
       dashboardOrganisations,
       placeholder,
       toggleSet,

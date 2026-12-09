@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/vue3';
+import type { Meta, StoryObj } from '@storybook/vue3-vite';
 
 import FSIconField from '@dative-gpi/foundation-shared-components/components/fields/FSIconField.vue';
 import FSSlideGroup from "@dative-gpi/foundation-shared-components/components/FSSlideGroup.vue";
@@ -11,7 +11,7 @@ import FSTab from "@dative-gpi/foundation-shared-components/components/FSTab.vue
 import FSCol from "@dative-gpi/foundation-shared-components/components/FSCol.vue";
 
 const meta = {
-  title: 'Foundation/Shared/Tests',
+  title: 'Shared/Components/Tests',
   component: FSTabs,
   tags: ['autodocs'],
   argTypes: {
@@ -29,9 +29,9 @@ export const Variations: Story = {
       tab2: 0
     }
   },
-  render: (args, { argTypes }) => ({
+  render: (args) => ({
     components: { FSTabs, FSTab, FSText, FSWindow, FSCol, FSFadeOut, FSSlideGroup, FSButton, FSIconField },
-    props: Object.keys(argTypes),
+    props: Object.keys(args),
     setup() {
       return { ...args };
     },

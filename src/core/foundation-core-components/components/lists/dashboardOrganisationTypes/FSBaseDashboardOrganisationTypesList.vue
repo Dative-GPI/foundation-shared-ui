@@ -3,11 +3,11 @@
     defaultMode="iterator"
     :loading="fetchingDashboardOrganisationTypes"
     :items="dashboardOrganisationTypes"
-    :itemTo="$props.itemTo"
-    :tableCode="$props.tableCode"
-    :modelValue="$props.modelValue"
-    :selectable="$props.selectable"
-    :singleSelect="$props.singleSelect"
+    :itemTo="props.itemTo"
+    :tableCode="props.tableCode"
+    :modelValue="props.modelValue"
+    :selectable="props.selectable"
+    :singleSelect="props.singleSelect"
     @update:modelValue="$emit('update:modelValue', $event)"
     v-bind="$attrs"
   >
@@ -66,13 +66,14 @@
       />
     </template>
     <template
-      #item.tile="{ item, toggleSelect }"
+      #item.tile="{ index, item, toggleSelect }"
     >
       <FSDashboardOrganisationTypeTileUI
+        :key="index"
         :bottomColor="item.colors"
-        :selectable="$props.selectable"
-        :singleSelect="$props.singleSelect"
-        :to="$props.itemTo && $props.itemTo(item)"
+        :selectable="props.selectable"
+        :singleSelect="props.singleSelect"
+        :to="props.itemTo && props.itemTo(item)"
         :modelValue="isSelected(item.id)"
         @update:modelValue="toggleSelect(item)"
         v-bind="item"
@@ -83,7 +84,7 @@
 
 <script lang="ts">
 import { computed, defineComponent, onMounted, type PropType, watch } from "vue";
-import type { RouteLocation } from "vue-router";
+import type { RouteLocationRaw } from "vue-router";
 import _ from "lodash";
 
 import { useAppOrganisationId, useCurrentUserOrganisation, useDashboardOrganisationTypes } from "@dative-gpi/foundation-core-services/composables";
@@ -117,12 +118,12 @@ export default defineComponent({
       default: null
     },
     dashboardOrganisationTypeFilters: {
-      type: Object as PropType<DashboardOrganisationTypeFilters>,
-      default: undefined,
+      type: Object as PropType<DashboardOrganisationTypeFilters | null>,
+      default: null,
       required: false
     },
     itemTo: {
-      type: Function as PropType<(item: DashboardOrganisationTypeInfos) => Partial<RouteLocation>>,
+      type: Function as PropType<(item: DashboardOrganisationTypeInfos) => RouteLocationRaw>,
       required: false
     },
     modelValue: {
@@ -185,6 +186,7 @@ export default defineComponent({
     }, { immediate: true });
 
     return {
+      props,
       fetchingDashboardOrganisationTypes,
       userOrganisationMainDashboardId,
       organisationMainDashboardId,

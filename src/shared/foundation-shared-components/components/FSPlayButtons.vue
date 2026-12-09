@@ -3,7 +3,7 @@
     width="hug"
     gap="4px"
   >
-    <FSClickable
+    <FSCard
       variant="full"
       :color="ColorEnum.Light"
       borderRadius="50%"
@@ -14,20 +14,20 @@
         size="18px"
         icon="mdi-skip-backward"
       />
-    </FSClickable>
-    <FSClickable
+    </FSCard>
+    <FSCard
       variant="full"
       :color="ColorEnum.Light"
       borderRadius="50%"
       padding="2px"
-      @click="$emit('update:modelValue', !$props.modelValue)"
+      @click="$emit('update:modelValue', !props.modelValue)"
     >
       <FSIcon
         size="18px"
-        :icon="$props.modelValue ? 'mdi-pause' : 'mdi-play'"
+        :icon="props.modelValue ? 'mdi-pause' : 'mdi-play'"
       />
-    </FSClickable>
-    <FSClickable
+    </FSCard>
+    <FSCard
       variant="full"
       :color="ColorEnum.Light"
       borderRadius="50%"
@@ -38,23 +38,25 @@
         size="18px"
         icon="mdi-skip-forward"
       />
-    </FSClickable>
+    </FSCard>
   </FSRow>
 </template>
 
 <script lang="ts">
 import { defineComponent } from "vue";
 
-import { ColorEnum } from '@dative-gpi/foundation-shared-components/models';
+import { ColorEnum } from "@dative-gpi/foundation-shared-components/models";
 
-import FSIcon from '@dative-gpi/foundation-shared-components/components/FSIcon.vue';
-import FSClickable from '@dative-gpi/foundation-shared-components/components/FSClickable.vue';
+import FSIcon from "@dative-gpi/foundation-shared-components/components/FSIcon.vue";
+import FSCard from "@dative-gpi/foundation-shared-components/components/FSCard.vue";
+import FSRow from "@dative-gpi/foundation-shared-components/components/FSRow.vue";
 
 export default defineComponent({
   name: "FSPlayButtons",
   components: {
-    FSClickable,
-    FSIcon
+    FSCard,
+    FSIcon,
+    FSRow
   },
   props: {
     modelValue: {
@@ -62,9 +64,10 @@ export default defineComponent({
       required: true,
     }
   },
-  emits: ['update:modelValue', 'click:backward', 'click:forward'],
-  setup() {
+  emits: ["update:modelValue", "click:backward", "click:forward"],
+  setup(props) {
     return {
+      props,
       ColorEnum
     };
   },

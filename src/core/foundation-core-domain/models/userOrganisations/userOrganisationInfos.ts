@@ -1,3 +1,4 @@
+import { isoToEpoch } from "@dative-gpi/foundation-shared-domain/tools";
 import type { UserType, UserValidityState } from "@dative-gpi/foundation-shared-domain/enums";
 import type { RoleType } from "@dative-gpi/foundation-shared-domain/enums";
 
@@ -21,7 +22,9 @@ export class UserOrganisationInfos {
   firstName: string;
   lastName: string;
   name: string;
+  startOnKioskMode: boolean;
   tags: string[];
+  lastActivity: number | null;
 
   constructor(params: UserOrganisationInfosDTO) {
     this.id = params.id;
@@ -43,7 +46,9 @@ export class UserOrganisationInfos {
     this.firstName = params.firstName;
     this.lastName = params.lastName;
     this.name = params.name;
+    this.startOnKioskMode = params.startOnKioskMode;
     this.tags = params.tags && params.tags.slice() || [];
+    this.lastActivity = params.lastActivity ? isoToEpoch(params.lastActivity) : null;
   }
 }
 
@@ -67,7 +72,9 @@ export interface UserOrganisationInfosDTO {
   firstName: string;
   lastName: string;
   name: string;
+  startOnKioskMode: boolean;
   tags: string[] | null;
+  lastActivity: string | null;
 }
 
 export interface UserOrganisationFilters {

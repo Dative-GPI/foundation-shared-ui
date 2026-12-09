@@ -1,10 +1,10 @@
-import type { Meta, StoryObj } from '@storybook/vue3';
+import type { Meta, StoryObj } from '@storybook/vue3-vite';
 
 import FSBaseRoleOrganisationTypesList from "@dative-gpi/foundation-core-components/components/lists/roleOrganisationTypes/FSBaseRoleOrganisationTypesList.vue";
 import FSDataTable from '@dative-gpi/foundation-core-components/components/lists/FSDataTable.vue';
 
 const meta: Meta<typeof FSBaseRoleOrganisationTypesList> = {
-  title: 'Foundation/Core/Lists/Base Lists/BaseRoleOrganisationTypesList',
+  title: 'Core/Components/Lists/Base Lists/BaseRoleOrganisationTypesList',
   component: FSBaseRoleOrganisationTypesList,
   subcomponents: { FSDataTable },
   tags: ['autodocs'],

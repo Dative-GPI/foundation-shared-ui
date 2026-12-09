@@ -1,179 +1,151 @@
 <template>
-  <FSClickable
-    v-if="$props.variant !== 'icon'"
-    :disabled="$props.disabled"
+  <FSCard
+    v-if="props.variant !== 'icon'"
+    :clickable="true"
+    :disabled="props.disabled"
     :padding="padding"
-    :variant="$props.variant"
-    :color="$props.color"
-    :load="$props.load"
-    :href="$props.href"
-    :to="$props.to"
-    :style="style"
+    :variant="props.variant"
+    :color="props.color"
+    :load="props.load"
+    :href="props.href"
+    :to="props.to"
     @click.stop="onClick"
     v-bind="$attrs"
   >
     <FSRow
-      v-if="$props.direction === 'row'"
-      align="center-center"
+      v-if="props.direction === 'row'"
+      :align="props.align ?? 'center-center'"
       width="fill"
       :wrap="false"
     >
       <slot
         name="prepend"
-        v-bind="{ color: $props.color, colors }"
+        v-bind="{ color: props.color, colors }"
       >
         <FSIcon
-          v-if="$props.prependIcon || $props.icon"
-          :size="$props.iconSize"
+          v-if="props.prependIcon || props.icon"
+          :size="props.iconSize"
         >
-          {{ $props.prependIcon ?? $props.icon }}
+          {{ props.prependIcon ?? props.icon }}
         </FSIcon>
       </slot>
       <slot
-        v-bind="{ color: $props.color, colors }"
+        v-bind="{ color: props.color, colors }"
       >
         <FSSpan
-          v-if="$props.label"
+          v-if="props.label"
         >
-          {{ $props.label }}
+          {{ props.label }}
         </FSSpan>
       </slot>
       <slot
         name="append"
-        v-bind="{ color: $props.color, colors }"
+        v-bind="{ color: props.color, colors }"
       >
         <FSIcon
-          v-if="$props.appendIcon"
-          :size="$props.iconSize"
+          v-if="props.appendIcon"
+          :size="props.iconSize"
         >
-          {{ $props.appendIcon }}
+          {{ props.appendIcon }}
         </FSIcon>
       </slot>
     </FSRow>
     <FSCol
       v-else
-      align="center-center"
+      :align="props.align ?? 'center-center'"
       width="fill"
     >
       <slot
         name="prepend"
-        v-bind="{ color: $props.color, colors }"
+        v-bind="{ color: props.color, colors }"
       >
         <FSIcon
-          v-if="$props.prependIcon || $props.icon"
-          :size="$props.iconSize"
+          v-if="props.prependIcon || props.icon"
+          :size="props.iconSize"
         >
-          {{ $props.prependIcon ?? $props.icon }}
+          {{ props.prependIcon ?? props.icon }}
         </FSIcon>
       </slot>
       <slot
-        v-bind="{ color: $props.color, colors }"
+        v-bind="{ color: props.color, colors }"
       >
         <FSSpan
-          v-if="$props.label"
+          v-if="props.label"
         >
-          {{ $props.label }}
+          {{ props.label }}
         </FSSpan>
       </slot>
       <slot
         name="append"
-        v-bind="{ color: $props.color, colors }"
+        v-bind="{ color: props.color, colors }"
       >
         <FSIcon
-          v-if="$props.appendIcon"
-          :size="$props.iconSize"
+          v-if="props.appendIcon"
+          :size="props.iconSize"
         >
-          {{ $props.appendIcon }}
+          {{ props.appendIcon }}
         </FSIcon>
       </slot>
     </FSCol>
-  </FSClickable>
-  <FSRow
+  </FSCard>
+  <FSRouterLink
     v-else
-    width="hug"
+    :to="props.to"
+    :href="props.href"
     :class="iconClasses"
-    :style="style"
     @click.stop="onClick"
-    v-bind="$attrs"
+    v-bind="rootAttrs($attrs)"
   >
-    <template
-      v-if="$props.load"
+    <FSRow
+      width="hug"
+      :align="props.align ?? 'center-left'"
+      v-bind="innerAttrs($attrs)"
     >
-      <v-progress-circular
-        class="fs-button-load"
-        width="2"
-        size="20"
-        :indeterminate="true"
-        :color="loadColor"
-      />
-    </template>
-    <template
-      v-else-if="$props.href"
-    >
-      <a
-        :href="$props.href"
+      <template
+        v-if="props.load"
+      >
+        <v-progress-circular
+          class="fs-button-load"
+          width="2"
+          size="20"
+          :indeterminate="true"
+          :color="loadColor"
+        />
+      </template>
+      <template
+        v-else
       >
         <FSIcon
-          v-if="$props.icon"
-          :size="$props.iconSize"
+          v-if="props.icon"
+          :color="iconVariantColor"
+          :size="props.iconSize"
         >
-          {{ $props.icon }}
+          {{ props.icon }}
         </FSIcon>
-        <FSSpan
-          v-if="$props.label"
+        <FSText
+          v-if="props.label"
+          :color="iconVariantColor"
         >
-          {{ $props.label }}
-        </FSSpan>
-      </a>
-    </template>
-    <template
-      v-else-if="$props.to"
-    >
-      <FSRouterLink
-        :to="$props.to"
-      >
-        <FSIcon
-          v-if="$props.icon"
-          :size="$props.iconSize"
-        >
-          {{ $props.icon }}
-        </FSIcon>
-        <FSSpan
-          v-if="$props.label"
-        >
-          {{ $props.label }}
-        </FSSpan>
-      </FSRouterLink>
-    </template>
-    <template
-      v-else
-    >
-      <FSIcon
-        v-if="$props.icon"
-        :size="$props.iconSize"
-      >
-        {{ $props.icon }}
-      </FSIcon>
-      <FSSpan
-        v-if="$props.label"
-      >
-        {{ $props.label }}
-      </FSSpan>
-    </template>
-  </FSRow>
+          {{ props.label }}
+        </FSText>
+      </template>
+    </FSRow>
+  </FSRouterLink>
 </template>
 
 <script lang="ts">
-import { computed, defineComponent, type PropType, type StyleValue, useSlots } from "vue";
-import { type RouteLocation } from "vue-router";
+import { computed, defineComponent, type PropType, useSlots } from "vue";
+import { type RouteLocationRaw } from "vue-router";
 
 import { type ColorBase, ColorEnum } from "@dative-gpi/foundation-shared-components/models";
+import { innerAttrs, rootAttrs } from "@dative-gpi/foundation-shared-components/utils";
 import { useColors } from "@dative-gpi/foundation-shared-components/composables";
 
 import FSRouterLink from "./FSRouterLink.vue";
-import FSClickable from "./FSClickable.vue";
+import FSText from "./FSText.vue";
 import FSSpan from "./FSSpan.vue";
 import FSIcon from "./FSIcon.vue";
+import FSCard from "./FSCard.vue";
 import FSCol from "./FSCol.vue";
 import FSRow from "./FSRow.vue";
 
@@ -185,9 +157,11 @@ const DEFAULT_PADDING = PADDING_ICON_LABEL;
 
 export default defineComponent({
   name: "FSButton",
+  inheritAttrs: false,
   components: {
     FSRouterLink,
-    FSClickable,
+    FSCard,
+    FSText,
     FSSpan,
     FSIcon,
     FSCol,
@@ -200,7 +174,7 @@ export default defineComponent({
       default: DEFAULT_PADDING
     },
     to: {
-      type: Object as PropType<RouteLocation | null>,
+      type: [String, Object] as PropType<RouteLocationRaw | null>,
       required: false,
       default: null
     },
@@ -244,6 +218,11 @@ export default defineComponent({
       required: false,
       default: "row"
     },
+    align: {
+      type: String as PropType<"top-left" | "top-center" | "top-right" | "center-left" | "center-center" | "center-right" | "bottom-left" | "bottom-center" | "bottom-right" | null>,
+      required: false,
+      default: null
+    },
     color: {
       type: String as PropType<ColorBase>,
       required: false,
@@ -265,32 +244,17 @@ export default defineComponent({
     const { getColors } = useColors();
 
     const colors = computed(() => getColors(props.color));
-    const lights = getColors(ColorEnum.Light);
     const darks = getColors(ColorEnum.Dark);
     const slots = useSlots();
 
-    const style = computed((): StyleValue => {
+    const iconVariantColor = computed((): string => {
       if (props.disabled) {
-        switch (props.variant) {
-          case "icon": return {
-            "--fs-button-color": lights.dark,
-          };
-        }
+        return ColorEnum.Light;
       }
-      switch (props.variant) {
-        case "icon": switch (props.color) {
-          case ColorEnum.Dark:
-          case ColorEnum.Light: return {
-            "--fs-button-color"      : darks.base,
-            "--fs-button-hover-color": darks.dark,
-          };
-          default: return {
-            "--fs-button-color"      : colors.value.base,
-            "--fs-button-hover-color": colors.value.dark,
-          };
-        }
+      if (props.color === ColorEnum.Light) {
+        return ColorEnum.Dark;
       }
-      return {};
+      return props.color;
     });
 
     const iconClasses = computed((): string[] => {
@@ -337,11 +301,14 @@ export default defineComponent({
     };
 
     return {
-      iconClasses,
-      loadColor,
+      innerAttrs,
+      rootAttrs,
+      props,
       colors,
-      style,
       padding,
+      loadColor,
+      iconClasses,
+      iconVariantColor,
       onClick
     };
   }

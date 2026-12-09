@@ -1,6 +1,6 @@
 <template>
   <FSLoadDataTable
-    v-if="($props.tableCode && !initialized) || gettingUserOrganisationTable || !table"
+    v-if="(props.tableCode && !initialized) || gettingUserOrganisationTable || !table"
   />
   <FSDataTableUI
     v-else
@@ -11,6 +11,7 @@
     @update:sortBy="table.sortBy = $event"
     @update:mode="table.mode = $event"
     @update:page="table.page = $event"
+    :items="props.items"
     v-bind="{ ...computedTable, ...$attrs }"
   >
     <template
@@ -28,7 +29,8 @@
 <script lang="ts">
 import { computed, defineComponent, onUnmounted, type PropType, watch } from "vue";
 
-import { useUserOrganisationTable, useUpdateUserOrganisationTable, useDataTables } from "@dative-gpi/foundation-core-services/composables";
+import { useUserOrganisationTable, useUpdateUserOrganisationTable } from "@dative-gpi/foundation-core-services/composables";
+import { useDataTables } from "@dative-gpi/foundation-core-components/composables";
 import { useDebounce, useTables } from "@dative-gpi/foundation-shared-components/composables";
 import { type FSDataTableColumn } from "@dative-gpi/foundation-shared-components/models";
 
@@ -42,6 +44,10 @@ export default defineComponent({
     FSDataTableUI
   },
   props: {
+    items: {
+      type: Array as PropType<any[]>,
+      required: true
+    },
     defaultMode: {
       type: String as PropType<"table" | "iterator">,
       required: false,
@@ -99,6 +105,7 @@ export default defineComponent({
     }, { deep: true });
 
     return {
+      props,
       gettingUserOrganisationTable,
       computedTable,
       initialized,

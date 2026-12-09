@@ -1,8 +1,8 @@
 <template>
   <FSAutocompleteField
-    :label="label ?? $tr('autocomplete.display-as.label','Display as')"
+    :label="props.label ?? $tr('autocomplete.display-as.label','Display as')"
     :items="displayAsItems"
-    :modelValue="modelValue"
+    :modelValue="props.modelValue"
     @update:modelValue="$emit('update:modelValue', $event)"
     v-bind="$attrs"
   />
@@ -19,6 +19,7 @@ import { displayAsLabel } from "@dative-gpi/foundation-shared-components/tools";
 import FSAutocompleteField from "@dative-gpi/foundation-shared-components/components/fields/FSAutocompleteField.vue";
 
 export default defineComponent({
+  name: "FSDisplayAsSelector",
   components: {
     FSAutocompleteField
   },
@@ -33,11 +34,11 @@ export default defineComponent({
     }
     
   },
-  emits: ['update:modelValue'],
-  setup() {
+  emits: ["update:modelValue"],
+  setup(props) {
     
     const displayAsItems = computed(()=>{
-      return getEnumEntries(DisplayAs).filter(f=>f.value != DisplayAs.None).map((f)=>{
+      return getEnumEntries(DisplayAs).filter(f=>f.value !== DisplayAs.None).map((f)=>{
         return {
           id: f.value,
           label: displayAsLabel(f.value)
@@ -46,6 +47,7 @@ export default defineComponent({
     });
 
     return {
+      props,
       displayAsItems,
     }
   }

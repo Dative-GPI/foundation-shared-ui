@@ -26,7 +26,7 @@ export default defineComponent({
       default: "m"
     },
     color: {
-      type: String as PropType<ColorBase>,
+      type: String as PropType<ColorBase | null>,
       required: false,
       default: null
     },

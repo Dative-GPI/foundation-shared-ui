@@ -1,4 +1,4 @@
-import type { AutoRefresh } from "@/shared/foundation-shared-domain/enums";
+import type { AutoRefresh } from "@dative-gpi/foundation-shared-domain/enums";
 
 export interface CreateDashboardShallowDatePresetDTO {
   hiddenCode: string;
