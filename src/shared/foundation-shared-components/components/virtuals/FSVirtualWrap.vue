@@ -2,7 +2,7 @@
   <FSCol
     ref="root"
     class="fs-virtual-wrap"
-    :height="$props.height"
+    :height="props.height"
     v-bind="$attrs"
     v-resize="refresh"
   >
@@ -11,7 +11,7 @@
       height="100%"
       width="100%"
       @scroll="onScroll"
-      :scrollOutside="$props.scrollOutside"
+      :scrollOutside="props.scrollOutside"
     >
       <div 
         class="fs-virtual-wrap__container"
@@ -25,7 +25,7 @@
             position: 'absolute',
             left: sizeToVar(item.x),
             top: sizeToVar(item.y),
-            height: sizeToVar($props.itemHeight),
+            height: sizeToVar(props.itemHeight),
             width: sizeToVar(item.width)
           }"
         >
@@ -42,12 +42,11 @@
 <script lang="ts">
 import { computed, defineComponent, ref, type PropType, type StyleValue } from "vue";
 
-import { sizeToVar, varToSize } from "../../utils";
-import { useElementPosition } from "../../composables";
+import { sizeToVar, varToSize } from "@dative-gpi/foundation-shared-components/utils";
+import { useElementPosition } from "@dative-gpi/foundation-shared-components/composables";
 
-import FSFadeOut from "../FSFadeOut.vue";
-import FSCol from "../FSCol.vue";
-import { uuidv4 } from "@dative-gpi/bones-ui";
+import FSFadeOut from "@dative-gpi/foundation-shared-components/components/FSFadeOut.vue";
+import FSCol from "@dative-gpi/foundation-shared-components/components/FSCol.vue";
   
 export default defineComponent({
   name: "FSVirtualWrap",
@@ -64,18 +63,18 @@ export default defineComponent({
     },
     itemKey: {
       type: String,
-      default: "id",
-      required: true
+      required: false,
+      default: "id"
     },
     itemWidth: {
       type: Number,
-      default: 150,
-      required: true
+      required: false,
+      default: 150
     },
     itemHeight: {
       type: Number,
-      default: 50,
-      required: true
+      required: false,
+      default: 50
     },
     gap: {
       type: Number,
@@ -129,7 +128,7 @@ export default defineComponent({
         for(let j = 0; j < maxItemsPerRow.value && i + j < props.items.length; j++) {
           const item = props.items[i + j];
           result.push({
-            key: props.itemKey in item ? item[props.itemKey] as string : uuidv4(),
+            key: props.itemKey in item ? item[props.itemKey] as string : i + j,
             x: currentX,
             y: currentY,
             width: maxWidthPerItem.value,
@@ -147,8 +146,8 @@ export default defineComponent({
 
     // Virtualisation verticale robuste
     const visibleWindow = computed(() => {
-      let absTop = viewportTop.value - props.bufferHeight;
-      let absBottom = viewportBottom.value + props.bufferHeight;
+      const absTop = viewportTop.value - props.bufferHeight;
+      const absBottom = viewportBottom.value + props.bufferHeight;
       return { absTop, absBottom };
     });
 
@@ -177,11 +176,12 @@ export default defineComponent({
 
     const containerStyle = computed((): StyleValue => {
       return {
-        '--fs-virtual-wrap-height': sizeToVar(containerHeight.value),
+        "--fs-virtual-wrap-height": sizeToVar(containerHeight.value),
       }
     });
 
     return {
+      props,
       root,
       renderedItems,
       containerStyle,

@@ -2,14 +2,14 @@
   <FSRow
     ref="root"
     class="fs-virtual-row"
-    :width="$props.width || 'hug'"
+    :width="props.width || 'hug'"
     v-bind="$attrs"
     v-resize="refresh"
   >
     <FSFadeOut
       :hideHorizontalOverflow="false"
       :hideVerticalOverflow="true"
-      :scrollOutside="$props.scrollOutside"
+      :scrollOutside="props.scrollOutside"
       height="100%"
       width="100%"
       @scroll="onScroll"
@@ -41,11 +41,11 @@
 <script lang="ts">
 import { computed, defineComponent, ref, type PropType, type StyleValue } from "vue";
 
-import { sizeToVar, varToSize } from "../../utils";
-import { useElementPosition } from "../../composables";
+import { sizeToVar, varToSize } from "@dative-gpi/foundation-shared-components/utils";
+import { useElementPosition } from "@dative-gpi/foundation-shared-components/composables";
   
-import FSFadeOut from "../FSFadeOut.vue";
-import FSRow from "../FSRow.vue";
+import FSFadeOut from "@dative-gpi/foundation-shared-components/components/FSFadeOut.vue";
+import FSRow from "@dative-gpi/foundation-shared-components/components/FSRow.vue";
   
 export default defineComponent({
   name: "FSVirtualRow",
@@ -63,8 +63,8 @@ export default defineComponent({
     },
     itemKey: {
       type: String,
-      required: true,
-      default: 'id'
+      required: false,
+      default: "id"
     },
     gap: {
       type: Number,
@@ -96,8 +96,8 @@ export default defineComponent({
     } = useElementPosition(root, [".fs-fade-out", ...props.scrollableParentSelectors]);
 
     const visibleWindow = computed(() => {
-      let absLeft = viewportLeft.value - props.bufferWidth;
-      let absRight = viewportRight.value + props.bufferWidth;
+      const absLeft = viewportLeft.value - props.bufferWidth;
+      const absRight = viewportRight.value + props.bufferWidth;
       return { absLeft, absRight };
     });
 
@@ -117,7 +117,7 @@ export default defineComponent({
           x: currentX,
           y: 0,
           width: item.width,
-          height: '100%',
+          height: "100%",
           item: item
         });
         currentX += item.width + varToSize(props.gap);
@@ -153,11 +153,12 @@ export default defineComponent({
 
     const containerStyle = computed((): StyleValue => {
       return {
-        '--fs-virtual-row-width': sizeToVar(containerWidth.value),
+        "--fs-virtual-row-width": sizeToVar(containerWidth.value),
       }
     });
 
     return {
+      props,
       root,
       renderedItems,
       containerStyle,

@@ -2,7 +2,7 @@
   <FSCol
     ref="root"
     class="fs-virtual-grid"
-    :height="$props.height"
+    :height="props.height"
     v-bind="$attrs"
     v-resize="refresh"
     :style="containerStyle"
@@ -11,7 +11,7 @@
   >
     <FSFadeOut
       height="100%"
-      :scrollOutside="$props.scrollOutside"
+      :scrollOutside="props.scrollOutside"
       :hideHorizontalOverflow="false"
       @scroll="onRealScroll"
       ref="container"
@@ -20,13 +20,13 @@
         class="fs-virtual-grid__container"
       >
         <template
-          v-if="$props.showHeader"
+          v-if="props.showHeader"
         >
           <div
             class="fs-virtual-grid__header"
           >
             <div
-              v-for="(header, col) in $props.columns"
+              v-for="(header, col) in props.columns"
               :key="col"
               class="fs-virtual-grid__header-cell"
               :style="{
@@ -55,7 +55,7 @@
             v-bind="item"
           >
             <div
-              v-for="(column, col) in $props.columns"
+              v-for="(column, col) in props.columns"
               :key="col"
               class="fs-virtual-grid__cell"
               :style="{ gridColumn: col + 1 }"
@@ -93,11 +93,12 @@
 
 <script lang="ts">
 import { ref, computed, defineComponent, type PropType, type StyleValue } from "vue";
-import { useElementPosition } from "../../composables";
-import { sizeToVar, varToSize } from "../../utils";
+import { useColors, useElementPosition } from "@dative-gpi/foundation-shared-components/composables";
+import { ColorEnum } from "@dative-gpi/foundation-shared-components/models";
+import { sizeToVar, varToSize } from "@dative-gpi/foundation-shared-components/utils";
 
-import FSFadeOut from "../FSFadeOut.vue";
-import FSCol from "../FSCol.vue";
+import FSFadeOut from "@dative-gpi/foundation-shared-components/components/FSFadeOut.vue";
+import FSCol from "@dative-gpi/foundation-shared-components/components/FSCol.vue";
 
 export default defineComponent({
   name: "FSVirtualGrid",
@@ -157,23 +158,26 @@ export default defineComponent({
     }
   },
   setup(props) {
+    const { getColors } = useColors();
+
+    const backgrounds = getColors(ColorEnum.Background);
+
     const root = ref<HTMLElement | null>(null);
     const scrollbar = ref<typeof FSFadeOut | null>(null);
     const container = ref<typeof FSFadeOut | null>(null);
-    const wrapper = ref<HTMLElement | null>(null);
     const hover = ref(false);
 
     const { top, scrollTop, refresh, onScroll, viewportTop, viewportBottom, width, height } = useElementPosition(root, [".fs-fade-out", ...props.scrollableParentSelectors]);
 
     const visibleWindow = computed(() => {
-      let absTop = viewportTop.value - props.bufferHeight;
-      let absBottom = viewportBottom.value + props.bufferHeight;
+      const absTop = viewportTop.value - props.bufferHeight;
+      const absBottom = viewportBottom.value + props.bufferHeight;
       return { absTop, absBottom };
     });
 
     const showScrollbar = computed(() => {
       const topVisible = viewportTop.value < viewportBottom.value;
-      const bottomVisible = viewportBottom.value == top.value + height.value
+      const bottomVisible = viewportBottom.value === top.value + height.value
       const scrollX = width.value < containerWidth.value
       return scrollX && topVisible && !bottomVisible && hover.value;
     });
@@ -242,6 +246,7 @@ export default defineComponent({
       "--fs-virtual-grid-template-columns": columnsWidth.value.map(size => sizeToVar(size)).join(" "),
       "--fs-virtual-grid-gap": sizeToVar(props.gap),
       "--fs-virtual-grid-height": sizeToVar(containerHeight.value),
+      "--fs-virtual-grid-header-background-color": backgrounds.base,
     }));
 
     const onFakeScroll = () => {
@@ -265,14 +270,13 @@ export default defineComponent({
     };
 
     return {
+      props,
       viewportTop,
       top,
       root,
-      wrapper,
       renderedItems,
       containerStyle,
       sizeToVar,
-      rowHeight: props.rowHeight,
       refresh,
       onFakeScroll,
       onRealScroll,

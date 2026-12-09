@@ -1,4 +1,3 @@
-import _ from "lodash";
 import { ref, type Ref, onMounted, onUnmounted } from "vue";
 
 /**
@@ -69,7 +68,7 @@ export function useElementPosition(root: Ref<any>, selectors: string[] = [".fs-f
     viewportLeft.value = absLeft;
     viewportRight.value = absRight;
     viewportWidth.value = absRight - absLeft;
-  }//, 16, { leading: false, trailing: true });
+  };
 
   // À utiliser dans @scroll
   const onScroll = (event: Event) => {

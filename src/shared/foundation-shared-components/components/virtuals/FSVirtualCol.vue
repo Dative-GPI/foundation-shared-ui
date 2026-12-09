@@ -2,14 +2,14 @@
   <FSCol
     ref="root"
     class="fs-virtual-col"
-    :height="$props.height"
+    :height="props.height"
     v-bind="$attrs"
     v-resize="refresh"
   >
     <FSFadeOut
       height="100%"
       @scroll="onScroll"
-      :scrollOutside="$props.scrollOutside"
+      :scrollOutside="props.scrollOutside"
     >
       <div 
         class="fs-virtual-col__container"
@@ -38,11 +38,11 @@
 <script lang="ts">
 import { computed, defineComponent, ref, type PropType, type StyleValue } from "vue";
 
-import { sizeToVar, varToSize } from "../../utils";
-import { useElementPosition } from "../../composables";
+import { sizeToVar, varToSize } from "@dative-gpi/foundation-shared-components/utils";
+import { useElementPosition } from "@dative-gpi/foundation-shared-components/composables";
 
-import FSFadeOut from "../FSFadeOut.vue";
-import FSCol from "../FSCol.vue";
+import FSFadeOut from "@dative-gpi/foundation-shared-components/components/FSFadeOut.vue";
+import FSCol from "@dative-gpi/foundation-shared-components/components/FSCol.vue";
   
 export default defineComponent({
   name: "FSVirtualCol",
@@ -60,8 +60,8 @@ export default defineComponent({
     },
     itemKey: {
       type: String,
-      required: true,
-      default: 'id',
+      required: false,
+      default: "id"
     },
     gap: {
       type: Number,
@@ -97,8 +97,8 @@ export default defineComponent({
     } = useElementPosition(root, [".fs-fade-out", ...props.scrollableParentSelectors]);
 
     const visibleWindow = computed(() => {
-      let absTop = viewportTop.value - props.bufferHeight;
-      let absBottom = viewportBottom.value + props.bufferHeight;
+      const absTop = viewportTop.value - props.bufferHeight;
+      const absBottom = viewportBottom.value + props.bufferHeight;
       return { absTop, absBottom };
     });
 
@@ -116,7 +116,7 @@ export default defineComponent({
           key: props.itemKey in item ? item[props.itemKey] as string : index,
           x: 0,
           y: currentY,
-          width: '100%',
+          width: "100%",
           height: item.height,
           item: item
         });
@@ -151,11 +151,12 @@ export default defineComponent({
 
     const containerStyle = computed((): StyleValue => {
       return {
-        '--fs-virtual-col-height': sizeToVar(containerHeight.value),
+        "--fs-virtual-col-height": sizeToVar(containerHeight.value),
       }
     })
 
     return {
+      props,
       root,
       renderedItems,
       containerStyle,

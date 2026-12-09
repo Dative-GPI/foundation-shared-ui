@@ -1,0 +1,78 @@
+<template>
+  <FSRow
+    :wrap="false"
+    gap="16px"
+  >
+    <FSCard
+      height="300"
+      width="100"
+      variant="full"
+      :color="ColorEnum.Light"
+    >
+      <FSText>
+        {{ $tr("ui.examples.before-the-list", "Before the list") }}
+      </FSText>
+    </FSCard>
+    <FSVirtualRow
+      :items="items"
+      :gap="10"
+      width="fill"
+      height="300"
+    >
+      <template
+        #item="{ item }"
+      >
+        <FSCard
+          :width="item.width"
+          height="100%"
+          padding="0 12px"
+          variant="standard"
+        >
+          <FSRow
+            align="center-left"
+            height="fill"
+          >
+            <FSIcon>
+              mdi-home
+            </FSIcon>
+            <FSText>
+              {{ item.label }}
+            </FSText>
+          </FSRow>
+        </FSCard>
+      </template>
+    </FSVirtualRow>
+    <FSCard
+      height="300"
+      width="100"
+      variant="full"
+      :color="ColorEnum.Light"
+    >
+      <FSText>
+        {{ $tr("ui.examples.after-the-list", "After the list") }}
+      </FSText>
+    </FSCard>
+  </FSRow>
+</template>
+
+<script lang="ts">
+import { defineComponent } from "vue";
+
+import { ColorEnum } from "@dative-gpi/foundation-shared-components/models";
+
+export default defineComponent({
+  name: "VirtualRowFill",
+  setup() {
+    const items = Array.from({ length: 25 }, (_, index) => ({
+      id: index.toString(),
+      label: `Item ${index}`,
+      width: index % 3 === 0 ? 200 : 150
+    }));
+
+    return {
+      ColorEnum,
+      items
+    };
+  }
+});
+</script>
