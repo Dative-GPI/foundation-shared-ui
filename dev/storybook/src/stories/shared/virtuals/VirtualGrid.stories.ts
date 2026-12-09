@@ -15,6 +15,10 @@ import VirtualGridInEntityView from "./examples/VirtualGridInEntityView.vue";
 import VirtualGridInEntityViewSource from "./examples/VirtualGridInEntityView.vue?raw";
 import VirtualGridInFadeOut from "./examples/VirtualGridInFadeOut.vue";
 import VirtualGridInFadeOutSource from "./examples/VirtualGridInFadeOut.vue?raw";
+import VirtualGridWideColumns from "./examples/VirtualGridWideColumns.vue";
+import VirtualGridWideColumnsSource from "./examples/VirtualGridWideColumns.vue?raw";
+import VirtualGridWideColumnsInFadeOut from "./examples/VirtualGridWideColumnsInFadeOut.vue";
+import VirtualGridWideColumnsInFadeOutSource from "./examples/VirtualGridWideColumnsInFadeOut.vue?raw";
 
 const columns = [
   { text: "Label", value: "label", index: 0, hidden: false, width: 200, grow: true },
@@ -41,6 +45,46 @@ const renderExample = (example: Component) => () => defineComponent({
   inheritAttrs: false,
   render: () => h(example)
 });
+
+// La fausse barre de défilement horizontal : masquée hors survol ; au survol, collée au bas de la partie visible
+// de la grille (`visibleBottom`), sur toute sa largeur, et synchronisée avec le défilement du contenu ; elle y reste
+// pendant le défilement vertical (`scrollBy`), sans suivre le contenu le temps d'une transition ; masquée de nouveau
+// quand le bas de la grille, et donc sa vraie barre, devient visible (`scrollToGridBottom`).
+const checkFakeScrollbar = async (
+  canvasElement: HTMLElement,
+  userEvent: { hover: (element: Element) => Promise<void> },
+  visibleBottom: () => number,
+  scrollBy: (pixels: number) => void,
+  scrollToGridBottom: () => void
+) => {
+  const grid = canvasElement.querySelector(".fs-virtual-grid") as HTMLElement;
+  const content = grid.querySelector(".fs-fade-out") as HTMLElement;
+  const scrollbar = grid.querySelector(".fs-virtual-grid__scrollbar-container") as HTMLElement;
+  const isAtVisibleBottom = () => Math.abs(scrollbar.getBoundingClientRect().bottom - visibleBottom()) <= 1;
+  const nextFrames = () => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+
+  await expect(scrollbar).not.toBeVisible();
+
+  await userEvent.hover(grid);
+  await waitFor(() => expect(scrollbar).toBeVisible());
+  const bar = scrollbar.getBoundingClientRect();
+  const gridRect = grid.getBoundingClientRect();
+  await expect(isAtVisibleBottom()).toBe(true);
+  await expect(Math.abs(bar.left - gridRect.left)).toBeLessThanOrEqual(1);
+  await expect(Math.abs(bar.width - gridRect.width)).toBeLessThanOrEqual(1);
+  await expect(scrollbar.scrollWidth).toBeGreaterThan(scrollbar.clientWidth);
+
+  scrollbar.scrollLeft = 300;
+  await waitFor(() => expect(content.scrollLeft).toBe(300));
+
+  // Lu deux frames après le défilement, pas avec `waitFor` : une barre qui revient en place après coup échoue.
+  scrollBy(600);
+  await nextFrames();
+  await expect(isAtVisibleBottom()).toBe(true);
+
+  scrollToGridBottom();
+  await waitFor(() => expect(scrollbar).not.toBeVisible());
+};
 
 const meta = {
   title: "Shared/Components/Virtuals/VirtualGrid",
@@ -101,4 +145,35 @@ export const InEntityView: Story = {
 export const InFadeOut: Story = {
   render: renderExample(VirtualGridInFadeOut),
   parameters: { controls: { disable: true }, docs: { source: { code: VirtualGridInFadeOutSource } } }
+};
+
+export const WideColumns: Story = {
+  render: renderExample(VirtualGridWideColumns),
+  parameters: { controls: { disable: true }, docs: { source: { code: VirtualGridWideColumnsSource } } },
+  // La page défile : la partie visible de la grille s'arrête au bas de l'écran.
+  play: async ({ canvasElement, userEvent }) => {
+    await checkFakeScrollbar(
+      canvasElement,
+      userEvent,
+      () => window.innerHeight,
+      pixels => window.scrollBy(0, pixels),
+      () => window.scrollTo(0, document.documentElement.scrollHeight)
+    );
+  }
+};
+
+export const WideColumnsInFadeOut: Story = {
+  render: renderExample(VirtualGridWideColumnsInFadeOut),
+  parameters: { controls: { disable: true }, docs: { source: { code: VirtualGridWideColumnsInFadeOutSource } } },
+  // Le FSFadeOut défile : la partie visible de la grille s'arrête au bas du FSFadeOut.
+  play: async ({ canvasElement, userEvent }) => {
+    const scrollingArea = canvasElement.querySelector(".fs-fade-out") as HTMLElement;
+    await checkFakeScrollbar(
+      canvasElement,
+      userEvent,
+      () => scrollingArea.getBoundingClientRect().bottom,
+      pixels => { scrollingArea.scrollTop += pixels; },
+      () => { scrollingArea.scrollTop = scrollingArea.scrollHeight; }
+    );
+  }
 };
