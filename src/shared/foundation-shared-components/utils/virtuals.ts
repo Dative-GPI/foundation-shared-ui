@@ -1,0 +1,76 @@
+import { uuidv4 } from "@dative-gpi/bones-ui/tools";
+
+/** Une taille fixe, ou calculée pour chaque item (la taille est rarement un champ de l'objet). */
+// `any` : les composants virtuels n'ont pas de générique (defineComponent), le type des items du consommateur
+// ne peut pas être exprimé ; avec `object`, une fonction typée sur sa classe (`(item: DeviceOrganisationInfos) => number`) serait refusée.
+export type VirtualItemSize = number | ((item: any) => number);
+
+const generatedKeys = new WeakMap<object, string>();
+
+/**
+ * Clé d'un item : son champ `itemKey` quand il en a un, sinon un identifiant généré une seule fois pour cet objet.
+ * La clé suit donc l'objet : un item ajouté ou supprimé au milieu de la liste ne change pas celle des autres.
+ */
+export const virtualItemKey = (item: object, itemKey: string): string | number => {
+  const ownKey = (item as Record<string, unknown>)[itemKey];
+  if (typeof ownKey === "string" || typeof ownKey === "number") {
+    return ownKey;
+  }
+  let key = generatedKeys.get(item);
+  if (key == null) {
+    key = uuidv4();
+    generatedKeys.set(item, key);
+  }
+  return key;
+};
+
+const sizeOf = (size: VirtualItemSize, item: any): number => typeof size === "function" ? size(item) : size;
+
+/** Items empilés verticalement (`FSVirtualCol`). */
+export const columnLayout = (items: any[], itemHeight: VirtualItemSize, gap: number, itemKey: string) => {
+  let y = 0;
+  return items.map(item => {
+    const height = sizeOf(itemHeight, item);
+    const position = { key: virtualItemKey(item, itemKey), x: 0, y, width: "100%", height, item };
+    y += height + gap;
+    return position;
+  });
+};
+
+/** Items côte à côte (`FSVirtualRow`). */
+export const rowLayout = (items: any[], itemWidth: VirtualItemSize, gap: number, itemKey: string) => {
+  let x = 0;
+  return items.map(item => {
+    const width = sizeOf(itemWidth, item);
+    const position = { key: virtualItemKey(item, itemKey), x, y: 0, width, height: "100%", item };
+    x += width + gap;
+    return position;
+  });
+};
+
+/** Nombre d'items par rangée de `FSVirtualWrap`. */
+const wrapItemsPerRow = (containerWidth: number, itemWidth: number, gap: number): number => {
+  return Math.floor(containerWidth / (itemWidth + gap));
+};
+
+/** Items en rangées (`FSVirtualWrap`) : autant par rangée que la largeur le permet, étirés pour la remplir. */
+export const wrapLayout = (items: any[], containerWidth: number, itemWidth: number, itemHeight: number, gap: number, itemKey: string) => {
+  const perRow = wrapItemsPerRow(containerWidth, itemWidth, gap);
+  if (perRow === 0) {
+    return [];
+  }
+  const width = (containerWidth - (perRow - 1) * gap) / perRow;
+  return items.map((item, index) => ({
+    key: virtualItemKey(item, itemKey),
+    x: (index % perRow) * (width + gap),
+    y: Math.floor(index / perRow) * (itemHeight + gap),
+    width,
+    height: itemHeight,
+    item
+  }));
+};
+
+/** Un item (début, taille) est rendu s'il chevauche la fenêtre visible, marge comprise. */
+export const isInWindow = (start: number, size: number, windowStart: number, windowEnd: number): boolean => {
+  return start + size > windowStart && start < windowEnd;
+};

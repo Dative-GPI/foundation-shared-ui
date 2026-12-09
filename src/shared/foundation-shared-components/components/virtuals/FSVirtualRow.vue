@@ -41,7 +41,7 @@
 <script lang="ts">
 import { computed, defineComponent, ref, type PropType, type StyleValue } from "vue";
 
-import { sizeToVar, varToSize } from "@dative-gpi/foundation-shared-components/utils";
+import { isInWindow, rowLayout, sizeToVar, varToSize, type VirtualItemSize } from "@dative-gpi/foundation-shared-components/utils";
 import { useElementPosition } from "@dative-gpi/foundation-shared-components/composables";
   
 import FSFadeOut from "@dative-gpi/foundation-shared-components/components/FSFadeOut.vue";
@@ -55,10 +55,13 @@ export default defineComponent({
   },
   props: {
     items: {
-      type: Array as PropType<{
-        width: number;
-        [key: string]: unknown
-      }[]>,
+      // `any` : sans générique (defineComponent), le type des items du consommateur ne peut pas être exprimé ;
+      // avec `object`, ses champs seraient inaccessibles dans les slots.
+      type: Array as PropType<any[]>,
+      required: true
+    },
+    itemWidth: {
+      type: [Number, Function] as PropType<VirtualItemSize>,
       required: true
     },
     itemKey: {
@@ -102,29 +105,7 @@ export default defineComponent({
     });
 
     // calcul des positions X de chaque item
-    const computedItems = computed(() => {
-      if (!props.items.length) {
-        return [];
-      }
-
-      const result = [];
-      let currentX = 0;
-
-      for (let index = 0; index < props.items.length; index++) {
-        const item = props.items[index];
-        result.push({
-          key: props.itemKey in item ? item[props.itemKey] as string : index,
-          x: currentX,
-          y: 0,
-          width: item.width,
-          height: "100%",
-          item: item
-        });
-        currentX += item.width + varToSize(props.gap);
-      }
-
-      return result;
-    });
+    const computedItems = computed(() => rowLayout(props.items, props.itemWidth, varToSize(props.gap), props.itemKey));
 
     // filtre ce qui est dans le buffer horizontal
     const renderedItems = computed(() => {
@@ -133,10 +114,8 @@ export default defineComponent({
         // Position absolue de l'item dans le viewport
         // item.x = position relative dans le container
         // scrollLeft.value = scroll interne (0 si pas de scroll)
-        const itemLeft = left.value + item.x - scrollLeft.value;
-        const itemRight = itemLeft + item.width;
         // L'item est visible s'il intersecte la fenêtre visible
-        return itemRight > absLeft && itemLeft < absRight;
+        return isInWindow(left.value + item.x - scrollLeft.value, item.width, absLeft, absRight);
       });
     });
 

@@ -4,13 +4,14 @@
   >
     <FSVirtualCol
       :items="items"
+      :itemHeight="itemHeight"
       :gap="10"
     >
       <template
-        #item="{ item }"
+        #item="{ item, height }"
       >
         <FSCard
-          :height="item.height"
+          :height="height"
           width="100%"
           padding="0 12px"
           variant="standard"
@@ -43,12 +44,14 @@ export default defineComponent({
     const items = Array.from({ length: 25 }, (_, index) => ({
       id: index.toString(),
       label: `Item ${index}`,
-      height: index % 3 === 0 ? 100 : 50
+      large: index % 3 === 0
     }));
+    const itemHeight = (item: { large: boolean }) => item.large ? 100 : 50;
 
     return {
       ColorEnum,
-      items
+      items,
+      itemHeight
     };
   }
 });

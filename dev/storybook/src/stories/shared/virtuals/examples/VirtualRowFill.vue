@@ -16,16 +16,17 @@
     <!-- Dans un parent en flex, la liste ne rétrécit sous la largeur de son contenu qu'avec min-width: 0. -->
     <FSVirtualRow
       :items="items"
+      :itemWidth="itemWidth"
       :gap="10"
       width="fill"
       height="300"
       style="min-width: 0"
     >
       <template
-        #item="{ item }"
+        #item="{ item, width }"
       >
         <FSCard
-          :width="item.width"
+          :width="width"
           height="100%"
           padding="0 12px"
           variant="standard"
@@ -68,12 +69,14 @@ export default defineComponent({
     const items = Array.from({ length: 25 }, (_, index) => ({
       id: index.toString(),
       label: `Item ${index}`,
-      width: index % 3 === 0 ? 200 : 150
+      large: index % 3 === 0
     }));
+    const itemWidth = (item: { large: boolean }) => item.large ? 200 : 150;
 
     return {
       ColorEnum,
-      items
+      items,
+      itemWidth
     };
   }
 });

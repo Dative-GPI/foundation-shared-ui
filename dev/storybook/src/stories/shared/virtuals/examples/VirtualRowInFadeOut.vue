@@ -8,15 +8,16 @@
     <!-- La liste prend la largeur de son contenu : c'est ce FSFadeOut qui défile, pas celui de FSVirtualRow. -->
     <FSVirtualRow
       :items="items"
+      :itemWidth="itemWidth"
       :gap="10"
       height="100%"
       style="min-width: fit-content"
     >
       <template
-        #item="{ item }"
+        #item="{ item, width }"
       >
         <FSCard
-          :width="item.width"
+          :width="width"
           height="100%"
           padding="0 12px"
           variant="standard"
@@ -49,12 +50,14 @@ export default defineComponent({
     const items = Array.from({ length: 25 }, (_, index) => ({
       id: index.toString(),
       label: `Item ${index}`,
-      width: index % 3 === 0 ? 200 : 150
+      large: index % 3 === 0
     }));
+    const itemWidth = (item: { large: boolean }) => item.large ? 200 : 150;
 
     return {
       ColorEnum,
-      items
+      items,
+      itemWidth
     };
   }
 });

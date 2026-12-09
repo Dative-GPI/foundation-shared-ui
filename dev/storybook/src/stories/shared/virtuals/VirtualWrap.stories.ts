@@ -1,5 +1,6 @@
 import { type Component, defineComponent, h } from "vue";
 import type { Meta, StoryObj } from "@storybook/vue3-vite";
+import { expect, waitFor } from "storybook/test";
 
 import { addSubcomponentsArgTypes } from "@/utils/properties";
 
@@ -53,6 +54,17 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
+  // Seuls les items de la fenêtre visible sont rendus : au bout de la liste, le premier a disparu, le dernier est là.
+  play: async ({ canvas, canvasElement }) => {
+    await expect(await canvas.findByText("Item 0")).toBeVisible();
+    await expect(canvas.queryByText("Item 499")).toBeNull();
+
+    const scroller = canvasElement.querySelector(".fs-virtual-wrap .fs-fade-out") as HTMLElement;
+    scroller.scrollTop = scroller.scrollHeight;
+
+    await waitFor(() => expect(canvas.getByText("Item 499")).toBeVisible());
+    await expect(canvas.queryByText("Item 0")).toBeNull();
+  },
   render: (args) => ({
     props: Object.keys(args),
     components: { FSVirtualWrap, FSCard, FSIcon, FSRow, FSText },

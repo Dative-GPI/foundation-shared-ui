@@ -95,7 +95,7 @@
 import { ref, computed, defineComponent, type PropType, type StyleValue } from "vue";
 import { useColors, useElementPosition } from "@dative-gpi/foundation-shared-components/composables";
 import { ColorEnum } from "@dative-gpi/foundation-shared-components/models";
-import { sizeToVar, varToSize } from "@dative-gpi/foundation-shared-components/utils";
+import { isInWindow, sizeToVar, varToSize, virtualItemKey } from "@dative-gpi/foundation-shared-components/utils";
 
 import FSFadeOut from "@dative-gpi/foundation-shared-components/components/FSFadeOut.vue";
 import FSCol from "@dative-gpi/foundation-shared-components/components/FSCol.vue";
@@ -189,7 +189,7 @@ export default defineComponent({
 
       return props.items.map((item, index) => {
         return {
-          key: props.itemKey in item ? item[props.itemKey] : index,
+          key: virtualItemKey(item, props.itemKey),
           row: index,
           item: item
         }
@@ -201,10 +201,7 @@ export default defineComponent({
 
       return computedItems.value.filter((item, index) => {
         const row = index;
-        const itemTop = row * (props.rowHeight + props.gap) + top.value - scrollTop.value;
-        const itemBottom = itemTop + props.rowHeight;
-
-        return itemBottom > absTop && itemTop < absBottom
+        return isInWindow(row * (props.rowHeight + props.gap) + top.value - scrollTop.value, props.rowHeight, absTop, absBottom);
       })
     });
 

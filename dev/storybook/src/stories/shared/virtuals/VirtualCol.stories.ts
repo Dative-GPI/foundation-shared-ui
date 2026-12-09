@@ -1,5 +1,6 @@
 import { type Component, defineComponent, h } from "vue";
 import type { Meta, StoryObj } from "@storybook/vue3-vite";
+import { expect, waitFor } from "storybook/test";
 
 import { addSubcomponentsArgTypes } from "@/utils/properties";
 
@@ -23,8 +24,7 @@ import VirtualColNestedSource from "./examples/VirtualColNested.vue?raw";
 
 const items = Array.from({ length: 500 }, (_, index) => ({
   id: index.toString(),
-  label: `Item ${index}`,
-  height: index % 3 === 0 ? 100 : 50
+  label: `Item ${index}`
 }));
 
 // Les args de la meta (props requises du composant) sont passés à la story : sans `inheritAttrs: false`,
@@ -43,6 +43,7 @@ const meta = {
   },
   args: {
     items,
+    itemHeight: 60,
     gap: 10,
     height: 500
   }
@@ -52,6 +53,17 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
+  // Seuls les items de la fenêtre visible sont rendus : au bout de la liste, le premier a disparu, le dernier est là.
+  play: async ({ canvas, canvasElement }) => {
+    await expect(await canvas.findByText("Item 0")).toBeVisible();
+    await expect(canvas.queryByText("Item 499")).toBeNull();
+
+    const scroller = canvasElement.querySelector(".fs-virtual-col .fs-fade-out") as HTMLElement;
+    scroller.scrollTop = scroller.scrollHeight;
+
+    await waitFor(() => expect(canvas.getByText("Item 499")).toBeVisible());
+    await expect(canvas.queryByText("Item 0")).toBeNull();
+  },
   render: (args) => ({
     props: Object.keys(args),
     components: { FSVirtualCol, FSCard, FSIcon, FSRow, FSText },
@@ -60,8 +72,8 @@ export const Default: Story = {
     },
     template: `
       <FSVirtualCol v-bind="args">
-        <template #item="{ item }">
-          <FSCard :height="item.height" width="100%" padding="0 12px" variant="standard">
+        <template #item="{ item, height }">
+          <FSCard :height="height" width="100%" padding="0 12px" variant="standard">
             <FSRow align="center-left" height="fill">
               <FSIcon>mdi-home</FSIcon>
               <FSText>{{ item.label }}</FSText>

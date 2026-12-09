@@ -42,9 +42,7 @@
 <script lang="ts">
 import { computed, defineComponent, ref, type PropType, type StyleValue } from "vue";
 
-import { uuidv4 } from "@dative-gpi/bones-ui";
-
-import { sizeToVar, varToSize } from "@dative-gpi/foundation-shared-components/utils";
+import { isInWindow, sizeToVar, varToSize, wrapLayout } from "@dative-gpi/foundation-shared-components/utils";
 import { useElementPosition } from "@dative-gpi/foundation-shared-components/composables";
 
 import FSFadeOut from "@dative-gpi/foundation-shared-components/components/FSFadeOut.vue";
@@ -58,9 +56,9 @@ export default defineComponent({
   },
   props: {
     items: {
-      type: Array as PropType<{
-        [key: string]: unknown
-      }[]>,
+      // `any` : sans générique (defineComponent), le type des items du consommateur ne peut pas être exprimé ;
+      // avec `object`, ses champs seraient inaccessibles dans les slots.
+      type: Array as PropType<any[]>,
       required: true
     },
     itemKey: {
@@ -106,45 +104,8 @@ export default defineComponent({
       top, width, scrollTop, refresh, onScroll, viewportTop, viewportBottom
     } = useElementPosition(root, [".fs-fade-out", ...props.scrollableParentSelectors]);
 
-    const maxItemsPerRow = computed(() => {
-      return Math.floor(width.value / (props.itemWidth + varToSize(props.gap)));
-    });
-
-    const maxWidthPerItem = computed(() => {
-      if(maxItemsPerRow.value === 0) {
-        return 0;
-      }
-      return (width.value - (maxItemsPerRow.value - 1) * varToSize(props.gap)) / maxItemsPerRow.value;
-    })
-
     // calcul des positions de chaque item
-    const computedItems = computed(() => {
-      if (!props.items.length || maxItemsPerRow.value === 0) {
-        return [];
-      }
-      const result = [];
-      const gap = varToSize(props.gap);
-      let currentX = 0;
-      let currentY = 0;
-      for (let i = 0; i < props.items.length; i++) {
-        for(let j = 0; j < maxItemsPerRow.value && i + j < props.items.length; j++) {
-          const item = props.items[i + j];
-          result.push({
-            key: props.itemKey in item ? item[props.itemKey] as string : uuidv4(),
-            x: currentX,
-            y: currentY,
-            width: maxWidthPerItem.value,
-            height: props.itemHeight,
-            item: item
-          });
-          currentX += maxWidthPerItem.value + varToSize(props.gap);
-        }
-        i += maxItemsPerRow.value - 1; // on saute les items déjà traités
-        currentX = 0;
-        currentY += props.itemHeight + gap;
-      }
-      return result;
-    });
+    const computedItems = computed(() => wrapLayout(props.items, width.value, props.itemWidth, props.itemHeight, varToSize(props.gap), props.itemKey));
 
     // Virtualisation verticale robuste
     const visibleWindow = computed(() => {
@@ -159,10 +120,8 @@ export default defineComponent({
         // Position absolue de l'item dans le viewport
         // item.y = position relative dans le container
         // scrollTop.value = scroll interne (0 si pas de scroll)
-        const itemTop = top.value + item.y - scrollTop.value;
-        const itemBottom = itemTop + props.itemHeight;
         // L'item est visible s'il intersecte la fenêtre visible
-        return itemBottom > absTop && itemTop < absBottom;
+        return isInWindow(top.value + item.y - scrollTop.value, props.itemHeight, absTop, absBottom);
       });
     });
 

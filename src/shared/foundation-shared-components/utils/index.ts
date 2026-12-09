@@ -15,3 +15,4 @@ export * from "./sort";
 export * from "./statuses";
 export * from "./time";
 export * from "./props";
+export * from "./virtuals";
