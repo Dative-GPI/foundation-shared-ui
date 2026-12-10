@@ -2,7 +2,7 @@
   <FSVirtualCol
     v-if="props.implementation === 'fs-virtual'"
     :items="props.items"
-    :itemHeight="itemSize"
+    :itemHeight="props.variable ? itemSize : ROW_HEIGHT"
     :gap="0"
     :height="props.pageMode ? null : CONTAINER_HEIGHT"
   >
