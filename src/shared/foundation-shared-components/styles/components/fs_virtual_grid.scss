@@ -2,28 +2,58 @@
     position: relative;
 }
 
-.fs-virtual-grid__container {
-    position: relative;
-    display: grid;
-    
-    height: var(--fs-virtual-grid-height);
+// Toute sa hauteur reste dans le parent qui défile, même dans un parent en flex qui la ferait rétrécir :
+// c'est elle qui donne la distance à défiler.
+.fs-virtual-grid--sticky {
+    min-height: var(--fs-col-height);
+}
 
-    gap: var(--fs-virtual-grid-gap);
-    grid-template-columns: 1fr;
-    grid-template-rows: repeat(var(--fs-virtual-grid-rows-count), var(--fs-virtual-grid-row-height));
+// La grille défile avec la page ou un FSFadeOut parent : sa scène reste collée en haut de la partie visible.
+.fs-virtual-grid--sticky > .fs-virtual-grid__scroller {
+    position: sticky;
+    top: var(--fs-virtual-grid-sticky-top);
 }
 
 .fs-virtual-grid__header {
-    position: absolute;
-    display: grid;
+    position: sticky;
+    top: 0;
     z-index: 1;
+    flex: none;
+    display: grid;
+    width: max-content;
+    min-width: 100%;
+    margin-bottom: var(--fs-virtual-grid-gap);
     background-color: var(--fs-virtual-grid-header-background-color);
-    
-    top: var(--fs-virtual-grid-top);
 
     gap: var(--fs-virtual-grid-gap);
     grid-template-columns: var(--fs-virtual-grid-template-columns);
     grid-template-rows: var(--fs-virtual-grid-row-height);
+}
+
+.fs-virtual-grid__body {
+    flex: none;
+    width: max-content;
+    min-width: 100%;
+}
+
+// Dans la scène, les lignes sont décalées plutôt que défilées : `clip` coupe ce qui dépasse sans créer
+// de défilement vertical que le navigateur pourrait déplacer (focus d'une cellule).
+.fs-virtual-grid--sticky > .fs-virtual-grid__scroller > .fs-virtual-grid__body {
+    flex: 1 1 0;
+    min-height: 0;
+    overflow-y: clip;
+}
+
+.fs-virtual-grid__container {
+    position: relative;
+    display: grid;
+
+    height: var(--fs-virtual-grid-height);
+    transform: translateY(var(--fs-virtual-grid-offset));
+
+    gap: var(--fs-virtual-grid-gap);
+    grid-template-columns: 1fr;
+    grid-template-rows: repeat(var(--fs-virtual-grid-rows-count), var(--fs-virtual-grid-row-height));
 }
 
 .fs-virtual-grid__row {
@@ -34,20 +64,4 @@
     grid-template-rows: var(--fs-virtual-grid-row-height);
     grid-column: 1 / -1;
     grid-row: var(--fs-virtual-grid-row);
-}
-
-.fs-virtual-grid__scrollbar-container {
-    display: grid;
-    position: absolute;
-    background-color: transparent;
-    height: 8px;
-    
-    top: calc(var(--fs-virtual-grid-bottom) - 8px);
-}
-
-.fs-virtual-grid__scrollbar-content {
-    display: grid;
-        
-    gap: var(--fs-virtual-grid-gap);
-    grid-template-columns: var(--fs-virtual-grid-template-columns);
 }

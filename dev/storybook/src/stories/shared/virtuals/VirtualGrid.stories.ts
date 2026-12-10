@@ -1,6 +1,6 @@
 import { type Component, defineComponent, h } from "vue";
 import type { Meta, StoryObj } from "@storybook/vue3-vite";
-import { expect, waitFor } from "storybook/test";
+import { expect, waitFor, within } from "storybook/test";
 
 import { addSubcomponentsArgTypes } from "@/utils/properties";
 import { isInVisibleArea, rendersDownToVisibleBottom } from "@/utils/visibility";
@@ -18,6 +18,8 @@ import VirtualGridInFadeOut from "./examples/VirtualGridInFadeOut.vue";
 import VirtualGridInFadeOutSource from "./examples/VirtualGridInFadeOut.vue?raw";
 import VirtualGridScrollToIndex from "./examples/VirtualGridScrollToIndex.vue";
 import VirtualGridScrollToIndexSource from "./examples/VirtualGridScrollToIndex.vue?raw";
+import VirtualGridScrollToIndexInPage from "./examples/VirtualGridScrollToIndexInPage.vue";
+import VirtualGridScrollToIndexInPageSource from "./examples/VirtualGridScrollToIndexInPage.vue?raw";
 import VirtualGridWideColumns from "./examples/VirtualGridWideColumns.vue";
 import VirtualGridWideColumnsSource from "./examples/VirtualGridWideColumns.vue?raw";
 import VirtualGridWideColumnsInFadeOut from "./examples/VirtualGridWideColumnsInFadeOut.vue";
@@ -49,44 +51,44 @@ const renderExample = (example: Component) => () => defineComponent({
   render: () => h(example)
 });
 
-// La fausse barre de défilement horizontal : masquée hors survol ; au survol, collée au bas de la partie visible
-// de la grille (`visibleBottom`), sur toute sa largeur, et synchronisée avec le défilement du contenu ; elle y reste
-// pendant le défilement vertical (`scrollBy`), sans suivre le contenu le temps d'une transition ; masquée de nouveau
-// quand le bas de la grille, et donc sa vraie barre, devient visible (`scrollToGridBottom`).
-const checkFakeScrollbar = async (
+// Sans hauteur, la grille défile avec son parent dans une scène collée en haut de la partie visible.
+// L'en-tête et la barre de défilement horizontal (bas de la scène) n'attendent aucun JS : lus juste après
+// le défilement, sans attendre une image, ils sont déjà en haut et en bas de la partie visible.
+// Les lignes, décalées ensuite, sont à leur place (Item n à n lignes du haut de la grille), défilent
+// horizontalement avec l'en-tête, et la dernière est entière au-dessus de la barre au bout du défilement.
+const checkStickyStage = async (
   canvasElement: HTMLElement,
-  userEvent: { hover: (element: Element) => Promise<void> },
-  visibleBottom: () => number,
+  visibleArea: () => { top: number; bottom: number },
   scrollBy: (pixels: number) => void,
-  scrollToGridBottom: () => void
+  scrollToEnd: () => void
 ) => {
   const grid = canvasElement.querySelector(".fs-virtual-grid") as HTMLElement;
-  const content = grid.querySelector(".fs-fade-out") as HTMLElement;
-  const scrollbar = grid.querySelector(".fs-virtual-grid__scrollbar-container") as HTMLElement;
-  const isAtVisibleBottom = () => Math.abs(scrollbar.getBoundingClientRect().bottom - visibleBottom()) <= 1;
-  const nextFrames = () => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+  const stage = grid.querySelector(":scope > .fs-fade-out") as HTMLElement;
+  const header = grid.querySelector(".fs-virtual-grid__header") as HTMLElement;
+  const rowSize = 50;
+  const gap = (a: number, b: number) => Math.abs(a - b);
+  const rows = () => [...grid.querySelectorAll(".fs-virtual-grid__row")] as HTMLElement[];
+  const misplacedRows = () => rows().filter(row => {
+    const number = Number(row.textContent?.match(/Item (\d+)/)?.[1]);
+    return gap(row.getBoundingClientRect().top, grid.getBoundingClientRect().top + number * rowSize) > 1;
+  });
+  const contentBottom = () => stage.getBoundingClientRect().top + stage.clientHeight - parseFloat(getComputedStyle(stage).paddingBottom);
 
-  await expect(scrollbar).not.toBeVisible();
-
-  await userEvent.hover(grid);
-  await waitFor(() => expect(scrollbar).toBeVisible());
-  const bar = scrollbar.getBoundingClientRect();
-  const gridRect = grid.getBoundingClientRect();
-  await expect(isAtVisibleBottom()).toBe(true);
-  await expect(Math.abs(bar.left - gridRect.left)).toBeLessThanOrEqual(1);
-  await expect(Math.abs(bar.width - gridRect.width)).toBeLessThanOrEqual(1);
-  await expect(scrollbar.scrollWidth).toBeGreaterThan(scrollbar.clientWidth);
-
-  scrollbar.scrollLeft = 300;
-  await waitFor(() => expect(content.scrollLeft).toBe(300));
-
-  // Lu deux frames après le défilement, pas avec `waitFor` : une barre qui revient en place après coup échoue.
   scrollBy(600);
-  await nextFrames();
-  await expect(isAtVisibleBottom()).toBe(true);
+  await expect(gap(header.getBoundingClientRect().top, visibleArea().top)).toBeLessThanOrEqual(1);
+  await expect(gap(stage.getBoundingClientRect().bottom, visibleArea().bottom)).toBeLessThanOrEqual(1);
+  await expect(stage.scrollWidth).toBeGreaterThan(stage.clientWidth);
+  await waitFor(() => expect(misplacedRows()).toEqual([]));
+  await expect(rendersDownToVisibleBottom(stage, rows())).toBe(true);
 
-  scrollToGridBottom();
-  await waitFor(() => expect(scrollbar).not.toBeVisible());
+  stage.scrollLeft = 300;
+  await waitFor(() => expect(gap(header.children[0].getBoundingClientRect().left, rows()[0].children[0].getBoundingClientRect().left)).toBeLessThanOrEqual(1));
+  await expect(header.children[0].getBoundingClientRect().left).toBeLessThan(stage.getBoundingClientRect().left - 200);
+
+  scrollToEnd();
+  await waitFor(() => expect(within(grid).getByText("Item 200").getBoundingClientRect().bottom).toBeLessThanOrEqual(contentBottom() + 1));
+  await expect(gap(header.getBoundingClientRect().top, visibleArea().top)).toBeLessThanOrEqual(1);
+  await expect(misplacedRows()).toEqual([]);
 };
 
 const meta = {
@@ -164,12 +166,11 @@ export const InFadeOut: Story = {
 export const WideColumns: Story = {
   render: renderExample(VirtualGridWideColumns),
   parameters: { controls: { disable: true }, docs: { source: { code: VirtualGridWideColumnsSource } } },
-  // La page défile : la partie visible de la grille s'arrête au bas de l'écran.
-  play: async ({ canvasElement, userEvent }) => {
-    await checkFakeScrollbar(
+  // La page défile : la partie visible est l'écran.
+  play: async ({ canvasElement }) => {
+    await checkStickyStage(
       canvasElement,
-      userEvent,
-      () => window.innerHeight,
+      () => ({ top: 0, bottom: window.innerHeight }),
       pixels => window.scrollBy(0, pixels),
       () => window.scrollTo(0, document.documentElement.scrollHeight)
     );
@@ -179,13 +180,12 @@ export const WideColumns: Story = {
 export const WideColumnsInFadeOut: Story = {
   render: renderExample(VirtualGridWideColumnsInFadeOut),
   parameters: { controls: { disable: true }, docs: { source: { code: VirtualGridWideColumnsInFadeOutSource } } },
-  // Le FSFadeOut défile : la partie visible de la grille s'arrête au bas du FSFadeOut.
-  play: async ({ canvasElement, userEvent }) => {
+  // Le FSFadeOut défile : la partie visible est la sienne.
+  play: async ({ canvasElement }) => {
     const scrollingArea = canvasElement.querySelector(".fs-fade-out") as HTMLElement;
-    await checkFakeScrollbar(
+    await checkStickyStage(
       canvasElement,
-      userEvent,
-      () => scrollingArea.getBoundingClientRect().bottom,
+      () => scrollingArea.getBoundingClientRect(),
       pixels => { scrollingArea.scrollTop += pixels; },
       () => { scrollingArea.scrollTop = scrollingArea.scrollHeight; }
     );
@@ -205,5 +205,24 @@ export const ScrollToIndex: Story = {
     await waitFor(() => expect(isInVisibleArea(canvas.getByText("Item 500"), scrollingArea)).toBe(true));
     const header = canvasElement.querySelector(".fs-virtual-grid__header") as HTMLElement;
     await expect(canvas.getByText("Item 500").getBoundingClientRect().top).toBeGreaterThanOrEqual(header.getBoundingClientRect().bottom - 1);
+  }
+};
+
+export const ScrollToIndexInPage: Story = {
+  render: renderExample(VirtualGridScrollToIndexInPage),
+  parameters: { controls: { disable: true }, docs: { source: { code: VirtualGridScrollToIndexInPageSource } } },
+  // Sans hauteur, c'est la page qui défile jusqu'à la ligne, qui reste sous l'en-tête collé en haut de l'écran.
+  // La scène de la grille ne défile jamais verticalement : ses lignes resteraient décalées ensuite.
+  play: async ({ canvas, canvasElement, userEvent }) => {
+    await expect(canvas.queryByText("Item 500")).toBeNull();
+
+    await userEvent.click(canvas.getByRole("button", { name: "Show item 500" }));
+
+    const grid = canvasElement.querySelector(".fs-virtual-grid") as HTMLElement;
+    await waitFor(() => expect(isInVisibleArea(canvas.getByText("Item 500"), grid)).toBe(true));
+    const header = canvasElement.querySelector(".fs-virtual-grid__header") as HTMLElement;
+    await expect(Math.abs(header.getBoundingClientRect().top)).toBeLessThanOrEqual(1);
+    await expect(canvas.getByText("Item 500").getBoundingClientRect().top).toBeGreaterThanOrEqual(header.getBoundingClientRect().bottom - 1);
+    await expect((grid.querySelector(":scope > .fs-fade-out") as HTMLElement).scrollTop).toBe(0);
   }
 };
