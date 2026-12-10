@@ -177,6 +177,9 @@ export default defineComponent({
     const stageHeight = ref(0);
     const stageOffset = ref(0);
     const scrollbarHeight = ref(0);
+    // Position horizontale que la synchronisation vient d'écrire dans la scène et dans la barre.
+    const stageSyncedScrollLeft = ref<number | null>(null);
+    const scrollbarSyncedScrollLeft = ref<number | null>(null);
 
     const { top, scrollTop, scrollLeft, refresh, onScroll, viewportTop, viewportBottom, width } = useElementPosition(root, [".fs-fade-out", ...props.scrollableParentSelectors]);
     const { anchor, anchorBox, anchorStyle, scrollToBox } = useVirtualAnchor("vertical");
@@ -295,16 +298,32 @@ export default defineComponent({
     };
 
     // La barre et la scène défilent ensemble horizontalement, chacune à partir de l'autre.
+    // Le défilement qu'une écriture provoque n'est pas recopié en retour : il arrive une image plus tard,
+    // avec une position déjà dépassée par l'élément de départ, et l'écrire là-bas annulerait son défilement
+    // animé (molette avec défilement fluide), qui n'avancerait plus que d'une image par cran.
+    const syncScrollLeft = (from: HTMLElement, to: HTMLElement, fromSynced: number | null): number | null => {
+      if (fromSynced != null && Math.abs(from.scrollLeft - fromSynced) < 1) {
+        return null;
+      }
+      if (Math.abs(to.scrollLeft - from.scrollLeft) < 1) {
+        return null;
+      }
+      to.scrollLeft = from.scrollLeft;
+      return to.scrollLeft;
+    };
+
     const onStageScroll = (event: Event) => {
       onScroll(event);
       if (scrollbar.value && container.value) {
-        (scrollbar.value.$el as HTMLElement).scrollLeft = (container.value.$el as HTMLElement).scrollLeft;
+        scrollbarSyncedScrollLeft.value = syncScrollLeft(container.value.$el as HTMLElement, scrollbar.value.$el as HTMLElement, stageSyncedScrollLeft.value);
+        stageSyncedScrollLeft.value = null;
       }
     };
 
     const onScrollbarScroll = () => {
       if (scrollbar.value && container.value) {
-        (container.value.$el as HTMLElement).scrollLeft = (scrollbar.value.$el as HTMLElement).scrollLeft;
+        stageSyncedScrollLeft.value = syncScrollLeft(scrollbar.value.$el as HTMLElement, container.value.$el as HTMLElement, scrollbarSyncedScrollLeft.value);
+        scrollbarSyncedScrollLeft.value = null;
       }
     };
 

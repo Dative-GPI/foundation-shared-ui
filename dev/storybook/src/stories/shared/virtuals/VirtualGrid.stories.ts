@@ -92,6 +92,14 @@ const checkStickyStage = async (
   await expect(header.children[0].getBoundingClientRect().left).toBeLessThan(stage.getBoundingClientRect().left - 200);
   stage.scrollLeft = 100;
   await waitFor(() => expect(scrollbar.scrollLeft).toBe(100));
+  // Un défilement animé (molette avec défilement fluide) va jusqu'au bout, sur la scène comme sur la barre :
+  // la synchronisation de l'autre élément ne l'interrompt pas.
+  stage.scrollBy({ left: 600, behavior: "smooth" });
+  await waitFor(() => expect(stage.scrollLeft).toBe(700));
+  await waitFor(() => expect(scrollbar.scrollLeft).toBe(700));
+  scrollbar.scrollBy({ left: -600, behavior: "smooth" });
+  await waitFor(() => expect(scrollbar.scrollLeft).toBe(100));
+  await waitFor(() => expect(stage.scrollLeft).toBe(100));
 
   scrollToEnd();
   await waitFor(() => expect(within(grid).getByText("Item 200").getBoundingClientRect().bottom).toBeLessThanOrEqual(scrollbar.getBoundingClientRect().top + 1));
