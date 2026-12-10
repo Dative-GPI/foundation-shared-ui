@@ -47,7 +47,7 @@
 <script lang="ts">
 import { computed, defineComponent, ref, type PropType, type StyleValue } from "vue";
 
-import { isInWindow, rowLayout, sizeToVar, varToSize, type VirtualItemSize, type VirtualItemKey } from "@dative-gpi/foundation-shared-components/utils";
+import { itemsInWindow, rowLayout, sizeToVar, varToSize, type VirtualItemSize, type VirtualItemKey } from "@dative-gpi/foundation-shared-components/utils";
 import { useElementPosition, useVirtualAnchor, type VirtualScrollOptions } from "@dative-gpi/foundation-shared-components/composables";
   
 import FSFadeOut from "@dative-gpi/foundation-shared-components/components/FSFadeOut.vue";
@@ -115,15 +115,11 @@ export default defineComponent({
     const computedItems = computed(() => rowLayout(props.items, props.itemWidth, varToSize(props.gap), props.itemKey));
 
     // filtre ce qui est dans le buffer horizontal
+    // La fenêtre visible, ramenée au repère des items (item.x part du début de la liste).
     const renderedItems = computed(() => {
       const { absLeft, absRight } = visibleWindow.value;
-      return computedItems.value.filter(item => {
-        // Position absolue de l'item dans le viewport
-        // item.x = position relative dans le container
-        // scrollLeft.value = scroll interne (0 si pas de scroll)
-        // L'item est visible s'il intersecte la fenêtre visible
-        return isInWindow(left.value + item.x - scrollLeft.value, item.width, absLeft, absRight);
-      });
+      const offset = left.value - scrollLeft.value;
+      return itemsInWindow(computedItems.value, item => item.x, item => item.width, absLeft - offset, absRight - offset);
     });
 
     // largeur totale du container

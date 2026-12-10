@@ -103,7 +103,7 @@
 import { ref, computed, defineComponent, watch, type PropType, type StyleValue } from "vue";
 import { useColors, useElementPosition, useVirtualAnchor, type VirtualScrollOptions } from "@dative-gpi/foundation-shared-components/composables";
 import { ColorEnum } from "@dative-gpi/foundation-shared-components/models";
-import { isInWindow, sizeToVar, varToSize, virtualItemKey, type VirtualItemKey } from "@dative-gpi/foundation-shared-components/utils";
+import { itemsInWindow, sizeToVar, varToSize, virtualItemKey, type VirtualItemKey } from "@dative-gpi/foundation-shared-components/utils";
 
 import FSFadeOut from "@dative-gpi/foundation-shared-components/components/FSFadeOut.vue";
 import FSCol from "@dative-gpi/foundation-shared-components/components/FSCol.vue";
@@ -237,10 +237,10 @@ export default defineComponent({
     // Quand la grille défile avec son parent, son propre défilement vertical reste à 0.
     const renderedItems = computed(() => {
       const { absTop, absBottom } = visibleWindow.value;
-
-      return computedItems.value.filter((item) => {
-        return isInWindow(top.value + headerSize.value + item.row * rowSize.value - scrollTop.value, props.rowHeight, absTop, absBottom);
-      })
+      const offset = top.value + headerSize.value - scrollTop.value;
+      const size = rowSize.value;
+      const height = props.rowHeight;
+      return itemsInWindow(computedItems.value, item => item.row * size, () => height, absTop - offset, absBottom - offset);
     });
 
     const columnsWidth = computed(() => {

@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest";
 
-import { columnLayout, isInWindow, rowLayout, virtualItemKey, wrapLayout } from "../../src/shared/foundation-shared-components/utils/virtuals";
+import { columnLayout, itemsInWindow, rowLayout, virtualItemKey, wrapLayout } from "../../src/shared/foundation-shared-components/utils/virtuals";
 
 describe("virtualItemKey", () => {
   test("takes the item's own key when it has one", () => {
@@ -114,14 +114,35 @@ describe("wrapLayout", () => {
   });
 });
 
-describe("isInWindow", () => {
-  test("an item overlapping the window is in it", () => {
-    expect(isInWindow(90, 20, 100, 200)).toBe(true);
-    expect(isInWindow(190, 20, 100, 200)).toBe(true);
+describe("itemsInWindow", () => {
+  // Items de 20 px tous les 30 px : 0-20, 30-50, 60-80…
+  const items = Array.from({ length: 10 }, (_, index) => ({ start: index * 30, size: 20 }));
+  const inWindow = (windowStart: number, windowEnd: number) => itemsInWindow(items, item => item.start, item => item.size, windowStart, windowEnd).map(item => item.start);
+
+  test("the items overlapping the window, the buffer included", () => {
+    expect(inWindow(45, 95)).toEqual([30, 60, 90]);
   });
 
   test("an item only touching the window is not in it", () => {
-    expect(isInWindow(80, 20, 100, 200)).toBe(false);
-    expect(isInWindow(200, 20, 100, 200)).toBe(false);
+    expect(inWindow(50, 90)).toEqual([60]);
+  });
+
+  test("nothing when the window is outside the items or between two of them", () => {
+    expect(inWindow(-100, 0)).toEqual([]);
+    expect(inWindow(300, 400)).toEqual([]);
+    expect(inWindow(52, 58)).toEqual([]);
+    expect(itemsInWindow([], () => 0, () => 0, 0, 100)).toEqual([]);
+  });
+
+  test("the same items as checking each one, whatever their sizes", () => {
+    let seed = 42;
+    const random = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+    const layout = columnLayout(Array.from({ length: 2000 }, (_, id) => ({ id })), () => Math.floor(random() * 100), 8, "id");
+    for (let i = 0; i < 200; i++) {
+      const windowStart = random() * 120000 - 1000;
+      const windowEnd = windowStart + random() * 3000;
+      const expected = layout.filter(item => item.y + item.height > windowStart && item.y < windowEnd);
+      expect(itemsInWindow(layout, item => item.y, item => item.height, windowStart, windowEnd)).toEqual(expected);
+    }
   });
 });

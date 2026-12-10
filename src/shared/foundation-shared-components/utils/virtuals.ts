@@ -78,7 +78,30 @@ export const wrapLayout = (items: any[], containerWidth: number, itemWidth: numb
   }));
 };
 
-/** Un item (début, taille) est rendu s'il chevauche la fenêtre visible, marge comprise. */
-export const isInWindow = (start: number, size: number, windowStart: number, windowEnd: number): boolean => {
-  return start + size > windowStart && start < windowEnd;
+/** Premier index dont l'item vérifie `predicate`, dans des items où il est faux puis vrai ; `items.length` sinon. */
+const firstIndexWhere = <T>(items: T[], predicate: (item: T) => boolean): number => {
+  let low = 0;
+  let high = items.length;
+  while (low < high) {
+    const middle = (low + high) >>> 1;
+    if (predicate(items[middle])) {
+      high = middle;
+    }
+    else {
+      low = middle + 1;
+    }
+  }
+  return low;
+};
+
+/**
+ * Items rendus : ceux qui chevauchent la fenêtre visible (`windowStart` à `windowEnd`, marge comprise), un item
+ * qui la touche seulement n'y étant pas. Les items sont rangés dans l'ordre de leurs positions, comme les placent
+ * les fonctions de mise en page : deux recherches dichotomiques trouvent le premier et le dernier, sans parcourir
+ * toute la liste à chaque défilement.
+ */
+export const itemsInWindow = <T>(items: T[], start: (item: T) => number, size: (item: T) => number, windowStart: number, windowEnd: number): T[] => {
+  const first = firstIndexWhere(items, item => start(item) + size(item) > windowStart);
+  const end = firstIndexWhere(items, item => start(item) >= windowEnd);
+  return items.slice(first, Math.max(first, end));
 };
