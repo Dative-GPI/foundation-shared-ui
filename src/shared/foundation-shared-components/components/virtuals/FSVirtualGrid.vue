@@ -50,7 +50,8 @@
       <div
         class="fs-virtual-grid__body"
       >
-        <div 
+        <div
+          ref="stageContent"
           class="fs-virtual-grid__container"
         >
           <div
@@ -175,7 +176,7 @@ export default defineComponent({
     const scrollbar = ref<typeof FSFadeOut | null>(null);
     // Hauteur de la zone qui défile et décalage de son contenu, quand la grille défile avec la page ou un FSFadeOut parent.
     const stageHeight = ref(0);
-    const stageOffset = ref(0);
+    const stageContent = ref<HTMLElement | null>(null);
     const scrollbarHeight = ref(0);
     // Position horizontale que la synchronisation vient d'écrire dans la scène et dans la barre.
     const stageSyncedScrollLeft = ref<number | null>(null);
@@ -272,7 +273,6 @@ export default defineComponent({
 
     const containerStyle = computed(() : StyleValue => ({
       "--fs-virtual-grid-sticky-top": sizeToVar(varToSize(props.topOffset)),
-      "--fs-virtual-grid-offset": sizeToVar(-stageOffset.value),
       "--fs-virtual-grid-rows-count": props.items.length.toString(),
       "--fs-virtual-grid-row-height": sizeToVar(props.rowHeight),
       "--fs-virtual-grid-template-columns": columnsWidth.value.map(size => sizeToVar(size)).join(" "),
@@ -294,7 +294,10 @@ export default defineComponent({
 
       scrollbarHeight.value = scrollbar.value ? (scrollbar.value.$el as HTMLElement).offsetHeight : 0;
       stageHeight.value = Math.max(0, Math.min(totalHeight.value, available));
-      stageOffset.value = Math.max(0, stageElement.getBoundingClientRect().top - rootElement.getBoundingClientRect().top);
+      // Le décalage change à chaque défilement, après le rendu : écrit sur le seul conteneur des lignes, il ne
+      // provoque pas un second rendu de la grille, et ne fait recalculer que le style de ce conteneur.
+      const offset = Math.max(0, stageElement.getBoundingClientRect().top - rootElement.getBoundingClientRect().top);
+      stageContent.value?.style.setProperty("--fs-virtual-grid-offset", sizeToVar(-offset));
     };
 
     // La barre et la scène défilent ensemble horizontalement, chacune à partir de l'autre.
@@ -352,6 +355,7 @@ export default defineComponent({
       props,
       root,
       container,
+      stageContent,
       scrollbar,
       anchor,
       anchorBox,
