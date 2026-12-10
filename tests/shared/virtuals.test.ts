@@ -1,7 +1,23 @@
 import { describe, expect, test } from "vitest";
 import { computed, reactive } from "vue";
 
-import { columnLayout, itemsInWindow, rowLayout, virtualItemKey, wrapLayout } from "../../src/shared/foundation-shared-components/utils/virtuals";
+import { axisLayout, indexesInWindow, placeItems, virtualItemKey, wrapLayout, type VirtualItemKey, type VirtualItemSize } from "../../src/shared/foundation-shared-components/utils/virtuals";
+
+// Tous les items placés, comme les rend un composant dont la fenêtre visible couvre toute la liste.
+const columnLayout = (items: any[], itemHeight: VirtualItemSize, gap: number, itemKey: VirtualItemKey) => {
+  const layout = axisLayout(items, itemHeight, gap);
+  return placeItems(items, itemKey, 0, layout.count, index => ({ y: layout.start(index), height: layout.size(index) }));
+};
+
+const rowLayout = (items: any[], itemWidth: VirtualItemSize, gap: number, itemKey: VirtualItemKey) => {
+  const layout = axisLayout(items, itemWidth, gap);
+  return placeItems(items, itemKey, 0, layout.count, index => ({ x: layout.start(index), width: layout.size(index) }));
+};
+
+const wrapTiles = (items: any[], containerWidth: number, itemWidth: number, itemHeight: number, gap: number, itemKey: VirtualItemKey) => {
+  const layout = wrapLayout(items, containerWidth, itemWidth, itemHeight, gap);
+  return layout.perRow > 0 ? placeItems(items, itemKey, 0, items.length, layout.place) : [];
+};
 
 describe("virtualItemKey", () => {
   test("takes the item's own key when it has one", () => {
@@ -52,15 +68,15 @@ describe("keys of items without identifier", () => {
   });
 
   test("wrap", () => {
-    const before = wrapLayout([first, second, third], 500, 100, 50, 0, "id").map(i => i.key);
-    const after = wrapLayout([first, inserted, second, third], 500, 100, 50, 0, "id").map(i => i.key);
+    const before = wrapTiles([first, second, third], 500, 100, 50, 0, "id").map(i => i.key);
+    const after = wrapTiles([first, inserted, second, third], 500, 100, 50, 0, "id").map(i => i.key);
     expect([after[0], after[2], after[3]]).toEqual(before);
   });
 
   test("keys stay the same when the layout is computed again", () => {
     const items = [first, second, third];
-    expect(wrapLayout(items, 500, 100, 50, 0, "id").map(i => i.key))
-      .toEqual(wrapLayout(items, 800, 100, 50, 0, "id").map(i => i.key));
+    expect(wrapTiles(items, 500, 100, 50, 0, "id").map(i => i.key))
+      .toEqual(wrapTiles(items, 800, 100, 50, 0, "id").map(i => i.key));
   });
 });
 
@@ -70,7 +86,7 @@ describe("index of each item", () => {
   test("is its position in the list, whatever the layout", () => {
     expect(columnLayout(items, 50, 0, "id").map(i => i.index)).toEqual([0, 1, 2]);
     expect(rowLayout(items, 50, 0, "id").map(i => i.index)).toEqual([0, 1, 2]);
-    expect(wrapLayout(items, 500, 100, 50, 0, "id").map(i => i.index)).toEqual([0, 1, 2]);
+    expect(wrapTiles(items, 500, 100, 50, 0, "id").map(i => i.index)).toEqual([0, 1, 2]);
   });
 });
 
@@ -104,14 +120,14 @@ describe("wrapLayout", () => {
 
   test("as many items per row as the width allows, stretched to fill it", () => {
     // 3 × (100 + 10) = 330 ≤ 340 < 4 × 110 : 3 par rangée, (340 - 2 × 10) / 3 = 106,67 px chacun
-    const layout = wrapLayout(items, 340, 100, 50, 10, "id");
+    const layout = wrapTiles(items, 340, 100, 50, 10, "id");
     expect(layout.map(i => i.y)).toEqual([0, 0, 0, 60, 60, 60, 120]);
     expect(layout[1].x).toBeCloseTo(116.67, 2);
     expect(layout[0].width).toBeCloseTo(106.67, 2);
   });
 
   test("nothing while the width is unknown", () => {
-    expect(wrapLayout(items, 0, 100, 50, 10, "id")).toEqual([]);
+    expect(wrapTiles(items, 0, 100, 50, 10, "id")).toEqual([]);
   });
 });
 
@@ -151,16 +167,19 @@ describe("layout of a reactive list", () => {
 
   test("follows a field changed in place that a key function reads", () => {
     const items = reactive([{ code: "a" }, { code: "b" }]);
-    const layout = computed(() => wrapLayout(items, 500, 100, 50, 0, (item: { code: string }) => item.code));
+    const layout = computed(() => wrapTiles(items, 500, 100, 50, 0, (item: { code: string }) => item.code));
     items[1].code = "c";
     expect(layout.value.map(i => i.key)).toEqual(["a", "c"]);
   });
 });
 
-describe("itemsInWindow", () => {
+describe("indexesInWindow", () => {
   // Items de 20 px tous les 30 px : 0-20, 30-50, 60-80…
-  const items = Array.from({ length: 10 }, (_, index) => ({ start: index * 30, size: 20 }));
-  const inWindow = (windowStart: number, windowEnd: number) => itemsInWindow(items, item => item.start, item => item.size, windowStart, windowEnd).map(item => item.start);
+  const layout = axisLayout(Array.from({ length: 10 }, (_, id) => ({ id })), 20, 10);
+  const inWindow = (windowStart: number, windowEnd: number) => {
+    const { first, end } = indexesInWindow(layout, windowStart, windowEnd);
+    return Array.from({ length: end - first }, (_, i) => layout.start(first + i));
+  };
 
   test("the items overlapping the window, the buffer included", () => {
     expect(inWindow(45, 95)).toEqual([30, 60, 90]);
@@ -174,18 +193,21 @@ describe("itemsInWindow", () => {
     expect(inWindow(-100, 0)).toEqual([]);
     expect(inWindow(300, 400)).toEqual([]);
     expect(inWindow(52, 58)).toEqual([]);
-    expect(itemsInWindow([], () => 0, () => 0, 0, 100)).toEqual([]);
+    expect(indexesInWindow(axisLayout([], 50, 0), 0, 100)).toEqual({ first: 0, end: 0 });
   });
 
   test("the same items as checking each one, whatever their sizes", () => {
     let seed = 42;
     const random = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-    const layout = columnLayout(Array.from({ length: 2000 }, (_, id) => ({ id })), () => Math.floor(random() * 100), 8, "id");
+    const items = Array.from({ length: 2000 }, (_, id) => ({ id, height: Math.floor(random() * 100) }));
+    const variable = axisLayout(items, (item: { height: number }) => item.height, 8);
+    const placed = columnLayout(items, (item: { height: number }) => item.height, 8, "id");
     for (let i = 0; i < 200; i++) {
       const windowStart = random() * 120000 - 1000;
       const windowEnd = windowStart + random() * 3000;
-      const expected = layout.filter(item => item.y + item.height > windowStart && item.y < windowEnd);
-      expect(itemsInWindow(layout, item => item.y, item => item.height, windowStart, windowEnd)).toEqual(expected);
+      const expected = placed.filter(item => item.y + item.height > windowStart && item.y < windowEnd).map(item => item.index);
+      const { first, end } = indexesInWindow(variable, windowStart, windowEnd);
+      expect(Array.from({ length: end - first }, (_, index) => first + index)).toEqual(expected);
     }
   });
 });

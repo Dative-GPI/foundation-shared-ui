@@ -47,7 +47,7 @@
 <script lang="ts">
 import { computed, defineComponent, ref, type PropType, type StyleValue } from "vue";
 
-import { itemsInWindow, rowLayout, sizeToVar, varToSize, type VirtualItemSize, type VirtualItemKey } from "@dative-gpi/foundation-shared-components/utils";
+import { axisLayout, indexesInWindow, placeItems, sizeToVar, varToSize, type VirtualItemSize, type VirtualItemKey } from "@dative-gpi/foundation-shared-components/utils";
 import { useElementPosition, useVirtualAnchor, type VirtualScrollOptions } from "@dative-gpi/foundation-shared-components/composables";
   
 import FSFadeOut from "@dative-gpi/foundation-shared-components/components/FSFadeOut.vue";
@@ -111,29 +111,22 @@ export default defineComponent({
       return { absLeft, absRight };
     });
 
-    // calcul des positions X de chaque item
-    const computedItems = computed(() => rowLayout(props.items, props.itemWidth, varToSize(props.gap), props.itemKey));
+    const layout = computed(() => axisLayout(props.items, props.itemWidth, varToSize(props.gap)));
 
-    // filtre ce qui est dans le buffer horizontal
-    // La fenêtre visible, ramenée au repère des items (item.x part du début de la liste).
+    // La fenêtre visible, ramenée au repère des items (x part du début de la liste).
     const renderedItems = computed(() => {
       const { absLeft, absRight } = visibleWindow.value;
       const offset = left.value - scrollLeft.value;
-      // La mise en page garde l'item brut : le slot reçoit celui de la liste, réactif si elle l'est, comme avant.
-      return itemsInWindow(computedItems.value, item => item.x, item => item.width, absLeft - offset, absRight - offset)
-        .map(item => ({ ...item, item: props.items[item.index] }));
+      const { first, end } = indexesInWindow(layout.value, absLeft - offset, absRight - offset);
+      return placeItems(props.items, props.itemKey, first, end, index => ({
+        x: layout.value.start(index),
+        y: 0,
+        width: layout.value.size(index),
+        height: "100%"
+      }));
     });
 
-    // largeur totale du container
-    const containerWidth = computed(() => {
-      if (!computedItems.value.length) {
-        return 0;
-      }
-
-      const last = computedItems.value[computedItems.value.length - 1];
-
-      return last.x + last.width;
-    });
+    const containerWidth = computed((): number => layout.value.total);
 
     const containerStyle = computed((): StyleValue => {
       return {
@@ -143,11 +136,10 @@ export default defineComponent({
 
     // Amène l'item `index` dans la zone visible, même s'il n'est pas rendu ; ne fait rien hors de la liste.
     const scrollToIndex = async (index: number, options: Partial<VirtualScrollOptions> = {}): Promise<void> => {
-      const item = computedItems.value[index];
-      if (!item) {
+      if (index < 0 || index >= layout.value.count) {
         return;
       }
-      await scrollToBox({ x: item.x, y: item.y, width: item.width, height: item.height, scrollMarginTop: 0 }, options);
+      await scrollToBox({ x: layout.value.start(index), y: 0, width: layout.value.size(index), height: "100%", scrollMarginTop: 0 }, options);
     };
 
     return {
