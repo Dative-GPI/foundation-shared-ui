@@ -9,9 +9,35 @@
 }
 
 // La grille défile avec la page ou un FSFadeOut parent : sa scène reste collée en haut de la partie visible.
+// Sa propre barre est masquée : celle de la grille, collée en bas de la partie visible, la remplace.
 .fs-virtual-grid--sticky > .fs-virtual-grid__scroller {
     position: sticky;
     top: var(--fs-virtual-grid-sticky-top);
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+        display: none;
+    }
+}
+
+// Collée en bas de la partie visible dès que la grille y apparaît, à sa place sous la dernière ligne sinon.
+.fs-virtual-grid--sticky > .fs-virtual-grid__scrollbar {
+    position: sticky;
+    bottom: 0;
+    z-index: 2;
+    flex: none;
+    margin-top: auto;
+}
+
+// Sans hauteur, le contenu ne compte pas dans la largeur qui défile.
+.fs-virtual-grid__scrollbar-content {
+    display: grid;
+    flex: none;
+    width: max-content;
+    height: 1px;
+
+    gap: var(--fs-virtual-grid-gap);
+    grid-template-columns: var(--fs-virtual-grid-template-columns);
 }
 
 .fs-virtual-grid__header {

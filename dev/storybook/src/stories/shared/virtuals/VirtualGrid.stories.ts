@@ -51,11 +51,12 @@ const renderExample = (example: Component) => () => defineComponent({
   render: () => h(example)
 });
 
-// Sans hauteur, la grille défile avec son parent dans une scène collée en haut de la partie visible.
-// L'en-tête et la barre de défilement horizontal (bas de la scène) n'attendent aucun JS : lus juste après
-// le défilement, sans attendre une image, ils sont déjà en haut et en bas de la partie visible.
-// Les lignes, décalées ensuite, sont à leur place (Item n à n lignes du haut de la grille), défilent
-// horizontalement avec l'en-tête, et la dernière est entière au-dessus de la barre au bout du défilement.
+// Sans hauteur, la grille défile avec son parent dans une scène collée en haut de la partie visible, et sa barre
+// de défilement horizontal est collée en bas de la partie visible dès que la grille y apparaît, avant tout défilement.
+// Ni l'en-tête ni la barre n'attendent de JS : lus juste après le défilement, sans attendre une image, ils sont déjà
+// en haut et en bas de la partie visible. Les lignes, décalées ensuite, sont à leur place (Item n à n lignes du haut
+// de la grille), défilent horizontalement avec l'en-tête et la barre, et la dernière est entière au-dessus de la
+// barre au bout du défilement.
 const checkStickyStage = async (
   canvasElement: HTMLElement,
   visibleArea: () => { top: number; bottom: number },
@@ -65,6 +66,7 @@ const checkStickyStage = async (
   const grid = canvasElement.querySelector(".fs-virtual-grid") as HTMLElement;
   const stage = grid.querySelector(":scope > .fs-fade-out") as HTMLElement;
   const header = grid.querySelector(".fs-virtual-grid__header") as HTMLElement;
+  const scrollbar = grid.querySelector(".fs-virtual-grid__scrollbar") as HTMLElement;
   const rowSize = 50;
   const gap = (a: number, b: number) => Math.abs(a - b);
   const rows = () => [...grid.querySelectorAll(".fs-virtual-grid__row")] as HTMLElement[];
@@ -72,22 +74,29 @@ const checkStickyStage = async (
     const number = Number(row.textContent?.match(/Item (\d+)/)?.[1]);
     return gap(row.getBoundingClientRect().top, grid.getBoundingClientRect().top + number * rowSize) > 1;
   });
-  const contentBottom = () => stage.getBoundingClientRect().top + stage.clientHeight - parseFloat(getComputedStyle(stage).paddingBottom);
+
+  await waitFor(() => expect(scrollbar).toBeVisible());
+  await expect(gap(scrollbar.getBoundingClientRect().bottom, visibleArea().bottom)).toBeLessThanOrEqual(1);
+  await expect(scrollbar.scrollWidth).toBeGreaterThan(scrollbar.clientWidth);
+  await expect(stage.offsetHeight).toBe(stage.clientHeight);
 
   scrollBy(600);
   await expect(gap(header.getBoundingClientRect().top, visibleArea().top)).toBeLessThanOrEqual(1);
-  await expect(gap(stage.getBoundingClientRect().bottom, visibleArea().bottom)).toBeLessThanOrEqual(1);
-  await expect(stage.scrollWidth).toBeGreaterThan(stage.clientWidth);
+  await expect(gap(scrollbar.getBoundingClientRect().bottom, visibleArea().bottom)).toBeLessThanOrEqual(1);
   await waitFor(() => expect(misplacedRows()).toEqual([]));
   await expect(rendersDownToVisibleBottom(stage, rows())).toBe(true);
 
-  stage.scrollLeft = 300;
-  await waitFor(() => expect(gap(header.children[0].getBoundingClientRect().left, rows()[0].children[0].getBoundingClientRect().left)).toBeLessThanOrEqual(1));
+  scrollbar.scrollLeft = 300;
+  await waitFor(() => expect(stage.scrollLeft).toBe(300));
+  await expect(gap(header.children[0].getBoundingClientRect().left, rows()[0].children[0].getBoundingClientRect().left)).toBeLessThanOrEqual(1);
   await expect(header.children[0].getBoundingClientRect().left).toBeLessThan(stage.getBoundingClientRect().left - 200);
+  stage.scrollLeft = 100;
+  await waitFor(() => expect(scrollbar.scrollLeft).toBe(100));
 
   scrollToEnd();
-  await waitFor(() => expect(within(grid).getByText("Item 200").getBoundingClientRect().bottom).toBeLessThanOrEqual(contentBottom() + 1));
+  await waitFor(() => expect(within(grid).getByText("Item 200").getBoundingClientRect().bottom).toBeLessThanOrEqual(scrollbar.getBoundingClientRect().top + 1));
   await expect(gap(header.getBoundingClientRect().top, visibleArea().top)).toBeLessThanOrEqual(1);
+  await expect(gap(scrollbar.getBoundingClientRect().bottom, grid.getBoundingClientRect().bottom)).toBeLessThanOrEqual(1);
   await expect(misplacedRows()).toEqual([]);
 };
 
@@ -139,7 +148,12 @@ export const Fill: Story = {
 
 export const InPage: Story = {
   render: renderExample(VirtualGridInPage),
-  parameters: { controls: { disable: true }, docs: { source: { code: VirtualGridInPageSource } } }
+  parameters: { controls: { disable: true }, docs: { source: { code: VirtualGridInPageSource } } },
+  // Les colonnes tiennent dans la largeur : pas de barre de défilement horizontal.
+  play: async ({ canvas, canvasElement }) => {
+    await expect(await canvas.findByText("Item 1")).toBeVisible();
+    await expect(canvasElement.querySelector(".fs-virtual-grid__scrollbar")).not.toBeVisible();
+  }
 };
 
 export const InEntityView: Story = {

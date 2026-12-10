@@ -3,6 +3,7 @@
     ref="root"
     :class="classes"
     :height="rootHeight"
+    gap="0"
     v-bind="$attrs"
     v-resize="refresh"
     :style="containerStyle"
@@ -17,10 +18,10 @@
       ref="container"
       class="fs-virtual-grid__scroller"
       :height="scrollerHeight"
-      :scrollOutside="props.scrollOutside"
+      :scrollOutside="props.scrollOutside && !followsParentScroll"
       :hideHorizontalOverflow="false"
       :hideVerticalOverflow="followsParentScroll"
-      @scroll="onScroll"
+      @scroll="onStageScroll"
     >
       <div
         v-if="anchorBox && !followsParentScroll"
@@ -79,6 +80,21 @@
           </div>
         </div>
       </div>
+    </FSFadeOut>
+    <FSFadeOut
+      v-if="followsParentScroll"
+      v-show="horizontalOverflow"
+      ref="scrollbar"
+      class="fs-virtual-grid__scrollbar"
+      :scrollOutside="false"
+      :hideHorizontalOverflow="false"
+      :hideVerticalOverflow="true"
+      :alwaysShowScrollbar="true"
+      @scroll="onScrollbarScroll"
+    >
+      <div
+        class="fs-virtual-grid__scrollbar-content"
+      />
     </FSFadeOut>
   </FSCol>
 </template>
@@ -156,18 +172,19 @@ export default defineComponent({
 
     const root = ref<typeof FSCol | null>(null);
     const container = ref<typeof FSFadeOut | null>(null);
+    const scrollbar = ref<typeof FSFadeOut | null>(null);
     // Hauteur de la zone qui défile et décalage de son contenu, quand la grille défile avec la page ou un FSFadeOut parent.
     const stageHeight = ref(0);
     const stageOffset = ref(0);
-    // FSFadeOut place sa barre de défilement horizontal sous sa hauteur, dans une marge négative (`scrollOutside`).
-    const scrollbarOverflow = ref(0);
+    const scrollbarHeight = ref(0);
 
     const { top, scrollTop, scrollLeft, refresh, onScroll, viewportTop, viewportBottom, width } = useElementPosition(root, [".fs-fade-out", ...props.scrollableParentSelectors]);
     const { anchor, anchorBox, anchorStyle, scrollToBox } = useVirtualAnchor("vertical");
 
     // Sans hauteur, la grille prend la hauteur de toutes ses lignes et défile avec la page ou le FSFadeOut parent.
     // Elle ne montre alors qu'une scène collée (sticky) en haut de la partie visible, dont le contenu est décalé
-    // à chaque défilement : l'en-tête et la barre de défilement horizontal ne bougent pas, aucun JS ne les replace.
+    // à chaque défilement, et une barre de défilement horizontal collée en bas de la partie visible dès que la grille
+    // y apparaît : ni l'en-tête ni la barre ne bougent pendant le défilement vertical, aucun JS ne les replace.
     // Avec une hauteur, elle défile elle-même : l'en-tête est collé en haut de son propre défilement.
     const followsParentScroll = computed((): boolean => props.height == null);
 
@@ -179,8 +196,8 @@ export default defineComponent({
 
     const totalHeight = computed((): number => headerSize.value + rowsHeight.value);
 
-    // La barre de la scène a sa place sous la dernière ligne, pour que celle-ci reste visible au bout du défilement.
-    const rootHeight = computed(() => followsParentScroll.value ? totalHeight.value + scrollbarOverflow.value : props.height);
+    // La barre a sa place sous la dernière ligne, pour que celle-ci reste visible au bout du défilement.
+    const rootHeight = computed(() => followsParentScroll.value ? totalHeight.value + scrollbarHeight.value : props.height);
 
     const scrollerHeight = computed((): number | string => followsParentScroll.value ? stageHeight.value : "100%");
 
@@ -245,6 +262,11 @@ export default defineComponent({
       });
     });
 
+    const horizontalOverflow = computed((): boolean => {
+      const columnsTotalWidth = columnsWidth.value.reduce((acc, size) => acc + size, 0) + (props.columns.length - 1) * varToSize(props.gap);
+      return columnsTotalWidth > width.value + 1;
+    });
+
     const containerStyle = computed(() : StyleValue => ({
       "--fs-virtual-grid-sticky-top": sizeToVar(varToSize(props.topOffset)),
       "--fs-virtual-grid-offset": sizeToVar(-stageOffset.value),
@@ -256,8 +278,7 @@ export default defineComponent({
       "--fs-virtual-grid-header-background-color": backgrounds.base,
     }));
 
-    // La scène prend la hauteur du parent qui défile, sous `topOffset` : collée, elle en occupe toute la partie visible,
-    // sa barre de défilement horizontal comprise (que FSFadeOut place sous son contenu avec `scrollOutside`).
+    // La scène prend la hauteur du parent qui défile, sous `topOffset` : collée, elle en occupe toute la partie visible.
     // Son contenu est décalé d'autant qu'elle est descendue dans la grille : chaque ligne reste à sa place.
     const syncStage = () => {
       if (!followsParentScroll.value || !root.value || !container.value) {
@@ -268,9 +289,23 @@ export default defineComponent({
       const scroller = rootElement.parentElement?.closest([".fs-fade-out", ...props.scrollableParentSelectors].join(", "));
       const available = (scroller ? scroller.clientHeight : window.innerHeight) - varToSize(props.topOffset);
 
-      scrollbarOverflow.value = Math.max(0, -parseFloat(getComputedStyle(stageElement).marginBottom));
-      stageHeight.value = Math.max(0, Math.min(totalHeight.value, available - scrollbarOverflow.value));
+      scrollbarHeight.value = scrollbar.value ? (scrollbar.value.$el as HTMLElement).offsetHeight : 0;
+      stageHeight.value = Math.max(0, Math.min(totalHeight.value, available));
       stageOffset.value = Math.max(0, stageElement.getBoundingClientRect().top - rootElement.getBoundingClientRect().top);
+    };
+
+    // La barre et la scène défilent ensemble horizontalement, chacune à partir de l'autre.
+    const onStageScroll = (event: Event) => {
+      onScroll(event);
+      if (scrollbar.value && container.value) {
+        (scrollbar.value.$el as HTMLElement).scrollLeft = (container.value.$el as HTMLElement).scrollLeft;
+      }
+    };
+
+    const onScrollbarScroll = () => {
+      if (scrollbar.value && container.value) {
+        (container.value.$el as HTMLElement).scrollLeft = (scrollbar.value.$el as HTMLElement).scrollLeft;
+      }
     };
 
     // Amène l'item `index` dans la zone visible, même s'il n'est pas rendu ; ne fait rien hors de la liste.
@@ -290,14 +325,15 @@ export default defineComponent({
       }, options);
     };
 
-    // Après le rendu : la scène (FSFadeOut) a reçu ses styles, dont la marge de sa barre. Avant l'affichage quand même :
+    // Après le rendu : la barre est affichée ou masquée, et mesurable. Avant l'affichage quand même :
     // Vue enchaîne le rendu du décalage dans le même passage.
-    watch([top, viewportTop, viewportBottom, totalHeight, scrollbarOverflow], syncStage, { flush: "post" });
+    watch([top, viewportTop, viewportBottom, totalHeight, horizontalOverflow], syncStage, { flush: "post" });
 
     return {
       props,
       root,
       container,
+      scrollbar,
       anchor,
       anchorBox,
       anchorStyle,
@@ -305,10 +341,13 @@ export default defineComponent({
       rootHeight,
       scrollerHeight,
       followsParentScroll,
+      horizontalOverflow,
       renderedItems,
       containerStyle,
       refresh,
       onScroll,
+      onStageScroll,
+      onScrollbarScroll,
       scrollToIndex
     };
   }
