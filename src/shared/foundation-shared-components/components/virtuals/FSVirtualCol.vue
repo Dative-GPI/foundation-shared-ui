@@ -118,7 +118,9 @@ export default defineComponent({
     const renderedItems = computed(() => {
       const { absTop, absBottom } = visibleWindow.value;
       const offset = top.value - scrollTop.value;
-      return itemsInWindow(computedItems.value, item => item.y, item => item.height, absTop - offset, absBottom - offset);
+      // La mise en page garde l'item brut : le slot reçoit celui de la liste, réactif si elle l'est, comme avant.
+      return itemsInWindow(computedItems.value, item => item.y, item => item.height, absTop - offset, absBottom - offset)
+        .map(item => ({ ...item, item: props.items[item.index] }));
     });
 
     const containerHeight = computed(() => {

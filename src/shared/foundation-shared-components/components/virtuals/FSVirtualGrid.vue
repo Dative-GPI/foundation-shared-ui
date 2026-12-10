@@ -104,7 +104,7 @@
 import { ref, computed, defineComponent, watch, type PropType, type StyleValue } from "vue";
 import { useColors, useElementPosition, useVirtualAnchor, type VirtualScrollOptions } from "@dative-gpi/foundation-shared-components/composables";
 import { ColorEnum } from "@dative-gpi/foundation-shared-components/models";
-import { itemsInWindow, sizeToVar, varToSize, virtualItemKey, type VirtualItemKey } from "@dative-gpi/foundation-shared-components/utils";
+import { gridLayout, itemsInWindow, sizeToVar, varToSize, type VirtualItemKey } from "@dative-gpi/foundation-shared-components/utils";
 
 import { vCssVars } from "@dative-gpi/foundation-shared-components/directives";
 
@@ -226,20 +226,7 @@ export default defineComponent({
       return { absTop, absBottom };
     });
 
-    const computedItems = computed(() => {
-      if (!props.items.length) {
-        return [];
-      }
-
-      return props.items.map((item, index) => {
-        return {
-          key: virtualItemKey(item, props.itemKey),
-          row: index,
-          index,
-          item: item
-        }
-      });
-    });
+    const computedItems = computed(() => gridLayout(props.items, props.itemKey));
 
     // Position de chaque ligne à l'écran comme si toutes étaient rendues : sous l'en-tête, en haut de la grille.
     // Quand la grille défile avec son parent, son propre défilement vertical reste à 0.
@@ -248,7 +235,9 @@ export default defineComponent({
       const offset = top.value + headerSize.value - scrollTop.value;
       const size = rowSize.value;
       const height = props.rowHeight;
-      return itemsInWindow(computedItems.value, item => item.row * size, () => height, absTop - offset, absBottom - offset);
+      // La mise en page garde l'item brut : le slot reçoit celui de la liste, réactif si elle l'est, comme avant.
+      return itemsInWindow(computedItems.value, item => item.row * size, () => height, absTop - offset, absBottom - offset)
+        .map(item => ({ ...item, item: props.items[item.index] }));
     });
 
     const columnsWidth = computed(() => {

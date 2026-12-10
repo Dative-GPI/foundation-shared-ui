@@ -1,3 +1,5 @@
+import { toRaw } from "vue";
+
 import { uuidv4 } from "@dative-gpi/bones-ui/tools";
 
 /** Une taille fixe, ou calculée pour chaque item (la taille est rarement un champ de l'objet). */
@@ -31,14 +33,42 @@ export const virtualItemKey = (item: object, itemKey: VirtualItemKey): string | 
   return key;
 };
 
-const sizeOf = (size: VirtualItemSize, item: any): number => typeof size === "function" ? size(item) : size;
+/**
+ * Les items à placer, lus sans créer un proxy réactif ni suivre une dépendance pour chacun : sur une longue liste,
+ * c'est l'essentiel du coût et de la mémoire de la mise en page. La liste elle-même reste suivie (ajout, retrait,
+ * remplacement d'un item), comme dans le `v-for` de Vue : créer son itérateur la suit en entier sans rien lire.
+ */
+const rawItems = <T>(items: T[]): T[] => {
+  items[Symbol.iterator]();
+  return toRaw(items);
+};
+
+/**
+ * Une taille ou une clé calculée par une fonction lit les items tels que la liste les donne (réactifs si elle l'est),
+ * comme avant : un champ modifié sur place qui la change refait la mise en page. Son itérateur les enveloppe comme
+ * le `v-for` de Vue, sans suivre la position de chacun.
+ */
+const readableItems = (items: any[], raw: any[], ...sizes: (VirtualItemSize | VirtualItemKey)[]): any[] => {
+  return sizes.some(size => typeof size === "function") ? Array.from(items) : raw;
+};
+
+const sizeOf = (size: VirtualItemSize, readable: any[], index: number): number => {
+  return typeof size === "function" ? size(readable[index]) : size;
+};
+
+// Un tableau neuf peut contenir des items réactifs (`[item, ...items.value]`) : la clé se lit sur l'objet brut.
+const keyOf = (itemKey: VirtualItemKey, readable: any[], raw: any[], index: number): string | number => {
+  return typeof itemKey === "function" ? itemKey(readable[index]) : virtualItemKey(toRaw(raw[index]), itemKey);
+};
 
 /** Items empilés verticalement (`FSVirtualCol`). */
 export const columnLayout = (items: any[], itemHeight: VirtualItemSize, gap: number, itemKey: VirtualItemKey) => {
+  const raw = rawItems(items);
+  const readable = readableItems(items, raw, itemHeight, itemKey);
   let y = 0;
-  return items.map((item, index) => {
-    const height = sizeOf(itemHeight, item);
-    const position = { key: virtualItemKey(item, itemKey), index, x: 0, y, width: "100%", height, item };
+  return raw.map((item, index) => {
+    const height = sizeOf(itemHeight, readable, index);
+    const position = { key: keyOf(itemKey, readable, raw, index), index, x: 0, y, width: "100%", height, item };
     y += height + gap;
     return position;
   });
@@ -46,10 +76,12 @@ export const columnLayout = (items: any[], itemHeight: VirtualItemSize, gap: num
 
 /** Items côte à côte (`FSVirtualRow`). */
 export const rowLayout = (items: any[], itemWidth: VirtualItemSize, gap: number, itemKey: VirtualItemKey) => {
+  const raw = rawItems(items);
+  const readable = readableItems(items, raw, itemWidth, itemKey);
   let x = 0;
-  return items.map((item, index) => {
-    const width = sizeOf(itemWidth, item);
-    const position = { key: virtualItemKey(item, itemKey), index, x, y: 0, width, height: "100%", item };
+  return raw.map((item, index) => {
+    const width = sizeOf(itemWidth, readable, index);
+    const position = { key: keyOf(itemKey, readable, raw, index), index, x, y: 0, width, height: "100%", item };
     x += width + gap;
     return position;
   });
@@ -67,8 +99,10 @@ export const wrapLayout = (items: any[], containerWidth: number, itemWidth: numb
     return [];
   }
   const width = (containerWidth - (perRow - 1) * gap) / perRow;
-  return items.map((item, index) => ({
-    key: virtualItemKey(item, itemKey),
+  const raw = rawItems(items);
+  const readable = readableItems(items, raw, itemKey);
+  return raw.map((item, index) => ({
+    key: keyOf(itemKey, readable, raw, index),
     index,
     x: (index % perRow) * (width + gap),
     y: Math.floor(index / perRow) * (itemHeight + gap),
@@ -76,6 +110,13 @@ export const wrapLayout = (items: any[], containerWidth: number, itemWidth: numb
     height: itemHeight,
     item
   }));
+};
+
+/** Lignes de `FSVirtualGrid`, une par item. */
+export const gridLayout = (items: any[], itemKey: VirtualItemKey) => {
+  const raw = rawItems(items);
+  const readable = readableItems(items, raw, itemKey);
+  return raw.map((item, index) => ({ key: keyOf(itemKey, readable, raw, index), row: index, index, item }));
 };
 
 /** Premier index dont l'item vérifie `predicate`, dans des items où il est faux puis vrai ; `items.length` sinon. */
