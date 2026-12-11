@@ -44,13 +44,6 @@ export interface AxisLayout {
   size: (index: number) => number;
 }
 
-/**
- * Items placés les uns après les autres (`FSVirtualCol`, `FSVirtualRow`, les lignes de `FSVirtualGrid`), séparés
- * par `gap`. Avec une taille fixe, seule la longueur de la liste est lue. Une taille calculée par une fonction lit
- * chaque item tel que la liste le donne (réactif si elle l'est) : un champ modifié sur place qui la change refait la
- * mise en page. L'itérateur de la liste les enveloppe comme le `v-for` de Vue, en suivant la liste en entier (ajout,
- * retrait, remplacement d'un item) sans suivre la position de chacun.
- */
 const fixedAxisLayout = (count: number, size: number, gap: number): AxisLayout => ({
   count,
   total: count ? count * (size + gap) - gap : 0,
@@ -58,16 +51,35 @@ const fixedAxisLayout = (count: number, size: number, gap: number): AxisLayout =
   size: () => size
 });
 
-export const axisLayout = (items: any[], size: VirtualItemSize, gap: number): AxisLayout => {
+/**
+ * Items placés les uns après les autres (`FSVirtualCol`, `FSVirtualRow`, les lignes de `FSVirtualGrid`), séparés
+ * par `gap`. Avec une taille fixe, seule la longueur de la liste est lue.
+ *
+ * Une taille calculée par une fonction suit la liste en entier : un item ajouté, retiré ou remplacé refait la mise en
+ * page. Par défaut, la fonction reçoit l'objet brut : un champ modifié sur place (`item.large = true`) ne la refait
+ * pas, et aucun item n'est enveloppé dans un proxy réactif. Avec `reactiveSize`, elle reçoit l'item tel que la liste
+ * le donne (réactif si elle l'est), comme le `v-for` de Vue : un champ modifié sur place qu'elle lit refait la mise
+ * en page, au prix d'un proxy et d'une dépendance par item.
+ */
+export const axisLayout = (items: any[], size: VirtualItemSize, gap: number, reactiveSize: boolean): AxisLayout => {
   const count = items.length;
   if (typeof size === "number") {
     return fixedAxisLayout(count, size, gap);
   }
+  let sizedItems: Iterable<any> = items;
+  let sizeOf = size;
+  if (!reactiveSize) {
+    // Créer l'itérateur d'une liste réactive la suit en entier ; les items sont ensuite lus sur le tableau brut.
+    items[Symbol.iterator]();
+    sizedItems = toRaw(items);
+    // Le tableau brut peut contenir des items réactifs (`[item, ...items.value]`) : chacun est lu sur son objet brut.
+    sizeOf = item => size(toRaw(item));
+  }
   // Début de chaque item, et en dernier la fin de la liste (gap compris).
   const starts = new Float64Array(count + 1);
   let index = 0;
-  for (const item of items) {
-    starts[index + 1] = starts[index] + size(item) + gap;
+  for (const item of sizedItems) {
+    starts[index + 1] = starts[index] + sizeOf(item) + gap;
     index++;
   }
   return {

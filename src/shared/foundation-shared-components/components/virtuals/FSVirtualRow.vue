@@ -70,6 +70,13 @@ export default defineComponent({
       type: [Number, Function] as PropType<VirtualItemSize>,
       required: true
     },
+    // Avec `itemWidth` en fonction : relit la taille d'un item quand un champ qu'elle lit change sur place
+    // (`item.large = true`). Par défaut, elle n'est relue que quand la liste change (ajout, retrait, remplacement).
+    reactiveSize: {
+      type: Boolean,
+      required: false,
+      default: false
+    },
     itemKey: {
       type: [String, Function] as PropType<VirtualItemKey>,
       required: false,
@@ -111,7 +118,7 @@ export default defineComponent({
       return { absLeft, absRight };
     });
 
-    const layout = computed(() => axisLayout(props.items, props.itemWidth, varToSize(props.gap)));
+    const layout = computed(() => axisLayout(props.items, props.itemWidth, varToSize(props.gap), props.reactiveSize));
 
     // La fenêtre visible, ramenée au repère des items (x part du début de la liste).
     const renderedItems = computed(() => {

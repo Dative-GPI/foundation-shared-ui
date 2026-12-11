@@ -227,7 +227,7 @@ export default defineComponent({
     });
 
     // Toutes les lignes ont la même hauteur : leur position se calcule, rien n'est stocké par ligne.
-    const layout = computed(() => axisLayout(props.items, props.rowHeight, varToSize(props.gap)));
+    const layout = computed(() => axisLayout(props.items, props.rowHeight, varToSize(props.gap), false));
 
     // Position de chaque ligne à l'écran comme si toutes étaient rendues : sous l'en-tête, en haut de la grille.
     // Quand la grille défile avec son parent, son propre défilement vertical reste à 0.

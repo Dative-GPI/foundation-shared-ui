@@ -1,16 +1,16 @@
 import { describe, expect, test } from "vitest";
-import { computed, reactive } from "vue";
+import { computed, isReactive, reactive, ref } from "vue";
 
 import { axisLayout, indexesInWindow, placeItems, virtualItemKey, wrapLayout, type VirtualItemKey, type VirtualItemSize } from "../../src/shared/foundation-shared-components/utils/virtuals";
 
 // Tous les items placés, comme les rend un composant dont la fenêtre visible couvre toute la liste.
-const columnLayout = (items: any[], itemHeight: VirtualItemSize, gap: number, itemKey: VirtualItemKey) => {
-  const layout = axisLayout(items, itemHeight, gap);
+const columnLayout = (items: any[], itemHeight: VirtualItemSize, gap: number, itemKey: VirtualItemKey, reactiveSize = false) => {
+  const layout = axisLayout(items, itemHeight, gap, reactiveSize);
   return placeItems(items, itemKey, 0, layout.count, index => ({ y: layout.start(index), height: layout.size(index) }));
 };
 
-const rowLayout = (items: any[], itemWidth: VirtualItemSize, gap: number, itemKey: VirtualItemKey) => {
-  const layout = axisLayout(items, itemWidth, gap);
+const rowLayout = (items: any[], itemWidth: VirtualItemSize, gap: number, itemKey: VirtualItemKey, reactiveSize = false) => {
+  const layout = axisLayout(items, itemWidth, gap, reactiveSize);
   return placeItems(items, itemKey, 0, layout.count, index => ({ x: layout.start(index), width: layout.size(index) }));
 };
 
@@ -131,8 +131,8 @@ describe("wrapLayout", () => {
   });
 });
 
-// La mise en page d'une liste réactive suit la liste comme avant : ajout, retrait, remplacement d'un item, et champ
-// modifié sur place que lit une taille ou une clé calculée par une fonction.
+// La mise en page d'une liste réactive suit la liste : ajout, retrait, remplacement d'un item, et champ modifié sur
+// place que lit une clé calculée par une fonction, ou une taille calculée par une fonction avec `reactiveSize`.
 describe("layout of a reactive list", () => {
   const heights = (layout: { height: number }[]) => layout.map(i => i.height);
 
@@ -155,10 +155,50 @@ describe("layout of a reactive list", () => {
     expect(fromReactive.key).toBe(fromRaw.key);
   });
 
-  test("follows a field changed in place that a size function reads", () => {
+  test("follows an added, removed or replaced item whose size a function computes", () => {
+    const items = reactive([{ id: "a", large: false }]);
+    const layout = computed(() => columnLayout(items, (item: { large: boolean }) => item.large ? 100 : 50, 0, "id"));
+    expect(heights(layout.value)).toEqual([50]);
+    items.push({ id: "b", large: true });
+    expect(heights(layout.value)).toEqual([50, 100]);
+    items[0] = { id: "c", large: true };
+    expect(heights(layout.value)).toEqual([100, 100]);
+    items.splice(1, 1);
+    expect(heights(layout.value)).toEqual([100]);
+  });
+
+  test("gives a size function the raw items, without following a field changed in place", () => {
     const items = reactive([{ id: "a", large: false }, { id: "b", large: false }]);
-    const column = computed(() => columnLayout(items, (item: { large: boolean }) => item.large ? 100 : 50, 0, "id"));
-    const row = computed(() => rowLayout(items, (item: { large: boolean }) => item.large ? 100 : 50, 0, "id"));
+    const sized: unknown[] = [];
+    const layout = computed(() => columnLayout(items, (item: { large: boolean }) => {
+      sized.push(item);
+      return item.large ? 100 : 50;
+    }, 0, "id"));
+    expect(heights(layout.value)).toEqual([50, 50]);
+    expect(sized.some(isReactive)).toBe(false);
+    items[1].large = true;
+    expect(heights(layout.value)).toEqual([50, 50]);
+  });
+
+  test("gives a size function the raw object of an item the list already made reactive", () => {
+    const items = ref([{ id: "a", large: false }]);
+    // Le spread copie les items réactifs de la liste dans un nouveau tableau.
+    items.value = [{ id: "b", large: false }, ...items.value];
+    const sized: unknown[] = [];
+    const layout = computed(() => columnLayout(items.value, (item: { large: boolean }) => {
+      sized.push(item);
+      return item.large ? 100 : 50;
+    }, 0, "id"));
+    expect(heights(layout.value)).toEqual([50, 50]);
+    expect(sized.some(isReactive)).toBe(false);
+    items.value[1].large = true;
+    expect(heights(layout.value)).toEqual([50, 50]);
+  });
+
+  test("follows a field changed in place that a size function reads, with reactiveSize", () => {
+    const items = reactive([{ id: "a", large: false }, { id: "b", large: false }]);
+    const column = computed(() => columnLayout(items, (item: { large: boolean }) => item.large ? 100 : 50, 0, "id", true));
+    const row = computed(() => rowLayout(items, (item: { large: boolean }) => item.large ? 100 : 50, 0, "id", true));
     expect(heights(column.value)).toEqual([50, 50]);
     items[1].large = true;
     expect(heights(column.value)).toEqual([50, 100]);
@@ -175,7 +215,7 @@ describe("layout of a reactive list", () => {
 
 describe("indexesInWindow", () => {
   // Items de 20 px tous les 30 px : 0-20, 30-50, 60-80…
-  const layout = axisLayout(Array.from({ length: 10 }, (_, id) => ({ id })), 20, 10);
+  const layout = axisLayout(Array.from({ length: 10 }, (_, id) => ({ id })), 20, 10, false);
   const inWindow = (windowStart: number, windowEnd: number) => {
     const { first, end } = indexesInWindow(layout, windowStart, windowEnd);
     return Array.from({ length: end - first }, (_, i) => layout.start(first + i));
@@ -193,14 +233,14 @@ describe("indexesInWindow", () => {
     expect(inWindow(-100, 0)).toEqual([]);
     expect(inWindow(300, 400)).toEqual([]);
     expect(inWindow(52, 58)).toEqual([]);
-    expect(indexesInWindow(axisLayout([], 50, 0), 0, 100)).toEqual({ first: 0, end: 0 });
+    expect(indexesInWindow(axisLayout([], 50, 0, false), 0, 100)).toEqual({ first: 0, end: 0 });
   });
 
   test("the same items as checking each one, whatever their sizes", () => {
     let seed = 42;
     const random = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
     const items = Array.from({ length: 2000 }, (_, id) => ({ id, height: Math.floor(random() * 100) }));
-    const variable = axisLayout(items, (item: { height: number }) => item.height, 8);
+    const variable = axisLayout(items, (item: { height: number }) => item.height, 8, false);
     const placed = columnLayout(items, (item: { height: number }) => item.height, 8, "id");
     for (let i = 0; i < 200; i++) {
       const windowStart = random() * 120000 - 1000;

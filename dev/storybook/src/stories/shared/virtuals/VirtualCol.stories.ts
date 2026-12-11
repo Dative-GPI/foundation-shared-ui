@@ -22,6 +22,8 @@ import VirtualColInFadeOut from "./examples/VirtualColInFadeOut.vue";
 import VirtualColInFadeOutSource from "./examples/VirtualColInFadeOut.vue?raw";
 import VirtualColScrollToIndex from "./examples/VirtualColScrollToIndex.vue";
 import VirtualColScrollToIndexSource from "./examples/VirtualColScrollToIndex.vue?raw";
+import VirtualColReactiveSize from "./examples/VirtualColReactiveSize.vue";
+import VirtualColReactiveSizeSource from "./examples/VirtualColReactiveSize.vue?raw";
 import VirtualColNested from "./examples/VirtualColNested.vue";
 import VirtualColNestedSource from "./examples/VirtualColNested.vue?raw";
 
@@ -135,5 +137,21 @@ export const ScrollToIndex: Story = {
     await userEvent.click(canvas.getByRole("button", { name: "Show item 1500" }));
 
     await waitFor(() => expect(isInVisibleArea(canvas.getByText("Item 1500"), scrollingArea)).toBe(true));
+  }
+};
+
+export const ReactiveSize: Story = {
+  render: renderExample(VirtualColReactiveSize),
+  parameters: { controls: { disable: true }, docs: { source: { code: VirtualColReactiveSizeSource } } },
+  // Un champ modifié sur place que lit itemHeight agrandit l'item, et décale ceux qui le suivent.
+  play: async ({ canvas, userEvent }) => {
+    const cardOf = (label: string) => canvas.getByText(label).closest(".fs-card") as HTMLElement;
+    await expect(cardOf("Item 1").getBoundingClientRect().height).toBe(50);
+    const nextTop = cardOf("Item 2").getBoundingClientRect().top;
+
+    await userEvent.click(canvas.getByRole("button", { name: "Expand Item 1" }));
+
+    await waitFor(() => expect(cardOf("Item 1").getBoundingClientRect().height).toBe(100));
+    await expect(cardOf("Item 2").getBoundingClientRect().top).toBe(nextTop + 50);
   }
 };
