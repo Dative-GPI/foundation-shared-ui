@@ -1,0 +1,16 @@
+{
+  "components": {
+    "shared-directives-cssvars": {
+      "id": "shared-directives-cssvars",
+      "name": "CssVars",
+      "path": "./src/stories/shared/directives/CssVars.stories.ts",
+      "stories": {
+        "shared-directives-cssvars--default": {
+          "id": "shared-directives-cssvars--default",
+          "name": "Default"
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

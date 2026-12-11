@@ -1,1 +1,0 @@
-import{aR as t}from"./iframe-CKilQI4c.js";const{organisationId:n}=t();function a(o){return()=>{if(!n.value)throw new Error("OrganisationId is not set");return o(n.value)}}const i=a(o=>`/api/foundation/core/v1/organisations/${encodeURIComponent(o)}`),s=a(o=>`/api/foundation/hubs/v1/organisations/${encodeURIComponent(o)}`);export{i as C,s as H};

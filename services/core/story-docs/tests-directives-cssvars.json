@@ -1,0 +1,18 @@
+{
+  "components": {
+    "tests-directives-cssvars": {
+      "id": "tests-directives-cssvars",
+      "name": "CssVars",
+      "path": "./src/stories/shared/directives/CssVarsRenders.stories.ts",
+      "stories": {}
+    }
+  },
+  "nonManifestStories": {
+    "tests-directives-cssvars": {
+      "tests-directives-cssvars--no-render": {
+        "id": "tests-directives-cssvars--no-render",
+        "name": "No Render"
+      }
+    }
+  }
+}

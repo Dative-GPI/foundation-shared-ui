@@ -1431,6 +1431,16 @@
         "$ref": "../services/core/story-docs/shared-components-dialog.json#/components/shared-components-dialog"
       }
     },
+    "shared-directives-cssvars": {
+      "id": "shared-directives-cssvars",
+      "name": "CssVars",
+      "docgen": {
+        "$ref": "../services/core/docgen/shared-directives-cssvars.json#/components/shared-directives-cssvars"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/shared-directives-cssvars.json#/components/shared-directives-cssvars"
+      }
+    },
     "shared-components-global-colors": {
       "id": "shared-components-global-colors",
       "name": "Colors",

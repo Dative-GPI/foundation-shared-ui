@@ -1,0 +1,14 @@
+{
+  "components": {
+    "shared-directives-cssvars": {
+      "id": "shared-directives-cssvars",
+      "name": "CssVars",
+      "path": "./src/stories/shared/directives/CssVars.stories.ts",
+      "jsDocTags": {},
+      "error": {
+        "name": "No component found",
+        "message": "We could not detect the component from your story file. Specify meta.component.\nsrc/stories/shared/directives/CssVars.stories.ts: (8:0)\n> 8 | const meta = {\n    | ^\n\n./src/stories/shared/directives/CssVars.stories.ts:\nimport { h } from \"vue\";\nimport type { Meta, StoryObj } from \"@storybook/vue3-vite\";\nimport { expect, waitFor } from \"storybook/test\";\n\nimport CssVarsPosition from \"./examples/CssVarsPosition.vue\";\nimport CssVarsPositionSource from \"./examples/CssVarsPosition.vue?raw\";\n\nconst meta = {\n  title: \"Shared/Directives/CssVars\",\n  tags: [\"autodocs\"]\n} satisfies Meta;\n\nexport default meta;\n\ntype Story = StoryObj<typeof meta>;\n\nexport const Default: Story = {\n  render: () => h(CssVarsPosition),\n  parameters: { controls: { disable: true }, docs: { source: { code: CssVarsPositionSource } } },\n  play: async ({ canvas, userEvent }) => {\n    const box = canvas.getByTestId(\"moved-box\");\n    await expect(box.style.getPropertyValue(\"--position\")).toBe(\"0px\");\n\n    await userEvent.click(canvas.getByRole(\"slider\"));\n    await userEvent.keyboard(\"{Home}{ArrowRight}{ArrowRight}\");\n    await waitFor(() => expect(box.style.getPropertyValue(\"--position\")).toBe(\"20px\"));\n  }\n};\n"
+      }
+    }
+  }
+}
