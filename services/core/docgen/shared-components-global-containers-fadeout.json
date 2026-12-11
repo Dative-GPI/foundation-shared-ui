@@ -171,6 +171,25 @@
             "declarations": []
           },
           {
+            "name": "hideVerticalOverflow",
+            "global": false,
+            "default": "false",
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "boolean | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "boolean | undefined",
+              "schema": [
+                "undefined",
+                "false",
+                "true"
+              ]
+            },
+            "declarations": []
+          },
+          {
             "name": "hideHorizontalOverflow",
             "global": false,
             "default": "true",
@@ -210,6 +229,25 @@
           },
           {
             "name": "disableBottomMask",
+            "global": false,
+            "default": "false",
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "boolean | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "boolean | undefined",
+              "schema": [
+                "undefined",
+                "false",
+                "true"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "alwaysShowScrollbar",
             "global": false,
             "default": "false",
             "description": "",
@@ -766,6 +804,23 @@
             "category": "props"
           }
         },
+        "hideVerticalOverflow": {
+          "name": "hideVerticalOverflow",
+          "description": "",
+          "type": {
+            "name": "boolean",
+            "required": false
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "props"
+          }
+        },
         "hideHorizontalOverflow": {
           "name": "hideHorizontalOverflow",
           "description": "",
@@ -802,6 +857,23 @@
         },
         "disableBottomMask": {
           "name": "disableBottomMask",
+          "description": "",
+          "type": {
+            "name": "boolean",
+            "required": false
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "props"
+          }
+        },
+        "alwaysShowScrollbar": {
+          "name": "alwaysShowScrollbar",
           "description": "",
           "type": {
             "name": "boolean",
@@ -900,7 +972,7 @@
           }
         }
       },
-      "apiDescription": "## Props\n\n```\nexport type FSFadeOutProps = {\n  /** @default null */\n  height?: string | number | string[] | number[] | null;\n  /** @default \"100%\" */\n  width?: string | number | string[] | number[] | null;\n  /** @default \"0\" */\n  padding?: string | number | string[] | number[] | null;\n  /** @default null */\n  maxHeight?: string | number | string[] | number[] | null;\n  /** @default \"64px\" */\n  maskHeight?: string | number | string[] | number[] | null;\n  /** @default true */\n  scrollOutside?: boolean;\n  /** @default true */\n  hideHorizontalOverflow?: boolean;\n  /** @default false */\n  disableTopMask?: boolean;\n  /** @default false */\n  disableBottomMask?: boolean;\n}\n```\n\n## Events\n\n```\nexport type FSFadeOutEvents = {\n  scroll: any[];\n}\n```\n\n## Slots\n\nEach slot is typed with the props it passes to its content.\n\n```\nexport type FSFadeOutSlots = {\n  default: {};\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSFadeOutExposed = {\n  fadeOutRef: HTMLElement | null;\n  elementId: string;\n  debounceMasks: () => void;\n}\n```",
+      "apiDescription": "## Props\n\n```\nexport type FSFadeOutProps = {\n  /** @default null */\n  height?: string | number | string[] | number[] | null;\n  /** @default \"100%\" */\n  width?: string | number | string[] | number[] | null;\n  /** @default \"0\" */\n  padding?: string | number | string[] | number[] | null;\n  /** @default null */\n  maxHeight?: string | number | string[] | number[] | null;\n  /** @default \"64px\" */\n  maskHeight?: string | number | string[] | number[] | null;\n  /** @default true */\n  scrollOutside?: boolean;\n  /** @default false */\n  hideVerticalOverflow?: boolean;\n  /** @default true */\n  hideHorizontalOverflow?: boolean;\n  /** @default false */\n  disableTopMask?: boolean;\n  /** @default false */\n  disableBottomMask?: boolean;\n  /** @default false */\n  alwaysShowScrollbar?: boolean;\n}\n```\n\n## Events\n\n```\nexport type FSFadeOutEvents = {\n  scroll: any[];\n}\n```\n\n## Slots\n\nEach slot is typed with the props it passes to its content.\n\n```\nexport type FSFadeOutSlots = {\n  default: {};\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSFadeOutExposed = {\n  fadeOutRef: HTMLElement | null;\n  elementId: string;\n  debounceMasks: () => void;\n}\n```",
       "renderer": "vue3"
     }
   }

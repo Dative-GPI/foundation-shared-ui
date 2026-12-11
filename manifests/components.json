@@ -2071,6 +2071,46 @@
         "$ref": "../services/core/story-docs/shared-components-views-simpleview.json#/components/shared-components-views-simpleview"
       }
     },
+    "shared-components-virtuals-virtualcol": {
+      "id": "shared-components-virtuals-virtualcol",
+      "name": "FSVirtualCol",
+      "docgen": {
+        "$ref": "../services/core/docgen/shared-components-virtuals-virtualcol.json#/components/shared-components-virtuals-virtualcol"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/shared-components-virtuals-virtualcol.json#/components/shared-components-virtuals-virtualcol"
+      }
+    },
+    "shared-components-virtuals-virtualgrid": {
+      "id": "shared-components-virtuals-virtualgrid",
+      "name": "FSVirtualGrid",
+      "docgen": {
+        "$ref": "../services/core/docgen/shared-components-virtuals-virtualgrid.json#/components/shared-components-virtuals-virtualgrid"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/shared-components-virtuals-virtualgrid.json#/components/shared-components-virtuals-virtualgrid"
+      }
+    },
+    "shared-components-virtuals-virtualrow": {
+      "id": "shared-components-virtuals-virtualrow",
+      "name": "FSVirtualRow",
+      "docgen": {
+        "$ref": "../services/core/docgen/shared-components-virtuals-virtualrow.json#/components/shared-components-virtuals-virtualrow"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/shared-components-virtuals-virtualrow.json#/components/shared-components-virtuals-virtualrow"
+      }
+    },
+    "shared-components-virtuals-virtualwrap": {
+      "id": "shared-components-virtuals-virtualwrap",
+      "name": "FSVirtualWrap",
+      "docgen": {
+        "$ref": "../services/core/docgen/shared-components-virtuals-virtualwrap.json#/components/shared-components-virtuals-virtualwrap"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/shared-components-virtuals-virtualwrap.json#/components/shared-components-virtuals-virtualwrap"
+      }
+    },
     "shared-visualizations-chart": {
       "id": "shared-visualizations-chart",
       "name": "FSChart",

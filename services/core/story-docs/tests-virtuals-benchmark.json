@@ -1,0 +1,332 @@
+{
+  "components": {
+    "tests-virtuals-benchmark": {
+      "id": "tests-virtuals-benchmark",
+      "name": "VirtualsBenchmark",
+      "path": "./src/stories/shared/virtuals/benchmark/VirtualsBenchmark.stories.ts",
+      "stories": {}
+    }
+  },
+  "nonManifestStories": {
+    "tests-virtuals-benchmark": {
+      "tests-virtuals-benchmark--list": {
+        "id": "tests-virtuals-benchmark--list",
+        "name": "List",
+        "snippet": "<script lang=\"ts\" setup>\nimport VirtualsBenchmark from './VirtualsBenchmark.vue';\n</script>\n\n<template>\n  <VirtualsBenchmark\n    :count=\"100000\"\n    implementation=\"fs-virtual\"\n    kind=\"list\"\n    :pageMode=\"false\"\n    :variable=\"false\"\n  />\n</template>",
+        "template": [
+          "<script lang=\"ts\" setup>\nimport VirtualsBenchmark from './VirtualsBenchmark.vue';\n</script>\n\n<template>\n  <VirtualsBenchmark",
+          {
+            "kind": "attr",
+            "arg": "count",
+            "text": "\n    :count=\"100000\"",
+            "space": "\n    "
+          },
+          {
+            "kind": "attr",
+            "arg": "implementation",
+            "text": "\n    implementation=\"fs-virtual\"",
+            "space": "\n    "
+          },
+          {
+            "kind": "attr",
+            "arg": "kind",
+            "text": "\n    kind=\"list\"",
+            "space": "\n    "
+          },
+          {
+            "kind": "attr",
+            "arg": "pageMode",
+            "text": "\n    :pageMode=\"false\"",
+            "space": "\n    "
+          },
+          {
+            "kind": "attr",
+            "arg": "variable",
+            "text": "\n    :variable=\"false\"",
+            "space": "\n    "
+          },
+          {
+            "kind": "props",
+            "except": [
+              "kind",
+              "implementation",
+              "count",
+              "pageMode",
+              "variable"
+            ],
+            "separator": "\n    ",
+            "spread": true,
+            "text": "",
+            "space": "\n    "
+          },
+          "\n  />\n</template>"
+        ]
+      },
+      "tests-virtuals-benchmark--list-in-page": {
+        "id": "tests-virtuals-benchmark--list-in-page",
+        "name": "List In Page",
+        "snippet": "<script lang=\"ts\" setup>\nimport VirtualsBenchmark from './VirtualsBenchmark.vue';\n</script>\n\n<template>\n  <VirtualsBenchmark\n    :count=\"100000\"\n    implementation=\"fs-virtual\"\n    kind=\"list\"\n    pageMode\n    :variable=\"false\"\n  />\n</template>",
+        "template": [
+          "<script lang=\"ts\" setup>\nimport VirtualsBenchmark from './VirtualsBenchmark.vue';\n</script>\n\n<template>\n  <VirtualsBenchmark",
+          {
+            "kind": "attr",
+            "arg": "count",
+            "text": "\n    :count=\"100000\"",
+            "space": "\n    "
+          },
+          {
+            "kind": "attr",
+            "arg": "implementation",
+            "text": "\n    implementation=\"fs-virtual\"",
+            "space": "\n    "
+          },
+          {
+            "kind": "attr",
+            "arg": "kind",
+            "text": "\n    kind=\"list\"",
+            "space": "\n    "
+          },
+          {
+            "kind": "attr",
+            "arg": "pageMode",
+            "text": "\n    pageMode",
+            "space": "\n    "
+          },
+          {
+            "kind": "attr",
+            "arg": "variable",
+            "text": "\n    :variable=\"false\"",
+            "space": "\n    "
+          },
+          {
+            "kind": "props",
+            "except": [
+              "kind",
+              "implementation",
+              "count",
+              "pageMode",
+              "variable"
+            ],
+            "separator": "\n    ",
+            "spread": true,
+            "text": "",
+            "space": "\n    "
+          },
+          "\n  />\n</template>"
+        ]
+      },
+      "tests-virtuals-benchmark--list-variable-heights": {
+        "id": "tests-virtuals-benchmark--list-variable-heights",
+        "name": "List Variable Heights",
+        "snippet": "<script lang=\"ts\" setup>\nimport VirtualsBenchmark from './VirtualsBenchmark.vue';\n</script>\n\n<template>\n  <VirtualsBenchmark\n    :count=\"100000\"\n    implementation=\"fs-virtual\"\n    kind=\"list\"\n    :pageMode=\"false\"\n    variable\n  />\n</template>",
+        "template": [
+          "<script lang=\"ts\" setup>\nimport VirtualsBenchmark from './VirtualsBenchmark.vue';\n</script>\n\n<template>\n  <VirtualsBenchmark",
+          {
+            "kind": "attr",
+            "arg": "count",
+            "text": "\n    :count=\"100000\"",
+            "space": "\n    "
+          },
+          {
+            "kind": "attr",
+            "arg": "implementation",
+            "text": "\n    implementation=\"fs-virtual\"",
+            "space": "\n    "
+          },
+          {
+            "kind": "attr",
+            "arg": "kind",
+            "text": "\n    kind=\"list\"",
+            "space": "\n    "
+          },
+          {
+            "kind": "attr",
+            "arg": "pageMode",
+            "text": "\n    :pageMode=\"false\"",
+            "space": "\n    "
+          },
+          {
+            "kind": "attr",
+            "arg": "variable",
+            "text": "\n    variable",
+            "space": "\n    "
+          },
+          {
+            "kind": "props",
+            "except": [
+              "kind",
+              "implementation",
+              "count",
+              "pageMode",
+              "variable"
+            ],
+            "separator": "\n    ",
+            "spread": true,
+            "text": "",
+            "space": "\n    "
+          },
+          "\n  />\n</template>"
+        ]
+      },
+      "tests-virtuals-benchmark--grid": {
+        "id": "tests-virtuals-benchmark--grid",
+        "name": "Grid",
+        "snippet": "<script lang=\"ts\" setup>\nimport VirtualsBenchmark from './VirtualsBenchmark.vue';\n</script>\n\n<template>\n  <VirtualsBenchmark\n    :count=\"10000\"\n    implementation=\"fs-virtual\"\n    kind=\"grid\"\n    :pageMode=\"false\"\n    :variable=\"false\"\n  />\n</template>",
+        "template": [
+          "<script lang=\"ts\" setup>\nimport VirtualsBenchmark from './VirtualsBenchmark.vue';\n</script>\n\n<template>\n  <VirtualsBenchmark",
+          {
+            "kind": "attr",
+            "arg": "count",
+            "text": "\n    :count=\"10000\"",
+            "space": "\n    "
+          },
+          {
+            "kind": "attr",
+            "arg": "implementation",
+            "text": "\n    implementation=\"fs-virtual\"",
+            "space": "\n    "
+          },
+          {
+            "kind": "attr",
+            "arg": "kind",
+            "text": "\n    kind=\"grid\"",
+            "space": "\n    "
+          },
+          {
+            "kind": "attr",
+            "arg": "pageMode",
+            "text": "\n    :pageMode=\"false\"",
+            "space": "\n    "
+          },
+          {
+            "kind": "attr",
+            "arg": "variable",
+            "text": "\n    :variable=\"false\"",
+            "space": "\n    "
+          },
+          {
+            "kind": "props",
+            "except": [
+              "kind",
+              "implementation",
+              "count",
+              "pageMode",
+              "variable"
+            ],
+            "separator": "\n    ",
+            "spread": true,
+            "text": "",
+            "space": "\n    "
+          },
+          "\n  />\n</template>"
+        ]
+      },
+      "tests-virtuals-benchmark--grid-in-page": {
+        "id": "tests-virtuals-benchmark--grid-in-page",
+        "name": "Grid In Page",
+        "snippet": "<script lang=\"ts\" setup>\nimport VirtualsBenchmark from './VirtualsBenchmark.vue';\n</script>\n\n<template>\n  <VirtualsBenchmark\n    :count=\"10000\"\n    implementation=\"fs-virtual\"\n    kind=\"grid\"\n    pageMode\n    :variable=\"false\"\n  />\n</template>",
+        "template": [
+          "<script lang=\"ts\" setup>\nimport VirtualsBenchmark from './VirtualsBenchmark.vue';\n</script>\n\n<template>\n  <VirtualsBenchmark",
+          {
+            "kind": "attr",
+            "arg": "count",
+            "text": "\n    :count=\"10000\"",
+            "space": "\n    "
+          },
+          {
+            "kind": "attr",
+            "arg": "implementation",
+            "text": "\n    implementation=\"fs-virtual\"",
+            "space": "\n    "
+          },
+          {
+            "kind": "attr",
+            "arg": "kind",
+            "text": "\n    kind=\"grid\"",
+            "space": "\n    "
+          },
+          {
+            "kind": "attr",
+            "arg": "pageMode",
+            "text": "\n    pageMode",
+            "space": "\n    "
+          },
+          {
+            "kind": "attr",
+            "arg": "variable",
+            "text": "\n    :variable=\"false\"",
+            "space": "\n    "
+          },
+          {
+            "kind": "props",
+            "except": [
+              "kind",
+              "implementation",
+              "count",
+              "pageMode",
+              "variable"
+            ],
+            "separator": "\n    ",
+            "spread": true,
+            "text": "",
+            "space": "\n    "
+          },
+          "\n  />\n</template>"
+        ]
+      },
+      "tests-virtuals-benchmark--wrap": {
+        "id": "tests-virtuals-benchmark--wrap",
+        "name": "Wrap",
+        "snippet": "<script lang=\"ts\" setup>\nimport VirtualsBenchmark from './VirtualsBenchmark.vue';\n</script>\n\n<template>\n  <VirtualsBenchmark\n    :count=\"100000\"\n    implementation=\"fs-virtual\"\n    kind=\"wrap\"\n    :pageMode=\"false\"\n    :variable=\"false\"\n  />\n</template>",
+        "template": [
+          "<script lang=\"ts\" setup>\nimport VirtualsBenchmark from './VirtualsBenchmark.vue';\n</script>\n\n<template>\n  <VirtualsBenchmark",
+          {
+            "kind": "attr",
+            "arg": "count",
+            "text": "\n    :count=\"100000\"",
+            "space": "\n    "
+          },
+          {
+            "kind": "attr",
+            "arg": "implementation",
+            "text": "\n    implementation=\"fs-virtual\"",
+            "space": "\n    "
+          },
+          {
+            "kind": "attr",
+            "arg": "kind",
+            "text": "\n    kind=\"wrap\"",
+            "space": "\n    "
+          },
+          {
+            "kind": "attr",
+            "arg": "pageMode",
+            "text": "\n    :pageMode=\"false\"",
+            "space": "\n    "
+          },
+          {
+            "kind": "attr",
+            "arg": "variable",
+            "text": "\n    :variable=\"false\"",
+            "space": "\n    "
+          },
+          {
+            "kind": "props",
+            "except": [
+              "kind",
+              "implementation",
+              "count",
+              "pageMode",
+              "variable"
+            ],
+            "separator": "\n    ",
+            "spread": true,
+            "text": "",
+            "space": "\n    "
+          },
+          "\n  />\n</template>"
+        ]
+      }
+    }
+  }
+}

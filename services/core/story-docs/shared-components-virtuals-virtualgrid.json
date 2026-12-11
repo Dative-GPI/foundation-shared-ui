@@ -1,0 +1,57 @@
+{
+  "components": {
+    "shared-components-virtuals-virtualgrid": {
+      "id": "shared-components-virtuals-virtualgrid",
+      "name": "FSVirtualGrid",
+      "path": "./src/stories/shared/virtuals/VirtualGrid.stories.ts",
+      "stories": {
+        "shared-components-virtuals-virtualgrid--default": {
+          "id": "shared-components-virtuals-virtualgrid--default",
+          "name": "Default",
+          "warning": "No static snippet: the `render` function could not be resolved statically."
+        },
+        "shared-components-virtuals-virtualgrid--fill": {
+          "id": "shared-components-virtuals-virtualgrid--fill",
+          "name": "Fill",
+          "warning": "No static snippet: the `render` function could not be resolved statically."
+        },
+        "shared-components-virtuals-virtualgrid--in-page": {
+          "id": "shared-components-virtuals-virtualgrid--in-page",
+          "name": "In Page",
+          "warning": "No static snippet: the `render` function could not be resolved statically."
+        },
+        "shared-components-virtuals-virtualgrid--in-entity-view": {
+          "id": "shared-components-virtuals-virtualgrid--in-entity-view",
+          "name": "In Entity View",
+          "warning": "No static snippet: the `render` function could not be resolved statically."
+        },
+        "shared-components-virtuals-virtualgrid--in-fade-out": {
+          "id": "shared-components-virtuals-virtualgrid--in-fade-out",
+          "name": "In Fade Out",
+          "warning": "No static snippet: the `render` function could not be resolved statically."
+        },
+        "shared-components-virtuals-virtualgrid--wide-columns": {
+          "id": "shared-components-virtuals-virtualgrid--wide-columns",
+          "name": "Wide Columns",
+          "warning": "No static snippet: the `render` function could not be resolved statically."
+        },
+        "shared-components-virtuals-virtualgrid--wide-columns-in-fade-out": {
+          "id": "shared-components-virtuals-virtualgrid--wide-columns-in-fade-out",
+          "name": "Wide Columns In Fade Out",
+          "warning": "No static snippet: the `render` function could not be resolved statically."
+        },
+        "shared-components-virtuals-virtualgrid--scroll-to-index": {
+          "id": "shared-components-virtuals-virtualgrid--scroll-to-index",
+          "name": "Scroll To Index",
+          "warning": "No static snippet: the `render` function could not be resolved statically."
+        },
+        "shared-components-virtuals-virtualgrid--scroll-to-index-in-page": {
+          "id": "shared-components-virtuals-virtualgrid--scroll-to-index-in-page",
+          "name": "Scroll To Index In Page",
+          "warning": "No static snippet: the `render` function could not be resolved statically."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

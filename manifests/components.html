@@ -620,13 +620,13 @@
 <header>
   <div class="wrap">
     <h1>Manifest Debugger</h1>
-    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">5/208 API errors</a><a class="filter-pill info" data-k="infos" href="#filter-infos">208/208 infos</a><a class="filter-pill" data-k="no-api" href="#filter-no-api">3/208 without API description</a><span class="filter-pill ok" aria-disabled="true">501 stories ok</span><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">219/501 incomplete snippets</a><a class="filter-pill ok" data-k="docs" href="#filter-docs">1 doc ok</a></div>
+    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">5/212 API errors</a><a class="filter-pill info" data-k="infos" href="#filter-infos">212/212 infos</a><a class="filter-pill" data-k="no-api" href="#filter-no-api">3/212 without API description</a><span class="filter-pill ok" aria-disabled="true">532 stories ok</span><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">250/532 incomplete snippets</a><a class="filter-pill ok" data-k="docs" href="#filter-docs">1 doc ok</a></div>
   </div>
 </header>
 <main>
   <div class="wrap">
     <div class="note ok" style="margin-bottom: 16px;">
-              Using <code>vue-component-meta</code>. Generation took <strong>0.0s</strong>.
+              Using <code>vue-component-meta</code>. Generation took <strong>0.1s</strong>.
             </div>
     <h2 class="section-title">Components</h2>
     <div class="grid" role="list">
@@ -21664,12 +21664,16 @@ export type FSFadeOutProps = {
   maskHeight?: string | number | string[] | number[] | null;
   /** @default true */
   scrollOutside?: boolean;
+  /** @default false */
+  hideVerticalOverflow?: boolean;
   /** @default true */
   hideHorizontalOverflow?: boolean;
   /** @default false */
   disableTopMask?: boolean;
   /** @default false */
   disableBottomMask?: boolean;
+  /** @default false */
+  alwaysShowScrollbar?: boolean;
 }
 ```
 
@@ -45310,6 +45314,831 @@ export type FSUserTileUIExposed = {
   </div>
 </article>
 <article
+  id="shared-components-virtuals-virtualcol"
+  class="card 
+  no-error
+  has-info
+  no-story-error
+  has-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="FSVirtualCol">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> FSVirtualCol</h2>
+      <div class="badges">
+        <label for="c-203-shared-components-virtuals-virtualcol-props" class="badge ok as-toggle">API description</label>
+        <label for="c-203-shared-components-virtuals-virtualcol-info" class="badge info as-toggle">2 infos</label>
+        <label for="c-203-shared-components-virtuals-virtualcol-stories" class="badge ok as-toggle">8 stories · 8 incomplete</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./src/stories/shared/virtuals/VirtualCol.stories.ts">shared-components-virtuals-virtualcol · ./src/stories/shared/virtuals/VirtualCol.stories.ts</div>
+    
+    
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="c-203-shared-components-virtuals-virtualcol-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-203-shared-components-virtuals-virtualcol-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  <input id="c-203-shared-components-virtuals-virtualcol-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
+    </div>
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">Specify an @import jsdoc tag on your component or your stories meta such as @import import { FSVirtualCol } from &#39;my-design-system&#39;;</div>
+    </div>
+        </div>
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">API description</span>
+              <span class="badge ok">vue3</span>
+            </div>
+            <pre><code>## Props
+
+```
+export type FSVirtualColProps = {
+  /** @default null */
+  height?: string | number | string[] | number[] | null;
+  /** @default 0 */
+  gap?: number;
+  /** @default true */
+  scrollOutside?: boolean;
+  /** @default false */
+  reactiveSize?: boolean;
+  /** @default &quot;id&quot; */
+  itemKey?: VirtualItemKey;
+  /** @default 150 */
+  bufferHeight?: number;
+  /** @default [] */
+  scrollableParentSelectors?: string[];
+  items: any[];
+  itemHeight: VirtualItemSize;
+}
+```
+
+## Slots
+
+Each slot is typed with the props it passes to its content.
+
+```
+export type FSVirtualColSlots = {
+  item: {};
+}
+```
+
+## Exposed
+
+Available on the component instance through a template ref.
+
+```
+export type FSVirtualColExposed = {
+  props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ items: { type: PropType&lt;any[]&gt;; required: true; }; itemHeight: { type: PropType&lt;VirtualItemSize&gt;; required: true; }; reactiveSize: { type: BooleanConstructor; required: false; default: boolean; }; itemKey: { type: PropType&lt;VirtualItemKey&gt;; required: false; default: string; }; gap: { type: NumberConstructor; required: false; default: number; }; height: { type: PropType&lt;string | number | string[] | number[] | null&gt;; required: false; default: null; }; bufferHeight: { type: NumberConstructor; required: false; default: number; }; scrollOutside: { type: BooleanConstructor; required: false; default: boolean; }; scrollableParentSelectors: { type: PropType&lt;string[]&gt;; required: false; default: () =&gt; never[]; }; }&gt;&gt; &amp; Readonly&lt;{}&gt; &amp; {}&gt;;
+  anchor: HTMLElement | null;
+  anchorBox: { x: number; y: number; width: string | number; height: string | number; scrollMarginTop: number; } | null;
+  anchorStyle: { [key: string]: string; };
+  scrollToIndex: (index: number, options?: Partial&lt;VirtualScrollOptions&gt;) =&gt; Promise&lt;void&gt;;
+  root: CreateComponentPublicInstanceWithMixins&lt;ToResolvedProps&lt;ExtractPropTypes&lt;{ height: { type: PropType&lt;string | number | string[] | number[] | null&gt;; required: false; default: string; }; width: { type: PropType&lt;string | number | string[] | number[] | null&gt;; required: false; default: string; }; maxWidth: { type: PropType&lt;string | number | string[] | number[] | null&gt;; required: false; default: null; }; padding: { type: PropType&lt;string | number | string[] | number[] | null&gt;; required: false; default: string; }; gap: { type: PropType&lt;string | number | string[] | number[] | null&gt;; required: false; default: string; }; align: { type: PropType&lt;&quot;top-left&quot; | &quot;top-center&quot; | &quot;top-right&quot; | &quot;center-left&quot; | &quot;center-center&quot; | &quot;center-right&quot; | &quot;bottom-left&quot; | &quot;bottom-center&quot; | &quot;bottom-right&quot;&gt;; required: false; default: string; }; overflow: { type: PropType&lt;&quot;visible&quot; | &quot;hidden&quot; | &quot;scroll&quot; | &quot;auto&quot; | &quot;inherit&quot; | &quot;initial&quot; | &quot;unset&quot;&gt;; required: false; default: string; }; }&gt;, {}&gt;, { classes: ComputedRef&lt;string[]&gt;; style: ComputedRef&lt;StyleValue&gt;; }, {}, {}, {}, ComponentOptionsMixin, ComponentOptionsMixin, {}, PublicProps, { align: &quot;top-left&quot; | &quot;top-center&quot; | &quot;top-right&quot; | &quot;center-left&quot; | &quot;center-center&quot; | &quot;center-right&quot; | &quot;bottom-left&quot; | &quot;bottom-center&quot; | &quot;bottom-right&quot;; height: string | number | string[] | number[] | null; width: string | number | string[] | number[] | null; maxWidth: string | number | string[] | number[] | null; padding: string | number | string[] | number[] | null; gap: string | number | string[] | number[] | null; overflow: &quot;visible&quot; | &quot;hidden&quot; | &quot;scroll&quot; | &quot;auto&quot; | &quot;inherit&quot; | &quot;initial&quot; | &quot;unset&quot;; }, true, {}, {}, GlobalComponents, GlobalDirectives, string, {}, any, ComponentProvideOptions, OptionTypesType&lt;{}, {}, {}, {}, {}, {}&gt;, Readonly&lt;ExtractPropTypes&lt;{ height: { type: PropType&lt;string | number | string[] | number[] | null&gt;; required: false; default: string; }; width: { type: PropType&lt;string | number | string[] | number[] | null&gt;; required: false; default: string; }; maxWidth: { type: PropType&lt;string | number | string[] | number[] | null&gt;; required: false; default: null; }; padding: { type: PropType&lt;string | number | string[] | number[] | null&gt;; required: false; default: string; }; gap: { type: PropType&lt;string | number | string[] | number[] | null&gt;; required: false; default: string; }; align: { type: PropType&lt;&quot;top-left&quot; | &quot;top-center&quot; | &quot;top-right&quot; | &quot;center-left&quot; | &quot;center-center&quot; | &quot;center-right&quot; | &quot;bottom-left&quot; | &quot;bottom-center&quot; | &quot;bottom-right&quot;&gt;; required: false; default: string; }; overflow: { type: PropType&lt;&quot;visible&quot; | &quot;hidden&quot; | &quot;scroll&quot; | &quot;auto&quot; | &quot;inherit&quot; | &quot;initial&quot; | &quot;unset&quot;&gt;; required: false; default: string; }; }&gt;&gt; &amp; Readonly&lt;{}&gt;, { classes: ComputedRef&lt;string[]&gt;; style: ComputedRef&lt;StyleValue&gt;; }, {}, {}, {}, { align: &quot;top-left&quot; | &quot;top-center&quot; | &quot;top-right&quot; | &quot;center-left&quot; | &quot;center-center&quot; | &quot;center-right&quot; | &quot;bottom-left&quot; | &quot;bottom-center&quot; | &quot;bottom-right&quot;; height: string | number | string[] | number[] | null; width: string | number | string[] | number[] | null; maxWidth: string | number | string[] | number[] | null; padding: string | number | string[] | number[] | null; gap: string | number | string[] | number[] | null; overflow: &quot;visible&quot; | &quot;hidden&quot; | &quot;scroll&quot; | &quot;auto&quot; | &quot;inherit&quot; | &quot;initial&quot; | &quot;unset&quot;; }&gt; | null;
+  renderedItems: ({ x: number; y: number; width: string; height: number; } &amp; { key: string | number; index: number; item: any; })[];
+  itemStyles: StyleValue[];
+  containerStyle: StyleValue;
+  onScroll: (event: Event) =&gt; void;
+  refresh: () =&gt; void;
+}
+```</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Default</span>
+                <span class="badge info">incomplete example</span>
+              </div>
+              
+              
+              
+              <div class="snippet-warning">No static snippet: the `render` function could not be resolved statically.</div>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Fill</span>
+                <span class="badge info">incomplete example</span>
+              </div>
+              
+              
+              
+              <div class="snippet-warning">No static snippet: the `render` function could not be resolved statically.</div>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">In Page</span>
+                <span class="badge info">incomplete example</span>
+              </div>
+              
+              
+              
+              <div class="snippet-warning">No static snippet: the `render` function could not be resolved statically.</div>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">In Entity View</span>
+                <span class="badge info">incomplete example</span>
+              </div>
+              
+              
+              
+              <div class="snippet-warning">No static snippet: the `render` function could not be resolved statically.</div>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">In Fade Out</span>
+                <span class="badge info">incomplete example</span>
+              </div>
+              
+              
+              
+              <div class="snippet-warning">No static snippet: the `render` function could not be resolved statically.</div>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Nested</span>
+                <span class="badge info">incomplete example</span>
+              </div>
+              
+              
+              
+              <div class="snippet-warning">No static snippet: the `render` function could not be resolved statically.</div>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Scroll To Index</span>
+                <span class="badge info">incomplete example</span>
+              </div>
+              
+              
+              
+              <div class="snippet-warning">No static snippet: the `render` function could not be resolved statically.</div>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Reactive Size</span>
+                <span class="badge info">incomplete example</span>
+              </div>
+              
+              
+              
+              <div class="snippet-warning">No static snippet: the `render` function could not be resolved statically.</div>
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
+  id="shared-components-virtuals-virtualgrid"
+  class="card 
+  no-error
+  has-info
+  no-story-error
+  has-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="FSVirtualGrid">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> FSVirtualGrid</h2>
+      <div class="badges">
+        <label for="c-204-shared-components-virtuals-virtualgrid-props" class="badge ok as-toggle">API description</label>
+        <label for="c-204-shared-components-virtuals-virtualgrid-info" class="badge info as-toggle">2 infos</label>
+        <label for="c-204-shared-components-virtuals-virtualgrid-stories" class="badge ok as-toggle">9 stories · 9 incomplete</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./src/stories/shared/virtuals/VirtualGrid.stories.ts">shared-components-virtuals-virtualgrid · ./src/stories/shared/virtuals/VirtualGrid.stories.ts</div>
+    
+    
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="c-204-shared-components-virtuals-virtualgrid-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-204-shared-components-virtuals-virtualgrid-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  <input id="c-204-shared-components-virtuals-virtualgrid-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
+    </div>
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">Specify an @import jsdoc tag on your component or your stories meta such as @import import { FSVirtualGrid } from &#39;my-design-system&#39;;</div>
+    </div>
+        </div>
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">API description</span>
+              <span class="badge ok">vue3</span>
+            </div>
+            <pre><code>## Props
+
+```
+export type FSVirtualGridProps = {
+  /** @default null */
+  height?: string | number | string[] | number[] | null;
+  /** @default 0 */
+  gap?: number;
+  /** @default true */
+  scrollOutside?: boolean;
+  /** @default null */
+  topOffset?: string | number | string[] | number[] | null;
+  /** @default &quot;id&quot; */
+  itemKey?: VirtualItemKey;
+  /** @default 150 */
+  bufferHeight?: number;
+  /** @default [] */
+  scrollableParentSelectors?: string[];
+  /** @default true */
+  showHeader?: boolean;
+  items: any[];
+  columns: Column[];
+  rowHeight: number;
+}
+```
+
+## Slots
+
+Each slot is typed with the props it passes to its content.
+
+```
+export type FSVirtualGridSlots = {
+  header: { header: unknown };
+  row: {};
+}
+```
+
+## Exposed
+
+Available on the component instance through a template ref.
+
+```
+export type FSVirtualGridExposed = {
+  props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ items: { type: PropType&lt;any[]&gt;; required: true; }; itemKey: { type: PropType&lt;VirtualItemKey&gt;; required: false; default: string; }; height: { type: PropType&lt;string | number | string[] | number[] | null&gt;; required: false; default: null; }; gap: { type: NumberConstructor; required: false; default: number; }; columns: { type: PropType&lt;Column[]&gt;; required: true; }; rowHeight: { type: NumberConstructor; required: true; }; bufferHeight: { type: NumberConstructor; required: false; default: number; }; scrollOutside: { type: BooleanConstructor; required: false; default: boolean; }; scrollableParentSelectors: { type: PropType&lt;string[]&gt;; required: false; default: () =&gt; never[]; }; showHeader: { type: BooleanConstructor; required: false; default: boolean; }; topOffset: { type: PropType&lt;string | number | string[] | number[] | null&gt;; required: false; default: null; }; }&gt;&gt; &amp; Readonly&lt;{}&gt; &amp; {}&gt;;
+  root: CreateComponentPublicInstanceWithMixins&lt;ToResolvedProps&lt;ExtractPropTypes&lt;{ height: { type: PropType&lt;string | number | string[] | number[] | null&gt;; required: false; default: string; }; width: { type: PropType&lt;string | number | string[] | number[] | null&gt;; required: false; default: string; }; maxWidth: { type: PropType&lt;string | number | string[] | number[] | null&gt;; required: false; default: null; }; padding: { type: PropType&lt;string | number | string[] | number[] | null&gt;; required: false; default: string; }; gap: { type: PropType&lt;string | number | string[] | number[] | null&gt;; required: false; default: string; }; align: { type: PropType&lt;&quot;top-left&quot; | &quot;top-center&quot; | &quot;top-right&quot; | &quot;center-left&quot; | &quot;center-center&quot; | &quot;center-right&quot; | &quot;bottom-left&quot; | &quot;bottom-center&quot; | &quot;bottom-right&quot;&gt;; required: false; default: string; }; overflow: { type: PropType&lt;&quot;visible&quot; | &quot;hidden&quot; | &quot;scroll&quot; | &quot;auto&quot; | &quot;inherit&quot; | &quot;initial&quot; | &quot;unset&quot;&gt;; required: false; default: string; }; }&gt;, {}&gt;, { classes: ComputedRef&lt;string[]&gt;; style: ComputedRef&lt;StyleValue&gt;; }, {}, {}, {}, ComponentOptionsMixin, ComponentOptionsMixin, {}, PublicProps, { align: &quot;top-left&quot; | &quot;top-center&quot; | &quot;top-right&quot; | &quot;center-left&quot; | &quot;center-center&quot; | &quot;center-right&quot; | &quot;bottom-left&quot; | &quot;bottom-center&quot; | &quot;bottom-right&quot;; height: string | number | string[] | number[] | null; width: string | number | string[] | number[] | null; maxWidth: string | number | string[] | number[] | null; padding: string | number | string[] | number[] | null; gap: string | number | string[] | number[] | null; overflow: &quot;visible&quot; | &quot;hidden&quot; | &quot;scroll&quot; | &quot;auto&quot; | &quot;inherit&quot; | &quot;initial&quot; | &quot;unset&quot;; }, true, {}, {}, GlobalComponents, GlobalDirectives, string, {}, any, ComponentProvideOptions, OptionTypesType&lt;{}, {}, {}, {}, {}, {}&gt;, Readonly&lt;ExtractPropTypes&lt;{ height: { type: PropType&lt;string | number | string[] | number[] | null&gt;; required: false; default: string; }; width: { type: PropType&lt;string | number | string[] | number[] | null&gt;; required: false; default: string; }; maxWidth: { type: PropType&lt;string | number | string[] | number[] | null&gt;; required: false; default: null; }; padding: { type: PropType&lt;string | number | string[] | number[] | null&gt;; required: false; default: string; }; gap: { type: PropType&lt;string | number | string[] | number[] | null&gt;; required: false; default: string; }; align: { type: PropType&lt;&quot;top-left&quot; | &quot;top-center&quot; | &quot;top-right&quot; | &quot;center-left&quot; | &quot;center-center&quot; | &quot;center-right&quot; | &quot;bottom-left&quot; | &quot;bottom-center&quot; | &quot;bottom-right&quot;&gt;; required: false; default: string; }; overflow: { type: PropType&lt;&quot;visible&quot; | &quot;hidden&quot; | &quot;scroll&quot; | &quot;auto&quot; | &quot;inherit&quot; | &quot;initial&quot; | &quot;unset&quot;&gt;; required: false; default: string; }; }&gt;&gt; &amp; Readonly&lt;{}&gt;, { classes: ComputedRef&lt;string[]&gt;; style: ComputedRef&lt;StyleValue&gt;; }, {}, {}, {}, { align: &quot;top-left&quot; | &quot;top-center&quot; | &quot;top-right&quot; | &quot;center-left&quot; | &quot;center-center&quot; | &quot;center-right&quot; | &quot;bottom-left&quot; | &quot;bottom-center&quot; | &quot;bottom-right&quot;; height: string | number | string[] | number[] | null; width: string | number | string[] | number[] | null; maxWidth: string | number | string[] | number[] | null; padding: string | number | string[] | number[] | null; gap: string | number | string[] | number[] | null; overflow: &quot;visible&quot; | &quot;hidden&quot; | &quot;scroll&quot; | &quot;auto&quot; | &quot;inherit&quot; | &quot;initial&quot; | &quot;unset&quot;; }&gt; | null;
+  container: CreateComponentPublicInstanceWithMixins&lt;ToResolvedProps&lt;ExtractPropTypes&lt;{ height: { type: PropType&lt;string | number | string[] | number[] | null&gt;; required: false; default: null; }; maxHeight: { type: PropType&lt;string | number | string[] | number[] | null&gt;; required: false; default: null; }; width: { type: PropType&lt;string | number | string[] | number[] | null&gt;; required: false; default: string; }; padding: { type: PropType&lt;string | number | string[] | number[] | null&gt;; required: false; default: string; }; maskHeight: { type: PropType&lt;string | number | string[] | number[] | null&gt;; required: false; default: string; }; scrollOutside: { type: BooleanConstructor; required: false; default: boolean; }; hideVerticalOverflow: { type: BooleanConstructor; required: false; default: boolean; }; hideHorizontalOverflow: { type: BooleanConstructor; required: false; default: boolean; }; disableTopMask: { type: BooleanConstructor; required: false; default: boolean; }; disableBottomMask: { type: BooleanConstructor; required: false; default: boolean; }; alwaysShowScrollbar: { type: BooleanConstructor; required: false; default: boolean; }; style: { type: ObjectConstructor; required: false; }; }&gt;, &quot;scroll&quot;[]&gt;, { fadeOutRef: Ref&lt;HTMLElement | null, HTMLElement | null&gt;; elementId: string; style: ComputedRef&lt;{ [index: string]: string; }&gt;; debounceMasks: () =&gt; void; }, {}, {}, {}, ComponentOptionsMixin, ComponentOptionsMixin, &quot;scroll&quot;[], PublicProps, { height: string | number | string[] | number[] | null; width: string | number | string[] | number[] | null; padding: string | number | string[] | number[] | null; maxHeight: string | number | string[] | number[] | null; maskHeight: string | number | string[] | number[] | null; scrollOutside: boolean; hideVerticalOverflow: boolean; hideHorizontalOverflow: boolean; disableTopMask: boolean; disableBottomMask: boolean; alwaysShowScrollbar: boolean; }, true, {}, {}, GlobalComponents, GlobalDirectives, string, {}, any, ComponentProvideOptions, OptionTypesType&lt;{}, {}, {}, {}, {}, {}&gt;, Readonly&lt;ExtractPropTypes&lt;{ height: { type: PropType&lt;string | number | string[] | number[] | null&gt;; required: false; default: null; }; maxHeight: { type: PropType&lt;string | number | string[] | number[] | null&gt;; required: false; default: null; }; width: { type: PropType&lt;string | number | string[] | number[] | null&gt;; required: false; default: string; }; padding: { type: PropType&lt;string | number | string[] | number[] | null&gt;; required: false; default: string; }; maskHeight: { type: PropType&lt;string | number | string[] | number[] | null&gt;; required: false; default: string; }; scrollOutside: { type: BooleanConstructor; required: false; default: boolean; }; hideVerticalOverflow: { type: BooleanConstructor; required: false; default: boolean; }; hideHorizontalOverflow: { type: BooleanConstructor; required: false; default: boolean; }; disableTopMask: { type: BooleanConstructor; required: false; default: boolean; }; disableBottomMask: { type: BooleanConstructor; required: false; default: boolean; }; alwaysShowScrollbar: { type: BooleanConstructor; required: false; default: boolean; }; style: { type: ObjectConstructor; required: false; }; }&gt;&gt; &amp; Readonly&lt;{ onScroll?: ((...args: any[]) =&gt; any) | undefined; }&gt;, { fadeOutRef: Ref&lt;HTMLElement | null, HTMLElement | null&gt;; elementId: string; style: ComputedRef&lt;{ [index: string]: string; }&gt;; debounceMasks: () =&gt; void; }, {}, {}, {}, { height: string | number | string[] | number[] | null; width: string | number | string[] | number[] | null; padding: string | number | string[] | number[] | null; maxHeight: string | number | string[] | number[] | null; maskHeight: string | number | string[] | number[] | null; scrollOutside: boolean; hideVerticalOverflow: boolean; hideHorizontalOverflow: boolean; disableTopMask: boolean; disableBottomMask: boolean; alwaysShowScrollbar: boolean; }&gt; | null;
+  scrollbar: CreateComponentPublicInstanceWithMixins&lt;ToResolvedProps&lt;ExtractPropTypes&lt;{ height: { type: PropType&lt;string | number | string[] | number[] | null&gt;; required: false; default: null; }; maxHeight: { type: PropType&lt;string | number | string[] | number[] | null&gt;; required: false; default: null; }; width: { type: PropType&lt;string | number | string[] | number[] | null&gt;; required: false; default: string; }; padding: { type: PropType&lt;string | number | string[] | number[] | null&gt;; required: false; default: string; }; maskHeight: { type: PropType&lt;string | number | string[] | number[] | null&gt;; required: false; default: string; }; scrollOutside: { type: BooleanConstructor; required: false; default: boolean; }; hideVerticalOverflow: { type: BooleanConstructor; required: false; default: boolean; }; hideHorizontalOverflow: { type: BooleanConstructor; required: false; default: boolean; }; disableTopMask: { type: BooleanConstructor; required: false; default: boolean; }; disableBottomMask: { type: BooleanConstructor; required: false; default: boolean; }; alwaysShowScrollbar: { type: BooleanConstructor; required: false; default: boolean; }; style: { type: ObjectConstructor; required: false; }; }&gt;, &quot;scroll&quot;[]&gt;, { fadeOutRef: Ref&lt;HTMLElement | null, HTMLElement | null&gt;; elementId: string; style: ComputedRef&lt;{ [index: string]: string; }&gt;; debounceMasks: () =&gt; void; }, {}, {}, {}, ComponentOptionsMixin, ComponentOptionsMixin, &quot;scroll&quot;[], PublicProps, { height: string | number | string[] | number[] | null; width: string | number | string[] | number[] | null; padding: string | number | string[] | number[] | null; maxHeight: string | number | string[] | number[] | null; maskHeight: string | number | string[] | number[] | null; scrollOutside: boolean; hideVerticalOverflow: boolean; hideHorizontalOverflow: boolean; disableTopMask: boolean; disableBottomMask: boolean; alwaysShowScrollbar: boolean; }, true, {}, {}, GlobalComponents, GlobalDirectives, string, {}, any, ComponentProvideOptions, OptionTypesType&lt;{}, {}, {}, {}, {}, {}&gt;, Readonly&lt;ExtractPropTypes&lt;{ height: { type: PropType&lt;string | number | string[] | number[] | null&gt;; required: false; default: null; }; maxHeight: { type: PropType&lt;string | number | string[] | number[] | null&gt;; required: false; default: null; }; width: { type: PropType&lt;string | number | string[] | number[] | null&gt;; required: false; default: string; }; padding: { type: PropType&lt;string | number | string[] | number[] | null&gt;; required: false; default: string; }; maskHeight: { type: PropType&lt;string | number | string[] | number[] | null&gt;; required: false; default: string; }; scrollOutside: { type: BooleanConstructor; required: false; default: boolean; }; hideVerticalOverflow: { type: BooleanConstructor; required: false; default: boolean; }; hideHorizontalOverflow: { type: BooleanConstructor; required: false; default: boolean; }; disableTopMask: { type: BooleanConstructor; required: false; default: boolean; }; disableBottomMask: { type: BooleanConstructor; required: false; default: boolean; }; alwaysShowScrollbar: { type: BooleanConstructor; required: false; default: boolean; }; style: { type: ObjectConstructor; required: false; }; }&gt;&gt; &amp; Readonly&lt;{ onScroll?: ((...args: any[]) =&gt; any) | undefined; }&gt;, { fadeOutRef: Ref&lt;HTMLElement | null, HTMLElement | null&gt;; elementId: string; style: ComputedRef&lt;{ [index: string]: string; }&gt;; debounceMasks: () =&gt; void; }, {}, {}, {}, { height: string | number | string[] | number[] | null; width: string | number | string[] | number[] | null; padding: string | number | string[] | number[] | null; maxHeight: string | number | string[] | number[] | null; maskHeight: string | number | string[] | number[] | null; scrollOutside: boolean; hideVerticalOverflow: boolean; hideHorizontalOverflow: boolean; disableTopMask: boolean; disableBottomMask: boolean; alwaysShowScrollbar: boolean; }&gt; | null;
+  anchor: HTMLElement | null;
+  anchorBox: { x: number; y: number; width: string | number; height: string | number; scrollMarginTop: number; } | null;
+  anchorStyle: { [key: string]: string; };
+  classes: string[];
+  rootHeight: string | number | string[] | number[] | null;
+  scrollerHeight: string | number;
+  followsParentScroll: boolean;
+  scrollerScrollOutside: boolean;
+  anchorInRoot: boolean;
+  anchorInStage: boolean;
+  stageVars: () =&gt; { &quot;--fs-virtual-grid-offset&quot;: string; };
+  horizontalOverflow: boolean;
+  renderedItems: ({ row: number; } &amp; { key: string | number; index: number; item: any; })[];
+  rowStyles: StyleValue[];
+  containerStyle: StyleValue;
+  refresh: () =&gt; void;
+  onScroll: (event: Event) =&gt; void;
+  onStageScroll: (event: Event) =&gt; void;
+  onScrollbarScroll: () =&gt; void;
+  scrollToIndex: (index: number, options?: Partial&lt;VirtualScrollOptions&gt;) =&gt; Promise&lt;void&gt;;
+}
+```</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Default</span>
+                <span class="badge info">incomplete example</span>
+              </div>
+              
+              
+              
+              <div class="snippet-warning">No static snippet: the `render` function could not be resolved statically.</div>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Fill</span>
+                <span class="badge info">incomplete example</span>
+              </div>
+              
+              
+              
+              <div class="snippet-warning">No static snippet: the `render` function could not be resolved statically.</div>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">In Page</span>
+                <span class="badge info">incomplete example</span>
+              </div>
+              
+              
+              
+              <div class="snippet-warning">No static snippet: the `render` function could not be resolved statically.</div>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">In Entity View</span>
+                <span class="badge info">incomplete example</span>
+              </div>
+              
+              
+              
+              <div class="snippet-warning">No static snippet: the `render` function could not be resolved statically.</div>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">In Fade Out</span>
+                <span class="badge info">incomplete example</span>
+              </div>
+              
+              
+              
+              <div class="snippet-warning">No static snippet: the `render` function could not be resolved statically.</div>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Wide Columns</span>
+                <span class="badge info">incomplete example</span>
+              </div>
+              
+              
+              
+              <div class="snippet-warning">No static snippet: the `render` function could not be resolved statically.</div>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Wide Columns In Fade Out</span>
+                <span class="badge info">incomplete example</span>
+              </div>
+              
+              
+              
+              <div class="snippet-warning">No static snippet: the `render` function could not be resolved statically.</div>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Scroll To Index</span>
+                <span class="badge info">incomplete example</span>
+              </div>
+              
+              
+              
+              <div class="snippet-warning">No static snippet: the `render` function could not be resolved statically.</div>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Scroll To Index In Page</span>
+                <span class="badge info">incomplete example</span>
+              </div>
+              
+              
+              
+              <div class="snippet-warning">No static snippet: the `render` function could not be resolved statically.</div>
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
+  id="shared-components-virtuals-virtualrow"
+  class="card 
+  no-error
+  has-info
+  no-story-error
+  has-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="FSVirtualRow">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> FSVirtualRow</h2>
+      <div class="badges">
+        <label for="c-205-shared-components-virtuals-virtualrow-props" class="badge ok as-toggle">API description</label>
+        <label for="c-205-shared-components-virtuals-virtualrow-info" class="badge info as-toggle">2 infos</label>
+        <label for="c-205-shared-components-virtuals-virtualrow-stories" class="badge ok as-toggle">6 stories · 6 incomplete</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./src/stories/shared/virtuals/VirtualRow.stories.ts">shared-components-virtuals-virtualrow · ./src/stories/shared/virtuals/VirtualRow.stories.ts</div>
+    
+    
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="c-205-shared-components-virtuals-virtualrow-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-205-shared-components-virtuals-virtualrow-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  <input id="c-205-shared-components-virtuals-virtualrow-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
+    </div>
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">Specify an @import jsdoc tag on your component or your stories meta such as @import import { FSVirtualRow } from &#39;my-design-system&#39;;</div>
+    </div>
+        </div>
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">API description</span>
+              <span class="badge ok">vue3</span>
+            </div>
+            <pre><code>## Props
+
+```
+export type FSVirtualRowProps = {
+  /** @default null */
+  width?: string | number | string[] | number[] | null;
+  /** @default 0 */
+  gap?: number;
+  /** @default true */
+  scrollOutside?: boolean;
+  /** @default false */
+  reactiveSize?: boolean;
+  /** @default &quot;id&quot; */
+  itemKey?: VirtualItemKey;
+  /** @default [] */
+  scrollableParentSelectors?: string[];
+  /** @default 50 */
+  bufferWidth?: number;
+  items: any[];
+  itemWidth: VirtualItemSize;
+}
+```
+
+## Slots
+
+Each slot is typed with the props it passes to its content.
+
+```
+export type FSVirtualRowSlots = {
+  item: {};
+}
+```
+
+## Exposed
+
+Available on the component instance through a template ref.
+
+```
+export type FSVirtualRowExposed = {
+  props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ items: { type: PropType&lt;any[]&gt;; required: true; }; itemWidth: { type: PropType&lt;VirtualItemSize&gt;; required: true; }; reactiveSize: { type: BooleanConstructor; required: false; default: boolean; }; itemKey: { type: PropType&lt;VirtualItemKey&gt;; required: false; default: string; }; gap: { type: NumberConstructor; required: false; default: number; }; width: { type: PropType&lt;string | number | string[] | number[] | null&gt;; required: false; default: null; }; bufferWidth: { type: NumberConstructor; required: false; default: number; }; scrollOutside: { type: BooleanConstructor; required: false; default: boolean; }; scrollableParentSelectors: { type: PropType&lt;string[]&gt;; required: false; default: () =&gt; never[]; }; }&gt;&gt; &amp; Readonly&lt;{}&gt; &amp; {}&gt;;
+  anchor: HTMLElement | null;
+  anchorBox: { x: number; y: number; width: string | number; height: string | number; scrollMarginTop: number; } | null;
+  anchorStyle: { [key: string]: string; };
+  scrollToIndex: (index: number, options?: Partial&lt;VirtualScrollOptions&gt;) =&gt; Promise&lt;void&gt;;
+  root: CreateComponentPublicInstanceWithMixins&lt;ToResolvedProps&lt;ExtractPropTypes&lt;{ height: { type: PropType&lt;string | number | string[] | number[] | null&gt;; required: false; default: string; }; width: { type: PropType&lt;string | number | string[] | number[] | null&gt;; required: false; default: string; }; padding: { type: PropType&lt;string | number | string[] | number[] | null&gt;; required: false; default: string; }; gap: { type: PropType&lt;string | number | string[] | number[] | null&gt;; required: false; default: string; }; align: { type: PropType&lt;&quot;top-left&quot; | &quot;top-center&quot; | &quot;top-right&quot; | &quot;center-left&quot; | &quot;center-center&quot; | &quot;center-right&quot; | &quot;bottom-left&quot; | &quot;bottom-center&quot; | &quot;bottom-right&quot;&gt;; required: false; default: string; }; overflow: { type: PropType&lt;&quot;visible&quot; | &quot;hidden&quot; | &quot;scroll&quot; | &quot;auto&quot; | &quot;inherit&quot; | &quot;initial&quot; | &quot;unset&quot;&gt;; required: false; default: string; }; wrap: { type: BooleanConstructor; required: false; default: boolean; }; }&gt;, {}&gt;, { style: ComputedRef&lt;StyleValue&gt;; classes: ComputedRef&lt;string[]&gt;; }, {}, {}, {}, ComponentOptionsMixin, ComponentOptionsMixin, {}, PublicProps, { align: &quot;top-left&quot; | &quot;top-center&quot; | &quot;top-right&quot; | &quot;center-left&quot; | &quot;center-center&quot; | &quot;center-right&quot; | &quot;bottom-left&quot; | &quot;bottom-center&quot; | &quot;bottom-right&quot;; height: string | number | string[] | number[] | null; width: string | number | string[] | number[] | null; padding: string | number | string[] | number[] | null; gap: string | number | string[] | number[] | null; overflow: &quot;visible&quot; | &quot;hidden&quot; | &quot;scroll&quot; | &quot;auto&quot; | &quot;inherit&quot; | &quot;initial&quot; | &quot;unset&quot;; wrap: boolean; }, true, {}, {}, GlobalComponents, GlobalDirectives, string, {}, any, ComponentProvideOptions, OptionTypesType&lt;{}, {}, {}, {}, {}, {}&gt;, Readonly&lt;ExtractPropTypes&lt;{ height: { type: PropType&lt;string | number | string[] | number[] | null&gt;; required: false; default: string; }; width: { type: PropType&lt;string | number | string[] | number[] | null&gt;; required: false; default: string; }; padding: { type: PropType&lt;string | number | string[] | number[] | null&gt;; required: false; default: string; }; gap: { type: PropType&lt;string | number | string[] | number[] | null&gt;; required: false; default: string; }; align: { type: PropType&lt;&quot;top-left&quot; | &quot;top-center&quot; | &quot;top-right&quot; | &quot;center-left&quot; | &quot;center-center&quot; | &quot;center-right&quot; | &quot;bottom-left&quot; | &quot;bottom-center&quot; | &quot;bottom-right&quot;&gt;; required: false; default: string; }; overflow: { type: PropType&lt;&quot;visible&quot; | &quot;hidden&quot; | &quot;scroll&quot; | &quot;auto&quot; | &quot;inherit&quot; | &quot;initial&quot; | &quot;unset&quot;&gt;; required: false; default: string; }; wrap: { type: BooleanConstructor; required: false; default: boolean; }; }&gt;&gt; &amp; Readonly&lt;{}&gt;, { style: ComputedRef&lt;StyleValue&gt;; classes: ComputedRef&lt;string[]&gt;; }, {}, {}, {}, { align: &quot;top-left&quot; | &quot;top-center&quot; | &quot;top-right&quot; | &quot;center-left&quot; | &quot;center-center&quot; | &quot;center-right&quot; | &quot;bottom-left&quot; | &quot;bottom-center&quot; | &quot;bottom-right&quot;; height: string | number | string[] | number[] | null; width: string | number | string[] | number[] | null; padding: string | number | string[] | number[] | null; gap: string | number | string[] | number[] | null; overflow: &quot;visible&quot; | &quot;hidden&quot; | &quot;scroll&quot; | &quot;auto&quot; | &quot;inherit&quot; | &quot;initial&quot; | &quot;unset&quot;; wrap: boolean; }&gt; | null;
+  rootWidth: string | number | string[] | number[];
+  renderedItems: ({ x: number; y: number; width: number; height: string; } &amp; { key: string | number; index: number; item: any; })[];
+  itemStyles: StyleValue[];
+  containerStyle: StyleValue;
+  onScroll: (event: Event) =&gt; void;
+  refresh: () =&gt; void;
+}
+```</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Default</span>
+                <span class="badge info">incomplete example</span>
+              </div>
+              
+              
+              
+              <div class="snippet-warning">No static snippet: the `render` function could not be resolved statically.</div>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Fill</span>
+                <span class="badge info">incomplete example</span>
+              </div>
+              
+              
+              
+              <div class="snippet-warning">No static snippet: the `render` function could not be resolved statically.</div>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">In Entity View</span>
+                <span class="badge info">incomplete example</span>
+              </div>
+              
+              
+              
+              <div class="snippet-warning">No static snippet: the `render` function could not be resolved statically.</div>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">In Fade Out</span>
+                <span class="badge info">incomplete example</span>
+              </div>
+              
+              
+              
+              <div class="snippet-warning">No static snippet: the `render` function could not be resolved statically.</div>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Nested</span>
+                <span class="badge info">incomplete example</span>
+              </div>
+              
+              
+              
+              <div class="snippet-warning">No static snippet: the `render` function could not be resolved statically.</div>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Scroll To Index</span>
+                <span class="badge info">incomplete example</span>
+              </div>
+              
+              
+              
+              <div class="snippet-warning">No static snippet: the `render` function could not be resolved statically.</div>
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
+  id="shared-components-virtuals-virtualwrap"
+  class="card 
+  no-error
+  has-info
+  no-story-error
+  has-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="FSVirtualWrap">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> FSVirtualWrap</h2>
+      <div class="badges">
+        <label for="c-206-shared-components-virtuals-virtualwrap-props" class="badge ok as-toggle">API description</label>
+        <label for="c-206-shared-components-virtuals-virtualwrap-info" class="badge info as-toggle">2 infos</label>
+        <label for="c-206-shared-components-virtuals-virtualwrap-stories" class="badge ok as-toggle">8 stories · 8 incomplete</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./src/stories/shared/virtuals/VirtualWrap.stories.ts">shared-components-virtuals-virtualwrap · ./src/stories/shared/virtuals/VirtualWrap.stories.ts</div>
+    
+    
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="c-206-shared-components-virtuals-virtualwrap-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-206-shared-components-virtuals-virtualwrap-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  <input id="c-206-shared-components-virtuals-virtualwrap-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
+    </div>
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">Specify an @import jsdoc tag on your component or your stories meta such as @import import { FSVirtualWrap } from &#39;my-design-system&#39;;</div>
+    </div>
+        </div>
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">API description</span>
+              <span class="badge ok">vue3</span>
+            </div>
+            <pre><code>## Props
+
+```
+export type FSVirtualWrapProps = {
+  /** @default null */
+  height?: string | number | string[] | number[] | null;
+  /** @default 0 */
+  gap?: number;
+  /** @default true */
+  scrollOutside?: boolean;
+  /** @default 50 */
+  itemHeight?: number;
+  /** @default &quot;id&quot; */
+  itemKey?: VirtualItemKey;
+  /** @default 50 */
+  bufferHeight?: number;
+  /** @default [] */
+  scrollableParentSelectors?: string[];
+  /** @default 150 */
+  itemWidth?: number;
+  items: any[];
+}
+```
+
+## Slots
+
+Each slot is typed with the props it passes to its content.
+
+```
+export type FSVirtualWrapSlots = {
+  item: {};
+}
+```
+
+## Exposed
+
+Available on the component instance through a template ref.
+
+```
+export type FSVirtualWrapExposed = {
+  props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ items: { type: PropType&lt;any[]&gt;; required: true; }; itemKey: { type: PropType&lt;VirtualItemKey&gt;; required: false; default: string; }; itemWidth: { type: NumberConstructor; required: false; default: number; }; itemHeight: { type: NumberConstructor; required: false; default: number; }; gap: { type: NumberConstructor; required: false; default: number; }; height: { type: PropType&lt;string | number | string[] | number[] | null&gt;; required: false; default: null; }; bufferHeight: { type: NumberConstructor; required: false; default: number; }; scrollOutside: { type: BooleanConstructor; required: false; default: boolean; }; scrollableParentSelectors: { type: PropType&lt;string[]&gt;; required: false; default: () =&gt; never[]; }; }&gt;&gt; &amp; Readonly&lt;{}&gt; &amp; {}&gt;;
+  anchor: HTMLElement | null;
+  anchorBox: { x: number; y: number; width: string | number; height: string | number; scrollMarginTop: number; } | null;
+  anchorStyle: { [key: string]: string; };
+  scrollToIndex: (index: number, options?: Partial&lt;VirtualScrollOptions&gt;) =&gt; Promise&lt;void&gt;;
+  root: CreateComponentPublicInstanceWithMixins&lt;ToResolvedProps&lt;ExtractPropTypes&lt;{ height: { type: PropType&lt;string | number | string[] | number[] | null&gt;; required: false; default: string; }; width: { type: PropType&lt;string | number | string[] | number[] | null&gt;; required: false; default: string; }; maxWidth: { type: PropType&lt;string | number | string[] | number[] | null&gt;; required: false; default: null; }; padding: { type: PropType&lt;string | number | string[] | number[] | null&gt;; required: false; default: string; }; gap: { type: PropType&lt;string | number | string[] | number[] | null&gt;; required: false; default: string; }; align: { type: PropType&lt;&quot;top-left&quot; | &quot;top-center&quot; | &quot;top-right&quot; | &quot;center-left&quot; | &quot;center-center&quot; | &quot;center-right&quot; | &quot;bottom-left&quot; | &quot;bottom-center&quot; | &quot;bottom-right&quot;&gt;; required: false; default: string; }; overflow: { type: PropType&lt;&quot;visible&quot; | &quot;hidden&quot; | &quot;scroll&quot; | &quot;auto&quot; | &quot;inherit&quot; | &quot;initial&quot; | &quot;unset&quot;&gt;; required: false; default: string; }; }&gt;, {}&gt;, { classes: ComputedRef&lt;string[]&gt;; style: ComputedRef&lt;StyleValue&gt;; }, {}, {}, {}, ComponentOptionsMixin, ComponentOptionsMixin, {}, PublicProps, { align: &quot;top-left&quot; | &quot;top-center&quot; | &quot;top-right&quot; | &quot;center-left&quot; | &quot;center-center&quot; | &quot;center-right&quot; | &quot;bottom-left&quot; | &quot;bottom-center&quot; | &quot;bottom-right&quot;; height: string | number | string[] | number[] | null; width: string | number | string[] | number[] | null; maxWidth: string | number | string[] | number[] | null; padding: string | number | string[] | number[] | null; gap: string | number | string[] | number[] | null; overflow: &quot;visible&quot; | &quot;hidden&quot; | &quot;scroll&quot; | &quot;auto&quot; | &quot;inherit&quot; | &quot;initial&quot; | &quot;unset&quot;; }, true, {}, {}, GlobalComponents, GlobalDirectives, string, {}, any, ComponentProvideOptions, OptionTypesType&lt;{}, {}, {}, {}, {}, {}&gt;, Readonly&lt;ExtractPropTypes&lt;{ height: { type: PropType&lt;string | number | string[] | number[] | null&gt;; required: false; default: string; }; width: { type: PropType&lt;string | number | string[] | number[] | null&gt;; required: false; default: string; }; maxWidth: { type: PropType&lt;string | number | string[] | number[] | null&gt;; required: false; default: null; }; padding: { type: PropType&lt;string | number | string[] | number[] | null&gt;; required: false; default: string; }; gap: { type: PropType&lt;string | number | string[] | number[] | null&gt;; required: false; default: string; }; align: { type: PropType&lt;&quot;top-left&quot; | &quot;top-center&quot; | &quot;top-right&quot; | &quot;center-left&quot; | &quot;center-center&quot; | &quot;center-right&quot; | &quot;bottom-left&quot; | &quot;bottom-center&quot; | &quot;bottom-right&quot;&gt;; required: false; default: string; }; overflow: { type: PropType&lt;&quot;visible&quot; | &quot;hidden&quot; | &quot;scroll&quot; | &quot;auto&quot; | &quot;inherit&quot; | &quot;initial&quot; | &quot;unset&quot;&gt;; required: false; default: string; }; }&gt;&gt; &amp; Readonly&lt;{}&gt;, { classes: ComputedRef&lt;string[]&gt;; style: ComputedRef&lt;StyleValue&gt;; }, {}, {}, {}, { align: &quot;top-left&quot; | &quot;top-center&quot; | &quot;top-right&quot; | &quot;center-left&quot; | &quot;center-center&quot; | &quot;center-right&quot; | &quot;bottom-left&quot; | &quot;bottom-center&quot; | &quot;bottom-right&quot;; height: string | number | string[] | number[] | null; width: string | number | string[] | number[] | null; maxWidth: string | number | string[] | number[] | null; padding: string | number | string[] | number[] | null; gap: string | number | string[] | number[] | null; overflow: &quot;visible&quot; | &quot;hidden&quot; | &quot;scroll&quot; | &quot;auto&quot; | &quot;inherit&quot; | &quot;initial&quot; | &quot;unset&quot;; }&gt; | null;
+  renderedItems: ({ x: number; y: number; width: number; height: number; } &amp; { key: string | number; index: number; item: any; })[];
+  itemStyles: StyleValue[];
+  containerStyle: StyleValue;
+  onScroll: (event: Event) =&gt; void;
+  refresh: () =&gt; void;
+}
+```</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Default</span>
+                <span class="badge info">incomplete example</span>
+              </div>
+              
+              
+              
+              <div class="snippet-warning">No static snippet: the `render` function could not be resolved statically.</div>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Few Items</span>
+                <span class="badge info">incomplete example</span>
+              </div>
+              
+              
+              
+              <div class="snippet-warning">No static snippet: the `render` function could not be resolved statically.</div>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Fill</span>
+                <span class="badge info">incomplete example</span>
+              </div>
+              
+              
+              
+              <div class="snippet-warning">No static snippet: the `render` function could not be resolved statically.</div>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">In Page</span>
+                <span class="badge info">incomplete example</span>
+              </div>
+              
+              
+              
+              <div class="snippet-warning">No static snippet: the `render` function could not be resolved statically.</div>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">In Entity View</span>
+                <span class="badge info">incomplete example</span>
+              </div>
+              
+              
+              
+              <div class="snippet-warning">No static snippet: the `render` function could not be resolved statically.</div>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">In Fade Out</span>
+                <span class="badge info">incomplete example</span>
+              </div>
+              
+              
+              
+              <div class="snippet-warning">No static snippet: the `render` function could not be resolved statically.</div>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Nested</span>
+                <span class="badge info">incomplete example</span>
+              </div>
+              
+              
+              
+              <div class="snippet-warning">No static snippet: the `render` function could not be resolved statically.</div>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Scroll To Index</span>
+                <span class="badge info">incomplete example</span>
+              </div>
+              
+              
+              
+              <div class="snippet-warning">No static snippet: the `render` function could not be resolved statically.</div>
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
   id="shared-components-widgetstandardoptions"
   class="card 
   no-error
@@ -45324,9 +46153,9 @@ export type FSUserTileUIExposed = {
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> FSWidgetStandardOptions</h2>
       <div class="badges">
-        <label for="c-203-shared-components-widgetstandardoptions-props" class="badge ok as-toggle">API description</label>
-        <label for="c-203-shared-components-widgetstandardoptions-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-203-shared-components-widgetstandardoptions-stories" class="badge ok as-toggle">3 stories</label>
+        <label for="c-207-shared-components-widgetstandardoptions-props" class="badge ok as-toggle">API description</label>
+        <label for="c-207-shared-components-widgetstandardoptions-info" class="badge info as-toggle">2 infos</label>
+        <label for="c-207-shared-components-widgetstandardoptions-stories" class="badge ok as-toggle">3 stories</label>
         
         
       </div>
@@ -45339,11 +46168,11 @@ export type FSUserTileUIExposed = {
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-203-shared-components-widgetstandardoptions-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-203-shared-components-widgetstandardoptions-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-207-shared-components-widgetstandardoptions-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-207-shared-components-widgetstandardoptions-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-203-shared-components-widgetstandardoptions-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-207-shared-components-widgetstandardoptions-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -45605,9 +46434,9 @@ export default defineComponent({
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> FSWidgetTemplateCardUI</h2>
       <div class="badges">
-        <label for="c-204-shared-components-widgettemplatecard-props" class="badge ok as-toggle">API description</label>
-        <label for="c-204-shared-components-widgettemplatecard-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-204-shared-components-widgettemplatecard-stories" class="badge ok as-toggle">3 stories</label>
+        <label for="c-208-shared-components-widgettemplatecard-props" class="badge ok as-toggle">API description</label>
+        <label for="c-208-shared-components-widgettemplatecard-info" class="badge info as-toggle">2 infos</label>
+        <label for="c-208-shared-components-widgettemplatecard-stories" class="badge ok as-toggle">3 stories</label>
         
         
       </div>
@@ -45620,11 +46449,11 @@ export default defineComponent({
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-204-shared-components-widgettemplatecard-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-204-shared-components-widgettemplatecard-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-208-shared-components-widgettemplatecard-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-208-shared-components-widgettemplatecard-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-204-shared-components-widgettemplatecard-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-208-shared-components-widgettemplatecard-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -45753,9 +46582,9 @@ import FSWidgetTemplateCardUI from &#39;@dative-gpi/foundation-shared-components
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> FSWrapGroup</h2>
       <div class="badges">
-        <label for="c-205-shared-components-global-containers-wrapgroup-props" class="badge ok as-toggle">API description</label>
-        <label for="c-205-shared-components-global-containers-wrapgroup-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-205-shared-components-global-containers-wrapgroup-stories" class="badge ok as-toggle">1 story</label>
+        <label for="c-209-shared-components-global-containers-wrapgroup-props" class="badge ok as-toggle">API description</label>
+        <label for="c-209-shared-components-global-containers-wrapgroup-info" class="badge info as-toggle">2 infos</label>
+        <label for="c-209-shared-components-global-containers-wrapgroup-stories" class="badge ok as-toggle">1 story</label>
         
         
       </div>
@@ -45768,11 +46597,11 @@ import FSWidgetTemplateCardUI from &#39;@dative-gpi/foundation-shared-components
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-205-shared-components-global-containers-wrapgroup-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-205-shared-components-global-containers-wrapgroup-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-209-shared-components-global-containers-wrapgroup-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-209-shared-components-global-containers-wrapgroup-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-205-shared-components-global-containers-wrapgroup-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-209-shared-components-global-containers-wrapgroup-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -45876,9 +46705,9 @@ import FSWrapGroup from &#39;@dative-gpi/foundation-shared-components/components
     <div class="title">
       <h2><span class="status-dot dot-err"></span> Layout</h2>
       <div class="badges">
-        <label for="c-206-shared-components-global-layout-err" class="badge err as-toggle">API error</label>
-        <label for="c-206-shared-components-global-layout-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-206-shared-components-global-layout-stories" class="badge ok as-toggle">3 stories</label>
+        <label for="c-210-shared-components-global-layout-err" class="badge err as-toggle">API error</label>
+        <label for="c-210-shared-components-global-layout-info" class="badge info as-toggle">2 infos</label>
+        <label for="c-210-shared-components-global-layout-stories" class="badge ok as-toggle">3 stories</label>
         
         
       </div>
@@ -45890,9 +46719,9 @@ import FSWrapGroup from &#39;@dative-gpi/foundation-shared-components/components
   </div>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
-  <input id="c-206-shared-components-global-layout-err" class="tg tg-err" type="checkbox" hidden />
-  <input id="c-206-shared-components-global-layout-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-206-shared-components-global-layout-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-210-shared-components-global-layout-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-210-shared-components-global-layout-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-210-shared-components-global-layout-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
   
@@ -46435,9 +47264,9 @@ export const Compositions: Story = {
     <div class="title">
       <h2><span class="status-dot dot-err"></span> useCountUp</h2>
       <div class="badges">
-        <label for="c-207-shared-animations-usecountup-err" class="badge err as-toggle">API error</label>
-        <label for="c-207-shared-animations-usecountup-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-207-shared-animations-usecountup-stories" class="badge ok as-toggle">2 stories</label>
+        <label for="c-211-shared-animations-usecountup-err" class="badge err as-toggle">API error</label>
+        <label for="c-211-shared-animations-usecountup-info" class="badge info as-toggle">2 infos</label>
+        <label for="c-211-shared-animations-usecountup-stories" class="badge ok as-toggle">2 stories</label>
         
         
       </div>
@@ -46449,9 +47278,9 @@ export const Compositions: Story = {
   </div>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
-  <input id="c-207-shared-animations-usecountup-err" class="tg tg-err" type="checkbox" hidden />
-  <input id="c-207-shared-animations-usecountup-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-207-shared-animations-usecountup-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-211-shared-animations-usecountup-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-211-shared-animations-usecountup-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-211-shared-animations-usecountup-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
   
@@ -48255,6 +49084,89 @@ The rest of this Storybook documents the latest `main`. An application pinned to
 what it shows yet: check here since which version a prop, an event or a behaviour exists.
 
 ## Next version (unreleased, after 1.1.40)
+
+### Virtual lists: `FSVirtualCol`, `FSVirtualRow`, `FSVirtualWrap`, `FSVirtualGrid` ([#591](https://github.com/Dative-GPI/foundation-shared-ui/pull/591))
+
+Four new components render only the items in view, plus a margin (`bufferHeight`). In Chromium with the CPU slowed down
+4 times, a list of 100,000 items mounts in about 120 ms and scrolls at 60 frames per second:
+
+- `FSVirtualCol`: items one under the other, `itemHeight` a number or a function of the item;
+- `FSVirtualRow`: items side by side, `itemWidth` a number or a function of the item;
+- `FSVirtualWrap`: tiles of `itemWidth` × `itemHeight` in rows, stretched to fill the width;
+- `FSVirtualGrid`: a table with `columns`, rows of `rowHeight`, and a header that stays at the top. Columns wider than
+  the list scroll horizontally.
+
+The list scrolls inside itself (`height`), inside an `FSFadeOut`, or with the page. A scroll container of your own is
+found through `scrollableParentSelectors`. Each item gets a key from its `itemKey` field (default `id`), from an
+`itemKey` function, or one generated once per object. An item added or removed in the middle therefore does not
+re-render the others. `scrollToIndex(index, { align, smooth })` brings an item into view, scrolling the list and the
+page around it. Stories under `Shared/Components/Virtuals` (`…-virtualcol--scroll-to-index`, `…-virtualgrid--in-page`…).
+
+```vue
+&lt;FSVirtualCol
+  :items=&quot;devices&quot;
+  :itemHeight=&quot;deviceHeight&quot;
+  :gap=&quot;8&quot;
+  height=&quot;fill&quot;
+&gt;
+  &lt;template #item=&quot;{ item, height }&quot;&gt;
+    &lt;FSCard :height=&quot;height&quot; width=&quot;100%&quot;&gt;
+      &lt;FSText&gt;{{ item.label }}&lt;/FSText&gt;
+    &lt;/FSCard&gt;
+  &lt;/template&gt;
+&lt;/FSVirtualCol&gt;
+```
+
+```ts
+// Declared once in setup: a function written in the template would be a new one at each render, and would lay out
+// the whole list again.
+const deviceHeight = (device: DeviceOrganisationInfos) =&gt; device.alerts.length ? 100 : 50;
+```
+
+When `itemHeight` or `itemWidth` is a function, it is read again when the list changes: an item added, removed or
+replaced. A field changed in place (`device.alerts.push(alert)`) does not move the items. Pass `reactiveSize` to follow
+such changes, at the cost of a reactive proxy and a dependency per item (story `…-virtualcol--reactive-size`). Chromium
+caps a scrolling height at 33,554,432 px: past about 670,000 rows of 50 px, the end of a list cannot be reached.
+
+`useElementPosition` and `useVirtualAnchor` (`@dative-gpi/foundation-shared-components/composables`) and the
+`utils/virtuals` functions are exported for these components. Nothing to do: no application uses them yet.
+
+### `FSFadeOut` no longer fades its edges ([#591](https://github.com/Dative-GPI/foundation-shared-ui/pull/591))
+
+- The content no longer fades out at the top and bottom edges: the mask is gone. `disableTopMask`, `disableBottomMask`
+  and `maskHeight` are still accepted and have no effect.
+- A change of size is no longer animated.
+- Like the vertical scrollbar on the right, the horizontal one now sits under the content when the scrollbar is outside
+  (`scrollOutside`, not on a touch screen). As `hideHorizontalOverflow` hides the horizontal overflow and its scrollbar,
+  the new `hideVerticalOverflow` hides the vertical ones.
+- The new `alwaysShowScrollbar` shows the scrollbars without hovering (with a mouse).
+
+To check in your application: the 22 files of DAT-Foundation and the 3 of X-Controls that use `FSFadeOut` lose the
+fade. The `:disableTopMask` and `:disableBottomMask` of `BaseDrawer`, `SubgroupingFilterWidget` and `FBaseDashboard`
+can go.
+
+### `v-css-vars`: change a style without re-rendering the component ([#805](https://github.com/Dative-GPI/foundation-shared-ui/pull/805))
+
+A computed style read in a render (`:style=&quot;{ transform: … }&quot;`) re-renders the whole component on each change. This is
+costly for a position that follows the mouse or the scroll. The new directive `v-css-vars`
+(`@dative-gpi/foundation-shared-components/directives`) takes a function that returns CSS variables. It follows that
+function itself, like `v-show`, and writes the variables on the element without re-rendering the component; `null`
+removes a variable. Story `shared-directives-cssvars--default`.
+
+```vue
+&lt;FSCard
+  v-css-vars=&quot;positionVars&quot;
+  style=&quot;transform: translateX(var(--position))&quot;
+/&gt;
+```
+
+```ts
+// In setup: the directive follows `position` and writes the variable again, without re-rendering the component.
+const positionVars = () =&gt; ({ &quot;--position&quot;: sizeToVar(position.value) });
+```
+
+Declare it in the component (`directives: { cssVars: vCssVars }`). Nothing to do: it is new. A component that writes
+a style straight into the DOM to avoid a re-render, like the dashboards of DAT-Foundation, can use it instead.
 
 ### Undeclared attributes reach a component once ([#761](https://github.com/Dative-GPI/foundation-shared-ui/pull/761))
 

@@ -1,0 +1,52 @@
+{
+  "components": {
+    "shared-components-virtuals-virtualwrap": {
+      "id": "shared-components-virtuals-virtualwrap",
+      "name": "FSVirtualWrap",
+      "path": "./src/stories/shared/virtuals/VirtualWrap.stories.ts",
+      "stories": {
+        "shared-components-virtuals-virtualwrap--default": {
+          "id": "shared-components-virtuals-virtualwrap--default",
+          "name": "Default",
+          "warning": "No static snippet: the `render` function could not be resolved statically."
+        },
+        "shared-components-virtuals-virtualwrap--few-items": {
+          "id": "shared-components-virtuals-virtualwrap--few-items",
+          "name": "Few Items",
+          "warning": "No static snippet: the `render` function could not be resolved statically."
+        },
+        "shared-components-virtuals-virtualwrap--fill": {
+          "id": "shared-components-virtuals-virtualwrap--fill",
+          "name": "Fill",
+          "warning": "No static snippet: the `render` function could not be resolved statically."
+        },
+        "shared-components-virtuals-virtualwrap--in-page": {
+          "id": "shared-components-virtuals-virtualwrap--in-page",
+          "name": "In Page",
+          "warning": "No static snippet: the `render` function could not be resolved statically."
+        },
+        "shared-components-virtuals-virtualwrap--in-entity-view": {
+          "id": "shared-components-virtuals-virtualwrap--in-entity-view",
+          "name": "In Entity View",
+          "warning": "No static snippet: the `render` function could not be resolved statically."
+        },
+        "shared-components-virtuals-virtualwrap--in-fade-out": {
+          "id": "shared-components-virtuals-virtualwrap--in-fade-out",
+          "name": "In Fade Out",
+          "warning": "No static snippet: the `render` function could not be resolved statically."
+        },
+        "shared-components-virtuals-virtualwrap--nested": {
+          "id": "shared-components-virtuals-virtualwrap--nested",
+          "name": "Nested",
+          "warning": "No static snippet: the `render` function could not be resolved statically."
+        },
+        "shared-components-virtuals-virtualwrap--scroll-to-index": {
+          "id": "shared-components-virtuals-virtualwrap--scroll-to-index",
+          "name": "Scroll To Index",
+          "warning": "No static snippet: the `render` function could not be resolved statically."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

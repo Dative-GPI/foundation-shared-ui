@@ -1,0 +1,42 @@
+{
+  "components": {
+    "shared-components-virtuals-virtualrow": {
+      "id": "shared-components-virtuals-virtualrow",
+      "name": "FSVirtualRow",
+      "path": "./src/stories/shared/virtuals/VirtualRow.stories.ts",
+      "stories": {
+        "shared-components-virtuals-virtualrow--default": {
+          "id": "shared-components-virtuals-virtualrow--default",
+          "name": "Default",
+          "warning": "No static snippet: the `render` function could not be resolved statically."
+        },
+        "shared-components-virtuals-virtualrow--fill": {
+          "id": "shared-components-virtuals-virtualrow--fill",
+          "name": "Fill",
+          "warning": "No static snippet: the `render` function could not be resolved statically."
+        },
+        "shared-components-virtuals-virtualrow--in-entity-view": {
+          "id": "shared-components-virtuals-virtualrow--in-entity-view",
+          "name": "In Entity View",
+          "warning": "No static snippet: the `render` function could not be resolved statically."
+        },
+        "shared-components-virtuals-virtualrow--in-fade-out": {
+          "id": "shared-components-virtuals-virtualrow--in-fade-out",
+          "name": "In Fade Out",
+          "warning": "No static snippet: the `render` function could not be resolved statically."
+        },
+        "shared-components-virtuals-virtualrow--nested": {
+          "id": "shared-components-virtuals-virtualrow--nested",
+          "name": "Nested",
+          "warning": "No static snippet: the `render` function could not be resolved statically."
+        },
+        "shared-components-virtuals-virtualrow--scroll-to-index": {
+          "id": "shared-components-virtuals-virtualrow--scroll-to-index",
+          "name": "Scroll To Index",
+          "warning": "No static snippet: the `render` function could not be resolved statically."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

@@ -30,6 +30,26 @@
             "declarations": []
           },
           {
+            "name": "style",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "unknown",
+            "schema": "unknown",
+            "declarations": []
+          },
+          {
+            "name": "class",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "unknown",
+            "schema": "unknown",
+            "declarations": []
+          },
+          {
             "name": "key",
             "global": true,
             "description": "",
@@ -247,26 +267,6 @@
                 }
               ]
             },
-            "declarations": []
-          },
-          {
-            "name": "class",
-            "global": true,
-            "description": "",
-            "tags": [],
-            "required": false,
-            "type": "unknown",
-            "schema": "unknown",
-            "declarations": []
-          },
-          {
-            "name": "style",
-            "global": true,
-            "description": "",
-            "tags": [],
-            "required": false,
-            "type": "unknown",
-            "schema": "unknown",
             "declarations": []
           }
         ],

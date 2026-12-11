@@ -1,0 +1,702 @@
+{
+  "components": {
+    "tests-virtuals-benchmark": {
+      "id": "tests-virtuals-benchmark",
+      "name": "VirtualsBenchmark",
+      "path": "./src/stories/shared/virtuals/benchmark/VirtualsBenchmark.stories.ts",
+      "jsDocTags": {},
+      "vueComponentMeta": {
+        "exportName": "default",
+        "displayName": "VirtualsBenchmark",
+        "name": "VirtualsBenchmark",
+        "type": 1,
+        "props": [
+          {
+            "name": "pageMode",
+            "global": false,
+            "default": "false",
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "boolean | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "boolean | undefined",
+              "schema": [
+                "undefined",
+                "false",
+                "true"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "variable",
+            "global": false,
+            "default": "false",
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "boolean | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "boolean | undefined",
+              "schema": [
+                "undefined",
+                "false",
+                "true"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "style",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "unknown",
+            "schema": "unknown",
+            "declarations": []
+          },
+          {
+            "name": "class",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "unknown",
+            "schema": "unknown",
+            "declarations": []
+          },
+          {
+            "name": "count",
+            "global": false,
+            "description": "",
+            "tags": [],
+            "required": true,
+            "type": "number",
+            "schema": "number",
+            "declarations": []
+          },
+          {
+            "name": "implementation",
+            "global": false,
+            "description": "",
+            "tags": [],
+            "required": true,
+            "type": "BenchmarkImplementation",
+            "schema": {
+              "kind": "enum",
+              "type": "BenchmarkImplementation",
+              "schema": [
+                "\"fs-virtual\"",
+                "\"virtua\"",
+                "\"tanstack\"",
+                "\"vue-virtual-scroller\"",
+                "\"vuetify\"",
+                "\"fs-data-table\"",
+                "\"v-for\""
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "key",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "PropertyKey | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "PropertyKey | undefined",
+              "schema": [
+                "undefined",
+                "string",
+                "number",
+                "symbol"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "ref",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "VNodeRef | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "VNodeRef | undefined",
+              "schema": [
+                "undefined",
+                "string",
+                "Ref<any, any>",
+                {
+                  "kind": "event",
+                  "type": "(ref: Element | ComponentPublicInstance<{}, {}, {}, {}, {}, {}, {}, {}, false, ComponentOptionsBase<any, any, any, any, any, any, any, any, any, {}, {}, string, {}, {}, {}, string, ComponentProvideOptions>, ... 4 more ..., any> | null, refs: Record<...>): void"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "ref_for",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "boolean | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "boolean | undefined",
+              "schema": [
+                "undefined",
+                "false",
+                "true"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "ref_key",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "string | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "string | undefined",
+              "schema": [
+                "undefined",
+                "string"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "onVue:beforeMount",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "VNodeMountHook | VNodeMountHook[] | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "VNodeMountHook | VNodeMountHook[] | undefined",
+              "schema": [
+                "undefined",
+                {
+                  "kind": "event",
+                  "type": "(vnode: VNode<RendererNode, RendererElement, { [key: string]: any; }>): void"
+                },
+                {
+                  "kind": "array",
+                  "type": "VNodeMountHook[]"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "onVue:mounted",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "VNodeMountHook | VNodeMountHook[] | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "VNodeMountHook | VNodeMountHook[] | undefined",
+              "schema": [
+                "undefined",
+                {
+                  "kind": "event",
+                  "type": "(vnode: VNode<RendererNode, RendererElement, { [key: string]: any; }>): void"
+                },
+                {
+                  "kind": "array",
+                  "type": "VNodeMountHook[]"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "onVue:beforeUpdate",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "VNodeUpdateHook | VNodeUpdateHook[] | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "VNodeUpdateHook | VNodeUpdateHook[] | undefined",
+              "schema": [
+                "undefined",
+                {
+                  "kind": "event",
+                  "type": "(vnode: VNode<RendererNode, RendererElement, { [key: string]: any; }>, oldVNode: VNode<RendererNode, RendererElement, { ...; }>): void"
+                },
+                {
+                  "kind": "array",
+                  "type": "VNodeUpdateHook[]"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "onVue:updated",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "VNodeUpdateHook | VNodeUpdateHook[] | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "VNodeUpdateHook | VNodeUpdateHook[] | undefined",
+              "schema": [
+                "undefined",
+                {
+                  "kind": "event",
+                  "type": "(vnode: VNode<RendererNode, RendererElement, { [key: string]: any; }>, oldVNode: VNode<RendererNode, RendererElement, { ...; }>): void"
+                },
+                {
+                  "kind": "array",
+                  "type": "VNodeUpdateHook[]"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "onVue:beforeUnmount",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "VNodeMountHook | VNodeMountHook[] | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "VNodeMountHook | VNodeMountHook[] | undefined",
+              "schema": [
+                "undefined",
+                {
+                  "kind": "event",
+                  "type": "(vnode: VNode<RendererNode, RendererElement, { [key: string]: any; }>): void"
+                },
+                {
+                  "kind": "array",
+                  "type": "VNodeMountHook[]"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "onVue:unmounted",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "VNodeMountHook | VNodeMountHook[] | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "VNodeMountHook | VNodeMountHook[] | undefined",
+              "schema": [
+                "undefined",
+                {
+                  "kind": "event",
+                  "type": "(vnode: VNode<RendererNode, RendererElement, { [key: string]: any; }>): void"
+                },
+                {
+                  "kind": "array",
+                  "type": "VNodeMountHook[]"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "kind",
+            "global": false,
+            "description": "",
+            "tags": [],
+            "required": true,
+            "type": "BenchmarkKind",
+            "schema": {
+              "kind": "enum",
+              "type": "BenchmarkKind",
+              "schema": [
+                "\"wrap\"",
+                "\"grid\"",
+                "\"list\""
+              ]
+            },
+            "declarations": []
+          }
+        ],
+        "events": [],
+        "slots": [],
+        "exposed": [
+          {
+            "name": "props",
+            "type": "LooseRequired<Readonly<ExtractPropTypes<{ kind: { type: PropType<BenchmarkKind>; required: true; }; implementation: { type: PropType<BenchmarkImplementation>; required: true; }; count: { type: NumberConstructor; required: true; }; pageMode: { type: BooleanConstructor; required: false; default: boolean; }; variable: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{}> & {}>",
+            "description": "",
+            "tags": [],
+            "schema": "LooseRequired<Readonly<ExtractPropTypes<{ kind: { type: PropType<BenchmarkKind>; required: true; }; implementation: { type: PropType<BenchmarkImplementation>; required: true; }; count: { type: NumberConstructor; required: true; }; pageMode: { type: BooleanConstructor; required: false; default: boolean; }; variable: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{}> & {}>",
+            "declarations": []
+          },
+          {
+            "name": "root",
+            "type": "HTMLElement | null",
+            "description": "",
+            "tags": [],
+            "schema": {
+              "kind": "enum",
+              "type": "HTMLElement | null",
+              "schema": [
+                "null",
+                {
+                  "kind": "object",
+                  "type": "HTMLElement"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "rootStyle",
+            "type": "{ width: string; }",
+            "description": "",
+            "tags": [],
+            "schema": {
+              "kind": "object",
+              "type": "{ width: string; }"
+            },
+            "declarations": []
+          },
+          {
+            "name": "mounted",
+            "type": "boolean",
+            "description": "",
+            "tags": [],
+            "schema": {
+              "kind": "enum",
+              "type": "boolean",
+              "schema": [
+                "false",
+                "true"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "items",
+            "type": "{ [x: string]: string | boolean; id: string; label: string; large: boolean; }[]",
+            "description": "",
+            "tags": [],
+            "schema": {
+              "kind": "array",
+              "type": "{ [x: string]: string | boolean; id: string; label: string; large: boolean; }[]"
+            },
+            "declarations": []
+          },
+          {
+            "name": "result",
+            "type": "string",
+            "description": "",
+            "tags": [],
+            "schema": "string",
+            "declarations": []
+          },
+          {
+            "name": "mount",
+            "type": "() => Promise<number | null>",
+            "description": "",
+            "tags": [],
+            "schema": {
+              "kind": "event",
+              "type": "(): Promise<number | null>"
+            },
+            "declarations": []
+          },
+          {
+            "name": "insertFirst",
+            "type": "() => Promise<number | null>",
+            "description": "",
+            "tags": [],
+            "schema": {
+              "kind": "event",
+              "type": "(): Promise<number | null>"
+            },
+            "declarations": []
+          },
+          {
+            "name": "reload",
+            "type": "() => Promise<number | null>",
+            "description": "",
+            "tags": [],
+            "schema": {
+              "kind": "event",
+              "type": "(): Promise<number | null>"
+            },
+            "declarations": []
+          }
+        ],
+        "sourceFiles": "src/stories/shared/virtuals/benchmark/VirtualsBenchmark.vue"
+      },
+      "argTypes": {
+        "pageMode": {
+          "name": "pageMode",
+          "description": "",
+          "type": {
+            "name": "boolean",
+            "required": false
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "props"
+          }
+        },
+        "variable": {
+          "name": "variable",
+          "description": "",
+          "type": {
+            "name": "boolean",
+            "required": false
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "props"
+          }
+        },
+        "count": {
+          "name": "count",
+          "description": "",
+          "type": {
+            "name": "number",
+            "required": true
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "category": "props"
+          }
+        },
+        "implementation": {
+          "name": "implementation",
+          "description": "",
+          "type": {
+            "name": "enum",
+            "value": [
+              "fs-virtual",
+              "virtua",
+              "tanstack",
+              "vue-virtual-scroller",
+              "vuetify",
+              "fs-data-table",
+              "v-for"
+            ],
+            "required": true
+          },
+          "table": {
+            "type": {
+              "summary": "BenchmarkImplementation"
+            },
+            "category": "props"
+          }
+        },
+        "kind": {
+          "name": "kind",
+          "description": "",
+          "type": {
+            "name": "enum",
+            "value": [
+              "wrap",
+              "grid",
+              "list"
+            ],
+            "required": true
+          },
+          "table": {
+            "type": {
+              "summary": "BenchmarkKind"
+            },
+            "category": "props"
+          }
+        },
+        "props": {
+          "name": "props",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "LooseRequired<Readonly<ExtractPropTypes<{ kind: { type: PropType<BenchmarkKind>; required: true; }; implementation: { type: PropType<BenchmarkImplementation>; required: true; }; count: { type: NumberConstructor; required: true; }; pageMode: { type: BooleanConstructor; required: false; default: boolean; }; variable: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{}> & {}>"
+          },
+          "table": {
+            "type": {
+              "summary": "LooseRequired<Readonly<ExtractPropTypes<{ kind: { type: PropType<BenchmarkKind>; required: true; }; implementation: { type: PropType<BenchmarkImplementation>; required: true; }; count: { type: NumberConstructor; required: true; }; pageMode: { type: BooleanConstructor; required: false; default: boolean; }; variable: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{}> & {}>"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "root": {
+          "name": "root",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "HTMLElement | null"
+          },
+          "table": {
+            "type": {
+              "summary": "HTMLElement | null"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "rootStyle": {
+          "name": "rootStyle",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "{ width: string; }"
+          },
+          "table": {
+            "type": {
+              "summary": "{ width: string; }"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "mounted": {
+          "name": "mounted",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "items": {
+          "name": "items",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "{ [x: string]: string | boolean; id: string; label: string; large: boolean; }[]"
+          },
+          "table": {
+            "type": {
+              "summary": "{ [x: string]: string | boolean; id: string; label: string; large: boolean; }[]"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "result": {
+          "name": "result",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "mount": {
+          "name": "mount",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "() => Promise<number | null>"
+          },
+          "table": {
+            "type": {
+              "summary": "() => Promise<number | null>"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "insertFirst": {
+          "name": "insertFirst",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "() => Promise<number | null>"
+          },
+          "table": {
+            "type": {
+              "summary": "() => Promise<number | null>"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "reload": {
+          "name": "reload",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "() => Promise<number | null>"
+          },
+          "table": {
+            "type": {
+              "summary": "() => Promise<number | null>"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        }
+      },
+      "apiDescription": "## Props\n\n```\nexport type VirtualsBenchmarkProps = {\n  /** @default false */\n  pageMode?: boolean;\n  /** @default false */\n  variable?: boolean;\n  count: number;\n  implementation: BenchmarkImplementation;\n  kind: BenchmarkKind;\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type VirtualsBenchmarkExposed = {\n  props: LooseRequired<Readonly<ExtractPropTypes<{ kind: { type: PropType<BenchmarkKind>; required: true; }; implementation: { type: PropType<BenchmarkImplementation>; required: true; }; count: { type: NumberConstructor; required: true; }; pageMode: { type: BooleanConstructor; required: false; default: boolean; }; variable: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{}> & {}>;\n  root: HTMLElement | null;\n  rootStyle: { width: string; };\n  mounted: boolean;\n  items: { [x: string]: string | boolean; id: string; label: string; large: boolean; }[];\n  result: string;\n  mount: () => Promise<number | null>;\n  insertFirst: () => Promise<number | null>;\n  reload: () => Promise<number | null>;\n}\n```",
+      "renderer": "vue3"
+    }
+  }
+}

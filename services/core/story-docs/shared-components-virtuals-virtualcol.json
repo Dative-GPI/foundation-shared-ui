@@ -1,0 +1,52 @@
+{
+  "components": {
+    "shared-components-virtuals-virtualcol": {
+      "id": "shared-components-virtuals-virtualcol",
+      "name": "FSVirtualCol",
+      "path": "./src/stories/shared/virtuals/VirtualCol.stories.ts",
+      "stories": {
+        "shared-components-virtuals-virtualcol--default": {
+          "id": "shared-components-virtuals-virtualcol--default",
+          "name": "Default",
+          "warning": "No static snippet: the `render` function could not be resolved statically."
+        },
+        "shared-components-virtuals-virtualcol--fill": {
+          "id": "shared-components-virtuals-virtualcol--fill",
+          "name": "Fill",
+          "warning": "No static snippet: the `render` function could not be resolved statically."
+        },
+        "shared-components-virtuals-virtualcol--in-page": {
+          "id": "shared-components-virtuals-virtualcol--in-page",
+          "name": "In Page",
+          "warning": "No static snippet: the `render` function could not be resolved statically."
+        },
+        "shared-components-virtuals-virtualcol--in-entity-view": {
+          "id": "shared-components-virtuals-virtualcol--in-entity-view",
+          "name": "In Entity View",
+          "warning": "No static snippet: the `render` function could not be resolved statically."
+        },
+        "shared-components-virtuals-virtualcol--in-fade-out": {
+          "id": "shared-components-virtuals-virtualcol--in-fade-out",
+          "name": "In Fade Out",
+          "warning": "No static snippet: the `render` function could not be resolved statically."
+        },
+        "shared-components-virtuals-virtualcol--nested": {
+          "id": "shared-components-virtuals-virtualcol--nested",
+          "name": "Nested",
+          "warning": "No static snippet: the `render` function could not be resolved statically."
+        },
+        "shared-components-virtuals-virtualcol--scroll-to-index": {
+          "id": "shared-components-virtuals-virtualcol--scroll-to-index",
+          "name": "Scroll To Index",
+          "warning": "No static snippet: the `render` function could not be resolved statically."
+        },
+        "shared-components-virtuals-virtualcol--reactive-size": {
+          "id": "shared-components-virtuals-virtualcol--reactive-size",
+          "name": "Reactive Size",
+          "warning": "No static snippet: the `render` function could not be resolved statically."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}
