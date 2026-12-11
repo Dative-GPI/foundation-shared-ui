@@ -15,5 +15,5 @@ export const REMOVE_CONNECTIVITY_ALERT = "RemoveConnectivityAlert";
 
 export const CREATE_NOTIFICATION = "CreateNotification";
 
-// Hub NLP des dashboard-builders (`DashboardBuildersHub.EventInvoke` côté back)
-export const DASHBOARD_BUILDER_EVENT = "nlp.event";
+// NLP chat sessions hub (`Topics.CHAT_SESSION_EVENT_INVOKE` on the back end)
+export const CHAT_SESSION_EVENT = "ChatSessionEvent";

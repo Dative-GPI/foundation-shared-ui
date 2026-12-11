@@ -1,20 +1,20 @@
 /**
- * `customType` de l'événement chatbot portant un dashboard généré : se rend via le slot
- * `#custom-dashboard-ready` de `FSChatBot`, avec le dashboard en `payload`.
+ * `customType` of the chatbot event carrying a generated dashboard: rendered through the
+ * `#custom-dashboard-ready` slot of `FSChatBot`, with the whole `content` (label + dashboard) as `payload`.
  */
 export const DASHBOARD_READY = "dashboard-ready";
 
 /**
- * Au-delà de ce délai sans aucun événement, on considère que le moteur ne répondra plus
- * et on rend la main à l'utilisateur. Seul l'affichage est débloqué : le tour peut
- * toujours être en cours côté back.
+ * After this delay without any event, the engine is considered unresponsive and control
+ * is given back to the user. Only the display is unlocked: the turn may still be running
+ * on the back end.
  */
 export const INACTIVITY_TIMEOUT_MS = 60_000;
 
 /**
- * Libellés par défaut des outils du moteur, affichés pendant que l'IA travaille.
- * Clé = `LlmName` de l'outil côté back ; la clé de traduction est
- * `page.analysis.tool.{nom-en-kebab-case}`.
+ * Default labels of the engine tools, shown while the AI is working.
+ * Key = the tool `TOOL_NAME` on the back end; the translation key is
+ * `page.analysis.tool.{kebab-case-name}`.
  */
 export const TOOL_LABELS: Record<string, string> = {
   "explore_population": "Exploring your devices",
@@ -31,7 +31,8 @@ export const TOOL_LABELS: Record<string, string> = {
   "move_widget": "Moving a widget",
   "remove_widget": "Removing a widget",
   "configure_chart_widget": "Configuring a chart",
-  "configure_control_widget": "Configuring a control widget",
+  "configure_date_picker_widget": "Configuring a period picker",
+  "configure_entity_picker_widget": "Configuring a device picker",
   "configure_text_widget": "Configuring a text widget",
   "present_dashboard": "Building the dashboard"
 };
