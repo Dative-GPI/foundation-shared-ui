@@ -116,6 +116,12 @@
         variant="icon"
         :disabled="true"
       />
+      <FSButton
+        label="+3"
+        appendIcon="mdi-chevron-down"
+        iconSize="16px"
+        variant="icon"
+      />
     </FSRow>
   </FSCol>
 </template>

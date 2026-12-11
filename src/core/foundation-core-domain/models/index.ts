@@ -7,11 +7,14 @@ export * from "./chartOrganisationTypes";
 export * from "./chartOrganisations";
 export * from "./charts";
 export * from "./chatBudgets";
+export * from "./chatSessionMessages";
+export * from "./chatSessions";
 export * from "./comments";
 export * from "./connectivityAlerts";
 export * from "./connectivityScenarios";
 export * from "./customProperties";
 export * from "./customPropertyValues";
+export * from "./dashboardBuilders";
 export * from "./dashboardDatePresets";                 // No service
 export * from "./dashboardEntityPresets";               // No service
 export * from "./dashboardExplorerElements";

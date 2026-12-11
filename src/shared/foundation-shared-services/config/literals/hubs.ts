@@ -14,3 +14,6 @@ export const UPDATE_CONNECTIVITY_ALERT = "UpdateConnectivityAlert";
 export const REMOVE_CONNECTIVITY_ALERT = "RemoveConnectivityAlert";
 
 export const CREATE_NOTIFICATION = "CreateNotification";
+
+// NLP chat sessions hub (`Topics.CHAT_SESSION_EVENT_INVOKE` on the back end)
+export const CHAT_SESSION_EVENT = "ChatSessionEvent";

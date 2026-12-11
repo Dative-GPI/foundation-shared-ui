@@ -69,7 +69,7 @@
           align="bottom-center"
         >
           <template
-            v-for="(event, index) in props.events"
+            v-for="({ event, previousEvents }, index) in groupedEvents"
             :key="index"
           >
             <FSChatbotUserMessage
@@ -83,6 +83,7 @@
             <FSChatbotToolMessage
               v-else-if="event.type === ChatbotEventType.BotToolMessage"
               :event="event"
+              :previousEvents="previousEvents"
             />
             <slot
               v-else-if="event.type === ChatbotEventType.Custom"
@@ -190,9 +191,9 @@
 </template>
 
 <script lang="ts">
-import { defineComponent, nextTick, onMounted, ref, watch, type ComponentPublicInstance, type PropType } from "vue";
+import { computed, defineComponent, nextTick, onMounted, ref, watch, type ComponentPublicInstance, type PropType } from "vue";
 
-import { CardVariants, type ChatbotEvent, ChatbotEventType, type ChatbotSuggestion, ColorEnum } from "@dative-gpi/foundation-shared-components/models";
+import { CardVariants, type ChatbotEvent, ChatbotEventType, type ChatbotMessageEvent, type ChatbotSuggestion, ColorEnum } from "@dative-gpi/foundation-shared-components/models";
 
 import FSChatbotSuggestions from "./FSChatbotSuggestions.vue";
 import FSChatbotUserMessage from "./FSChatbotUserMessage.vue";
@@ -271,6 +272,22 @@ export default defineComponent({
   setup(props, { emit }) {
     const scrollContainer = ref<ComponentPublicInstance | null>(null);
 
+    // Consecutive tool messages collapse into the last one, the previous ones go to its menu.
+    const groupedEvents = computed(() => {
+      const groups: { event: ChatbotEvent, previousEvents: ChatbotMessageEvent[] }[] = [];
+      for (const event of props.events) {
+        const last = groups[groups.length - 1];
+        if (event.type === ChatbotEventType.BotToolMessage && last?.event.type === ChatbotEventType.BotToolMessage) {
+          last.previousEvents.push(last.event);
+          last.event = event;
+        }
+        else {
+          groups.push({ event, previousEvents: [] });
+        }
+      }
+      return groups;
+    });
+
     const scrollToBottom = () => {
       const element = scrollContainer.value?.$el as HTMLElement | undefined;
       if (element) {
@@ -299,6 +316,7 @@ export default defineComponent({
       props,
       ChatbotEventType,
       scrollContainer,
+      groupedEvents,
       CardVariants,
       ColorEnum,
       onPressEnter
