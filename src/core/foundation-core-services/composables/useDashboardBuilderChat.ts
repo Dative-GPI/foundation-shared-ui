@@ -2,32 +2,36 @@ import { onUnmounted, ref } from "vue";
 
 import { useTranslations as useTranslationsProvider } from "@dative-gpi/bones-ui/composables";
 import { type ChatbotEvent, ChatbotEventType } from "@dative-gpi/foundation-shared-components/models";
+import { getError } from "@dative-gpi/foundation-shared-components/utils";
 import { ChatMessageRole } from "@dative-gpi/foundation-shared-domain/enums";
 import {
+  type ChatSessionEvent,
+  ChatSessionEventType,
   type DashboardBuilderContents,
   DashboardBuilderContentsType,
   type DashboardBuilderDashboardDTO,
-  type DashboardBuilderDashboardReadyContents,
-  type DashboardBuilderEvent,
-  DashboardBuilderEventType
+  type DashboardBuilderDashboardReadyContents
 } from "@dative-gpi/foundation-core-domain/models";
 
-import { useCreateDashboardBuilder, useCreateDashboardBuilderMessage, useDashboardBuilder, useDashboardBuilderHub } from "./services/useDashboardBuilders";
+import { useChatSessionMessages, useCreateChatSessionMessage } from "./services/useChatSessionMessages";
+import { useChatSessionsHub, useCreateChatSession } from "./services/useChatSessions";
 import { DASHBOARD_BUILDERS } from "../config/literals";
 
 export const useDashboardBuilderChat = () => {
   const { $tr } = useTranslationsProvider();
-  const { fetch: createDashboardBuilder } = useCreateDashboardBuilder();
-  const { fetch: createDashboardBuilderMessage } = useCreateDashboardBuilderMessage();
-  const { get: getDashboardBuilder } = useDashboardBuilder();
-  const { connected, connect, disconnect } = useDashboardBuilderHub();
+  const { create: createChatSession } = useCreateChatSession();
+  const { create: createChatSessionMessage } = useCreateChatSessionMessage();
+  const { getMany: getChatSessionMessages } = useChatSessionMessages();
+  const { connected, connect, disconnect } = useChatSessionsHub();
 
-  const builderId = ref<string | null>(null);
+  const chatSessionId = ref<string | null>(null);
   const events = ref<ChatbotEvent[]>([]);
   const dashboard = ref<DashboardBuilderDashboardDTO | null>(null);
+  // Label of the first dashboard produced, like the session label on the back end: never overwritten.
+  const label = ref<string | null>(null);
   const thinking = ref(false);
 
-  // Hors `ref` : le timer n'est pas un état de rendu.
+  // Not a `ref`: the timer is not render state.
   let inactivityTimeout: ReturnType<typeof setTimeout> | null = null;
 
   const stopThinking = () => {
@@ -38,7 +42,7 @@ export const useDashboardBuilderChat = () => {
     }
   };
 
-  // Relancé à chaque signe d'activité du moteur : on ne rend la main qu'après un silence prolongé.
+  // Restarted on every sign of engine activity: control is only given back after a long silence.
   const startThinking = () => {
     thinking.value = true;
     if (inactivityTimeout !== null) {
@@ -47,43 +51,55 @@ export const useDashboardBuilderChat = () => {
     inactivityTimeout = setTimeout(stopThinking, DASHBOARD_BUILDERS.INACTIVITY_TIMEOUT_MS);
   };
 
-  const toChatbotEvent = (contents: DashboardBuilderContents | null, fromUser: boolean, timestamp: number): ChatbotEvent | null => {
-    switch (contents?.type) {
+  const toChatbotEvent = (content: DashboardBuilderContents | null, fromUser: boolean, timestamp: number): ChatbotEvent | null => {
+    switch (content?.type) {
       case DashboardBuilderContentsType.Text:
         return {
           type: fromUser ? ChatbotEventType.UserMessage : ChatbotEventType.BotMessage,
-          content: contents.content,
+          content: content.content,
           timestamp
         };
       case DashboardBuilderContentsType.ToolCall:
         return {
           type: ChatbotEventType.BotToolMessage,
-          content: $tr(`page.analysis.tool.${contents.name.replace(/_/g, "-")}`, DASHBOARD_BUILDERS.TOOL_LABELS[contents.name] ?? contents.name),
+          content: $tr(`page.analysis.tool.${content.name.replace(/_/g, "-")}`, DASHBOARD_BUILDERS.TOOL_LABELS[content.name] ?? content.name),
           timestamp
         };
       case DashboardBuilderContentsType.DashboardReady:
         return {
           type: ChatbotEventType.Custom,
           customType: DASHBOARD_BUILDERS.DASHBOARD_READY,
-          payload: contents.dashboard,
+          payload: content,
           timestamp
         };
+      case DashboardBuilderContentsType.TurnFailed: {
+        const error = getError(content.code);
+        return {
+          type: ChatbotEventType.BotMessage,
+          content: $tr(error.code, error.default),
+          timestamp
+        };
+      }
       default:
         return null;
     }
   };
 
-  const onEvent = (event: DashboardBuilderEvent) => {
-    const chatbotEvent = toChatbotEvent(event.contents, event.type === DashboardBuilderEventType.UserMessage, Date.now());
+  const onEvent = (event: ChatSessionEvent) => {
+    const chatbotEvent = toChatbotEvent(event.content, event.type === ChatSessionEventType.UserMessage, Date.now());
     if (chatbotEvent) {
       events.value.push(chatbotEvent);
     }
 
-    if (event.contents?.type === DashboardBuilderContentsType.DashboardReady) {
-      dashboard.value = event.contents.dashboard;
+    if (event.content?.type === DashboardBuilderContentsType.DashboardReady) {
+      dashboard.value = event.content.dashboard;
+      if (!label.value && event.content.label) {
+        label.value = event.content.label;
+      }
     }
 
-    if (event.type === DashboardBuilderEventType.AssistantText) {
+    // An assistant text or a failure ends the turn; any other event means the engine is still working.
+    if (event.type === ChatSessionEventType.AssistantText || event.type === ChatSessionEventType.TurnFailed) {
       stopThinking();
     }
     else {
@@ -92,22 +108,22 @@ export const useDashboardBuilderChat = () => {
   };
 
   const load = async (id: string) => {
-    const builder = await getDashboardBuilder(id);
-    const messages = builder.value?.messages ?? [];
+    const messages = (await getChatSessionMessages({ chatSessionId: id })).value;
 
     events.value = messages
-      .map(message => toChatbotEvent(message.contents, message.role === ChatMessageRole.User, message.createdAt))
+      .map(message => toChatbotEvent(message.content, message.role === ChatMessageRole.User, message.timestamp))
       .filter((chatbotEvent): chatbotEvent is ChatbotEvent => chatbotEvent !== null);
 
-    const dashboardReady = [...messages]
-      .reverse()
-      .map(message => message.contents)
-      .find((contents): contents is DashboardBuilderDashboardReadyContents => contents?.type === DashboardBuilderContentsType.DashboardReady);
-    dashboard.value = dashboardReady?.dashboard ?? null;
+    const dashboardReadies = messages
+      .map(message => message.content)
+      .filter((content): content is DashboardBuilderDashboardReadyContents => content?.type === DashboardBuilderContentsType.DashboardReady);
+    dashboard.value = dashboardReadies[dashboardReadies.length - 1]?.dashboard ?? null;
+    label.value = dashboardReadies.find(content => !!content.label)?.label ?? null;
 
     const lastMessage = messages[messages.length - 1];
     const turnEnded = !lastMessage
-      || (lastMessage.role === ChatMessageRole.Assistant && lastMessage.contents?.type === DashboardBuilderContentsType.Text);
+      || (lastMessage.role === ChatMessageRole.Assistant && lastMessage.content?.type === DashboardBuilderContentsType.Text)
+      || lastMessage.content?.type === DashboardBuilderContentsType.TurnFailed;
     if (turnEnded) {
       stopThinking();
     }
@@ -115,15 +131,16 @@ export const useDashboardBuilderChat = () => {
 
   const attach = async (id: string) => {
     await connect(id, onEvent, () => load(id));
-    builderId.value = id;
+    chatSessionId.value = id;
   };
 
   const reset = async () => {
     await disconnect();
     stopThinking();
-    builderId.value = null;
+    chatSessionId.value = null;
     events.value = [];
     dashboard.value = null;
+    label.value = null;
   };
 
   const open = async (id: string) => {
@@ -140,14 +157,11 @@ export const useDashboardBuilderChat = () => {
 
     startThinking();
     try {
-      if (!builderId.value) {
-        const created = await createDashboardBuilder();
-        if (!created.value) {
-          throw new Error("Dashboard builder creation returned no session");
-        }
-        await attach(created.value.id);
+      if (!chatSessionId.value) {
+        const chatSession = await createChatSession({});
+        await attach(chatSession.value.id);
       }
-      await createDashboardBuilderMessage(builderId.value!, { text: prompt });
+      await createChatSessionMessage({ chatSessionId: chatSessionId.value!, text: prompt });
       return true;
     }
     catch {
@@ -166,10 +180,11 @@ export const useDashboardBuilderChat = () => {
   });
 
   return {
-    builderId,
+    chatSessionId,
     connected,
     events,
     dashboard,
+    label,
     thinking,
     open,
     reset,
