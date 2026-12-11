@@ -50,7 +50,8 @@
       <div
         class="fs-virtual-grid__body"
       >
-        <div 
+        <div
+          v-css-vars="() => ({ '--fs-virtual-grid-offset': sizeToVar(-stageOffset) })"
           class="fs-virtual-grid__container"
         >
           <div
@@ -103,7 +104,9 @@
 import { ref, computed, defineComponent, watch, type PropType, type StyleValue } from "vue";
 import { useColors, useElementPosition, useVirtualAnchor, type VirtualScrollOptions } from "@dative-gpi/foundation-shared-components/composables";
 import { ColorEnum } from "@dative-gpi/foundation-shared-components/models";
-import { isInWindow, sizeToVar, varToSize, virtualItemKey, type VirtualItemKey } from "@dative-gpi/foundation-shared-components/utils";
+import { axisLayout, indexesInWindow, placeItems, sizeToVar, varToSize, type VirtualItemKey } from "@dative-gpi/foundation-shared-components/utils";
+
+import { vCssVars } from "@dative-gpi/foundation-shared-components/directives";
 
 import FSFadeOut from "@dative-gpi/foundation-shared-components/components/FSFadeOut.vue";
 import FSCol from "@dative-gpi/foundation-shared-components/components/FSCol.vue";
@@ -113,6 +116,9 @@ export default defineComponent({
   components: {
     FSFadeOut,
     FSCol
+  },
+  directives: {
+    cssVars: vCssVars
   },
   props: {
     items: {
@@ -175,6 +181,8 @@ export default defineComponent({
     const scrollbar = ref<typeof FSFadeOut | null>(null);
     // Hauteur de la zone qui défile et décalage de son contenu, quand la grille défile avec la page ou un FSFadeOut parent.
     const stageHeight = ref(0);
+    // Le décalage change à chaque défilement, après le rendu : `v-css-vars` l'écrit sur le seul conteneur des lignes,
+    // sans second rendu de la grille.
     const stageOffset = ref(0);
     const scrollbarHeight = ref(0);
     // Position horizontale que la synchronisation vient d'écrire dans la scène et dans la barre.
@@ -218,29 +226,16 @@ export default defineComponent({
       return { absTop, absBottom };
     });
 
-    const computedItems = computed(() => {
-      if (!props.items.length) {
-        return [];
-      }
-
-      return props.items.map((item, index) => {
-        return {
-          key: virtualItemKey(item, props.itemKey),
-          row: index,
-          index,
-          item: item
-        }
-      });
-    });
+    // Toutes les lignes ont la même hauteur : leur position se calcule, rien n'est stocké par ligne.
+    const layout = computed(() => axisLayout(props.items, props.rowHeight, varToSize(props.gap), false));
 
     // Position de chaque ligne à l'écran comme si toutes étaient rendues : sous l'en-tête, en haut de la grille.
     // Quand la grille défile avec son parent, son propre défilement vertical reste à 0.
     const renderedItems = computed(() => {
       const { absTop, absBottom } = visibleWindow.value;
-
-      return computedItems.value.filter((item) => {
-        return isInWindow(top.value + headerSize.value + item.row * rowSize.value - scrollTop.value, props.rowHeight, absTop, absBottom);
-      })
+      const offset = top.value + headerSize.value - scrollTop.value;
+      const { first, end } = indexesInWindow(layout.value, absTop - offset, absBottom - offset);
+      return placeItems(props.items, props.itemKey, first, end, index => ({ row: index }));
     });
 
     const columnsWidth = computed(() => {
@@ -272,7 +267,6 @@ export default defineComponent({
 
     const containerStyle = computed(() : StyleValue => ({
       "--fs-virtual-grid-sticky-top": sizeToVar(varToSize(props.topOffset)),
-      "--fs-virtual-grid-offset": sizeToVar(-stageOffset.value),
       "--fs-virtual-grid-rows-count": props.items.length.toString(),
       "--fs-virtual-grid-row-height": sizeToVar(props.rowHeight),
       "--fs-virtual-grid-template-columns": columnsWidth.value.map(size => sizeToVar(size)).join(" "),
@@ -330,14 +324,13 @@ export default defineComponent({
     // Amène l'item `index` dans la zone visible, même s'il n'est pas rendu ; ne fait rien hors de la liste.
     // L'ancre est dans la hauteur totale de la grille quand elle défile avec son parent, dans son contenu sinon.
     const scrollToIndex = async (index: number, options: Partial<VirtualScrollOptions> = {}): Promise<void> => {
-      const item = computedItems.value[index];
-      if (!item) {
+      if (index < 0 || index >= props.items.length) {
         return;
       }
       // Sous l'en-tête, à la position horizontale actuelle, qui ne change pas.
       await scrollToBox({
         x: followsParentScroll.value ? 0 : scrollLeft.value,
-        y: headerSize.value + item.row * rowSize.value,
+        y: headerSize.value + index * rowSize.value,
         width: 1,
         height: props.rowHeight,
         scrollMarginTop: headerSize.value + (followsParentScroll.value ? varToSize(props.topOffset) : 0)
@@ -352,6 +345,7 @@ export default defineComponent({
       props,
       root,
       container,
+      stageOffset,
       scrollbar,
       anchor,
       anchorBox,
@@ -363,6 +357,7 @@ export default defineComponent({
       horizontalOverflow,
       renderedItems,
       containerStyle,
+      sizeToVar,
       refresh,
       onScroll,
       onStageScroll,

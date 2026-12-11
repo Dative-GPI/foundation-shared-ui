@@ -1,3 +1,5 @@
+import { toRaw } from "vue";
+
 import { uuidv4 } from "@dative-gpi/bones-ui/tools";
 
 /** Une taille fixe, ou calculée pour chaque item (la taille est rarement un champ de l'objet). */
@@ -31,54 +33,119 @@ export const virtualItemKey = (item: object, itemKey: VirtualItemKey): string | 
   return key;
 };
 
-const sizeOf = (size: VirtualItemSize, item: any): number => typeof size === "function" ? size(item) : size;
+/**
+ * Mise en page d'une liste sur un axe : début et taille de chaque item, et longueur totale. Rien n'est stocké par
+ * item quand la taille est fixe ; une taille calculée par une fonction tient dans un seul tableau de positions.
+ */
+export interface AxisLayout {
+  count: number;
+  total: number;
+  start: (index: number) => number;
+  size: (index: number) => number;
+}
 
-/** Items empilés verticalement (`FSVirtualCol`). */
-export const columnLayout = (items: any[], itemHeight: VirtualItemSize, gap: number, itemKey: VirtualItemKey) => {
-  let y = 0;
-  return items.map((item, index) => {
-    const height = sizeOf(itemHeight, item);
-    const position = { key: virtualItemKey(item, itemKey), index, x: 0, y, width: "100%", height, item };
-    y += height + gap;
-    return position;
-  });
-};
+const fixedAxisLayout = (count: number, size: number, gap: number): AxisLayout => ({
+  count,
+  total: count ? count * (size + gap) - gap : 0,
+  start: index => index * (size + gap),
+  size: () => size
+});
 
-/** Items côte à côte (`FSVirtualRow`). */
-export const rowLayout = (items: any[], itemWidth: VirtualItemSize, gap: number, itemKey: VirtualItemKey) => {
-  let x = 0;
-  return items.map((item, index) => {
-    const width = sizeOf(itemWidth, item);
-    const position = { key: virtualItemKey(item, itemKey), index, x, y: 0, width, height: "100%", item };
-    x += width + gap;
-    return position;
-  });
-};
-
-/** Nombre d'items par rangée de `FSVirtualWrap`. */
-const wrapItemsPerRow = (containerWidth: number, itemWidth: number, gap: number): number => {
-  return Math.floor(containerWidth / (itemWidth + gap));
-};
-
-/** Items en rangées (`FSVirtualWrap`) : autant par rangée que la largeur le permet, étirés pour la remplir. */
-export const wrapLayout = (items: any[], containerWidth: number, itemWidth: number, itemHeight: number, gap: number, itemKey: VirtualItemKey) => {
-  const perRow = wrapItemsPerRow(containerWidth, itemWidth, gap);
-  if (perRow === 0) {
-    return [];
+/**
+ * Items placés les uns après les autres (`FSVirtualCol`, `FSVirtualRow`, les lignes de `FSVirtualGrid`), séparés
+ * par `gap`. Avec une taille fixe, seule la longueur de la liste est lue.
+ *
+ * Une taille calculée par une fonction suit la liste en entier : un item ajouté, retiré ou remplacé refait la mise en
+ * page. Par défaut, la fonction reçoit l'objet brut : un champ modifié sur place (`item.large = true`) ne la refait
+ * pas, et aucun item n'est enveloppé dans un proxy réactif. Avec `reactiveSize`, elle reçoit l'item tel que la liste
+ * le donne (réactif si elle l'est), comme le `v-for` de Vue : un champ modifié sur place qu'elle lit refait la mise
+ * en page, au prix d'un proxy et d'une dépendance par item.
+ */
+export const axisLayout = (items: any[], size: VirtualItemSize, gap: number, reactiveSize: boolean): AxisLayout => {
+  const count = items.length;
+  if (typeof size === "number") {
+    return fixedAxisLayout(count, size, gap);
   }
-  const width = (containerWidth - (perRow - 1) * gap) / perRow;
-  return items.map((item, index) => ({
-    key: virtualItemKey(item, itemKey),
-    index,
-    x: (index % perRow) * (width + gap),
-    y: Math.floor(index / perRow) * (itemHeight + gap),
-    width,
-    height: itemHeight,
-    item
-  }));
+  let sizedItems: Iterable<any> = items;
+  let sizeOf = size;
+  if (!reactiveSize) {
+    // Créer l'itérateur d'une liste réactive la suit en entier ; les items sont ensuite lus sur le tableau brut.
+    items[Symbol.iterator]();
+    sizedItems = toRaw(items);
+    // Le tableau brut peut contenir des items réactifs (`[item, ...items.value]`) : chacun est lu sur son objet brut.
+    sizeOf = item => size(toRaw(item));
+  }
+  // Début de chaque item, et en dernier la fin de la liste (gap compris).
+  const starts = new Float64Array(count + 1);
+  let index = 0;
+  for (const item of sizedItems) {
+    starts[index + 1] = starts[index] + sizeOf(item) + gap;
+    index++;
+  }
+  return {
+    count,
+    total: count ? starts[count] - gap : 0,
+    start: index => starts[index],
+    size: index => starts[index + 1] - starts[index] - gap
+  };
 };
 
-/** Un item (début, taille) est rendu s'il chevauche la fenêtre visible, marge comprise. */
-export const isInWindow = (start: number, size: number, windowStart: number, windowEnd: number): boolean => {
-  return start + size > windowStart && start < windowEnd;
+/** Tuiles en rangées (`FSVirtualWrap`) : autant par rangée que la largeur le permet, étirées pour la remplir. */
+export interface WrapLayout {
+  perRow: number;
+  rows: AxisLayout;
+  place: (index: number) => { x: number, y: number, width: number, height: number };
+}
+
+export const wrapLayout = (items: any[], containerWidth: number, itemWidth: number, itemHeight: number, gap: number): WrapLayout => {
+  const perRow = Math.floor(containerWidth / (itemWidth + gap));
+  const rowsCount = perRow > 0 ? Math.ceil(items.length / perRow) : 0;
+  const width = perRow > 0 ? (containerWidth - (perRow - 1) * gap) / perRow : 0;
+  const rows = fixedAxisLayout(rowsCount, itemHeight, gap);
+  return {
+    perRow,
+    rows,
+    // Sa rangée, puis sa place dans la rangée.
+    place: index => ({ x: (index % perRow) * (width + gap), y: rows.start(Math.floor(index / perRow)), width, height: itemHeight })
+  };
+};
+
+/**
+ * Index des items rendus, de `first` à `end` exclu : ceux qui chevauchent la fenêtre visible (`windowStart` à
+ * `windowEnd`, marge comprise), un item qui la touche seulement n'y étant pas. Les positions croissent avec l'index :
+ * deux recherches dichotomiques les trouvent sans parcourir la liste à chaque défilement.
+ */
+export const indexesInWindow = (layout: AxisLayout, windowStart: number, windowEnd: number): { first: number, end: number } => {
+  const firstIndexWhere = (predicate: (index: number) => boolean): number => {
+    let low = 0;
+    let high = layout.count;
+    while (low < high) {
+      const middle = (low + high) >>> 1;
+      if (predicate(middle)) {
+        high = middle;
+      }
+      else {
+        low = middle + 1;
+      }
+    }
+    return low;
+  };
+  const first = firstIndexWhere(index => layout.start(index) + layout.size(index) > windowStart);
+  const end = firstIndexWhere(index => layout.start(index) >= windowEnd);
+  return { first, end: Math.max(first, end) };
+};
+
+/**
+ * Les items rendus, de `first` à `end` exclu, avec leur clé et leur position : seuls ceux-là ont un objet. L'item est
+ * celui de la liste, réactif si elle l'est. Une clé lue par son champ se lit sur l'objet brut, pour qu'un item garde
+ * sa clé générée qu'il soit réactif ou non (`[item, ...items.value]`).
+ */
+export const placeItems = <P extends object>(items: any[], itemKey: VirtualItemKey, first: number, end: number, place: (index: number) => P) => {
+  const placed: (P & { key: string | number, index: number, item: any })[] = [];
+  for (let index = first; index < end; index++) {
+    const item = items[index];
+    const key = typeof itemKey === "function" ? itemKey(item) : virtualItemKey(toRaw(item), itemKey);
+    placed.push({ key, index, ...place(index), item });
+  }
+  return placed;
 };

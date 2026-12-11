@@ -48,7 +48,7 @@
 <script lang="ts">
 import { computed, defineComponent, ref, type PropType, type StyleValue } from "vue";
 
-import { isInWindow, sizeToVar, varToSize, wrapLayout, type VirtualItemKey } from "@dative-gpi/foundation-shared-components/utils";
+import { indexesInWindow, placeItems, sizeToVar, varToSize, wrapLayout, type VirtualItemKey } from "@dative-gpi/foundation-shared-components/utils";
 import { useElementPosition, useVirtualAnchor, type VirtualScrollOptions } from "@dative-gpi/foundation-shared-components/composables";
 
 import FSFadeOut from "@dative-gpi/foundation-shared-components/components/FSFadeOut.vue";
@@ -111,8 +111,7 @@ export default defineComponent({
     } = useElementPosition(root, [".fs-fade-out", ...props.scrollableParentSelectors]);
     const { anchor, anchorBox, anchorStyle, scrollToBox } = useVirtualAnchor("vertical");
 
-    // calcul des positions de chaque item
-    const computedItems = computed(() => wrapLayout(props.items, width.value, props.itemWidth, props.itemHeight, varToSize(props.gap), props.itemKey));
+    const layout = computed(() => wrapLayout(props.items, width.value, props.itemWidth, props.itemHeight, varToSize(props.gap)));
 
     // Virtualisation verticale robuste
     const visibleWindow = computed(() => {
@@ -121,26 +120,16 @@ export default defineComponent({
       return { absTop, absBottom };
     });
 
+    // Les rangées visibles, dans la fenêtre ramenée au repère des tuiles (y part du haut de la liste).
     const renderedItems = computed(() => {
       const { absTop, absBottom } = visibleWindow.value;
-      return computedItems.value.filter(item => {
-        // Position absolue de l'item dans le viewport
-        // item.y = position relative dans le container
-        // scrollTop.value = scroll interne (0 si pas de scroll)
-        // L'item est visible s'il intersecte la fenêtre visible
-        return isInWindow(top.value + item.y - scrollTop.value, props.itemHeight, absTop, absBottom);
-      });
+      const offset = top.value - scrollTop.value;
+      const { perRow, rows, place } = layout.value;
+      const { first, end } = indexesInWindow(rows, absTop - offset, absBottom - offset);
+      return placeItems(props.items, props.itemKey, first * perRow, Math.min(props.items.length, end * perRow), place);
     });
 
-    const containerHeight = computed(() => {
-      if(!computedItems.value.length) {
-        return 0
-      }
-
-      const lastItem = computedItems.value[computedItems.value.length - 1];
-
-      return lastItem.y + lastItem.height;
-    });
+    const containerHeight = computed((): number => layout.value.rows.total);
 
     const containerStyle = computed((): StyleValue => {
       return {
@@ -150,11 +139,10 @@ export default defineComponent({
 
     // Amène l'item `index` dans la zone visible, même s'il n'est pas rendu ; ne fait rien hors de la liste.
     const scrollToIndex = async (index: number, options: Partial<VirtualScrollOptions> = {}): Promise<void> => {
-      const item = computedItems.value[index];
-      if (!item) {
+      if (index < 0 || index >= props.items.length || layout.value.perRow === 0) {
         return;
       }
-      await scrollToBox({ x: item.x, y: item.y, width: item.width, height: item.height, scrollMarginTop: 0 }, options);
+      await scrollToBox({ ...layout.value.place(index), scrollMarginTop: 0 }, options);
     };
 
     return {

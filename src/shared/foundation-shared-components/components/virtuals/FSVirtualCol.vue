@@ -44,7 +44,7 @@
 <script lang="ts">
 import { computed, defineComponent, ref, type PropType, type StyleValue } from "vue";
 
-import { columnLayout, isInWindow, sizeToVar, varToSize, type VirtualItemSize, type VirtualItemKey } from "@dative-gpi/foundation-shared-components/utils";
+import { axisLayout, indexesInWindow, placeItems, sizeToVar, varToSize, type VirtualItemSize, type VirtualItemKey } from "@dative-gpi/foundation-shared-components/utils";
 import { useElementPosition, useVirtualAnchor, type VirtualScrollOptions } from "@dative-gpi/foundation-shared-components/composables";
 
 import FSFadeOut from "@dative-gpi/foundation-shared-components/components/FSFadeOut.vue";
@@ -66,6 +66,13 @@ export default defineComponent({
     itemHeight: {
       type: [Number, Function] as PropType<VirtualItemSize>,
       required: true
+    },
+    // Avec `itemHeight` en fonction : relit la taille d'un item quand un champ qu'elle lit change sur place
+    // (`item.large = true`). Par défaut, elle n'est relue que quand la liste change (ajout, retrait, remplacement).
+    reactiveSize: {
+      type: Boolean,
+      required: false,
+      default: false
     },
     itemKey: {
       type: [String, Function] as PropType<VirtualItemKey>,
@@ -112,28 +119,22 @@ export default defineComponent({
       return { absTop, absBottom };
     });
 
-    const computedItems = computed(() => columnLayout(props.items, props.itemHeight, varToSize(props.gap), props.itemKey));
+    const layout = computed(() => axisLayout(props.items, props.itemHeight, varToSize(props.gap), props.reactiveSize));
 
+    // La fenêtre visible, ramenée au repère des items (y part du haut de la liste).
     const renderedItems = computed(() => {
       const { absTop, absBottom } = visibleWindow.value;
-      return computedItems.value.filter(item => {
-        // Position absolue de l'item dans le viewport
-        // item.y = position relative dans le container
-        // scrollTop.value = scroll interne (0 si pas de scroll)
-        // L'item est visible s'il intersecte la fenêtre visible
-        return isInWindow(top.value + item.y - scrollTop.value, item.height, absTop, absBottom);
-      });
+      const offset = top.value - scrollTop.value;
+      const { first, end } = indexesInWindow(layout.value, absTop - offset, absBottom - offset);
+      return placeItems(props.items, props.itemKey, first, end, index => ({
+        x: 0,
+        y: layout.value.start(index),
+        width: "100%",
+        height: layout.value.size(index)
+      }));
     });
 
-    const containerHeight = computed(() => {
-      if(!computedItems.value.length) {
-        return 0
-      }
-
-      const lastItem = computedItems.value[computedItems.value.length - 1];
-
-      return lastItem.y + lastItem.height;
-    });
+    const containerHeight = computed((): number => layout.value.total);
 
     const containerStyle = computed((): StyleValue => {
       return {
@@ -143,11 +144,10 @@ export default defineComponent({
 
     // Amène l'item `index` dans la zone visible, même s'il n'est pas rendu ; ne fait rien hors de la liste.
     const scrollToIndex = async (index: number, options: Partial<VirtualScrollOptions> = {}): Promise<void> => {
-      const item = computedItems.value[index];
-      if (!item) {
+      if (index < 0 || index >= layout.value.count) {
         return;
       }
-      await scrollToBox({ x: item.x, y: item.y, width: item.width, height: item.height, scrollMarginTop: 0 }, options);
+      await scrollToBox({ x: 0, y: layout.value.start(index), width: "100%", height: layout.value.size(index), scrollMarginTop: 0 }, options);
     };
 
     return {
