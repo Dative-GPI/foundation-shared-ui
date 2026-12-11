@@ -2,8 +2,7 @@
   <FSRow
     ref="root"
     class="fs-virtual-row"
-    :width="props.width || 'hug'"
-    v-bind="$attrs"
+    :width="rootWidth"
     v-resize="refresh"
   >
     <FSFadeOut
@@ -14,7 +13,7 @@
       width="100%"
       @scroll="onScroll"
     >
-      <div 
+      <div
         class="fs-virtual-row__container"
         :style="containerStyle"
       >
@@ -25,14 +24,10 @@
           :style="anchorStyle"
         />
         <div
-          v-for="item in renderedItems"
+          v-for="(item, index) in renderedItems"
           :key="item.key"
-          :style="{
-            position: 'absolute',
-            left: sizeToVar(item.x),
-            height: '100%',
-            width: sizeToVar(item.width)
-          }"
+          class="fs-virtual-row__item"
+          :style="itemStyles[index]"
         >
           <slot
             name="item"
@@ -84,28 +79,32 @@ export default defineComponent({
     },
     gap: {
       type: Number,
+      required: false,
       default: 0
     },
     width: {
       type: [Array, String, Number] as PropType<string[] | number[] | string | number | null>,
+      required: false,
       default: null
     },
     bufferWidth: {
       type: Number,
+      required: false,
       default: 50
     },
     scrollOutside: {
       type: Boolean,
+      required: false,
       default: true
     },
     scrollableParentSelectors: {
       type: Array as PropType<string[]>,
+      required: false,
       default: () => []
-    },
+    }
   },
   setup(props) {
-    const root = ref<typeof FSRow | null>(null);
-    // Utilisation du nouveau useElementPosition avec selectors pour parents scrollables
+    const root = ref<InstanceType<typeof FSRow> | null>(null);
     const {
       left, scrollLeft, refresh, onScroll,
       viewportLeft, viewportRight
@@ -133,13 +132,17 @@ export default defineComponent({
       }));
     });
 
-    const containerWidth = computed((): number => layout.value.total);
+    // Sans largeur, la liste prend celle de son contenu.
+    const rootWidth = computed(() => props.width || "hug");
 
-    const containerStyle = computed((): StyleValue => {
-      return {
-        "--fs-virtual-row-width": sizeToVar(containerWidth.value),
-      }
-    });
+    const itemStyles = computed((): StyleValue[] => renderedItems.value.map(item => ({
+      "--fs-virtual-row-item-left": sizeToVar(item.x),
+      "--fs-virtual-row-item-width": sizeToVar(item.width)
+    })));
+
+    const containerStyle = computed((): StyleValue => ({
+      "--fs-virtual-row-width": sizeToVar(layout.value.total)
+    }));
 
     // Amène l'item `index` dans la zone visible, même s'il n'est pas rendu ; ne fait rien hors de la liste.
     const scrollToIndex = async (index: number, options: Partial<VirtualScrollOptions> = {}): Promise<void> => {
@@ -156,9 +159,10 @@ export default defineComponent({
       anchorStyle,
       scrollToIndex,
       root,
+      rootWidth,
       renderedItems,
+      itemStyles,
       containerStyle,
-      sizeToVar,
       onScroll,
       refresh
     };

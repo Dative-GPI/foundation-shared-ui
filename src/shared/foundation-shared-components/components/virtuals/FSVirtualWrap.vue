@@ -3,17 +3,15 @@
     ref="root"
     class="fs-virtual-wrap"
     :height="props.height"
-    v-bind="$attrs"
     v-resize="refresh"
   >
     <FSFadeOut
-      ref="rootContainer"
       height="100%"
       width="100%"
       @scroll="onScroll"
       :scrollOutside="props.scrollOutside"
     >
-      <div 
+      <div
         class="fs-virtual-wrap__container"
         :style="containerStyle"
       >
@@ -24,16 +22,10 @@
           :style="anchorStyle"
         />
         <div
-          v-for="item in renderedItems"
-          class="fs-virtual-wrap__item"
+          v-for="(item, index) in renderedItems"
           :key="item.key"
-          :style="{
-            position: 'absolute',
-            left: sizeToVar(item.x),
-            top: sizeToVar(item.y),
-            height: sizeToVar(props.itemHeight),
-            width: sizeToVar(item.width)
-          }"
+          class="fs-virtual-wrap__item"
+          :style="itemStyles[index]"
         >
           <slot
             name="item"
@@ -84,28 +76,32 @@ export default defineComponent({
     },
     gap: {
       type: Number,
+      required: false,
       default: 0
     },
     height: {
       type: [Array, String, Number] as PropType<string[] | number[] | string | number | null>,
+      required: false,
       default: null
     },
     bufferHeight: {
       type: Number,
+      required: false,
       default: 50
     },
     scrollOutside: {
       type: Boolean,
+      required: false,
       default: true
     },
     scrollableParentSelectors: {
       type: Array as PropType<string[]>,
+      required: false,
       default: () => []
-    },
+    }
   },
   setup(props) {
-    const root = ref<typeof FSCol | null>(null);
-    // Utilisation du nouveau useElementPosition avec selectors pour parents scrollables
+    const root = ref<InstanceType<typeof FSCol> | null>(null);
     const {
       top, width, scrollTop, refresh, onScroll, viewportTop, viewportBottom
     } = useElementPosition(root, [".fs-fade-out", ...props.scrollableParentSelectors]);
@@ -113,7 +109,6 @@ export default defineComponent({
 
     const layout = computed(() => wrapLayout(props.items, width.value, props.itemWidth, props.itemHeight, varToSize(props.gap)));
 
-    // Virtualisation verticale robuste
     const visibleWindow = computed(() => {
       const absTop = viewportTop.value - props.bufferHeight;
       const absBottom = viewportBottom.value + props.bufferHeight;
@@ -129,13 +124,16 @@ export default defineComponent({
       return placeItems(props.items, props.itemKey, first * perRow, Math.min(props.items.length, end * perRow), place);
     });
 
-    const containerHeight = computed((): number => layout.value.rows.total);
+    const itemStyles = computed((): StyleValue[] => renderedItems.value.map(item => ({
+      "--fs-virtual-wrap-item-left": sizeToVar(item.x),
+      "--fs-virtual-wrap-item-top": sizeToVar(item.y),
+      "--fs-virtual-wrap-item-width": sizeToVar(item.width)
+    })));
 
-    const containerStyle = computed((): StyleValue => {
-      return {
-        "--fs-virtual-wrap-height": sizeToVar(containerHeight.value),
-      }
-    });
+    const containerStyle = computed((): StyleValue => ({
+      "--fs-virtual-wrap-height": sizeToVar(layout.value.rows.total),
+      "--fs-virtual-wrap-item-height": sizeToVar(props.itemHeight)
+    }));
 
     // Amène l'item `index` dans la zone visible, même s'il n'est pas rendu ; ne fait rien hors de la liste.
     const scrollToIndex = async (index: number, options: Partial<VirtualScrollOptions> = {}): Promise<void> => {
@@ -153,8 +151,8 @@ export default defineComponent({
       scrollToIndex,
       root,
       renderedItems,
+      itemStyles,
       containerStyle,
-      sizeToVar,
       onScroll,
       refresh
     };

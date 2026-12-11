@@ -81,10 +81,15 @@ function itself, like `v-show`, and writes the variables on the element without 
 removes a variable. Story `shared-directives-cssvars--default`.
 
 ```vue
-<div
-  v-css-vars="() => ({ '--position': sizeToVar(position) })"
+<FSCard
+  v-css-vars="positionVars"
   style="transform: translateX(var(--position))"
 />
+```
+
+```ts
+// In setup: the directive follows `position` and writes the variable again, without re-rendering the component.
+const positionVars = () => ({ "--position": sizeToVar(position.value) });
 ```
 
 Declare it in the component (`directives: { cssVars: vCssVars }`). Nothing to do: it is new. A component that writes

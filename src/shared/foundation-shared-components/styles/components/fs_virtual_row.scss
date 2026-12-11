@@ -1,7 +1,27 @@
+// Position et taille de chaque item, propres à lui : non héritées, elles ne font pas recalculer le style de son contenu.
+@property --fs-virtual-row-item-left {
+    syntax: "<length>";
+    inherits: false;
+    initial-value: 0px;
+}
+@property --fs-virtual-row-item-width {
+    syntax: "<length>";
+    inherits: false;
+    initial-value: 0px;
+}
+
 .fs-virtual-row__container {
     position: relative;
     height: 100%;
 
     min-width: var(--fs-virtual-row-width);
     max-width: var(--fs-virtual-row-width);
+}
+
+.fs-virtual-row__item {
+    position: absolute;
+    height: 100%;
+
+    left: var(--fs-virtual-row-item-left);
+    width: var(--fs-virtual-row-item-width);
 }

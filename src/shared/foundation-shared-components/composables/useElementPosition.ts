@@ -1,12 +1,12 @@
-import { ref, type Ref, onMounted, onUnmounted } from "vue";
+import { onMounted, onUnmounted, ref, type ComponentPublicInstance, type Ref } from "vue";
 
 /**
- * Composable générique pour obtenir la position, la taille, le scroll et la fenêtre visible d'un élément DOM.
- * Fournit width, height, top, left, scrollTop, scrollLeft, scrollWidth, scrollHeight, clientWidth, clientHeight, parents, viewportTop, viewportHeight, etc.
- * @param root ref de l'élément à observer
- * @param selectors Liste de sélecteurs CSS pour trouver les parents scrollables (optionnel)
+ * Position, taille et défilement d'un élément, et sa fenêtre visible : la partie de l'élément que laissent voir les
+ * parents qui défilent (trouvés par `selectors`) et la fenêtre du navigateur.
+ * @param root l'élément observé, ou le composant dont la racine l'est
+ * @param selectors les sélecteurs CSS des parents qui défilent
  */
-export function useElementPosition(root: Ref<any>, selectors: string[] = [".fs-fade-out"]) {
+export const useElementPosition = (root: Ref<HTMLElement | ComponentPublicInstance | null>, selectors: string[] = [".fs-fade-out"]) => {
   const width = ref(0);
   const height = ref(0);
   const top = ref(0);
@@ -30,10 +30,14 @@ export function useElementPosition(root: Ref<any>, selectors: string[] = [".fs-f
   let resizeObserver: ResizeObserver | null = null;
   let parents: Element[] = [];
 
+  const rootElement = (): HTMLElement | null => root.value instanceof HTMLElement ? root.value : (root.value?.$el ?? null);
+
   // À appeler dans v-resize
   const refresh = () => {
-    if (!root.value) { return; }
-    const el = root.value.$el ? root.value.$el : root.value;
+    const el = rootElement();
+    if (!el) {
+      return;
+    }
     const rect = el.getBoundingClientRect();
     width.value = rect.width;
     height.value = rect.height;
@@ -79,15 +83,19 @@ export function useElementPosition(root: Ref<any>, selectors: string[] = [".fs-f
   };
 
   onMounted(() => {
-    if (!root.value) { return; }
-    const element = root.value.$el ? root.value.$el : root.value;
+    const element = rootElement();
+    if (!element) {
+      return;
+    }
     // Recherche des parents scrollables via selectors
     parents = [];
     for (const selector of selectors) {
       let node = element.closest(selector);
       while (node) {
-        if (!parents.includes(node)) { parents.push(node); }
-        node = node.parentElement?.closest(selector) || null;
+        if (!parents.includes(node)) {
+          parents.push(node);
+        }
+        node = node.parentElement?.closest(selector) ?? null;
       }
     }
     // IntersectionObserver pour callback sur visibilité
@@ -121,7 +129,6 @@ export function useElementPosition(root: Ref<any>, selectors: string[] = [".fs-f
   });
 
   return {
-    root,
     width,
     height,
     top,
@@ -132,7 +139,6 @@ export function useElementPosition(root: Ref<any>, selectors: string[] = [".fs-f
     scrollHeight,
     clientWidth,
     clientHeight,
-    parents,
     viewportTop,
     viewportBottom,
     viewportHeight,
@@ -142,4 +148,4 @@ export function useElementPosition(root: Ref<any>, selectors: string[] = [".fs-f
     refresh,
     onScroll
   };
-}
+};

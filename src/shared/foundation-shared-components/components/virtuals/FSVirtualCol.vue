@@ -3,7 +3,6 @@
     ref="root"
     class="fs-virtual-col"
     :height="props.height"
-    v-bind="$attrs"
     v-resize="refresh"
   >
     <FSFadeOut
@@ -11,7 +10,7 @@
       @scroll="onScroll"
       :scrollOutside="props.scrollOutside"
     >
-      <div 
+      <div
         class="fs-virtual-col__container"
         :style="containerStyle"
       >
@@ -22,14 +21,10 @@
           :style="anchorStyle"
         />
         <div
-          v-for="item in renderedItems"
+          v-for="(item, index) in renderedItems"
           :key="item.key"
-          :style="{
-            position: 'absolute',
-            top: sizeToVar(item.y),
-            width: '100%',
-            height: sizeToVar(item.height)
-          }"
+          class="fs-virtual-col__item"
+          :style="itemStyles[index]"
         >
           <slot
             name="item"
@@ -96,17 +91,17 @@ export default defineComponent({
     },
     scrollOutside: {
       type: Boolean,
+      required: false,
       default: true
     },
     scrollableParentSelectors: {
       type: Array as PropType<string[]>,
       required: false,
       default: () => []
-    },
+    }
   },
   setup(props) {
-    const root = ref<typeof FSCol | null>(null);
-    // Utilisation du nouveau useElementPosition avec selectors pour parents scrollables
+    const root = ref<InstanceType<typeof FSCol> | null>(null);
     const {
       top, scrollTop, refresh, onScroll,
       viewportTop, viewportBottom
@@ -134,13 +129,14 @@ export default defineComponent({
       }));
     });
 
-    const containerHeight = computed((): number => layout.value.total);
+    const itemStyles = computed((): StyleValue[] => renderedItems.value.map(item => ({
+      "--fs-virtual-col-item-top": sizeToVar(item.y),
+      "--fs-virtual-col-item-height": sizeToVar(item.height)
+    })));
 
-    const containerStyle = computed((): StyleValue => {
-      return {
-        "--fs-virtual-col-height": sizeToVar(containerHeight.value),
-      }
-    })
+    const containerStyle = computed((): StyleValue => ({
+      "--fs-virtual-col-height": sizeToVar(layout.value.total)
+    }));
 
     // Amène l'item `index` dans la zone visible, même s'il n'est pas rendu ; ne fait rien hors de la liste.
     const scrollToIndex = async (index: number, options: Partial<VirtualScrollOptions> = {}): Promise<void> => {
@@ -158,8 +154,8 @@ export default defineComponent({
       scrollToIndex,
       root,
       renderedItems,
+      itemStyles,
       containerStyle,
-      sizeToVar,
       onScroll,
       refresh
     };

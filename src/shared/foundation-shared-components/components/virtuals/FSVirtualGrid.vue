@@ -4,12 +4,11 @@
     :class="classes"
     :height="rootHeight"
     gap="0"
-    v-bind="$attrs"
     v-resize="refresh"
     :style="containerStyle"
   >
     <div
-      v-if="anchorBox && followsParentScroll"
+      v-if="anchorInRoot"
       ref="anchor"
       class="fs-virtual-anchor"
       :style="anchorStyle"
@@ -18,13 +17,13 @@
       ref="container"
       class="fs-virtual-grid__scroller"
       :height="scrollerHeight"
-      :scrollOutside="props.scrollOutside && !followsParentScroll"
+      :scrollOutside="scrollerScrollOutside"
       :hideHorizontalOverflow="false"
       :hideVerticalOverflow="followsParentScroll"
       @scroll="onStageScroll"
     >
       <div
-        v-if="anchorBox && !followsParentScroll"
+        v-if="anchorInStage"
         ref="anchor"
         class="fs-virtual-anchor"
         :style="anchorStyle"
@@ -37,9 +36,8 @@
           v-for="(header, col) in props.columns"
           :key="col"
           class="fs-virtual-grid__header-cell"
-          :style="{ gridColumn: col + 1 }"
         >
-          <slot 
+          <slot
             name="header"
             v-bind="{ header }"
           >
@@ -51,16 +49,16 @@
         class="fs-virtual-grid__body"
       >
         <div
-          v-css-vars="() => ({ '--fs-virtual-grid-offset': sizeToVar(-stageOffset) })"
+          v-css-vars="stageVars"
           class="fs-virtual-grid__container"
         >
           <div
-            v-for="item in renderedItems"
+            v-for="(item, index) in renderedItems"
             :key="item.key"
             class="fs-virtual-grid__row"
-            :style="{ '--fs-virtual-grid-row': item.row + 1 }"
+            :style="rowStyles[index]"
           >
-            <slot 
+            <slot
               name="row"
               v-bind="item"
             >
@@ -68,9 +66,8 @@
                 v-for="(column, col) in props.columns"
                 :key="col"
                 class="fs-virtual-grid__cell"
-                :style="{ gridColumn: col + 1 }"
               >
-                <slot 
+                <slot
                   :name="`cell.${column.value}`"
                   v-bind="item"
                 >
@@ -155,14 +152,17 @@ export default defineComponent({
     },
     scrollOutside: {
       type: Boolean,
+      required: false,
       default: true
     },
     scrollableParentSelectors: {
       type: Array as PropType<string[]>,
+      required: false,
       default: () => []
     },
     showHeader: {
       type: Boolean,
+      required: false,
       default: true
     },
     topOffset: {
@@ -176,9 +176,9 @@ export default defineComponent({
 
     const backgrounds = getColors(ColorEnum.Background);
 
-    const root = ref<typeof FSCol | null>(null);
-    const container = ref<typeof FSFadeOut | null>(null);
-    const scrollbar = ref<typeof FSFadeOut | null>(null);
+    const root = ref<InstanceType<typeof FSCol> | null>(null);
+    const container = ref<InstanceType<typeof FSFadeOut> | null>(null);
+    const scrollbar = ref<InstanceType<typeof FSFadeOut> | null>(null);
     // Hauteur de la zone qui défile et décalage de son contenu, quand la grille défile avec la page ou un FSFadeOut parent.
     const stageHeight = ref(0);
     // Le décalage change à chaque défilement, après le rendu : `v-css-vars` l'écrit sur le seul conteneur des lignes,
@@ -212,6 +212,14 @@ export default defineComponent({
 
     const scrollerHeight = computed((): number | string => followsParentScroll.value ? stageHeight.value : "100%");
 
+    // Quand la grille défile avec son parent, c'est lui qui affiche la barre verticale.
+    const scrollerScrollOutside = computed((): boolean => props.scrollOutside && !followsParentScroll.value);
+
+    // L'ancre est dans la hauteur totale de la grille quand elle défile avec son parent, dans la scène sinon.
+    const anchorInRoot = computed((): boolean => anchorBox.value != null && followsParentScroll.value);
+
+    const anchorInStage = computed((): boolean => anchorBox.value != null && !followsParentScroll.value);
+
     const classes = computed((): string[] => {
       const classNames = ["fs-virtual-grid"];
       if (followsParentScroll.value) {
@@ -238,12 +246,17 @@ export default defineComponent({
       return placeItems(props.items, props.itemKey, first, end, index => ({ row: index }));
     });
 
+    // Les lignes de la grille CSS comptent à partir de 1.
+    const rowStyles = computed((): StyleValue[] => renderedItems.value.map(item => ({
+      "--fs-virtual-grid-row": (item.row + 1).toString()
+    })));
+
     const columnsWidth = computed(() => {
       const columns = props.columns.map(col => varToSize(col.width || 100));
       const totalWidth = columns.reduce((acc, width) => acc + width, 0) + (props.columns.length - 1) * varToSize(props.gap);
       const growableWidth = props.columns.filter(col => col.grow).reduce((acc, col) => acc + varToSize(col.width || 100), 0);
       
-      if(totalWidth > width.value) {
+      if (totalWidth > width.value) {
         return columns;
       }
 
@@ -274,6 +287,9 @@ export default defineComponent({
       "--fs-virtual-grid-height": sizeToVar(rowsHeight.value),
       "--fs-virtual-grid-header-background-color": backgrounds.base,
     }));
+
+    // Lu par `v-css-vars`, qui suit `stageOffset` lui-même : changer le décalage ne re-rend pas la grille.
+    const stageVars = () => ({ "--fs-virtual-grid-offset": sizeToVar(-stageOffset.value) });
 
     // La scène prend la hauteur du parent qui défile, sous `topOffset` : collée, elle en occupe toute la partie visible.
     // Son contenu est décalé d'autant qu'elle est descendue dans la grille : chaque ligne reste à sa place.
@@ -345,7 +361,6 @@ export default defineComponent({
       props,
       root,
       container,
-      stageOffset,
       scrollbar,
       anchor,
       anchorBox,
@@ -354,10 +369,14 @@ export default defineComponent({
       rootHeight,
       scrollerHeight,
       followsParentScroll,
+      scrollerScrollOutside,
+      anchorInRoot,
+      anchorInStage,
+      stageVars,
       horizontalOverflow,
       renderedItems,
+      rowStyles,
       containerStyle,
-      sizeToVar,
       refresh,
       onScroll,
       onStageScroll,
@@ -374,16 +393,6 @@ interface Column {
   index: number;
   hidden: boolean;
   width?: string | number | null;
-  grow?: boolean | null;  
-
-  sortable?: boolean | null;
-  sort?: ((a: any, b: any) => number) | null;
-  sortRaw?: ((a: any, b: any) => number) | null;
-
-  filterable?: boolean | null;
-  fixedFilters?: { value: any, text: string }[] | null;
-  methodFilter?: ((value: any, property: any) => boolean) | null;
-  methodFilterRaw?: ((value: any, item: any) => boolean) | null;
-  filter?: ((value: any, search: string, item: any) => boolean) | null;
+  grow?: boolean | null;
 }
 </script>
