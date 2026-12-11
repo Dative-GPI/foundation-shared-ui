@@ -13,9 +13,8 @@ import {
   type DashboardBuilderDashboardReadyContents
 } from "@dative-gpi/foundation-core-domain/models";
 
-import { useChatSessionMessages, useCreateChatSessionMessage } from "./services/useChatSessionMessages";
-import { useChatSessionsHub, useCreateChatSession } from "./services/useChatSessions";
-import { DASHBOARD_BUILDERS } from "../config/literals";
+import { useChatSessionMessages, useChatSessionsHub, useCreateChatSession, useCreateChatSessionMessage } from "@dative-gpi/foundation-core-services/composables";
+import { DASHBOARD_BUILDERS } from "@dative-gpi/foundation-core-services/config";
 
 export const useDashboardBuilderChat = () => {
   const { $tr } = useTranslationsProvider();

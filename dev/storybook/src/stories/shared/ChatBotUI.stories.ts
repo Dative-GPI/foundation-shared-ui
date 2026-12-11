@@ -62,3 +62,19 @@ export const LongUserMessages: Story = {
     ],
   },
 };
+
+export const GroupedToolMessages: Story = {
+  render: Default.render,
+  args: {
+    ...Default.args,
+    suggestions: [],
+    events: [
+      { type: ChatbotEventType.UserMessage, content: "Create a dashboard for my devices", timestamp: 0 },
+      { type: ChatbotEventType.BotToolMessage, content: "Exploring your devices", timestamp: 1 },
+      { type: ChatbotEventType.BotToolMessage, content: "Creating a device filter", timestamp: 2 },
+      { type: ChatbotEventType.BotToolMessage, content: "Placing a widget", timestamp: 3 },
+      { type: ChatbotEventType.BotToolMessage, content: "Building the dashboard", timestamp: 4 },
+      { type: ChatbotEventType.BotMessage, content: "Here is your dashboard.", timestamp: 5 },
+    ],
+  },
+};
