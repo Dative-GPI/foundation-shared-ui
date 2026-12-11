@@ -18,13 +18,16 @@ const require = createRequire(import.meta.url);
 
 // Modules publics de Vuetify, lus dans ses index (les dossiers de lib/ en contiennent
 // d'anciens, non exportés et cassés, comme VTreeview).
+// vite-plugin-vuetify importe chaque composant par son module, mais toutes les directives
+// (`v-resize`…) par l'index `vuetify/directives` : il faut aussi le pré-optimiser.
 function vuetifyModules(): string[] {
   const lib = path.dirname(require.resolve("vuetify/lib/components/index.mjs"));
-  return ["components", "directives"].flatMap((folder) => {
+  const modules = ["components", "directives"].flatMap((folder) => {
     const index = readFileSync(path.join(lib, "..", folder, "index.mjs"), "utf-8");
     return [...index.matchAll(/^export[^;]*from "\.\/([\w-]+)\/index\.mjs";/gm)]
       .map((match) => `vuetify/lib/${folder}/${match[1]}/index.mjs`);
   });
+  return [...modules, "vuetify/directives"];
 }
 
 // https://vitejs.dev/config/

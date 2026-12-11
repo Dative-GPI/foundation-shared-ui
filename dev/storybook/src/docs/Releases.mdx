@@ -12,6 +12,89 @@ what it shows yet: check here since which version a prop, an event or a behaviou
 
 ## Next version (unreleased, after 1.1.40)
 
+### Virtual lists: `FSVirtualCol`, `FSVirtualRow`, `FSVirtualWrap`, `FSVirtualGrid` ([#591](https://github.com/Dative-GPI/foundation-shared-ui/pull/591))
+
+Four new components render only the items in view, plus a margin (`bufferHeight`). In Chromium with the CPU slowed down
+4 times, a list of 100,000 items mounts in about 120 ms and scrolls at 60 frames per second:
+
+- `FSVirtualCol`: items one under the other, `itemHeight` a number or a function of the item;
+- `FSVirtualRow`: items side by side, `itemWidth` a number or a function of the item;
+- `FSVirtualWrap`: tiles of `itemWidth` × `itemHeight` in rows, stretched to fill the width;
+- `FSVirtualGrid`: a table with `columns`, rows of `rowHeight`, and a header that stays at the top. Columns wider than
+  the list scroll horizontally.
+
+The list scrolls inside itself (`height`), inside an `FSFadeOut`, or with the page. A scroll container of your own is
+found through `scrollableParentSelectors`. Each item gets a key from its `itemKey` field (default `id`), from an
+`itemKey` function, or one generated once per object. An item added or removed in the middle therefore does not
+re-render the others. `scrollToIndex(index, { align, smooth })` brings an item into view, scrolling the list and the
+page around it. Stories under `Shared/Components/Virtuals` (`…-virtualcol--scroll-to-index`, `…-virtualgrid--in-page`…).
+
+```vue
+<FSVirtualCol
+  :items="devices"
+  :itemHeight="deviceHeight"
+  :gap="8"
+  height="fill"
+>
+  <template #item="{ item, height }">
+    <FSCard :height="height" width="100%">
+      <FSText>{{ item.label }}</FSText>
+    </FSCard>
+  </template>
+</FSVirtualCol>
+```
+
+```ts
+// Declared once in setup: a function written in the template would be a new one at each render, and would lay out
+// the whole list again.
+const deviceHeight = (device: DeviceOrganisationInfos) => device.alerts.length ? 100 : 50;
+```
+
+When `itemHeight` or `itemWidth` is a function, it is read again when the list changes: an item added, removed or
+replaced. A field changed in place (`device.alerts.push(alert)`) does not move the items. Pass `reactiveSize` to follow
+such changes, at the cost of a reactive proxy and a dependency per item (story `…-virtualcol--reactive-size`). Chromium
+caps a scrolling height at 33,554,432 px: past about 670,000 rows of 50 px, the end of a list cannot be reached.
+
+`useElementPosition` and `useVirtualAnchor` (`@dative-gpi/foundation-shared-components/composables`) and the
+`utils/virtuals` functions are exported for these components. Nothing to do: no application uses them yet.
+
+### `FSFadeOut` no longer fades its edges ([#591](https://github.com/Dative-GPI/foundation-shared-ui/pull/591))
+
+- The content no longer fades out at the top and bottom edges: the mask is gone. `disableTopMask`, `disableBottomMask`
+  and `maskHeight` are still accepted and have no effect.
+- A change of size is no longer animated.
+- Like the vertical scrollbar on the right, the horizontal one now sits under the content when the scrollbar is outside
+  (`scrollOutside`, not on a touch screen). As `hideHorizontalOverflow` hides the horizontal overflow and its scrollbar,
+  the new `hideVerticalOverflow` hides the vertical ones.
+- The new `alwaysShowScrollbar` shows the scrollbars without hovering (with a mouse).
+
+To check in your application: the 22 files of DAT-Foundation and the 3 of X-Controls that use `FSFadeOut` lose the
+fade. The `:disableTopMask` and `:disableBottomMask` of `BaseDrawer`, `SubgroupingFilterWidget` and `FBaseDashboard`
+can go.
+
+### `v-css-vars`: change a style without re-rendering the component ([#805](https://github.com/Dative-GPI/foundation-shared-ui/pull/805))
+
+A computed style read in a render (`:style="{ transform: … }"`) re-renders the whole component on each change. This is
+costly for a position that follows the mouse or the scroll. The new directive `v-css-vars`
+(`@dative-gpi/foundation-shared-components/directives`) takes a function that returns CSS variables. It follows that
+function itself, like `v-show`, and writes the variables on the element without re-rendering the component; `null`
+removes a variable. Story `shared-directives-cssvars--default`.
+
+```vue
+<FSCard
+  v-css-vars="positionVars"
+  style="transform: translateX(var(--position))"
+/>
+```
+
+```ts
+// In setup: the directive follows `position` and writes the variable again, without re-rendering the component.
+const positionVars = () => ({ "--position": sizeToVar(position.value) });
+```
+
+Declare it in the component (`directives: { cssVars: vCssVars }`). Nothing to do: it is new. A component that writes
+a style straight into the DOM to avoid a re-render, like the dashboards of DAT-Foundation, can use it instead.
+
 ### Undeclared attributes reach a component once ([#761](https://github.com/Dative-GPI/foundation-shared-ui/pull/761))
 
 21 components relay their attributes to an inner element: the fields (`FSTextField`, `FSSelectField`, `FSTagField`,

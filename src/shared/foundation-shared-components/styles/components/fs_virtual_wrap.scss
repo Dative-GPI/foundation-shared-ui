@@ -1,0 +1,33 @@
+// Position et taille de chaque item, propres à lui : non héritées, elles ne font pas recalculer le style de son contenu.
+@property --fs-virtual-wrap-item-left {
+    syntax: "<length>";
+    inherits: false;
+    initial-value: 0px;
+}
+@property --fs-virtual-wrap-item-top {
+    syntax: "<length>";
+    inherits: false;
+    initial-value: 0px;
+}
+@property --fs-virtual-wrap-item-width {
+    syntax: "<length>";
+    inherits: false;
+    initial-value: 0px;
+}
+
+.fs-virtual-wrap__container {
+    position: relative;
+    width: 100%;
+
+    min-height: var(--fs-virtual-wrap-height);
+    max-height: var(--fs-virtual-wrap-height);
+}
+
+.fs-virtual-wrap__item {
+    position: absolute;
+
+    left: var(--fs-virtual-wrap-item-left);
+    top: var(--fs-virtual-wrap-item-top);
+    width: var(--fs-virtual-wrap-item-width);
+    height: var(--fs-virtual-wrap-item-height);
+}

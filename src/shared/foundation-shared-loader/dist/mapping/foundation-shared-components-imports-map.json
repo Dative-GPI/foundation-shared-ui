@@ -324,6 +324,18 @@
         "FSDraggable": {
             "from": "@dative-gpi/foundation-shared-components/components/lists/FSDraggable.vue"
         },
+        "FSVirtualCol": {
+            "from": "@dative-gpi/foundation-shared-components/components/virtuals/FSVirtualCol.vue"
+        },
+        "FSVirtualWrap": {
+            "from": "@dative-gpi/foundation-shared-components/components/virtuals/FSVirtualWrap.vue"
+        },
+        "FSVirtualRow": {
+            "from": "@dative-gpi/foundation-shared-components/components/virtuals/FSVirtualRow.vue"
+        },
+        "FSVirtualGrid": {
+            "from": "@dative-gpi/foundation-shared-components/components/virtuals/FSVirtualGrid.vue"
+        },
         "FSDashboardShallowTileUI": {
             "from": "@dative-gpi/foundation-shared-components/components/tiles/FSDashboardShallowTileUI.vue"
         },

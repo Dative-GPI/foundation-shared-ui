@@ -1,0 +1,101 @@
+// Décalage des lignes dans la scène, qui change à chaque défilement : non hérité, il ne fait recalculer que
+// le style du conteneur des lignes, pas celui de chaque cellule.
+@property --fs-virtual-grid-offset {
+    syntax: "<length>";
+    inherits: false;
+    initial-value: 0px;
+}
+
+.fs-virtual-grid {
+    position: relative;
+}
+
+// Toute sa hauteur reste dans le parent qui défile, même dans un parent en flex qui la ferait rétrécir :
+// c'est elle qui donne la distance à défiler.
+.fs-virtual-grid--sticky {
+    min-height: var(--fs-col-height);
+}
+
+// La grille défile avec la page ou un FSFadeOut parent : sa scène reste collée en haut de la partie visible.
+// Sa propre barre est masquée : celle de la grille, collée en bas de la partie visible, la remplace.
+.fs-virtual-grid--sticky > .fs-virtual-grid__scroller {
+    position: sticky;
+    top: var(--fs-virtual-grid-sticky-top);
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+        display: none;
+    }
+}
+
+// Collée en bas de la partie visible dès que la grille y apparaît, à sa place sous la dernière ligne sinon.
+.fs-virtual-grid--sticky > .fs-virtual-grid__scrollbar {
+    position: sticky;
+    bottom: 0;
+    z-index: 2;
+    flex: none;
+    margin-top: auto;
+}
+
+// Sans hauteur, le contenu ne compte pas dans la largeur qui défile.
+.fs-virtual-grid__scrollbar-content {
+    display: grid;
+    flex: none;
+    width: max-content;
+    height: 1px;
+
+    gap: var(--fs-virtual-grid-gap);
+    grid-template-columns: var(--fs-virtual-grid-template-columns);
+}
+
+.fs-virtual-grid__header {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    flex: none;
+    display: grid;
+    width: max-content;
+    min-width: 100%;
+    margin-bottom: var(--fs-virtual-grid-gap);
+    background-color: var(--fs-virtual-grid-header-background-color);
+
+    gap: var(--fs-virtual-grid-gap);
+    grid-template-columns: var(--fs-virtual-grid-template-columns);
+    grid-template-rows: var(--fs-virtual-grid-row-height);
+}
+
+.fs-virtual-grid__body {
+    flex: none;
+    width: max-content;
+    min-width: 100%;
+}
+
+// Dans la scène, les lignes sont décalées plutôt que défilées : `clip` coupe ce qui dépasse sans créer
+// de défilement vertical que le navigateur pourrait déplacer (focus d'une cellule).
+.fs-virtual-grid--sticky > .fs-virtual-grid__scroller > .fs-virtual-grid__body {
+    flex: 1 1 0;
+    min-height: 0;
+    overflow-y: clip;
+}
+
+.fs-virtual-grid__container {
+    position: relative;
+    display: grid;
+
+    height: var(--fs-virtual-grid-height);
+    transform: translateY(var(--fs-virtual-grid-offset));
+
+    gap: var(--fs-virtual-grid-gap);
+    grid-template-columns: 1fr;
+    grid-template-rows: repeat(var(--fs-virtual-grid-rows-count), var(--fs-virtual-grid-row-height));
+}
+
+.fs-virtual-grid__row {
+    display: grid;
+
+    gap: var(--fs-virtual-grid-gap);
+    grid-template-columns: var(--fs-virtual-grid-template-columns);
+    grid-template-rows: var(--fs-virtual-grid-row-height);
+    grid-column: 1 / -1;
+    grid-row: var(--fs-virtual-grid-row);
+}
