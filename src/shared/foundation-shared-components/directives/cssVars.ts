@@ -29,7 +29,8 @@ const bind = (element: HTMLElement, getter: () => CssVars): void => {
 
 /**
  * Lie des variables CSS à des valeurs réactives, sans re-rendre le composant qui les déclare :
- * `v-css-vars="() => ({ '--fs-x': sizeToVar(position.x) })"`.
+ * `v-css-vars="positionVars"`, avec `const positionVars = () => ({ "--fs-x": sizeToVar(position.value.x) })` dans
+ * `setup`. Dans un `v-for`, la fonction s'écrit dans le template pour lire l'item.
  *
  * La valeur est une fonction, que le rendu crée sans l'appeler : il ne lit donc pas les valeurs réactives, et ne
  * dépend pas d'elles. C'est la directive qui l'appelle, dans son propre effet, et écrit les variables sur son

@@ -1,0 +1,12 @@
+// Ancre invisible d'un item de liste virtuelle, rendu ou non : cible de scrollIntoView (useVirtualAnchor).
+.fs-virtual-anchor {
+    position: absolute;
+    visibility: hidden;
+    pointer-events: none;
+
+    left: var(--fs-virtual-anchor-left);
+    top: var(--fs-virtual-anchor-top);
+    width: var(--fs-virtual-anchor-width);
+    height: var(--fs-virtual-anchor-height);
+    scroll-margin-top: var(--fs-virtual-anchor-scroll-margin-top);
+}

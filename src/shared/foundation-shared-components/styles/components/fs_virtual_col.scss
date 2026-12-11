@@ -1,0 +1,27 @@
+// Position et taille de chaque item, propres à lui : non héritées, elles ne font pas recalculer le style de son contenu.
+@property --fs-virtual-col-item-top {
+    syntax: "<length>";
+    inherits: false;
+    initial-value: 0px;
+}
+@property --fs-virtual-col-item-height {
+    syntax: "<length>";
+    inherits: false;
+    initial-value: 0px;
+}
+
+.fs-virtual-col__container {
+    position: relative;
+    width: 100%;
+
+    min-height: var(--fs-virtual-col-height);
+    max-height: var(--fs-virtual-col-height);
+}
+
+.fs-virtual-col__item {
+    position: absolute;
+    width: 100%;
+
+    top: var(--fs-virtual-col-item-top);
+    height: var(--fs-virtual-col-item-height);
+}

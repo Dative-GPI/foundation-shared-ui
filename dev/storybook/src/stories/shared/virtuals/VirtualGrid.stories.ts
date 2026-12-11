@@ -1,0 +1,250 @@
+import { type Component, defineComponent, h } from "vue";
+import type { Meta, StoryObj } from "@storybook/vue3-vite";
+import { expect, waitFor, within } from "storybook/test";
+
+import { addSubcomponentsArgTypes } from "@/utils/properties";
+import { isInVisibleArea, rendersDownToVisibleBottom } from "@/utils/visibility";
+
+import FSVirtualGrid from "@dative-gpi/foundation-shared-components/components/virtuals/FSVirtualGrid.vue";
+import FSCol from "@dative-gpi/foundation-shared-components/components/FSCol.vue";
+
+import VirtualGridFill from "./examples/VirtualGridFill.vue";
+import VirtualGridFillSource from "./examples/VirtualGridFill.vue?raw";
+import VirtualGridInPage from "./examples/VirtualGridInPage.vue";
+import VirtualGridInPageSource from "./examples/VirtualGridInPage.vue?raw";
+import VirtualGridInEntityView from "./examples/VirtualGridInEntityView.vue";
+import VirtualGridInEntityViewSource from "./examples/VirtualGridInEntityView.vue?raw";
+import VirtualGridInFadeOut from "./examples/VirtualGridInFadeOut.vue";
+import VirtualGridInFadeOutSource from "./examples/VirtualGridInFadeOut.vue?raw";
+import VirtualGridScrollToIndex from "./examples/VirtualGridScrollToIndex.vue";
+import VirtualGridScrollToIndexSource from "./examples/VirtualGridScrollToIndex.vue?raw";
+import VirtualGridScrollToIndexInPage from "./examples/VirtualGridScrollToIndexInPage.vue";
+import VirtualGridScrollToIndexInPageSource from "./examples/VirtualGridScrollToIndexInPage.vue?raw";
+import VirtualGridWideColumns from "./examples/VirtualGridWideColumns.vue";
+import VirtualGridWideColumnsSource from "./examples/VirtualGridWideColumns.vue?raw";
+import VirtualGridWideColumnsInFadeOut from "./examples/VirtualGridWideColumnsInFadeOut.vue";
+import VirtualGridWideColumnsInFadeOutSource from "./examples/VirtualGridWideColumnsInFadeOut.vue?raw";
+
+const columns = [
+  { text: "Label", value: "label", index: 0, hidden: false, width: 200, grow: true },
+  { text: "Code", value: "code", index: 1, hidden: false, width: 150, grow: true },
+  { text: "Type", value: "type", index: 2, hidden: false, width: 150 },
+  { text: "Connectivity", value: "connectivity", index: 3, hidden: false, width: 150 },
+  { text: "Status", value: "status", index: 4, hidden: false, width: 150 },
+  { text: "Alerts", value: "alerts", index: 5, hidden: false, width: 150 }
+];
+
+const items = Array.from({ length: 1000 }, (_, index) => ({
+  id: index.toString(),
+  label: `Item ${index + 1}`,
+  code: `item-${index + 1}`,
+  type: index % 2 === 0 ? "Type A" : "Type B",
+  connectivity: index % 2 === 0 ? "Online" : "Offline",
+  status: index % 2 === 0 ? "Active" : "Inactive",
+  alerts: index % 3 === 0 ? "Alert" : ""
+}));
+
+// Les args de la meta (props requises du composant) sont passés à la story : sans `inheritAttrs: false`,
+// ils retomberaient en attributs sur la racine de l'exemple.
+const renderExample = (example: Component) => () => defineComponent({
+  inheritAttrs: false,
+  render: () => h(example)
+});
+
+// Sans hauteur, la grille défile avec son parent dans une scène collée en haut de la partie visible, et sa barre
+// de défilement horizontal est collée en bas de la partie visible dès que la grille y apparaît, avant tout défilement.
+// Ni l'en-tête ni la barre n'attendent de JS : lus juste après le défilement, sans attendre une image, ils sont déjà
+// en haut et en bas de la partie visible. Les lignes, décalées ensuite, sont à leur place (Item n à n lignes du haut
+// de la grille), défilent horizontalement avec l'en-tête et la barre, et la dernière est entière au-dessus de la
+// barre au bout du défilement.
+const checkStickyStage = async (
+  canvasElement: HTMLElement,
+  visibleArea: () => { top: number; bottom: number },
+  scrollBy: (pixels: number) => void,
+  scrollToEnd: () => void
+) => {
+  const grid = canvasElement.querySelector(".fs-virtual-grid") as HTMLElement;
+  const stage = grid.querySelector(":scope > .fs-fade-out") as HTMLElement;
+  const header = grid.querySelector(".fs-virtual-grid__header") as HTMLElement;
+  const scrollbar = grid.querySelector(".fs-virtual-grid__scrollbar") as HTMLElement;
+  const rowSize = 50;
+  const gap = (a: number, b: number) => Math.abs(a - b);
+  const rows = () => [...grid.querySelectorAll(".fs-virtual-grid__row")] as HTMLElement[];
+  const misplacedRows = () => rows().filter(row => {
+    const number = Number(row.textContent?.match(/Item (\d+)/)?.[1]);
+    return gap(row.getBoundingClientRect().top, grid.getBoundingClientRect().top + number * rowSize) > 1;
+  });
+
+  await waitFor(() => expect(scrollbar).toBeVisible());
+  await expect(gap(scrollbar.getBoundingClientRect().bottom, visibleArea().bottom)).toBeLessThanOrEqual(1);
+  await expect(scrollbar.scrollWidth).toBeGreaterThan(scrollbar.clientWidth);
+  await expect(stage.offsetHeight).toBe(stage.clientHeight);
+
+  scrollBy(600);
+  await expect(gap(header.getBoundingClientRect().top, visibleArea().top)).toBeLessThanOrEqual(1);
+  await expect(gap(scrollbar.getBoundingClientRect().bottom, visibleArea().bottom)).toBeLessThanOrEqual(1);
+  await waitFor(() => expect(misplacedRows()).toEqual([]));
+  await expect(rendersDownToVisibleBottom(stage, rows())).toBe(true);
+
+  scrollbar.scrollLeft = 300;
+  await waitFor(() => expect(stage.scrollLeft).toBe(300));
+  await expect(gap(header.children[0].getBoundingClientRect().left, rows()[0].children[0].getBoundingClientRect().left)).toBeLessThanOrEqual(1);
+  await expect(header.children[0].getBoundingClientRect().left).toBeLessThan(stage.getBoundingClientRect().left - 200);
+  stage.scrollLeft = 100;
+  await waitFor(() => expect(scrollbar.scrollLeft).toBe(100));
+  // Un défilement animé (molette avec défilement fluide) va jusqu'au bout, sur la scène comme sur la barre :
+  // la synchronisation de l'autre élément ne l'interrompt pas.
+  stage.scrollBy({ left: 600, behavior: "smooth" });
+  await waitFor(() => expect(stage.scrollLeft).toBe(700));
+  await waitFor(() => expect(scrollbar.scrollLeft).toBe(700));
+  scrollbar.scrollBy({ left: -600, behavior: "smooth" });
+  await waitFor(() => expect(scrollbar.scrollLeft).toBe(100));
+  await waitFor(() => expect(stage.scrollLeft).toBe(100));
+
+  scrollToEnd();
+  await waitFor(() => expect(within(grid).getByText("Item 200").getBoundingClientRect().bottom).toBeLessThanOrEqual(scrollbar.getBoundingClientRect().top + 1));
+  await expect(gap(header.getBoundingClientRect().top, visibleArea().top)).toBeLessThanOrEqual(1);
+  await expect(gap(scrollbar.getBoundingClientRect().bottom, grid.getBoundingClientRect().bottom)).toBeLessThanOrEqual(1);
+  await expect(misplacedRows()).toEqual([]);
+};
+
+const meta = {
+  title: "Shared/Components/Virtuals/VirtualGrid",
+  component: FSVirtualGrid,
+  tags: ["autodocs"],
+  argTypes: {
+    ...addSubcomponentsArgTypes([FSCol], FSVirtualGrid)
+  },
+  args: {
+    items,
+    columns,
+    rowHeight: 40,
+    gap: 10,
+    height: 400
+  }
+} satisfies Meta<typeof FSVirtualGrid>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Default: Story = {
+  // Seuls les items de la fenêtre visible sont rendus : au bout de la liste, le premier a disparu, le dernier est là.
+  play: async ({ canvas, canvasElement }) => {
+    await expect(await canvas.findByText("Item 1")).toBeVisible();
+    await expect(canvas.queryByText("Item 1000")).toBeNull();
+
+    const scroller = canvasElement.querySelector(".fs-virtual-grid .fs-fade-out") as HTMLElement;
+    scroller.scrollTop = scroller.scrollHeight;
+
+    await waitFor(() => expect(canvas.getByText("Item 1000")).toBeVisible());
+    await expect(canvas.queryByText("Item 1")).toBeNull();
+  },
+  render: (args) => ({
+    props: Object.keys(args),
+    components: { FSVirtualGrid },
+    setup() {
+      return { args };
+    },
+    template: `<FSVirtualGrid v-bind="args" />`
+  })
+};
+
+export const Fill: Story = {
+  render: renderExample(VirtualGridFill),
+  parameters: { controls: { disable: true }, docs: { source: { code: VirtualGridFillSource } } }
+};
+
+export const InPage: Story = {
+  render: renderExample(VirtualGridInPage),
+  parameters: { controls: { disable: true }, docs: { source: { code: VirtualGridInPageSource } } },
+  // Les colonnes tiennent dans la largeur : pas de barre de défilement horizontal.
+  play: async ({ canvas, canvasElement }) => {
+    await expect(await canvas.findByText("Item 1")).toBeVisible();
+    await expect(canvasElement.querySelector(".fs-virtual-grid__scrollbar")).not.toBeVisible();
+  }
+};
+
+export const InEntityView: Story = {
+  render: renderExample(VirtualGridInEntityView),
+  parameters: { controls: { disable: true }, docs: { source: { code: VirtualGridInEntityViewSource } } },
+  // Masquer les blocs au-dessus fait remonter la liste sans aucun scroll : elle doit rendre ce qui apparaît en bas.
+  play: async ({ canvas, canvasElement, userEvent }) => {
+    const list = canvasElement.querySelector(".fs-virtual-grid") as HTMLElement;
+    const items = () => [...list.querySelectorAll(".fs-virtual-grid__row")];
+
+    await userEvent.click(canvas.getByRole("button", { name: "Edit" }));
+    await waitFor(() => expect(rendersDownToVisibleBottom(list, items())).toBe(true));
+
+    await userEvent.click(canvas.getByRole("button", { name: "Remove" }));
+    await waitFor(() => expect(rendersDownToVisibleBottom(list, items())).toBe(true));
+  }
+};
+
+export const InFadeOut: Story = {
+  render: renderExample(VirtualGridInFadeOut),
+  parameters: { controls: { disable: true }, docs: { source: { code: VirtualGridInFadeOutSource } } }
+};
+
+export const WideColumns: Story = {
+  render: renderExample(VirtualGridWideColumns),
+  parameters: { controls: { disable: true }, docs: { source: { code: VirtualGridWideColumnsSource } } },
+  // La page défile : la partie visible est l'écran.
+  play: async ({ canvasElement }) => {
+    await checkStickyStage(
+      canvasElement,
+      () => ({ top: 0, bottom: window.innerHeight }),
+      pixels => window.scrollBy(0, pixels),
+      () => window.scrollTo(0, document.documentElement.scrollHeight)
+    );
+  }
+};
+
+export const WideColumnsInFadeOut: Story = {
+  render: renderExample(VirtualGridWideColumnsInFadeOut),
+  parameters: { controls: { disable: true }, docs: { source: { code: VirtualGridWideColumnsInFadeOutSource } } },
+  // Le FSFadeOut défile : la partie visible est la sienne.
+  play: async ({ canvasElement }) => {
+    const scrollingArea = canvasElement.querySelector(".fs-fade-out") as HTMLElement;
+    await checkStickyStage(
+      canvasElement,
+      () => scrollingArea.getBoundingClientRect(),
+      pixels => { scrollingArea.scrollTop += pixels; },
+      () => { scrollingArea.scrollTop = scrollingArea.scrollHeight; }
+    );
+  }
+};
+
+export const ScrollToIndex: Story = {
+  render: renderExample(VirtualGridScrollToIndex),
+  parameters: { controls: { disable: true }, docs: { source: { code: VirtualGridScrollToIndexSource } } },
+  // La grille défile jusqu'à la ligne, qui reste sous l'en-tête.
+  play: async ({ canvas, canvasElement, userEvent }) => {
+    const scrollingArea = canvasElement.querySelector(".fs-virtual-grid .fs-fade-out") as HTMLElement;
+    await expect(canvas.queryByText("Item 500")).toBeNull();
+
+    await userEvent.click(canvas.getByRole("button", { name: "Show item 500" }));
+
+    await waitFor(() => expect(isInVisibleArea(canvas.getByText("Item 500"), scrollingArea)).toBe(true));
+    const header = canvasElement.querySelector(".fs-virtual-grid__header") as HTMLElement;
+    await expect(canvas.getByText("Item 500").getBoundingClientRect().top).toBeGreaterThanOrEqual(header.getBoundingClientRect().bottom - 1);
+  }
+};
+
+export const ScrollToIndexInPage: Story = {
+  render: renderExample(VirtualGridScrollToIndexInPage),
+  parameters: { controls: { disable: true }, docs: { source: { code: VirtualGridScrollToIndexInPageSource } } },
+  // Sans hauteur, c'est la page qui défile jusqu'à la ligne, qui reste sous l'en-tête collé en haut de l'écran.
+  // La scène de la grille ne défile jamais verticalement : ses lignes resteraient décalées ensuite.
+  play: async ({ canvas, canvasElement, userEvent }) => {
+    await expect(canvas.queryByText("Item 500")).toBeNull();
+
+    await userEvent.click(canvas.getByRole("button", { name: "Show item 500" }));
+
+    const grid = canvasElement.querySelector(".fs-virtual-grid") as HTMLElement;
+    await waitFor(() => expect(isInVisibleArea(canvas.getByText("Item 500"), grid)).toBe(true));
+    const header = canvasElement.querySelector(".fs-virtual-grid__header") as HTMLElement;
+    await expect(Math.abs(header.getBoundingClientRect().top)).toBeLessThanOrEqual(1);
+    await expect(canvas.getByText("Item 500").getBoundingClientRect().top).toBeGreaterThanOrEqual(header.getBoundingClientRect().bottom - 1);
+    await expect((grid.querySelector(":scope > .fs-fade-out") as HTMLElement).scrollTop).toBe(0);
+  }
+};

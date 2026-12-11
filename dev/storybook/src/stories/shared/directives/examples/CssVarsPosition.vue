@@ -10,10 +10,14 @@
       v-model="position"
     />
     <!-- La position change à chaque déplacement du curseur : `v-css-vars` l'écrit sur l'élément sans re-rendre l'exemple. -->
-    <div
-      v-css-vars="() => ({ '--position': sizeToVar(position) })"
+    <FSCard
+      v-css-vars="positionVars"
       data-testid="moved-box"
-      style="width: 64px; height: 64px; border-radius: 8px; background: #1E88E5; transform: translateX(var(--position));"
+      variant="full"
+      width="64px"
+      height="64px"
+      :color="ColorEnum.Primary"
+      style="transform: translateX(var(--position))"
     />
   </FSCol>
 </template>
@@ -22,6 +26,7 @@
 import { defineComponent, ref } from "vue";
 
 import { vCssVars } from "@dative-gpi/foundation-shared-components/directives";
+import { ColorEnum } from "@dative-gpi/foundation-shared-components/models";
 import { sizeToVar } from "@dative-gpi/foundation-shared-components/utils";
 
 export default defineComponent({
@@ -32,9 +37,13 @@ export default defineComponent({
   setup() {
     const position = ref(0);
 
+    // Les variables à poser : la directive suit `position` et les réécrit, sans re-rendre l'exemple.
+    const positionVars = () => ({ "--position": sizeToVar(position.value) });
+
     return {
+      ColorEnum,
       position,
-      sizeToVar
+      positionVars
     };
   }
 });
