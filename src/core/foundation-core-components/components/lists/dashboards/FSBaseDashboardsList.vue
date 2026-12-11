@@ -1,12 +1,12 @@
 <template>
   <FSBaseDashboardsExplorer
-    :tableCode="$props.tableCode"
-    :allowedTypes="$props.allowedTypes"
-    :dashboardExplorerElementsFilters="$props.dashboardExplorerElementsFilters"
-    :itemTo="$props.itemTo"
-    :selectable="$props.selectable"
-    :singleSelect="$props.singleSelect"
-    :modelValue="$props.modelValue"
+    :tableCode="props.tableCode"
+    :allowedTypes="props.allowedTypes"
+    :dashboardExplorerElementsFilters="props.dashboardExplorerElementsFilters"
+    :itemTo="props.itemTo"
+    :selectable="props.selectable"
+    :singleSelect="props.singleSelect"
+    :modelValue="props.modelValue"
     @update:modelValue="$emit('update:modelValue', $event)"
     @update:types="onUpdateTypes"
     v-bind="$attrs"
@@ -25,7 +25,7 @@
 
 <script lang="ts">
 import { defineComponent, type PropType } from "vue";
-import type { RouteLocation } from "vue-router";
+import type { RouteLocationRaw } from "vue-router";
 
 import { DashboardExplorerElementType, DashboardType } from "@dative-gpi/foundation-shared-domain/enums";
 import type { DashboardExplorerElementFilters, DashboardExplorerElementInfos } from "@dative-gpi/foundation-core-domain/models";
@@ -53,7 +53,7 @@ export default defineComponent({
       ]
     },
     itemTo: {
-      type: Function as PropType<(item: DashboardExplorerElementInfos) => Partial<RouteLocation>>,
+      type: Function as PropType<(item: DashboardExplorerElementInfos) => RouteLocationRaw>,
       required: false
     },
     modelValue: {
@@ -78,7 +78,7 @@ export default defineComponent({
     },
   },
   emits: ["update:modelValue", "update:types"],
-  setup(_, { emit }) {
+  setup(props, { emit }) {
     const onUpdateTypes = (types: (DashboardExplorerElementType | undefined)[]): void => {
       emit("update:types", types.map(t => {
         switch (t) {
@@ -91,6 +91,7 @@ export default defineComponent({
     };
 
     return { 
+      props,
       onUpdateTypes 
     };
   }

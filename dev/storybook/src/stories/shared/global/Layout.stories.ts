@@ -1,14 +1,11 @@
-import type { StoryObj } from '@storybook/vue3';
+import type { StoryObj } from '@storybook/vue3-vite';
 
 import FSRow from "@dative-gpi/foundation-shared-components/components/FSRow.vue";
 import FSCol from "@dative-gpi/foundation-shared-components/components/FSCol.vue";
 
 const meta = {
   title: 'Shared/Components/Global/Layout',
-  tags: ['autodocs'],
-  argTypes: {
-    onClick: { action: 'clicked' }
-  }
+  tags: ['autodocs']
 };
 
 export default meta;
@@ -152,9 +149,9 @@ export const Rows: Story = {
 export const Cols: Story = {
   args: {
   },
-  render: (args, { argTypes }) => ({
+  render: (args) => ({
     components: { FSCol },
-    props: Object.keys(argTypes),
+    props: Object.keys(args),
     setup() {
       return { ...args };
     },
@@ -302,9 +299,9 @@ export const Cols: Story = {
 export const Compositions: Story = {
   args: {
   },
-  render: (args, { argTypes }) => ({
+  render: (args) => ({
   components: { FSRow, FSCol },
-  props: Object.keys(argTypes),
+  props: Object.keys(args),
   setup() {
     return { ...args };
   },

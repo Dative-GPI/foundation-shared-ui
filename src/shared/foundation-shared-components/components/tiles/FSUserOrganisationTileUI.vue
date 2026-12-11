@@ -1,8 +1,8 @@
 <template>
   <FSTile
     :activeColor="ColorEnum.Primary"
-    :width="$props.width"
-    :modelValue="$props.modelValue"
+    :width="props.width"
+    :modelValue="props.modelValue"
     v-bind="$attrs"
   >
     <FSCol
@@ -23,7 +23,7 @@
             font="text-button"
             :lineClamp="2"
           >
-            {{ $props.name }}
+            {{ props.name }}
           </FSSpan>
           <FSRow
             v-if="roleLabel"
@@ -47,8 +47,8 @@
           </FSRow>
         </FSCol>
         <FSImage
-          v-if="$props.imageId"
-          :imageId="$props.imageId"
+          v-if="props.imageId"
+          :imageId="props.imageId"
           :width="imageSize"
         />
       </FSRow>
@@ -150,6 +150,7 @@ export default defineComponent({
     });
 
     return {
+      props,
       ColorEnum,
       imageSize,
       infoWidth,

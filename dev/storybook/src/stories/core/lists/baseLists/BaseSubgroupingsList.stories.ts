@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/vue3';
+import type { Meta, StoryObj } from '@storybook/vue3-vite';
 
 import FSBaseSubgroupingsList from "@dative-gpi/foundation-core-components/components/lists/subgroupings/FSBaseSubgroupingsList.vue";
 import FSDataTableUI from '@dative-gpi/foundation-shared-components/components/lists/FSDataTableUI.vue';

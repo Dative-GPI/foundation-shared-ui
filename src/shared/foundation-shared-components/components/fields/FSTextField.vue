@@ -1,11 +1,12 @@
 <template>
   <FSBaseField
-    :label="$props.label"
-    :description="$props.description"
-    :hideHeader="$props.hideHeader"
-    :required="$props.required"
-    :disabled="$props.disabled"
+    :label="props.label"
+    :description="props.description"
+    :hideHeader="props.hideHeader"
+    :required="props.required"
+    :disabled="props.disabled"
     :messages="messages"
+    v-bind="rootAttrs($attrs)"
   >
     <template
       v-if="$slots.label"
@@ -29,16 +30,20 @@
       class="fs-text-field"
       variant="outlined"
       :style="style"
-      :type="$props.type"
+      :type="props.type"
       :persistentClear="true"
       :hideDetails="true"
-      :disabled="$props.disabled"
-      :clearable="$props.clearable && !$props.disabled && !!$props.modelValue"
-      :rules="$props.rules"
+      :disabled="props.disabled"
+      :clearable="props.clearable && !props.disabled && !!props.modelValue"
+      :rules="props.rules"
       :validateOn="validateOn"
-      :modelValue="$props.modelValue"
+      :modelValue="props.modelValue"
       @update:modelValue="$emit('update:modelValue', $event)"
-      v-bind="$attrs"
+      @click="$emit('click', $event)"
+      @keydown="$emit('keydown', $event)"
+      @keypress="$emit('keypress', $event)"
+      @click:appendInner="$emit('click:appendInner', $event)"
+      v-bind="innerAttrs($attrs)"
     >
       <template
         v-for="(_, name) in slots"
@@ -56,7 +61,7 @@
           name="clear"
         >
           <FSButton
-            v-if="$props.clearable && !$props.disabled && !!$props.modelValue"
+            v-if="props.clearable && !props.disabled && !!props.modelValue"
             icon="mdi-close"
             variant="icon"
             :color="ColorEnum.Dark"
@@ -69,73 +74,26 @@
 </template>
 
 <script lang="ts">
-import { computed, defineComponent, type PropType, type StyleValue } from "vue";
+import { computed, defineComponent, type StyleValue } from "vue";
 
 import { useBreakpoints, useColors, useRules, useSlots } from "@dative-gpi/foundation-shared-components/composables";
+import { innerAttrs, rootAttrs } from "@dative-gpi/foundation-shared-components/utils";
 import { ColorEnum } from "@dative-gpi/foundation-shared-components/models";
+
+import { textFieldEmitsDefinition, textFieldPropsDefinition } from "./textFieldDefinition";
 
 import FSBaseField from "./FSBaseField.vue";
 import FSButton from "../FSButton.vue";
 
 export default defineComponent({
   name: "FSTextField",
+  inheritAttrs: false,
   components: {
     FSBaseField,
     FSButton
   },
-  props: {
-    label: {
-      type: String as PropType<string | null>,
-      required: false,
-      default: null
-    },
-    description: {
-      type: String as PropType<string | null>,
-      required: false,
-      default: null
-    },
-    type: {
-      type: String as PropType<"text" | "password" | "number">,
-      required: false,
-      default: "text"
-    },
-    modelValue: {
-      type: String as PropType<string | null>,
-      required: false,
-      default: null
-    },
-    hideHeader: {
-      type: Boolean,
-      required: false,
-      default: false
-    },
-    required: {
-      type: Boolean,
-      required: false,
-      default: false
-    },
-    rules: {
-      type: Array as PropType<any[]>,
-      required: false,
-      default: () => []
-    },
-    messages: {
-      type: Array as PropType<string[]>,
-      required: false,
-      default: null
-    },
-    clearable: {
-      type: Boolean,
-      required: false,
-      default: true
-    },
-    disabled: {
-      type: Boolean,
-      required: false,
-      default: false
-    }
-  },
-  emits: ["update:modelValue"],
+  props: textFieldPropsDefinition,
+  emits: textFieldEmitsDefinition,
   setup(props) {
     const { fontStyles, isMobileSized } = useBreakpoints();
     const { validateOn, getMessages } = useRules();
@@ -174,6 +132,9 @@ export default defineComponent({
     const messages = computed((): string[] => props.messages ?? getMessages(props.modelValue, props.rules));
 
     return {
+      innerAttrs,
+      rootAttrs,
+      props,
       validateOn,
       ColorEnum,
       messages,

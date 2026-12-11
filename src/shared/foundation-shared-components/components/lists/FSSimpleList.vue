@@ -3,19 +3,19 @@
     gap="12px"
   >
     <FSSearchField
-      v-if="$props.searchable"
+      v-if="props.searchable"
       :hideHeader="true"
       :modelValue="actualSearch"
       @update:modelValue="onSearch"
     />
     <FSFadeOut
-      v-if="$props.direction == 'column'"
-      :maxHeight="$props.maxHeight"
+      v-if="props.direction == 'column'"
+      :maxHeight="props.maxHeight"
       :maskHeight="0"
     >
       <FSCol>
         <template
-          v-if="$props.loading"
+          v-if="props.loading"
         >
           <FSLoader
             v-for="i in 4"
@@ -31,13 +31,13 @@
             v-for="item in filteredItems"
             :key="item.id"
             :id="item.id"
-            :label="item[$props.itemLabel ?? 'label']"
+            :label="item[props.itemLabel ?? 'label']"
             :icon="item.icon"
             :imageId="item.imageId"
-            :showEdit="$props.showEdit"
-            :showRemove="$props.showRemove"
-            :showDraggable="$props.showDraggable"
-            :tileProps="$props.tileProps ? $props.tileProps(item) : undefined"
+            :showEdit="props.showEdit"
+            :showRemove="props.showRemove"
+            :showDraggable="props.showDraggable"
+            :tileProps="props.tileProps ? props.tileProps(item) : undefined"
             width="100%"
             @click:edit="$emit('click:edit', $event)"
             @click:remove="$emit('click:remove', $event)"
@@ -46,10 +46,10 @@
       </FSCol>
     </FSFadeOut>
     <template
-      v-else-if="$props.direction == 'row'"
+      v-else-if="props.direction == 'row'"
     >
       <FSRow
-        v-if="$props.loading"
+        v-if="props.loading"
         :wrap="false"
       >
         <FSLoader
@@ -67,13 +67,13 @@
           v-for="item in filteredItems"
           :key="item.id"
           :id="item.id"
-          :label="item[$props.itemLabel ?? 'label']"
+          :label="item[props.itemLabel ?? 'label']"
           :icon="item.icon"
           :imageId="item.imageId"
-          :showEdit="$props.showEdit"
-          :showRemove="$props.showRemove"
-          :showDraggable="$props.showDraggable"
-          :tileProps="$props.tileProps ? $props.tileProps(item) : undefined"
+          :showEdit="props.showEdit"
+          :showRemove="props.showRemove"
+          :showDraggable="props.showDraggable"
+          :tileProps="props.tileProps ? props.tileProps(item) : undefined"
           width="fit-content"
           @click:edit="$emit('click:edit', $event)"
           @click:remove="$emit('click:remove', $event)"
@@ -84,7 +84,7 @@
       v-else
     >
       <template
-        v-if="$props.loading"
+        v-if="props.loading"
       >
         <FSLoader
           v-for="i in 4"
@@ -100,13 +100,13 @@
           v-for="item in filteredItems"
           :key="item.id"
           :id="item.id"
-          :label="item[$props.itemLabel ?? 'label']"
+          :label="item[props.itemLabel ?? 'label']"
           :icon="item.icon"
           :imageId="item.imageId"
-          :showEdit="$props.showEdit"
-          :showRemove="$props.showRemove"
-          :showDraggable="$props.showDraggable"
-          :tileProps="$props.tileProps ? $props.tileProps(item) : undefined"
+          :showEdit="props.showEdit"
+          :showRemove="props.showRemove"
+          :showDraggable="props.showDraggable"
+          :tileProps="props.tileProps ? props.tileProps(item) : undefined"
           width="fit-content"
           @click:edit="$emit('click:edit', $event)"
           @click:remove="$emit('click:remove', $event)"
@@ -126,7 +126,7 @@ import { filterItems } from "../../utils";
 
 import FSRow from "../FSRow.vue";
 import FSCol from "../FSCol.vue";
-import FSLoader from '../FSLoader.vue';
+import FSLoader from "../FSLoader.vue";
 import FSFadeOut from "../FSFadeOut.vue";
 import FSSlideGroup from "../FSSlideGroup.vue"
 import FSSearchField from "../fields/FSSearchField.vue";
@@ -183,9 +183,9 @@ export default defineComponent({
       default: false
     },
     maxHeight: {
-      type: [Array, String, Number] as PropType<string[] | number[] | string | number | null | undefined>,
+      type: [Array, String, Number] as PropType<string[] | number[] | string | number | null>,
       required: false,
-      default: undefined
+      default: null
     },
     direction: {
       type: String as PropType<"row" | "column" | "slided">,
@@ -213,7 +213,8 @@ export default defineComponent({
       return filterItems(props.items, actualSearch.value);
     });
 
-    const onSearch = (value: string) => {
+    // `null` : recherche effacée.
+    const onSearch = (value: string | null) => {
       if(props.noFilter) {
         emit("update:search", value);
       } else {
@@ -226,6 +227,7 @@ export default defineComponent({
     });
 
     return {
+      props,
       actualSearch,
       filteredItems,
       ColorEnum,

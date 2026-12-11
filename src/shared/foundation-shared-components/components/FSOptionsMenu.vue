@@ -1,6 +1,6 @@
 <template>
   <FSMenu
-    :location="$props.location"
+    :location="props.location"
     :closeOnContentClick="true"
     :contained="false"
     minWidth="0"
@@ -8,24 +8,24 @@
     v-bind="$attrs"
   >
     <template
-      #activator="{ props }"
+      #activator="{ props: activatorProps }"
     >
       <slot
         name="activator"
-        v-bind="props"
+        v-bind="activatorProps"
       >
         <FSButton
-          v-bind="props"
-          :icon="$props.icon"
-          :iconSize="$props.iconSize"
-          :color="$props.buttonColor"
-          :variant="$props.buttonVariant"
+          v-bind="activatorProps"
+          :icon="props.icon"
+          :iconSize="props.iconSize"
+          :color="props.buttonColor"
+          :variant="props.buttonVariant"
         />
       </slot>
     </template>
     <FSCard
-      :maxWidth="$props.maxWidth"
-      :width="$props.width"
+      :maxWidth="props.maxWidth"
+      :width="props.width"
       padding="2px"
       :border="false"
       :elevation="true"
@@ -42,7 +42,7 @@
             maxHeight="80dvh"
           >
             <FSCard
-              v-for="(item, index) in $props.items"
+              v-for="(item, index) in props.items"
               width="100%"
               padding="8px"
               height="40px"
@@ -82,18 +82,18 @@ import { defineComponent, ref, type PropType } from "vue";
 
 import { useColors } from "@dative-gpi/foundation-shared-components/composables";
 
-import { CardVariants, ColorEnum, type ColorBase } from '@dative-gpi/foundation-shared-components/models';
+import { CardVariants, ColorEnum, type ColorBase } from "@dative-gpi/foundation-shared-components/models";
 
-import FSRow from '@dative-gpi/foundation-shared-components/components/FSRow.vue';
-import FSCol from '@dative-gpi/foundation-shared-components/components/FSCol.vue';
-import FSIcon from '@dative-gpi/foundation-shared-components/components/FSIcon.vue';
-import FSMenu from '@dative-gpi/foundation-shared-components/components/FSMenu.vue';
-import FSCard from '@dative-gpi/foundation-shared-components/components/FSCard.vue';
-import FSText from '@dative-gpi/foundation-shared-components/components/FSText.vue';
-import FSButton from '@dative-gpi/foundation-shared-components/components/FSButton.vue';
+import FSRow from "@dative-gpi/foundation-shared-components/components/FSRow.vue";
+import FSCol from "@dative-gpi/foundation-shared-components/components/FSCol.vue";
+import FSIcon from "@dative-gpi/foundation-shared-components/components/FSIcon.vue";
+import FSMenu from "@dative-gpi/foundation-shared-components/components/FSMenu.vue";
+import FSCard from "@dative-gpi/foundation-shared-components/components/FSCard.vue";
+import FSText from "@dative-gpi/foundation-shared-components/components/FSText.vue";
+import FSButton from "@dative-gpi/foundation-shared-components/components/FSButton.vue";
 
 export default defineComponent({
-  name: "FSInformationsMenu",
+  name: "FSOptionsMenu",
   components: {
     FSMenu,
     FSCard,
@@ -139,7 +139,7 @@ export default defineComponent({
     },
   },
   emits: ["update:modelValue"],
-  setup() {
+  setup(props) {
     const modelValue = ref(false);
 
     const { getColors } = useColors();
@@ -154,6 +154,7 @@ export default defineComponent({
     };
 
     return {
+      props,
       ColorEnum,
       modelValue,
       lightColors,

@@ -1,6 +1,6 @@
 <template>
   <FSCol
-    v-if="$props.translationsExpanded"
+    v-if="props.translationsExpanded"
   >
     <FSCol
       gap="16px"
@@ -8,12 +8,12 @@
       <FSRichTextField
         :disabled="true"
         :label="$tr('ui.common.default-value', 'Default value')"
-        :modelValue="$props.modelValue"
+        :modelValue="props.modelValue"
         v-bind="$attrs"
       />
       <FSRichTextField
         v-for="(language, index) in languages"
-        :disabled="$props.disabled"
+        :disabled="props.disabled"
         :key="index"
         :modelValue="getTranslation(language.code)"
         @update:modelValue="setTranslation(language.code, $event)"
@@ -48,7 +48,7 @@
         @click="onCancelTranslations"
       />
       <FSButton
-        v-if="!$props.disabled"
+        v-if="!props.disabled"
         prependIcon="mdi-check"
         color="primary"
         width="100%"
@@ -59,8 +59,8 @@
   </FSCol>
   <FSRichTextField
     v-else
-    :disabled="$props.disabled"
-    :modelValue="$props.modelValue"
+    :disabled="props.disabled"
+    :modelValue="props.modelValue"
     @update:modelValue="$emit('update:modelValue', $event)"
     v-bind="$attrs"
   >
@@ -79,22 +79,28 @@
 </template>
 
 <script lang="ts">
-import { defineComponent, type PropType, ref, watch } from 'vue';
+import { defineComponent, type PropType, watch } from "vue";
 
 import { useAppLanguages } from "@dative-gpi/foundation-shared-services/composables";
 
-import { emptyLexicalState } from '../../utils';
+import { useConfirmEdit } from "../../composables";
+import { emptyLexicalState } from "../../utils";
 
-import FSButtonCancelLabel from '../buttons/FSButtonCancelLabel.vue';
-import FSRichTextField from './FSRichTextField.vue';
-import FSButton from '../FSButton.vue';
-import FSIcon from '../FSIcon.vue';
-import FSSpan from '../FSSpan.vue';
-import FSCol from '../FSCol.vue';
-import FSRow from '../FSRow.vue';
+import FSButtonCancelLabel from "../buttons/FSButtonCancelLabel.vue";
+import FSRichTextField from "./FSRichTextField.vue";
+import FSButton from "../FSButton.vue";
+import FSIcon from "../FSIcon.vue";
+import FSSpan from "../FSSpan.vue";
+import FSCol from "../FSCol.vue";
+import FSRow from "../FSRow.vue";
+
+interface RichTextTranslation {
+  languageCode: string;
+  [key: string]: string | object | null;
+}
 
 export default defineComponent({
-  name: 'FSTranslateRichTextField',
+  name: "FSTranslateRichTextField",
   components: {
     FSButtonCancelLabel,
     FSRichTextField,
@@ -119,10 +125,7 @@ export default defineComponent({
       default: null
     },
     translations: {
-      type: Array as PropType<{
-        languageCode: string;
-        [key: string]: string | object | null;
-      }[]>,
+      type: Array as PropType<RichTextTranslation[]>,
       required: false,
       default: () => []
     },
@@ -132,40 +135,48 @@ export default defineComponent({
       default: "label"
     }
   },
-  emits: ['update:translationsExpanded', 'update:modelValue', 'update:translations'],
+  emits: ["update:translationsExpanded", "update:modelValue", "update:translations"],
   setup(props, { emit }) {
     const { languages } = useAppLanguages();
 
-    const innerTranslations = ref<{
-      languageCode: string;
-      [key: string]: string | object | null;
-    }[]>([]);
+    // Modification confirmée : les traductions se modifient sur une copie, reprise des traductions du parent à chaque ouverture
+    // (`translationsExpanded`) ; le parent ne reçoit rien avant « Validate translations ». Un texte reçu en objet
+    // (état Lexical) est édité en chaîne.
+    const { actualParts: actualTranslations, edit, save } = useConfirmEdit<RichTextTranslation[], RichTextTranslation[]>({
+      modelValue: () => props.translations,
+      fromValue: (value) => (value ?? []).map((translation) => {
+        const text = translation[props.property];
+        return text == null || typeof text === "string" ? translation : { ...translation, [props.property]: JSON.stringify(text) };
+      }),
+      toValue: (parts) => parts,
+      emit: (value) => emit("update:translations", value)
+    });
 
     const getTranslation = (languageCode: string): string | object => {
-      if (!innerTranslations.value) {
+      if (!actualTranslations.value) {
         return emptyLexicalState;
       }
-      const translation = innerTranslations.value.find((t) => t.languageCode === languageCode);
+      const translation = actualTranslations.value.find((t) => t.languageCode === languageCode);
       if (!translation || !translation[props.property]) {
         return emptyLexicalState;
       }
       return translation[props.property]!;
     };
 
-    const setTranslation = (languageCode: string, value: string): void => {
-      if (!innerTranslations.value) {
-        innerTranslations.value = [{
+    const setTranslation = (languageCode: string, value: string | null): void => {
+      if (!actualTranslations.value) {
+        actualTranslations.value = [{
           languageCode,
           [props.property]: value
         }]
         return;
       }
-      const translation = innerTranslations.value.find((t) => t.languageCode === languageCode);
+      const translation = actualTranslations.value.find((t) => t.languageCode === languageCode);
       if (translation) {
         translation[props.property] = value;
       }
       else {
-        innerTranslations.value.push({
+        actualTranslations.value.push({
           languageCode,
           [props.property]: value
         });
@@ -174,28 +185,23 @@ export default defineComponent({
 
     const onSubmitTranslations = (): void => {
       if (!props.disabled) {
-        emit("update:translations", innerTranslations.value);
+        save();
       }
-      emit('update:translationsExpanded', false);
+      emit("update:translationsExpanded", false);
     };
 
     const onCancelTranslations  = (): void => {
-      emit('update:translationsExpanded', false);
+      emit("update:translationsExpanded", false);
     };
 
-    watch(() => props.translations, (newTranslations) => {
-      innerTranslations.value = newTranslations.map((translation) => {
-        if(typeof translation[props.property] === 'string'){
-          return translation;
-        }
-        return {
-          ...translation,
-          [props.property]: JSON.stringify(translation[props.property])
-        }
-      });
-    }, { immediate: true, deep: true });
+    watch(() => props.translationsExpanded, (expanded) => {
+      if (expanded) {
+        edit();
+      }
+    });
 
     return {
+      props,
       languages,
       onCancelTranslations,
       onSubmitTranslations,

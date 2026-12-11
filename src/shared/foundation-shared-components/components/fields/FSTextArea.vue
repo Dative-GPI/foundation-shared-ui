@@ -1,11 +1,13 @@
 <template>
   <FSBaseField
-    :label="$props.label"
-    :description="$props.description"
-    :hideHeader="$props.hideHeader"
-    :required="$props.required"
-    :disabled="$props.disabled"
+    :label="props.label"
+    :description="props.description"
+    :hideHeader="props.hideHeader"
+    :required="props.required"
+    :disabled="props.disabled"
     :messages="messages"
+    :maxWidth="props.maxWidth"
+    v-bind="rootAttrs($attrs)"
   >
     <template
       v-if="$slots.label"
@@ -21,18 +23,18 @@
       variant="outlined"
       :style="style"
       :class="classes"
-      :rows="$props.rows"
+      :rows="props.rows"
       :persistentClear="true"
       :hideDetails="true"
       :noResize="true"
-      :autoGrow="$props.autoGrow"
-      :disabled="$props.disabled"
-      :clearable="$props.clearable && !$props.disabled && !!$props.modelValue"
-      :rules="$props.rules"
+      :autoGrow="props.autoGrow"
+      :disabled="props.disabled"
+      :clearable="props.clearable && !props.disabled && !!props.modelValue"
+      :rules="props.rules"
       :validateOn="validateOn"
-      :modelValue="$props.modelValue"
+      :modelValue="props.modelValue"
       @update:modelValue="$emit('update:modelValue', $event)"
-      v-bind="$attrs"
+      v-bind="innerAttrs($attrs)"
     >
       <template
         v-for="(_, name) in slots"
@@ -50,7 +52,7 @@
           align="center-center"
         >
           <FSButton
-            v-if="$props.clearable && !$props.disabled && !!$props.modelValue"
+            v-if="props.clearable && !props.disabled && !!props.modelValue"
             icon="mdi-close"
             variant="icon"
             :color="ColorEnum.Dark"
@@ -66,6 +68,7 @@
 import { computed, defineComponent, type PropType, type StyleValue } from "vue";
 
 import { useColors, useBreakpoints, useRules, useSlots } from "@dative-gpi/foundation-shared-components/composables";
+import { innerAttrs, rootAttrs } from "@dative-gpi/foundation-shared-components/utils";
 import { ColorEnum } from "@dative-gpi/foundation-shared-components/models";
 
 import FSBaseField from "./FSBaseField.vue";
@@ -73,6 +76,7 @@ import FSCol from "../FSCol.vue";
 
 export default defineComponent({
   name: "FSTextArea",
+  inheritAttrs: false,
   components: {
     FSBaseField,
     FSCol
@@ -119,7 +123,7 @@ export default defineComponent({
       default: () => []
     },
     messages: {
-      type: Array as PropType<string[]>,
+      type: Array as PropType<string[] | null>,
       required: false,
       default: null
     },
@@ -132,6 +136,11 @@ export default defineComponent({
       type: Boolean,
       required: false,
       default: false
+    },
+    maxWidth: {
+      type: [Array, String, Number] as PropType<string[] | number[] | string | number | null>,
+      required: false,
+      default: "600px"
     }
   },
   emits: ["update:modelValue"],
@@ -199,6 +208,9 @@ export default defineComponent({
     const messages = computed((): string[] => props.messages ?? getMessages(props.modelValue, props.rules));
 
     return {
+      innerAttrs,
+      rootAttrs,
+      props,
       validateOn,
       ColorEnum,
       messages,

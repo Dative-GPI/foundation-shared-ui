@@ -1,9 +1,9 @@
 <template>
   <FSLoadTile
     v-if="getting"
-    :selectable="$props.selectable"
-    :modelValue="modelValue"
-    @update:modelValue="(value) => $emit('update:modelValue', value)"
+    :selectable="props.selectable"
+    :modelValue="props.modelValue"
+    @update:modelValue="$emit('update:modelValue', $event)"
   />
   <FSLocationTileUI
     v-else-if="entity"
@@ -13,9 +13,9 @@
     :color="entity.color"
     :address="entity.address.formattedAddress"
     :deviceCount="entity.deviceOrganisationsCount"
-    :selectable="$props.selectable"
-    :modelValue="modelValue"
-    @update:modelValue="(value) => $emit('update:modelValue', value)"
+    :selectable="props.selectable"
+    :modelValue="props.modelValue"
+    @update:modelValue="$emit('update:modelValue', $event)"
     v-bind="$attrs"
   />
 </template>
@@ -50,7 +50,7 @@ export default defineComponent({
       default: true
     }
   },
-  emits: ['update:modelValue'],
+  emits: ["update:modelValue"],
   inheritAttrs: false,
   setup(props) {
     const { get, getting, entity } = useLocation();
@@ -60,6 +60,7 @@ export default defineComponent({
     }, { immediate: true });
 
     return {
+      props,
       getting,
       entity
     };

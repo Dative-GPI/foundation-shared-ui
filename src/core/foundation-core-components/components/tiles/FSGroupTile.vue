@@ -1,9 +1,9 @@
 <template>
   <FSLoadTile
     v-if="getting"
-    :selectable="$props.selectable"
-    :modelValue="modelValue"
-    @update:modelValue="(value) => $emit('update:modelValue', value)"
+    :selectable="props.selectable"
+    :modelValue="props.modelValue"
+    @update:modelValue="$emit('update:modelValue', $event)"
   />
   <FSGroupTileUI
     v-else-if="entity"
@@ -12,15 +12,15 @@
     :code="entity.code"
     :recursiveGroupsIds="entity.recursiveGroupsIds"
     :recursiveDeviceOrganisationsIds="entity.recursiveDeviceOrganisationsIds"
-    :selectable="$props.selectable"
-    :modelValue="modelValue"
-    @update:modelValue="(value) => $emit('update:modelValue', value)"
+    :selectable="props.selectable"
+    :modelValue="props.modelValue"
+    @update:modelValue="$emit('update:modelValue', $event)"
     v-bind="$attrs"
   />
 </template>
 
 <script lang="ts">
-import { defineComponent, onMounted, watch } from "vue";
+import { defineComponent, watch } from "vue";
 
 import { useGroup } from "@dative-gpi/foundation-core-services/composables";
 
@@ -49,18 +49,16 @@ export default defineComponent({
       default: true
     }
   },
+  emits: ["update:modelValue"],
   setup(props) {
     const { get, getting, entity } = useGroup();
 
-    onMounted(() => {
-      get(props.groupId);
-    });
-
     watch(() => props.groupId, () => {
       get(props.groupId);
-    });
+    }, { immediate: true });
 
     return {
+      props,
       getting,
       entity
     };

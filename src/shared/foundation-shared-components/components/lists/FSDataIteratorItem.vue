@@ -1,7 +1,7 @@
 <template>
   <FSTile
-    :width="$props.width"
-    :modelValue="$props.modelValue"
+    :width="props.width"
+    :modelValue="props.modelValue"
     @update:modelValue="$emit('update:modelValue', $event)"
     v-bind="$attrs"
   >
@@ -12,10 +12,10 @@
     >
       <slot
         name="item.top"
-        v-bind="{ item: $props.item }"
+        v-bind="{ item: props.item }"
       />
       <FSRow
-        v-for="(header, index) in $props.headers"
+        v-for="(header, index) in props.headers"
         align="center-left"
         :wrap="false"
         :key="index"
@@ -36,7 +36,7 @@
         </slot>
         <slot
           :name="`item.${header.value}`"
-          v-bind="{ item: $props.item }"
+          v-bind="{ item: props.item }"
         >
           <FSRow
             align="center-left"
@@ -44,14 +44,14 @@
             <FSText
               v-if="header.value"
             >
-              {{ $props.item[header.value] }}
+              {{ props.item[header.value] }}
             </FSText>
           </FSRow>
         </slot>
       </FSRow>
       <slot
         name="item.bottom"
-        v-bind="{ item: $props.item }"
+        v-bind="{ item: props.item }"
       />
     </FSCol>
   </FSTile>
@@ -65,7 +65,7 @@ import { type FSDataTableColumn } from "@dative-gpi/foundation-shared-components
 import FSRow from "../FSRow.vue";
 import FSCol from "../FSCol.vue";
 import FSText from "../FSText.vue";
-import FSTile from '../tiles/FSTile.vue';
+import FSTile from "../tiles/FSTile.vue";
 
 export default defineComponent({
   name: "FSDataIteratorItem",
@@ -98,8 +98,9 @@ export default defineComponent({
   emits: [
     "update:modelValue"
   ],
-  setup() {
+  setup(props) {
     return {
+      props,
     };
   }
 });

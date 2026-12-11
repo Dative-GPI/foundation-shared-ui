@@ -1,25 +1,26 @@
 <template>
   <FSBaseField
-    :label="$props.label"
-    :description="$props.description"
-    :required="$props.required"
-    :disabled="$props.disabled"
+    :label="props.label"
+    :description="props.description"
+    :required="props.required"
+    :disabled="props.disabled"
     :style="style"
+    v-bind="rootAttrs($attrs)"
   >
     <FSRow>
       <v-slider
         hide-details
         class="fs-slider"
         width="100%"
-        :color="$props.color"
-        :disabled="$props.disabled"
+        :color="props.color"
+        :disabled="props.disabled"
         :ripple="false"
         :trackSize="6"
         :elevation="0"
         :tickSize="4"
-        :modelValue="$props.modelValue ?? undefined"
+        :modelValue="toVuetify(props.modelValue)"
         @update:modelValue="$emit('update:modelValue', $event)"
-        v-bind="$attrs"
+        v-bind="innerAttrs($attrs)"
       >
         <template
           v-for="(_, name) in $slots"
@@ -38,15 +39,18 @@
 <script lang="ts">
 import { computed, defineComponent, type PropType, type StyleValue } from "vue";
 
-import { useColors } from '@dative-gpi/foundation-shared-components/composables';
+import { useColors } from "@dative-gpi/foundation-shared-components/composables";
+import { innerAttrs, rootAttrs } from "@dative-gpi/foundation-shared-components/utils";
+import { toVuetify } from "@dative-gpi/foundation-shared-components/utils/vuetify";
 
 import { type ColorBase, ColorEnum } from "@dative-gpi/foundation-shared-components/models";
 
-import FSRow from '@dative-gpi/foundation-shared-components/components/FSRow.vue';
-import FSBaseField from '@dative-gpi/foundation-shared-components/components/fields/FSBaseField.vue';
+import FSRow from "@dative-gpi/foundation-shared-components/components/FSRow.vue";
+import FSBaseField from "@dative-gpi/foundation-shared-components/components/fields/FSBaseField.vue";
 
 export default defineComponent({
   name: "FSSlider",
+  inheritAttrs: false,
   components: {
     FSRow,
     FSBaseField
@@ -83,6 +87,7 @@ export default defineComponent({
       default: false
     }
   },
+  emits: ["update:modelValue"],
   setup(props) {
     const { getColors } = useColors();
 
@@ -101,8 +106,12 @@ export default defineComponent({
     });
 
     return {
+      innerAttrs,
+      rootAttrs,
+      props,
       colors,
-      style
+      style,
+      toVuetify
     };
   } 
 });

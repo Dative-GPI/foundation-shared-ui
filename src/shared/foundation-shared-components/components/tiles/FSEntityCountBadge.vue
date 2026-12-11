@@ -4,9 +4,9 @@
   >
     <FSColor
       height="24px"
-      :color="$props.color"
-      :border="$props.border"
-      :variant="$props.variant"
+      :color="props.color"
+      :border="props.border"
+      :variant="props.variant"
     >
       <FSRow
         align="center-center"
@@ -22,7 +22,7 @@
     <FSSpan
       font="text-overline"
     >
-      {{ $props.label }}
+      {{ props.label }}
     </FSSpan>
   </FSRow>
 </template>
@@ -30,7 +30,7 @@
 <script lang="ts">
 import { computed, defineComponent, type PropType } from "vue";
 
-import { capNumberToString } from '@dative-gpi/foundation-shared-components/utils';
+import { capNumberToString } from "@dative-gpi/foundation-shared-components/utils";
 
 import { type ColorBase, ColorEnum } from "@dative-gpi/foundation-shared-components/models";
 
@@ -75,6 +75,7 @@ export default defineComponent({
     const badgeContent = computed(() => capNumberToString(props.count));
 
     return {
+      props,
       ColorEnum,
       badgeContent
     };

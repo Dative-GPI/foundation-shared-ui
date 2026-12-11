@@ -1,12 +1,12 @@
-import { useAppTimeZone } from './app/useAppTimeZone';
-import { useDateFormat } from '@dative-gpi/foundation-shared-services/composables/useDateFormat';
+import { useAppTimeZone } from "./app/useAppTimeZone";
+import { useDateFormat } from "@dative-gpi/foundation-shared-services/composables/useDateFormat";
 
 export const useDateExpression = () => {
   const { getOffsetDifference } = useAppTimeZone();
   const { parseForPicker } = useDateFormat();
 
   const EXPRESSION = /(?:(?:([-\+])(\d*))?(\w+))?(?:\/(\w))?/g;
-  const NOW = 'now';
+  const NOW = "now";
 
   const convert = (value: string, variables: { [key: string]: number | string } = {}): number => {
     //Try to convert the value to a date
@@ -24,11 +24,11 @@ export const useDateExpression = () => {
   }
 
   const applyFormula = (expression: string, variables: { [key: string]: number | string }): number => {
-    expression = expression.replace(/\s/g, '');
+    expression = expression.replace(/\s/g, "");
     const matches = expression.matchAll(EXPRESSION);    
 
     if (!matches) {
-      console.error('Invalid expression');
+      console.error("Invalid expression");
       return NaN;
     }
 
@@ -54,23 +54,23 @@ export const useDateExpression = () => {
   }
 
   const applyUnit = (timestamp: number, operator: string, number: string, unit: string, variables: { [key: string]: number | string }): number => {
-    let factor = operator === '-' ? -1 : 1;
+    let factor = operator === "-" ? -1 : 1;
     factor *= Number.isNaN(parseInt(number)) ? 1 : parseInt(number);
 
     switch (unit) {
-      case 's':
+      case "s":
         return timestamp + factor * 1000;
-      case 'm':
+      case "m":
         return timestamp + factor * 60 * 1000;
-      case 'h':
+      case "h":
         return timestamp + factor * 60 * 60 * 1000;
-      case 'd':
+      case "d":
         return new Date(timestamp).setDate(new Date(timestamp).getDate() + factor)
-      case 'w':
+      case "w":
         return new Date(timestamp).setDate(new Date(timestamp).getDate() + factor * 7);
-      case 'M':
+      case "M":
         return new Date(timestamp).setMonth(new Date(timestamp).getMonth() + factor);
-      case 'y':
+      case "y":
         return new Date(timestamp).setFullYear(new Date(timestamp).getFullYear() + factor);
       default:
         if(variables[unit]) {
@@ -87,7 +87,7 @@ export const useDateExpression = () => {
   const getVariableValue = (unit: string, variables: { [key: string]: number | string }): number => {
     if(variables[unit]) {
       const variableValue = parseInt(variables[unit].toString());
-      if (typeof variables[unit] === 'number') {
+      if (typeof variables[unit] === "number") {
         return variableValue;
       } else if (!isNaN(variableValue)) {
         return variableValue;

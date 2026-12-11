@@ -7,7 +7,7 @@
         :hideHeader="true"
         :clearable="false"
         :items="years"
-        v-model="innerYear"
+        v-model="displayedYear"
       />
       <FSRow
         align="center-right"
@@ -53,15 +53,15 @@
         :style="style"
       />
       <v-locale-provider
-        :locale="languageCode"
+        :locale="locale"
       >
         <v-date-picker-month
-          :month="innerMonth"
-          :year="innerYear"
+          :month="displayedMonth"
+          :year="displayedYear"
           :multiple="false"
           :showAdjacentMonths="true"
           :allowedDates="allowedDates"
-          :modelValue="[epochToPicker($props.modelValue)]"
+          :modelValue="[epochToPicker(props.modelValue)]"
           @update:modelValue="onClickDate"
           @update:month="null"
           @update:year="null"
@@ -77,6 +77,7 @@ import { computed, defineComponent, onMounted, type PropType, ref, type StyleVal
 import { useDateFormat, useAppLanguageCode } from "@dative-gpi/foundation-shared-services/composables";
 import { type ColorBase, ColorEnum } from "@dative-gpi/foundation-shared-components/models";
 import { useColors } from "@dative-gpi/foundation-shared-components/composables";
+import { toVuetify } from "@dative-gpi/foundation-shared-components/utils/vuetify";
 
 import FSSelectField from "./fields/FSSelectField.vue";
 import FSButton from "./FSButton.vue";
@@ -116,8 +117,11 @@ export default defineComponent({
     const { languageCode } = useAppLanguageCode();
     const { getColors } = useColors();
     
-    const innerMonth = ref(new Date().getMonth());
-    const innerYear = ref(new Date().getFullYear());
+    const displayedMonth = ref(new Date().getMonth());
+    const displayedYear = ref(new Date().getFullYear());
+
+    // `[]` pour Intl et l'absence de locale pour Vuetify : la langue de la machine, tant qu'aucune n'est choisie.
+    const locale = computed(() => toVuetify(languageCode.value));
 
     const colors = computed(() => getColors(props.color));
     const backgrounds = getColors(ColorEnum.Background);
@@ -138,9 +142,9 @@ export default defineComponent({
 
     const text = computed((): string => {
       const date = new Date(0);
-      date.setMonth(innerMonth.value);
-      date.setFullYear(innerYear.value);
-      return new Intl.DateTimeFormat(languageCode.value, { month: "long", year: "numeric" }).format(date);
+      date.setMonth(displayedMonth.value);
+      date.setFullYear(displayedYear.value);
+      return new Intl.DateTimeFormat(languageCode.value ?? [], { month: "long", year: "numeric" }).format(date);
     });
 
     const years = computed((): any[] => {
@@ -166,22 +170,22 @@ export default defineComponent({
     });
 
     const onClickPrevious = (): void => {
-      if (innerMonth.value > 0) {
-        innerMonth.value--;
+      if (displayedMonth.value > 0) {
+        displayedMonth.value--;
       }
       else {
-        innerYear.value--;
-        innerMonth.value = 11;
+        displayedYear.value--;
+        displayedMonth.value = 11;
       }
     };
 
     const onClickNext = (): void => {
-      if (innerMonth.value < 11) {
-        innerMonth.value++;
+      if (displayedMonth.value < 11) {
+        displayedMonth.value++;
       }
       else {
-        innerYear.value++;
-        innerMonth.value = 0;
+        displayedYear.value++;
+        displayedMonth.value = 0;
       }
     };
 
@@ -194,8 +198,8 @@ export default defineComponent({
 
     const onClickToday = (): void => {
       const today = new Date();
-      innerMonth.value = today.getMonth();
-      innerYear.value = today.getFullYear();
+      displayedMonth.value = today.getMonth();
+      displayedYear.value = today.getFullYear();
 
       today.setHours(0, 0, 0, 0);
       emit("update:modelValue", pickerToEpoch(today));
@@ -214,18 +218,19 @@ export default defineComponent({
 
     onMounted(() => {
       if (props.modelValue) {
-        innerMonth.value = epochToPicker(props.modelValue).getMonth();
-        innerYear.value = epochToPicker(props.modelValue).getFullYear();
+        displayedMonth.value = epochToPicker(props.modelValue).getMonth();
+        displayedYear.value = epochToPicker(props.modelValue).getFullYear();
       }
     });
 
     return {
+      props,
       ColorEnum,
-      languageCode,
+      locale,
       style,
       text,
-      innerMonth,
-      innerYear,
+      displayedMonth,
+      displayedYear,
       years,
       epochToPicker,
       pickerToEpoch,

@@ -4,10 +4,10 @@
     :loading="fetchingChartOrganisationTypes || fetchingChartOrganisations"
     :headersOptions="headersOptions"
     :items="charts"
-    :selectable="$props.selectable"
-    :singleSelect="$props.singleSelect"
-    :tableCode="$props.tableCode"
-    :modelValue="$props.modelValue"
+    :selectable="props.selectable"
+    :singleSelect="props.singleSelect"
+    :tableCode="props.tableCode"
+    :modelValue="props.modelValue"
     @update:modelValue="onSelect"
     v-bind="$attrs"
   >
@@ -87,8 +87,8 @@
         :imageId="item.imageId"
         :type="item.chartType"
         :scope="item.scope"
-        :singleSelect="$props.singleSelect"
-        :selectable="$props.selectable"
+        :singleSelect="props.singleSelect"
+        :selectable="props.selectable"
         :modelValue="isSelected(item.id)"
         @update:modelValue="update(item.id)"
       />
@@ -113,8 +113,8 @@ import FSChartTileUI from "@dative-gpi/foundation-shared-components/components/t
 import FSTagGroup from "@dative-gpi/foundation-shared-components/components/FSTagGroup.vue";
 import FSImage from "@dative-gpi/foundation-shared-components/components/FSImage.vue";
 import FSIcon from "@dative-gpi/foundation-shared-components/components/FSIcon.vue";
-import FSChip from '@dative-gpi/foundation-shared-components/components/FSChip.vue';
-import FSText from '@dative-gpi/foundation-shared-components/components/FSText.vue';
+import FSChip from "@dative-gpi/foundation-shared-components/components/FSChip.vue";
+import FSText from "@dative-gpi/foundation-shared-components/components/FSText.vue";
 import FSRow from "@dative-gpi/foundation-shared-components/components/FSRow.vue";
 
 import FSDataTable from "../FSDataTable.vue";
@@ -138,12 +138,12 @@ export default defineComponent({
       default: null
     },
     chartOrganisationFilters: {
-      type: Object as PropType<ChartOrganisationFilters>,
+      type: Object as PropType<ChartOrganisationFilters | null>,
       required: false,
       default: null
     },
     chartOrganisationTypeFilters: {
-      type: Object as PropType<ChartOrganisationTypeFilters>,
+      type: Object as PropType<ChartOrganisationTypeFilters | null>,
       required: false,
       default: null
     },
@@ -224,24 +224,24 @@ export default defineComponent({
           value: m.id,
           text: m.label
         })).concat({
-          value: '',
-          text: '--'
+          value: "",
+          text: "--"
         }),
-        methodFilter: (value: string, items: ModelInfos[]) => (items.length == 0 && value == '') || (items.length  > 0 && items.some(ml => ml.id == value))
+        methodFilter: (value: string, items: ModelInfos[]) => (items.length === 0 && value === "") || (items.length  > 0 && items.some(ml => ml.id === value))
       },
       chartType: {
         fixedFilters: getEnumEntries(ChartType).map(e => ({
           value: e.value,
           text: chartTypeLabel(e.value)
         })),
-        methodFilter: (value: ChartType, item: ChartType) => value == item
+        methodFilter: (value: ChartType, item: ChartType) => value === item
       },
       scope: {
-        fixedFilters: getEnumEntries(ChartOrigin).filter(e => e.value != ChartOrigin.None).map(e => ({
+        fixedFilters: getEnumEntries(ChartOrigin).filter(e => e.value !== ChartOrigin.None).map(e => ({
           value: e.value,
           text: applicationScopeLabel(e.value)
         })),
-        methodFilter: (value: ChartOrigin, item: ChartOrigin) => value == item
+        methodFilter: (value: ChartOrigin, item: ChartOrigin) => value === item
       }
 
     }));
@@ -249,7 +249,7 @@ export default defineComponent({
     const update = (value : string) => {
       const isAlreadySelected = isSelected(value);
       if (isAlreadySelected) {
-        onSelect(props.modelValue.filter(m => m != value));
+        onSelect(props.modelValue.filter(m => m !== value));
       }
       else if(props.singleSelect){
         onSelect([value]);
@@ -281,6 +281,7 @@ export default defineComponent({
     }, { immediate: true });
     
     return {
+      props,
       fetchingChartOrganisationTypes,
       fetchingChartOrganisations,
       chartOrganisationTypes,

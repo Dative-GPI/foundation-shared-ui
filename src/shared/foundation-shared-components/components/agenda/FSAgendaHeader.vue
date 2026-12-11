@@ -3,7 +3,7 @@
     align="center-center"
   >
     <template 
-      v-if="$props.mode !== AgendaMode.Day"
+      v-if="props.mode !== AgendaMode.Day"
     >
       <FSRow
         align="center-left"
@@ -25,7 +25,7 @@
             class="fs-agenda-header-text"
             font="text-button"
           >
-            {{ epochToMonthYearOnlyFormat($props.start) }}
+            {{ epochToMonthYearOnlyFormat(props.start) }}
           </FSSpan>
         </FSButton>
         <FSButton
@@ -41,7 +41,7 @@
           width="hug"
         >
           <FSSelectAgendaMode
-            :modelValue="$props.mode"
+            :modelValue="props.mode"
             :hideHeader="true"
             @update:modelValue="$emit('update:mode', $event)"
           />
@@ -76,7 +76,7 @@
           width="100%"
           color="primary"
           :border="false"
-          :label="epochToDayMonthLongOnly($props.start)"
+          :label="epochToDayMonthLongOnly(props.start)"
           @click="showCalendarDialog = true"
         />
         <FSButton
@@ -89,27 +89,27 @@
   </FSRow>
   <FSAgendaDialogCalendar
     v-model:dialog="showCalendarDialog"
-    :modelValue="$props.start"
+    :modelValue="props.start"
     @update:modelValue="updateDateRange($event)"
   />
 </template>
 
 <script lang="ts">
-import { defineComponent, type PropType, ref, watch } from 'vue';
+import { defineComponent, type PropType, ref, watch } from "vue";
 
-import { useDateFormat } from '@dative-gpi/foundation-shared-services/composables';
+import { useDateFormat } from "@dative-gpi/foundation-shared-services/composables";
 
-import { AgendaMode } from '@dative-gpi/foundation-shared-domain/enums/agendas';
+import { AgendaMode } from "@dative-gpi/foundation-shared-domain/enums/agendas";
 
-import FSCol from '../FSCol.vue';
-import FSRow from '../FSRow.vue';
-import FSButton from '../FSButton.vue';
-import FSSelectAgendaMode from './FSSelectAgendaMode.vue';
-import FSAgendaDialogCalendar from './FSAgendaDialogCalendar.vue';
-import FSSpan from '../FSSpan.vue';
+import FSCol from "../FSCol.vue";
+import FSRow from "../FSRow.vue";
+import FSButton from "../FSButton.vue";
+import FSSelectAgendaMode from "./FSSelectAgendaMode.vue";
+import FSAgendaDialogCalendar from "./FSAgendaDialogCalendar.vue";
+import FSSpan from "../FSSpan.vue";
 
 export default defineComponent({
-  name: 'FSAgendaHeader',
+  name: "FSAgendaHeader",
   components: {
     FSAgendaDialogCalendar,
     FSSelectAgendaMode,
@@ -136,7 +136,7 @@ export default defineComponent({
       required: true
     }
   },
-  emits: ['update', 'update:start', 'update:end', 'update:mode'],
+  emits: ["update", "update:start", "update:end", "update:mode"],
   setup(props, { emit }) {
     const { epochToMonthYearOnlyFormat, epochToDayMonthLongOnly, epochToLocalDayStart, epochToLocalDayEnd } = useDateFormat();
 
@@ -146,23 +146,23 @@ export default defineComponent({
       const newStart = epochToLocalDayStart(dayStart);
       if (props.mode === AgendaMode.Week) {
         const newEnd = epochToLocalDayEnd(newStart + (7 - new Date(newStart).getDay()) * 24 * 60 * 60 * 1000)
-        emit('update:start', newStart);
-        emit('update:end', newEnd);
-        emit('update', { start: newStart, end: newEnd, mode: props.mode })
+        emit("update:start", newStart);
+        emit("update:end", newEnd);
+        emit("update", { start: newStart, end: newEnd, mode: props.mode })
         return;
       }
       if (props.mode === AgendaMode.Month) {
-        emit('update:start', newStart);
+        emit("update:start", newStart);
         const lastDayOfMonth = new Date(new Date(newStart).getFullYear(), new Date(newStart).getMonth() + 1, 0);
         const newEnd = epochToLocalDayEnd(lastDayOfMonth.getTime());
-        emit('update:end', newEnd);
-        emit('update', { start: newStart, end: newEnd, mode: props.mode })
+        emit("update:end", newEnd);
+        emit("update", { start: newStart, end: newEnd, mode: props.mode })
         return;
       }
       const newEnd = epochToLocalDayEnd(newStart);
-      emit('update:start', newStart);
-      emit('update:end', newEnd);
-      emit('update', { start: newStart, end: newEnd, mode: props.mode })
+      emit("update:start", newStart);
+      emit("update:end", newEnd);
+      emit("update", { start: newStart, end: newEnd, mode: props.mode })
     }
 
     const onNext = () => {
@@ -201,6 +201,7 @@ export default defineComponent({
     });
 
     return {
+      props,
       AgendaMode,
       showCalendarDialog,
       epochToDayMonthLongOnly,

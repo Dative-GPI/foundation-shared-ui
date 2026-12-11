@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/vue3';
+import type { Meta, StoryObj } from '@storybook/vue3-vite';
 
 import FSProgressBar from "@dative-gpi/foundation-shared-components/components/FSProgressBar.vue";
 

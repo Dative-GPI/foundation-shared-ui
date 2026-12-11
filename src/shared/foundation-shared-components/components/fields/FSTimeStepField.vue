@@ -1,23 +1,24 @@
 <template>
   <FSBaseField
-    :description="$props.description"
-    :hideHeader="$props.hideHeader"
-    :required="$props.required"
-    :disabled="$props.disabled"
-    :label="$props.label"
+    :description="props.description"
+    :hideHeader="props.hideHeader"
+    :required="props.required"
+    :disabled="props.disabled"
+    :label="props.label"
     :messages="messages"
+    v-bind="rootAttrs($attrs)"
   >
     <FSRow>
       <FSNumberField
-        :validationValue="$props.modelValue"
-        :disabled="$props.disabled"
+        :validationValue="props.modelValue"
+        :disabled="props.disabled"
         :validateOn="validateOn"
-        :rules="$props.rules"
+        :rules="props.rules"
         :hideHeader="true"
         :messages="messages"
-        :modelValue="$props.modelValue && $props.modelValue.value || 0"
-        @update:modelValue="$emit('update:modelValue', { value: $event, unit: $props.modelValue && $props.modelValue.unit || units[0].id })"
-        v-bind="$attrs"
+        :modelValue="actualParts.value"
+        @update:modelValue="update({ value: $event })"
+        v-bind="innerAttrs($attrs)"
       >
         <template
           v-for="(_, name) in numberSlots"
@@ -31,12 +32,12 @@
       </FSNumberField>
       <FSSelectField
         class="fs-time-field-select"
-        :disabled="$props.disabled"
+        :disabled="props.disabled"
         :hideHeader="true"
         :clearable="false"
         :items="units"
-        :modelValue="$props.modelValue && $props.modelValue.unit || units[0].id"
-        @update:modelValue="$emit('update:modelValue', { value: $props.modelValue && $props.modelValue.value || 0, unit: $event })"
+        :modelValue="actualParts.unit"
+        @update:modelValue="update({ unit: $event })"
       >
         <template
           v-for="(_, name) in selectSlots"
@@ -57,8 +58,8 @@ import { computed, defineComponent, type PropType } from "vue";
 
 import type { TimeUnit } from "@dative-gpi/foundation-shared-domain/enums";
 
-import { useRules, useSlots } from "@dative-gpi/foundation-shared-components/composables";
-import { timeSteps } from "@dative-gpi/foundation-shared-components/utils";
+import { useCompositeValue, useRules, useSlots } from "@dative-gpi/foundation-shared-components/composables";
+import { timeSteps, innerAttrs, rootAttrs } from "@dative-gpi/foundation-shared-components/utils";
 
 import FSNumberField from "./FSNumberField.vue";
 import FSSelectField from "./FSSelectField.vue";
@@ -67,6 +68,7 @@ import FSRow from "../FSRow.vue";
 
 export default defineComponent({
   name: "FSTimeStepField",
+  inheritAttrs: false,
   components: {
     FSNumberField,
     FSSelectField,
@@ -86,7 +88,8 @@ export default defineComponent({
     },
     modelValue: {
       type: Object as PropType<{ value: number, unit: TimeUnit } | null>,
-      required: true
+      required: false,
+      default: null
     },
     allowedUnits: {
       type: Array as PropType<TimeUnit[]>,
@@ -109,7 +112,7 @@ export default defineComponent({
       default: () => []
     },
     messages: {
-      type: Array as PropType<string[]>,
+      type: Array as PropType<string[] | null>,
       required: false,
       default: null
     },
@@ -120,7 +123,7 @@ export default defineComponent({
     }
   },
   emits: ["update:modelValue"],
-  setup(props) {
+  setup(props, { emit }) {
     const { validateOn, getMessages } = useRules();
     const { slots } = useSlots();
 
@@ -145,7 +148,20 @@ export default defineComponent({
 
     const units = computed(() => props.allowedUnits && props.allowedUnits.length ? timeSteps.filter(t => props.allowedUnits.includes(t.id)) : timeSteps);
 
+    // Champ composé (nombre + unité) : vidé, le nombre donne `null`, et l'unité choisie reste affichée.
+    const { actualParts, update } = useCompositeValue<{ value: number, unit: TimeUnit }, { value: number | null, unit: TimeUnit }>({
+      modelValue: () => props.modelValue,
+      fromValue: (value) => ({ value: value?.value ?? null, unit: value?.unit ?? units.value[0].id }),
+      toValue: (parts) => parts.value == null ? null : { value: parts.value, unit: parts.unit },
+      emit: (value) => emit("update:modelValue", value)
+    });
+
     return {
+      actualParts,
+      update,
+      innerAttrs,
+      rootAttrs,
+      props,
       numberSlots,
       selectSlots,
       validateOn,

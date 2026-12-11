@@ -1,11 +1,11 @@
 <template>
   <FSChip
     :color="chipColor"
-    :width="$props.width"
-    :height="$props.height"
-    :variant="$props.variant"
-    :disableHoverStyle="$props.disableHoverStyle"
-    :title="`${$props.groupingLabel} - ${$props.label}`"
+    :width="props.width"
+    :height="props.height"
+    :variant="props.variant"
+    :disableHoverStyle="props.disableHoverStyle"
+    :title="`${props.groupingLabel} - ${props.label}`"
   >
     <FSRow
       align="center-left"
@@ -19,15 +19,15 @@
         :wrap="false"
       >
         <FSIcon
-          :color="$props.groupingColor"
-          :size="$props.iconSize"
+          :color="props.groupingColor"
+          :size="props.iconSize"
         >
-          {{ $props.groupingIcon }}
+          {{ props.groupingIcon }}
         </FSIcon>
         <FSSpan
           font="text-overline"
         >
-          {{ $props.groupingLabel }}
+          {{ props.groupingLabel }}
         </FSSpan>
       </FSRow>
       <FSRow
@@ -37,14 +37,14 @@
         :wrap="false"
       >
         <FSIcon
-          :size="$props.iconSize"
+          :size="props.iconSize"
         >
-          {{ $props.icon }}
+          {{ props.icon }}
         </FSIcon>
         <FSSpan
           font="text-overline"
         >
-          {{ $props.label }}
+          {{ props.label }}
         </FSSpan>
       </FSRow>
     </FSRow>
@@ -130,6 +130,7 @@ export default defineComponent({
     const chipColor = getColors(props.color).dark;
 
     return {
+      props,
       chipColor,
       ColorEnum
     };

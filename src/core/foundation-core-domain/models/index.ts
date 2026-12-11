@@ -6,6 +6,7 @@ export * from "./chartCategories";
 export * from "./chartOrganisationTypes";
 export * from "./chartOrganisations";
 export * from "./charts";
+export * from "./chatBudgets";
 export * from "./chatSessionMessages";
 export * from "./chatSessions";
 export * from "./comments";

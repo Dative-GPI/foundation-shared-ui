@@ -1,18 +1,20 @@
 <template>
-  <FSCol>
+  <FSCol
+    v-bind="rootAttrs($attrs)"
+  >
     <FSTextField
-      :label="$props.label"
-      :description="$props.description"
-      :hideHeader="$props.hideHeader"
-      :required="$props.required"
-      :disabled="$props.disabled"
-      :rules="$props.rules"
+      :label="props.label"
+      :description="props.description"
+      :hideHeader="props.hideHeader"
+      :required="props.required"
+      :disabled="props.disabled"
+      :rules="props.rules"
       :messages="messages"
       :validateOn="validateOn"
-      :validationValue="$props.modelValue"
+      :validationValue="props.modelValue"
       @keydown.enter="onAdd"
-      v-model="innerValue"
-      v-bind="$attrs"
+      v-model="newTag"
+      v-bind="innerAttrs($attrs)"
     >
       <template
         v-for="(_, name) in slots"
@@ -29,7 +31,7 @@
         <FSButton
           variant="icon"
           icon="mdi-tag-outline"
-          :disabled="$props.disabled"
+          :disabled="props.disabled"
           :color="ColorEnum.Dark"
           @click="onAdd"
         />
@@ -39,10 +41,10 @@
       </template>
     </FSTextField>
     <FSTagGroup
-      :tagVariant="$props.tagVariant"
-      :showRemove="!$props.disabled"
-      :tags="$props.modelValue"
-      :color="$props.tagColor"
+      :tagVariant="props.tagVariant"
+      :showRemove="!props.disabled"
+      :tags="props.modelValue"
+      :color="props.tagColor"
       @remove="onRemove"
     />
   </FSCol>
@@ -52,6 +54,7 @@
 import { computed, defineComponent, type PropType, ref, type StyleValue } from "vue";
 
 import { useColors, useRules, useSlots } from "@dative-gpi/foundation-shared-components/composables";
+import { innerAttrs, rootAttrs } from "@dative-gpi/foundation-shared-components/utils";
 import { type ColorBase, ColorEnum } from "@dative-gpi/foundation-shared-components/models";
 
 import FSTextField from "./FSTextField.vue";
@@ -61,6 +64,7 @@ import FSCol from "../FSCol.vue";
 
 export default defineComponent({
   name: "FSTagField",
+  inheritAttrs: false,
   components: {
     FSTextField,
     FSTagGroup,
@@ -126,7 +130,7 @@ export default defineComponent({
     const lights = getColors(ColorEnum.Light);
     const darks = getColors(ColorEnum.Dark);
 
-    const innerValue = ref("");
+    const newTag = ref("");
 
     const style = computed((): StyleValue => {
       if (props.disabled) {
@@ -149,11 +153,11 @@ export default defineComponent({
         return;
       }
       const tags = props.modelValue ?? [];
-      if (!innerValue.value.length || tags.includes(innerValue.value)) {
+      if (!newTag.value.length || tags.includes(newTag.value)) {
         return;
       }
-      emit("update:modelValue", tags.concat(innerValue.value));
-      innerValue.value = "";
+      emit("update:modelValue", tags.concat(newTag.value));
+      newTag.value = "";
     }
 
     const onRemove = (label: string): void => {
@@ -168,7 +172,10 @@ export default defineComponent({
     }
 
     return {
-      innerValue,
+      innerAttrs,
+      rootAttrs,
+      props,
+      newTag,
       validateOn,
       ColorEnum,
       messages,

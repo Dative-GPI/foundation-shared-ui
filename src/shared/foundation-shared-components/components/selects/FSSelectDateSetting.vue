@@ -3,7 +3,7 @@
     class="select.date-setting.label"
     :items="dateSettings"
     :clearable="false"
-    :modelValue="$props.modelValue"
+    :modelValue="props.modelValue"
     @update:modelValue="$emit('update:modelValue', $event)"
     v-bind="$attrs"
   />
@@ -29,7 +29,7 @@ export default defineComponent({
       default: "default"
     },
     modelValue: {
-      type: Number as PropType<DateSetting>,
+      type: Number as PropType<DateSetting | null>,
       required: false,
       default: DateSetting.LastDay
     },
@@ -94,6 +94,7 @@ export default defineComponent({
     })
 
     return {
+      props,
       dateSettings
     };
   }

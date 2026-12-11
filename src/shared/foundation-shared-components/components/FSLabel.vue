@@ -1,17 +1,17 @@
 <template>
   <span
-    v-if="$props.label"
+    v-if="props.label"
     :class="classes"
     :style="style"
     v-bind="$attrs"
   >
     <slot>
-      {{ $props.label }}
+      {{ props.label }}
     </slot>
   </span>
   <FSLoader
     v-else
-    :variant="$props.font"
+    :variant="props.font"
   />
 </template>
 
@@ -35,7 +35,7 @@ export default defineComponent({
       default: null
     },
     font: {
-      type: String as PropType<"text-h1" | "text-h2" | "text-h3" | "text-h4" | "text-body" | "text-button" | "text-overline">,
+      type: String as PropType<"text-h1" | "text-h2" | "text-h3" | "text-body" | "text-button" | "text-overline">,
       required: false,
       default: "text-body"
     },
@@ -98,6 +98,7 @@ export default defineComponent({
     });
 
     return {
+      props,
       classes,
       style
     };

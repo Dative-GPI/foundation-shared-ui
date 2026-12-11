@@ -1,16 +1,14 @@
-import type { Meta, StoryObj } from '@storybook/vue3';
+import type { Meta, StoryObj } from '@storybook/vue3-vite';
+import { expect, fn } from "storybook/test";
 
 import FSSearchField from "@dative-gpi/foundation-shared-components/components/fields/FSSearchField.vue";
-import FSTextField from '@dative-gpi/foundation-shared-components/components/fields/FSTextField.vue';
-import { addComponentEmits, addSubcomponentsArgTypes } from '@/utils/properties';
+import { addComponentEmits } from '@/utils/properties';
 
 const meta = {
   title: 'Shared/Components/Input fields/SearchField',
   component: FSSearchField,
-  subcomponents: { FSTextField },
   tags: ['autodocs'],
   argTypes: {
-    ...addSubcomponentsArgTypes([FSTextField], FSSearchField),
     ...addComponentEmits(FSSearchField),
   },
 } satisfies Meta<typeof FSSearchField>;
@@ -18,19 +16,16 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Variations: Story = {
+// Le libellé est une prop de FSTextField et le clic un de ses événements : le champ les reprend et les transmet,
+// le clic une seule fois.
+export const Default: Story = {
   args: {
+    label: "Search",
+    onClick: fn()
   },
-  render: (args, { argTypes }) => ({
-    components: { FSSearchField },
-    props: Object.keys(argTypes),
-    setup() {
-      return { args };
-    },
-    template: `
-    <FSSearchField
-      v-model="args.modelValue"
-      v-bind="args"
-    />`
-  })
-}
+  play: async ({ canvas, userEvent, args }) => {
+    await expect(await canvas.findByText("Search")).toBeVisible();
+    await userEvent.click(canvas.getByRole("textbox"));
+    await expect(args.onClick).toHaveBeenCalledTimes(1);
+  }
+};

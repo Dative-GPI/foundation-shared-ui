@@ -1,12 +1,12 @@
 <template>
   <FSAutocompleteField
     :label="$tr('ui.common.language', 'Language')"
-    :toggleSet="!$props.toggleSetDisabled && toggleSet"
-    :multiple="$props.multiple"
+    :toggleSet="!props.toggleSetDisabled && toggleSet"
+    :multiple="props.multiple"
     :placeholder="placeholder"
     :loading="loading"
     :items="languages"
-    :modelValue="$props.modelValue"
+    :modelValue="props.modelValue"
     @update:modelValue="onUpdate"
     v-bind="$attrs"
   >
@@ -41,7 +41,7 @@ export default defineComponent({
   },
   props: {
     languageFilters: {
-      type: Object as PropType<LanguageFilters>,
+      type: Object as PropType<LanguageFilters | null>,
       required: false,
       default: null
     },
@@ -83,7 +83,7 @@ export default defineComponent({
     });
 
     const fetch = (search: string | null) => {
-      return getManyLanguages({ ...props.languageFilters, search: search ?? undefined });
+      return getManyLanguages({ ...props.languageFilters, search: search });
     };
 
     const { toggleSet, init, onUpdate } = useAutocomplete(
@@ -94,6 +94,7 @@ export default defineComponent({
     );
 
     return {
+      props,
       placeholder,
       languages,
       toggleSet,

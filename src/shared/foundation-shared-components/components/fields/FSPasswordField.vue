@@ -1,10 +1,10 @@
 <template>
   <FSTextField
     :type="type"
-    :disabled="$props.disabled"
-    :modelValue="$props.modelValue"
+    :modelValue="props.modelValue"
     @update:modelValue="$emit('update:modelValue', $event)"
-    v-bind="$attrs"
+    v-bind="textFieldProps"
+    v-on="textFieldListeners"
   >
     <template
       v-for="(_, name) in $slots"
@@ -20,7 +20,7 @@
     >
       <FSButton
         variant="icon"
-        :disabled="$props.disabled"
+        :disabled="props.disabled"
         :color="ColorEnum.Dark"
         :icon="icon"
         @click="onToggle"
@@ -33,13 +33,21 @@
 </template>
 
 <script lang="ts">
-import { computed, defineComponent, ref, type PropType, type StyleValue } from "vue";
+import { computed, defineComponent, ref, type StyleValue } from "vue";
 
 import { useColors } from "@dative-gpi/foundation-shared-components/composables";
 import { ColorEnum } from "@dative-gpi/foundation-shared-components/models";
 
+import { omitEmits, omitProps, pickProps, relayEmits } from "@dative-gpi/foundation-shared-components/utils";
+
+import { textFieldEmitsDefinition, textFieldPropsDefinition } from "./textFieldDefinition";
+
 import FSTextField from "./FSTextField.vue";
 import FSButton from "../FSButton.vue";
+
+// Transmises à FSTextField ; le type (masqué ou non) est piloté par le bouton œil.
+const textFieldForwardedProps = omitProps(textFieldPropsDefinition, ["type", "modelValue"]);
+const textFieldForwardedEmits = omitEmits(textFieldEmitsDefinition, ["update:modelValue"]);
 
 export default defineComponent({
   name: "FSPasswordField",
@@ -47,26 +55,18 @@ export default defineComponent({
     FSTextField,
     FSButton
   },
-  props: {
-    modelValue: {
-      type: String as PropType<string | null>,
-      required: false,
-      default: null
-    },
-    disabled: {
-      type: Boolean,
-      required: false,
-      default: false
-    }
-  },
-  emits: ["update:modelValue"],
-  setup(props) {
+  props: omitProps(textFieldPropsDefinition, ["type"]),
+  emits: textFieldEmitsDefinition,
+  setup(props, { emit }) {
     const { getColors } = useColors();
 
     const lights = getColors(ColorEnum.Light);
     const darks = getColors(ColorEnum.Dark);
 
     const stars = ref(true);
+
+    const textFieldProps = computed(() => pickProps(props, textFieldForwardedProps));
+    const textFieldListeners = relayEmits(emit, textFieldForwardedEmits);
 
     const style = computed((): StyleValue => {
       if (props.disabled) {
@@ -95,8 +95,11 @@ export default defineComponent({
     };
 
     return {
+      props,
       ColorEnum,
       type,
+      textFieldProps,
+      textFieldListeners,
       icon,
       style,
       onToggle

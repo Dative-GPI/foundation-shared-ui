@@ -1,12 +1,12 @@
 <template>
   <FSCard
-    :variant="$props.variant"
-    :border="$props.border"
-    :color="$props.color"
+    :variant="props.variant"
+    :border="props.border"
+    :color="props.color"
     v-bind="$attrs"
   >
     <slot
-      v-bind="{ color: $props.color, colors }"
+      v-bind="{ color: props.color, colors }"
     />
   </FSCard>
 </template>
@@ -47,6 +47,7 @@ export default defineComponent({
     const colors = computed(() => getColors(props.color));
 
     return {
+      props,
       colors
     };
   }

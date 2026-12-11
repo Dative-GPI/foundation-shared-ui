@@ -11,11 +11,11 @@ export const useTimeDuration = () => {
      * - a timestamp cannot be converted to a number,
      * - the end is equal to or before the start.
      *
-     * @param periodStart Date fixe (ISO-8601) ou expression relative (ex: 'now-1h', 'now/d'), ou `undefined`.
-     * @param periodEnd Date fixe (ISO-8601) ou expression relative (ex: 'now', 'now-1d/d'), ou `undefined`.
+     * @param periodStart Date fixe (ISO-8601) ou expression relative (ex: 'now-1h', 'now/d'), ou `null`.
+     * @param periodEnd Date fixe (ISO-8601) ou expression relative (ex: 'now', 'now-1d/d'), ou `null`.
      * @returns Durée en millisecondes, ou `0` si l'expression est invalide ou si la fin est avant le début.
      */
-    const getPeriodDuration = (periodStart: string | undefined, periodEnd: string | undefined): number | null => {
+    const getPeriodDuration = (periodStart?: string | null, periodEnd?: string | null): number | null => {
         if (!periodStart || !periodEnd) {
             return null;
         }
@@ -48,7 +48,7 @@ export const useTimeDuration = () => {
     const getTimeframeDuration = (timeframe: TimeComparisonType, periodStart: string | null = null, periodEnd: string | null = null): number | null => {
         switch (timeframe) {
             case TimeComparisonType.SinceReference:
-                return getPeriodDuration(periodStart ?? undefined, periodEnd ?? undefined);
+                return getPeriodDuration(periodStart, periodEnd);
             case TimeComparisonType.Daily:
                 return MILLISECONDS_PER_DAY;
             case TimeComparisonType.Weekly:

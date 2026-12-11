@@ -1,12 +1,12 @@
 <template>
   <FSAutocompleteField
-    :label="$props.label ?? $tr('ui.common.organisation-type', 'Organisation type')"
-    :toggleSet="!$props.toggleSetDisabled && toggleSet"
-    :multiple="$props.multiple"
+    :label="props.label ?? $tr('ui.common.organisation-type', 'Organisation type')"
+    :toggleSet="!props.toggleSetDisabled && toggleSet"
+    :multiple="props.multiple"
     :placeholder="placeholder"
     :items="organisationTypes"
     :loading="loading"
-    :modelValue="$props.modelValue"
+    :modelValue="props.modelValue"
     @update:modelValue="onUpdate"
     v-bind="$attrs"
   />
@@ -29,7 +29,7 @@ export default defineComponent({
   },
   props: {
     organisationTypeFilters: {
-      type: Object as PropType<OrganisationTypeFilters>,
+      type: Object as PropType<OrganisationTypeFilters | null>,
       required: false,
       default: null
     },
@@ -71,7 +71,7 @@ export default defineComponent({
     });
 
     const fetch = (search: string | null) => {
-      return getManyOrganisationTypes({ ...props.organisationTypeFilters, search: search ?? undefined });
+      return getManyOrganisationTypes({ ...props.organisationTypeFilters, search: search });
     };
 
     const { toggleSet, init, onUpdate } = useAutocomplete(
@@ -82,6 +82,7 @@ export default defineComponent({
     );
 
     return {
+      props,
       organisationTypes,
       placeholder,
       toggleSet,

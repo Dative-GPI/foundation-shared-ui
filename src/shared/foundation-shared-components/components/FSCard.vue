@@ -1,11 +1,11 @@
 <template>
   <FSRouterLink
     :style="style"
-    :to="$props.to"
-    :href="$props.href"
+    :to="props.to"
+    :href="props.href"
     :type="actualWrapperType"
     :passive="actualClickable ? false : true"
-    :class="['fs-card-wrapper', $props.class]"
+    :class="['fs-card-wrapper', props.class]"
     v-on="wrapperListeners"
   >
     <div
@@ -16,7 +16,7 @@
         v-bind="{ contentVariant }"
       />
       <v-progress-circular
-        v-if="$props.load"
+        v-if="props.load"
         class="fs-card-load__spinner"
         width="2"
         size="24"
@@ -24,7 +24,7 @@
         :color="loadColor"
       />
       <FSRow
-        v-if="$slots['top-right'] && !$props.load"
+        v-if="$slots['top-right'] && !props.load"
         class="fs-card-top-right"
       >
         <slot
@@ -37,7 +37,7 @@
 
 <script lang="ts">
 import { computed, defineComponent, ref, type PropType, type StyleValue } from "vue";
-import { type RouteLocation } from "vue-router";
+import { type RouteLocationRaw } from "vue-router";
 
 import { sizeToVar } from "@dative-gpi/foundation-shared-components/utils";
 import { useColors } from "@dative-gpi/foundation-shared-components/composables";
@@ -70,19 +70,21 @@ export default defineComponent({
       default: "0"
     },
     class: {
-      type: [String, Array] as PropType<string | string[] | null>,
+      type: [String, Array, Object] as PropType<string | string[] | Record<string, boolean | null | undefined> | null>,
       default: null
     },
     to: {
-      type: Object as PropType<RouteLocation | null>,
+      type: [String, Object] as PropType<RouteLocationRaw | null>,
       default: null
     },
     href: {
       type: String as PropType<string | null>,
       default: null
     },
+    // The parent's click listener, read to know whether the card is clickable. Vue merges two listeners
+    // (an @click and an onClick from a v-bind, like a Vuetify activator's props) into an array.
     onClick: {
-      type: Function as PropType<(event: MouseEvent) => void | null>,
+      type: [Function, Array] as PropType<((event: MouseEvent) => void) | ((event: MouseEvent) => void)[] | null>,
       required: false,
       default: null
     },
@@ -140,6 +142,7 @@ export default defineComponent({
       default: false
     }
   },
+  emits: ["click"],
   setup(props, { emit }) {
     const { getColors, getGradients } = useColors();
 
@@ -336,6 +339,7 @@ export default defineComponent({
     };
 
     return {
+      props,
       actualWrapperType,
       actualClickable,
       contentVariant,

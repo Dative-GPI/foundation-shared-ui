@@ -26,7 +26,7 @@
           >
             <FSMetaValue
               :meta="{ code: customPropertyValue.value }"
-              :customProperty="$props.customProperty"
+              :customProperty="props.customProperty"
             />
           </FSCol>
         </FSRow>
@@ -40,8 +40,9 @@ import _ from "lodash";
 
 import { useDateFormat } from "@dative-gpi/foundation-shared-services/composables";
 
-import { type CustomPropertyInfos, type PropertyEntity } from "../../../foundation-core-domain/models";
-import { useCustomPropertyValues } from "../../../foundation-core-services/composables";
+import { type CustomPropertyInfos } from "@dative-gpi/foundation-core-domain/models";
+import { type PropertyEntity } from "@dative-gpi/foundation-shared-domain/enums";
+import { useCustomPropertyValues } from "@dative-gpi/foundation-core-services/composables";
 
 import FSButton from "@dative-gpi/foundation-shared-components/components/FSButton.vue";
 import FSDialog from "@dative-gpi/foundation-shared-components/components/FSDialog.vue";
@@ -82,6 +83,7 @@ export default defineComponent({
     }, { immediate: true });
 
     return {
+      props,
       customPropertyValues,
       dialog,
       epochToLongTimeFormat

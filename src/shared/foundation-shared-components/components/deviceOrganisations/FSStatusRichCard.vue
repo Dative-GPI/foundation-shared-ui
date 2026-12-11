@@ -1,18 +1,18 @@
 <template>
   <FSCard
-    v-if="$props.modelStatus"
+    v-if="props.modelStatus"
     class="fs-status-rich-card"
     topRightPadding="2px"
     variant="standard"
-    :padding="$props.padding"
-    :height="$props.height"
-    :width="$props.width"
+    :padding="props.padding"
+    :height="props.height"
+    :width="props.width"
     :color="color"
     :style="style"
   >
     <FSCol
       align="center-center"
-      :gap="$props.gap"
+      :gap="props.gap"
     >
       <FSRow
         align="top-center"
@@ -32,7 +32,7 @@
       <FSText
         font="text-overline"
         align="center"
-        :lineClamp="$props.titleClamp"
+        :lineClamp="props.titleClamp"
       >
         {{ title }}
       </FSText>
@@ -115,12 +115,14 @@ export default defineComponent({
       default: false
     },
     modelStatus: {
-      type: Object as PropType<FSModelStatus | undefined>,
-      required: true
+      type: Object as PropType<FSModelStatus | null>,
+      required: false,
+      default: null
     },
     statusGroup: {
-      type: Object as PropType<FSDeviceStatusGroup | undefined>,
-      required: true
+      type: Object as PropType<FSDeviceStatusGroup | null>,
+      required: false,
+      default: null
     }
   },
   setup(props) {
@@ -157,6 +159,7 @@ export default defineComponent({
     }));
 
     return {
+      props,
       color,
       style,
       title,

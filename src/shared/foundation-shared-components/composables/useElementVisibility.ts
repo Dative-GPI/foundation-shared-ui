@@ -1,4 +1,4 @@
-import { type Ref, ref, onBeforeUnmount, watch, type ComponentPublicInstance } from 'vue';
+import { type Ref, ref, onBeforeUnmount, watch, type ComponentPublicInstance } from "vue";
 
 
 export function useElementVisibility(
@@ -27,7 +27,6 @@ export function useElementVisibility(
   };
 
   watch(target , (newVal) => {
-    console.log('Target changed:', newVal);
     if(newVal && newVal.$el){
       startObserver(newVal.$el);
     }

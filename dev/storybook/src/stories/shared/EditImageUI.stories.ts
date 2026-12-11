@@ -1,5 +1,5 @@
-import type { Meta, StoryObj } from '@storybook/vue3';
-import { action } from "@storybook/addon-actions";
+import type { Meta, StoryObj } from '@storybook/vue3-vite';
+import { action } from "storybook/actions";
 
 import FSEditImageUI from "@dative-gpi/foundation-shared-components/components/FSEditImageUI.vue";
 import FSButton from "@dative-gpi/foundation-shared-components/components/FSButton.vue";
@@ -36,9 +36,9 @@ export const Default: Story = {
     "onUpdate:modelValue": action("onUpdate:modelValue"),
     "onUpdate:source": action("onUpdate:source"),
   },
-  render: (args, { argTypes }) => ({
+  render: (args) => ({
     components: { FSEditImageUI, FSButton },
-    props: Object.keys(argTypes),
+    props: Object.keys(args),
     setup() {
       return { args };
     },
@@ -71,9 +71,9 @@ export const VariationFull: Story = {
     "onUpdate:modelValue": action("onUpdate:modelValue"),
     "onUpdate:source": action("onUpdate:source"),
   },
-  render: (args, { argTypes }) => ({
+  render: (args) => ({
     components: { FSEditImageUI, FSButton },
-    props: Object.keys(argTypes),
+    props: Object.keys(args),
     setup() {
       return { args };
     },
@@ -106,9 +106,9 @@ export const VariationFullSource: Story = {
     "onUpdate:modelValue": action("onUpdate:modelValue"),
     "onUpdate:source": action("onUpdate:source"),
   },
-  render: (args, { argTypes }) => ({
+  render: (args) => ({
     components: { FSEditImageUI, FSButton },
-    props: Object.keys(argTypes),
+    props: Object.keys(args),
     setup() {
       return { args };
     },

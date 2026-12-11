@@ -2,12 +2,12 @@
   <FSAutocompleteField
     itemTitle="id"
     :label="$tr('ui.common.time-zone', 'Time zone')"
-    :toggleSet="!$props.toggleSetDisabled && toggleSet"
-    :multiple="$props.multiple"
+    :toggleSet="!props.toggleSetDisabled && toggleSet"
+    :multiple="props.multiple"
     :placeholder="placeholder"
     :loading="loading"
     :items="timeZones"
-    :modelValue="$props.modelValue"
+    :modelValue="props.modelValue"
     @update:modelValue="onUpdate"
     v-bind="$attrs"
   >
@@ -20,21 +20,21 @@
       />
     </template>
     <template
-      #toggle-set-item="props"
+      #toggle-set-item="toggleSetItemProps"
     >
       <FSButton
-        :variant="props.getVariant(props.item)"
-        :color="props.getColor(props.item)"
-        :class="props.getClass(props.item)"
-        :label="props.item.id"
-        @click="props.toggle(props.item)"
+        :variant="toggleSetItemProps.getVariant(toggleSetItemProps.item)"
+        :color="toggleSetItemProps.getColor(toggleSetItemProps.item)"
+        :class="toggleSetItemProps.getClass(toggleSetItemProps.item)"
+        :label="toggleSetItemProps.item.id"
+        @click="toggleSetItemProps.toggle(toggleSetItemProps.item)"
       >
         <template
           #append
         >
           <FSChip
-            v-if="props.item.offset"
-            :label="props.item.offset.split(':')[0]"
+            v-if="toggleSetItemProps.item.offset"
+            :label="toggleSetItemProps.item.offset.split(':')[0]"
           />
         </template>
       </FSButton>
@@ -64,7 +64,7 @@ export default defineComponent({
   },
   props: {
     timeZoneFilters: {
-      type: Object as PropType<TimeZoneFilters>,
+      type: Object as PropType<TimeZoneFilters | null>,
       required: false,
       default: null
     },
@@ -106,7 +106,7 @@ export default defineComponent({
     });
 
     const fetch = (search: string | null) => {
-      return getManyTimeZones({ ...props.timeZoneFilters, search: search ?? undefined });
+      return getManyTimeZones({ ...props.timeZoneFilters, search: search });
     };
 
     const { toggleSet, init, onUpdate } = useAutocomplete(
@@ -120,6 +120,7 @@ export default defineComponent({
     );
 
     return {
+      props,
       placeholder,
       ColorEnum,
       timeZones,

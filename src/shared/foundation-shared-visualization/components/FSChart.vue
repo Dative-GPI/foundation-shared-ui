@@ -1,6 +1,6 @@
 <template>
   <FSCol
-    :height="$props.height"
+    :height="props.height"
   >
     <FSRow
       v-if="$slots.legend"
@@ -111,6 +111,7 @@ export default defineComponent({
     });
 
     return {
+      props,
       chartEl,
       legendWidth,
       legendHeight,

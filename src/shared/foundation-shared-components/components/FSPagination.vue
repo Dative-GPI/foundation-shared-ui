@@ -2,12 +2,12 @@
   <FSRow
     class="fs-pagination"
     align="center-center"
-    :width="$props.width"
-    :gap="$props.gap"
+    :width="props.width"
+    :gap="props.gap"
     :style="style"
   >
     <div
-      v-for="(_, index) in $props.pages"
+      v-for="(_, index) in props.pages"
       :class="classes(index)"
       :style="style"
       :key="index"
@@ -32,8 +32,7 @@ export default defineComponent({
   props: {
     width: {
       type: [Array, String, Number] as PropType<string[] | number[] | string | number | null>,
-      required: true,
-      default: null
+      required: true
     },
     gap: {
       type: [Array, String, Number] as PropType<string[] | number[] | string | number | null>,
@@ -88,6 +87,7 @@ export default defineComponent({
     };
 
     return {
+      props,
       style,
       classes
     };

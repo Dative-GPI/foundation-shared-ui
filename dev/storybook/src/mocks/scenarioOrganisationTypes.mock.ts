@@ -4,6 +4,8 @@ export const SCENARIOORGANISATIONTYPES: ScenarioOrganisationTypeInfosDTO[] = [
   {
     "id": "48838988-8089-4dad-8bfc-808316973d64",
     "scenarioId": "73719e1c-2acc-4a07-80a3-14ac9b7b811b",
+    "chartPlotPer": null,
+    "chartStep": null,
     "scope": 1,
     "modelId": "9a588e50-3461-4ff7-9edb-4d6d310357e2",
     "dataCategoryId": "3f8bfaa1-83ac-47e8-820c-4945bc697921",
@@ -27,6 +29,8 @@ export const SCENARIOORGANISATIONTYPES: ScenarioOrganisationTypeInfosDTO[] = [
   {
     "id": "48838988-8089-4dad-8bfc-808316973d65",
     "scenarioId": "73719e1c-2acc-4a07-80a3-14ac9b7b811b",
+    "chartPlotPer": null,
+    "chartStep": null,
     "scope": 1,
     "modelId": "9a588e50-3461-4ff7-9edb-4d6d310357e2",
     "dataCategoryId": "3f8bfaa1-83ac-47e8-820c-4945bc697921",
@@ -50,6 +54,8 @@ export const SCENARIOORGANISATIONTYPES: ScenarioOrganisationTypeInfosDTO[] = [
   {
     "id": "48838988-8089-4dad-8bfc-808316973d66",
     "scenarioId": "73719e1c-2acc-4a07-80a3-14ac9b7b811b",
+    "chartPlotPer": null,
+    "chartStep": null,
     "scope": 1,
     "modelId": "9a588e50-3461-4ff7-9edb-4d6d310357e2",
     "dataCategoryId": "3f8bfaa1-83ac-47e8-820c-4945bc697921",
@@ -73,6 +79,8 @@ export const SCENARIOORGANISATIONTYPES: ScenarioOrganisationTypeInfosDTO[] = [
   {
     "id": "48838988-8089-4dad-8bfc-808316973d67",
     "scenarioId": "73719e1c-2acc-4a07-80a3-14ac9b7b811b",
+    "chartPlotPer": null,
+    "chartStep": null,
     "scope": 1,
     "modelId": "9a588e50-3461-4ff7-9edb-4d6d310357e2",
     "dataCategoryId": "3f8bfaa1-83ac-47e8-820c-4945bc697921",
@@ -96,6 +104,8 @@ export const SCENARIOORGANISATIONTYPES: ScenarioOrganisationTypeInfosDTO[] = [
   {
     "id": "48838988-8089-4dad-8bfc-808316973d68",
     "scenarioId": "73719e1c-2acc-4a07-80a3-14ac9b7b811b",
+    "chartPlotPer": null,
+    "chartStep": null,
     "scope": 1,
     "modelId": "9a588e50-3461-4ff7-9edb-4d6d310357e2",
     "dataCategoryId": "3f8bfaa1-83ac-47e8-820c-4945bc697921",
@@ -119,6 +129,8 @@ export const SCENARIOORGANISATIONTYPES: ScenarioOrganisationTypeInfosDTO[] = [
   {
     "id": "48838988-8089-4dad-8bfc-808316973d69",
     "scenarioId": "73719e1c-2acc-4a07-80a3-14ac9b7b811b",
+    "chartPlotPer": null,
+    "chartStep": null,
     "scope": 1,
     "modelId": "9a588e50-3461-4ff7-9edb-4d6d310357e2",
     "dataCategoryId": "3f8bfaa1-83ac-47e8-820c-4945bc697921",

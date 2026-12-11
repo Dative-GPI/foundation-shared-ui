@@ -1,12 +1,12 @@
 <template>
   <FSAutocompleteField
-    :label="$props.label ?? $tr('ui.common.chart', 'Chart')"
-    :toggleSet="!$props.toggleSetDisabled && toggleSet"
-    :multiple="$props.multiple"
+    :label="props.label ?? $tr('ui.common.chart', 'Chart')"
+    :toggleSet="!props.toggleSetDisabled && toggleSet"
+    :multiple="props.multiple"
     :placeholder="placeholder"
     :loading="loading"
     :items="charts"
-    :modelValue="$props.modelValue"
+    :modelValue="props.modelValue"
     @update:modelValue="onUpdate"
     v-bind="$attrs"
   >
@@ -28,23 +28,23 @@
       />
     </template>
     <template
-      #toggle-set-item="props"
+      #toggle-set-item="toggleSetItemProps"
     >
       <FSButton
-        :prependIcon="props.item.icon"
-        :variant="props.getVariant(props.item)"
-        :color="props.getColor(props.item)"
-        :class="props.getClass(props.item)"
-        :label="props.item.label"
-        @click="props.toggle(props.item)"
+        :prependIcon="toggleSetItemProps.item.icon"
+        :variant="toggleSetItemProps.getVariant(toggleSetItemProps.item)"
+        :color="toggleSetItemProps.getColor(toggleSetItemProps.item)"
+        :class="toggleSetItemProps.getClass(toggleSetItemProps.item)"
+        :label="toggleSetItemProps.item.label"
+        @click="toggleSetItemProps.toggle(toggleSetItemProps.item)"
       >
         <template
-          v-if="props.item.type"
+          v-if="toggleSetItemProps.item.type"
           #append
         >
           <FSChip
-            :color="chartOriginColor(props.item.type)"
-            :label="chartOriginLabel(props.item.type)"
+            :color="chartOriginColor(toggleSetItemProps.item.type)"
+            :label="chartOriginLabel(toggleSetItemProps.item.type)"
           />
         </template>
       </FSButton>
@@ -77,12 +77,12 @@ export default defineComponent({
   },
   props: {
     chartOrganisationTypeFilters: {
-      type: Object as PropType<ChartOrganisationTypeFilters>,
+      type: Object as PropType<ChartOrganisationTypeFilters | null>,
       required: false,
       default: null
     },
     chartOrganisationFilters: {
-      type: Object as PropType<ChartOrganisationFilters>,
+      type: Object as PropType<ChartOrganisationFilters | null>,
       required: false,
       default: null
     },
@@ -171,10 +171,10 @@ export default defineComponent({
     const fetch = (search: string | null) => {
       const promises = [];
       if (!props.ignoreChartOrganisationTypes) {
-        promises.push(getManyChartOrganisationTypes({ ...props.chartOrganisationTypeFilters, search: search ?? undefined }));
+        promises.push(getManyChartOrganisationTypes({ ...props.chartOrganisationTypeFilters, search: search }));
       }
       if (!props.ignoreChartOrganisations) {
-        promises.push(getManyChartOrganisations({ ...props.chartOrganisationFilters, search: search ?? undefined }));
+        promises.push(getManyChartOrganisations({ ...props.chartOrganisationFilters, search: search }));
       }
       return Promise.all(promises);
     };
@@ -188,6 +188,7 @@ export default defineComponent({
     );
 
     return {
+      props,
       placeholder,
       toggleSet,
       loading,

@@ -1,17 +1,17 @@
 <template>
   <FSTextField
     class="fs-date-field"
-    :label="$props.label"
-    :description="$props.description"
-    :color="$props.color"
-    :hideHeader="$props.hideHeader"
-    :required="$props.required"
-    :disabled="$props.disabled"
+    :label="props.label"
+    :description="props.description"
+    :color="props.color"
+    :hideHeader="props.hideHeader"
+    :required="props.required"
+    :disabled="props.disabled"
     :readonly="true"
-    :rules="$props.rules"
+    :rules="rangeRules"
     :messages="messages"
     :validateOn="validateOn"
-    :validationValue="$props.modelValue"
+    :validationValue="props.modelValue"
     :modelValue="toShortTimeFormat"
     @click="onClick"
     @update:modelValue="onClear"
@@ -26,7 +26,7 @@
         <FSButton
           variant="icon"
           icon="mdi-calendar"
-          :disabled="$props.disabled"
+          :disabled="props.disabled"
           :color="ColorEnum.Dark"
         />
       </slot>
@@ -42,11 +42,13 @@
     </template>
   </FSTextField>
   <FSDateTimeRangeDialog
-    :title="$props.label"
-    :submitButtonColor="$props.color"
+    :label="props.label"
+    :submitButtonColor="props.color"
     :dialog="dialog"
-    :modelValue="$props.modelValue"
-    :color="$props.color"
+    :required="props.required"
+    :rules="props.rules"
+    :modelValue="props.modelValue"
+    :color="props.color"
     @cancel="dialog = false"
     @update:modelValue="onSubmit($event)"
   />
@@ -126,7 +128,12 @@ export default defineComponent({
       return props.modelValue.map((epoch) => epochToShortTimeFormat(epoch)).join(" - ");
     });
 
-    const messages = computed((): string[] => getMessages(props.modelValue, props.rules, true));
+    // Les règles du champ portent sur chacune des dates de la période ; sans période, sur la valeur vide (`required`).
+    const rangeRules = computed(() => props.rules.map((rule) => (range: unknown) => Array.isArray(range)
+      ? range.map((date) => rule(date)).find((result) => result !== true) ?? true
+      : rule(range)));
+
+    const messages = computed((): string[] => getMessages(props.modelValue, rangeRules.value));
 
     const onClick = (): void => {
       if (!props.disabled) {
@@ -144,9 +151,11 @@ export default defineComponent({
     };
 
     return {
+      props,
       toShortTimeFormat,
       validateOn,
       ColorEnum,
+      rangeRules,
       messages,
       dialog,
       onSubmit,

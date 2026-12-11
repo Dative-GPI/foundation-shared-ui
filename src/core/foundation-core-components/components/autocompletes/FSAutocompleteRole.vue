@@ -1,12 +1,12 @@
 <template>
   <FSAutocompleteField
-    :label="$props.label ?? $tr('ui.common.role', 'Role')"
-    :toggleSet="!$props.toggleSetDisabled && toggleSet"
-    :multiple="$props.multiple"
+    :label="props.label ?? $tr('ui.common.role', 'Role')"
+    :toggleSet="!props.toggleSetDisabled && toggleSet"
+    :multiple="props.multiple"
     :placeholder="placeholder"
     :loading="loading"
     :items="roles"
-    :modelValue="$props.modelValue"
+    :modelValue="props.modelValue"
     @update:modelValue="onUpdate"
     v-bind="$attrs"
   >
@@ -28,23 +28,23 @@
       />
     </template>
     <template
-      #toggle-set-item="props"
+      #toggle-set-item="toggleSetItemProps"
     >
       <FSButton
-        :prependIcon="props.item.icon"
-        :variant="props.getVariant(props.item)"
-        :color="props.getColor(props.item)"
-        :class="props.getClass(props.item)"
-        :label="props.item.label"
-        @click="props.toggle(props.item)"
+        :prependIcon="toggleSetItemProps.item.icon"
+        :variant="toggleSetItemProps.getVariant(toggleSetItemProps.item)"
+        :color="toggleSetItemProps.getColor(toggleSetItemProps.item)"
+        :class="toggleSetItemProps.getClass(toggleSetItemProps.item)"
+        :label="toggleSetItemProps.item.label"
+        @click="toggleSetItemProps.toggle(toggleSetItemProps.item)"
       >
         <template
-          v-if="props.item.type"
+          v-if="toggleSetItemProps.item.type"
           #append
         >
           <FSChip
-            :color="roleTypeColor(props.item.type)"
-            :label="roleTypeLabel(props.item.type)"
+            :color="roleTypeColor(toggleSetItemProps.item.type)"
+            :label="roleTypeLabel(toggleSetItemProps.item.type)"
           />
         </template>
       </FSButton>
@@ -78,12 +78,12 @@ export default defineComponent({
   },
   props: {
     roleOrganisationTypeFilters: {
-      type: Object as PropType<RoleOrganisationTypeFilters>,
+      type: Object as PropType<RoleOrganisationTypeFilters | null>,
       required: false,
       default: null
     },
     roleOrganisationFilters: {
-      type: Object as PropType<RoleOrganisationFilters>,
+      type: Object as PropType<RoleOrganisationFilters | null>,
       required: false,
       default: null
     },
@@ -172,10 +172,10 @@ export default defineComponent({
     const fetch = (search: string | null) => {
       const promises = [];
       if (!props.ignoreRoleOrganisations) {
-        promises.push(getManyRoleOrganisations({ ...props.roleOrganisationFilters, search: search ?? undefined }));
+        promises.push(getManyRoleOrganisations({ ...props.roleOrganisationFilters, search: search }));
       }
       if (!props.ignoreRoleOrganisationTypes) {
-        promises.push(getManyRoleOrganisationTypes({ ...props.roleOrganisationTypeFilters, search: search ?? undefined }));
+        promises.push(getManyRoleOrganisationTypes({ ...props.roleOrganisationTypeFilters, search: search }));
       }
       return Promise.all(promises);
     };
@@ -189,6 +189,7 @@ export default defineComponent({
     );
 
     return {
+      props,
       placeholder,
       toggleSet,
       RoleType,

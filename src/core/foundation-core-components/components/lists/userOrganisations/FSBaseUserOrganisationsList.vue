@@ -1,11 +1,11 @@
 <template>
   <FSDataTable
     :items="userOrganisations"
-    :itemTo="$props.itemTo"
+    :itemTo="props.itemTo"
     :loading="fetchingUserOrganisations"
-    :selectable="$props.selectable"
-    :tableCode="$props.tableCode"
-    :modelValue="$props.modelValue"
+    :selectable="props.selectable"
+    :tableCode="props.tableCode"
+    :modelValue="props.modelValue"
     @update:modelValue="$emit('update:modelValue', $event)"
     v-bind="$attrs"
   >
@@ -98,8 +98,8 @@
     >
       <FSUserOrganisationTileUI
         :key="index"
-        :to="$props.itemTo && $props.itemTo(item)"
-        :selectable="$props.selectable"
+        :to="props.itemTo && props.itemTo(item)"
+        :selectable="props.selectable"
         :modelValue="isSelected(item.id)"
         @update:modelValue="toggleSelect(item)"
         v-bind="item"
@@ -110,7 +110,7 @@
 
 <script lang="ts">
 import { defineComponent, type PropType, watch } from "vue";
-import { type RouteLocation } from "vue-router";
+import { type RouteLocationRaw } from "vue-router";
 import _ from "lodash";
 
 import { useDateFormat } from "@dative-gpi/foundation-shared-services/composables";
@@ -150,7 +150,7 @@ export default defineComponent({
       default: null
     },
     itemTo: {
-      type: Function as PropType<(item: UserOrganisationInfos) => Partial<RouteLocation>>,
+      type: Function as PropType<(item: UserOrganisationInfos) => RouteLocationRaw>,
       required: false
     },
     selectable: {
@@ -175,11 +175,12 @@ export default defineComponent({
 
     watch(() => props.userOrganisationsFilters, (next, previous) => {
       if ((!next && !previous) || !_.isEqual(next, previous)) {
-        fetchUserOrganisations(props.userOrganisationsFilters ?? undefined);
+        fetchUserOrganisations(props.userOrganisationsFilters);
       }
     }, { immediate: true });
 
     return {
+      props,
       fetchingUserOrganisations,
       userOrganisations,
       userValidityLabel,

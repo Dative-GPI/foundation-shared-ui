@@ -5,7 +5,7 @@
         :hideHeader="true"
         :clearable="false"
         :items="years"
-        :modelValue="innerLeftYear"
+        :modelValue="leftYear"
         @update:modelValue="onChangeYear"
       />
       <FSRow
@@ -52,14 +52,14 @@
           :style="style"
         />
         <v-locale-provider
-          :locale="languageCode"
+          :locale="locale"
         >
           <v-date-picker-month
-            :month="innerLeftMonth"
-            :year="innerLeftYear"
+            :month="leftMonth"
+            :year="leftYear"
             :multiple="true"
             :allowedDates="allowedDates"
-            :modelValue="innerLeftValue.map(epochToPicker)"
+            :modelValue="leftDates.map(epochToPicker)"
             @update:modelValue="onClickLeft"
             @update:month="null"
             @update:year="null"
@@ -96,14 +96,14 @@
           :style="style"
         />
         <v-locale-provider
-          :locale="languageCode"
+          :locale="locale"
         >
           <v-date-picker-month
-            :month="innerRightMonth"
-            :year="innerRightYear"
+            :month="rightMonth"
+            :year="rightYear"
             :multiple="true"
             :allowedDates="allowedDates"
-            :modelValue="innerRightValue.map(epochToPicker)"
+            :modelValue="rightDates.map(epochToPicker)"
             @update:modelValue="onClickRight"
             @update:month="null"
             @update:year="null"
@@ -120,6 +120,7 @@ import { computed, defineComponent, onMounted, type PropType, ref, type StyleVal
 import { useDateFormat, useAppLanguageCode } from "@dative-gpi/foundation-shared-services/composables";
 import { type ColorBase, ColorEnum } from "@dative-gpi/foundation-shared-components/models";
 import { useColors } from "@dative-gpi/foundation-shared-components/composables";
+import { toVuetify } from "@dative-gpi/foundation-shared-components/utils/vuetify";
 
 import FSSelectField from "./fields/FSSelectField.vue";
 import FSButton from "./FSButton.vue";
@@ -159,11 +160,14 @@ export default defineComponent({
     const { languageCode } = useAppLanguageCode();
     const { getColors } = useColors();
     
-    const innerLeftMonth = ref(new Date().getMonth());
-    const innerLeftYear = ref(new Date().getFullYear());
+    const leftMonth = ref(new Date().getMonth());
+    const leftYear = ref(new Date().getFullYear());
 
-    const innerRightMonth = ref(new Date().getMonth());
-    const innerRightYear = ref(new Date().getFullYear());
+    const rightMonth = ref(new Date().getMonth());
+    const rightYear = ref(new Date().getFullYear());
+
+    // `[]` pour Intl et l'absence de locale pour Vuetify : la langue de la machine, tant qu'aucune n'est choisie.
+    const locale = computed(() => toVuetify(languageCode.value));
 
     const colors = computed(() => getColors(props.color));
     const backgrounds = getColors(ColorEnum.Background);
@@ -182,7 +186,7 @@ export default defineComponent({
       "--fs-calendar-active-color"           : colors.value.light
     }));
 
-    const innerLeftValue = computed((): number[] => {
+    const leftDates = computed((): number[] => {
       if (!props.modelValue || !props.modelValue.length) {
         return [];
       }
@@ -191,7 +195,7 @@ export default defineComponent({
       );
     });
 
-    const innerRightValue = computed((): number[] => {
+    const rightDates = computed((): number[] => {
       if (!props.modelValue || !props.modelValue.length) {
         return [];
       }
@@ -202,16 +206,16 @@ export default defineComponent({
 
     const leftText = computed(() => {
       const date = new Date(0);
-      date.setMonth(innerLeftMonth.value);
-      date.setFullYear(innerLeftYear.value);
-      return new Intl.DateTimeFormat(languageCode.value, { month: "long", year: "numeric" }).format(date);
+      date.setMonth(leftMonth.value);
+      date.setFullYear(leftYear.value);
+      return new Intl.DateTimeFormat(languageCode.value ?? [], { month: "long", year: "numeric" }).format(date);
     });
 
     const rightText = computed(() => {
       const date = new Date(0);
-      date.setMonth(innerRightMonth.value);
-      date.setFullYear(innerRightYear.value);
-      return new Intl.DateTimeFormat(languageCode.value, { month: "long", year: "numeric" }).format(date);
+      date.setMonth(rightMonth.value);
+      date.setFullYear(rightYear.value);
+      return new Intl.DateTimeFormat(languageCode.value ?? [], { month: "long", year: "numeric" }).format(date);
     });
 
     const leftClasses = computed((): string[] => {
@@ -287,58 +291,58 @@ export default defineComponent({
         case "before":
           switch (side) {
             case "left":
-              return innerLeftYear.value > date.y || (innerLeftYear.value === date.y && innerLeftMonth.value > date.m);
+              return leftYear.value > date.y || (leftYear.value === date.y && leftMonth.value > date.m);
             default:
-              return innerRightYear.value > date.y || (innerRightYear.value === date.y && innerRightMonth.value > date.m);
+              return rightYear.value > date.y || (rightYear.value === date.y && rightMonth.value > date.m);
           }
         case "during":
           switch (side) {
             case "left":
-              return innerLeftYear.value === date.y && innerLeftMonth.value === date.m;
+              return leftYear.value === date.y && leftMonth.value === date.m;
             default:
-              return innerRightYear.value === date.y && innerRightMonth.value === date.m;
+              return rightYear.value === date.y && rightMonth.value === date.m;
           }
         case "after":
           switch (side) {
             case "left":
-              return innerLeftYear.value < date.y || (innerLeftYear.value === date.y && innerLeftMonth.value < date.m);
+              return leftYear.value < date.y || (leftYear.value === date.y && leftMonth.value < date.m);
             default:
-              return innerRightYear.value < date.y || (innerRightYear.value === date.y && innerRightMonth.value < date.m);
+              return rightYear.value < date.y || (rightYear.value === date.y && rightMonth.value < date.m);
           }
       }
     };
 
     const onClickPrevious = (): void => {
-      if (innerLeftMonth.value === 11) {
-        innerLeftMonth.value--;
-        innerRightMonth.value = 11;
-        innerRightYear.value--;
+      if (leftMonth.value === 11) {
+        leftMonth.value--;
+        rightMonth.value = 11;
+        rightYear.value--;
       }
-      else if (innerLeftMonth.value === 0) {
-        innerLeftYear.value--;
-        innerLeftMonth.value = 11;
-        innerRightMonth.value--;
+      else if (leftMonth.value === 0) {
+        leftYear.value--;
+        leftMonth.value = 11;
+        rightMonth.value--;
       }
       else {
-        innerLeftMonth.value--;
-        innerRightMonth.value--;
+        leftMonth.value--;
+        rightMonth.value--;
       }
     };
 
     const onClickNext = (): void => {
-      if (innerRightMonth.value === 11) {
-        innerRightMonth.value = 0;
-        innerRightYear.value++;
-        innerLeftMonth.value++;
+      if (rightMonth.value === 11) {
+        rightMonth.value = 0;
+        rightYear.value++;
+        leftMonth.value++;
       }
-      else if (innerRightMonth.value === 0) {
-        innerRightMonth.value++;
-        innerLeftMonth.value = 0;
-        innerLeftYear.value++;
+      else if (rightMonth.value === 0) {
+        rightMonth.value++;
+        leftMonth.value = 0;
+        leftYear.value++;
       }
       else {
-        innerRightMonth.value++;
-        innerLeftMonth.value++;
+        rightMonth.value++;
+        leftMonth.value++;
       }
     };
 
@@ -384,16 +388,16 @@ export default defineComponent({
 
     const onClickToday = (): void => {
       const today = new Date();
-      innerLeftMonth.value = today.getMonth();
-      innerLeftYear.value = today.getFullYear();
+      leftMonth.value = today.getMonth();
+      leftYear.value = today.getFullYear();
 
-      if (innerLeftMonth.value === 11) {
-        innerRightMonth.value = 0;
-        innerRightYear.value = innerLeftYear.value + 1;
+      if (leftMonth.value === 11) {
+        rightMonth.value = 0;
+        rightYear.value = leftYear.value + 1;
       }
       else {
-        innerRightMonth.value = innerLeftMonth.value + 1;
-        innerRightYear.value = innerLeftYear.value;
+        rightMonth.value = leftMonth.value + 1;
+        rightYear.value = leftYear.value;
       }
       
       today.setHours(0, 0, 0, 0);
@@ -401,13 +405,13 @@ export default defineComponent({
     };
 
     const onChangeYear = (value: number): void => {
-      if (innerRightYear.value !== innerLeftYear.value) {
-        innerLeftYear.value = value;
-        innerRightYear.value = value + 1;
+      if (rightYear.value !== leftYear.value) {
+        leftYear.value = value;
+        rightYear.value = value + 1;
       }
       else {
-        innerLeftYear.value = value;
-        innerRightYear.value = value;
+        leftYear.value = value;
+        rightYear.value = value;
       }
     }
 
@@ -424,45 +428,45 @@ export default defineComponent({
 
     onMounted((): void => {
       if (!props.modelValue || !props.modelValue.length) {
-        innerLeftMonth.value = new Date().getMonth();
-        innerLeftYear.value = new Date().getFullYear();
-        if (innerLeftMonth.value < 11) {
-          innerRightMonth.value = innerLeftMonth.value + 1;
-          innerRightYear.value = innerLeftYear.value;
+        leftMonth.value = new Date().getMonth();
+        leftYear.value = new Date().getFullYear();
+        if (leftMonth.value < 11) {
+          rightMonth.value = leftMonth.value + 1;
+          rightYear.value = leftYear.value;
         }
         else {
-          innerRightMonth.value = 0;
-          innerRightYear.value = innerLeftYear.value + 1;
+          rightMonth.value = 0;
+          rightYear.value = leftYear.value + 1;
         }
       }
       else {
-        innerLeftMonth.value = epochToPickerHeader(props.modelValue[0]).m;
-        innerLeftYear.value = epochToPickerHeader(props.modelValue[0]).y;
-        if (innerLeftMonth.value < 11) {
-          innerRightMonth.value = innerLeftMonth.value + 1;
-          innerRightYear.value = innerLeftYear.value;
+        leftMonth.value = epochToPickerHeader(props.modelValue[0]).m;
+        leftYear.value = epochToPickerHeader(props.modelValue[0]).y;
+        if (leftMonth.value < 11) {
+          rightMonth.value = leftMonth.value + 1;
+          rightYear.value = leftYear.value;
         }
         else {
-          innerRightMonth.value = 0;
-          innerRightYear.value = innerLeftYear.value + 1;
+          rightMonth.value = 0;
+          rightYear.value = leftYear.value + 1;
         }
       }
     });
 
     return {
       ColorEnum,
-      languageCode,
+      locale,
       style,
       leftClasses,
       leftText,
-      innerLeftMonth,
-      innerLeftYear,
-      innerLeftValue,
+      leftMonth,
+      leftYear,
+      leftDates,
       rightClasses,
       rightText,
-      innerRightMonth,
-      innerRightYear,
-      innerRightValue,
+      rightMonth,
+      rightYear,
+      rightDates,
       years,
       epochToPicker,
       onClickPrevious,

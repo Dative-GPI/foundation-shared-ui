@@ -2,13 +2,13 @@
   <FSDataTable
     defaultMode="iterator"
     :items="chartOrganisationTypes"
-    :itemTo="$props.itemTo"
+    :itemTo="props.itemTo"
     :loading="fetchingChartOrganisationTypes"
     :headersOptions="headersOptions"
-    :tableCode="$props.tableCode"
-    :modelValue="$props.modelValue"
-    :selectable="$props.selectable"
-    :singleSelect="$props.singleSelect"
+    :tableCode="props.tableCode"
+    :modelValue="props.modelValue"
+    :selectable="props.selectable"
+    :singleSelect="props.singleSelect"
     @update:modelValue="$emit('update:modelValue', $event)"
     v-bind="$attrs"
   >
@@ -85,15 +85,15 @@
         :key="index"
         :label="item.label"
         :category-label="item.chartCategoryLabel"
-        :singleSelect="$props.singleSelect"
-        :selectable="$props.selectable"
+        :singleSelect="props.singleSelect"
+        :selectable="props.selectable"
         :icon="item.icon"
         :scope="item.scope"
         :imageId="item.imageId"
         :type="item.chartType"
         :modelValue="isSelected(item.id)"
         @update:modelValue="toggleSelect(item)"
-        :to="$props.itemTo && $props.itemTo(item)"
+        :to="props.itemTo && props.itemTo(item)"
       />
     </template>
   </FSDataTable>
@@ -101,7 +101,7 @@
 
 <script lang="ts">
 import { computed, defineComponent, type PropType, watch } from "vue";
-import type { RouteLocation } from "vue-router";
+import type { RouteLocationRaw } from "vue-router";
 import _ from "lodash";
 
 import { ChartType } from "@dative-gpi/foundation-shared-domain/enums";
@@ -140,12 +140,12 @@ export default defineComponent({
       default: null
     },
     chartOrganisationTypeFilters: {
-      type: Object as PropType<ChartOrganisationTypeFilters>,
+      type: Object as PropType<ChartOrganisationTypeFilters | null>,
       required: false,
       default: null
     },
     itemTo: {
-      type: Function as PropType<(item: ChartOrganisationTypeInfos) => Partial<RouteLocation>>,
+      type: Function as PropType<(item: ChartOrganisationTypeInfos) => RouteLocationRaw>,
       required: false
     },
     modelValue: {
@@ -181,17 +181,17 @@ export default defineComponent({
           value: m.id,
           text: m.label
         })).concat({
-          value: '',
-          text: '--'
+          value: "",
+          text: "--"
         }),
-        methodFilter: (value: string, items: ModelInfos[]) => (items.length == 0 && value == '') || (items.length  > 0 && items.some(ml => ml.id == value))
+        methodFilter: (value: string, items: ModelInfos[]) => (items.length === 0 && value === "") || (items.length  > 0 && items.some(ml => ml.id === value))
       },
       chartType: {
         fixedFilters: getEnumEntries(ChartType).map(e => ({
           value: e.value,
           text: chartTypeLabel(e.value)
         })),
-        methodFilter: (value: ChartType, item: ChartType) => value == item
+        methodFilter: (value: ChartType, item: ChartType) => value === item
       }
     }));
       
@@ -210,6 +210,7 @@ export default defineComponent({
     }, { immediate: true });
 
     return {
+      props,
       fetchingChartOrganisationTypes,
       chartOrganisationTypes,
       headersOptions,

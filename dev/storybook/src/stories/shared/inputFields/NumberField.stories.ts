@@ -1,11 +1,13 @@
-import type { Meta, StoryObj } from '@storybook/vue3';
+import { h } from "vue";
+import type { Meta, StoryObj } from '@storybook/vue3-vite';
+import { expect, fn } from "storybook/test";
 
 import FSNumberField from "@dative-gpi/foundation-shared-components/components/fields/FSNumberField.vue";
-import FSForm from "@dative-gpi/foundation-shared-components/components/FSForm.vue";
-import FSCol from "@dative-gpi/foundation-shared-components/components/FSCol.vue";
-import FSRow from "@dative-gpi/foundation-shared-components/components/FSRow.vue";
 
-import { NumberRules } from "@dative-gpi/foundation-shared-components/models";
+import NumberFieldVariations from "./examples/NumberFieldVariations.vue";
+import NumberFieldVariationsSource from "./examples/NumberFieldVariations.vue?raw";
+import NumberFieldRules from "./examples/NumberFieldRules.vue";
+import NumberFieldRulesSource from "./examples/NumberFieldRules.vue?raw";
 
 const meta = {
   title: 'Shared/Components/Input fields/NumberField',
@@ -18,89 +20,39 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Variations: Story = {
+// Le libellé est une prop de FSTextField et le clic un de ses événements : le champ les reprend et les transmet,
+// le clic une seule fois.
+export const Default: Story = {
   args: {
-    args: {
-      value1: 0,
-      value2: 500,
-      value3: 1500,
-    }
+    label: "Number",
+    onClick: fn()
   },
-  render: (args, { argTypes }) => ({
-    components: { FSNumberField, FSCol },
-    props: Object.keys(argTypes),
-    setup() {
-      return { ...args };
-    },
-    template: `
-    <FSCol>
-      <FSNumberField
-        label="Number"
-        v-model="args.value1"
-      />
-      <div style="width: 100%; border-bottom: 2px dotted lightgrey" />
-      <FSNumberField
-        label="Required number, with description"
-        description="Description for this field"
-        :required="true"
-        v-model="args.value2"
-      />
-      <div style="width: 100%; border-bottom: 2px dotted lightgrey" />
-      <FSNumberField
-        label="Disabled number, with description"
-        :disabled="true"
-        v-model="args.value3"
-      />
-    </FSCol>`
-  })
+  play: async ({ canvas, userEvent, args }) => {
+    await expect(await canvas.findByText("Number")).toBeVisible();
+    await userEvent.click(canvas.getByRole("textbox"));
+    await expect(args.onClick).toHaveBeenCalledTimes(1);
+  }
+};
+
+export const Variations: Story = {
+  render: () => h(NumberFieldVariations),
+  parameters: { controls: { disable: true }, docs: { source: { code: NumberFieldVariationsSource } } }
 }
 
 export const Rules: Story = {
-  args: {
-    args: {
-      valid: false,
-      value1: 0,
-      value2: 500,
-      value3: 1500,
-      rules: NumberRules
-    }
-  },
-  render: (args, { argTypes }) => ({
-    components: { FSForm, FSNumberField, FSCol, FSRow },
-    props: Object.keys(argTypes),
-    setup() {
-      return { ...args };
-    },
-    template: `
-    <FSForm v-model="args.valid">
-      <FSCol>
-        <FSRow>
-          <div class="text-body">
-            Form validity: {{ args.valid ?? "false" }}
-          </div>
-        </FSRow>
-        <div style="width: 100%; border-bottom: 2px dotted lightgrey" />
-        <FSNumberField
-          label="Rules: required & min 10"
-          :rules="[args.rules.required(), args.rules.min(10)]"
-          :required="true"
-          v-model="args.value1"
-        />
-        <div style="width: 100%; border-bottom: 2px dotted lightgrey" />
-        <FSNumberField
-          label="Rules: max 10"
-          :rules="[args.rules.max(10)]"
-          :required="true"
-          v-model="args.value2"
-        />
-        <div style="width: 100%; border-bottom: 2px dotted lightgrey" />
-        <FSNumberField
-          label="Rules: required & min 10 & integer"
-          :rules="[args.rules.required(), args.rules.min(10), args.rules.integer()]"
-          :required="true"
-          v-model="args.value3"
-        />
-      </FSCol>
-    </FSForm>`
-  })
+  render: () => h(NumberFieldRules),
+  parameters: { controls: { disable: true }, docs: { source: { code: NumberFieldRulesSource } } }
 }
+
+// Vidé au clavier, comme avec le bouton d'effacement, le champ n'a plus de valeur : il émet `null` (pas `0`).
+export const EmptiedEmitsNull: Story = {
+  args: {
+    label: "Number",
+    modelValue: 12,
+    "onUpdate:modelValue": fn()
+  },
+  play: async ({ canvas, userEvent, args }) => {
+    await userEvent.clear(await canvas.findByRole("textbox"));
+    await expect(args["onUpdate:modelValue"]).toHaveBeenLastCalledWith(null);
+  }
+};

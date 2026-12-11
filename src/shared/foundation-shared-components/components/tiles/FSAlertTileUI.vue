@@ -11,25 +11,25 @@
       gap="6px"
     >
       <FSIcon
-        :icon="$props.icon"
+        :icon="props.icon"
         size="24px"
       />
       <FSSpan
         :lineClamp="1"
       >
-        {{ $props.label }}
+        {{ props.label }}
       </FSSpan>
       <FSSpan
         font="text-overline"
         :lineClamp="1"
       >
-        {{ epochToShortTimeFormat($props.triggerActualTimestamp) }}
+        {{ epochToShortTimeFormat(props.triggerActualTimestamp) }}
       </FSSpan>
       <FSSpan
         font="text-overline"
         :lineClamp="1"
       >
-        {{ $props.deviceOrganisationLabel }}
+        {{ props.deviceOrganisationLabel }}
       </FSSpan>
     </FSCol>
   </FSTile>
@@ -78,10 +78,11 @@ export default defineComponent({
       default: null
     }
   },
-  setup() {
+  setup(props) {
     const { epochToShortTimeFormat } = useDateFormat();
 
     return {
+      props,
       ColorEnum,
       epochToShortTimeFormat
     };

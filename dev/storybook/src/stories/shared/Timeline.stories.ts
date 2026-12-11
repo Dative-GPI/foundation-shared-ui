@@ -1,9 +1,13 @@
-import type { Meta, StoryObj } from '@storybook/vue3';
+import { h } from "vue";
+import type { Meta, StoryObj } from '@storybook/vue3-vite';
 import { addSubcomponentsArgTypes, addComponentEmits } from '@/utils/properties';
 
 import FSTimeline from "@dative-gpi/foundation-shared-components/components/timelines/FSTimeline.vue";
 import FSTimelineItem from "@dative-gpi/foundation-shared-components/components/timelines/FSTimelineItem.vue";
 import { VTimeline } from 'vuetify/components';
+
+import TimelineDefault from "./examples/TimelineDefault.vue";
+import TimelineDefaultSource from "./examples/TimelineDefault.vue?raw";
 
 const meta = {
   title: 'Shared/Components/Timeline',
@@ -19,25 +23,28 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Default: Story = {
+export const Playground: Story = {
   render: (args) => ({
     components: { FSTimeline, FSTimelineItem },
     setup() {
       return { args };
     },
     template: `
-      <FSTimeline 
+      <FSTimeline
         v-bind="args"
       >
-          <FSTimelineItem>
-            Hello world
-          </FSTimelineItem>
+        <FSTimelineItem>
+          First event
+        </FSTimelineItem>
+        <FSTimelineItem>
+          Second event
+        </FSTimelineItem>
+      </FSTimeline>
+    `
+  })
+};
 
-          <FSTimelineItem>
-            Hello world 2
-          </FSTimelineItem>
-      </FSTimeline>`,
-  }),
-  args: {
-  },
+export const Default: Story = {
+  render: () => h(TimelineDefault),
+  parameters: { controls: { disable: true }, docs: { source: { code: TimelineDefaultSource } } }
 };

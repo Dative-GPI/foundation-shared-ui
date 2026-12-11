@@ -7,13 +7,13 @@
       #append-info
     >
       <FSRow
-        v-if="$props.groupingLabel && $props.groupingIcon"
+        v-if="props.groupingLabel && props.groupingIcon"
         align="center-left"
         :wrap="false"
       >
         <FSColor
           height="24px"
-          :color="$props.groupingColor"
+          :color="props.groupingColor"
           :border="false"
           variant="standard"
         >
@@ -24,19 +24,19 @@
             <FSIcon
               size="16px"
             >
-              {{ $props.groupingIcon }}
+              {{ props.groupingIcon }}
             </FSIcon>
           </FSRow>
         </FSColor>
         <FSSpan
           font="text-overline"
         >
-          {{ $props.groupingLabel }}
+          {{ props.groupingLabel }}
         </FSSpan>
       </FSRow>
       <FSEntityCountBadge
         :label="$tr('ui.common.devices', 'Devices')"
-        :count="$props.deviceOrganisationsCount ?? 0"
+        :count="props.deviceOrganisationsCount ?? 0"
         :color="ColorEnum.Primary"
       />
     </template>
@@ -49,7 +49,7 @@ import { defineComponent, type PropType } from "vue";
 import { type ColorBase, ColorEnum } from "@dative-gpi/foundation-shared-components/models";
 
 import FSEntityCountBadge from "./FSEntityCountBadge.vue";
-import FSSimpleTileUI from './FSSimpleTileUI.vue';
+import FSSimpleTileUI from "./FSSimpleTileUI.vue";
 import FSColor from "../FSColor.vue";
 import FSIcon from "../FSIcon.vue";
 import FSSpan from "../FSSpan.vue";
@@ -82,14 +82,15 @@ export default defineComponent({
       default: ColorEnum.Dark
     },
     deviceOrganisationsCount: {
-      type: Number,
+      type: Number as PropType<number | null>,
       required: false,
       default: null
     }
   },
   inheritAttrs: false,
-  setup() {
+  setup(props) {
     return {
+      props,
       ColorEnum,
     };
   }

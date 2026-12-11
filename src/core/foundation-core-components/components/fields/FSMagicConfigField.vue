@@ -3,11 +3,11 @@
     class="fs-magic-config-field"
   >
     <component
-      v-if="$props.type"
+      v-if="props.type"
       class="fs-magic-config-field-value"
-      :is="get($props.type)"
+      :is="get(props.type)"
       :label="$tr('ui.common.value', 'Value')"
-      :disabled="$props.disabled"
+      :disabled="props.disabled"
       :required="true"
       :rules="rules"
       :modelValue="valueToInput"
@@ -18,9 +18,9 @@
     >
       <FSTranslateField
         :label="$tr('entity.common.label', 'Label')"
-        :disabled="$props.disabled"
-        :modelValue="$props.labelDefault"
-        :translations="$props.translations"
+        :disabled="props.disabled"
+        :modelValue="props.labelDefault"
+        :translations="props.translations"
         @update:modelValue="$emit('update:labelDefault', $event)"
         @update:translations="$emit('update:translations', $event)"
       />
@@ -44,7 +44,7 @@
 import { computed, defineComponent, type PropType } from "vue";
 
 import { DateRules, IconRules, NumberRules, TextRules, TimeRules, TimeStepRules, AutocompleteRules } from "@dative-gpi/foundation-shared-components/models";
-import { useMagicFieldProvider } from "@dative-gpi/foundation-core-services/composables";
+import { useMagicFieldProvider } from "@dative-gpi/foundation-core-components/composables";
 import { MagicFieldType } from "@dative-gpi/foundation-shared-domain/enums";
 
 import FSButtonRemoveIcon from "@dative-gpi/foundation-shared-components/components/buttons/FSButtonRemoveIcon.vue";
@@ -136,8 +136,10 @@ export default defineComponent({
     });
 
     const inputToValue = (value: any) => {
-      if (!value) {
+      // `null` seul : `0` et `false` sont des valeurs.
+      if (value == null) {
         emit("update:modelValue", null);
+        return;
       }
 
       switch (props.type) {
@@ -160,6 +162,7 @@ export default defineComponent({
     };
 
     return {
+      props,
       MagicFieldType,
       valueToInput,
       rules,

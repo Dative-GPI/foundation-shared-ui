@@ -1,12 +1,12 @@
 <template>
   <FSAutocompleteField
-    :label="$props.label ?? $tr('ui.common.grouping', 'Grouping')"
-    :toggleSet="!$props.toggleSetDisabled && toggleSet"
-    :multiple="$props.multiple"
+    :label="props.label ?? $tr('ui.common.grouping', 'Grouping')"
+    :toggleSet="!props.toggleSetDisabled && toggleSet"
+    :multiple="props.multiple"
     :placeholder="placeholder"
     :loading="loading"
     :items="groupings"
-    :modelValue="$props.modelValue"
+    :modelValue="props.modelValue"
     @update:modelValue="onUpdate"
     v-bind="$attrs"
   >
@@ -41,7 +41,7 @@ export default defineComponent({
   },
   props: {
     groupingFilters: {
-      type: Object as PropType<GroupingFilters>,
+      type: Object as PropType<GroupingFilters | null>,
       required: false,
       default: null
     },
@@ -83,7 +83,7 @@ export default defineComponent({
     });
 
     const fetch = (search: string | null) => {
-      return getManyGroupings({ ...props.groupingFilters, search: search ?? undefined });
+      return getManyGroupings({ ...props.groupingFilters, search: search });
     };
 
     const { toggleSet, init, onUpdate } = useAutocomplete(
@@ -94,6 +94,7 @@ export default defineComponent({
     );
 
     return {
+      props,
       placeholder,
       groupings,
       toggleSet,

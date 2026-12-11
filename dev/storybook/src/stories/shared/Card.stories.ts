@@ -1,11 +1,18 @@
-import type { Meta, StoryObj } from '@storybook/vue3';
+import { h } from "vue";
+import type { Meta, StoryObj } from '@storybook/vue3-vite';
+import { expect, fn } from "storybook/test";
 
 import FSCard from "@dative-gpi/foundation-shared-components/components/FSCard.vue";
-import { ColorEnum } from '@dative-gpi/foundation-shared-components/models';
+import FSSpan from "@dative-gpi/foundation-shared-components/components/FSSpan.vue";
 import { CardVariants } from '@dative-gpi/foundation-shared-components/models';
-import FSIcon from '@dative-gpi/foundation-shared-components/components/FSIcon.vue';
 import { addComponentEmits } from '@/utils/properties';
-import FSSpan from '@dative-gpi/foundation-shared-components/components/FSSpan.vue';
+
+import CardDefault from "./examples/CardDefault.vue";
+import CardDefaultSource from "./examples/CardDefault.vue?raw";
+import CardVariantsExample from "./examples/CardVariants.vue";
+import CardVariantsSource from "./examples/CardVariants.vue?raw";
+import CardClickables from "./examples/CardClickables.vue";
+import CardClickablesSource from "./examples/CardClickables.vue?raw";
 
 const meta = {
   title: 'Shared/Components/Card',
@@ -27,136 +34,71 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Default: Story = {
+export const Playground: Story = {
+  args: {
+    padding: "16px",
+    variant: CardVariants.Background
+  },
   render: (args) => ({
     components: { FSCard, FSSpan },
     setup() {
       return { args };
     },
     template: `
-    <FSCard
-      v-bind="args"
-    >
-      <FSSpan>I am a card content</FSSpan>
-    </FSCard>`
-  }),
-  args: {
-    padding: '16px',
-    clickable: false,
-  },
+      <FSCard
+        v-bind="args"
+      >
+        <FSSpan>
+          I am a card content
+        </FSSpan>
+      </FSCard>
+    `
+  })
+};
+
+export const Default: Story = {
+  render: () => h(CardDefault),
+  parameters: { controls: { disable: true }, docs: { source: { code: CardDefaultSource } } }
 };
 
 export const Variants: Story = {
-  render: (args) => ({
-    components: { FSCard, FSSpan },
-    setup() {
-      return { args, ColorEnum };
-    },
-    inheritAttrs: false,
-    template: `
-    <div
-        style="display: flex; flex-direction: row; gap: 16px;"
-    >
-        <FSCard
-        v-bind="args"
-        variant="background"
-        >
-        <FSSpan>Variant : background</FSSpan>
-        </FSCard>
-        <FSCard
-        v-bind="args"
-        variant="standard"
-        >
-        <FSSpan>Variant : standard</FSSpan>
-        </FSCard>
-        <FSCard
-        v-bind="args"
-        variant="full"
-        >
-        <FSSpan>Variant : full</FSSpan>
-        </FSCard>
-        <FSCard
-        v-bind="args"
-        :color="[ColorEnum.Primary, ColorEnum.Error]"
-        variant="gradient"
-        >
-        <FSSpan>Variant : gradient</FSSpan>
-        </FSCard>
-    </div>
-    `
-  }),
-  args: {
-    padding: '16px',
-    color: ColorEnum.Primary
-  },
+  render: () => h(CardVariantsExample),
+  parameters: { controls: { disable: true }, docs: { source: { code: CardVariantsSource } } }
 };
 
 export const Clickables: Story = {
+  render: () => h(CardClickables),
+  parameters: { controls: { disable: true }, docs: { source: { code: CardClickablesSource } } }
+};
+
+// Deux écouteurs de clic sur la même carte (un `@click` et un `onClick` venu d'un `v-bind`, comme les
+// `activatorProps` d'un menu Vuetify) : Vue les fusionne en tableau. Les deux sont appelés, sans
+// avertissement de Vue sur la prop `onClick`.
+export const TwoClickListeners: Story = {
+  args: {
+    onFirst: fn(),
+    onSecond: fn()
+  } as Record<string, unknown>,
   render: (args) => ({
-    components: {
-      FSCard,
-      FSSpan,
-      FSIcon
-    },
+    components: { FSCard, FSSpan },
     setup() {
-      return { args, ColorEnum };
+      return { args };
     },
-    inheritAttrs: false,
     template: `
-    <div
-        style="display: flex; flex-direction: row; gap: 16px;"
-    >
-        <FSCard
-            v-bind="args"
-            href="https://dative-gpi.com"
-        >
-          <FSSpan>
-            Href
-          </FSSpan>
-        </FSCard>
-        <FSCard
-            v-bind="args"
-            :to="{ name: 'About' }"
-        >
-          <FSSpan>
-            Router Link
-          </FSSpan>
-        </FSCard>
-       <FSCard
-            v-bind="args" 
-            @click="() => console.log('Card clicked')"
-        >
-            <template #default="{ contentVariant }">
-                <FSIcon
-                    icon="mdi-check"
-                    :variant="contentVariant"
-                    color="error"
-                    size="16"
-                />
-                <FSSpan>
-                  Clickable event
-                </FSSpan>
-            </template>
-        </FSCard>
-        <FSCard
-          :clickable="true"
-          type="submit"
-          v-bind="args"
-        >
-            <FSIcon
-                icon="mdi-check"
-                size="16"
-            />
-            <FSSpan>
-              Clickable submit
-            </FSSpan>
-        </FSCard>
-    </div>
+      <FSCard
+        padding="16px"
+        v-bind="{ onClick: args.onFirst }"
+        @click="args.onSecond"
+      >
+        <FSSpan>
+          Click me
+        </FSSpan>
+      </FSCard>
     `
   }),
-  args: {
-    padding: '16px',
-    color: ColorEnum.Primary,
-    variant: 'standard'
-  },
+  play: async ({ canvas, userEvent, args }) => {
+    await userEvent.click(await canvas.findByText("Click me"));
+    await expect(args.onFirst).toHaveBeenCalledTimes(1);
+    await expect(args.onSecond).toHaveBeenCalledTimes(1);
+  }
 };

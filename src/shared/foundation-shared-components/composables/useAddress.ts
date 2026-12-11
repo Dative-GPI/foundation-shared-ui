@@ -1,8 +1,9 @@
 /// <reference types="@types/google.maps" />
+import type {} from "../shims-window";
 import _ from "lodash";
 
 import { Address, type Place } from "@dative-gpi/foundation-shared-domain/models";
-import { useAppLanguageCode } from '@dative-gpi/foundation-shared-services/composables';
+import { useAppLanguageCode } from "@dative-gpi/foundation-shared-services/composables";
 
 export const useAddress = () => {
   const enabled = true;
@@ -122,7 +123,7 @@ export const useAddress = () => {
             locationBias: userLocation,
           },
           function (result, status) {
-            if (status != google.maps.places.PlacesServiceStatus.OK || !result) {
+            if (status !== google.maps.places.PlacesServiceStatus.OK || !result) {
               reject(status);
             } else {
               resolve(result);
@@ -143,7 +144,7 @@ export const useAddress = () => {
           location: { lat: lat, lng: lon }
         },
         (result, status) => {
-          if (status != google.maps.GeocoderStatus.OK || !result) {
+          if (status !== google.maps.GeocoderStatus.OK || !result) {
             reject(status);
           } else {
             resolve(result);
@@ -165,7 +166,7 @@ export const useAddress = () => {
           fields: ["formatted_address", "geometry", "address_components", "name"]
         },
         (result, status) => {
-          if (status != google.maps.places.PlacesServiceStatus.OK || !result) {
+          if (status !== google.maps.places.PlacesServiceStatus.OK || !result) {
             reject(status);
           } else {
             resolve(result);

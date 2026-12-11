@@ -19,63 +19,63 @@ export const applyOffset = (r: DateTimeRange, negative: boolean) => {
     variant: r.variant
   };
 
-  if (r.variant == DateType.UTC) {
-    let innerStartHour = 0;
-    let innerEndHour = 0;
+  if (r.variant === DateType.UTC) {
+    let localStartHour = 0;
+    let localEndHour = 0;
 
     if (negative) {
-      innerStartHour = r.startHour - getUserOffset() / 1000 / 60 / 60;
-      innerEndHour = r.endHour - getUserOffset() / 1000 / 60 / 60;
+      localStartHour = r.startHour - getUserOffset() / 1000 / 60 / 60;
+      localEndHour = r.endHour - getUserOffset() / 1000 / 60 / 60;
     }
     else {
-      innerStartHour = r.startHour + getUserOffset() / 1000 / 60 / 60;
-      innerEndHour = r.endHour + getUserOffset() / 1000 / 60 / 60;
+      localStartHour = r.startHour + getUserOffset() / 1000 / 60 / 60;
+      localEndHour = r.endHour + getUserOffset() / 1000 / 60 / 60;
     }
 
     if (![Days.AllDays].includes(r.startDay)) {
-      if (innerStartHour > 23) {
+      if (localStartHour > 23) {
         range.startDay = (r.startDay + 1) % 7;
-        range.startHour = innerStartHour - 24;
+        range.startHour = localStartHour - 24;
       }
-      else if (innerStartHour < 0) {
+      else if (localStartHour < 0) {
         range.startDay = (r.startDay + 6) % 7;
-        range.startHour = innerStartHour + 24;
+        range.startHour = localStartHour + 24;
       }
       else {
-        range.startHour = innerStartHour;
+        range.startHour = localStartHour;
       }
 
-      if (innerEndHour > 23) {
+      if (localEndHour > 23) {
         range.endDay = (r.endDay + 1) % 7;
-        range.endHour = innerEndHour - 24;
+        range.endHour = localEndHour - 24;
       }
-      else if (innerEndHour < 0) {
+      else if (localEndHour < 0) {
         range.endDay = (r.endDay + 6) % 7;
-        range.endHour = innerEndHour + 24;
+        range.endHour = localEndHour + 24;
       }
       else {
-        range.endHour = innerEndHour;
+        range.endHour = localEndHour;
       }
     }
     else {
-      if (innerStartHour > 23) {
-        range.startHour = innerStartHour - 24;
+      if (localStartHour > 23) {
+        range.startHour = localStartHour - 24;
       }
-      else if (innerStartHour < 0) {
-        range.startHour = innerStartHour + 24;
+      else if (localStartHour < 0) {
+        range.startHour = localStartHour + 24;
       }
       else {
-        range.startHour = innerStartHour;
+        range.startHour = localStartHour;
       }
 
-      if (innerEndHour > 23) {
-        range.endHour = innerEndHour - 24;
+      if (localEndHour > 23) {
+        range.endHour = localEndHour - 24;
       }
-      else if (innerEndHour < 0) {
-        range.endHour = innerEndHour + 24;
+      else if (localEndHour < 0) {
+        range.endHour = localEndHour + 24;
       }
       else {
-        range.endHour = innerEndHour;
+        range.endHour = localEndHour;
       }
     }
     return {

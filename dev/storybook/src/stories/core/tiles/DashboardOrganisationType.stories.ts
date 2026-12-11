@@ -1,10 +1,20 @@
-import type { Meta, StoryObj } from '@storybook/vue3';
+import { h } from "vue";
+import type { Meta, StoryObj } from '@storybook/vue3-vite';
+import { expect, fn } from "storybook/test";
+
+import { findTileCheckbox } from "../../utils/selection";
 
 import FSDashboardOrganisationTypeTile from "@dative-gpi/foundation-core-components/components/tiles/FSDashboardOrganisationTypeTile.vue";
+
+import DashboardOrganisationTypeVariations from "./examples/DashboardOrganisationTypeVariations.vue";
+import DashboardOrganisationTypeVariationsSource from "./examples/DashboardOrganisationTypeVariations.vue?raw";
 
 const meta = {
   title: 'Core/Components/Tiles/DashboardOrganisationType',
   component: FSDashboardOrganisationTypeTile,
+  args: {
+    dashboardOrganisationTypeId: "1"
+  },
   tags: ['autodocs'],
   argTypes: {
     onClick: { action: 'clicked' }
@@ -14,36 +24,24 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
+export const Default: Story = {};
+
 export const Variations: Story = {
-  args: {
-    args: {
-      values: [
-          "1",
-          "2",
-          "3"
-      ],
-      selected: [
-        false,
-        false,
-        false
-      ]
-    }
-  },
-  render: (args, { argTypes }) => ({
-    components: { FSDashboardOrganisationTypeTile },
-    props: Object.keys(argTypes),
-    setup() {
-      return { ...args };
-    },
-    template: `
-    <div style="display: flex; gap: 10px; flex-wrap: wrap; width: 100vw;">
-      <FSDashboardOrganisationTypeTile
-        v-for="(dashboardOrganisationTypeId, index) in args.values"
-        :key="index"
-        :dashboardOrganisationTypeId="dashboardOrganisationTypeId"
-        @auxclick="args.values.pop()"
-        v-model="args.selected[index]"
-      />
-    </div>`
-  })
+  render: () => h(DashboardOrganisationTypeVariations),
+  parameters: { controls: { disable: true }, docs: { source: { code: DashboardOrganisationTypeVariationsSource } } }
 }
+
+// Le parent reçoit un seul update:modelValue par clic (relais sans `emits` = deux appels).
+export const SelectionEmitsOnce: Story = {
+  args: {
+    dashboardOrganisationTypeId: "1",
+    selectable: true,
+    modelValue: false,
+    "onUpdate:modelValue": fn()
+  },
+  play: async ({ canvasElement, userEvent, args }) => {
+    await userEvent.click(await findTileCheckbox(canvasElement));
+    await expect(args["onUpdate:modelValue"]).toHaveBeenCalledTimes(1);
+    await expect(args["onUpdate:modelValue"]).toHaveBeenCalledWith(true);
+  }
+};

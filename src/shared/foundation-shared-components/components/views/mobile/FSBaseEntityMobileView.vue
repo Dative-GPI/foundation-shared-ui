@@ -13,26 +13,26 @@
         :wrap="false"
       >
         <FSImage 
-          v-if="$props.imageId"
-          :imageId="$props.imageId"
-          :cover="$props.imageCover"
+          v-if="props.imageId"
+          :imageId="props.imageId"
+          :cover="props.imageCover"
           :height="actualImageSize"
           :width="actualImageSize"
         />
         <FSIconCard
-          v-else-if="$props.icon"
-          :backgroundVariant="$props.iconBackgroundVariant"
-          :backgroundColor="$props.iconBackgroundColors"
-          :iconColor="$props.iconColor"
-          :border="$props.iconBorder"
-          :icon="$props.icon"
+          v-else-if="props.icon"
+          :backgroundVariant="props.iconBackgroundVariant"
+          :backgroundColor="props.iconBackgroundColors"
+          :iconColor="props.iconColor"
+          :border="props.iconBorder"
+          :icon="props.icon"
           :size="actualImageSize"
         />
         <FSCol
           style="min-width: 0"
           align="center-left"
           height="fill"
-          :gap="$props.subtitle && $props.description ? '6px' : '8px'"
+          :gap="props.subtitle && props.description ? '6px' : '8px'"
         >
           <slot
             name="title"
@@ -40,7 +40,7 @@
             <FSText
               font="text-h3"
             >
-              {{ $props.title }}
+              {{ props.title }}
             </FSText>
             <slot
               name="title-extra"
@@ -53,21 +53,21 @@
                   name="subtitle"
                 >
                   <FSText
-                    v-if="$props.subtitle && topOffset < 48"
+                    v-if="props.subtitle && topOffset < 48"
                     font="text-button"
                   >
-                    {{ $props.subtitle }}
+                    {{ props.subtitle }}
                   </FSText>
                 </slot>
                 <slot
                   name="description"
                 >
                   <FSText
-                    v-if="$props.description && topOffset < 8"
+                    v-if="props.description && topOffset < 8"
                     :lineClamp="2"
                     font="text-body"
                   >
-                    {{ $props.description }}
+                    {{ props.description }}
                   </FSText>
                 </slot>
               </FSCol>
@@ -148,7 +148,7 @@ export default defineComponent({
       default: null
     },
     iconColor: {
-      type: String as PropType<ColorBase>,
+      type: String as PropType<ColorBase | null>,
       required: false,
       default: null
     },
@@ -196,6 +196,7 @@ export default defineComponent({
     delete slots.title;
 
     return {
+      props,
       slots,
       onScroll,
       topOffset,

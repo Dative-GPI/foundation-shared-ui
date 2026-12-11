@@ -1,4 +1,4 @@
-import { PlaylistDashboard, type PlaylistDashboardDTO } from './playlistDashboard';
+import { PlaylistDashboard, type PlaylistDashboardDTO } from "./playlistDashboard";
 
 export class PlaylistInfos {
   id: string;

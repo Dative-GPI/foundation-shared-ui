@@ -5,18 +5,18 @@
     >
       <FSTextField
         class="fs-date-field"
-        :label="$props.label"
-        :description="$props.description"
-        :color="$props.color"
-        :hideHeader="$props.hideHeader"
-        :required="$props.required"
-        :disabled="$props.disabled"
+        :label="props.label"
+        :description="props.description"
+        :color="props.color"
+        :hideHeader="props.hideHeader"
+        :required="props.required"
+        :disabled="props.disabled"
         :readonly="true"
-        :rules="$props.rules"
+        :rules="props.rules"
         :messages="messages"
         :validateOn="validateOn"
-        :validationValue="$props.modelValue"
-        :modelValue="epochToLongTimeFormat($props.modelValue)"
+        :validationValue="props.modelValue"
+        :modelValue="epochToLongTimeFormat(props.modelValue)"
         @update:modelValue="onClear"
         @click="openMobileOverlay"
       >
@@ -29,7 +29,7 @@
             <FSButton
               variant="icon"
               icon="mdi-calendar"
-              :disabled="$props.disabled"
+              :disabled="props.disabled"
               :color="ColorEnum.Dark"
               @click="openMobileOverlay"
             />
@@ -59,13 +59,14 @@
               :value="0"
             >
               <FSCalendar
-                :color="$props.color"
-                v-model="innerDate"
+                :color="props.color"
+                v-model="actualParts.date"
               />
               <FSButton
                 width="100%"
-                :color="$props.color"
+                :color="props.color"
                 :label="$tr('ui.common.validate', 'Validate')"
+                :disabled="!hasDate"
                 @click="tabs++"
               />
             </FSCol>
@@ -73,16 +74,34 @@
               width="hug"
               :value="1"
             >
-              <FSClock
-                :color="$props.color"
-                v-model="innerTime"
-              />
-              <FSButton
-                width="100%"
-                :color="$props.color"
-                :label="$tr('ui.common.validate', 'Validate')"
-                @click="onSubmit"
-              />
+              <FSForm
+                ref="formRef"
+                @submit="onSubmit"
+                v-model="validForm"
+              >
+                <FSCol
+                  width="hug"
+                >
+                  <FSBaseField
+                    :label="props.label"
+                    :required="props.required"
+                    :rules="props.rules"
+                    :validationValue="actualValue"
+                  >
+                    <FSClock
+                      :color="props.color"
+                      v-model="actualParts.time"
+                    />
+                  </FSBaseField>
+                  <FSButton
+                    type="submit"
+                    width="100%"
+                    :color="props.color"
+                    :label="$tr('ui.common.validate', 'Validate')"
+                    :disabled="!canSave || validForm === false"
+                  />
+                </FSCol>
+              </FSForm>
             </FSCol>
           </FSWindow>
         </template>
@@ -94,28 +113,28 @@
       <FSMenu
         min-width="300px"
         :closeOnContentClick="false"
-        :modelValue="menu && !$props.disabled"
+        :modelValue="menu && !props.disabled"
         @update:modelValue="menu = $event"
       >
         <template
-          #activator="{ props }"
+          #activator="{ props: activatorProps }"
         >
           <FSTextField
             class="fs-date-field"
-            :label="$props.label"
-            :description="$props.description"
-            :color="$props.color"
-            :hideHeader="$props.hideHeader"
-            :required="$props.required"
-            :disabled="$props.disabled"
+            :label="props.label"
+            :description="props.description"
+            :color="props.color"
+            :hideHeader="props.hideHeader"
+            :required="props.required"
+            :disabled="props.disabled"
             :readonly="true"
-            :rules="$props.rules"
+            :rules="props.rules"
             :messages="messages"
             :validateOn="validateOn"
-            :validationValue="$props.modelValue"
-            :modelValue="epochToLongTimeFormat($props.modelValue)"
+            :validationValue="props.modelValue"
+            :modelValue="epochToLongTimeFormat(props.modelValue)"
             @update:modelValue="onClear"
-            v-bind="props"
+            v-bind="activatorProps"
           >
             <template
               #prepend-inner
@@ -126,7 +145,7 @@
                 <FSButton
                   variant="icon"
                   icon="mdi-calendar"
-                  :disabled="$props.disabled"
+                  :disabled="props.disabled"
                   :color="ColorEnum.Dark"
                 />
               </slot>
@@ -155,13 +174,14 @@
               width="fill"
             >
               <FSCalendar
-                :color="$props.color"
-                v-model="innerDate"
+                :color="props.color"
+                v-model="actualParts.date"
               />
               <FSButton
                 width="100%"
-                :color="$props.color"
+                :color="props.color"
                 :label="$tr('ui.common.validate', 'Validate')"
+                :disabled="!hasDate"
                 @click="tabs++"
               />
             </FSCol>
@@ -175,16 +195,34 @@
             <FSCol
               width="hug"
             >
-              <FSClock
-                :color="$props.color"
-                v-model="innerTime"
-              />
-              <FSButton
-                width="100%"
-                :color="$props.color"
-                :label="$tr('ui.common.validate', 'Validate')"
-                @click="onSubmit"
-              />
+              <FSForm
+                ref="formRef"
+                @submit="onSubmit"
+                v-model="validForm"
+              >
+                <FSCol
+                  width="hug"
+                >
+                  <FSBaseField
+                    :label="props.label"
+                    :required="props.required"
+                    :rules="props.rules"
+                    :validationValue="actualValue"
+                  >
+                    <FSClock
+                      :color="props.color"
+                      v-model="actualParts.time"
+                    />
+                  </FSBaseField>
+                  <FSButton
+                    type="submit"
+                    width="100%"
+                    :color="props.color"
+                    :label="$tr('ui.common.validate', 'Validate')"
+                    :disabled="!canSave || validForm === false"
+                  />
+                </FSCol>
+              </FSForm>
             </FSCol>
           </FSCard>
         </FSWindow>
@@ -196,24 +234,28 @@
 <script lang="ts">
 import { computed, defineComponent, type PropType, ref, watch } from "vue";
 
-import { useBreakpoints, useRules } from "@dative-gpi/foundation-shared-components/composables";
+import { useBreakpoints, useRules, useConfirmEdit } from "@dative-gpi/foundation-shared-components/composables";
 import { type ColorBase, ColorEnum } from "@dative-gpi/foundation-shared-components/models";
 import { useAppTimeZone, useDateFormat } from "@dative-gpi/foundation-shared-services/composables";
 
 import FSDialogMenu from "../FSDialogMenu.vue";
+import FSForm from "../FSForm.vue";
+import FSBaseField from "./FSBaseField.vue";
 import FSTextField from "./FSTextField.vue";
 import FSCalendar from "../FSCalendar.vue";
 import FSWindow from "../FSWindow.vue";
 import FSButton from "../FSButton.vue";
 import FSClock from "../FSClock.vue";
 import FSCard from "../FSCard.vue";
-import FSMenu from '../FSMenu.vue';
+import FSMenu from "../FSMenu.vue";
 import FSCol from "../FSCol.vue";
 
 export default defineComponent({
   name: "FSDateTimeField",
   components: {
+    FSBaseField,
     FSDialogMenu,
+    FSForm,
     FSTextField,
     FSCalendar,
     FSWindow,
@@ -272,12 +314,33 @@ export default defineComponent({
     const { validateOn, getMessages } = useRules();
     const { isExtraSmall } = useBreakpoints();
 
+    const formRef = ref<InstanceType<typeof FSForm> | null>(null);
+    // `null` avant la première vérification. Après une soumission refusée (`false`), le message s'affiche et « Validate » reste
+    // désactivé tant que la saisie n'est pas valide.
+    const validForm = ref<boolean | null>(null);
     const dialog = ref(false);
     const menu = ref(false);
     const tabs = ref(0);
 
-    const innerDate = ref<number | null>(null);
-    const innerTime = ref(0);
+    // Modification confirmée : la date puis l'heure se choisissent dans le menu (ou le dialog sur mobile) sur une copie, reprise de
+    // la valeur à chaque ouverture ; le parent ne reçoit rien avant « Validate », désactivé tant qu'aucune date n'est
+    // choisie (l'heure seule ne donne pas de date).
+    const { actualParts, actualValue, canSave, edit, save } = useConfirmEdit<number, { date: number | null, time: number }>({
+      modelValue: () => props.modelValue,
+      fromValue: (value) => {
+        if (value == null) {
+          return { date: null, time: 0 };
+        }
+        // FSClock donne des heures et minutes sans fuseau : l'heure est celle du fuseau de l'utilisateur.
+        const time = Math.floor((value + getUserOffset(value)) % (24 * 60 * 60 * 1000));
+        return { date: value - time, time };
+      },
+      toValue: (parts) => parts.date == null ? null : parts.date + parts.time,
+      emit: (value) => emit("update:modelValue", value)
+    });
+
+    // L'heure se choisit après la date : les règles, qui portent sur la date et l'heure, se vérifient à l'heure.
+    const hasDate = computed((): boolean => actualParts.value.date != null);
 
     const messages = computed((): string[] => getMessages(props.modelValue, props.rules));
 
@@ -290,45 +353,36 @@ export default defineComponent({
 
     const onClear = (): void => {
       emit("update:modelValue", null);
-      innerDate.value = null;
-      innerTime.value = 0;
     };
 
-    const onSubmit = (): void => {
-      emit("update:modelValue", (innerDate.value ?? 0) + innerTime.value);
-      dialog.value = false;
-      menu.value = false;
-    };
-
-    const reset = (): void => {
-      if (props.modelValue) {
-        // FSClock just gives two numbers without consideration for the time zone
-        // We must adjust the time to the user's time zone
-        innerTime.value = Math.floor((props.modelValue + getUserOffset(props.modelValue)) % (24 * 60 * 60 * 1000));
-        innerDate.value = props.modelValue - innerTime.value;
-      }
-      else {
-        innerDate.value = null;
-        innerTime.value = 0;
+    const onSubmit = (valid: boolean): void => {
+      if (valid && save()) {
+        dialog.value = false;
+        menu.value = false;
       }
     };
-
-    watch(() => props.modelValue, () => {
-      reset();
-    }, { immediate: true });
 
     watch([menu, dialog], (): void => {
-      if (!menu.value && !dialog.value) {
-        setTimeout(() => tabs.value = 0, 290);
+      if (menu.value || dialog.value) {
+        edit();
+        formRef.value?.resetValidation();
+        validForm.value = null;
+        return;
       }
+      setTimeout(() => tabs.value = 0, 290);
     });
 
     return {
+      props,
       isExtraSmall,
       validateOn,
       ColorEnum,
-      innerDate,
-      innerTime,
+      actualParts,
+      actualValue,
+      formRef,
+      validForm,
+      hasDate,
+      canSave,
       messages,
       dialog,
       menu,

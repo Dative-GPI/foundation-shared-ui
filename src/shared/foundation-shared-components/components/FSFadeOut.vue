@@ -21,14 +21,14 @@ export default defineComponent({
   name: "FSFadeOut",
   props: {
     height: {
-      type: [Array, String, Number] as PropType<string[] | number[] | string | number | null | undefined>,
+      type: [Array, String, Number] as PropType<string[] | number[] | string | number | null>,
       required: false,
-      default: undefined
+      default: null
     },
     maxHeight: {
-      type: [Array, String, Number] as PropType<string[] | number[] | string | number | null | undefined>,
+      type: [Array, String, Number] as PropType<string[] | number[] | string | number | null>,
       required: false,
-      default: undefined
+      default: null
     },
     width: {
       type: [Array, String, Number] as PropType<string[] | number[] | string | number | null>,
@@ -94,13 +94,13 @@ export default defineComponent({
       "--fs-fade-out-max-height"        : props.maxHeight ? sizeToVar(props.maxHeight) : "initial",
       "--fs-fade-out-width"             : sizeToVar(props.width),
       "--fs-fade-out-padding"           : sizeToVar(props.padding),
-      "--fs-fade-out-width-offset"      : showOutsideScrollbar.value ? '12px' : '0px',
-      "--fs-fade-out-padding-offset"    : showOutsideScrollbar.value ? '4px' : '0px',
-      "--fs-fade-out-margin-right"      : showOutsideScrollbar.value ? '-12px' : '0px',
+      "--fs-fade-out-width-offset"      : showOutsideScrollbar.value ? "12px" : "0px",
+      "--fs-fade-out-padding-offset"    : showOutsideScrollbar.value ? "4px" : "0px",
+      "--fs-fade-out-margin-right"      : showOutsideScrollbar.value ? "-12px" : "0px",
       "--fs-fade-out-mask-color"        : backgrounds.base,
-      "--fs-fade-out-top-mask-height"   : props.disableTopMask ? '0px' : topMaskHeight.value,
-      "--fs-fade-out-bottom-mask-height": props.disableBottomMask ? '0px' : bottomMaskHeight.value,
-      "--fs-fade-out-x-overflow"        : props.hideHorizontalOverflow ? 'hidden' : 'auto', 
+      "--fs-fade-out-top-mask-height"   : props.disableTopMask ? "0px" : topMaskHeight.value,
+      "--fs-fade-out-bottom-mask-height": props.disableBottomMask ? "0px" : bottomMaskHeight.value,
+      "--fs-fade-out-x-overflow"        : props.hideHorizontalOverflow ? "hidden" : "auto", 
       ...props.style
     }));
 

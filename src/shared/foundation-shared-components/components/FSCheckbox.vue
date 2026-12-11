@@ -1,16 +1,17 @@
 <template>
   <FSCol
     width="hug"
+    v-bind="rootAttrs($attrs)"
   >
     <v-checkbox
       class="fs-stopclick"
       hide-details
       :ripple="false"
-      :rules="$props.rules"
+      :rules="props.rules"
       :validateOn="validateOn"
-      :modelValue="$props.modelValue"
+      :modelValue="props.modelValue"
       @click.prevent.stop="onToggle"
-      v-bind="$attrs"
+      v-bind="innerAttrs($attrs)"
     >
       <template
         #input
@@ -33,11 +34,11 @@
             v-bind="{ font }"
           >
             <FSSpan
-              v-if="$props.label"
+              v-if="props.label"
               :style="style"
               :font="font"
             >
-              {{ $props.label }}
+              {{ props.label }}
             </FSSpan>
           </slot>
         </FSRow>
@@ -47,13 +48,13 @@
       name="description"
     >
       <FSSpan
-        v-if="$props.description"
+        v-if="props.description"
         class="fs-checkbox-description"
         font="text-overline"
         :lineClamp="2"
         :style="style"
       >
-        {{ $props.description }}
+        {{ props.description }}
       </FSSpan>
     </slot>
   </FSCol>
@@ -63,6 +64,7 @@
 import { computed, defineComponent, type PropType, type StyleValue } from "vue";
 
 import { type ColorBase, ColorEnum } from "@dative-gpi/foundation-shared-components/models";
+import { innerAttrs, rootAttrs } from "@dative-gpi/foundation-shared-components/utils";
 import { useColors, useRules } from "@dative-gpi/foundation-shared-components/composables";
 
 import FSIcon from "./FSIcon.vue";
@@ -72,6 +74,7 @@ import FSRow from "./FSRow.vue";
 
 export default defineComponent({
   name: "FSCheckbox",
+  inheritAttrs: false,
   components: {
     FSIcon,
     FSSpan,
@@ -110,7 +113,7 @@ export default defineComponent({
       default: () => []
     },
     messages: {
-      type: Array as PropType<string[]>,
+      type: Array as PropType<string[] | null>,
       required: false,
       default: null
     },
@@ -166,6 +169,9 @@ export default defineComponent({
     };
 
     return {
+      innerAttrs,
+      rootAttrs,
+      props,
       validateOn,
       messages,
       style,

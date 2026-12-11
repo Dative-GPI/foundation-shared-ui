@@ -5,7 +5,7 @@ import { onCollectionChanged } from "@dative-gpi/bones-ui";
 import { ServiceFactory } from "@dative-gpi/bones-ui/core";
 
 import { createCollectionHandler } from "@dative-gpi/foundation-shared-services/tools";
-import { containsSearchTerm } from "@dative-gpi/foundation-shared-components/utils";
+import { containsSearchTerm } from "@dative-gpi/foundation-shared-domain/tools";
 
 import { DEVICE_EXPLORER_ELEMENTS_URL } from "../../config/urls";
 
@@ -42,7 +42,7 @@ export const useDeviceExplorerElements = () => {
         return true;
       }
       if (!filters.value.search) {
-        return (filters.value.root && !el.parentId) || (!!filters.value.parentId && filters.value.parentId == el.parentId);
+        return (filters.value.root && !el.parentId) || (!!filters.value.parentId && filters.value.parentId === el.parentId);
       }
     
       return (!filters.value.parentId || el.path.some(p => p.id === filters.value!.parentId)) &&

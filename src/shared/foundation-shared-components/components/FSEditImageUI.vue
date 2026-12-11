@@ -3,22 +3,22 @@
     gap="8px"
   >
     <slot
-      v-if="!$props.hideHeader"
+      v-if="!props.hideHeader"
       name="label"
     >
       <FSRow
         :wrap="false"
       >
         <FSSpan
-          v-if="$props.label"
+          v-if="props.label"
           class="fs-edit-image-label"
           font="text-overline"
           :style="style"
         >
-          {{ $props.label }}
+          {{ props.label }}
         </FSSpan>
         <FSSpan
-          v-if="$props.label && $props.required"
+          v-if="props.label && props.required"
           class="fs-edit-image-label"
           style="margin-left: -8px;"
           font="text-overline"
@@ -30,7 +30,7 @@
       </FSRow>
     </slot>
     <FSCard
-      v-if="['standard'].includes($props.variant)"
+      v-if="props.variant === 'standard'"
       padding="12px"
       width="100%"
     >
@@ -44,20 +44,20 @@
           :wrap="false"
         >
           <FSImageUI
-            v-if="$props.source || $props.modelValue"
-            :aspectRatio="$props.aspectRatio"
-            :height="$props.height"
-            :width="$props.width"
-            :source="$props.source"
-            :imageB64="$props.modelValue"
+            v-if="props.source || props.modelValue"
+            :aspectRatio="props.aspectRatio"
+            :height="props.height"
+            :width="props.width"
+            :source="props.source"
+            :imageB64="props.modelValue"
             v-bind="$attrs"
           />
           <FSCard
             v-else
             borderStyle="dashed"
-            :aspectRatio="$props.aspectRatio"
-            :height="$props.height"
-            :width="$props.width"
+            :aspectRatio="props.aspectRatio"
+            :height="props.height"
+            :width="props.width"
           />
           <FSCol
             class="fs-edit-image-standard-label-wrapper"
@@ -109,16 +109,16 @@
       </FSRow>
     </FSCard>
     <FSRow
-      v-else-if="$props.source || $props.modelValue"
-      :width="$props.width"
+      v-else-if="props.source || props.modelValue"
+      :width="props.width"
       class="fs-edit-image-full"
     >
       <FSImageUI
-        :aspectRatio="$props.aspectRatio"
-        :height="$props.height"
-        :width="$props.width"
-        :source="$props.source"
-        :imageB64="$props.modelValue"
+        :aspectRatio="props.aspectRatio"
+        :height="props.height"
+        :width="props.width"
+        :source="props.source"
+        :imageB64="props.modelValue"
         v-bind="$attrs"
       />
       <FSRow
@@ -147,8 +147,8 @@
       />
       <FSCardPlaceholder
         v-if="invisibleButtonRef"
-        :height="$props.height"
-        :width="$props.width"
+        :height="props.height"
+        :width="props.width"
         icon="mdi-plus-box-outline"
         :label="$tr('edit-image.add-image', 'Add an image.')"
         @click="() => invisibleButtonRef!.input.click()"
@@ -209,7 +209,7 @@ export default defineComponent({
       default: null
     },
     aspectRatio: {
-      type: String as PropType<string | null>,
+      type: Number as PropType<number | null>,
       required: false,
       default: null
     },
@@ -257,7 +257,7 @@ export default defineComponent({
       const content = (await readFile(payload)) as string;
       fileSelected.value.fileName = payload.name;
       fileSelected.value.fileContent = content;
-      const newModelValue = content.substring(content.indexOf(',') + 1);
+      const newModelValue = content.substring(content.indexOf(",") + 1);
       if (props.source) {
         emit("update:modelValue", newModelValue);
         emit("update:source", null);
@@ -290,6 +290,7 @@ export default defineComponent({
     });
 
     return {
+      props,
       invisibleButtonRef,
       fileSelected,
       isExtraSmall,

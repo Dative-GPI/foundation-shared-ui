@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/vue3';
+import type { Meta, StoryObj } from '@storybook/vue3-vite';
 
 import { FilterType, PropertyDataType } from '@dative-gpi/foundation-shared-domain/enums';
 
@@ -43,7 +43,7 @@ export const Default: Story = {
   render: (args) => ({
     components: { FSMetaValue },
     setup() {
-      return { ...args };
+      return { args };
     },
     template: `
     <FSMetaValue

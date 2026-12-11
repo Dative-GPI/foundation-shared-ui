@@ -1,11 +1,11 @@
 <template>
   <FSCard
-    :variant="$props.backgroundVariant"
-    :borderColor="$props.backgroundVariant === 'background' ? ColorEnum.Light : $props.borderColor"
-    :color="$props.backgroundColor"
-    :border="$props.border"
-    :height="$props.size"
-    :width="$props.size"
+    :variant="props.backgroundVariant"
+    :borderColor="props.backgroundVariant === 'background' ? ColorEnum.Light : props.borderColor"
+    :color="props.backgroundColor"
+    :border="props.border"
+    :height="props.size"
+    :width="props.size"
   >
     <FSRow
       align="center-center"
@@ -15,7 +15,7 @@
         :color="iconColor"
         :size="actualIconSize"
       >
-        {{ $props.icon }}
+        {{ props.icon }}
       </FSIcon>
     </FSRow>
   </FSCard>
@@ -61,8 +61,9 @@ export default defineComponent({
       default: "mdi-shape"
     },
     iconColor: {
-      type: String as PropType<ColorBase>,
-      required: false
+      type: String as PropType<ColorBase | null>,
+      required: false,
+      default: null
     },
     iconVariant: {
       type: String as PropType<ColorBaseVariations | null>,
@@ -80,7 +81,7 @@ export default defineComponent({
       default: true
     },
     borderColor: {
-      type: String as PropType<ColorBase>,
+      type: String as PropType<ColorBase | null>,
       required: false,
       default: null
     }
@@ -133,6 +134,7 @@ export default defineComponent({
     });
 
     return {
+      props,
       actualIconSize,
       iconVariant,
       ColorEnum,

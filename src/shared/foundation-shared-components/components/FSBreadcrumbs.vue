@@ -34,6 +34,7 @@ import { ColorEnum, type FSBreadcrumbItem } from "@dative-gpi/foundation-shared-
 import { useBreakpoints, useColors } from "@dative-gpi/foundation-shared-components/composables";
 
 import { sizeToVar } from "../utils";
+import { toVuetify } from "../utils/vuetify";
 
 import FSSpan from "./FSSpan.vue";
 import FSIcon from "./FSIcon.vue";
@@ -64,7 +65,7 @@ export default defineComponent({
       "--fs-breadcrumbs-disabled-color": darks.soft
     }));
 
-    const items = computed((): FSBreadcrumbItem[] => {
+    const displayedItems = computed((): FSBreadcrumbItem[] => {
       if (isExtraSmall.value && props.items.length > 3) {
         const mobileItems: FSBreadcrumbItem[] = [0, -2, -1].map((index) => props.items.at(index)!)
         mobileItems.splice(1, 0, {
@@ -75,6 +76,16 @@ export default defineComponent({
       }
       return props.items;
     });
+
+    // v-breadcrumbs types its optional item fields as `undefined`, not `null`
+    const items = computed(() => displayedItems.value.map((item: FSBreadcrumbItem) => ({
+      title   : item.title ?? "",
+      to      : toVuetify(item.to),
+      href    : toVuetify(item.href),
+      replace : toVuetify(item.replace),
+      exact   : toVuetify(item.exact),
+      disabled: toVuetify(item.disabled)
+    })));
 
     return {
       items,

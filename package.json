@@ -8,7 +8,9 @@
     "lint": "eslint",
     "fix": "eslint --fix",
     "test": "npm run test -w tests",
-    "type-check": "vue-tsc --build --force"
+    "type-check": "vue-tsc --noEmit -p tsconfig.app.json --composite false && vue-tsc --noEmit -p tsconfig.node.json --composite false && vue-tsc --noEmit -p tests/tsconfig.json && npm run type-check:examples",
+    "type-check:examples": "node dev/storybook/scripts/generate-examples-components.mjs && vue-tsc --noEmit -p tsconfig.examples.json",
+    "test:stories": "dev/storybook/scripts/test-stories.sh"
   },
   "workspaces": [
     "src/admin/foundation-admin-services",
@@ -29,14 +31,18 @@
     "axios-mock-adapter": "1.22.0"
   },
   "devDependencies": {
-    "@dative-gpi/bones-ui": "1.1.0",
+    "@dative-gpi/bones-ui": "1.1.4",
+    "@tsconfig/node20": "20.1.4",
     "@types/google.maps": "^3.55.10",
     "@types/leaflet": "^1.9.4",
     "@types/leaflet.markercluster": "^1.5.4",
+    "@types/node": "20.14.5",
+    "@vue/tsconfig": "0.5.1",
     "eslint": "9.5.0",
     "eslint-plugin-vue": "9.26.0",
     "lerna": "9.0.0",
-    "typescript-eslint": "8.0.0-alpha.33",
-    "vue-tsc": "2.0.22"
+    "typescript": "5.9.3",
+    "typescript-eslint": "8.74.0",
+    "vue-tsc": "3.3.14"
   }
 }

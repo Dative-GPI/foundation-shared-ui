@@ -44,4 +44,26 @@ export const DASHBOARDORGANISATIONTYPES: DashboardOrganisationTypeDetailsDTO[] =
   variables: [],
   widgets: [],
   translations: []
+}, {
+  id: "13",
+  organisationTypeId: "1",
+  organisationTypeLabel: "Organisation",
+  label: "label 13",
+  labelDefault: "label 13",
+  code: "code 13",
+  colors: ["#00FF00"],
+  icon: "mdi-view-dashboard",
+  tags: ["tag 13"],
+  dashboardId: "13",
+  imageId: null,
+  locked: true,
+  scope: 1,
+  datePresetCode: null,
+  entityPresetCode: null,
+  variableCode: null,
+  datePresets: [],
+  entityPresets: [],
+  variables: [],
+  widgets: [],
+  translations: []
 }];

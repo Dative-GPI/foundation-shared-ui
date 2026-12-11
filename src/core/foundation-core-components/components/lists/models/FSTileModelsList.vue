@@ -2,8 +2,8 @@
   <FSTileList
     :items="models"
     :loading="fetching"
-    :selectable="$props.selectable"
-    :modelValue="$props.modelValue"
+    :selectable="props.selectable"
+    :modelValue="props.modelValue"
     @update:modelValue="$emit('update:modelValue', $event)"
     v-bind="$attrs"
   >
@@ -15,8 +15,8 @@
         :label="item.label"
         :code="item.code"
         :width="direction === ListDirections.Column ? 'fill' : undefined"
-        :selectable="$props.selectable"
-        :modelValue="($props.modelValue ?? []).includes(item.id)"
+        :selectable="props.selectable"
+        :modelValue="(props.modelValue ?? []).includes(item.id)"
         @update:modelValue="toggleSelect(item)"
       />
     </template>
@@ -69,6 +69,7 @@ export default defineComponent({
     watch(() => props.modelFilters, fetch, { immediate: true });
 
     return {
+      props,
       models,
       fetching,
       ListDirections

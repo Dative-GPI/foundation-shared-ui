@@ -2,11 +2,11 @@
   <FSDataTable
     defaultMode="iterator"
     :loading="fetchingGroupings"
-    :singleSelect="$props.singleSelect"
-    :selectable="$props.selectable"
+    :singleSelect="props.singleSelect"
+    :selectable="props.selectable"
     :items="groupings"
-    :itemTo="$props.itemTo"
-    :modelValue="$props.modelValue"
+    :itemTo="props.itemTo"
+    :modelValue="props.modelValue"
     @update:modelValue="$emit('update:modelValue', $event)"
     v-bind="$attrs"
   >
@@ -30,15 +30,15 @@
       #item.tile="{ item, toggleSelect }"
     >
       <FSGroupingTileUI
-        :selectable="$props.selectable"
+        :selectable="props.selectable"
         :modelValue="isSelected(item.id)"
-        :singleSelect="$props.singleSelect"
+        :singleSelect="props.singleSelect"
         :subgroupingCount="item.subgroupingCount"
         :iconColor="item.color"
         :label="item.label"
         :icon="item.icon"
         :code="item.code"
-        :to="$props.itemTo && $props.itemTo(item)"
+        :to="props.itemTo && props.itemTo(item)"
         @update:modelValue="toggleSelect(item)"
       />
     </template>
@@ -47,7 +47,7 @@
 
 <script lang="ts">
 import { defineComponent, watch } from "vue";
-import { type RouteLocation } from "vue-router";
+import { type RouteLocationRaw } from "vue-router";
 import type { PropType} from "vue";
 import _ from "lodash";
 
@@ -69,11 +69,11 @@ export default defineComponent({
   },
   props: {
     itemTo: {
-      type: Function as PropType<(item: GroupingInfos) => Partial<RouteLocation>>,
+      type: Function as PropType<(item: GroupingInfos) => RouteLocationRaw>,
       required: false
     },
     groupingFilters: {
-      type: Object as PropType<GroupingFilters>,
+      type: Object as PropType<GroupingFilters | null>,
       required: false,
       default: null
     },
@@ -108,6 +108,7 @@ export default defineComponent({
     }, { immediate: true });
 
     return {
+      props,
       fetchingGroupings,
       groupings,
       isSelected

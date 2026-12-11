@@ -4,7 +4,7 @@
     style="position: relative;"
   >
     <FSRow
-      v-if="$props.showSearch || (!isMobileSized && ($slots['prepend-toolbar'] || $slots['toolbar'] || $slots['append-toolbar'])) || (!$props.disableTable && !$props.disableIterator)"
+      v-if="props.showSearch || (!isMobileSized && ($slots['prepend-toolbar'] || $slots['toolbar'] || $slots['append-toolbar'])) || (!props.disableTable && !props.disableIterator)"
       align="top-left"
       :wrap="isMobileSized ? false : true"
       width="fill"
@@ -17,22 +17,22 @@
         align="top-left"
       >
         <FSRow
-          v-if="$props.showSearch || $slots['toolbar']"
+          v-if="props.showSearch || $slots['toolbar']"
           align="bottom-left"
         >
           <template
-            v-if="$props.showSearch"
+            v-if="props.showSearch"
           >
             <FSSearchField
-              v-if="$props.showSearch"
+              v-if="props.showSearch"
               :hideHeader="true"
-              v-model="innerSearch"
+              v-model="search"
             />
             <FSButton
               v-if="filterableHeaders.length > 0"
               prependIcon="mdi-filter-variant"
-              :variant="innerShowFilters ? 'full' : 'standard'"
-              @click="innerShowFilters = !innerShowFilters"
+              :variant="actualShowFilters ? 'full' : 'standard'"
+              @click="actualShowFilters = !actualShowFilters"
             />
           </template>
           <slot
@@ -46,7 +46,7 @@
         />
       </FSRow>
       <template
-        v-if="(!$props.disableTable && !$props.disableIterator)"
+        v-if="(!props.disableTable && !props.disableIterator)"
       >
         <FSRow
           align="top-right"
@@ -54,12 +54,12 @@
           :wrap="false"
         >
           <FSOptionGroup
-            v-if="!$props.disableTable && !$props.disableIterator"
+            v-if="!props.disableTable && !props.disableIterator"
             :values="modeOptions"
             :singleColor="true"
             :required="true"
             variant="slide"
-            v-model="innerMode"
+            v-model="actualMode"
           />
         </FSRow>
       </template>
@@ -84,7 +84,7 @@
       gap="16px"
     >
       <FSCol
-        v-if="innerShowFilters && hasVisibleFilters"
+        v-if="actualShowFilters && hasVisibleFilters"
         width="hug"
       >
         <FSRow
@@ -126,7 +126,7 @@
           gap="8px"
         >
           <FSChip
-            v-if="innerShowFilters && resetable"
+            v-if="actualShowFilters && resetable"
             variant="standard"
             :label="$tr('data-table.reset-filters', 'Reset')"
             :height="['30px', '24px']"
@@ -135,42 +135,42 @@
             @click="resetFilter"
           />
           <FSHiddenButton
-            v-if="innerMode === 'table' && hiddenHeaders.length > 0"
+            v-if="actualMode === 'table' && hiddenHeaders.length > 0"
             :headers="hiddenHeaders"
-            :color="$props.color"
+            :color="props.color"
             @update:show="(value) => updateHeader(value, 'hidden', false)"
           />
         </FSRow>
       </FSCol>
     </FSRow>
     <template
-      v-if="innerMode === 'table'"
+      v-if="actualMode === 'table'"
     >
       <v-data-table
         v-if="!isExtraSmall"
         loadingText=""
-        :selectStrategy="$props.singleSelect ? 'single' : 'all'"
-        :groupBy="$props.groupBy ? [$props.groupBy] : []"
-        :headers="extraHeaders.concat(innerHeaders)"
-        :sortBy="innerSortBy ? [innerSortBy] : []"
-        :itemsPerPage="innerRowsPerPage"
-        :selectable="$props.selectable"
-        :hover="!$props.sortDraggable"
-        :itemValue="$props.itemValue"
-        :loading="$props.loading"
+        :selectStrategy="props.singleSelect ? 'single' : 'all'"
+        :groupBy="vuetifyGroupBy"
+        :headers="extraHeaders.concat(visibleHeaders)"
+        :sortBy="vuetifySortBy"
+        :itemsPerPage="actualRowsPerPage"
+        :selectable="props.selectable"
+        :hover="!props.sortDraggable"
+        :itemValue="props.itemValue"
+        :loading="props.loading"
         :rowProps="rowProps"
         :fixedHeader="true"
-        :items="innerItems"
+        :items="filteredItems"
         :multiSort="false"
-        :page="innerPage"
+        :page="actualPage"
         :class="classes"
         :style="style"
-        :modelValue="$props.modelValue"
+        :modelValue="props.modelValue"
         @auxclick:row="onClickLibrary.row"
         @click:row="onClickLibrary.row"
-        @update:sortBy="innerSortBy = $event ? $event[0] : null"
+        @update:sortBy="actualSortBy = $event ? $event[0] : null"
         @dragover.prevent
-        @drop:row="(event, row) => onDrop(event, row, 'tr.v-data-table__tr')"
+        @drop:row="(event: DragEvent, row: any) => onDrop(event, row, 'tr.v-data-table__tr')"
         @dragover="onDragOver($event, 'tr.v-data-table__tr', 'tbody')"
         @dragleave="onDragLeave"
       >
@@ -184,23 +184,23 @@
           </FSText>
         </template>
         <template
-          #header.data-table-select="props"
+          #header.data-table-select="headerDataTableSelectProps"
         >
           <FSRow
-            v-if="!$props.singleSelect"
+            v-if="!props.singleSelect"
             class="fs-data-table-select"
             align="bottom-center"
             width="hug"
           >
             <FSCheckbox
-              :indeterminate="props.someSelected && !props.allSelected"
-              :modelValue="props.allSelected"
-              @update:modelValue="toggleSelectAll(props.allSelected)"
+              :indeterminate="headerDataTableSelectProps.someSelected && !headerDataTableSelectProps.allSelected"
+              :modelValue="headerDataTableSelectProps.allSelected"
+              @update:modelValue="toggleSelectAll(headerDataTableSelectProps.allSelected)"
             />
           </FSRow>
         </template>
         <template
-          #item.data-table-select="props"
+          #item.data-table-select="itemDataTableSelectProps"
         >
           <FSRow
             class="fs-data-table-select"
@@ -208,18 +208,18 @@
             width="hug"
           >
             <FSCheckbox
-              :modelValue="$props.modelValue.includes(props.item[$props.itemValue])"
-              @update:modelValue="toggleSelect(props.item)"
+              :modelValue="props.modelValue.includes(itemDataTableSelectProps.item[props.itemValue])"
+              @update:modelValue="toggleSelect(itemDataTableSelectProps.item)"
             />
           </FSRow>
         </template>
         <template
-          #item.data-table-draggable="props"
+          #item.data-table-draggable="itemDataTableDraggableProps"
         >
           <FSDraggable
             elementSelector="tr.v-data-table__tr"
             :disabled="draggableDisabled"
-            :item="props"
+            :item="itemDataTableDraggableProps"
             @update:dragend="(event, dragged) => onDragEnd(event, dragged, 'tbody')"
           >
             <FSRow
@@ -236,26 +236,26 @@
           </FSDraggable>
         </template>
         <template
-          #header.data-table-group="props"
+          #header.data-table-group="headerDataTableGroupProps"
         >
           <slot
             name="header.data-table-group"
-            v-bind="props"
+            v-bind="headerDataTableGroupProps"
           />
         </template>
         <template
-          #item.data-table-group="props"
+          #item.data-table-group="itemDataTableGroupProps"
         >
           <slot
             name="item.data-table-group"
-            v-bind="props"
+            v-bind="itemDataTableGroupProps"
           />
         </template>
         <template
-          #group-header="props"
+          #group-header="groupHeaderProps"
         >
           <template
-            :ref="() => { if (!props.isGroupOpen(props.item)) { props.toggleGroup(props.item) } }"
+            :ref="() => { if (!groupHeaderProps.isGroupOpen(groupHeaderProps.item)) { groupHeaderProps.toggleGroup(groupHeaderProps.item) } }"
           />
           <tr
             class="fs-data-table-group-header"
@@ -263,11 +263,11 @@
             <td />
             <td
               class="fs-data-table-group-header"
-              :colspan="extraHeaders.concat(innerHeaders).length + 1"
+              :colspan="extraHeaders.concat(visibleHeaders).length + 1"
             >
               <slot
                 name="group-header"
-                v-bind="{ ...props, toggleSelectGroup }"
+                v-bind="{ ...groupHeaderProps, toggleSelectGroup }"
               >
                 <FSCard
                   padding="12px 16px"
@@ -277,17 +277,17 @@
                     width="hug"
                   >
                     <FSCheckbox
-                      v-if="$props.selectable"
-                      :modelValue="props.item.items.every((item) => $props.modelValue.includes(item.key))"
-                      :indeterminate="$props.modelValue.some((id) => props.item.items.some((item) => item.key === id)) && !props.item.items.every((item) => $props.modelValue.includes(item.key))"
-                      @update:modelValue="toggleSelectGroup(props.item)"
+                      v-if="props.selectable"
+                      :modelValue="groupHeaderProps.item.items.every((item) => props.modelValue.includes(item.key))"
+                      :indeterminate="props.modelValue.some((id) => groupHeaderProps.item.items.some((item) => item.key === id)) && !groupHeaderProps.item.items.every((item) => props.modelValue.includes(item.key))"
+                      @update:modelValue="toggleSelectGroup(groupHeaderProps.item)"
                     />
                     <FSText>
                       <slot
                         name="group-header-title"
-                        v-bind="props"
+                        v-bind="groupHeaderProps"
                       >
-                        {{ props.item.value }}
+                        {{ groupHeaderProps.item.value }}
                       </slot>
                     </FSText>
                   </FSRow>
@@ -298,11 +298,11 @@
         </template>
         <template
           v-for="(header, index) in headersSlots"
-          #[header.slotName]="props"
+          #[header.slotName]="headerSlotNameProps"
         >
           <slot
             :name="header.slotName"
-            v-bind="props"
+            v-bind="headerSlotNameProps"
           >
             <FSRow
               align="center-left"
@@ -339,8 +339,8 @@
                   <FSButton
                     v-if="header.sortable"
                     variant="icon"
-                    :color="sortColor(header, props)"
-                    :icon="sortIcon(header, props)"
+                    :color="sortColor(header, headerSlotNameProps)"
+                    :icon="sortIcon(header, headerSlotNameProps)"
                     @click="toggleSort(header)"
                   />
                 </slot>
@@ -350,14 +350,14 @@
         </template>
         <template
           v-for="item in itemsSlots"
-          #[item.slotName]="props"
+          #[item.slotName]="itemSlotNameProps"
         >
           <div
             class="fs-td-color"
           >
             <slot
               :name="item.slotName"
-              v-bind="props"
+              v-bind="itemSlotNameProps"
             >
               <FSRow
                 align="center-left"
@@ -365,7 +365,7 @@
                 <FSSpan
                   font="text-overline"
                 >
-                  {{ props.item[item.value] }}
+                  {{ itemSlotNameProps.item[item.value] }}
                 </FSSpan>
               </FSRow>
             </slot>
@@ -381,10 +381,10 @@
             gap="24px"
           >
             <template
-              v-if="$props.modelValue.length"
+              v-if="modelValue.length"
             >
               <template
-                v-if="$props.modelValue.length >= innerItems.length"
+                v-if="modelValue.length >= filteredItems.length"
               >
                 <FSRow
                   gap="2px"
@@ -404,7 +404,7 @@
               >
                 <FSRow>
                   <FSText>
-                    {{ $tr("data-table.some-selected", "{0} element(s) selected", $props.modelValue.length.toString()) }}
+                    {{ $tr("data-table.some-selected", "{0} element(s) selected", props.modelValue.length.toString()) }}
                   </FSText>
                 </FSRow>
               </template>
@@ -424,36 +424,36 @@
                 :clearable="false"
                 :hideHeader="true"
                 :items="rowsPerPageOptions"
-                v-model="innerRowsPerPage"
+                v-model="actualRowsPerPage"
               />
             </FSRow>
             <FSToggleSet
-              v-if="innerRowsPerPage !== -1"
+              v-if="actualRowsPerPage !== -1"
               class="fs-data-table-pagination fs-small-input"
               variant="slide"
               :values="pageOptions"
               :required="true"
-              v-model="innerPage"
+              v-model="actualPage"
             />
           </FSRow>
         </template>
         <template
-          v-for="(_, name) in innerSlots"
-          #[name]="props"
+          v-for="(_, name) in forwardedSlots"
+          #[name]="nameProps"
         >
           <slot
             :name="name"
-            v-bind="props"
+            v-bind="nameProps"
           />
         </template>
       </v-data-table>
       <v-data-iterator
         v-else
         class="fs-data-table-iterator"
-        :itemsPerPage="innerRowsPerPage"
-        :loading="$props.loading"
-        :items="innerItems"
-        :page="innerPage"
+        :itemsPerPage="actualRowsPerPage"
+        :loading="props.loading"
+        :items="filteredItems"
+        :page="actualPage"
       >
         <template
           #loader
@@ -485,9 +485,9 @@
               :disabled="draggableDisabled"
               :item="{ ...item, index }"
               :key="index"
-              @update:dragend="(event, dragged) => onDragEnd(event, dragged, '.fs-data-iterator-container')"
-              @dragover="(event) => onDragOver(event, '.fs-draggable-item', '.fs-data-iterator-container')"
-              @drop="(event) => onDrop(event, item, '.fs-draggable-item')"
+              @update:dragend="(event: DragEvent, dragged: HTMLElement) => onDragEnd(event, dragged, '.fs-data-iterator-container')"
+              @dragover="(event: DragEvent) => onDragOver(event, '.fs-draggable-item', '.fs-data-iterator-container')"
+              @drop="(event: DragEvent) => onDrop(event, item, '.fs-draggable-item')"
               @dragleave="onDragLeave"
               @dragover.prevent
             >
@@ -497,50 +497,50 @@
               >
                 <FSDataIteratorItem
                   v-if="item.type === 'item'"
-                  :leftColor="$props.rowColor ? $props.rowColor(item.raw) : null"
-                  :headers="innerHeaders.filter(h => !$props.sneakyHeaders.includes(h.value))"
-                  :selectable="$props.selectable"
-                  :singleSelect="$props.singleSelect"
-                  :to="$props.itemTo && $props.itemTo(item.raw)"
-                  :bottomColor="$props.color"
+                  :leftColor="props.rowColor ? props.rowColor(item.raw) : null"
+                  :headers="visibleHeaders.filter(h => h.value == null || !props.sneakyHeaders.includes(h.value))"
+                  :selectable="props.selectable"
+                  :singleSelect="props.singleSelect"
+                  :to="props.itemTo && props.itemTo(item.raw)"
+                  :bottomColor="props.color"
                   :item="item.raw"
                   :key="index"
-                  :modelValue="$props.modelValue?.includes(item.raw[$props.itemValue])"
+                  :modelValue="props.modelValue.includes(item.raw[props.itemValue])"
                   @update:modelValue="toggleSelect(item.raw)"
                   v-bind="onClickLibrary.clickable ? {
-                    onClick: (event) => onClickLibrary.mobile(event, item),
-                    onAuxclick: (event) => onClickLibrary.mobile(event, item)
+                    onClick: (event: MouseEvent) => onClickLibrary.mobile(event, item),
+                    onAuxclick: (event: MouseEvent) => onClickLibrary.mobile(event, item)
                   } : {}"
                 >
                   <template
-                    #item.top="props"
+                    #item.top="itemTopProps"
                   >
                     <slot
                       name="item.top"
-                      v-bind="props"
+                      v-bind="itemTopProps"
                     />
                   </template>
                   <template
                     v-for="item in itemsSlots"
-                    #[item.slotName]="props"
+                    #[item.slotName]="itemSlotNameProps"
                   >
                     <slot
                       :name="item.slotName"
-                      v-bind="props"
+                      v-bind="itemSlotNameProps"
                     >
                       <FSSpan
                         font="text-overline"
                       >
-                        {{ props.item[item.value] }}
+                        {{ itemSlotNameProps.item[item.value] }}
                       </FSSpan>
                     </slot>
                   </template>
                   <template
-                    #item.bottom="props"
+                    #item.bottom="itemBottomProps"
                   >
                     <slot
                       name="item.bottom"
-                      v-bind="props"
+                      v-bind="itemBottomProps"
                     />
                   </template>
                 </FSDataIteratorItem>
@@ -558,10 +558,10 @@
             gap="24px"
           >
             <template
-              v-if="$props.modelValue.length"
+              v-if="modelValue.length"
             >
               <template
-                v-if="$props.modelValue.length >= innerItems.length"
+                v-if="modelValue.length >= filteredItems.length"
               >
                 <FSRow
                   gap="2px"
@@ -581,7 +581,7 @@
               >
                 <FSRow>
                   <FSText>
-                    {{ $tr("data-table.some-selected", "{0} element(s) selected", $props.modelValue.length.toString()) }}
+                    {{ $tr("data-table.some-selected", "{0} element(s) selected", props.modelValue.length.toString()) }}
                   </FSText>
                 </FSRow>
               </template>
@@ -603,17 +603,17 @@
                   :clearable="false"
                   :hideHeader="true"
                   :items="rowsPerPageOptions"
-                  v-model="innerRowsPerPage"
+                  v-model="actualRowsPerPage"
                 />
               </FSRow>
             </FSRow>
             <FSToggleSet
-              v-if="innerRowsPerPage !== -1"
+              v-if="actualRowsPerPage !== -1"
               class="fs-data-table-pagination fs-small-input"
               variant="slide"
               :values="pageOptions"
               :required="true"
-              v-model="innerPage"
+              v-model="actualPage"
             />
           </FSRow>
         </template>
@@ -624,9 +624,9 @@
     >
       <v-data-iterator
         class="fs-data-table-iterator"
-        :loading="$props.loading"
+        :loading="props.loading"
         :itemsPerPage="size"
-        :items="innerItems"
+        :items="filteredItems"
       >
         <template
           #loader
@@ -651,7 +651,7 @@
           <FSRow
             width="hug"
             class="fs-data-iterator-container"
-            :gap="$props.tileGap"
+            :gap="props.tileGap"
           >
             <FSDraggable
               v-for="(item, index) in items.filter((item) => item.type === 'item')"
@@ -659,9 +659,9 @@
               :disabled="draggableDisabled"
               :item="{ ...item, index }"
               :key="index"
-              @update:dragend="(event, dragged) => onDragEnd(event, dragged, '.fs-data-iterator-container')"
-              @dragover="(event) => onDragOver(event, '.fs-draggable-item', '.fs-data-iterator-container')"
-              @drop="(event) => onDrop(event, item, '.fs-draggable-item')"
+              @update:dragend="(event: DragEvent, dragged: HTMLElement) => onDragEnd(event, dragged, '.fs-data-iterator-container')"
+              @dragover="(event: DragEvent) => onDragOver(event, '.fs-draggable-item', '.fs-data-iterator-container')"
+              @drop="(event: DragEvent) => onDrop(event, item, '.fs-draggable-item')"
               @dragleave="onDragLeave"
               @dragover.prevent
             >
@@ -670,50 +670,50 @@
                 v-bind="{ index, item: item.raw, toggleSelect }"
               >
                 <FSDataIteratorItem
-                  :leftColor="$props.rowColor ? $props.rowColor(item.raw) : null"
-                  :headers="innerHeaders.filter(h => !$props.sneakyHeaders.includes(h.value))"
-                  :selectable="$props.selectable"
-                  :singleSelect="$props.singleSelect"
-                  :to="$props.itemTo && $props.itemTo(item.raw)"
-                  :bottomColor="$props.color"
+                  :leftColor="props.rowColor ? props.rowColor(item.raw) : null"
+                  :headers="visibleHeaders.filter(h => h.value == null || !props.sneakyHeaders.includes(h.value))"
+                  :selectable="props.selectable"
+                  :singleSelect="props.singleSelect"
+                  :to="props.itemTo && props.itemTo(item.raw)"
+                  :bottomColor="props.color"
                   :item="item.raw"
                   :key="index"
-                  :modelValue="$props.modelValue?.includes(item.raw[$props.itemValue])"
+                  :modelValue="props.modelValue.includes(item.raw[props.itemValue])"
                   @update:modelValue="toggleSelect(item.raw)"
                   v-bind="onClickLibrary.clickable ? {
-                    onClick: (event) => onClickLibrary.mobile(event, item),
-                    onAuxclick: (event) => onClickLibrary.mobile(event, item)
+                    onClick: (event: MouseEvent) => onClickLibrary.mobile(event, item),
+                    onAuxclick: (event: MouseEvent) => onClickLibrary.mobile(event, item)
                   } : {}"
                 >
                   <template
-                    #item.top="props"
+                    #item.top="itemTopProps"
                   >
                     <slot
                       name="item.top"
-                      v-bind="props"
+                      v-bind="itemTopProps"
                     />
                   </template>
                   <template
                     v-for="item in itemsSlots"
-                    #[item.slotName]="props"
+                    #[item.slotName]="itemSlotNameProps"
                   >
                     <slot
                       :name="item.slotName"
-                      v-bind="props"
+                      v-bind="itemSlotNameProps"
                     >
                       <FSSpan
                         font="text-overline"
                       >
-                        {{ props.item[item.value] }}
+                        {{ itemSlotNameProps.item[item.value] }}
                       </FSSpan>
                     </slot>
                   </template>
                   <template
-                    #item.bottom="props"
+                    #item.bottom="itemBottomProps"
                   >
                     <slot
                       name="item.bottom"
-                      v-bind="props"
+                      v-bind="itemBottomProps"
                     />
                   </template>
                 </FSDataIteratorItem>
@@ -732,15 +732,16 @@
 
 <script lang="ts">
 import { computed, defineComponent, nextTick, onMounted, onUnmounted, type PropType, type Ref, ref, type Slot, type StyleValue, watch } from "vue";
-import { useRouter, type RouteLocation } from "vue-router";
+import { useRouter, type RouteLocationRaw } from "vue-router";
 
-import { ColorEnum, type FSDataTableColumn, type FSDataTableFilter, type FSDataTableOrder, type FSToggle } from "@dative-gpi/foundation-shared-components/models";
+import { type ColorBase, ColorEnum, type FSDataTableColumn, type FSDataTableFilter, type FSDataTableOrder, type FSToggle } from "@dative-gpi/foundation-shared-components/models";
 import { useBreakpoints, useColors, useSlots } from "@dative-gpi/foundation-shared-components/composables";
 import { useTranslations as useTranslationsProvider } from "@dative-gpi/bones-ui/composables";
 import { useRouting } from "@dative-gpi/foundation-shared-services/composables";
 import { uuidv4 } from "@dative-gpi/bones-ui/tools/uuid"
 
 import { alphanumericSort, containsSearchTerm, sizeToVar } from "../../utils";
+import { toVuetify } from "../../utils/vuetify";
 
 import FSDataIteratorItem from "./FSDataIteratorItem.vue";
 import FSSearchField from "../fields/FSSearchField.vue";
@@ -754,7 +755,7 @@ import FSToggleSet from "../FSToggleSet.vue";
 import FSDraggable from "./FSDraggable.vue";
 import FSCheckbox from "../FSCheckbox.vue";
 import FSDivider from "../FSDivider.vue";
-import FSButton from '../FSButton.vue';
+import FSButton from "../FSButton.vue";
 import FSCard from "../FSCard.vue";
 import FSChip from "../FSChip.vue";
 import FSIcon from "../FSIcon.vue";
@@ -817,12 +818,12 @@ export default defineComponent({
       default: "id"
     },
     itemTo: {
-      type: Function as PropType<(item: any) => Partial<RouteLocation>>,
+      type: [Function, null] as PropType<((item: any) => RouteLocationRaw) | null>,
       required: false,
       default: null
     },
     ["onClick:row"]: {
-      type: Function,
+      type: [Function, null] as PropType<((item: any) => void) | null>,
       required: false,
       default: null
     },
@@ -837,7 +838,7 @@ export default defineComponent({
       default: 1
     },
     groupBy: {
-      type: Object as PropType<FSDataTableOrder>,
+      type: Object as PropType<FSDataTableOrder | null>,
       required: false,
       default: null
     },
@@ -917,7 +918,7 @@ export default defineComponent({
       default: false
     },
     rowColor: {
-      type: Function,
+      type: [Function, null] as PropType<((item: any) => ColorBase) | null>,
       required: false,
       default: null
     },
@@ -949,12 +950,12 @@ export default defineComponent({
     const lights = getColors(ColorEnum.Light);
 
     const filters = ref<{ [key: string]: FSDataTableFilter[] }>({});
-    const innerSearch: Ref<string | null> = ref(null);
-    const innerRowsPerPage = ref(props.rowsPerPage);
-    const innerSortBy = ref(props.sortBy);
-    const innerMode = ref(props.disableTable ? "iterator" : props.disableIterator ? "table" : props.mode);
-    const innerPage = ref(props.page);
-    const innerShowFilters = ref(props.showFilters);
+    const search: Ref<string | null> = ref(null);
+    const actualRowsPerPage = ref(props.rowsPerPage);
+    const actualSortBy = ref(props.sortBy);
+    const actualMode = ref(props.disableTable ? "iterator" : props.disableIterator ? "table" : props.mode);
+    const actualPage = ref(props.page);
+    const actualShowFilters = ref(props.showFilters);
     const resetable = ref(false);
 
     const intersectionObserver = ref<IntersectionObserver | null>(null);
@@ -975,12 +976,12 @@ export default defineComponent({
     ];
 
     const showFiltersRow = computed((): boolean => {
-      switch (innerMode.value) {
+      switch (actualMode.value) {
         case "iterator": {
-          return (props.showSearch && innerShowFilters.value && filterableHeaders.value.length > 0);
+          return (props.showSearch && actualShowFilters.value && filterableHeaders.value.length > 0);
         }
         case "table": {
-          return (props.showSearch && innerShowFilters.value && filterableHeaders.value.length > 0) || hiddenHeaders.value.length > 0;
+          return (props.showSearch && actualShowFilters.value && filterableHeaders.value.length > 0) || hiddenHeaders.value.length > 0;
         }
       }
     });
@@ -990,7 +991,7 @@ export default defineComponent({
     });
 
     const showFiltersDivider = computed((): boolean => {
-      switch (innerMode.value) {
+      switch (actualMode.value) {
         case "iterator": {
           return resetable.value;
         }
@@ -1001,7 +1002,7 @@ export default defineComponent({
       
     });
 
-    const innerSlots = computed((): { [label: string]: Slot<any> } => {
+    const forwardedSlots = computed((): { [label: string]: Slot<any> } => {
       const slots = { ...useSlots().slots };
       delete slots["toolbar"];
       delete slots["no-data"];
@@ -1067,7 +1068,7 @@ export default defineComponent({
       return extra;
     });
 
-    const innerHeaders = computed((): FSDataTableColumn[] => {
+    const visibleHeaders = computed((): FSDataTableColumn[] => {
       return props.headers.filter(c => !c.hidden)
         .sort((c1, c2) => c1.index - c2.index).map((c) => {
           if (c.sort) {
@@ -1084,11 +1085,26 @@ export default defineComponent({
       return props.headers.filter(c => c.hidden);
     });
 
-    const filterableHeaders = computed((): FSDataTableColumn[] => {
-      return innerHeaders.value.filter((c) => c.filterable);
+    // Filters are keyed by the column value: a column without one cannot be filtered
+    const filterableHeaders = computed((): (FSDataTableColumn & { value: string })[] => {
+      return visibleHeaders.value.filter((c): c is FSDataTableColumn & { value: string } => !!c.filterable && c.value != null);
     });
 
-    const innerItems = computed((): any[] => {
+    const vuetifyGroupBy = computed((): { key: string, order?: "asc" | "desc" }[] => {
+      if (!props.groupBy?.key) {
+        return [];
+      }
+      return [{ key: props.groupBy.key, order: toVuetify(props.groupBy.order) }];
+    });
+
+    const vuetifySortBy = computed((): { key: string, order?: "asc" | "desc" }[] => {
+      if (!actualSortBy.value?.key) {
+        return [];
+      }
+      return [{ key: actualSortBy.value.key, order: toVuetify(actualSortBy.value.order) }];
+    });
+
+    const filteredItems = computed((): any[] => {
       // Select only the filters where a value is hidden, for others, accept all values
       const activeFilters: { [key: string]: FSDataTableFilter[] } = Object.keys(filters.value).reduce((acc, key) => {
         if (filters.value[key].some((filter) => filter.hidden)) {
@@ -1098,7 +1114,7 @@ export default defineComponent({
       }, {} as { [key: string]: FSDataTableFilter[] });
 
       if (props.items && props.items.length) {
-        const innerSearchFormatted = innerSearch.value ? innerSearch.value.toLowerCase() : null;
+        const searchLowerCase = search.value ? search.value.toLowerCase() : null;
         return props.items.filter((item) => {
           if (props.selectedOnly && !props.modelValue.includes(item[props.itemValue])) {
             return false;
@@ -1108,8 +1124,8 @@ export default defineComponent({
               return false;
             }
           }
-          if (!props.noSearch && innerSearchFormatted) {
-            return containsSearchTerm(item, innerSearchFormatted);
+          if (!props.noSearch && searchLowerCase) {
+            return containsSearchTerm(item, searchLowerCase);
           }
           return true;
         });
@@ -1118,17 +1134,18 @@ export default defineComponent({
     });
 
     const headersSlots = computed((): FSDataTableColumn[] => {
-      return innerHeaders.value.map((c) => ({ ...c, slotName: `header.${c.value}` }));
+      return visibleHeaders.value.map((c) => ({ ...c, slotName: `header.${c.value}` }));
     });
 
     const itemsSlots = computed((): FSDataTableColumn[] => {
-      return innerHeaders.value.map((c) => ({ ...c, slotName: `item.${c.value}` }));
+      return visibleHeaders.value.map((c) => ({ ...c, slotName: `item.${c.value}` }));
     });
 
     const groups = computed((): { [key: string]: any[] } => {
-      if (props.groupBy && props.groupBy.key) {
-        return innerItems.value.reduce((acc, item) => {
-          const key = item[props.groupBy.key!];
+      const groupKey = props.groupBy?.key;
+      if (groupKey) {
+        return filteredItems.value.reduce((acc, item) => {
+          const key = item[groupKey];
           if (!acc[key]) {
             acc[key] = [];
           }
@@ -1140,11 +1157,11 @@ export default defineComponent({
     });
 
     const pageOptions = computed((): { id: number, label: string }[] => {
-      if (innerRowsPerPage.value === -1) {
+      if (actualRowsPerPage.value === -1) {
         return [];
       }
       else {
-        const total = Math.ceil((innerItems.value.length + Object.keys(groups.value).length) / innerRowsPerPage.value);
+        const total = Math.ceil((filteredItems.value.length + Object.keys(groups.value).length) / actualRowsPerPage.value);
         return Array.from(Array(total).keys()).map(i => ({
           id: i + 1,
           label: (i + 1).toString()
@@ -1152,7 +1169,7 @@ export default defineComponent({
       }
     });
 
-    const onClickLibrary = computed((): { [key: string]: Function | boolean } => {
+    const onClickLibrary = computed((): { clickable: boolean, row: ((event: PointerEvent, row: any) => void) | null, mobile: (event: MouseEvent, item: any) => void } => {
       if (props["onClick:row"] || props.itemTo) {
         return {
           clickable: true,
@@ -1179,7 +1196,7 @@ export default defineComponent({
     });
 
     const draggableDisabled = computed(() => {
-      return (!props.sortDraggable && !props.includeDraggable) || !(innerSortBy.value === null || innerSortBy.value === undefined);
+      return (!props.sortDraggable && !props.includeDraggable) || !(actualSortBy.value === null || actualSortBy.value === undefined);
     });
 
     const toggleSelectAll = (allSelected: boolean): void => {
@@ -1187,7 +1204,7 @@ export default defineComponent({
         emit("update:modelValue", []);
       }
       else {
-        emit("update:modelValue", innerItems.value.map((item) => item[props.itemValue]));
+        emit("update:modelValue", filteredItems.value.map((item) => item[props.itemValue]));
       }
     };
 
@@ -1234,12 +1251,12 @@ export default defineComponent({
     };
 
     const updateHeader = (header: FSDataTableColumn, property: "hidden" | "index", value: boolean | number) => {
-      const innerColumns = props.headers.slice(0);
-      const innerColumn = innerColumns.find((column) => column.value === header.value);
-      if (innerColumn) {
+      const columns = props.headers.slice(0);
+      const updatedColumn = columns.find((column) => column.value === header.value);
+      if (updatedColumn) {
         switch (property) {
           case "hidden":
-            innerColumn.hidden = value as boolean;
+            updatedColumn.hidden = value as boolean;
             if (value && filters.value[header.value!]) {
               filters.value[header.value!] = filters.value[header.value!].map((filter) => ({ ...filter, hidden: false }));
               emit("update:filters", filters.value);
@@ -1248,35 +1265,35 @@ export default defineComponent({
           case "index":
             switch (value) {
               case 1:
-                for (const column of innerColumns) {
+                for (const column of columns) {
                   if (column.index === header.index + 1) {
                     column.index--;
                   }
                 }
                 break;
               case -1:
-                for (const column of innerColumns) {
+                for (const column of columns) {
                   if (column.index === header.index - 1) {
                     column.index++;
                   }
                 }
                 break;
             }
-            innerColumn.index += value as number;
-            innerColumns.sort((c1, c2) => c1.index - c2.index);
-            for (let i = 0; i < innerColumns.length; i++) {
-              innerColumns[i].index = i;
+            updatedColumn.index += value as number;
+            columns.sort((c1, c2) => c1.index - c2.index);
+            for (let i = 0; i < columns.length; i++) {
+              columns[i].index = i;
             }
             break;
         }
-        emit("update:headers", innerColumns);
+        emit("update:headers", columns);
       }
     };
 
     const computeFilters = (): void => {
       const filterDictionary: { [key: string]: FSDataTableFilter[] } = {};
 
-      for (const header of innerHeaders.value.filter((h) => h.filterable)) {
+      for (const header of visibleHeaders.value.filter((h) => h.filterable)) {
         const key = header.value!;
         const currentFilters = filters.value[key];
 
@@ -1286,7 +1303,7 @@ export default defineComponent({
 
         if (header.fixedFilters) {
           value = header.fixedFilters.map((ff): FSDataTableFilter => ({
-            hidden: currentFilters?.find((cf) => cf.value == (ff.value || null))?.hidden ?? false,
+            hidden: currentFilters?.find((cf) => cf.value === (ff.value || null))?.hidden ?? false,
             text: ff.text?.toString() ?? "—",
             value: ff.value ?? null,
             filter: header.methodFilter ?? ((_, property, item) => {
@@ -1294,7 +1311,9 @@ export default defineComponent({
                 return header.methodFilterRaw(ff.value, item);
               }
               const flat = property = [property].flat();
-              return (!ff.value && flat.length == 0) || flat.some(f => f == ff.value);
+              // Valeurs de filtre fournies par le consommateur (`value: any`) ou restaurées : type non garanti, comparaison lâche voulue.
+              // eslint-disable-next-line eqeqeq
+              return (!ff.value && flat.length === 0) || flat.some(f => f == ff.value);
             })
           }));
           filterDictionary[key] = value;
@@ -1303,13 +1322,13 @@ export default defineComponent({
           if (props.items && props.items.length) {
             const mapToInnerValue = header.innerValue ? header.innerValue : (i: any) => i;
             const itemValues = props.items.flatMap((item) => {
-              return Array.isArray(getPath(item, key.split("."))) && getPath(item, key.split(".")).length == 0 ? undefined : getPath(item, key.split("."))
+              return Array.isArray(getPath(item, key.split("."))) && getPath(item, key.split(".")).length === 0 ? undefined : getPath(item, key.split("."))
             }).map(mapToInnerValue);
             const distinctValues = [...new Set(itemValues)];
 
             value = distinctValues.map((dv): FSDataTableFilter => {
               return {
-                hidden: currentFilters?.find((cf) => cf.value == (dv || null))?.hidden ?? false,
+                hidden: currentFilters?.find((cf) => cf.value === (dv || null))?.hidden ?? false,
                 text: dv?.toString() ?? "—",
                 value: dv || null,
                 filter: header.methodFilter ?? ((_, property, item) => {
@@ -1317,7 +1336,7 @@ export default defineComponent({
                     return header.methodFilterRaw(dv, item);
                   }
                   const flat = [property].flat().map(mapToInnerValue);
-                  return (!dv && flat.length == 0) || flat.some(f => f == dv);
+                  return (!dv && flat.length === 0) || flat.some(f => f === dv);
                 })
               }
             });
@@ -1329,6 +1348,8 @@ export default defineComponent({
       }
       for (const [key, filters] of Object.entries(props.filters)) {
         for (const filter of filters) {
+          // Valeurs de filtre fournies par le consommateur (`value: any`) ou restaurées : type non garanti, comparaison lâche voulue.
+          // eslint-disable-next-line eqeqeq
           const fromDictionary = filterDictionary[key]?.find(f => f.value == filter.value);
           if (fromDictionary) {
             fromDictionary.hidden = filter.hidden;
@@ -1339,7 +1360,7 @@ export default defineComponent({
     };
 
     const sortColor = (header: FSDataTableColumn, slotProps: any) => {
-      const sort = slotProps.sortBy.find((s: any) => s.key == header.value);
+      const sort = slotProps.sortBy.find((s: any) => s.key === header.value);
       if (sort) {
         return props.color;
       }
@@ -1347,7 +1368,7 @@ export default defineComponent({
     };
 
     const sortIcon = (header: FSDataTableColumn, slotProps: any) => {
-      const sort = slotProps.sortBy.find((s: any) => s.key == header.value);
+      const sort = slotProps.sortBy.find((s: any) => s.key === header.value);
       if (sort) {
         switch (sort.order) {
           case "asc": return "mdi-sort-reverse-variant";
@@ -1361,19 +1382,19 @@ export default defineComponent({
       if (header.value == null) {
         return;
       }
-      if (innerSortBy.value?.key !== header.value) {
-        innerSortBy.value = { key: header.value, order: 'asc' };
+      if (actualSortBy.value?.key !== header.value) {
+        actualSortBy.value = { key: header.value, order: "asc" };
       }
-      else if (innerSortBy.value.order === 'asc') {
-        innerSortBy.value.order = 'desc' ;
+      else if (actualSortBy.value.order === "asc") {
+        actualSortBy.value.order = "desc" ;
       }
       else {
-        innerSortBy.value = null;
+        actualSortBy.value = null;
       }
     }
 
     const observeIntersection = (): void => {
-      switch (innerMode.value) {
+      switch (actualMode.value) {
         case "table":
           if (intersectionObserver.value && document.querySelector(`#${elementId}`)) {
             intersectionObserver.value.unobserve(document.querySelector(`#${elementId}`)!);
@@ -1384,8 +1405,8 @@ export default defineComponent({
             intersectionObserver.value = new IntersectionObserver(entries => {
               entries.forEach((entry) => {
                 if (entry.boundingClientRect.bottom < window.innerHeight * 1.25) {
-                  if (innerItems.value.length > size.value) {
-                    size.value = Math.min(size.value + props.sizeIterator, innerItems.value.length);
+                  if (filteredItems.value.length > size.value) {
+                    size.value = Math.min(size.value + props.sizeIterator, filteredItems.value.length);
                   }
                 }
               });
@@ -1422,7 +1443,7 @@ export default defineComponent({
       if (oldIndex === newIndex) {
         return;
       }
-      const items = innerItems.value.slice();
+      const items = filteredItems.value.slice();
       const itemToMove = items.splice(oldIndex, 1)[0];
       items.splice(newIndex, 0, itemToMove);
       return items;
@@ -1465,7 +1486,7 @@ export default defineComponent({
                 target.classList.add("fs-dropzone-include");
                 const tbodyElement = (event.target as HTMLElement)?.closest(elementContainerSelector) as HTMLElement ?? null;
                 if (tbodyElement !== null) {
-                  resetRowIndex(+dragged!.getAttribute('data-initial-index')!, Array.from(tbodyElement.children).indexOf(dragged), dragged, tbodyElement);
+                  resetRowIndex(+dragged!.getAttribute("data-initial-index")!, Array.from(tbodyElement.children).indexOf(dragged), dragged, tbodyElement);
                 }
               }
             }
@@ -1524,12 +1545,12 @@ export default defineComponent({
 
       if (draggedElement != null) {
         const target = (event.target as HTMLElement)?.closest(elementSelector);
-        const draggedData = JSON.parse(event.dataTransfer?.getData("text/plain") ?? draggedElement.dataset.item ?? '{}');
+        const draggedData = JSON.parse(event.dataTransfer?.getData("text/plain") ?? draggedElement.dataset.item ?? "{}");
         const itemsData = draggedData.item ?? draggedData.raw;
         const rowData = row.item ?? row.raw;
 
         if (target != null && target !== draggedElement) {
-          if (props.includeDraggable && itemsData[props.itemValue] != rowData[props.itemValue]) {
+          if (props.includeDraggable && itemsData[props.itemValue] !== rowData[props.itemValue]) {
             emit("update:include", { draggedItem: itemsData, targetItem: rowData })
           }
           target.closest(".fs-dropzone-include")?.classList.remove("fs-dropzone-include");
@@ -1549,16 +1570,16 @@ export default defineComponent({
     });
 
     watch(() => props.showFilters, () => {
-      innerShowFilters.value = props.showFilters;
+      actualShowFilters.value = props.showFilters;
     });
 
-    watch(innerSearch, () => {
-      innerPage.value = 1;
-      emit("update:search", innerSearch.value);
+    watch(search, () => {
+      actualPage.value = 1;
+      emit("update:search", search.value);
     });
 
-    watch(innerShowFilters, () => {
-      emit("update:showFilters", innerShowFilters.value);
+    watch(actualShowFilters, () => {
+      emit("update:showFilters", actualShowFilters.value);
     });
 
     watch(filters, () => {
@@ -1570,22 +1591,22 @@ export default defineComponent({
       observeIntersection();
     });
 
-    watch(innerMode, () => {
-      emit("update:mode", innerMode.value);
+    watch(actualMode, () => {
+      emit("update:mode", actualMode.value);
       size.value = props.sizeIterator;
       observeIntersection();
     });
 
-    watch(innerSortBy, () => {
-      emit("update:sortBy", innerSortBy.value);
+    watch(actualSortBy, () => {
+      emit("update:sortBy", actualSortBy.value);
     });
 
-    watch(innerPage, () => {
-      emit("update:page", innerPage.value);
+    watch(actualPage, () => {
+      emit("update:page", actualPage.value);
     });
 
-    watch(innerRowsPerPage, () => {
-      emit("update:rowsPerPage", innerRowsPerPage.value);
+    watch(actualRowsPerPage, () => {
+      emit("update:rowsPerPage", actualRowsPerPage.value);
     });
 
     watch(() => props.headers, () => {
@@ -1595,36 +1616,39 @@ export default defineComponent({
     watch(() => props.items, async () => {
       computeFilters();
       observeIntersection();
-      if (innerPage.value !== 1) {
-        const formerPage = innerPage.value;
-        innerPage.value = 1;
+      if (actualPage.value !== 1) {
+        const formerPage = actualPage.value;
+        actualPage.value = 1;
         await nextTick();
-        innerPage.value = formerPage;
+        actualPage.value = formerPage;
       }
     }, { deep: true });
 
     return {
+      props,
       ColorEnum,
-      innerSlots,
+      forwardedSlots,
       rowsPerPageOptions,
-      innerRowsPerPage,
-      innerSearch,
-      innerMode,
+      actualRowsPerPage,
+      search,
+      actualMode,
       modeOptions,
-      innerPage,
+      actualPage,
       pageOptions,
-      innerShowFilters,
+      actualShowFilters,
       showFiltersRow,
       showFiltersDivider,
       hasVisibleFilters,
       extraHeaders,
-      innerHeaders,
+      visibleHeaders,
       hiddenHeaders,
       filterableHeaders,
       filters,
       resetable,
-      innerSortBy,
-      innerItems,
+      actualSortBy,
+      vuetifyGroupBy,
+      vuetifySortBy,
+      filteredItems,
       headersSlots,
       itemsSlots,
       classes,

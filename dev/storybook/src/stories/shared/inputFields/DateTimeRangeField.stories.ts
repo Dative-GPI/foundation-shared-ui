@@ -1,13 +1,17 @@
-import type { Meta, StoryObj } from '@storybook/vue3';
+import { h } from "vue";
+import type { Meta, StoryObj } from '@storybook/vue3-vite';
+import { expect, fn, screen, waitFor } from "storybook/test";
+
+import { DateRules } from "@dative-gpi/foundation-shared-components/models";
 
 import FSDateTimeRangeField from "@dative-gpi/foundation-shared-components/components/fields/FSDateTimeRangeField.vue";
-import FSButton from "@dative-gpi/foundation-shared-components/components/FSButton.vue";
-import FSForm from "@dative-gpi/foundation-shared-components/components/FSForm.vue";
-import FSCol from "@dative-gpi/foundation-shared-components/components/FSCol.vue";
-import FSRow from "@dative-gpi/foundation-shared-components/components/FSRow.vue";
 
-import { useAppTimeZone } from "@dative-gpi/foundation-shared-services/composables";
-import { DateRules } from "@dative-gpi/foundation-shared-components/models";
+import DateTimeRangeFieldVariations from "./examples/DateTimeRangeFieldVariations.vue";
+import DateTimeRangeFieldVariationsSource from "./examples/DateTimeRangeFieldVariations.vue?raw";
+import DateTimeRangeFieldRules from "./examples/DateTimeRangeFieldRules.vue";
+import DateTimeRangeFieldRulesSource from "./examples/DateTimeRangeFieldRules.vue?raw";
+import DateTimeRangeFieldRulesEachDate from "./examples/DateTimeRangeFieldRulesEachDate.vue";
+import DateTimeRangeFieldRulesEachDateSource from "./examples/DateTimeRangeFieldRulesEachDate.vue?raw";
 
 const meta = {
   title: 'Shared/Components/Input fields/DateTimeRangeField',
@@ -21,111 +25,89 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Variations: Story = {
+export const Default: Story = {
   args: {
-    args: {
-      setTimeZone: useAppTimeZone().setAppTimeZone,
-      value1: null,
-      value2: [1704067200000, 1735603200000],
-      value3: [1704067200000, 1735603200000]
-    }
-  },
-  render: (args, { argTypes }) => ({
-    components: { FSDateTimeRangeField, FSButton, FSCol, FSRow },
-    props: Object.keys(argTypes),
-    setup() {
-      return { ...args };
-    },
-    template: `
-    <FSCol>
-      <FSRow>
-        <FSButton
-          label="Africa/Abidjan"
-          @click="args.setTimeZone('Africa/Abidjan')"
-        />
-        <FSButton
-          label="Europe/Paris"
-          @click="args.setTimeZone('Europe/Paris')"
-        />
-        <FSButton
-          label="America/Guatemala"
-          @click="args.setTimeZone('America/Guatemala')"
-        />
-        <FSButton
-          label="Asia/Kamchatka"
-          @click="args.setTimeZone('Asia/Kamchatka')"
-        />
-      </FSRow>
-      <FSDateTimeRangeField
-        label="Date & time range, primary color"
-        v-model="args.value1"
-      />
-      <div style="width: 100%; border-bottom: 2px dotted lightgrey" />
-      <FSDateTimeRangeField
-        label="Required date & time range, warning color, with description"
-        description="Description for this field"
-        color="warning"
-        :required="true"
-        v-model="args.value2"
-      />
-      <div style="width: 100%; border-bottom: 2px dotted lightgrey" />
-      <FSDateTimeRangeField
-        label="Disabled date & time range, error color, with description"
-        description="Disabled description"
-        color="error"
-        :disabled="true"
-        v-model="args.value3"
-      />
-    </FSCol>`
-  })
+    label: "Date & time range"
+  }
+};
+
+export const Variations: Story = {
+  render: () => h(DateTimeRangeFieldVariations),
+  parameters: { controls: { disable: true }, docs: { source: { code: DateTimeRangeFieldVariationsSource } } }
 }
 
 export const Rules: Story = {
-  args: {
-    args: {
-      valid: false,
-      value1: null,
-      value2: null,
-      value3: null,
-      rules: DateRules
-    }
-  },
-  render: (args, { argTypes }) => ({
-    components: { FSForm, FSDateTimeRangeField, FSCol, FSRow },
-    props: Object.keys(argTypes),
-    setup() {
-      return { ...args };
-    },
-    template: `
-    <FSForm v-model="args.valid">
-      <FSCol>
-        <FSRow>
-          <div class="text-body">
-            Form validity: {{ args.valid ?? "false" }}
-          </div>
-        </FSRow>
-        <div style="width: 100%; border-bottom: 2px dotted lightgrey" />
-        <FSDateTimeRangeField
-          label="Rules: required"
-          :rules="[args.rules.required()]"
-          :required="true"
-          v-model="args.value1"
-        />
-        <div style="width: 100%; border-bottom: 2px dotted lightgrey" />
-        <FSDateTimeRangeField
-          label="Rules: before 2024-01-31 00:00"
-          :rules="[args.rules.max(1706738400000)]"
-          :required="true"
-          v-model="args.value2"
-        />
-        <div style="width: 100%; border-bottom: 2px dotted lightgrey" />
-        <FSDateTimeRangeField
-          label="Rules: required & before 2024-01-31 00:00 & after 2024-01-02 00:00"
-          :rules="[args.rules.required(), args.rules.max(1706738400000), args.rules.min(1704146400000)]"
-          :required="true"
-          v-model="args.value3"
-        />
-      </FSCol>
-    </FSForm>`
-  })
+  render: () => h(DateTimeRangeFieldRules),
+  parameters: { controls: { disable: true }, docs: { source: { code: DateTimeRangeFieldRulesSource } } }
 }
+
+// Les règles d'une période s'appliquent à chacune de ses dates : une période dans les bornes est valide à la soumission
+// du formulaire.
+export const RulesCheckEachDate: Story = {
+  render: () => h(DateTimeRangeFieldRulesEachDate),
+  parameters: { controls: { disable: true }, docs: { source: { code: DateTimeRangeFieldRulesEachDateSource } } },
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole("button", { name: "Submit" }));
+    await expect(await canvas.findByText("Form validity: true")).toBeVisible();
+  }
+};
+
+// Une règle que les deux dates refusent affiche son message une fois.
+export const RuleMessageShownOnce: Story = {
+  args: {
+    label: "Date time range",
+    modelValue: [new Date(2024, 1, 1, 9, 30).getTime(), new Date(2024, 1, 5, 18, 0).getTime()],
+    rules: [DateRules.max(new Date(2024, 0, 31).getTime(), "Too late")]
+  },
+  play: async ({ canvas }) => {
+    await expect(await canvas.findByText("Too late")).toBeVisible();
+  }
+};
+
+// Modification confirmée : une période choisie puis annulée est oubliée ; rouvert, le dialog repart de la valeur du parent, et
+// « Validate » la renvoie telle quelle.
+export const CancelKeepsRange: Story = {
+  args: {
+    label: "Date time range",
+    modelValue: [new Date(2024, 0, 15, 9, 30).getTime(), new Date(2024, 0, 20, 18, 0).getTime()],
+    "onUpdate:modelValue": fn()
+  },
+  play: async ({ canvas, userEvent, args }) => {
+    await userEvent.click(canvas.getByRole("textbox"));
+    await userEvent.click(await screen.findByRole("button", { name: "Today" }));
+    await userEvent.click(await screen.findByRole("button", { name: "Cancel" }));
+    await expect(args["onUpdate:modelValue"]).not.toHaveBeenCalled();
+    await userEvent.click(canvas.getByRole("textbox"));
+    await userEvent.click(await screen.findByRole("button", { name: "Validate" }));
+    await expect(args["onUpdate:modelValue"]).toHaveBeenLastCalledWith([new Date(2024, 0, 15, 9, 30).getTime(), new Date(2024, 0, 20, 18, 0).getTime()]);
+  }
+};
+
+// Le dialog est un formulaire, que « Validate » soumet : une période que les règles du champ refusent y affiche leur
+// message, le dialog reste ouvert sans rien émettre, et « Validate » reste désactivé. Rouvert, il repart de la valeur
+// du parent, sans message.
+export const RulesCheckedOnValidate: Story = {
+  args: {
+    label: "Date time range",
+    modelValue: [new Date(2024, 0, 15, 9, 30).getTime(), new Date(2024, 0, 20, 18, 0).getTime()],
+    rules: [DateRules.max(new Date(2024, 0, 25).getTime(), "Too late")],
+    "onUpdate:modelValue": fn()
+  },
+  play: async ({ canvas, userEvent, args }) => {
+    await userEvent.click(canvas.getByRole("textbox"));
+    await userEvent.click(await screen.findByRole("button", { name: "Today" }));
+    // Rien avant la soumission : le formulaire vérifie ses règles quand on valide.
+    await expect(screen.queryByText("Too late")).toBeNull();
+    await userEvent.click(screen.getByRole("button", { name: "Validate" }));
+    await expect(await screen.findByText("Too late")).toBeVisible();
+    // Désactivé tant que la saisie n'est pas valide. Un FSButton désactivé n'a plus le rôle `button` : on le cherche par
+    // son texte.
+    await expect((await screen.findByText("Validate")).closest(".fs-card-disabled")).not.toBeNull();
+    await expect(args["onUpdate:modelValue"]).not.toHaveBeenCalled();
+    await userEvent.click(screen.getByRole("button", { name: "Cancel" }));
+    await userEvent.click(canvas.getByRole("textbox"));
+    await waitFor(() => expect(screen.queryByText("Too late")).toBeNull());
+    await userEvent.click(await screen.findByRole("button", { name: "Validate" }));
+    await expect(args["onUpdate:modelValue"]).toHaveBeenLastCalledWith([new Date(2024, 0, 15, 9, 30).getTime(), new Date(2024, 0, 20, 18, 0).getTime()]);
+  }
+};

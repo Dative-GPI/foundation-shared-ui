@@ -2,17 +2,17 @@
   <v-dialog
     transition="dialog-bottom-transition"
     :class="classes"
-    :modelValue="$props.modelValue"
+    :modelValue="props.modelValue"
     @update:modelValue="$emit('update:modelValue', $event)"
-    :width="$props.width"
+    :width="dialogWidth"
     v-bind="$attrs"
   >
     <slot>
       <FSDialogContent
-        :title="$props.title"
-        :subtitle="$props.subtitle"
-        :width="$props.width"
-        :modelValue="$props.modelValue"
+        :title="props.title"
+        :subtitle="props.subtitle"
+        :width="props.width"
+        :modelValue="props.modelValue"
         @update:modelValue="$emit('update:modelValue', $event)"
       >
         <template
@@ -33,6 +33,8 @@
 import { computed, defineComponent, type PropType } from "vue";
 
 import { useBreakpoints } from "@dative-gpi/foundation-shared-components/composables";
+
+import { sizeToVar } from "../utils";
 
 import FSDialogContent from "./FSDialogContent.vue";
 
@@ -69,7 +71,7 @@ export default defineComponent({
     }
   },
   emits: ["click", "update:modelValue"],
-  setup() {
+  setup(props) {
     const { isExtraSmall } = useBreakpoints();
 
     const classes = computed((): string[] => {
@@ -83,8 +85,18 @@ export default defineComponent({
       return classNames;
     });
 
+    // v-dialog only takes a single width: resolve the responsive one, as FSDialogContent does
+    const dialogWidth = computed((): string | undefined => {
+      if (props.width == null) {
+        return undefined;
+      }
+      return sizeToVar(props.width);
+    });
+
     return {
-      classes
+      props,
+      classes,
+      dialogWidth
     };
   }
 });

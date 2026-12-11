@@ -7,13 +7,13 @@
 </template>
 
 <script lang="ts">
-import { defineComponent, computed, type StyleValue } from 'vue';
+import { defineComponent, computed, type StyleValue } from "vue";
 
 import { useColors } from "@dative-gpi/foundation-shared-components/composables";
 import { ColorEnum } from "@dative-gpi/foundation-shared-components/models";
 
 export default defineComponent({
-  name: 'FSAgendaVerticalTimeLineMarker',
+  name: "FSAgendaVerticalTimeLineMarker",
   props: {
     modelValue: {
       type: Number,

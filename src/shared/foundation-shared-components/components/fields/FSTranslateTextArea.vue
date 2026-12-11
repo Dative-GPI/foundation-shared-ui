@@ -1,7 +1,7 @@
 <template>
   <FSTextArea
-    :disabled="$props.disabled"
-    :modelValue="$props.modelValue"
+    :disabled="props.disabled"
+    :modelValue="props.modelValue"
     @update:modelValue="$emit('update:modelValue', $event)"
     v-bind="$attrs"
   >
@@ -20,10 +20,10 @@
       <FSButton
         height="100%"
         style=""
-        :prependIcon="$props.buttonPrependIcon"
-        :appendIcon="$props.buttonAppendIcon"
-        :variant="$props.buttonVariant"
-        :color="$props.buttonColor"
+        :prependIcon="props.buttonPrependIcon"
+        :appendIcon="props.buttonAppendIcon"
+        :variant="props.buttonVariant"
+        :color="props.buttonColor"
         @click="dialog = true"
       /> 
       <slot
@@ -33,7 +33,7 @@
   </FSTextArea>
   <FSDialogSubmit
     :title="$tr('translate-text-area.title', 'Handle translations')"
-    :submitButtonColor="$props.buttonColor"
+    :submitButtonColor="props.buttonColor"
     @click:submitButton="onSubmit"
     v-model="dialog"
   >
@@ -47,14 +47,14 @@
           :label="$tr('ui.common.default-value', 'Default value')"
           :disabled="true"
           :rows="($attrs.rows as number)"
-          :modelValue="$props.modelValue"
+          :modelValue="props.modelValue"
         />
         <FSCol
           gap="20px"
         >
           <FSTextArea
             v-for="(language, index) in languages"
-            :disabled="$props.disabled"
+            :disabled="props.disabled"
             :key="index"
             :modelValue="getTranslation(language.code)"
             :rows="($attrs.rows as number)"
@@ -92,7 +92,7 @@ import { type ColorBase, ColorEnum } from "@dative-gpi/foundation-shared-compone
 import { useAppLanguages } from "@dative-gpi/foundation-shared-services/composables";
 import type { Translation } from "@dative-gpi/foundation-shared-components/models";
 
-import { useColors } from "../../composables";
+import { useColors, useConfirmEdit } from "../../composables";
 
 import FSDialogSubmit from "../FSDialogSubmit.vue";
 import FSTextArea from "./FSTextArea.vue";
@@ -165,7 +165,14 @@ export default defineComponent({
     
     const dialog = ref(false);
 
-    const innerTranslations = ref<Translation[]>(props.translations);
+    // Modification confirmée : les traductions se modifient dans le dialog sur une copie, recopiée à chaque ouverture ; le parent ne
+    // reçoit rien avant « Validate ».
+    const { actualParts: actualTranslations, edit, save } = useConfirmEdit<Translation[], Translation[]>({
+      modelValue: () => props.translations,
+      fromValue: (value) => value ?? [],
+      toValue: (parts) => parts,
+      emit: (value) => emit("update:translations", value)
+    });
 
     const lights = getColors(ColorEnum.Light);
     const darks = getColors(ColorEnum.Dark);
@@ -182,10 +189,10 @@ export default defineComponent({
     });
 
     const getTranslation = (languageCode: string): string => {
-      if (!innerTranslations.value) {
+      if (!actualTranslations.value) {
         return "";
       }
-      const translation = innerTranslations.value.find((t) => t.languageCode === languageCode);
+      const translation = actualTranslations.value.find((t) => t.languageCode === languageCode);
       if (!translation || !translation[props.property]) {
         return "";
       }
@@ -193,19 +200,19 @@ export default defineComponent({
     };
 
     const setTranslation = (languageCode: string, value: string): void => {
-      if (!innerTranslations.value) {
-        innerTranslations.value = [{
+      if (!actualTranslations.value) {
+        actualTranslations.value = [{
           languageCode,
           [props.property]: value
         }]
         return;
       }
-      const translation = innerTranslations.value.find((t) => t.languageCode === languageCode);
+      const translation = actualTranslations.value.find((t) => t.languageCode === languageCode);
       if (translation) {
         translation[props.property] = value;
       }
       else {
-        innerTranslations.value.push({
+        actualTranslations.value.push({
           languageCode,
           [props.property]: value
         });
@@ -215,16 +222,19 @@ export default defineComponent({
     const onSubmit = (): void => {
       dialog.value = false;
       if (!props.disabled) {
-        emit("update:translations", innerTranslations.value);
+        save();
       }
     };
 
-    watch(() => props.translations, (newVal) => {
-      innerTranslations.value = newVal;
-    }, { immediate: true, deep: true });
+    watch(dialog, (open) => {
+      if (open) {
+        edit();
+      }
+    });
 
     return {
-      innerTranslations,
+      props,
+      actualTranslations,
       ColorEnum,
       languages,
       dialog,

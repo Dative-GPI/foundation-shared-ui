@@ -1,13 +1,13 @@
 <template>
   <FSAutocompleteField
     itemTitle="label"
-    :label="$props.label ?? $tr('ui.common.user', 'User')"
-    :toggleSet="!$props.toggleSetDisabled && toggleSet"
-    :multiple="$props.multiple"
+    :label="props.label ?? $tr('ui.common.user', 'User')"
+    :toggleSet="!props.toggleSetDisabled && toggleSet"
+    :multiple="props.multiple"
     :placeholder="placeholder"
     :items="serviceAccountOrganisations"
     :loading="loading"
-    :modelValue="$props.modelValue"
+    :modelValue="props.modelValue"
     @update:modelValue="onUpdate"
     v-bind="$attrs"
   >
@@ -23,24 +23,24 @@
       />
     </template>
     <template
-      #toggle-set-item="props"
+      #toggle-set-item="toggleSetItemProps"
     >
       <FSButton
-        :padding="props.item.imageId ? ['6px 16px', '4px 12px'] : undefined"
-        :variant="props.getVariant(props.item)"
-        :color="props.getColor(props.item)"
-        :class="props.getClass(props.item)"
-        :label="props.item.label"
-        @click="props.toggle(props.item)"
+        :padding="toggleSetItemProps.item.imageId ? ['6px 16px', '4px 12px'] : undefined"
+        :variant="toggleSetItemProps.getVariant(toggleSetItemProps.item)"
+        :color="toggleSetItemProps.getColor(toggleSetItemProps.item)"
+        :class="toggleSetItemProps.getClass(toggleSetItemProps.item)"
+        :label="toggleSetItemProps.item.label"
+        @click="toggleSetItemProps.toggle(toggleSetItemProps.item)"
       >
         <template
-          v-if="props.item.imageId"
+          v-if="toggleSetItemProps.item.imageId"
           #prepend
         >
           <FSImage
             height="26px"
             width="26px"
-            :imageId="props.item.imageId"
+            :imageId="toggleSetItemProps.item.imageId"
             :thumbnail="true"
           />
         </template>
@@ -71,7 +71,7 @@ export default defineComponent({
   },
   props: {
     serviceAccountOrganisationFilters: {
-      type: Object as PropType<ServiceAccountOrganisationFilters>,
+      type: Object as PropType<ServiceAccountOrganisationFilters | null>,
       required: false,
       default: null
     },
@@ -113,7 +113,7 @@ export default defineComponent({
     });
       
     const fetch = (search: string | null) => {
-      return getServiceAccountOrganisations({ ...props.serviceAccountOrganisationFilters, search: search ?? undefined });
+      return getServiceAccountOrganisations({ ...props.serviceAccountOrganisationFilters, search: search });
     };
   
     const { toggleSet, init, onUpdate } = useAutocomplete(
@@ -127,6 +127,7 @@ export default defineComponent({
     );
   
     return {
+      props,
       serviceAccountOrganisations,
       placeholder,
       toggleSet,

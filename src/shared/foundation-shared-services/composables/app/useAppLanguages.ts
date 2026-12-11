@@ -2,7 +2,7 @@ import { computed, ref } from "vue";
 
 import { type LanguageInfos } from "@dative-gpi/foundation-shared-domain/models";
 
-const languages = ref<LanguageInfos[] | undefined>(undefined);
+const languages = ref<LanguageInfos[] | null>(null);
 
 export const useAppLanguages = () => {
     const setAppLanguages = (payload: LanguageInfos[]) => {

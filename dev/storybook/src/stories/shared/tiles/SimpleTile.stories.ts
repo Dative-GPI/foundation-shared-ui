@@ -1,7 +1,10 @@
-import type { Meta, StoryObj } from '@storybook/vue3';
+import { h } from "vue";
+import type { Meta, StoryObj } from '@storybook/vue3-vite';
 
 import FSSimpleTileUI from "@dative-gpi/foundation-shared-components/components/tiles/FSSimpleTileUI.vue";
-import { icon } from 'leaflet';
+
+import SimpleTileVariations from "./examples/SimpleTileVariations.vue";
+import SimpleTileVariationsSource from "./examples/SimpleTileVariations.vue?raw";
 
 const meta = {
   title: 'Shared/Components/Tiles/SimpleTile',
@@ -15,53 +18,16 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
+export const Default: Story = {
+  args: {
+    label: "Tile",
+    code: "code",
+    icon: "mdi-account"
+  }
+};
+
 export const Variations: Story = {
-    args: {
-      args: {
-        values: [{
-          id: "1",
-          label: "Tile 1",
-          code: "code"
-        }, {
-          id: "2",
-          label: "Simple Icon tile 2",
-          icon: "mdi-account",
-          singleSelect: true
-        }, {
-          id: "3",
-          label: "Simple tile with color",
-          bottomColor: ["#0000FF", "#FFFFFF"]
-        }, {
-          id: "4",
-          label: "Simple tile with color",
-          icon: "mdi-account",
-          bottomColor: ["#0000FF", "#FF0000"],
-          iconBackgroundColor: ["#0000FF", "#FF0000"],
-          iconBackgroundVariant: "gradient"
-        }
-      ],
-        selected: [
-          false,
-          false,
-          false
-        ]
-      }
-    },
-    render: (args, { argTypes }) => ({
-    components: { FSSimpleTileUI },
-    props: Object.keys(argTypes),
-    setup() {
-      return { ...args };
-    },
-    template: `
-    <div style="display: flex; gap: 10px; flex-wrap: wrap; width: 100vw;">
-      <FSSimpleTileUI
-        v-for="(entity, index) in args.values"
-        :key="index"
-        v-model="args.selected[index]"
-        v-bind="entity"
-      />
-    </div>`
-  })
+  render: () => h(SimpleTileVariations),
+  parameters: { controls: { disable: true }, docs: { source: { code: SimpleTileVariationsSource } } }
 }
 

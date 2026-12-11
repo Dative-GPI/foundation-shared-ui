@@ -1,28 +1,29 @@
 <template>
   <FSCol
     class="fs-gradient-field"
+    v-bind="rootAttrs($attrs)"
   >
     <FSBaseField
-      :label="$props.label"
-      :description="$props.description"
-      :required="$props.required"
-      :disabled="$props.disabled"
-      v-bind="$attrs"
+      :label="props.label"
+      :description="props.description"
+      :required="props.required"
+      :disabled="props.disabled"
+      v-bind="innerAttrs($attrs)"
     >
       <FSRow>
         <FSColorField
-          v-for="colorIndex in $props.colorCount"
-          :allowOpacity="$props.allowOpacity"
-          :modelValue="$props.modelValue[colorIndex - 1]"
-          :required="$props.required"
-          :disabled="$props.disabled"
+          v-for="colorIndex in props.colorCount"
+          :allowOpacity="props.allowOpacity"
+          :modelValue="props.modelValue[colorIndex - 1]"
+          :required="props.required"
+          :disabled="props.disabled"
           :key="colorIndex"
-          @update:modelValue="$emit('update:modelValue', $props.modelValue.map((color, i) => colorIndex === i + 1 ? $event : color))"
+          @update:modelValue="$emit('update:modelValue', props.modelValue.map((color, i) => colorIndex === i + 1 ? $event : color))"
         />
       </FSRow>
       <FSSelectField
         class="fs-gradient-field-select"
-        :disabled="$props.disabled"
+        :disabled="props.disabled"
         :clearable="false"
         :items="items"
         modelValue="custom"
@@ -49,6 +50,8 @@
 <script lang="ts">
 import { type PropType, defineComponent, computed } from "vue";
 
+import { innerAttrs, rootAttrs } from "@dative-gpi/foundation-shared-components/utils";
+
 import { groupedGradients } from "../../utils";
 import { useColors } from "../../composables";
 
@@ -60,6 +63,7 @@ import FSRow from "../FSRow.vue";
 
 export default defineComponent({
   name: "FSGradientField",
+  inheritAttrs: false,
   components: {
     FSSelectField,
     FSColorField,
@@ -111,7 +115,7 @@ export default defineComponent({
 
     const allGradients = computed<Record<string, string[]>>(() => {
       return {
-        'custom': [
+        "custom": [
           ...props.modelValue
         ],
         ...presetGradients
@@ -128,6 +132,9 @@ export default defineComponent({
     };
 
     return {
+      innerAttrs,
+      rootAttrs,
+      props,
       allGradients,
       items,
       encodeGradientCssColors

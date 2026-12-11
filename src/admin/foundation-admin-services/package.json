@@ -1,6 +1,6 @@
 {
   "name": "@dative-gpi/foundation-admin-services",
-  "repository" : {
+  "repository": {
     "url": "https://github.com/Dative-GPI/foundation-shared-ui.git"
   },
   "sideEffects": false,
@@ -13,10 +13,12 @@
   "author": "",
   "license": "ISC",
   "dependencies": {
-    "@dative-gpi/bones-ui": "1.0.5",
-    "@dative-gpi/foundation-admin-domain": "1.0.0",
-    "@microsoft/signalr": "8.0.0",
+    "@dative-gpi/foundation-admin-domain": "1.0.0"
+  },
+  "peerDependencies": {
+    "@dative-gpi/bones-ui": "^1.0.0",
+    "@microsoft/signalr": "^8.0.0",
     "vue": "3.5.26",
-    "vue-router": "4.3.0"
+    "vue-router": "^4.3.0"
   }
 }

@@ -1,7 +1,7 @@
-import { ref, computed, watch, type Ref, type ComponentPublicInstance } from 'vue';
-import { useAccessibilityPreferences } from './useAccessibilityPreferences';
-import { useAnimationFrame } from './useAnimationFrame';
-import { useElementVisibility } from './useElementVisibility';
+import { ref, computed, watch, type Ref, type ComponentPublicInstance } from "vue";
+import { useAccessibilityPreferences } from "./useAccessibilityPreferences";
+import { useAnimationFrame } from "./useAnimationFrame";
+import { useElementVisibility } from "./useElementVisibility";
 
 export function useCountUp(
     targetValue: Ref<number>,

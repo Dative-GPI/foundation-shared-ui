@@ -1,11 +1,11 @@
 <template>
   <FSDataTable
     :items="serviceAccountOrganisations"
-    :itemTo="$props.itemTo"
+    :itemTo="props.itemTo"
     :loading="fetchingServiceAccountOrganisations"
-    :selectable="$props.selectable"
-    :tableCode="$props.tableCode"
-    :modelValue="$props.modelValue"
+    :selectable="props.selectable"
+    :tableCode="props.tableCode"
+    :modelValue="props.modelValue"
     @update:modelValue="$emit('update:modelValue', $event)"
     v-bind="$attrs"
   >
@@ -68,8 +68,8 @@
     >
       <FSServiceAccountOrganisationTileUI
         :key="index"
-        :to="$props.itemTo && $props.itemTo(item)"
-        :selectable="$props.selectable"
+        :to="props.itemTo && props.itemTo(item)"
+        :selectable="props.selectable"
         :modelValue="isSelected(item.id)"
         @update:modelValue="toggleSelect(item)"
         v-bind="item"
@@ -81,7 +81,7 @@
   <script lang="ts">
 import type { PropType} from "vue";
 import { defineComponent, watch } from "vue";
-import type { RouteLocation } from "vue-router";
+import type { RouteLocationRaw } from "vue-router";
 import _ from "lodash";
   
 import type { ServiceAccountOrganisationFilters, ServiceAccountOrganisationInfos } from "@dative-gpi/foundation-core-domain/models";
@@ -116,7 +116,7 @@ export default defineComponent({
       default: null
     },
     itemTo: {
-      type: Function as PropType<(item: ServiceAccountOrganisationInfos) => Partial<RouteLocation>>,
+      type: Function as PropType<(item: ServiceAccountOrganisationInfos) => RouteLocationRaw>,
       required: false
     },
     selectable: {
@@ -140,11 +140,12 @@ export default defineComponent({
   
     watch(() => props.serviceAccountOrganisationsFilters, (next, previous) => {
       if ((!next && !previous) || !_.isEqual(next, previous)) {
-        getManyServiceAccountOrganisations(props.serviceAccountOrganisationsFilters ?? undefined);
+        getManyServiceAccountOrganisations(props.serviceAccountOrganisationsFilters);
       }
     }, { immediate: true });
   
     return {
+      props,
       fetchingServiceAccountOrganisations,
       serviceAccountOrganisations,
       userValidityLabel,

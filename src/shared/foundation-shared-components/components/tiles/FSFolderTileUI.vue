@@ -4,7 +4,7 @@
     :iconBackgroundColor="color"
     :bottomColor="color"
     :iconBorder="false"
-    :icon="$props.icon"
+    :icon="props.icon"
     v-bind="$attrs"
   >
     <template
@@ -15,7 +15,7 @@
       >
         <FSEntityCountBadge
           :label="$tr('ui.common.folders', 'Folders')"
-          :count="$props.recursiveFoldersIds?.length ?? 0"
+          :count="props.recursiveFoldersIds?.length ?? 0"
           :color="ColorEnum.Primary"
         />
         <FSEntityCountBadge
@@ -33,7 +33,7 @@ import { computed, defineComponent, type PropType } from "vue";
 
 import { type ColorBase, ColorEnum } from "@dative-gpi/foundation-shared-components/models";
 
-import FSEntityCountBadge from './FSEntityCountBadge.vue';
+import FSEntityCountBadge from "./FSEntityCountBadge.vue";
 import FSSimpleTileUI from "./FSSimpleTileUI.vue";
 import FSCol from "../FSCol.vue";
 
@@ -84,6 +84,7 @@ export default defineComponent({
     });
 
     return {
+      props,
       color,
       dashboardCount,
       ColorEnum

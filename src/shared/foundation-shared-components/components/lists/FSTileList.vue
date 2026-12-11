@@ -3,12 +3,12 @@
     gap="12px"
   >
     <FSRow
-      v-if="$props.searchable || $slots.action"
+      v-if="props.searchable || $slots.action"
       :wrap="false"
       align="center-left"
     >
       <FSSearchField
-        v-if="$props.searchable"
+        v-if="props.searchable"
         :hideHeader="true"
         :modelValue="actualSearch"
         @update:modelValue="onSearch"
@@ -18,13 +18,13 @@
       />
     </FSRow>
     <FSFadeOut
-      v-if="$props.direction == ListDirections.Column"
-      :maxHeight="$props.maxHeight"
+      v-if="props.direction == ListDirections.Column"
+      :maxHeight="props.maxHeight"
       :maskHeight="0"
     >
       <FSCol>
         <template
-          v-if="$props.loading"
+          v-if="props.loading"
         >
           <FSLoader
             v-for="i in 4"
@@ -42,7 +42,7 @@
           >
             <slot
               name="item.tile"
-              v-bind="{ index, item, direction: $props.direction, toggleSelect }"
+              v-bind="{ index, item, direction: props.direction, toggleSelect }"
             >
               <FSSimpleTileUI
                 :key="index"
@@ -51,9 +51,9 @@
                 :code="item.code"
                 :icon="item.icon"
                 :imageId="item.imageId"
-                :selectable="$props.selectable"
+                :selectable="props.selectable"
                 width="fill"
-                v-bind="$props.tileProps ? $props.tileProps(item) : undefined"
+                v-bind="props.tileProps ? props.tileProps(item) : undefined"
                 :modelValue="isSelected(item.id)"
                 @update:modelValue="toggleSelect(item)"
               />
@@ -66,7 +66,7 @@
       v-else
     >
       <template
-        v-if="$props.loading"
+        v-if="props.loading"
       >
         <FSLoader
           v-for="i in 4"
@@ -84,7 +84,7 @@
         >
           <slot
             name="item.tile"
-            v-bind="{ index, item, direction: $props.direction, toggleSelect }"
+            v-bind="{ index, item, direction: props.direction, toggleSelect }"
           >
             <FSSimpleTileUI
               :key="index"
@@ -93,8 +93,8 @@
               :code="item.code"
               :icon="item.icon"
               :imageId="item.imageId"
-              :selectable="$props.selectable"
-              v-bind="$props.tileProps ? $props.tileProps(item) : undefined"
+              :selectable="props.selectable"
+              v-bind="props.tileProps ? props.tileProps(item) : undefined"
               :modelValue="isSelected(item.id)"
               @update:modelValue="toggleSelect(item)"
             />
@@ -113,7 +113,7 @@ import { ListDirections } from "@dative-gpi/foundation-shared-domain/enums";
 import { filterItems } from "../../utils";
 
 import FSCol from "../FSCol.vue";
-import FSLoader from '../FSLoader.vue';
+import FSLoader from "../FSLoader.vue";
 import FSFadeOut from "../FSFadeOut.vue";
 import FSSlideGroup from "../FSSlideGroup.vue"
 import FSSearchField from "../fields/FSSearchField.vue";
@@ -156,12 +156,12 @@ export default defineComponent({
       default: false
     },
     maxHeight: {
-      type: [Array, String, Number] as PropType<string[] | number[] | string | number | null | undefined>,
+      type: [Array, String, Number] as PropType<string[] | number[] | string | number | null>,
       required: false,
-      default: undefined
+      default: null
     },
     direction: {
-      type: String as PropType<ListDirections | undefined>,
+      type: String as PropType<ListDirections>,
       required: false,
       default: ListDirections.Column
     },
@@ -201,7 +201,8 @@ export default defineComponent({
       return filterItems(props.items, actualSearch.value);
     });
 
-    const onSearch = (value: string) => {
+    // `null` : recherche effacée.
+    const onSearch = (value: string | null) => {
       if(props.disableFilter) {
         emit("update:search", value);
       } else {
@@ -241,6 +242,7 @@ export default defineComponent({
     }, { immediate: true });
 
     return {
+      props,
       actualSearch,
       filteredItems,
       ListDirections,

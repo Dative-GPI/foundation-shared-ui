@@ -3,8 +3,8 @@
     defaultMode="iterator"
     :loading="fetchingDataDefinitions"
     :items="dataDefinitions"
-    :tableCode="$props.tableCode"
-    :modelValue="$props.modelValue"
+    :tableCode="props.tableCode"
+    :modelValue="props.modelValue"
     @update:modelValue="$emit('update:modelValue', $event)"
     v-bind="$attrs"
   >
@@ -98,7 +98,7 @@ export default defineComponent({
       default: null
     },
     dataDefinitionFilters: {
-      type: Object as PropType<DataDefinitionFilters>,
+      type: Object as PropType<DataDefinitionFilters | null>,
       required: false,
       default: null
     },
@@ -123,6 +123,7 @@ export default defineComponent({
     }, { immediate: true });
 
     return {
+      props,
       fetchingDataDefinitions,
       dataDefinitions,
       CardVariants,

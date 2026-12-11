@@ -2,9 +2,9 @@ import { DeviceConnectivityDetails, type DeviceConnectivityDetailsDTO } from "..
 import { DeviceStatusDetails, type DeviceStatusDetailsDTO } from "../deviceStatuses/deviceStatusDetails";
 import { DeviceOrganisationAlert, type DeviceOrganisationAlertDTO } from "./deviceOrganisationAlert";
 import { ModelStatusInfos, type ModelStatusInfosDTO } from "../modelStatuses/modelStatusInfos";
-import { type EntityType } from '@dative-gpi/foundation-shared-domain/enums';
+import { type EntityType } from "@dative-gpi/foundation-shared-domain/enums";
 import { PathCrumb, type PathCrumbDTO } from "../shared/pathCrumb";
-import { Address, type AddressDTO } from '@dative-gpi/foundation-shared-domain';
+import { Address, type AddressDTO } from "@dative-gpi/foundation-shared-domain";
 import { SubgroupingInfos } from "../subgroupings";
 
 export class DeviceOrganisationInfos {

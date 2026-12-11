@@ -1,7 +1,14 @@
-import type { Meta, StoryObj } from '@storybook/vue3';
+import { h } from "vue";
+import type { Meta, StoryObj } from '@storybook/vue3-vite';
+import { expect, fn, within } from "storybook/test";
+import { MagicFieldType } from "@dative-gpi/foundation-shared-domain/enums";
 
 import FSMagicField from "@dative-gpi/foundation-core-components/components/fields/FSMagicField.vue";
-import FSCol from "@dative-gpi/foundation-shared-components/components/FSCol.vue";
+
+import MagicFieldVariations from "./examples/MagicFieldVariations.vue";
+import MagicFieldVariationsSource from "./examples/MagicFieldVariations.vue?raw";
+import MagicFieldSelects from "./examples/MagicFieldSelects.vue";
+import MagicFieldSelectsSource from "./examples/MagicFieldSelects.vue?raw";
 
 const meta = {
   title: 'Core/Components/Input fields/MagicField',
@@ -15,224 +22,51 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Variations: Story = {
+export const Default: Story = {
   args: {
-    args: {
-      value1: "",
-      value2: "",
-      value3: "",
-      value4: "",
-      value5: "",
-      value6: "",
-      value7: null,
-      value8: null,
-      value9: null,
-    }
-  },
-  render: (args, { argTypes }) => ({
-    components: { FSMagicField, FSCol },
-    props: Object.keys(argTypes),
-    setup() {
-      return { ...args };
-    },
-    template: `
-    <FSCol>
-      <FSMagicField
-        label="Number field"
-        :type="1"
-        v-model="args.value1"
-      />
-      <div style="width: 100%; border-bottom: 2px dotted lightgrey" />
-      <FSMagicField
-        label="Switch"
-        :type="2"
-        v-model="args.value2"
-      />
-      <div style="width: 100%; border-bottom: 2px dotted lightgrey" />
-      <FSMagicField
-        label="Text field"
-        :type="3"
-        v-model="args.value3"
-      />
-      <div style="width: 100%; border-bottom: 2px dotted lightgrey" />
-      <FSMagicField
-        label="Date time field"
-        :type="4"
-        v-model="args.value4"
-      />
-      <div style="width: 100%; border-bottom: 2px dotted lightgrey" />
-      <FSMagicField
-        label="Icon field"
-        :type="5"
-        v-model="args.value5"
-      />
-      <div style="width: 100%; border-bottom: 2px dotted lightgrey" />
-      <FSMagicField
-        label="Time field"
-        :type="6"
-        v-model="args.value6"
-      />
-      <div style="width: 100%; border-bottom: 2px dotted lightgrey" />
-      <FSMagicField
-        label="Time step field"
-        :type="7"
-        v-model="args.value7"
-      />
-      {{ args.value7 }}
-      <div style="width: 100%; border-bottom: 2px dotted lightgrey" />
-      <FSMagicField
-        label="Plot per field"
-        :type="8"
-        v-model="args.value8"
-      />
-      {{ args.value8 }}
-      <div style="width: 100%; border-bottom: 2px dotted lightgrey" />
-      <FSMagicField
-        label="Plot per field with showSelector=false"
-        :type="8"
-        :showSelector="false"
-        v-model="args.value9"
-      />
-    </FSCol>`
-  })
+    label: "Number field",
+    type: MagicFieldType.NumberField
+  }
+};
+
+export const Variations: Story = {
+  render: () => h(MagicFieldVariations),
+  parameters: { controls: { disable: true }, docs: { source: { code: MagicFieldVariationsSource } } }
 }
 
 export const Selects: Story = {
-  args: {
-    args: {
-      value1: "",
-      allowedValues1: [{
-        value: 1,
-        label: "one"
-      }, {
-        value: 2,
-        label: "two"
-      }, {
-        value: 3
-      }],
-      value2: "",
-      allowedValues2: [{
-        value: false,
-        label: "I don't think so"
-      }, {
-        value: true
-      }],
-      value3: "",
-      allowedValues3: [{
-        value: "value a",
-        label: "Label A"
-      }, {
-        value: "value b",
-        label: "Label B"
-      }, {
-        value: "value c"
-      }],
-      value4: "",
-      allowedValues4: [{
-        value: 1704067200000,
-        label: "First of January 2024"
-      }, {
-        value: 567993600000,
-        label: "A long time ago"
-      }, {
-        value: 1735689600000
-      }],
-      value5: "",
-      allowedValues5: [{
-        value: "mdi-account",
-        label: "Account icon"
-      }, {
-        value: "mdi-account-circle"
-      }],
-      value6: "",
-      allowedValues6: [{
-        value: 900,
-        label: "Quarter hour"
-      }, {
-        value: 1800
-      }, {
-        value: 7200
-      }],
-      value7: null,
-      allowedValues7: [
-        {
-          value: { value: 15, unit: 3 },
-          label: "Quarter hour"
-        },
-        {
-          value: { value: 30, unit: 3 }
-        },
-        {
-          value: { value: 3, unit: 4 }
-        },
-        {
-          value: { value: 1, unit: 5 }
-        }
-      ],
-      value8: 3
-    }
-  },
-  render: (args, { argTypes }) => ({
-    components: { FSMagicField, FSCol },
-    props: Object.keys(argTypes),
-    setup() {
-      return { ...args };
-    },
-    template: `
-      <FSCol>
-        <FSMagicField
-          label="Number field"
-          :type="1"
-          :useOnlyAllowedValues="true"
-          :allowedValues="args.allowedValues1"
-          v-model="args.value1"
-        />
-        <div style="width: 100%; border-bottom: 2px dotted lightgrey" />
-        <FSMagicField
-          label="Switch"
-          :type="2"
-          :useOnlyAllowedValues="true"
-          :allowedValues="args.allowedValues2"
-          v-model="args.value2"
-        />
-        <div style="width: 100%; border-bottom: 2px dotted lightgrey" />
-        <FSMagicField
-          label="Text field"
-          :type="3"
-          :useOnlyAllowedValues="true"
-          :allowedValues="args.allowedValues3"
-          v-model="args.value3"
-        />
-        <div style="width: 100%; border-bottom: 2px dotted lightgrey" />
-        <FSMagicField
-          label="Date time field"
-          :type="4"
-          :useOnlyAllowedValues="true"
-          :allowedValues="args.allowedValues4"
-          v-model="args.value4"
-        />
-        <div style="width: 100%; border-bottom: 2px dotted lightgrey" />
-        <FSMagicField
-          label="Icon field"
-          :type="5"
-          :useOnlyAllowedValues="true"
-          :allowedValues="args.allowedValues5"
-          v-model="args.value5"
-        />
-        <div style="width: 100%; border-bottom: 2px dotted lightgrey" />
-        <FSMagicField
-          label="Time field"
-          :type="6"
-          :useOnlyAllowedValues="true"
-          :allowedValues="args.allowedValues6"
-          v-model="args.value6"
-        />
-        <div style="width: 100%; border-bottom: 2px dotted lightgrey" />
-        <FSMagicField
-          label="Time step field"
-          :type="7"
-          v-model="args.value7"
-        />
-      </FSCol>`
-  })
+  render: () => h(MagicFieldSelects),
+  parameters: { controls: { disable: true }, docs: { source: { code: MagicFieldSelectsSource } } }
 }
+
+// Un nombre vidé émet `null`, une fois (le champ levait une exception en continuant avec `null.toString()`).
+export const EmptiedNumberEmitsNull: Story = {
+  args: {
+    type: MagicFieldType.NumberField,
+    modelValue: "3",
+    "onUpdate:modelValue": fn()
+  },
+  play: async ({ canvas, userEvent, args }) => {
+    await userEvent.clear(await canvas.findByDisplayValue("3"));
+    await expect(args["onUpdate:modelValue"]).toHaveBeenCalledTimes(1);
+    await expect(args["onUpdate:modelValue"]).toHaveBeenLastCalledWith(null);
+  }
+};
+
+// Variable d'un modèle de tableau de bord : sans groupement, le champ ne choisit que le mode, et « Personalized » est
+// émis avec un groupement `null`, choisi ensuite dans chaque tableau de bord (FSPlotPerField n'émettrait rien).
+export const PlotPerWithoutGrouping: Story = {
+  args: {
+    type: MagicFieldType.PlotPerField,
+    showGroupingAutocomplete: false,
+    modelValue: JSON.stringify({ plotPer: 2, groupingId: null }),
+    "onUpdate:modelValue": fn()
+  },
+  play: async ({ canvas, canvasElement, userEvent, args }) => {
+    await userEvent.click(await canvas.findByRole("combobox"));
+    // Les éléments du menu de FSAutocompleteField n'ont pas le rôle `option` : on les trouve par leur texte.
+    await userEvent.click(await within(canvasElement.ownerDocument.body).findByText("Personalized"));
+    await expect(args["onUpdate:modelValue"]).toHaveBeenCalledTimes(1);
+    await expect(args["onUpdate:modelValue"]).toHaveBeenLastCalledWith(JSON.stringify({ plotPer: 6, groupingId: null }));
+  }
+};

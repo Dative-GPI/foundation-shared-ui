@@ -1,9 +1,9 @@
 <template>
   <FSChipGroup
-    v-if="$props.subgroupings && $props.subgroupings.length > 0"
-    :items="$props.subgroupings"
-    :maxItems="$props.maxItems"
-    :variant="$props.variant"
+    v-if="props.subgroupings && props.subgroupings.length > 0"
+    :items="props.subgroupings"
+    :maxItems="props.maxItems"
+    :variant="props.variant"
   >
     <template
       #item.chip="{ item }"
@@ -14,7 +14,7 @@
         :groupingColor="item.groupingColor"
         :label="item.label"
         :icon="item.icon"
-        :to="$props.itemTo ? $props.itemTo(item) : null"
+        :to="props.itemTo ? props.itemTo(item) : null"
       />
     </template>
   </FSChipGroup>
@@ -23,7 +23,7 @@
 <script lang="ts">
 import type { PropType} from "vue";
 import { defineComponent } from "vue";
-import { type RouteLocation } from "vue-router";
+import { type RouteLocationRaw } from "vue-router";
 
 import type { SubgroupingInfos } from "@dative-gpi/foundation-core-domain/models";
 
@@ -43,7 +43,7 @@ export default defineComponent({
       required: true
     },
     itemTo: {
-      type: Function as PropType<(item: SubgroupingInfos) => Partial<RouteLocation>>,
+      type: Function as PropType<(item: SubgroupingInfos) => RouteLocationRaw>,
       required: false
     },
     maxItems: {
@@ -56,6 +56,11 @@ export default defineComponent({
       required: false,
       default: ChipGroupVariants.Menu
     },
+  },
+  setup(props) {
+    return {
+      props
+    };
   }
 });
 </script>

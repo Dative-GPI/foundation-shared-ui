@@ -1,6 +1,10 @@
-import type { Meta, StoryObj } from '@storybook/vue3';
+import { h } from "vue";
+import type { Meta, StoryObj } from '@storybook/vue3-vite';
 
 import FSCardPlaceholder from "@dative-gpi/foundation-shared-components/components/FSCardPlaceholder.vue";
+
+import CardPlaceholderVariations from "./examples/CardPlaceholderVariations.vue";
+import CardPlaceholderVariationsSource from "./examples/CardPlaceholderVariations.vue?raw";
 
 const meta = {
   title: 'Shared/Components/CardPlaceholder',
@@ -14,16 +18,14 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
+export const Default: Story = {
+  args: {
+    icon: "mdi-plus-circle-outline",
+    label: "Click here to start"
+  }
+};
+
 export const Variations: Story = {
-  render: () => ({
-    components: { FSCardPlaceholder },
-    template: `
-    <div style="display: flex; flex-direction: column; gap: 10px;">
-        <FSCardPlaceholder
-            icon="mdi-plus-circle-outline"
-            label="Click here to start"
-            @click="console.log('clicked')"
-        />
-    </div>`
-  })
+  render: () => h(CardPlaceholderVariations),
+  parameters: { controls: { disable: true }, docs: { source: { code: CardPlaceholderVariationsSource } } }
 }

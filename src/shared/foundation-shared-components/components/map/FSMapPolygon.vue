@@ -3,19 +3,19 @@
 </template>
 
 <script lang="ts">
-import { inject, type PropType, onMounted, type Ref, watch, ref, onUnmounted } from 'vue';
+import { inject, type PropType, onMounted, type Ref, watch, ref, shallowRef, onUnmounted } from "vue";
 
-import { type Map, type LatLng, type Polygon, type FeatureGroup, polygon } from 'leaflet';
+import { type Map, type LatLng, type Polygon, type FeatureGroup, polygon } from "leaflet";
 
 import { useColors } from "../../composables";
-import { FEATUREGROUP, MAP } from './keys';
+import { FEATUREGROUP, MAP } from "./keys";
 
 export default {
-  name: 'FSMapPolygon',
+  name: "FSMapPolygon",
   props: {
     color: {
       type: String,
-      default: 'primary',
+      default: "primary",
       required: false
     },
     latlngs: {
@@ -23,21 +23,21 @@ export default {
       required: true
     }
   },
-  emits: ['click'],
+  emits: ["click"],
   setup(props, { emit }) {
     const map = inject<Ref<Map | null>>(MAP);
     const featureGroup = inject<Ref<FeatureGroup | null>>(FEATUREGROUP, ref(null));
 
     const { getColors } = useColors();
 
-    const lastPolygon = ref<Polygon | null>(null); 
+    const lastPolygon = shallowRef<Polygon | null>(null); 
 
     if(!map) {
-      throw new Error('FSMapTileLayer must be used inside a FSMap component');
+      throw new Error("FSMapTileLayer must be used inside a FSMap component");
     }
 
     if(!map.value) {
-      throw new Error('FSMapTileLayer must be used inside a FSMap component with a map');
+      throw new Error("FSMapTileLayer must be used inside a FSMap component with a map");
     }
 
     const updatePolygon = () => {
@@ -47,9 +47,9 @@ export default {
 
       if(lastPolygon.value) {
         if(featureGroup && featureGroup.value) {
-          featureGroup.value.removeLayer(lastPolygon.value as Polygon);
+          featureGroup.value.removeLayer(lastPolygon.value);
         } else {
-          map.value.removeLayer(lastPolygon.value as Polygon);
+          map.value.removeLayer(lastPolygon.value);
         }
       }
 
@@ -58,11 +58,11 @@ export default {
         color: color,
         fillColor: color + "50",
         fillOpacity: 0.5,
-        className: 'fs-map-area',
+        className: "fs-map-area",
       })
       
-      lastPolygon.value.on('click', (e) => {
-        emit('click', e);
+      lastPolygon.value.on("click", (e) => {
+        emit("click", e);
       });
       
       if(featureGroup && featureGroup.value) {

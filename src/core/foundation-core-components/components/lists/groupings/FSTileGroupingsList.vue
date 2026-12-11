@@ -2,8 +2,8 @@
   <FSTileList
     :items="groupings"
     :loading="fetching"
-    :selectable="$props.selectable"
-    :modelValue="$props.modelValue"
+    :selectable="props.selectable"
+    :modelValue="props.modelValue"
     @update:modelValue="$emit('update:modelValue', $event)"
     v-bind="$attrs"
   >
@@ -17,8 +17,8 @@
         :code="item.code"
         :subgroupingCount="item.subgroupingCount"
         :width="direction === ListDirections.Column ? 'fill' : undefined"
-        :selectable="$props.selectable"
-        :modelValue="($props.modelValue ?? []).includes(item.id)"
+        :selectable="props.selectable"
+        :modelValue="(props.modelValue ?? []).includes(item.id)"
         @update:modelValue="toggleSelect(item)"
       />
     </template>
@@ -70,6 +70,7 @@ export default defineComponent({
     watch(() => props.groupingFilters, fetch, { immediate: true });
 
     return {
+      props,
       groupings,
       fetching,
       ListDirections

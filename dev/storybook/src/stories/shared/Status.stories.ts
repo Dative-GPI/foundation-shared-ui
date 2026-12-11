@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/vue3';
+import type { Meta, StoryObj } from '@storybook/vue3-vite';
 
 import FSStatus from "@dative-gpi/foundation-shared-components/components/deviceOrganisations/FSStatus.vue";
 import type { FSDeviceStatusGroup, FSModelStatus } from '@dative-gpi/foundation-shared-components/models';
@@ -39,9 +39,9 @@ export const Default: Story = {
     size: '32',
     padding: '8px',
   },
-  render: (args, { argTypes }) => ({
+  render: (args) => ({
     components: { FSStatus },
-    props: Object.keys(argTypes),
+    props: Object.keys(args),
     setup() {
       return { args };
     },

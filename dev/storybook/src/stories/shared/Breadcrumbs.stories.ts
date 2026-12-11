@@ -1,6 +1,10 @@
-import type { Meta, StoryObj } from '@storybook/vue3';
+import { h } from "vue";
+import type { Meta, StoryObj } from '@storybook/vue3-vite';
 
 import FSBreadcrumbs from "@dative-gpi/foundation-shared-components/components/FSBreadcrumbs.vue";
+
+import BreadcrumbsStandard from "./examples/BreadcrumbsStandard.vue";
+import BreadcrumbsStandardSource from "./examples/BreadcrumbsStandard.vue?raw";
 
 const meta = {
   title: 'Shared/Components/Breadcrumbs',
@@ -14,37 +18,17 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Standard: Story = {
+export const Default: Story = {
   args: {
-    args: {
-      items1: [
-        { title: "First (clickable)", disabled: false, to: "/first" },
-        { title: "Second (disabled)", disabled: true },
-        { title: "Third (clickable)", disabled: false, to: "/third" },
-        { title: "Last (active)", disabled: true }
-      ],
-      items2: [
-        { title: "First",  disabled: false, to: "/first" },
-        { title: "Second", disabled: true },
-        { title: "Last with a really long name", disabled: true }
-      ],
-      items3: [
-        { title: "First", disabled: false, to: "/first" },
-        { title: "Second with a really long name", disabled: true },
-        { title: "Last", disabled: true }
-      ]
-    }
-  },
-  render: (args, { argTypes }) => ({
-    components: { FSBreadcrumbs },
-    props: Object.keys(argTypes),
-    setup() {
-      return { ...args };
-    },
-    template: `
-        <Breadcrumbs :items="args.items1" />
-        <Breadcrumbs :items="args.items2" />
-        <Breadcrumbs :items="args.items3" />
-    `,
-  })
+    items: [
+      { title: "First", disabled: false, to: "/first" },
+      { title: "Second", disabled: false, to: "/second" },
+      { title: "Last", disabled: true }
+    ]
+  }
+};
+
+export const Standard: Story = {
+  render: () => h(BreadcrumbsStandard),
+  parameters: { controls: { disable: true }, docs: { source: { code: BreadcrumbsStandardSource } } }
 };

@@ -1,9 +1,9 @@
 <template>
   <FSLoadTile
     v-if="getting"
-    :selectable="$props.selectable"
-    :modelValue="$props.modelValue"
-    @update:modelValue="(value) => $emit('update:modelValue', value)"
+    :selectable="props.selectable"
+    :modelValue="props.modelValue"
+    @update:modelValue="$emit('update:modelValue', $event)"
   />
   <FSFolderTileUI
     v-else-if="entity"
@@ -13,16 +13,17 @@
     :imageId="entity.imageId"
     :bottomColor="entity.colors"
     :recursiveFoldersIds="entity.recursiveFoldersIds"
-    :recursiveDashboardsIds="entity.recursiveDashboardsIds"
-    :selectable="$props.selectable"
-    :modelValue="$props.modelValue"
-    @update:modelValue="(value) => $emit('update:modelValue', value)"
+    :recursiveDashboardOrganisationsIds="entity.recursiveDashboardOrganisationsIds"
+    :recursiveDashboardShallowsIds="entity.recursiveDashboardShallowsIds"
+    :selectable="props.selectable"
+    :modelValue="props.modelValue"
+    @update:modelValue="$emit('update:modelValue', $event)"
     v-bind="$attrs"
   />
 </template>
 
 <script lang="ts">
-import { defineComponent, onMounted, watch } from "vue";
+import { defineComponent, watch } from "vue";
 
 import { useFolder } from "@dative-gpi/foundation-core-services/composables";
 
@@ -51,18 +52,16 @@ export default defineComponent({
       default: true
     }
   },
+  emits: ["update:modelValue"],
   setup(props) {
     const { get, getting, entity } = useFolder();
 
-    onMounted(() => {
-      get(props.folderId);
-    });
-
     watch(() => props.folderId, () => {
       get(props.folderId);
-    });
+    }, { immediate: true });
 
     return {
+      props,
       getting,
       entity
     };

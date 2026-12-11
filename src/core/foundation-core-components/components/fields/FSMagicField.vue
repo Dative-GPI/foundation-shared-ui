@@ -1,7 +1,7 @@
 <template>
   <component
-    v-if="!$props.useOnlyAllowedValues"
-    :is="get($props.type)"
+    v-if="!props.useOnlyAllowedValues"
+    :is="fieldComponent"
     :modelValue="valueToInput"
     @update:modelValue="inputToValue"
     v-bind="{ ...$attrs, ...bindedProps }"
@@ -10,12 +10,12 @@
     v-else
     itemValue="value"
     :items="items"
-    :modelValue="$props.modelValue"
+    :modelValue="props.modelValue"
     @update:modelValue="$emit('update:modelValue', $event)"
     v-bind="$attrs"
   >
     <template
-      v-if="$props.type === MagicFieldType.IconField"
+      v-if="props.type === MagicFieldType.IconField"
       #selection="{ item }"
     >
       <FSRow
@@ -35,7 +35,7 @@
       </FSRow>
     </template>
     <template
-      v-if="$props.type === MagicFieldType.IconField"
+      v-if="props.type === MagicFieldType.IconField"
       #item-label="{ item }"
     >
       <FSRow
@@ -64,10 +64,11 @@ import { useTranslations as useTranslationsProvider } from "@dative-gpi/bones-ui
 
 import { useDateFormat } from "@dative-gpi/foundation-shared-services/composables";
 
-import { useMagicFieldProvider } from "@dative-gpi/foundation-core-services/composables";
+import { useMagicFieldProvider } from "@dative-gpi/foundation-core-components/composables";
 import { MagicFieldType } from "@dative-gpi/foundation-shared-domain/enums";
 import { getTimeBestString, timeStepToString } from "@dative-gpi/foundation-shared-components/utils";
 
+import FSSelectPlotPer from "@dative-gpi/foundation-shared-components/components/selects/FSSelectPlotPer.vue";
 import FSSelectField from "@dative-gpi/foundation-shared-components/components/fields/FSSelectField.vue";
 import FSIcon from "@dative-gpi/foundation-shared-components/components/FSIcon.vue";
 import FSSpan from "@dative-gpi/foundation-shared-components/components/FSSpan.vue";
@@ -106,6 +107,13 @@ export default defineComponent({
       type: Object as PropType<Record<string, any>>,
       required: false,
       default: () => ({})
+    },
+    // Type `PlotPerField` : sans groupement (variable d'un modèle de tableau de bord, dont le groupement est choisi
+    // dans chaque tableau de bord), le champ ne choisit que le mode et la valeur garde un groupement `null`.
+    showGroupingAutocomplete: {
+      type: Boolean,
+      required: false,
+      default: true
     }
   },
   emits: ["update:modelValue"],
@@ -113,6 +121,10 @@ export default defineComponent({
     const { epochToShortTimeFormat } = useDateFormat();
     const { $tr } = useTranslationsProvider();
     const { get } = useMagicFieldProvider();
+
+    const plotPerOnly = computed((): boolean => props.type === MagicFieldType.PlotPerField && !props.showGroupingAutocomplete);
+
+    const fieldComponent = computed(() => plotPerOnly.value ? FSSelectPlotPer : get(props.type));
 
     const items = computed(() => props.allowedValues.map((av) => ({
       value: av.value,
@@ -135,8 +147,9 @@ export default defineComponent({
         case MagicFieldType.Switch: 
           return props.modelValue === "true";
         case MagicFieldType.TimeStepField:
-        case MagicFieldType.PlotPerField:
           return JSON.parse(props.modelValue);
+        case MagicFieldType.PlotPerField:
+          return plotPerOnly.value ? JSON.parse(props.modelValue)?.plotPer ?? null : JSON.parse(props.modelValue);
         default:
           return props.modelValue;
       }
@@ -171,6 +184,7 @@ export default defineComponent({
     const inputToValue = (value: any) => {
       if (value == null) {
         emit("update:modelValue", null);
+        return;
       }
 
       switch (props.type) {
@@ -181,8 +195,10 @@ export default defineComponent({
           emit("update:modelValue", value.toString());
           break;
         case MagicFieldType.TimeStepField:
-        case MagicFieldType.PlotPerField:
           emit("update:modelValue", JSON.stringify(value));
+          break;
+        case MagicFieldType.PlotPerField:
+          emit("update:modelValue", JSON.stringify(plotPerOnly.value ? { plotPer: value, groupingId: null } : value));
           break;
         default:
           emit("update:modelValue", value);
@@ -193,21 +209,20 @@ export default defineComponent({
     const bindedProps = computed(() => {
       switch (props.type) {
         case MagicFieldType.PlotPerField:
-          return {
-            showSelector: props.meta.showSelector ?? true
-          }
+          return plotPerOnly.value ? {} : { hidePlotPer: props.meta.showSelector === false };
         default:
           return {};
       }
     });
 
     return {
+      props,
       MagicFieldType,
       valueToInput,
       bindedProps,
       items,
       inputToValue,
-      get
+      fieldComponent
     };
   },
 });

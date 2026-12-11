@@ -1,11 +1,11 @@
 <template>
   <FSDataTable
     :items="roleOrganisationTypes"
-    :itemTo="$props.itemTo"
+    :itemTo="props.itemTo"
     :loading="fetchingRoleOrganisations"
-    :selectable="$props.selectable"
-    :tableCode="$props.tableCode"
-    :modelValue="$props.modelValue"
+    :selectable="props.selectable"
+    :tableCode="props.tableCode"
+    :modelValue="props.modelValue"
     @update:modelValue="$emit('update:modelValue', $event)"
     v-bind="$attrs"
   >
@@ -54,7 +54,7 @@
 <script lang="ts">
 import type { PropType} from "vue";
 import { defineComponent, watch } from "vue";
-import type { RouteLocation } from "vue-router";
+import type { RouteLocationRaw } from "vue-router";
 import _ from "lodash";
 
 import type { RoleOrganisationTypeFilters, RoleOrganisationTypeInfos } from "@dative-gpi/foundation-core-domain/models";
@@ -88,7 +88,7 @@ export default defineComponent({
       default: null
     },
     itemTo: {
-      type: Function as PropType<(item: RoleOrganisationTypeInfos) => Partial<RouteLocation>>,
+      type: Function as PropType<(item: RoleOrganisationTypeInfos) => RouteLocationRaw>,
       required: false
     },
     selectable: {
@@ -112,11 +112,12 @@ export default defineComponent({
 
     watch(() => props.roleOrganisationTypesFilters, (next, previous) => {
       if ((!next && !previous) || !_.isEqual(next, previous)) {
-        getManyRoleOrganisationTypes(props.roleOrganisationTypesFilters ?? undefined);
+        getManyRoleOrganisationTypes(props.roleOrganisationTypesFilters);
       }
     }, { immediate: true });
 
     return {
+      props,
       fetchingRoleOrganisations,
       roleOrganisationTypes,
       userTypeLabel,

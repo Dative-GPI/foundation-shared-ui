@@ -1,11 +1,12 @@
-import type { Meta, StoryObj } from '@storybook/vue3';
+import { h } from "vue";
+import type { Meta, StoryObj } from '@storybook/vue3-vite';
 
 import FSIconField from "@dative-gpi/foundation-shared-components/components/fields/FSIconField.vue";
-import FSForm from "@dative-gpi/foundation-shared-components/components/FSForm.vue";
-import FSCol from "@dative-gpi/foundation-shared-components/components/FSCol.vue";
-import FSRow from "@dative-gpi/foundation-shared-components/components/FSRow.vue";
 
-import { IconRules } from "@dative-gpi/foundation-shared-components/models";
+import IconFieldVariations from "./examples/IconFieldVariations.vue";
+import IconFieldVariationsSource from "./examples/IconFieldVariations.vue?raw";
+import IconFieldRules from "./examples/IconFieldRules.vue";
+import IconFieldRulesSource from "./examples/IconFieldRules.vue?raw";
 
 const meta = {
   title: 'Shared/Components/Input fields/IconField',
@@ -18,85 +19,18 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Variations: Story = {
+export const Default: Story = {
   args: {
-    args: {
-      value1: "mdi-account",
-      value2: null,
-      value3: null,
-      value4: null
-    }
-  },
-  render: (args, { argTypes }) => ({
-    components: { FSIconField, FSCol },
-    props: Object.keys(argTypes),
-    setup() {
-      return { ...args };
-    },
-    template: `
-    <FSCol>
-      <FSIconField
-        label="Icon, primary active color, light button color"
-        v-model="args.value1"
-      />
-      <div style="width: 100%; border-bottom: 2px dotted lightgrey" />
-      <FSIconField
-        label="Icon, light active color, primary button color, with preselection"
-        buttonColor="primary"
-        activeColor="light"
-        :preSelection="['mdi-chef-hat', 'mdi-knife', 'mdi-stove', 'mdi-fridge-outline', 'mdi-food-steak', 'mdi-food-outline', 'mdi-food-halal', 'mdi-food-kosher']"
-        v-model="args.value2"
-      />
-      <div style="width: 100%; border-bottom: 2px dotted lightgrey" />
-      <FSIconField
-        label="Required icon, error active color, warning button color, with description"
-        description="Description for this field"
-        buttonColor="warning"
-        activeColor="error"
-        :required="true"
-        v-model="args.value3"
-      />
-      <div style="width: 100%; border-bottom: 2px dotted lightgrey" />
-      <FSIconField
-        label="Disabled icon, with description"
-        :maxWidth="null"
-        :disabled="true"
-        v-model="args.value4"
-      />
-    </FSCol>`
-  })
+    label: "Icon"
+  }
+};
+
+export const Variations: Story = {
+  render: () => h(IconFieldVariations),
+  parameters: { controls: { disable: true }, docs: { source: { code: IconFieldVariationsSource } } }
 }
 
 export const Rules: Story = {
-  args: {
-    args: {
-      valid: false,
-      value1: null,
-      rules: IconRules
-    }
-  },
-  render: (args, { argTypes }) => ({
-    components: { FSForm, FSIconField, FSCol, FSRow },
-    props: Object.keys(argTypes),
-    setup() {
-      return { ...args };
-    },
-    template: `
-    <FSForm v-model="args.valid">
-      <FSCol>
-        <FSRow>
-          <div class="text-body">
-            Form validity: {{ args.valid ?? "false" }}
-          </div>
-        </FSRow>
-        <div style="width: 100%; border-bottom: 2px dotted lightgrey" />
-        <FSIconField
-          label="Rules: required"
-          :rules="[args.rules.required()]"
-          :required="true"
-          v-model="args.value1"
-        />
-      </FSCol>
-    </FSForm>`
-  })
+  render: () => h(IconFieldRules),
+  parameters: { controls: { disable: true }, docs: { source: { code: IconFieldRulesSource } } }
 }

@@ -1,5 +1,5 @@
-import type { SubgroupingInfosDTO } from './subgroupingInfos';
-import { SubgroupingInfos } from './subgroupingInfos';
+import type { SubgroupingInfosDTO } from "./subgroupingInfos";
+import { SubgroupingInfos } from "./subgroupingInfos";
 
 export class SubgroupingDetails extends SubgroupingInfos {
   constructor(params: SubgroupingDetailsDTO) {

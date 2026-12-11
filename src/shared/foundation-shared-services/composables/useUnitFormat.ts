@@ -4,17 +4,18 @@ import { type FormattedQuantity } from "@dative-gpi/foundation-shared-domain/mod
 
 import { useAppLanguageCode } from "./app";
 
-export const useUnitFormat = (precision?: MaybeRefOrGetter<number | undefined>) => {
+export const useUnitFormat = (precision: MaybeRefOrGetter<number | null> = null) => {
   const { languageCode } = useAppLanguageCode();
 
   const numberFormatter = computed(() => {
     const decimals = toValue(precision);
     const locale = languageCode.value ?? "fr-FR";
 
-    return new Intl.NumberFormat(locale, {
+    // Sans précision, Intl choisit le nombre de décimales : on ne passe alors pas les options.
+    return new Intl.NumberFormat(locale, decimals != null ? {
       minimumFractionDigits: decimals,
       maximumFractionDigits: decimals,
-    });
+    } : {});
   });
 
   const format = (rawValue: MaybeRefOrGetter<number>, baseUnit: MaybeRefOrGetter<string>): FormattedQuantity => {

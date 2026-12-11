@@ -2,15 +2,15 @@
   <FSSwitch
     :maxWidth="null"
     :label="$tr('ui.widget.use-date-preset', 'Use a date preset from dashboard')"
-    :modelValue="$props.useDatePreset"
+    :modelValue="props.useDatePreset"
     @update:modelValue="$emit('update:useDatePreset', $event); $emit('update', { useDatePreset: $event })"
   />
   <FSSelectDashboardDatePreset
-    v-if="$props.useDatePreset"
+    v-if="props.useDatePreset"
     :maxWidth="null"
     :label="$tr('ui.widget.date-preset', 'Date preset')"
-    :items="$props.settings.datePresets"
-    :modelValue="$props.datePresetCode"
+    :items="props.settings.datePresets"
+    :modelValue="props.datePresetCode"
     @update:modelValue="$emit('update:datePresetCode', $event); $emit('update', { datePresetCode: $event })"
   />
   <template
@@ -19,8 +19,8 @@
     <FSTermField
       :maxWidth="null"
       :label="$tr('ui.widget.date-setting', 'Date setting')"
-      :startDate="$props.startDate"
-      :endDate="$props.endDate"
+      :startDate="props.startDate"
+      :endDate="props.endDate"
       @update:startDate="$emit('update:startDate', $event)"
       @update:endDate="$emit('update:endDate', $event)"
       @update="$emit('update', $event)"
@@ -57,12 +57,12 @@ export default defineComponent({
       default: "",
     },
     startDate: {
-      type: String,
+      type: String as PropType<string | null>,
       required: false,
       default: "now - 1d",
     },
     endDate: {
-      type: String,
+      type: String as PropType<string | null>,
       required: false,
       default: "now",
     }
@@ -74,5 +74,10 @@ export default defineComponent({
     "update:startDate",
     "update:endDate"
   ],
+  setup(props) {
+    return {
+      props
+    };
+  }
 });
 </script>

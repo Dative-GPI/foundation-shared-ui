@@ -1,22 +1,22 @@
 <template>
   <FSBaseField
-    :description="$props.description"
-    :hideHeader="$props.hideHeader"
-    :required="$props.required"
-    :disabled="$props.disabled"
-    :label="$props.label"
+    :description="props.description"
+    :hideHeader="props.hideHeader"
+    :required="props.required"
+    :disabled="props.disabled"
+    :label="props.label"
     :messages="messages"
-    :maxWidth="$props.maxWidth"
+    :maxWidth="props.maxWidth"
   >
     <FSRow>
       <FSRow
         :wrap="false"
       >
         <FSSelectField
-          :validationValue="$props.modelValue"
-          :disabled="$props.disabled"
+          :validationValue="props.modelValue"
+          :disabled="props.disabled"
           :validateOn="validateOn"
-          :rules="$props.rules"
+          :rules="props.rules"
           :items="daysItems"
           :hideHeader="true"
           :clearable="false"
@@ -24,7 +24,7 @@
           @update:modelValue="onChangeDayStart"
         />
         <FSClock
-          :disabled="$props.disabled"
+          :disabled="props.disabled"
           :color="ColorEnum.Light"
           :slider="false"
           :modelValue="startTime"
@@ -35,7 +35,7 @@
         :wrap="false"
       >
         <FSSelectField
-          :disabled="$props.disabled"
+          :disabled="props.disabled"
           :items="daysItems"
           :hideHeader="true"
           :clearable="false"
@@ -43,7 +43,7 @@
           @update:modelValue="onChangeDayEnd"
         />
         <FSClock
-          :disabled="$props.disabled"
+          :disabled="props.disabled"
           :color="ColorEnum.Light"
           :slider="false"
           :modelValue="endTime"
@@ -51,13 +51,13 @@
         />
       </FSRow>
       <FSSelectField
-        v-if="$props.showVariant"
+        v-if="props.showVariant"
         width="hug"
         :label="$tr('ui.common.type', 'Type')"
         :items="dateTypeItems"
         :hideHeader="true"
         :clearable="false"
-        :modelValue="modelValue?.variant ?? DateType.Local"
+        :modelValue="props.modelValue?.variant ?? DateType.Local"
         @update:modelValue="onUpdateVariant"
       />
     </FSRow>
@@ -101,8 +101,7 @@ export default defineComponent({
     },
     modelValue: {
       type: Object as PropType<DateTimeRange>,
-      required: true,
-      default: null
+      required: true
     },
     hideHeader: {
       type: Boolean,
@@ -120,7 +119,7 @@ export default defineComponent({
       default: () => []
     },
     messages: {
-      type: Array as PropType<string[]>,
+      type: Array as PropType<string[] | null>,
       required: false,
       default: null
     },
@@ -148,11 +147,11 @@ export default defineComponent({
     const dateTypeItems = [
       {
         id: DateType.Local,
-        label: $tr('ui.common.local', 'Local')
+        label: $tr("ui.common.local", "Local")
       },
       {
         id: DateType.UTC,
-        label: $tr('ui.common.utc', 'UTC')
+        label: $tr("ui.common.utc", "UTC")
       }
     ];
 
@@ -204,7 +203,7 @@ export default defineComponent({
           startDay: value,
           startHour: realTime.value.startHour,
           startMinute: realTime.value.startMinute,
-          endDay: props.modelValue.endDay == Days.AllDays ? value : realTime.value.endDay,
+          endDay: props.modelValue.endDay === Days.AllDays ? value : realTime.value.endDay,
           endHour: realTime.value.endHour,
           endMinute: realTime.value.endMinute,
           variant: realTime.value.variant
@@ -215,12 +214,12 @@ export default defineComponent({
 
 
     const onChangeHourStart = (value: number) => {
-      const innerHours = value ? Math.floor(value / (60 * 60 * 1000)) : 0;
-      const innerMinutes = value ? Math.floor((value % (60 * 60 * 1000)) / (60 * 1000)) : 0;
+      const hours = value ? Math.floor(value / (60 * 60 * 1000)) : 0;
+      const minutes = value ? Math.floor((value % (60 * 60 * 1000)) / (60 * 1000)) : 0;
       const t = {
         startDay: realTime.value.startDay,
-        startHour: innerHours,
-        startMinute: innerMinutes,
+        startHour: hours,
+        startMinute: minutes,
         endDay: realTime.value.endDay,
         endHour: realTime.value.endHour,
         endMinute: realTime.value.endMinute,
@@ -246,7 +245,7 @@ export default defineComponent({
       }
       else {
         const t = applyOffset({
-          startDay: props.modelValue.startDay == Days.AllDays ? value : realTime.value.startDay,
+          startDay: props.modelValue.startDay === Days.AllDays ? value : realTime.value.startDay,
           startHour: realTime.value.startHour,
           startMinute: realTime.value.startMinute,
           endDay: value,
@@ -259,16 +258,16 @@ export default defineComponent({
     };
 
     const onChangeHourEnd = (value: number) => {
-      const innerHours = value ? Math.floor(value / (60 * 60 * 1000)) : 0;
-      const innerMinutes = value ? Math.floor((value % (60 * 60 * 1000)) / (60 * 1000)) : 0;
+      const hours = value ? Math.floor(value / (60 * 60 * 1000)) : 0;
+      const minutes = value ? Math.floor((value % (60 * 60 * 1000)) / (60 * 1000)) : 0;
       if (realTime.value) {
         const t = {
           startDay: realTime.value.startDay,
           startHour: realTime.value.startHour,
           startMinute: realTime.value.startMinute,
           endDay: realTime.value.endDay,
-          endHour: innerHours,
-          endMinute: innerMinutes,
+          endHour: hours,
+          endMinute: minutes,
           variant: realTime.value.variant
         };
         const newTime = applyOffset(t, true);
@@ -290,6 +289,7 @@ export default defineComponent({
     };
 
     return {
+      props,
       dateTypeItems,
       validateOn,
       daysItems,

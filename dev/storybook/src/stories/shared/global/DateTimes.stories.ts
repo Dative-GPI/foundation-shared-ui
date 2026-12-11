@@ -1,4 +1,4 @@
-import type { StoryObj } from '@storybook/vue3';
+import type { StoryObj } from '@storybook/vue3-vite';
 
 import FSButton from "@dative-gpi/foundation-shared-components/components/FSButton.vue";
 import FSText from "@dative-gpi/foundation-shared-components/components/FSText.vue";
@@ -45,9 +45,9 @@ export const DefaultTheme: Story = {  args: {
         }
     }
   },
-  render: (args, { argTypes }) => ({
+  render: (args) => ({
     components: { FSCol, FSRow, FSButton, FSText },
-    props: Object.keys(argTypes),
+    props: Object.keys(args),
     setup() {
       return { ...args };
     },

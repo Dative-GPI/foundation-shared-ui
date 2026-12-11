@@ -1,7 +1,10 @@
-import type { Meta, StoryObj } from '@storybook/vue3';
+import { h } from "vue";
+import type { Meta, StoryObj } from '@storybook/vue3-vite';
 
 import FSAutocompleteTag from "@dative-gpi/foundation-shared-components/components/fields/FSAutocompleteTag.vue";
-import FSCol from "@dative-gpi/foundation-shared-components/components/FSCol.vue";
+
+import AutocompleteTagVariations from "./examples/AutocompleteTagVariations.vue";
+import AutocompleteTagVariationsSource from "./examples/AutocompleteTagVariations.vue?raw";
 
 const meta = {
   title: 'Shared/Components/Input fields/AutocompleteTag',
@@ -15,36 +18,13 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Variations: Story = {
+export const Default: Story = {
   args: {
-    args: {
-      items: [
-        {id: "1", label: "Alpha" , isCustom: false},
-        {id: "2", label: "Beta"  , isCustom: false},
-        {id: "3", label: "Charly", isCustom: false}
-      ],
-      value1: null,
-      value2: null
-    }
-  },
-  render: (args, { argTypes }) => ({
-    components: { FSAutocompleteTag, FSCol },
-    props: Object.keys(argTypes),
-    setup() {
-      return { ...args };
-    },
-    template: `
-    <FSCol>
-      <FSAutocompleteTag
-        label="Default items and new value"
-        :items="args.items"
-        v-model="args.value1"
-      />
-      <div style="width: 100%; border-bottom: 2px dotted lightgrey" />
-      <FSAutocompleteTag
-        label="New value"
-        v-model="args.value2"
-      />
-    </FSCol>`
-  })
+    label: "Tags"
+  }
+};
+
+export const Variations: Story = {
+  render: () => h(AutocompleteTagVariations),
+  parameters: { controls: { disable: true }, docs: { source: { code: AutocompleteTagVariationsSource } } }
 }

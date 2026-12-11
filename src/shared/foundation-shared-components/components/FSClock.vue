@@ -10,9 +10,9 @@
         type="number"
         hide-details
         :style="style"
-        :disabled="$props.disabled"
-        :readonly="$props.readonly"
-        :modelValue="innerHours.toString().padStart(2, '0')"
+        :disabled="props.disabled"
+        :readonly="props.readonly"
+        :modelValue="hours.toString().padStart(2, '0')"
         @update:modelValue="onChangeHours"
       />
       :
@@ -22,41 +22,43 @@
         type="number"
         hide-details
         :style="style"
-        :disabled="$props.disabled"
-        :readonly="$props.readonly"
-        :modelValue="innerMinutes.toString().padStart(2, '0')"
+        :disabled="props.disabled"
+        :readonly="props.readonly"
+        :modelValue="minutes.toString().padStart(2, '0')"
         @update:modelValue="onChangeMinutes"
       />
     </FSRow>
     <FSCol
-      v-if="$props.slider"
+      v-if="props.slider"
     >
       <FSSlider
         :label="$tr('ui.common.hours', 'Hours')"
-        :disabled="$props.disabled"
-        :readonly="$props.readonly"
-        :color="$props.color"
+        :disabled="props.disabled"
+        :readonly="props.readonly"
+        :color="props.color"
         :step="1"
         :max="23"
         :min="0"
-        v-model="innerHours"
+        :modelValue="hours"
+        @update:modelValue="onUpdateHours"
       />
       <FSSlider
         :label="$tr('ui.common.minutes', 'Minutes')"
-        :disabled="$props.disabled"
-        :readonly="$props.readonly"
-        :color="$props.color"
+        :disabled="props.disabled"
+        :readonly="props.readonly"
+        :color="props.color"
         :step="1"
         :max="59"
         :min="0"
-        v-model="innerMinutes"
+        :modelValue="minutes"
+        @update:modelValue="onUpdateMinutes"
       />
     </FSCol>
   </FSCol>
 </template>
 
 <script lang="ts">
-import { computed, defineComponent, type PropType, ref, type StyleValue, watch } from "vue";
+import { computed, defineComponent, type PropType, type StyleValue } from "vue";
 
 import { useBreakpoints, useColors } from "@dative-gpi/foundation-shared-components/composables";
 import { type ColorBase, ColorEnum } from "@dative-gpi/foundation-shared-components/models";
@@ -65,6 +67,9 @@ import { useDateFormat } from "@dative-gpi/foundation-shared-services/composable
 import FSSlider from "./FSSlider.vue";
 import FSCol from "./FSCol.vue";
 import FSRow from "./FSRow.vue";
+
+const MS_PER_MINUTE = 60 * 1000;
+const MS_PER_HOUR = 60 * MS_PER_MINUTE;
 
 export default defineComponent({
   name: "FSClock",
@@ -116,8 +121,10 @@ export default defineComponent({
     const lights = getColors(ColorEnum.Light);
     const darks = getColors(ColorEnum.Dark);
 
-    const innerHours = ref(0);
-    const innerMinutes = ref(0);
+    // Heures et minutes ont toujours une valeur : rien à garder localement, elles se lisent dans la valeur et chaque
+    // changement émet la nouvelle valeur.
+    const hours = computed((): number => props.modelValue ? Math.floor(props.modelValue / MS_PER_HOUR) : 0);
+    const minutes = computed((): number => props.modelValue ? Math.floor((props.modelValue % MS_PER_HOUR) / MS_PER_MINUTE) : 0);
 
     const style = computed((): StyleValue => {
       if (props.disabled) {
@@ -146,48 +153,38 @@ export default defineComponent({
       };
     });
 
+    const onUpdateHours = (value: number): void => {
+      emit("update:modelValue", value * MS_PER_HOUR + minutes.value * MS_PER_MINUTE);
+    };
+
+    const onUpdateMinutes = (value: number): void => {
+      emit("update:modelValue", hours.value * MS_PER_HOUR + value * MS_PER_MINUTE);
+    };
+
+    // Texte saisi : ignoré s'il n'est pas un nombre, borné sinon.
     const onChangeHours = (value: string): void => {
-      let number = parseInt(value);
-      if (isNaN(number) || !isFinite(number)) {
-        return;
+      const number = parseInt(value);
+      if (!isNaN(number)) {
+        onUpdateHours(Math.min(23, Math.max(0, number)));
       }
-      number = Math.min(23, Math.max(0, number));
-      innerHours.value = number;
     };
 
     const onChangeMinutes = (value: string): void => {
-      let number = parseInt(value);
-      if (isNaN(number) || !isFinite(number)) {
-        return;
+      const number = parseInt(value);
+      if (!isNaN(number)) {
+        onUpdateMinutes(Math.min(59, Math.max(0, number)));
       }
-      number = Math.min(59, Math.max(0, number));
-      innerMinutes.value = number;
     };
-
-    const reset = (): void => {
-      innerHours.value = props.modelValue ? Math.floor(props.modelValue / (60 * 60 * 1000)) : 0;
-      innerMinutes.value = props.modelValue ? Math.floor((props.modelValue % (60 * 60 * 1000)) / (60 * 1000)) : 0;
-    };
-
-    watch(() => props.modelValue, () => {
-      if (
-        innerHours.value !== (props.modelValue ? Math.floor(props.modelValue / (60 * 60 * 1000)) : 0) ||
-        innerMinutes.value !== (props.modelValue ? Math.floor((props.modelValue % (60 * 60 * 1000)) / (60 * 1000)) : 0)
-      ) {
-        reset();
-      }
-    }, { immediate: true });
-
-    watch([innerHours, innerMinutes], () => {
-      emit("update:modelValue", (innerHours.value * 60 * 60 * 1000) + (innerMinutes.value * 60 * 1000));
-    });
 
     return {
+      props,
       style,
-      innerHours,
-      innerMinutes,
+      hours,
+      minutes,
       onChangeHours,
       onChangeMinutes,
+      onUpdateHours,
+      onUpdateMinutes,
       epochToLongDateFormat
     };
   }

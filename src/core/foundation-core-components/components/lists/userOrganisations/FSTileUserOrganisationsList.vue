@@ -2,8 +2,8 @@
   <FSTileList
     :items="userOrganisations"
     :loading="fetching"
-    :selectable="$props.selectable"
-    :modelValue="$props.modelValue"
+    :selectable="props.selectable"
+    :modelValue="props.modelValue"
     @update:modelValue="$emit('update:modelValue', $event)"
     v-bind="$attrs"
   >
@@ -17,8 +17,8 @@
         :roleIcon="item.roleIcon"
         :admin="item.admin"
         :width="direction === ListDirections.Column ? 'fill' : undefined"
-        :selectable="$props.selectable"
-        :modelValue="($props.modelValue ?? []).includes(item.id)"
+        :selectable="props.selectable"
+        :modelValue="(props.modelValue ?? []).includes(item.id)"
         @update:modelValue="toggleSelect(item)"
       />
     </template>
@@ -59,6 +59,7 @@ export default defineComponent({
       default: false
     }
   },
+  emits: ["update:modelValue"],
   setup(props) {
     const { entities: userOrganisations, getMany, fetching } = useUserOrganisations();
 
@@ -69,6 +70,7 @@ export default defineComponent({
     watch(() => props.userOrganisationFilters, fetch, { immediate: true });
 
     return {
+      props,
       userOrganisations,
       fetching,
       ListDirections

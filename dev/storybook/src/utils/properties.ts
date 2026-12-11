@@ -31,7 +31,8 @@ function getControlType(propOptions: any): Record<string, any> {
   if (!propOptions?.type) return { type: "object" };
 
   const propTypeName = Array.isArray(propOptions.type)
-    ? propOptions.type.map((t: any) => t.name.toLowerCase()).join(",")
+    // `null` dans le tableau : la prop admet null (`[Function, null] as PropType<… | null>`), sans constructeur à nommer.
+    ? propOptions.type.filter((t: any) => t != null).map((t: any) => t.name.toLowerCase()).join(",")
     : propOptions.type.name.toLowerCase();
 
   if (propTypeName.includes("array")) return { type: "object" };
@@ -44,8 +45,9 @@ function getControlType(propOptions: any): Record<string, any> {
 
 
 export function addComponentEmits(component: any): Record<string, any> {
-  const emits = component.emits ?? [];
-  
+  // `emits` est un tableau de noms, ou un objet dont les clés sont les noms (événements typés et validés).
+  const emits: string[] = Array.isArray(component.emits) ? component.emits : Object.keys(component.emits ?? {});
+
   const argsTypes = emits.reduce((acc: Record<string, any>, emit: any) => {
     const onEvent = `on${emit.charAt(0).toUpperCase()}${emit.slice(1)}`;
     acc[onEvent] = {

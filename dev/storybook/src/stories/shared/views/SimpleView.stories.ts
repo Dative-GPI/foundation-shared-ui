@@ -1,4 +1,5 @@
-import type { Meta, StoryObj } from '@storybook/vue3';
+import { h } from "vue";
+import type { Meta, StoryObj } from '@storybook/vue3-vite';
 
 import FSSimpleView from "@dative-gpi/foundation-shared-components/components/views/FSSimpleView.vue";
 import FSButtonEdit from "@dative-gpi/foundation-shared-components/components/buttons/FSButtonEdit.vue";
@@ -6,7 +7,8 @@ import FSButtonRemove from "@dative-gpi/foundation-shared-components/components/
 import FSLoader from '@dative-gpi/foundation-shared-components/components/FSLoader.vue';
 import FSCol from '@dative-gpi/foundation-shared-components/components/FSCol.vue';
 
-import { ColorEnum } from '@dative-gpi/foundation-shared-components/models';
+import SimpleViewDefault from "./examples/SimpleViewDefault.vue";
+import SimpleViewDefaultSource from "./examples/SimpleViewDefault.vue?raw";
 
 const meta = {
   title: 'Shared/Components/views/SimpleView',
@@ -20,41 +22,9 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
-  args: {
-    title: 'MIZAR CDC',
-    breadcrumbs: [
-      { title: 'Lorem', to: '/' },
-      { title: 'MIZAR CDC', disabled: true }
-    ],
-  },
-  render: (args, { argTypes }) => ({
-    components: { FSSimpleView, FSButtonEdit, FSButtonRemove, FSLoader, FSCol },
-    props: Object.keys(argTypes),
-    setup() { 
-      return { args };
-    },
-    template: `
-      <FSSimpleView v-bind="args">
-        <template #toolbar>
-          <FSButtonEdit />
-          <FSButtonRemove />
-        </template>
-
-        <FSCol gap="32px">
-          <template v-for="n in 5" :key="n">
-            <FSCol gap="16px">
-              <FSLoader variant="text-h3" />
-              <FSCol>
-                <FSLoader v-for="j in 4" variant="text-body" />
-              </FSCol>
-            </FSCol>
-          </template>
-        </FSCol>
-      </FSSimpleView>
-    `
-  })
+  render: () => h(SimpleViewDefault),
+  parameters: { controls: { disable: true }, docs: { source: { code: SimpleViewDefaultSource } } }
 }
-
 
 export const Classic: Story = {
   args: {
@@ -64,9 +34,9 @@ export const Classic: Story = {
       { title: 'MIZAR CDC', disabled: true }
     ],
   },
-  render: (args, { argTypes }) => ({
+  render: (args) => ({
     components: { FSSimpleView, FSButtonEdit, FSButtonRemove, FSLoader, FSCol },
-    props: Object.keys(argTypes),
+    props: Object.keys(args),
     setup() { 
       return { args };
     },

@@ -1,10 +1,10 @@
 <template>
   <FSBaseField
-    :description="$props.description"
-    :hideHeader="$props.hideHeader"
-    :required="$props.required"
-    :disabled="$props.disabled"
-    :label="$props.label"
+    :description="props.description"
+    :hideHeader="props.hideHeader"
+    :required="props.required"
+    :disabled="props.disabled"
+    :label="props.label"
     :messages="messages"
   >
     <FSRow
@@ -14,29 +14,29 @@
       <FSNumberField
         suffix="h"
         :hideHeader="true"
-        :modelValue="innerHours"
-        :disabled="$props.disabled"
+        :modelValue="actualParts.hours"
+        :disabled="props.disabled"
         :rules="[() => messages.length === 0 || '']"
-        @update:modelValue="onChangeHours"
+        @update:modelValue="update({ hours: $event })"
       />
       <FSSpan>:</FSSpan>
       <FSNumberField
         suffix="min"
         :hideHeader="true"
-        :disabled="$props.disabled"
+        :disabled="props.disabled"
         :rules="[() => messages.length === 0 || '']"
-        :modelValue="innerMinutes"
-        @update:modelValue="onChangeMinutes"
+        :modelValue="actualParts.minutes"
+        @update:modelValue="update({ minutes: clampMinutes($event) })"
       />
     </FSRow>
   </FSBaseField>
 </template>
 
 <script lang="ts">
-import { computed, defineComponent, type PropType, ref, watch } from "vue";
+import { computed, defineComponent, type PropType } from "vue";
 
 import { NumberRules } from "@dative-gpi/foundation-shared-components/models";
-import { useRules } from "@dative-gpi/foundation-shared-components/composables";
+import { useCompositeValue, useRules } from "@dative-gpi/foundation-shared-components/composables";
 
 import FSNumberField from "./FSNumberField.vue";
 import FSBaseField from "./FSBaseField.vue";
@@ -93,7 +93,7 @@ export default defineComponent({
       default: () => []
     },
     messages: {
-      type: Array as PropType<string[]>,
+      type: Array as PropType<string[] | null>,
       required: false,
       default: null
     },
@@ -109,8 +109,18 @@ export default defineComponent({
     const MS_PER_MINUTE = 60 * 1000;
     const MS_PER_HOUR = 60 * MS_PER_MINUTE;
 
-    const innerHours = ref<number | null>(null);
-    const innerMinutes = ref<number | null>(null);
+    // Champ composé (heures + minutes) : les parties s'additionnent, une partie vide vaut donc 0 quand l'autre est
+    // remplie (30 minutes, heures vides : 30 minutes) ; les deux vides, pas de durée.
+    const { actualParts, update } = useCompositeValue<number, { hours: number | null, minutes: number | null }>({
+      modelValue: () => props.modelValue,
+      fromValue: (value) => value == null
+        ? { hours: null, minutes: null }
+        : { hours: Math.floor(value / MS_PER_HOUR), minutes: Math.floor((value % MS_PER_HOUR) / MS_PER_MINUTE) },
+      toValue: (parts) => parts.hours == null && parts.minutes == null
+        ? null
+        : (parts.hours ?? 0) * MS_PER_HOUR + (parts.minutes ?? 0) * MS_PER_MINUTE,
+      emit: (value) => emit("update:modelValue", value)
+    });
 
     const durationRules = computed(() => {
       const rules: any[] = [...props.rules];
@@ -120,13 +130,13 @@ export default defineComponent({
       if (props.minDuration != null) {
         const minHours = Math.floor(props.minDuration / MS_PER_HOUR);
         const minMinutes = Math.floor((props.minDuration % MS_PER_HOUR) / MS_PER_MINUTE);
-        const label = minHours > 0 ? `${minHours}h${minMinutes.toString().padStart(2, '0')}` : `${minMinutes}min`;
+        const label = minHours > 0 ? `${minHours}h${minMinutes.toString().padStart(2, "0")}` : `${minMinutes}min`;
         rules.push((v: any) => (v != null && v >= props.minDuration!) || `Min. ${label}`);
       }
       if (props.maxDuration != null) {
         const maxHours = Math.floor(props.maxDuration / MS_PER_HOUR);
         const maxMinutes = Math.floor((props.maxDuration % MS_PER_HOUR) / MS_PER_MINUTE);
-        const label = maxHours > 0 ? `${maxHours}h${maxMinutes.toString().padStart(2, '0')}` : `${maxMinutes}min`;
+        const label = maxHours > 0 ? `${maxHours}h${maxMinutes.toString().padStart(2, "0")}` : `${maxMinutes}min`;
         rules.push((v: any) => (v != null && v <= props.maxDuration!) || `Max. ${label}`);
       }
       return rules;
@@ -134,50 +144,16 @@ export default defineComponent({
 
     const messages = computed((): string[] => props.messages ?? getMessages(props.modelValue, durationRules.value));
 
-    const reset = (): void => {
-      if (props.modelValue == null) {
-        innerHours.value = null;
-        innerMinutes.value = null;
-        return;
-      }
-      innerHours.value = Math.floor(props.modelValue / MS_PER_HOUR);
-      innerMinutes.value = Math.floor((props.modelValue % MS_PER_HOUR) / MS_PER_MINUTE);
-    };
-
-    const emitValue = (): void => {
-      const hours = innerHours.value ?? 0;
-      const minutes = innerMinutes.value ?? 0;
-      emit("update:modelValue", (hours * MS_PER_HOUR) + (minutes * MS_PER_MINUTE));
-    };
-
-    const onChangeHours = (value: number | null): void => {
-      innerHours.value = value;
-      emitValue();
-    };
-
-    const onChangeMinutes = (value: number | null): void => {
-      value = Math.min(59, Math.max(0, value ?? 0));
-      innerMinutes.value = value;
-      emitValue();
-    };
-
-    watch(() => props.modelValue, () => {
-      const currentHours = innerHours.value ?? 0;
-      const currentMinutes = innerMinutes.value ?? 0;
-      const currentTotal = (currentHours * MS_PER_HOUR) + (currentMinutes * MS_PER_MINUTE);
-      if (currentTotal !== (props.modelValue ?? 0)) {
-        reset();
-      }
-    }, { immediate: true });
+    const clampMinutes = (value: number | null): number | null => value == null ? null : Math.min(59, Math.max(0, value));
 
     return {
+      props,
       NumberRules,
-      innerHours,
-      innerMinutes,
+      actualParts,
       durationRules,
       messages,
-      onChangeHours,
-      onChangeMinutes
+      clampMinutes,
+      update
     };
   }
 });

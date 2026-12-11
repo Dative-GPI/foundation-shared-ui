@@ -2,7 +2,7 @@ import MockAdapter from 'axios-mock-adapter';
 
 import { ServiceFactory } from '@dative-gpi/bones-ui';
 
-import { AUTHTOKENS, CUSTOMPROPERTIES, CONNECTIVITYSCENARIOS, PLAYLISTS, SCENARIOORGANISATIONS, SCENARIOORGANISATIONTYPES, CUSTOMPROPERTYVALUES, DASHBOARDEXPLORERELEMENTS, DASHBOARDORGANISATIONS, DASHBOARDORGANISATIONTYPES, DASHBOARDSHALLOWS, DEVICEEXPLORERELEMENTS, DEVICEORGANISATIONS, FOLDERS, GROUPINGS, GROUPS, IMAGES, LANGUAGES, USERORGANISATIONTABLES, TIMEZONES, TRANSLATIONS, ORGANISATIONS, ROLEORGANISATIONS, ROLEORGANISATIONTYPES, LOCATIONS, MANUFACTURERS, USERORGANISATIONS, ORGANISATIONTYPES, MODELS, DATACATEGORIES, DATADEFINITIONS, ALERTS, COMMENTS, CHARTORGANISATIONS, CHARTORGANISATIONTYPES, SERVICEACCOUNTORGANISATIONS, CURRENT_USERORGANISATION, LEGAL_INFORMATIONS, SUBGROUPINGS } from '@/mocks';
+import { AUTHTOKENS, CUSTOMPROPERTIES, CONNECTIVITYSCENARIOS, PLAYLISTS, SCENARIOORGANISATIONS, SCENARIOORGANISATIONTYPES, CUSTOMPROPERTYVALUES, DASHBOARDEXPLORERELEMENTS, DASHBOARDORGANISATIONS, DASHBOARDORGANISATIONTYPES, DASHBOARDSHALLOWS, DEVICEEXPLORERELEMENTS, DEVICEORGANISATIONS, FOLDERS, GROUPINGS, GROUPS, IMAGES, LANGUAGES, USERORGANISATIONTABLES, TIMEZONES, TRANSLATIONS, ORGANISATIONS, ROLEORGANISATIONS, ROLEORGANISATIONTYPES, LOCATIONS, MANUFACTURERS, USERORGANISATIONS, ORGANISATIONTYPES, MODELS, DATACATEGORIES, DATADEFINITIONS, ALERTS, COMMENTS, CHARTORGANISATIONS, CHARTORGANISATIONTYPES, SERVICEACCOUNTORGANISATIONS, CURRENT_USERORGANISATION, LEGAL_INFORMATIONS, SUBGROUPINGS, CURRENT_CHATBUDGET, CURRENT_USER, ORGANISATION_DATIVE } from '@/mocks';
 
 const mock = new MockAdapter((ServiceFactory.http as any), { delayResponse: 200 });
 
@@ -11,7 +11,7 @@ const generateRegExp = (endpoint: string) => {
     return new RegExp(`^${escapedEndpoint}(\\?.+)?$`);
 };
 
-const onGetWithRegex = (endpoint: string, data: any) => {
+export const onGetWithRegex = (endpoint: string, data: any) => {
     const regex = generateRegExp(endpoint);
     mock.onGet(regex).reply(200, data);
 };
@@ -101,6 +101,7 @@ export function mockApp() {
     onGetWithRegex("/api/foundation/core/v1/organisations/dative/role-organisations", ROLEORGANISATIONS);
     onGetWithRegex("/api/foundation/core/v1/organisations/dative/user-organisations", USERORGANISATIONS);
     onGetWithRegex("/api/foundation/core/v1/organisations/dative/user-organisations/current", CURRENT_USERORGANISATION);
+    onGetWithRegex("/api/foundation/core/v1/organisations/dative/chat-budgets/current", CURRENT_CHATBUDGET);
     onGetWithRegex("/api/foundation/core/v1/organisations/dative/organisation-types", ORGANISATIONTYPES);
     onGetWithRegex("/api/foundation/core/v1/organisations/dative/data-categories", DATACATEGORIES);
     onGetWithRegex("/api/foundation/core/v1/organisations/dative/data-definitions", DATADEFINITIONS);
@@ -127,4 +128,30 @@ export function mockApp() {
     onGetWithRegex("/api/foundation/shared/v1/images/1", IMAGES[0]);
 
     onGetWithRegex("/api/foundation/shared/v1/pats", AUTHTOKENS);
+
+    onGetWithRegex("/api/foundation/shared/v1/users/current", CURRENT_USER);
+    onGetWithRegex("/api/foundation/shared/v1/organisations/dative", ORGANISATION_DATIVE);
+
+    // Toute image : les stories passent des ids variés (GUID, 2, 3…) et n'affichent que le blurhash.
+    mock.onGet(/^\/api\/foundation\/shared\/v1\/images\/[^/?]+(\?.+)?$/).reply(200, IMAGES[0]);
+
+    // Réglages d'une table (FSDataTable) sans mock dédié : une table vierge, comme pour un
+    // utilisateur qui n'a encore rien enregistré. La mise à jour renvoie la table avec les réglages envoyés.
+    const TABLE_URL = /^\/api\/foundation\/core\/v1\/organisations\/dative\/user-organisation-tables\/([^/?]+)(\?.+)?$/;
+    const tableOf = (url: string) => {
+        const code = decodeURIComponent(url.match(TABLE_URL)![1]);
+        return USERORGANISATIONTABLES.find((candidate) => candidate.code === code)
+            ?? { id: code, code, mode: null, rowsPerPage: 10, sortByKey: null, sortByOrder: null, columns: [] };
+    };
+    mock.onGet(TABLE_URL).reply((config) => [200, tableOf(config.url!)]);
+    mock.onPost(TABLE_URL).reply((config) => {
+        const { mode, rowsPerPage, sortByKey, sortByOrder } = JSON.parse(config.data);
+        return [200, { ...tableOf(config.url!), mode, rowsPerPage, sortByKey, sortByOrder }];
+    });
+
+    // Dernier recours : une requête sans mock répond 404, et on la nomme pour savoir quoi ajouter ici.
+    mock.onAny().reply((config) => {
+        console.warn(`[axiosmock] Requête sans mock : ${config.method?.toUpperCase()} ${config.url}`);
+        return [404];
+    });
 }

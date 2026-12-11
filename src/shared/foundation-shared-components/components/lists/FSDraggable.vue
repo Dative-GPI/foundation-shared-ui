@@ -1,7 +1,7 @@
 <template>
   <FSRow
     width="hug"
-    :draggable="!$props.disabled"
+    :draggable="!props.disabled"
     :class="classes"
     @touchstart="onTouchStart"
     @touchmove="onTouchMove"
@@ -24,11 +24,11 @@ export default defineComponent({
   props: {
     elementSelector: {
       type: String,
-      default: null
+      required: true
     },
     item: {
       type: Object,
-      default: null
+      required: true
     },
     disabled: {
       type: Boolean,
@@ -190,6 +190,7 @@ export default defineComponent({
     };
 
     return {
+      props,
       classes,
       onTouchStart,
       onTouchMove,

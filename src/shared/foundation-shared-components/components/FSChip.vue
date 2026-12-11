@@ -3,9 +3,9 @@
     class="fs-chip"
     padding="2px 20px"
     :borderRadius="50"
-    :color="$props.color"
-    :variant="$props.variant"
-    :height="$props.height"
+    :color="props.color"
+    :variant="props.variant"
+    :height="props.height"
     @click="$emit('click', $event)"
     v-bind="$attrs"
   >
@@ -13,39 +13,39 @@
       #default="{ contentVariant }"
     >
       <FSRow
-        :align="$props.align"
+        :align="props.align"
         :wrap="false"
       >
         <slot
           name="prepend"
-          v-bind="{ color: $props.color, contentVariant }"
+          v-bind="{ color: props.color, contentVariant }"
         >
           <FSIcon
-            v-if="$props.prependIcon"
+            v-if="props.prependIcon"
             size="s"
           >
-            {{ $props.prependIcon }}
+            {{ props.prependIcon }}
           </FSIcon>
         </slot>
         <slot
-          v-bind="{ color: $props.color, contentVariant }"
+          v-bind="{ color: props.color, contentVariant }"
         >
           <FSSpan
-            v-if="$props.label"
+            v-if="props.label"
             font="text-overline"
           >
-            {{ $props.label }}
+            {{ props.label }}
           </FSSpan>
         </slot>
         <slot
           name="append"
-          v-bind="{ color: $props.color, contentVariant }"
+          v-bind="{ color: props.color, contentVariant }"
         >
           <FSIcon
-            v-if="$props.appendIcon"
+            v-if="props.appendIcon"
             size="s"
           >
-            {{ $props.appendIcon }}
+            {{ props.appendIcon }}
           </FSIcon>
         </slot>
       </FSRow>
@@ -61,7 +61,7 @@ import { type CardVariant, CardVariants, type ColorBase, ColorEnum } from "@dati
 import FSIcon from "./FSIcon.vue";
 import FSSpan from "./FSSpan.vue";
 import FSRow from "./FSRow.vue";
-import FSCard from './FSCard.vue';
+import FSCard from "./FSCard.vue";
 
 export default defineComponent({
   name: "FSChip",
@@ -98,7 +98,7 @@ export default defineComponent({
       default: CardVariants.Full
     },
     color: {
-      type: String as PropType<ColorBase>,
+      type: [Array, String] as PropType<ColorBase | ColorBase[]>,
       required: false,
       default: ColorEnum.Primary
     },
@@ -109,10 +109,11 @@ export default defineComponent({
     }
   },
   inheritsAttrs: false,
-  emits: ['click'],
-  setup() {
+  emits: ["click"],
+  setup(props) {
 
     return {
+      props,
     };
   }
 });

@@ -1,21 +1,21 @@
 <template>
   <FSBaseField
     class="fs-color-field"
-    :description="$props.description"
-    :hideHeader="$props.hideHeader"
-    :disabled="$props.disabled"
-    :required="$props.required"
-    :label="$props.label"
-    :width="$props.width"
+    :description="props.description"
+    :hideHeader="props.hideHeader"
+    :disabled="props.disabled"
+    :required="props.required"
+    :label="props.label"
+    :width="props.width"
     :style="style"
-    :modelValue="innerColor"
+    :modelValue="color"
     v-bind="$attrs"
   >
     <FSCard
       :id="activatorId"
       padding="8px"
       width="100%"
-      :class="{ 'fs-color-field-disabled': $props.disabled }"
+      :class="{ 'fs-color-field-disabled': props.disabled }"
     >
       <FSRow
         align="center-center"
@@ -23,12 +23,12 @@
         <FSIcon
           icon="mdi-circle-half"
           size="20px"
-          :color="innerColor"
+          :color="color"
         />
         <FSText
           font="text-overline"
         >
-          {{ innerColor }}
+          {{ color }}
         </FSText>
       </FSRow>
     </FSCard>
@@ -38,7 +38,7 @@
     min-width="300px"
     :activator="`#${activatorId}`"
     :closeOnContentClick="false"
-    :modelValue="menu && !$props.disabled"
+    :modelValue="menu && !props.disabled"
     @update:modelValue="menu = $event"
   >
     <FSCard
@@ -49,10 +49,10 @@
         width="fill"
       >
         <v-color-picker
-          v-if="!$props.onlyBaseColors"
+          v-if="!props.onlyBaseColors"
           class="fs-color-field-picker"
           mode="hexa"
-          :modes="allowOpacity ? ['hexa', 'rgba'] : ['hex', 'rgb']"
+          :modes="props.allowOpacity ? ['hexa', 'rgba'] : ['hex', 'rgb']"
           :elevation="0"
           :modelValue="fullColor"
           @update:modelValue="onSubmit"
@@ -76,7 +76,7 @@
 </template>
 
 <script lang="ts">
-import { computed, defineComponent, type PropType, ref, type StyleValue, watch } from "vue";
+import { computed, defineComponent, type PropType, ref, type StyleValue } from "vue";
 
 import { getPercentageFromHex, getHexFromPercentage } from "@dative-gpi/foundation-shared-components/utils";
 import { useColors, useSlots } from "@dative-gpi/foundation-shared-components/composables";
@@ -166,9 +166,10 @@ export default defineComponent({
 
     const menu = ref(false);
 
-    const innerColor = ref("#000000");
-    const innerOpacity = ref("00");
-    const fullColor = ref("#00000000");
+    // La couleur et l'opacité se lisent dans les props : le sélecteur les donne toujours ensemble, rien à garder
+    // localement.
+    const color = computed((): string => props.modelValue ? getColors(props.modelValue).base : "#000000");
+    const fullColor = computed((): string => props.modelValue ? color.value + getHexFromPercentage(props.opacityValue) : "#00000000");
 
     const style = computed((): StyleValue => {
       if (props.disabled) {
@@ -188,37 +189,19 @@ export default defineComponent({
     });
 
     const onSubmit = (value: string) => {
-      innerColor.value = value.substring(0, 7);
-      innerOpacity.value = value.length === 9 ? value.substring(7, 9) : "FF";
-      fullColor.value = innerColor.value + innerOpacity.value;
-      emit("update:modelValue", innerColor.value);
-      emit("update:opacity", getPercentageFromHex(innerOpacity.value));
-      emit("update", { modelValue: innerColor.value, opacity: getPercentageFromHex(innerOpacity.value) });
+      const newColor = value.substring(0, 7);
+      const newOpacity = getPercentageFromHex(value.length === 9 ? value.substring(7, 9) : "FF");
+      emit("update:modelValue", newColor);
+      emit("update:opacity", newOpacity);
+      emit("update", { modelValue: newColor, opacity: newOpacity });
     };
-
-    const reset = (): void => {
-      if (props.modelValue) {
-        innerColor.value = getColors(props.modelValue)['base'];
-        innerOpacity.value = getHexFromPercentage(props.opacityValue);
-        fullColor.value = innerColor.value + innerOpacity.value;
-      }
-      else {
-        innerColor.value = "#000000";
-        innerOpacity.value = "00";
-        fullColor.value = "#00000000";
-      }
-    };
-
-    watch(() => props.modelValue, () => {
-      reset();
-    }, { immediate: true });
 
     return {
+      props,
       getPercentageFromHex,
       getBasePaletteColors,
-      innerOpacity,
       activatorId,
-      innerColor,
+      color,
       fullColor,
       ColorEnum,
       onSubmit,

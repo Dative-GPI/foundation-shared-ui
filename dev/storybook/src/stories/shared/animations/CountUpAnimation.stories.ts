@@ -1,5 +1,6 @@
-import type { Meta, StoryObj } from "@storybook/vue3";
+import type { Meta, StoryObj } from "@storybook/vue3-vite";
 import { defineComponent, toRefs, ref, onMounted, onBeforeUnmount, type ComponentPublicInstance, watch } from "vue";
+import { expect, spyOn } from "storybook/test";
 
 import { useCountUp } from "@dative-gpi/foundation-shared-components/composables";
 import { useElementVisibility } from "@dative-gpi/foundation-shared-components/composables";
@@ -86,7 +87,7 @@ export const Default: Story = {
     pad: 2,
     startOnVisible: false,
   },
-  render: (args, { argTypes }) => ({
+  render: (args) => ({
     components: { CountUpDemo, FSCol },
     setup() {
       return { args };
@@ -99,12 +100,24 @@ export const Default: Story = {
   }),
 };
 
+// useElementVisibility observe l'élément sans rien écrire dans la console : un console.log de l'instance de
+// composant faisait énumérer ses clés ("Avoid app logic that relies on enumerating keys").
+let visibleLog: ReturnType<typeof spyOn>;
 export const StartOnVisible: Story = {
   args: {
     value: 15,
     duration: 1200,
     pad: 2,
     startOnVisible: true,
+  },
+  beforeEach: () => {
+    visibleLog = spyOn(console, "log");
+    return () => {
+      visibleLog.mockRestore();
+    };
+  },
+  play: async () => {
+    await expect(visibleLog).not.toHaveBeenCalled();
   },
   render: (args) => ({
     components: { FSCol, FSText },

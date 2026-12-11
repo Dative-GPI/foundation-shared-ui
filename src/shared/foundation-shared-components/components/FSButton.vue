@@ -1,107 +1,108 @@
 <template>
   <FSCard
-    v-if="$props.variant !== 'icon'"
+    v-if="props.variant !== 'icon'"
     :clickable="true"
-    :disabled="$props.disabled"
+    :disabled="props.disabled"
     :padding="padding"
-    :variant="$props.variant"
-    :color="$props.color"
-    :load="$props.load"
-    :href="$props.href"
-    :to="$props.to"
+    :variant="props.variant"
+    :color="props.color"
+    :load="props.load"
+    :href="props.href"
+    :to="props.to"
     @click.stop="onClick"
     v-bind="$attrs"
   >
     <FSRow
-      v-if="$props.direction === 'row'"
-      align="center-center"
+      v-if="props.direction === 'row'"
+      :align="props.align ?? 'center-center'"
       width="fill"
       :wrap="false"
     >
       <slot
         name="prepend"
-        v-bind="{ color: $props.color, colors }"
+        v-bind="{ color: props.color, colors }"
       >
         <FSIcon
-          v-if="$props.prependIcon || $props.icon"
-          :size="$props.iconSize"
+          v-if="props.prependIcon || props.icon"
+          :size="props.iconSize"
         >
-          {{ $props.prependIcon ?? $props.icon }}
+          {{ props.prependIcon ?? props.icon }}
         </FSIcon>
       </slot>
       <slot
-        v-bind="{ color: $props.color, colors }"
+        v-bind="{ color: props.color, colors }"
       >
         <FSSpan
-          v-if="$props.label"
+          v-if="props.label"
         >
-          {{ $props.label }}
+          {{ props.label }}
         </FSSpan>
       </slot>
       <slot
         name="append"
-        v-bind="{ color: $props.color, colors }"
+        v-bind="{ color: props.color, colors }"
       >
         <FSIcon
-          v-if="$props.appendIcon"
-          :size="$props.iconSize"
+          v-if="props.appendIcon"
+          :size="props.iconSize"
         >
-          {{ $props.appendIcon }}
+          {{ props.appendIcon }}
         </FSIcon>
       </slot>
     </FSRow>
     <FSCol
       v-else
-      align="center-center"
+      :align="props.align ?? 'center-center'"
       width="fill"
     >
       <slot
         name="prepend"
-        v-bind="{ color: $props.color, colors }"
+        v-bind="{ color: props.color, colors }"
       >
         <FSIcon
-          v-if="$props.prependIcon || $props.icon"
-          :size="$props.iconSize"
+          v-if="props.prependIcon || props.icon"
+          :size="props.iconSize"
         >
-          {{ $props.prependIcon ?? $props.icon }}
+          {{ props.prependIcon ?? props.icon }}
         </FSIcon>
       </slot>
       <slot
-        v-bind="{ color: $props.color, colors }"
+        v-bind="{ color: props.color, colors }"
       >
         <FSSpan
-          v-if="$props.label"
+          v-if="props.label"
         >
-          {{ $props.label }}
+          {{ props.label }}
         </FSSpan>
       </slot>
       <slot
         name="append"
-        v-bind="{ color: $props.color, colors }"
+        v-bind="{ color: props.color, colors }"
       >
         <FSIcon
-          v-if="$props.appendIcon"
-          :size="$props.iconSize"
+          v-if="props.appendIcon"
+          :size="props.iconSize"
         >
-          {{ $props.appendIcon }}
+          {{ props.appendIcon }}
         </FSIcon>
       </slot>
     </FSCol>
   </FSCard>
   <FSRouterLink
     v-else
-    :to="$props.to"
-    :href="$props.href"
+    :to="props.to"
+    :href="props.href"
     :class="iconClasses"
     @click.stop="onClick"
+    v-bind="rootAttrs($attrs)"
   >
     <FSRow
       width="hug"
-      align="center-left"
-      v-bind="$attrs"
+      :align="props.align ?? 'center-left'"
+      v-bind="innerAttrs($attrs)"
     >
       <template
-        v-if="$props.load"
+        v-if="props.load"
       >
         <v-progress-circular
           class="fs-button-load"
@@ -115,17 +116,17 @@
         v-else
       >
         <FSIcon
-          v-if="$props.icon"
+          v-if="props.icon"
           :color="iconVariantColor"
-          :size="$props.iconSize"
+          :size="props.iconSize"
         >
-          {{ $props.icon }}
+          {{ props.icon }}
         </FSIcon>
         <FSText
-          v-if="$props.label"
+          v-if="props.label"
           :color="iconVariantColor"
         >
-          {{ $props.label }}
+          {{ props.label }}
         </FSText>
       </template>
     </FSRow>
@@ -134,16 +135,17 @@
 
 <script lang="ts">
 import { computed, defineComponent, type PropType, useSlots } from "vue";
-import { type RouteLocation } from "vue-router";
+import { type RouteLocationRaw } from "vue-router";
 
 import { type ColorBase, ColorEnum } from "@dative-gpi/foundation-shared-components/models";
+import { innerAttrs, rootAttrs } from "@dative-gpi/foundation-shared-components/utils";
 import { useColors } from "@dative-gpi/foundation-shared-components/composables";
 
-import FSRouterLink from './FSRouterLink.vue';
+import FSRouterLink from "./FSRouterLink.vue";
 import FSText from "./FSText.vue";
 import FSSpan from "./FSSpan.vue";
 import FSIcon from "./FSIcon.vue";
-import FSCard from './FSCard.vue';
+import FSCard from "./FSCard.vue";
 import FSCol from "./FSCol.vue";
 import FSRow from "./FSRow.vue";
 
@@ -155,6 +157,7 @@ const DEFAULT_PADDING = PADDING_ICON_LABEL;
 
 export default defineComponent({
   name: "FSButton",
+  inheritAttrs: false,
   components: {
     FSRouterLink,
     FSCard,
@@ -171,7 +174,7 @@ export default defineComponent({
       default: DEFAULT_PADDING
     },
     to: {
-      type: Object as PropType<RouteLocation | null>,
+      type: [String, Object] as PropType<RouteLocationRaw | null>,
       required: false,
       default: null
     },
@@ -214,6 +217,11 @@ export default defineComponent({
       type: String as PropType<"row" | "column">,
       required: false,
       default: "row"
+    },
+    align: {
+      type: String as PropType<"top-left" | "top-center" | "top-right" | "center-left" | "center-center" | "center-right" | "bottom-left" | "bottom-center" | "bottom-right" | null>,
+      required: false,
+      default: null
     },
     color: {
       type: String as PropType<ColorBase>,
@@ -293,6 +301,9 @@ export default defineComponent({
     };
 
     return {
+      innerAttrs,
+      rootAttrs,
+      props,
       colors,
       padding,
       loadColor,

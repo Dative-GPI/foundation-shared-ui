@@ -196,7 +196,7 @@ export const serieTypeLabel = (serieType: SerieType): string => {
     case SerieType.Bars: return $tr("ui.common.bars", "Bars");
     case SerieType.StackedBars: return $tr("ui.common.stacked-bars", "Stacked bars");
     case SerieType.Pie: return $tr("ui.common.pie", "Pie");
-    case SerieType.Heatmap: return $tr('ui.common.heatmap', 'Heatmap');
+    case SerieType.Heatmap: return $tr("ui.common.heatmap", "Heatmap");
     case SerieType.Slider: return $tr("ui.common.slider", "Slider");
     case SerieType.Gauge: return $tr("ui.common.gauge", "Gauge");
     case SerieType.ScoreCard: return $tr("ui.common.score-card", "Score card");
@@ -208,58 +208,58 @@ export const serieTypeLabel = (serieType: SerieType): string => {
 export const showModifiers = (serieType: SerieType) => {
   switch (serieType) {
     case SerieType.Lines:
-      return { showData: true, showFirst: true, firstLabel: $tr('ui.common.group-by', 'Group by') };
+      return { showData: true, showFirst: true, firstLabel: $tr("ui.common.group-by", "Group by") };
     case SerieType.Area:
-      return { showData: true, showFirst: true, firstLabel: $tr('ui.common.group-by', 'Group by') };
+      return { showData: true, showFirst: true, firstLabel: $tr("ui.common.group-by", "Group by") };
     case SerieType.Range:
-      return { showData: true, showFirst: true, firstLabel: $tr('ui.common.group-by', 'Group by') };
+      return { showData: true, showFirst: true, firstLabel: $tr("ui.common.group-by", "Group by") };
     case SerieType.Histogram:
-      return { showData: true, showFirst: true, firstLabel: $tr('ui.common.group-by', 'Group by') };
+      return { showData: true, showFirst: true, firstLabel: $tr("ui.common.group-by", "Group by") };
     case SerieType.Operation:
-      return { showData: true, showFirst: true, firstLabel: $tr('ui.common.group-by', 'Group by') };
+      return { showData: true, showFirst: true, firstLabel: $tr("ui.common.group-by", "Group by") };
     case SerieType.Planning:
       return {
         showData: true, showY: true, showFirst: true, showSecond: true,
-        ylabel: $tr('ui.common.y-axis-categories', 'Y Axis categories'),
-        firstLabel: $tr('ui.common.group-by', 'Group by'),
-        secondLabel: $tr('ui.common.elapsed-time-by', 'Elapsed time by'),
+        ylabel: $tr("ui.common.y-axis-categories", "Y Axis categories"),
+        firstLabel: $tr("ui.common.group-by", "Group by"),
+        secondLabel: $tr("ui.common.elapsed-time-by", "Elapsed time by"),
       };
     case SerieType.ScatterPlot:
       return {
         showX: true, showY: true, showFirst: true, showSecond: true,
-        xlabel: $tr('ui.common.x-axis-data', 'X axis data'),
-        ylabel: $tr('ui.common.y-axis-data', 'Y axis data'),
-        firstLabel: $tr('ui.common.group-by', 'Group by'),
-        secondLabel: $tr('ui.common.size-by', 'Size by')
+        xlabel: $tr("ui.common.x-axis-data", "X axis data"),
+        ylabel: $tr("ui.common.y-axis-data", "Y axis data"),
+        firstLabel: $tr("ui.common.group-by", "Group by"),
+        secondLabel: $tr("ui.common.size-by", "Size by")
       };
     case SerieType.Top:
       return {
         showData: true, showY: true, showFirst: true,
-        ylabel: $tr('ui.common.y-axis-categories', 'Y Axis categories'),
-        firstLabel: $tr('ui.common.group-by', 'Group by')
+        ylabel: $tr("ui.common.y-axis-categories", "Y Axis categories"),
+        firstLabel: $tr("ui.common.group-by", "Group by")
       };
     case SerieType.Bars:
-      return { showData: true, showFirst: true, firstLabel: $tr('ui.common.group-by', 'Group by') };
+      return { showData: true, showFirst: true, firstLabel: $tr("ui.common.group-by", "Group by") };
     case SerieType.StackedBars:
       return {
         showData: true, showFirst: true, showSecond: true,
-        firstLabel: $tr('ui.common.group-by', 'Group by'),
-        secondLabel: $tr('ui.common.stack-by', 'Stack by')
+        firstLabel: $tr("ui.common.group-by", "Group by"),
+        secondLabel: $tr("ui.common.stack-by", "Stack by")
       };
     case SerieType.Pie:
-      return { showData: true, showFirst: true, firstLabel: $tr('ui.common.group-by', 'Group by') };
+      return { showData: true, showFirst: true, firstLabel: $tr("ui.common.group-by", "Group by") };
     case SerieType.Heatmap:
       return {
         showData: true, showX: true, showY: true,
-        xlabel: $tr('ui.common.x-axis-categories', 'X Axis categories'),
-        ylabel: $tr('ui.common.y-axis-categories', 'Y Axis categories')
+        xlabel: $tr("ui.common.x-axis-categories", "X Axis categories"),
+        ylabel: $tr("ui.common.y-axis-categories", "Y Axis categories")
       };
     case SerieType.Slider:
-      return { showData: true, showFirst: true, firstLabel: $tr('ui.common.group-by', 'Group by') };
+      return { showData: true, showFirst: true, firstLabel: $tr("ui.common.group-by", "Group by") };
     case SerieType.Gauge:
-      return { showData: true, showFirst: true, firstLabel: $tr('ui.common.group-by', 'Group by') };
+      return { showData: true, showFirst: true, firstLabel: $tr("ui.common.group-by", "Group by") };
     case SerieType.ScoreCard:
-      return { showData: true, showFirst: true, firstLabel: $tr('ui.common.group-by', 'Group by') };
+      return { showData: true, showFirst: true, firstLabel: $tr("ui.common.group-by", "Group by") };
     case SerieType.Table:
       return { showData: true };
     default:
@@ -375,7 +375,7 @@ export const yAxisTypeFromSerieType = (serieType: SerieType): AxisType[] => {
 }
 
 export const hasYAxis = (chartType: ChartType) => {
-  return chartType == ChartType.XY;
+  return chartType === ChartType.XY;
 }
 
 export const hasXAxis = (chartType: ChartType) => {
