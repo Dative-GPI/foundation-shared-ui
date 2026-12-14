@@ -1,5 +1,3 @@
-import { describe, expect, it, vi } from "vitest";
-
 import { ApplicationScope, ChatMessageRole } from "@dative-gpi/foundation-shared-domain/enums";
 import { WidgetTemplateType } from "@dative-gpi/foundation-shared-domain/enums/widgetTemplates";
 // Imported from their files: the models index pulls the services, which need a browser.
@@ -10,7 +8,7 @@ import { DashboardBuilderDashboard } from "@dative-gpi/foundation-core-domain/mo
 import { WidgetInfos } from "@dative-gpi/foundation-core-domain/models/widgets/widgetInfos";
 
 // The preset classes translate their label through the app language, read in the browser: simulated here.
-vi.mock("@dative-gpi/foundation-shared-services/tools/translate", () => ({
+jest.mock("@dative-gpi/foundation-shared-services/tools/translate", () => ({
   translate: (_translations: unknown[], _accessor: unknown, defaultValue: string) => defaultValue
 }));
 

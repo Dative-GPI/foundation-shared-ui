@@ -128,11 +128,11 @@
           {{ $props.label }}
         </FSText>
         <FSIcon
-          v-if="props.appendIcon"
+          v-if="$props.appendIcon"
           :color="iconVariantColor"
-          :size="props.iconSize"
+          :size="$props.iconSize"
         >
-          {{ props.appendIcon }}
+          {{ $props.appendIcon }}
         </FSIcon>
       </template>
     </FSRow>
