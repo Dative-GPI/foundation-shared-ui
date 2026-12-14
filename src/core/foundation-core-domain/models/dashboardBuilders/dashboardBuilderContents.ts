@@ -36,11 +36,11 @@ export interface DashboardBuilderDashboardDTO {
   id: string;
   scope: ApplicationScope;
   locked: boolean;
-  entityPresetCode: string | null;
-  datePresetCode: string | null;
-  variableCode: string | null;
-  datePresets: DashboardDatePresetInfosDTO[];
-  entityPresets: DashboardEntityPresetInfosDTO[];
+  entityPresetCode?: string | null;
+  datePresetCode?: string | null;
+  variableCode?: string | null;
+  datePresets?: DashboardDatePresetInfosDTO[] | null;
+  entityPresets?: DashboardEntityPresetInfosDTO[] | null;
   variables: DashboardVariableInfosDTO[];
   widgets: WidgetInfosDTO[];
 }
