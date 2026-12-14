@@ -1,21 +1,22 @@
-import type { DashboardBuilderContents } from "../dashboardBuilders";
+import { type ChatSessionContents, type ChatSessionContentsDTO, ChatSessionContentsType, ChatSessionDashboardReadyContents } from "../chatSessionMessages/chatSessionContents";
 
 export class ChatSessionEvent {
   type: ChatSessionEventType;
-  content: DashboardBuilderContents | null;
+  content: ChatSessionContents | null;
 
   constructor(params: ChatSessionEventDTO) {
     this.type = params.type;
-    this.content = params.content ?? null;
+    this.content = params.content?.type === ChatSessionContentsType.DashboardReady
+      ? new ChatSessionDashboardReadyContents(params.content)
+      : params.content ?? null;
   }
 }
 
 export interface ChatSessionEventDTO {
   type: ChatSessionEventType;
-  content?: DashboardBuilderContents | null;
+  content?: ChatSessionContentsDTO | null;
 }
 
-/** Mirror of `ChatEventTypes` on the back end: every new `ChatEvent` must be added here. */
 export enum ChatSessionEventType {
   UserMessage = "user_message",
   AssistantText = "assistant_text",

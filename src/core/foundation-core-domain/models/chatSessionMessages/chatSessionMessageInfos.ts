@@ -1,7 +1,7 @@
 import type { ChatMessageRole } from "@dative-gpi/foundation-shared-domain/enums";
 import { isoToEpoch } from "@dative-gpi/foundation-shared-domain/tools";
 
-import type { DashboardBuilderContents } from "../dashboardBuilders";
+import { type ChatSessionContents, type ChatSessionContentsDTO, ChatSessionContentsType, ChatSessionDashboardReadyContents } from "./chatSessionContents";
 
 export class ChatSessionMessageInfos {
   id: string;
@@ -9,7 +9,7 @@ export class ChatSessionMessageInfos {
   index: number;
   role: ChatMessageRole;
   toolName: string | null;
-  content: DashboardBuilderContents | null;
+  content: ChatSessionContents | null;
   timestamp: number;
 
   constructor(params: ChatSessionMessageInfosDTO) {
@@ -18,7 +18,9 @@ export class ChatSessionMessageInfos {
     this.index = params.index;
     this.role = params.role;
     this.toolName = params.toolName ?? null;
-    this.content = params.content ?? null;
+    this.content = params.content?.type === ChatSessionContentsType.DashboardReady
+      ? new ChatSessionDashboardReadyContents(params.content)
+      : params.content ?? null;
     this.timestamp = isoToEpoch(params.timestamp);
   }
 }
@@ -29,7 +31,7 @@ export interface ChatSessionMessageInfosDTO {
   index: number;
   role: ChatMessageRole;
   toolName?: string | null;
-  content?: DashboardBuilderContents | null;
+  content?: ChatSessionContentsDTO | null;
   timestamp: string;
 }
 

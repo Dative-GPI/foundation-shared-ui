@@ -5,16 +5,17 @@ import { type ChatbotEvent, ChatbotEventType } from "@dative-gpi/foundation-shar
 import { getError } from "@dative-gpi/foundation-shared-components/utils";
 import { ChatMessageRole } from "@dative-gpi/foundation-shared-domain/enums";
 import {
+  type ChatSessionContents,
+  ChatSessionContentsType,
+  type ChatSessionDashboardReadyContents,
   type ChatSessionEvent,
   ChatSessionEventType,
-  type DashboardBuilderContents,
-  DashboardBuilderContentsType,
-  type DashboardBuilderDashboardDTO,
-  type DashboardBuilderDashboardReadyContents
+  type DashboardBuilderDashboard
 } from "@dative-gpi/foundation-core-domain/models";
 
 import { useChatSessionMessages, useChatSessionsHub, useCreateChatSession, useCreateChatSessionMessage } from "@dative-gpi/foundation-core-services/composables";
-import { DASHBOARD_BUILDERS } from "@dative-gpi/foundation-core-services/config";
+import { ChatbotCustomType } from "@dative-gpi/foundation-core-components/utils";
+import { INACTIVITY_TIMEOUT_MS, TOOL_LABELS } from "@dative-gpi/foundation-core-components/utils/dashboardBuilders";
 
 export const useDashboardBuilderChat = () => {
   const { $tr } = useTranslationsProvider();
@@ -25,12 +26,11 @@ export const useDashboardBuilderChat = () => {
 
   const chatSessionId = ref<string | null>(null);
   const events = ref<ChatbotEvent[]>([]);
-  const dashboard = ref<DashboardBuilderDashboardDTO | null>(null);
+  const dashboard = ref<DashboardBuilderDashboard | null>(null);
   // Label of the first dashboard produced, like the session label on the back end: never overwritten.
   const label = ref<string | null>(null);
   const thinking = ref(false);
 
-  // Not a `ref`: the timer is not render state.
   let inactivityTimeout: ReturnType<typeof setTimeout> | null = null;
 
   const stopThinking = () => {
@@ -41,37 +41,36 @@ export const useDashboardBuilderChat = () => {
     }
   };
 
-  // Restarted on every sign of engine activity: control is only given back after a long silence.
   const startThinking = () => {
     thinking.value = true;
     if (inactivityTimeout !== null) {
       clearTimeout(inactivityTimeout);
     }
-    inactivityTimeout = setTimeout(stopThinking, DASHBOARD_BUILDERS.INACTIVITY_TIMEOUT_MS);
+    inactivityTimeout = setTimeout(stopThinking, INACTIVITY_TIMEOUT_MS);
   };
 
-  const toChatbotEvent = (content: DashboardBuilderContents | null, fromUser: boolean, timestamp: number): ChatbotEvent | null => {
+  const toChatbotEvent = (content: ChatSessionContents | null, fromUser: boolean, timestamp: number): ChatbotEvent | null => {
     switch (content?.type) {
-      case DashboardBuilderContentsType.Text:
+      case ChatSessionContentsType.Text:
         return {
           type: fromUser ? ChatbotEventType.UserMessage : ChatbotEventType.BotMessage,
           content: content.content,
           timestamp
         };
-      case DashboardBuilderContentsType.ToolCall:
+      case ChatSessionContentsType.ToolCall:
         return {
           type: ChatbotEventType.BotToolMessage,
-          content: $tr(`page.analysis.tool.${content.name.replace(/_/g, "-")}`, DASHBOARD_BUILDERS.TOOL_LABELS[content.name] ?? content.name),
+          content: $tr(`ui.dashboard-builder-chat.tool.${content.name.replace(/_/g, "-")}`, TOOL_LABELS[content.name] ?? content.name),
           timestamp
         };
-      case DashboardBuilderContentsType.DashboardReady:
+      case ChatSessionContentsType.DashboardReady:
         return {
           type: ChatbotEventType.Custom,
-          customType: DASHBOARD_BUILDERS.DASHBOARD_READY,
+          customType: ChatbotCustomType.DashboardReady,
           payload: content,
           timestamp
         };
-      case DashboardBuilderContentsType.TurnFailed: {
+      case ChatSessionContentsType.TurnFailed: {
         const error = getError(content.code);
         return {
           type: ChatbotEventType.BotMessage,
@@ -90,14 +89,13 @@ export const useDashboardBuilderChat = () => {
       events.value.push(chatbotEvent);
     }
 
-    if (event.content?.type === DashboardBuilderContentsType.DashboardReady) {
+    if (event.content?.type === ChatSessionContentsType.DashboardReady) {
       dashboard.value = event.content.dashboard;
       if (!label.value && event.content.label) {
         label.value = event.content.label;
       }
     }
 
-    // An assistant text or a failure ends the turn; any other event means the engine is still working.
     if (event.type === ChatSessionEventType.AssistantText || event.type === ChatSessionEventType.TurnFailed) {
       stopThinking();
     }
@@ -115,14 +113,14 @@ export const useDashboardBuilderChat = () => {
 
     const dashboardReadies = messages
       .map(message => message.content)
-      .filter((content): content is DashboardBuilderDashboardReadyContents => content?.type === DashboardBuilderContentsType.DashboardReady);
+      .filter((content): content is ChatSessionDashboardReadyContents => content?.type === ChatSessionContentsType.DashboardReady);
     dashboard.value = dashboardReadies[dashboardReadies.length - 1]?.dashboard ?? null;
     label.value = dashboardReadies.find(content => !!content.label)?.label ?? null;
 
     const lastMessage = messages[messages.length - 1];
     const turnEnded = !lastMessage
-      || (lastMessage.role === ChatMessageRole.Assistant && lastMessage.content?.type === DashboardBuilderContentsType.Text)
-      || lastMessage.content?.type === DashboardBuilderContentsType.TurnFailed;
+      || (lastMessage.role === ChatMessageRole.Assistant && lastMessage.content?.type === ChatSessionContentsType.Text)
+      || lastMessage.content?.type === ChatSessionContentsType.TurnFailed;
     if (turnEnded) {
       stopThinking();
     }
@@ -167,7 +165,7 @@ export const useDashboardBuilderChat = () => {
       stopThinking();
       events.value.push({
         type: ChatbotEventType.BotMessage,
-        content: $tr("page.analysis.send-error", "Your message could not be sent. Please try again."),
+        content: $tr("ui.dashboard-builder-chat.send-error", "Your message could not be sent. Please try again."),
         timestamp: Date.now()
       });
       return false;

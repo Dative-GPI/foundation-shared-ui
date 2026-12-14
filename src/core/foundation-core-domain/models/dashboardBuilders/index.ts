@@ -1,1 +1,1 @@
-export * from "./dashboardBuilderContents";
+export * from "./dashboardBuilderDashboard";
