@@ -128,6 +128,13 @@
         >
           {{ props.label }}
         </FSText>
+        <FSIcon
+          v-if="props.appendIcon"
+          :color="iconVariantColor"
+          :size="props.iconSize"
+        >
+          {{ props.appendIcon }}
+        </FSIcon>
       </template>
     </FSRow>
   </FSRouterLink>

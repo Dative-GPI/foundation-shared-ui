@@ -7,6 +7,8 @@ export * from "./useChartOrganisationTypes";
 export * from "./useChartOrganisations";
 export * from "./useCharts";
 export * from "./useChatBudgets";
+export * from "./useChatSessionMessages";
+export * from "./useChatSessions";
 export * from "./useComments";
 export * from "./useConnectivityAlerts";
 export * from "./useConnectivityScenarios";

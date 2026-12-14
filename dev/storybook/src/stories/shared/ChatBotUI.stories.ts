@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/vue3-vite';
+import { expect, screen, waitFor } from "storybook/test";
 import { addComponentEmits, addSubcomponentsArgTypes } from '@/utils/properties';
 
 import FSChatBotUI from "@dative-gpi/foundation-shared-components/components/chatbot/FSChatBotUI.vue";
@@ -60,5 +61,29 @@ export const LongUserMessages: Story = {
       { type: ChatbotEventType.UserMessage, content: "Can you check this link https://app.dative-gpi.com/organisations/dative/dashboards/0f8b6c2e-4d1a-4b7e-9c3f-8a2d5e6f7b1c?variables=temperature,humidity,pressure&range=last-7-days", timestamp: 1 },
       { type: ChatbotEventType.UserMessage, content: "Aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", timestamp: 2 },
     ],
+  },
+};
+
+export const GroupedToolMessages: Story = {
+  render: Default.render,
+  args: {
+    ...Default.args,
+    suggestions: [],
+    events: [
+      { type: ChatbotEventType.UserMessage, content: "Create a dashboard for my devices", timestamp: 0 },
+      { type: ChatbotEventType.BotToolMessage, content: "Exploring your devices", timestamp: 1 },
+      { type: ChatbotEventType.BotToolMessage, content: "Creating a device filter", timestamp: 2 },
+      { type: ChatbotEventType.BotToolMessage, content: "Placing a widget", timestamp: 3 },
+      { type: ChatbotEventType.BotToolMessage, content: "Building the dashboard", timestamp: 4 },
+      { type: ChatbotEventType.BotMessage, content: "Here is your dashboard.", timestamp: 5 },
+    ],
+  },
+  play: async ({ canvas, userEvent }) => {
+    await expect(canvas.getByText("Building the dashboard")).toBeVisible();
+    await expect(canvas.queryByText("Exploring your devices")).toBeNull();
+
+    await userEvent.click(canvas.getByText("+3"));
+    await waitFor(async () => expect(await screen.findByText("Exploring your devices")).toBeVisible());
+    await expect(screen.getAllByText("Building the dashboard")).toHaveLength(2);
   },
 };
