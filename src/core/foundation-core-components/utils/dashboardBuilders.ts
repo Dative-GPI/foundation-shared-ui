@@ -1,21 +1,5 @@
-/**
- * `customType` of the chatbot event carrying a generated dashboard: rendered through the
- * `#custom-dashboard-ready` slot of `FSChatBot`, with the whole `content` (label + dashboard) as `payload`.
- */
-export const DASHBOARD_READY = "dashboard-ready";
-
-/**
- * After this delay without any event, the engine is considered unresponsive and control
- * is given back to the user. Only the display is unlocked: the turn may still be running
- * on the back end.
- */
 export const INACTIVITY_TIMEOUT_MS = 60_000;
 
-/**
- * Default labels of the engine tools, shown while the AI is working.
- * Key = the tool `TOOL_NAME` on the back end; the translation key is
- * `page.analysis.tool.{kebab-case-name}`.
- */
 export const TOOL_LABELS: Record<string, string> = {
   "explore_population": "Exploring your devices",
   "search_population": "Searching for devices",
