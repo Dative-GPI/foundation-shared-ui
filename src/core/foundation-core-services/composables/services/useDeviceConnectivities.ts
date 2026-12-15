@@ -22,6 +22,8 @@ const useDeviceConnectivityHub = HubFactory.create(DEVICE_CONNECTIVITIES_HUB_URL
   }
 );
 
+export const useSubscribeToDeviceConnectivities = ComposableFactory.subscribe(DeviceConnectivityServiceFactory);
+
 export const useDeviceConnectivity = ComposableFactory.get(DeviceConnectivityServiceFactory);
 export const useTrackDeviceConnectivity = ComposableFactory.track(DeviceConnectivityServiceFactory);
 export const useWatchDeviceConnectivity = HubFactory.createWatcher(useDeviceConnectivityHub);

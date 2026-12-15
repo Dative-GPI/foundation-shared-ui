@@ -27,19 +27,13 @@ export const useCompleteSubgroupingDeviceOrganisations = () => {
   const completeFetching = computed(() => fetchingDeviceOrganisations.value || fetchingSubgroupingDeviceOrganisations.value);
 
   const completeEntities = computed(() => {
-    const subgroupingDeviceOrganisationsList = subgroupingDeviceOrganisations.value;
-    const deviceOrganisationsList = deviceOrganisations.value;
+    // Recalculé à chaque changement de statut d'un équipement : un index évite de parcourir toute la liste pour chaque lien.
+    const deviceOrganisationsById = new Map(deviceOrganisations.value.map(deviceOrganisation => [deviceOrganisation.id, deviceOrganisation]));
 
-    return subgroupingDeviceOrganisationsList.map(subgroupingDeviceOrganisation => {
-      const deviceOrganisation = deviceOrganisationsList.find(
-        deviceOrganisation => deviceOrganisation.id === subgroupingDeviceOrganisation.deviceOrganisationId
-      );
-
-      return new CompleteSubgroupingDeviceOrganisation({
-        subgroupingDeviceOrganisation: subgroupingDeviceOrganisation,
-        deviceOrganisation: deviceOrganisation!
-      });
-    });
+    return subgroupingDeviceOrganisations.value.map(subgroupingDeviceOrganisation => new CompleteSubgroupingDeviceOrganisation({
+      subgroupingDeviceOrganisation: subgroupingDeviceOrganisation,
+      deviceOrganisation: deviceOrganisationsById.get(subgroupingDeviceOrganisation.deviceOrganisationId)!
+    }));
   });
 
   const completeGetMany = (...params: Parameters<typeof getManySubgroupingDeviceOrganisations>) => {

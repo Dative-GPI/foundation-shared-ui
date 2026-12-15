@@ -22,6 +22,8 @@ const useDeviceStatusesHub = HubFactory.create(DEVICE_STATUSES_HUB_URL,
   }
 );
 
+export const useSubscribeToDeviceStatuses = ComposableFactory.subscribe(DeviceStatusServiceFactory);
+
 export const useDeviceStatus = ComposableFactory.get(DeviceStatusServiceFactory);
 export const useTrackDeviceStatuses = ComposableFactory.track(DeviceStatusServiceFactory);
 export const useWatchDeviceStatuses = HubFactory.createWatcher(useDeviceStatusesHub);
