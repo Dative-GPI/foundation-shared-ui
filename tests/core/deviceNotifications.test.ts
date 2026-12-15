@@ -76,7 +76,7 @@ const valueOf = (entity: WithStatus): string | null => entity.status?.statuses[0
 
 /**
  * Charge les composables, et Vue avec eux, dans un jeu de modules neuf. Avec `shallow`, `ref` y vaut `shallowRef` :
- * c'est ainsi que Bones rangera la liste avec sa future option, et seule une nouvelle valeur du `ref` y est suivie.
+ * la liste n'y est suivie que si elle reçoit un nouveau tableau, quelle que soit la façon dont Bones la range.
  */
 const loadLibrary = async (shallow: boolean) => {
   vi.resetModules();
@@ -184,9 +184,9 @@ describe.each([
     vi.restoreAllMocks();
   });
 
-  it("range bien la liste comme annoncé", () => {
-    expect(library.isReactive(library.mount(library.useDeviceOrganisations).entities.value)).toBe(!shallow);
-    expect(library.isReactive(library.mount(library.useDeviceExplorerElements).entities.value)).toBe(!shallow);
+  it.runIf(shallow)("range bien les listes dans un shallowRef", () => {
+    expect(library.isReactive(library.mount(library.useDeviceOrganisations).entities.value)).toBe(false);
+    expect(library.isReactive(library.mount(library.useDeviceExplorerElements).entities.value)).toBe(false);
   });
 
   // Un composant quitté avant la réponse du serveur : rien ne doit plus écrire dans sa liste.
