@@ -1,5 +1,5 @@
 import { h } from "vue";
-import type { Meta, StoryObj } from '@storybook/vue3-vite';
+import type { Meta, StoryObj } from "@storybook/vue3-vite";
 
 import FSSimpleTileUI from "@dative-gpi/foundation-shared-components/components/tiles/FSSimpleTileUI.vue";
 
@@ -7,11 +7,11 @@ import SimpleTileVariations from "./examples/SimpleTileVariations.vue";
 import SimpleTileVariationsSource from "./examples/SimpleTileVariations.vue?raw";
 
 const meta = {
-  title: 'Shared/Components/Tiles/SimpleTile',
+  title: "Shared/Components/Tiles/SimpleTile",
   component: FSSimpleTileUI,
-  tags: ['autodocs'],
+  tags: ["autodocs"],
   argTypes: {
-    onClick: { action: 'clicked' }
+    onClick: { action: "clicked" }
   },
 } satisfies Meta<typeof FSSimpleTileUI>;
 

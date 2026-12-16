@@ -1,18 +1,18 @@
 import { h } from "vue";
-import type { Meta, StoryObj } from '@storybook/vue3-vite';
-import { addComponentEmits, addSubcomponentsArgTypes } from '@/utils/properties';
+import type { Meta, StoryObj } from "@storybook/vue3-vite";
+import { addComponentEmits, addSubcomponentsArgTypes } from "@/utils/properties";
 
-import { VMenu } from 'vuetify/components';
-import FSMenu from '@dative-gpi/foundation-shared-components/components/FSMenu.vue';
-import FSInformationsMenu from '@dative-gpi/foundation-shared-components/components/FSInformationsMenu.vue';
+import { VMenu } from "vuetify/components";
+import FSMenu from "@dative-gpi/foundation-shared-components/components/FSMenu.vue";
+import FSInformationsMenu from "@dative-gpi/foundation-shared-components/components/FSInformationsMenu.vue";
 
 import InformationsMenuInCardInformationsMenu from "./examples/InformationsMenuInCardInformationsMenu.vue";
 import InformationsMenuInCardInformationsMenuSource from "./examples/InformationsMenuInCardInformationsMenu.vue?raw";
 
 const meta: Meta<typeof FSInformationsMenu> = {
-  title: 'Shared/Components/Menu/InformationsMenu',
+  title: "Shared/Components/Menu/InformationsMenu",
   component: FSInformationsMenu,
-  tags: ['autodocs'],
+  tags: ["autodocs"],
   argTypes: {
     ...addSubcomponentsArgTypes([FSMenu, VMenu], FSInformationsMenu),
     ...addComponentEmits(FSInformationsMenu),

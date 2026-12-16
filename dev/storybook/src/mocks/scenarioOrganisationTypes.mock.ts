@@ -37,7 +37,7 @@ export const SCENARIOORGANISATIONTYPES: ScenarioOrganisationTypeInfosDTO[] = [
     "criticity": 3,
     "code": "",
     "icon": "mdi-fire",
-    "tags": ['fire'],
+    "tags": ["fire"],
     "parameters": [],
     "label": "Etage en surchauffe",
     "modelLabel": "ORION EVO",

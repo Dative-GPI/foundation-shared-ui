@@ -1,17 +1,17 @@
-import type { Meta, StoryObj } from '@storybook/vue3-vite';
+import type { Meta, StoryObj } from "@storybook/vue3-vite";
 
 import FSBaseSubgroupingsList from "@dative-gpi/foundation-core-components/components/lists/subgroupings/FSBaseSubgroupingsList.vue";
-import FSDataTableUI from '@dative-gpi/foundation-shared-components/components/lists/FSDataTableUI.vue';
-import FSDataTable from '@dative-gpi/foundation-core-components/components/lists/FSDataTable.vue';
-import FSCard from '@dative-gpi/foundation-shared-components/components/FSCard.vue';
+import FSDataTableUI from "@dative-gpi/foundation-shared-components/components/lists/FSDataTableUI.vue";
+import FSDataTable from "@dative-gpi/foundation-core-components/components/lists/FSDataTable.vue";
+import FSCard from "@dative-gpi/foundation-shared-components/components/FSCard.vue";
 
-import { addComponentEmits, addSubcomponentsArgTypes } from '@/utils/properties';
+import { addComponentEmits, addSubcomponentsArgTypes } from "@/utils/properties";
 
 const meta: Meta<typeof FSBaseSubgroupingsList> = {
-  title: 'Core/Components/Lists/Base Lists/BaseSubgroupingsList',
+  title: "Core/Components/Lists/Base Lists/BaseSubgroupingsList",
   component: FSBaseSubgroupingsList,
   subcomponents: { FSDataTable },
-  tags: ['autodocs'],
+  tags: ["autodocs"],
   argTypes: {
     ...addSubcomponentsArgTypes([FSDataTable, FSDataTableUI, FSCard], FSBaseSubgroupingsList),
     ...addComponentEmits(FSBaseSubgroupingsList)
@@ -36,7 +36,7 @@ export const Default: Story = {
   }),
   args: {
     modelValue: [],
-    tableCode: 'subgroupings1',
+    tableCode: "subgroupings1",
   },
 };
 
@@ -55,7 +55,7 @@ export const NotSelectable: Story = {
   }),
   args: {
     modelValue: [],
-    tableCode: 'subgroupings1',
+    tableCode: "subgroupings1",
     selectable: false,
   },
 };
@@ -75,7 +75,7 @@ export const SingleSelect: Story = {
   }),
   args: {
     modelValue: [],
-    tableCode: 'subgroupings1',
+    tableCode: "subgroupings1",
     selectable: true,
     singleSelect: true,
   },

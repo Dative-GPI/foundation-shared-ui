@@ -1,5 +1,5 @@
 import { h } from "vue";
-import type { Meta, StoryObj } from '@storybook/vue3-vite';
+import type { Meta, StoryObj } from "@storybook/vue3-vite";
 
 import FSTimeRangeField from "@dative-gpi/foundation-shared-components/components/fields/FSTimeRangeField.vue";
 
@@ -7,11 +7,11 @@ import TimeRangeFieldVariations from "./examples/TimeRangeFieldVariations.vue";
 import TimeRangeFieldVariationsSource from "./examples/TimeRangeFieldVariations.vue?raw";
 
 const meta = {
-  title: 'Shared/Components/Input fields/TimeRangeField',
+  title: "Shared/Components/Input fields/TimeRangeField",
   component: FSTimeRangeField,
-  tags: ['autodocs'],
+  tags: ["autodocs"],
   argTypes: {
-    onClick: { action: 'clicked' }
+    onClick: { action: "clicked" }
   },
 } satisfies Meta<typeof FSTimeRangeField>;
 

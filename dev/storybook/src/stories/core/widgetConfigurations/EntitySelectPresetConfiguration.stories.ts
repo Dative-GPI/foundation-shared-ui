@@ -1,19 +1,19 @@
-import type { Meta, StoryObj } from '@storybook/vue3-vite';
-import { addComponentEmits, addSubcomponentsArgTypes } from '@/utils/properties';
+import type { Meta, StoryObj } from "@storybook/vue3-vite";
+import { addComponentEmits, addSubcomponentsArgTypes } from "@/utils/properties";
 
-import { EntityType } from '@dative-gpi/foundation-shared-domain/enums';
+import { EntityType } from "@dative-gpi/foundation-shared-domain/enums";
 
-import FSSwitch from '@dative-gpi/foundation-shared-components/components/FSSwitch.vue';
-import FSSelectEntitiesField from '@dative-gpi/foundation-core-components/components/entities/FSSelectEntitiesField.vue';
-import FSSelectDashboardEntityPreset from '@dative-gpi/foundation-core-components/components/fields/FSSelectDashboardEntityPreset.vue';
-import FSEntitySelectPresetConfiguration from '@dative-gpi/foundation-core-components/components/widgetConfigurations/FSEntitySelectPresetConfiguration.vue';
+import FSSwitch from "@dative-gpi/foundation-shared-components/components/FSSwitch.vue";
+import FSSelectEntitiesField from "@dative-gpi/foundation-core-components/components/entities/FSSelectEntitiesField.vue";
+import FSSelectDashboardEntityPreset from "@dative-gpi/foundation-core-components/components/fields/FSSelectDashboardEntityPreset.vue";
+import FSEntitySelectPresetConfiguration from "@dative-gpi/foundation-core-components/components/widgetConfigurations/FSEntitySelectPresetConfiguration.vue";
 
-import { settingsMock } from './settings.mock';
+import { settingsMock } from "./settings.mock";
 
 const meta: Meta<typeof FSEntitySelectPresetConfiguration> = {
-  title: 'Core/Components/WidgetConfigurations/EntitySelectPresetConfiguration',
+  title: "Core/Components/WidgetConfigurations/EntitySelectPresetConfiguration",
   component: FSEntitySelectPresetConfiguration,
-  tags: ['autodocs'],
+  tags: ["autodocs"],
   argTypes: {
     ...addSubcomponentsArgTypes([FSSwitch, FSSelectDashboardEntityPreset, FSSelectEntitiesField], FSEntitySelectPresetConfiguration),
     ...addComponentEmits(FSEntitySelectPresetConfiguration),
@@ -46,7 +46,7 @@ export const CustomEntities: Story = {
   args: {
     settings: settingsMock,
     useEntityPreset: false,
-    entityPresetCode: '',
+    entityPresetCode: "",
     entityType: EntityType.Device,
     entitiesIds: [],
   },
@@ -57,7 +57,7 @@ export const UsePreset: Story = {
   args: {
     settings: settingsMock,
     useEntityPreset: true,
-    entityPresetCode: 'locations',
+    entityPresetCode: "locations",
     entityType: EntityType.Device,
     entitiesIds: [],
   },

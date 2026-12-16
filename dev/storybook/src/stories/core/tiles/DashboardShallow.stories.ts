@@ -1,5 +1,5 @@
 import { h } from "vue";
-import type { Meta, StoryObj } from '@storybook/vue3-vite';
+import type { Meta, StoryObj } from "@storybook/vue3-vite";
 import { expect, fn } from "storybook/test";
 
 import { findTileCheckbox } from "../../utils/selection";
@@ -10,14 +10,14 @@ import DashboardShallowVariations from "./examples/DashboardShallowVariations.vu
 import DashboardShallowVariationsSource from "./examples/DashboardShallowVariations.vue?raw";
 
 const meta = {
-  title: 'Core/Components/Tiles/DashboardShallow',
+  title: "Core/Components/Tiles/DashboardShallow",
   component: FSDashboardShallowTile,
   args: {
     dashboardShallowId: "1"
   },
-  tags: ['autodocs'],
+  tags: ["autodocs"],
   argTypes: {
-    onClick: { action: 'clicked' }
+    onClick: { action: "clicked" }
   },
 } satisfies Meta<typeof FSDashboardShallowTile>;
 

@@ -1,22 +1,22 @@
-import type { Meta, StoryObj } from '@storybook/vue3-vite';
-import { action } from 'storybook/actions';
+import type { Meta, StoryObj } from "@storybook/vue3-vite";
+import { action } from "storybook/actions";
 
-import { AgendaMode } from '@dative-gpi/foundation-shared-domain/enums';
-import { useDateFormat } from '@dative-gpi/foundation-shared-services/composables';
-import type { FSAgendaEvent } from '@dative-gpi/foundation-shared-components/models';
+import { AgendaMode } from "@dative-gpi/foundation-shared-domain/enums";
+import { useDateFormat } from "@dative-gpi/foundation-shared-services/composables";
+import type { FSAgendaEvent } from "@dative-gpi/foundation-shared-components/models";
 
 import FSAgenda from "@dative-gpi/foundation-shared-components/components/agenda/FSAgenda.vue";
-import FSCol from '@dative-gpi/foundation-shared-components/components/FSCol.vue';
-import FSCard from '@dative-gpi/foundation-shared-components/components/FSCard.vue';
-import FSAgendaHorizontalEvent from '@dative-gpi/foundation-shared-components/components/agenda/FSAgendaHorizontalEvent.vue';
-import FSAgendaDialogCalendar from '@dative-gpi/foundation-shared-components/components/agenda/FSAgendaDialogCalendar.vue';
-import FSAgendaHoursCol from '@dative-gpi/foundation-shared-components/components/agenda/FSAgendaHoursCol.vue';
-import FSAgendaHoursRow from '@dative-gpi/foundation-shared-components/components/agenda/FSAgendaHoursRow.vue';
-import FSAgendaVerticalEvent from '@dative-gpi/foundation-shared-components/components/agenda/FSAgendaVerticalEvent.vue';
-import FSSelectAgendaMode from '@dative-gpi/foundation-shared-components/components/agenda/FSSelectAgendaMode.vue';
+import FSCol from "@dative-gpi/foundation-shared-components/components/FSCol.vue";
+import FSCard from "@dative-gpi/foundation-shared-components/components/FSCard.vue";
+import FSAgendaHorizontalEvent from "@dative-gpi/foundation-shared-components/components/agenda/FSAgendaHorizontalEvent.vue";
+import FSAgendaDialogCalendar from "@dative-gpi/foundation-shared-components/components/agenda/FSAgendaDialogCalendar.vue";
+import FSAgendaHoursCol from "@dative-gpi/foundation-shared-components/components/agenda/FSAgendaHoursCol.vue";
+import FSAgendaHoursRow from "@dative-gpi/foundation-shared-components/components/agenda/FSAgendaHoursRow.vue";
+import FSAgendaVerticalEvent from "@dative-gpi/foundation-shared-components/components/agenda/FSAgendaVerticalEvent.vue";
+import FSSelectAgendaMode from "@dative-gpi/foundation-shared-components/components/agenda/FSSelectAgendaMode.vue";
 
 const meta: Meta<typeof FSAgenda> = {
-  title: 'Shared/Components/Agenda',
+  title: "Shared/Components/Agenda",
   component: FSAgenda,
   subcomponents: {
     FSAgendaDialogCalendar,
@@ -26,20 +26,20 @@ const meta: Meta<typeof FSAgenda> = {
     FSAgendaHoursRow,
     FSSelectAgendaMode,
   },
-  tags: ['autodocs'],
+  tags: ["autodocs"],
   argTypes: {
     mode: {
-      control: { type: 'select' },
+      control: { type: "select" },
       options: [AgendaMode.Day, AgendaMode.Week, AgendaMode.Month],
-      description: 'Mode of the agenda view',
+      description: "Mode of the agenda view",
     },
     eventsSet: {
-      control: { type: 'select' },
-      options: ['mountainChalet1', 'mountainChalet2'],
-      description: 'Set of events to display',
+      control: { type: "select" },
+      options: ["mountainChalet1", "mountainChalet2"],
+      description: "Set of events to display",
     },
-    'update:mode': { action: 'update:mode' },
-    'click:eventId': { action: 'click:eventId' },
+    "update:mode": { action: "update:mode" },
+    "click:eventId": { action: "click:eventId" },
   },
 };
 
@@ -55,9 +55,9 @@ for (let i = 0; i < 200; i++) {
   generatedEventsMountainChalet1.push({
     id: `open${i}`,
     label: `Chalet ouvert`,
-    icon: 'mdi-home-outline',
-    iconBis: 'mdi-sync',
-    color: 'success',
+    icon: "mdi-home-outline",
+    iconBis: "mdi-sync",
+    color: "success",
     start: todayStart + startHour * 3600000 + (i - 100) * 86400000,
     end: todayStart + endHour * 3600000 + (i - 100) * 86400000
   });
@@ -66,18 +66,18 @@ for (let i = 0; i < 200; i++) {
     generatedEventsMountainChalet1.push({
       id: `closed${i}`,
       label: `Chalet fermé`,
-      icon: 'mdi-home-remove-outline',
-      iconBis: 'mdi-sync',
-      color: 'error',
+      icon: "mdi-home-remove-outline",
+      iconBis: "mdi-sync",
+      color: "error",
       start: todayStart + endMaintenance * 3600000 + (i - 100) * 86400000,
       end: todayStart + startHour * 3600000 + (i - 100 + 1) * 86400000
     });
     generatedEventsMountainChalet1.push({
       id: `maintenance${i}`,
       label: `Maintenance`,
-      icon: 'mdi-account-hard-hat-outline',
-      iconBis: 'mdi-gesture-tap',
-      color: 'warning',
+      icon: "mdi-account-hard-hat-outline",
+      iconBis: "mdi-gesture-tap",
+      color: "warning",
       start: todayStart + endHour * 3600000 + (i - 100) * 86400000,
       end: todayStart + endMaintenance * 3600000 + (i - 100) * 86400000
     });
@@ -85,9 +85,9 @@ for (let i = 0; i < 200; i++) {
     generatedEventsMountainChalet1.push({
       id: `closedX${i}`,
       label: `Chalet fermé`,
-      icon: 'mdi-home-remove-outline',
-      iconBis: 'mdi-sync',
-      color: 'error',
+      icon: "mdi-home-remove-outline",
+      iconBis: "mdi-sync",
+      color: "error",
       start: todayStart + endHour * 3600000 + (i - 100) * 86400000,
       end: todayStart + startHour * 3600000 + (i - 100 + 1) * 86400000
     });
@@ -108,9 +108,9 @@ for (let year = -10; year < 10; year++) {
   generatedEventsMountainChalet2.push({
     id: `closedX${year}`,
     label: `Chalet fermé`,
-    icon: 'mdi-home-remove-outline',
-    iconBis: 'mdi-sync',
-    color: 'error',
+    icon: "mdi-home-remove-outline",
+    iconBis: "mdi-sync",
+    color: "error",
     start: previousYearEndWinter,
     end: startWinter
   });
@@ -118,9 +118,9 @@ for (let year = -10; year < 10; year++) {
   generatedEventsMountainChalet2.push({
     id: `opendX${year}`,
     label: `Chalet en marche`,
-    icon: 'mdi-snowflake',
-    iconBis: 'mdi-sync',
-    color: 'primary',
+    icon: "mdi-snowflake",
+    iconBis: "mdi-sync",
+    color: "primary",
     start: startWinter,
     end: endWinter
   });
@@ -165,14 +165,14 @@ export const Default: Story = {
   ...Template,
   args: {
     mode: AgendaMode.Week,
-    height: '800px',
-    width: '100%',
+    height: "800px",
+    width: "100%",
     loading: false,
-    eventsSet: 'mountainChalet1',
-    'update:mode': action('update:mode'),
-    'update:start': action('update:start'),
-    'update:end': action('update:end'),
-    'click:eventId': action('click:eventId'),
+    eventsSet: "mountainChalet1",
+    "update:mode": action("update:mode"),
+    "update:start": action("update:start"),
+    "update:end": action("update:end"),
+    "click:eventId": action("click:eventId"),
   },
   parameters: {
     docs: {
@@ -195,13 +195,13 @@ export const DayView: Story = {
   ...Template,
   args: {
     mode: AgendaMode.Day,
-    width: '100%',
-    height: '100%',
-    eventsSet: 'mountainChalet2',
-    'update:mode': action('update:mode'),
-    'update:start': action('update:start'),
-    'update:end': action('update:end'),
-    'click:eventId': action('click:eventId'),
+    width: "100%",
+    height: "100%",
+    eventsSet: "mountainChalet2",
+    "update:mode": action("update:mode"),
+    "update:start": action("update:start"),
+    "update:end": action("update:end"),
+    "click:eventId": action("click:eventId"),
   },
   parameters: {
     docs: {
@@ -224,13 +224,13 @@ export const WeekView: Story = {
   ...Template,
   args: {
     mode: AgendaMode.Week,
-    width: '100%',
-    height: '100%',
-    eventsSet: 'mountainChalet1',
-    'update:mode': action('update:mode'),
-    'update:start': action('update:start'),
-    'update:end': action('update:end'),
-    'click:eventId': action('click:eventId'),
+    width: "100%",
+    height: "100%",
+    eventsSet: "mountainChalet1",
+    "update:mode": action("update:mode"),
+    "update:start": action("update:start"),
+    "update:end": action("update:end"),
+    "click:eventId": action("click:eventId"),
   },
   parameters: {
     docs: {
@@ -253,15 +253,15 @@ export const DoubleWeekView: Story = {
   ...Template,
   args: {
     mode: AgendaMode.Week,
-    width: '100%',
-    height: '1300px',
+    width: "100%",
+    height: "1300px",
     start: todayStart - 86400000 * 7,
     end: todayStart + 86400000 * 7,
-    eventsSet: 'mountainChalet1',
-    'update:mode': action('update:mode'),
-    'update:start': action('update:start'),
-    'update:end': action('update:end'),
-    'click:eventId': action('click:eventId'),
+    eventsSet: "mountainChalet1",
+    "update:mode": action("update:mode"),
+    "update:start": action("update:start"),
+    "update:end": action("update:end"),
+    "click:eventId": action("click:eventId"),
   },
   parameters: {
     docs: {
@@ -285,15 +285,15 @@ export const MonthView: Story = {
   ...Template,
   args: {
     mode: AgendaMode.Month,
-    width: '100%',
-    height: '100%',
+    width: "100%",
+    height: "100%",
     start: null,
     end: null,
-    eventsSet: 'mountainChalet1',
-    'update:mode': action('update:mode'),
-    'update:start': action('update:start'),
-    'update:end': action('update:end'),
-    'click:eventId': action('click:eventId'),
+    eventsSet: "mountainChalet1",
+    "update:mode": action("update:mode"),
+    "update:start": action("update:start"),
+    "update:end": action("update:end"),
+    "click:eventId": action("click:eventId"),
   },
   parameters: {
     docs: {
@@ -316,15 +316,15 @@ export const DoubleMonthView: Story = {
   ...Template,
   args: {
     mode: AgendaMode.Month,
-    width: '100%',
-    height: '1900',
+    width: "100%",
+    height: "1900",
     start: todayStart - 86400000 * 31,
     end: todayStart + 86400000 * 31,
-    eventsSet: 'mountainChalet2',
-    'update:mode': action('update:mode'),
-    'update:start': action('update:start'),
-    'update:end': action('update:end'),
-    'click:eventId': action('click:eventId'),
+    eventsSet: "mountainChalet2",
+    "update:mode": action("update:mode"),
+    "update:start": action("update:start"),
+    "update:end": action("update:end"),
+    "click:eventId": action("click:eventId"),
   },
   parameters: {
     docs: {

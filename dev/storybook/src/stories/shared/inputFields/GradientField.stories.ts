@@ -1,5 +1,5 @@
 import { h } from "vue";
-import type { Meta, StoryObj } from '@storybook/vue3-vite';
+import type { Meta, StoryObj } from "@storybook/vue3-vite";
 
 import FSGradientField from "@dative-gpi/foundation-shared-components/components/fields/FSGradientField.vue";
 
@@ -7,14 +7,14 @@ import GradientFieldVariations from "./examples/GradientFieldVariations.vue";
 import GradientFieldVariationsSource from "./examples/GradientFieldVariations.vue?raw";
 
 const meta = {
-  title: 'Shared/Components/Input fields/GradientField',
+  title: "Shared/Components/Input fields/GradientField",
   component: FSGradientField,
   args: {
     modelValue: ["#FF0000", "#0000FF"]
   },
-  tags: ['autodocs'],
+  tags: ["autodocs"],
   argTypes: {
-    onClick: { action: 'clicked' }
+    onClick: { action: "clicked" }
   },
 } satisfies Meta<typeof FSGradientField>;
 

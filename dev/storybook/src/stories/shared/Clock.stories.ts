@@ -1,8 +1,8 @@
 import { h, ref } from "vue";
-import type { Meta, StoryObj } from '@storybook/vue3-vite';
+import type { Meta, StoryObj } from "@storybook/vue3-vite";
 import { expect, fn } from "storybook/test";
 
-import { addComponentEmits, addSubcomponentsArgTypes } from '@/utils/properties';
+import { addComponentEmits, addSubcomponentsArgTypes } from "@/utils/properties";
 
 import FSSlider from "@dative-gpi/foundation-shared-components/components/FSSlider.vue";
 import FSClock from "@dative-gpi/foundation-shared-components/components/FSClock.vue";
@@ -11,9 +11,9 @@ import ClockVariations from "./examples/ClockVariations.vue";
 import ClockVariationsSource from "./examples/ClockVariations.vue?raw";
 
 const meta = {
-  title: 'Shared/Components/Clock',
+  title: "Shared/Components/Clock",
   component: FSClock,
-  tags: ['autodocs'],
+  tags: ["autodocs"],
   argTypes: {
     ...addSubcomponentsArgTypes([FSSlider], FSClock),
     ...addComponentEmits(FSClock)

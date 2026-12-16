@@ -1,16 +1,16 @@
-import type { Meta, StoryObj } from '@storybook/vue3-vite';
+import type { Meta, StoryObj } from "@storybook/vue3-vite";
 import { expect, fn } from "storybook/test";
 
 import FSTranslateRichTextField from "@dative-gpi/foundation-shared-components/components/fields/FSTranslateRichTextField.vue";
 import FSCol from "@dative-gpi/foundation-shared-components/components/FSCol.vue";
-import { addComponentEmits, addSubcomponentsArgTypes } from '@/utils/properties';
-import FSRichTextField from '@dative-gpi/foundation-shared-components/components/fields/FSRichTextField.vue';
-import type { RichTextVariable } from '@dative-gpi/foundation-shared-components/models/richTextVariable';
+import { addComponentEmits, addSubcomponentsArgTypes } from "@/utils/properties";
+import FSRichTextField from "@dative-gpi/foundation-shared-components/components/fields/FSRichTextField.vue";
+import type { RichTextVariable } from "@dative-gpi/foundation-shared-components/models/richTextVariable";
 
 const meta = {
-  title: 'Shared/Components/Input fields/TranslateRichTextField',
+  title: "Shared/Components/Input fields/TranslateRichTextField",
   component: FSTranslateRichTextField,
-  tags: ['autodocs'],
+  tags: ["autodocs"],
   argTypes: {
     ...addComponentEmits(FSTranslateRichTextField),
     ...addSubcomponentsArgTypes([FSRichTextField], FSTranslateRichTextField),

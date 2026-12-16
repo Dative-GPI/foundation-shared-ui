@@ -1,10 +1,10 @@
 import { h } from "vue";
-import type { Meta, StoryObj } from '@storybook/vue3-vite';
+import type { Meta, StoryObj } from "@storybook/vue3-vite";
 import { expect, within } from "storybook/test";
 
 import { PlotPer } from "@dative-gpi/foundation-shared-domain/enums";
 
-import { addComponentEmits } from '@/utils/properties';
+import { addComponentEmits } from "@/utils/properties";
 
 import FSPlotPerField from "@dative-gpi/foundation-core-components/components/fields/FSPlotPerField.vue";
 
@@ -12,9 +12,9 @@ import PlotPerFieldEmptiedPart from "./examples/PlotPerFieldEmptiedPart.vue";
 import PlotPerFieldEmptiedPartSource from "./examples/PlotPerFieldEmptiedPart.vue?raw";
 
 const meta = {
-  title: 'Core/Components/Fields/PlotPerField',
+  title: "Core/Components/Fields/PlotPerField",
   component: FSPlotPerField,
-  tags: ['autodocs'],
+  tags: ["autodocs"],
   argTypes: {
     ...addComponentEmits(FSPlotPerField)
   }

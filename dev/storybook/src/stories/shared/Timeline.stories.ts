@@ -1,19 +1,19 @@
 import { h } from "vue";
-import type { Meta, StoryObj } from '@storybook/vue3-vite';
-import { addSubcomponentsArgTypes, addComponentEmits } from '@/utils/properties';
+import type { Meta, StoryObj } from "@storybook/vue3-vite";
+import { addSubcomponentsArgTypes, addComponentEmits } from "@/utils/properties";
 
 import FSTimeline from "@dative-gpi/foundation-shared-components/components/timelines/FSTimeline.vue";
 import FSTimelineItem from "@dative-gpi/foundation-shared-components/components/timelines/FSTimelineItem.vue";
-import { VTimeline } from 'vuetify/components';
+import { VTimeline } from "vuetify/components";
 
 import TimelineDefault from "./examples/TimelineDefault.vue";
 import TimelineDefaultSource from "./examples/TimelineDefault.vue?raw";
 
 const meta = {
-  title: 'Shared/Components/Timeline',
+  title: "Shared/Components/Timeline",
   component: FSTimeline,
   subcomponents: { FSTimelineItem },
-  tags: ['autodocs'],
+  tags: ["autodocs"],
   argTypes: {
     ...addSubcomponentsArgTypes([VTimeline], FSTimeline),
     ...addComponentEmits(FSTimeline),

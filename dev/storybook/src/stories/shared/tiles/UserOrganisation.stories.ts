@@ -1,5 +1,5 @@
 import { h } from "vue";
-import type { Meta, StoryObj } from '@storybook/vue3-vite';
+import type { Meta, StoryObj } from "@storybook/vue3-vite";
 
 import FSUserOrganisationTileUI from "@dative-gpi/foundation-shared-components/components/tiles/FSUserOrganisationTileUI.vue";
 
@@ -9,11 +9,11 @@ import UserOrganisationImageless from "./examples/UserOrganisationImageless.vue"
 import UserOrganisationImagelessSource from "./examples/UserOrganisationImageless.vue?raw";
 
 const meta = {
-  title: 'Shared/Components/Tiles/UserOrganisation',
+  title: "Shared/Components/Tiles/UserOrganisation",
   component: FSUserOrganisationTileUI,
-  tags: ['autodocs'],
+  tags: ["autodocs"],
   argTypes: {
-    onClick: { action: 'clicked' }
+    onClick: { action: "clicked" }
   },
 } satisfies Meta<typeof FSUserOrganisationTileUI>;
 

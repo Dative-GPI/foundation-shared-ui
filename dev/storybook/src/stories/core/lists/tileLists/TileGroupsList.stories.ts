@@ -1,14 +1,14 @@
-import type { Meta, StoryObj } from '@storybook/vue3-vite';
+import type { Meta, StoryObj } from "@storybook/vue3-vite";
 
-import { addComponentEmits, addSubcomponentsArgTypes } from '@/utils/properties';
+import { addComponentEmits, addSubcomponentsArgTypes } from "@/utils/properties";
 
-import FSTileList from '@dative-gpi/foundation-shared-components/components/lists/FSTileList.vue';
+import FSTileList from "@dative-gpi/foundation-shared-components/components/lists/FSTileList.vue";
 import FSTileGroupsList from "@dative-gpi/foundation-core-components/components/lists/groups/FSTileGroupsList.vue";
 
 const meta: Meta<typeof FSTileGroupsList> = {
-  title: 'Core/Components/Lists/Tile Lists/TileGroupsList',
+  title: "Core/Components/Lists/Tile Lists/TileGroupsList",
   component: FSTileGroupsList,
-  tags: ['autodocs'],
+  tags: ["autodocs"],
   argTypes: {
     ...addSubcomponentsArgTypes([FSTileList], FSTileGroupsList),
     ...addComponentEmits(FSTileGroupsList),

@@ -1,5 +1,5 @@
 import { h } from "vue";
-import type { Meta, StoryObj } from '@storybook/vue3-vite';
+import type { Meta, StoryObj } from "@storybook/vue3-vite";
 
 import FSSwitch from "@dative-gpi/foundation-shared-components/components/FSSwitch.vue";
 
@@ -7,11 +7,11 @@ import SwitchVariations from "./examples/SwitchVariations.vue";
 import SwitchVariationsSource from "./examples/SwitchVariations.vue?raw";
 
 const meta = {
-  title: 'Shared/Components/Toggles/Switch',
+  title: "Shared/Components/Toggles/Switch",
   component: FSSwitch,
-  tags: ['autodocs'],
+  tags: ["autodocs"],
   argTypes: {
-    onClick: { action: 'clicked' }
+    onClick: { action: "clicked" }
   }
 } satisfies Meta<typeof FSSwitch>;
 

@@ -1,5 +1,5 @@
 import { h } from "vue";
-import type { Meta, StoryObj } from '@storybook/vue3-vite';
+import type { Meta, StoryObj } from "@storybook/vue3-vite";
 
 import FSTagField from "@dative-gpi/foundation-shared-components/components/fields/FSTagField.vue";
 
@@ -9,11 +9,11 @@ import TagFieldRules from "./examples/TagFieldRules.vue";
 import TagFieldRulesSource from "./examples/TagFieldRules.vue?raw";
 
 const meta = {
-  title: 'Shared/Components/Input fields/TagField',
+  title: "Shared/Components/Input fields/TagField",
   component: FSTagField,
-  tags: ['autodocs'],
+  tags: ["autodocs"],
   argTypes: {
-    onClick: { action: 'clicked' }
+    onClick: { action: "clicked" }
   },
 } satisfies Meta<typeof FSTagField>;
 

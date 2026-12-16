@@ -1,18 +1,18 @@
-import type { Meta, StoryObj } from '@storybook/vue3-vite';
-import { addComponentEmits, addSubcomponentsArgTypes } from '@/utils/properties';
-import { onGetWithRegex } from '@/plugins/axiosmock';
-import { CURRENT_CHATBUDGET } from '@/mocks';
+import type { Meta, StoryObj } from "@storybook/vue3-vite";
+import { addComponentEmits, addSubcomponentsArgTypes } from "@/utils/properties";
+import { onGetWithRegex } from "@/plugins/axiosmock";
+import { CURRENT_CHATBUDGET } from "@/mocks";
 
-import FSRow from '@dative-gpi/foundation-shared-components/components/FSRow.vue';
+import FSRow from "@dative-gpi/foundation-shared-components/components/FSRow.vue";
 import FSChatBot from "@dative-gpi/foundation-core-components/components/chatbot/FSChatBot.vue";
 import FSChatBotUI from "@dative-gpi/foundation-shared-components/components/chatbot/FSChatBotUI.vue";
 
 import { type ChatbotEvent, ChatbotEventType } from "@dative-gpi/foundation-shared-components/models";
 
 const meta: Meta<typeof FSChatBot> = {
-  title: 'Core/Components/ChatBot',
+  title: "Core/Components/ChatBot",
   component: FSChatBot,
-  tags: ['autodocs'],
+  tags: ["autodocs"],
   argTypes: {
     ...addSubcomponentsArgTypes([FSChatBotUI], FSChatBot),
     ...addComponentEmits(FSChatBot),

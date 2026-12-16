@@ -1,21 +1,21 @@
 import { h } from "vue";
-import type { Meta, StoryObj } from '@storybook/vue3-vite';
+import type { Meta, StoryObj } from "@storybook/vue3-vite";
 
-import { addComponentEmits, addSubcomponentsArgTypes } from '@/utils/properties';
-import { SUBGROUPINGS } from '@/mocks/subgroupings.mock';
+import { addComponentEmits, addSubcomponentsArgTypes } from "@/utils/properties";
+import { SUBGROUPINGS } from "@/mocks/subgroupings.mock";
 
-import FSTile from '@dative-gpi/foundation-shared-components/components/tiles/FSTile.vue';
-import FSSimpleTileUI from '@dative-gpi/foundation-shared-components/components/tiles/FSSimpleTileUI.vue';
+import FSTile from "@dative-gpi/foundation-shared-components/components/tiles/FSTile.vue";
+import FSSimpleTileUI from "@dative-gpi/foundation-shared-components/components/tiles/FSSimpleTileUI.vue";
 import FSSubgroupingTileUI from "@dative-gpi/foundation-shared-components/components/tiles/FSSubgroupingTileUI.vue";
-import FSLoadTile from '@dative-gpi/foundation-shared-components/components/tiles/FSLoadTile.vue';
+import FSLoadTile from "@dative-gpi/foundation-shared-components/components/tiles/FSLoadTile.vue";
 
 import SubgroupingVariations from "./examples/SubgroupingVariations.vue";
 import SubgroupingVariationsSource from "./examples/SubgroupingVariations.vue?raw";
 
 const meta = {
-  title: 'Shared/Components/Tiles/Subgrouping',
+  title: "Shared/Components/Tiles/Subgrouping",
   component: FSSubgroupingTileUI,
-  tags: ['autodocs'],
+  tags: ["autodocs"],
   argTypes: {
     ...addSubcomponentsArgTypes([FSTile, FSSimpleTileUI], FSSubgroupingTileUI),
     ...addComponentEmits(FSSubgroupingTileUI),

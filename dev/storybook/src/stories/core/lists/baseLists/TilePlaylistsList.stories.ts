@@ -1,17 +1,17 @@
-import type { Meta, StoryObj } from '@storybook/vue3-vite';
+import type { Meta, StoryObj } from "@storybook/vue3-vite";
 import { expect, fn } from "storybook/test";
 
 import { findTileCheckbox } from "../../../utils/selection";
-import { addComponentEmits, addSubcomponentsArgTypes } from '@/utils/properties';
+import { addComponentEmits, addSubcomponentsArgTypes } from "@/utils/properties";
 
-import FSPlaylistTileUI from '@dative-gpi/foundation-shared-components/components/tiles/FSPlaylistTileUI.vue';
-import FSTileList from '@dative-gpi/foundation-shared-components/components/lists/FSTileList.vue';
+import FSPlaylistTileUI from "@dative-gpi/foundation-shared-components/components/tiles/FSPlaylistTileUI.vue";
+import FSTileList from "@dative-gpi/foundation-shared-components/components/lists/FSTileList.vue";
 import FSTilePlaylistsList from "@dative-gpi/foundation-core-components/components/lists/playlists/FSTilePlaylistsList.vue";
 
 const meta: Meta<typeof FSTilePlaylistsList> = {
-  title: 'Core/Components/Lists/Base Lists/TilePlaylistsList',
+  title: "Core/Components/Lists/Base Lists/TilePlaylistsList",
   component: FSTilePlaylistsList,
-  tags: ['autodocs'],
+  tags: ["autodocs"],
   argTypes: {
     ...addSubcomponentsArgTypes([FSTileList, FSPlaylistTileUI], FSTilePlaylistsList),
     ...addComponentEmits(FSTilePlaylistsList),

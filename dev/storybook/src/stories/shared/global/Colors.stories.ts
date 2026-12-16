@@ -1,12 +1,12 @@
-import type { StoryObj } from '@storybook/vue3-vite';
+import type { StoryObj } from "@storybook/vue3-vite";
 
 import FSColor from "@dative-gpi/foundation-shared-components/components/FSColor.vue";
 import FSRow from "@dative-gpi/foundation-shared-components/components/FSRow.vue";
-import FSSpan from '@dative-gpi/foundation-shared-components/components/FSSpan.vue';
+import FSSpan from "@dative-gpi/foundation-shared-components/components/FSSpan.vue";
 
 const meta = {
-  title: 'Shared/Components/Global/Colors',
-  tags: ['autodocs']
+  title: "Shared/Components/Global/Colors",
+  tags: ["autodocs"]
 };
 
 export default meta;

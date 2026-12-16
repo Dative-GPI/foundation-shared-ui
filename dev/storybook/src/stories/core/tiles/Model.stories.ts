@@ -1,20 +1,20 @@
-import type { Meta, StoryObj } from '@storybook/vue3-vite';
+import type { Meta, StoryObj } from "@storybook/vue3-vite";
 
-import FSTile from '@dative-gpi/foundation-shared-components/components/tiles/FSTile.vue';
-import FSModelTileUI from '@dative-gpi/foundation-shared-components/components/tiles/FSModelTileUI.vue';
-import FSModelTile from '@dative-gpi/foundation-core-components/components/tiles/FSModelTile.vue';
-import { addComponentEmits, addSubcomponentsArgTypes } from '@/utils/properties';
+import FSTile from "@dative-gpi/foundation-shared-components/components/tiles/FSTile.vue";
+import FSModelTileUI from "@dative-gpi/foundation-shared-components/components/tiles/FSModelTileUI.vue";
+import FSModelTile from "@dative-gpi/foundation-core-components/components/tiles/FSModelTile.vue";
+import { addComponentEmits, addSubcomponentsArgTypes } from "@/utils/properties";
 
 const meta: Meta<typeof FSModelTile> = {
-  title: 'Core/Components/Tiles/Model',
+  title: "Core/Components/Tiles/Model",
   component: FSModelTile,
-  tags: ['autodocs'],
+  tags: ["autodocs"],
   argTypes: {
     ...addSubcomponentsArgTypes([FSModelTileUI, FSTile], FSModelTile),
     ...addComponentEmits(FSModelTile),
     modelId: {
-      control: 'select',
-      options: ['1', '2'],
+      control: "select",
+      options: ["1", "2"],
     },
   },
 };
@@ -36,6 +36,6 @@ export const Default: Story = {
     `,
   }),
   args: {
-    modelId: '1',
+    modelId: "1",
   },
 };

@@ -53,7 +53,7 @@ export const Default: Story = {
     direction: "row",
     itemLabel: "name",
     searchable: true,
-    tileHeight: '60px',
+    tileHeight: "60px",
     tileProps: (item) => ({
       onClick: () => action("onClick:item")(item),
     }),
@@ -71,7 +71,7 @@ export const ListWithoutSearch: Story = {
     direction: "row",
     itemLabel: "name",
     searchable: false,
-    tileHeight: '60px',
+    tileHeight: "60px",
   },
 
   render: (args) => ({

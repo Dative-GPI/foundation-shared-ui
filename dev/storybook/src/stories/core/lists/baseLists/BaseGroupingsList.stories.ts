@@ -1,13 +1,13 @@
-import type { Meta, StoryObj } from '@storybook/vue3-vite';
-import { addComponentEmits, addSubcomponentsArgTypes } from '@/utils/properties';
+import type { Meta, StoryObj } from "@storybook/vue3-vite";
+import { addComponentEmits, addSubcomponentsArgTypes } from "@/utils/properties";
 
-import FSDataTable from '@dative-gpi/foundation-core-components/components/lists/FSDataTable.vue';
+import FSDataTable from "@dative-gpi/foundation-core-components/components/lists/FSDataTable.vue";
 import FSBaseGroupingsList from "@dative-gpi/foundation-core-components/components/lists/groupings/FSBaseGroupingsList.vue";
 
 const meta: Meta<typeof FSBaseGroupingsList> = {
-  title: 'Core/Components/Lists/Base Lists/BaseGroupingsList',
+  title: "Core/Components/Lists/Base Lists/BaseGroupingsList",
   component: FSBaseGroupingsList,
-  tags: ['autodocs'],
+  tags: ["autodocs"],
   argTypes: {
     ...addSubcomponentsArgTypes([FSDataTable], FSBaseGroupingsList),
     ...addComponentEmits(FSBaseGroupingsList)

@@ -1,5 +1,5 @@
 import { h } from "vue";
-import type { Meta, StoryObj } from '@storybook/vue3-vite';
+import type { Meta, StoryObj } from "@storybook/vue3-vite";
 import FSSlideGroup from "@dative-gpi/foundation-shared-components/components/FSSlideGroup.vue";
 import FSChip from "@dative-gpi/foundation-shared-components/components/FSChip.vue";
 
@@ -7,9 +7,9 @@ import SlideGroupDefault from "./examples/SlideGroupDefault.vue";
 import SlideGroupDefaultSource from "./examples/SlideGroupDefault.vue?raw";
 
 const meta: Meta<typeof FSSlideGroup> = {
-  title: 'Shared/Components/Global/Containers/SlideGroup',
+  title: "Shared/Components/Global/Containers/SlideGroup",
   component: FSSlideGroup,
-  tags: ['autodocs'],
+  tags: ["autodocs"],
   argTypes: {
   },
 };

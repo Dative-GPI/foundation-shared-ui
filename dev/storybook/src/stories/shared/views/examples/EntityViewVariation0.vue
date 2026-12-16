@@ -51,9 +51,9 @@ export default defineComponent({
   name: "EntityViewVariation0",
   setup() {
     const breadcrumbs = [
-          { title: 'Lorem', to: '/' },
-          { title: 'MIZAR CDC', disabled: true }
-        ];
+      { title: "Lorem", to: "/" },
+      { title: "MIZAR CDC", disabled: true }
+    ];
 
     return {
       ColorEnum,

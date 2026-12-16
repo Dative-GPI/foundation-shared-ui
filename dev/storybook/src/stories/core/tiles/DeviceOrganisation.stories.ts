@@ -1,5 +1,5 @@
 import { h } from "vue";
-import type { Meta, StoryObj } from '@storybook/vue3-vite';
+import type { Meta, StoryObj } from "@storybook/vue3-vite";
 import { expect, fn } from "storybook/test";
 
 import { findTileCheckbox } from "../../utils/selection";
@@ -10,14 +10,14 @@ import DeviceOrganisationVariations from "./examples/DeviceOrganisationVariation
 import DeviceOrganisationVariationsSource from "./examples/DeviceOrganisationVariations.vue?raw";
 
 const meta = {
-  title: 'Core/Components/Tiles/DeviceOrganisation',
+  title: "Core/Components/Tiles/DeviceOrganisation",
   component: FSDeviceOrganisationTile,
   args: {
     deviceOrganisationId: "1"
   },
-  tags: ['autodocs'],
+  tags: ["autodocs"],
   argTypes: {
-    onClick: { action: 'clicked' }
+    onClick: { action: "clicked" }
   },
 } satisfies Meta<typeof FSDeviceOrganisationTile>;
 

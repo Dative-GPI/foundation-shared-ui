@@ -1,9 +1,9 @@
 import { h } from "vue";
-import type { Meta, StoryObj } from '@storybook/vue3-vite';
+import type { Meta, StoryObj } from "@storybook/vue3-vite";
 
-import { addSubcomponentsArgTypes } from '@/utils/properties';
+import { addSubcomponentsArgTypes } from "@/utils/properties";
 
-import FSTile from '@dative-gpi/foundation-shared-components/components/tiles/FSTile.vue';
+import FSTile from "@dative-gpi/foundation-shared-components/components/tiles/FSTile.vue";
 import FSGroupTileUI from "@dative-gpi/foundation-shared-components/components/tiles/FSGroupTileUI.vue";
 
 import GroupDefault from "./examples/GroupDefault.vue";
@@ -12,9 +12,9 @@ import GroupImageless from "./examples/GroupImageless.vue";
 import GroupImagelessSource from "./examples/GroupImageless.vue?raw";
 
 const meta = {
-  title: 'Shared/Components/Tiles/Group',
+  title: "Shared/Components/Tiles/Group",
   component: FSGroupTileUI,
-  tags: ['autodocs'],
+  tags: ["autodocs"],
   argTypes: {
     ...addSubcomponentsArgTypes([FSTile], FSGroupTileUI)
   },

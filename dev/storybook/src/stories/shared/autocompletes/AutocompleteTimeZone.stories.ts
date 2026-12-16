@@ -1,5 +1,5 @@
 import { h } from "vue";
-import type { Meta, StoryObj } from '@storybook/vue3-vite';
+import type { Meta, StoryObj } from "@storybook/vue3-vite";
 
 import FSAutocompleteTimeZone from "@dative-gpi/foundation-shared-components/components/autocompletes/FSAutocompleteTimeZone.vue";
 
@@ -7,11 +7,11 @@ import AutocompleteTimeZoneVariations from "./examples/AutocompleteTimeZoneVaria
 import AutocompleteTimeZoneVariationsSource from "./examples/AutocompleteTimeZoneVariations.vue?raw";
 
 const meta = {
-  title: 'Shared/Components/Autocompletes/AutocompleteTimeZone',
+  title: "Shared/Components/Autocompletes/AutocompleteTimeZone",
   component: FSAutocompleteTimeZone,
-  tags: ['autodocs'],
+  tags: ["autodocs"],
   argTypes: {
-    onClick: { action: 'clicked' }
+    onClick: { action: "clicked" }
   },
 } satisfies Meta<typeof FSAutocompleteTimeZone>;
 

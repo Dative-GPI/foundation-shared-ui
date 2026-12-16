@@ -1,5 +1,5 @@
 import { h } from "vue";
-import type { Meta, StoryObj } from '@storybook/vue3-vite';
+import type { Meta, StoryObj } from "@storybook/vue3-vite";
 import { expect, fn } from "storybook/test";
 
 import FSNumberField from "@dative-gpi/foundation-shared-components/components/fields/FSNumberField.vue";
@@ -10,9 +10,9 @@ import NumberFieldRules from "./examples/NumberFieldRules.vue";
 import NumberFieldRulesSource from "./examples/NumberFieldRules.vue?raw";
 
 const meta = {
-  title: 'Shared/Components/Input fields/NumberField',
+  title: "Shared/Components/Input fields/NumberField",
   component: FSNumberField,
-  tags: ['autodocs'],
+  tags: ["autodocs"],
   argTypes: {
   },
 } satisfies Meta<typeof FSNumberField>;

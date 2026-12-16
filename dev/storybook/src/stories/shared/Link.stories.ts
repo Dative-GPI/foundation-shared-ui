@@ -1,5 +1,5 @@
 import { h } from "vue";
-import type { Meta, StoryObj } from '@storybook/vue3-vite';
+import type { Meta, StoryObj } from "@storybook/vue3-vite";
 import { expect } from "storybook/test";
 
 import FSLink from "@dative-gpi/foundation-shared-components/components/FSLink.vue";
@@ -8,9 +8,9 @@ import LinkVariations from "./examples/LinkVariations.vue";
 import LinkVariationsSource from "./examples/LinkVariations.vue?raw";
 
 const meta = {
-  title: 'Shared/Components/Link',
+  title: "Shared/Components/Link",
   component: FSLink,
-  tags: ['autodocs'],
+  tags: ["autodocs"],
   argTypes: {
   }
 } satisfies Meta<typeof FSLink>;

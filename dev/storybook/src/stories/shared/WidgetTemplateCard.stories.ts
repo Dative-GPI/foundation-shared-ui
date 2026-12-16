@@ -1,24 +1,24 @@
-import type { Meta, StoryObj } from '@storybook/vue3-vite';
+import type { Meta, StoryObj } from "@storybook/vue3-vite";
 
 import FSWidgetTemplateCardUI from "@dative-gpi/foundation-shared-components/components/FSWidgetTemplateCardUI.vue";
 
 const meta = {
-  title: 'Shared/Components/WidgetTemplateCard',
+  title: "Shared/Components/WidgetTemplateCard",
   component: FSWidgetTemplateCardUI,
-  tags: ['autodocs'],
+  tags: ["autodocs"],
   argTypes: {
     icon: {
-      control: 'text',
-      description: 'The icon to display in the widget card',
+      control: "text",
+      description: "The icon to display in the widget card",
     },
     label: {
-      control: 'text',
-      description: 'The text label to display in the widget card',
+      control: "text",
+      description: "The text label to display in the widget card",
     },
   },
   args: {
-    icon: 'mdi-chart-bar',
-    label: 'Widget Template',
+    icon: "mdi-chart-bar",
+    label: "Widget Template",
   },
 } satisfies Meta<typeof FSWidgetTemplateCardUI>;
 
@@ -27,8 +27,8 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
   args: {
-    icon: 'mdi-chart-bar',
-    label: 'Statistics',
+    icon: "mdi-chart-bar",
+    label: "Statistics",
   },
   render: (args) => ({
     components: { FSWidgetTemplateCardUI },
@@ -44,7 +44,7 @@ export const Default: Story = {
 export const WithoutIcon: Story = {
   args: {
     icon: undefined,
-    label: 'No Icon Widget',
+    label: "No Icon Widget",
   },
   render: (args) => ({
     components: { FSWidgetTemplateCardUI },
@@ -59,8 +59,8 @@ export const WithoutIcon: Story = {
 
 export const LongText: Story = {
   args: {
-    icon: 'mdi-information',
-    label: 'This is a widget with a very long description text to show how it handles overflow',
+    icon: "mdi-information",
+    label: "This is a widget with a very long description text to show how it handles overflow",
   },
   render: (args) => ({
     components: { FSWidgetTemplateCardUI },

@@ -1,14 +1,14 @@
-import type { Meta, StoryObj } from '@storybook/vue3-vite';
-import { addComponentEmits, addSubcomponentsArgTypes } from '@/utils/properties';
+import type { Meta, StoryObj } from "@storybook/vue3-vite";
+import { addComponentEmits, addSubcomponentsArgTypes } from "@/utils/properties";
 
-import FSSubgroupingTileUI from '@dative-gpi/foundation-shared-components/components/tiles/FSSubgroupingTileUI.vue';
-import FSTile from '@dative-gpi/foundation-shared-components/components/tiles/FSTile.vue';
+import FSSubgroupingTileUI from "@dative-gpi/foundation-shared-components/components/tiles/FSSubgroupingTileUI.vue";
+import FSTile from "@dative-gpi/foundation-shared-components/components/tiles/FSTile.vue";
 import FSSubgroupingTile from "@dative-gpi/foundation-core-components/components/tiles/FSSubgroupingTile.vue";
 
 const meta: Meta<typeof FSSubgroupingTile> = {
-  title: 'Core/Components/Tiles/Subgrouping',
+  title: "Core/Components/Tiles/Subgrouping",
   component: FSSubgroupingTile,
-  tags: ['autodocs'],
+  tags: ["autodocs"],
   argTypes: {
     ...addSubcomponentsArgTypes([FSSubgroupingTileUI, FSTile], FSSubgroupingTile),
     ...addComponentEmits(FSSubgroupingTile),
@@ -33,7 +33,7 @@ export const Default: Story = {
   }),
   args: {
     modelValue: false,
-    subgroupingId: '1',
+    subgroupingId: "1",
   },
 };
 
@@ -52,7 +52,7 @@ export const Selectable: Story = {
   }),
   args: {
     modelValue: false,
-    subgroupingId: '2',
+    subgroupingId: "2",
     selectable: true,
   },
 };

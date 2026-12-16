@@ -1,5 +1,5 @@
 import { h } from "vue";
-import type { Meta, StoryObj } from '@storybook/vue3-vite';
+import type { Meta, StoryObj } from "@storybook/vue3-vite";
 import { expect } from "storybook/test";
 
 import { AggregationType } from "@dative-gpi/foundation-shared-domain/enums";
@@ -10,11 +10,11 @@ import AggregationSelectorVariations from "./examples/AggregationSelectorVariati
 import AggregationSelectorVariationsSource from "./examples/AggregationSelectorVariations.vue?raw";
 
 const meta = {
-  title: 'Shared/Components/Selects/AggregationSelector',
+  title: "Shared/Components/Selects/AggregationSelector",
   component: FSAggregationSelector,
-  tags: ['autodocs'],
+  tags: ["autodocs"],
   argTypes: {
-    onClick: { action: 'clicked' }
+    onClick: { action: "clicked" }
   },
 } satisfies Meta<typeof FSAggregationSelector>;
 

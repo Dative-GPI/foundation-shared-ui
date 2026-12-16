@@ -1,20 +1,20 @@
-import type { Meta, StoryObj } from '@storybook/vue3-vite';
+import type { Meta, StoryObj } from "@storybook/vue3-vite";
 
 import FSBaseDataDefinitionsList from "@dative-gpi/foundation-core-components/components/lists/dataDefinitions/FSBaseDataDefinitionsList.vue";
-import FSDataTable from '@dative-gpi/foundation-core-components/components/lists/FSDataTable.vue';
-import { addComponentEmits, addSubcomponentsArgTypes } from '@/utils/properties';
-import FSDataTableUI from '@dative-gpi/foundation-shared-components/components/lists/FSDataTableUI.vue';
+import FSDataTable from "@dative-gpi/foundation-core-components/components/lists/FSDataTable.vue";
+import { addComponentEmits, addSubcomponentsArgTypes } from "@/utils/properties";
+import FSDataTableUI from "@dative-gpi/foundation-shared-components/components/lists/FSDataTableUI.vue";
 
 const meta: Meta<typeof FSBaseDataDefinitionsList> = {
-  title: 'Core/Components/Lists/Base Lists/BaseDataDefinitionsList',
+  title: "Core/Components/Lists/Base Lists/BaseDataDefinitionsList",
   component: FSBaseDataDefinitionsList,
-  tags: ['autodocs'],
+  tags: ["autodocs"],
   argTypes: {
     ...addSubcomponentsArgTypes([FSDataTable, FSDataTableUI], FSBaseDataDefinitionsList),
     ...addComponentEmits(FSBaseDataDefinitionsList),
     tableCode: {
-      control: 'select',
-      options: ['dataDefinitions1'],
+      control: "select",
+      options: ["dataDefinitions1"],
     }
   },
 };
@@ -36,6 +36,6 @@ export const Default: Story = {
     `,
   }),
   args: {
-    tableCode: 'dataDefinitions1',
+    tableCode: "dataDefinitions1",
   },
 };

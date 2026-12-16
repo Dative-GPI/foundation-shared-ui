@@ -1,5 +1,5 @@
 import { h } from "vue";
-import type { Meta, StoryObj } from '@storybook/vue3-vite';
+import type { Meta, StoryObj } from "@storybook/vue3-vite";
 
 import FSTreeView from "@dative-gpi/foundation-shared-components/components/FSTreeView.vue";
 
@@ -7,7 +7,7 @@ import TreeViewVariations from "./examples/TreeViewVariations.vue";
 import TreeViewVariationsSource from "./examples/TreeViewVariations.vue?raw";
 
 const meta = {
-  title: 'Shared/Components/TreeView',
+  title: "Shared/Components/TreeView",
   component: FSTreeView,
   args: {
     items: [
@@ -16,7 +16,7 @@ const meta = {
       { id: 2, label: "Child of group 1", parentId: 0 }
     ]
   },
-  tags: ['autodocs'],
+  tags: ["autodocs"],
   argTypes: {
   },
 } satisfies Meta<typeof FSTreeView>;

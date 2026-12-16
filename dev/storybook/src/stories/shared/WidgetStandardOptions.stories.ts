@@ -1,5 +1,5 @@
 import { h } from "vue";
-import type { Meta, StoryObj } from '@storybook/vue3-vite';
+import type { Meta, StoryObj } from "@storybook/vue3-vite";
 
 import FSWidgetStandardOptions from "@dative-gpi/foundation-shared-components/components/FSWidgetStandardOptions.vue";
 
@@ -9,30 +9,30 @@ import WidgetStandardOptionsInteractive from "./examples/WidgetStandardOptionsIn
 import WidgetStandardOptionsInteractiveSource from "./examples/WidgetStandardOptionsInteractive.vue?raw";
 
 const meta = {
-  title: 'Shared/Components/WidgetStandardOptions',
+  title: "Shared/Components/WidgetStandardOptions",
   component: FSWidgetStandardOptions,
-  tags: ['autodocs'],
+  tags: ["autodocs"],
   argTypes: {
     widgetWidth: {
-      control: 'number',
-      description: 'Width of the widget',
+      control: "number",
+      description: "Width of the widget",
     },
     widgetHeight: {
-      control: 'number',
-      description: 'Height of the widget',
+      control: "number",
+      description: "Height of the widget",
     },
     hideBorders: {
-      control: 'boolean',
-      description: 'Whether to hide widget borders',
+      control: "boolean",
+      description: "Whether to hide widget borders",
     },
-    'onUpdate:widgetWidth': {
-      action: 'widgetWidth changed',
+    "onUpdate:widgetWidth": {
+      action: "widgetWidth changed",
     },
-    'onUpdate:widgetHeight': {
-      action: 'widgetHeight changed',
+    "onUpdate:widgetHeight": {
+      action: "widgetHeight changed",
     },
-    'onUpdate:hideBorders': {
-      action: 'hideBorders changed',
+    "onUpdate:hideBorders": {
+      action: "hideBorders changed",
     },
   },
   args: {

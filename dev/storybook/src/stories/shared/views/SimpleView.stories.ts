@@ -1,19 +1,19 @@
 import { h } from "vue";
-import type { Meta, StoryObj } from '@storybook/vue3-vite';
+import type { Meta, StoryObj } from "@storybook/vue3-vite";
 
 import FSSimpleView from "@dative-gpi/foundation-shared-components/components/views/FSSimpleView.vue";
 import FSButtonEdit from "@dative-gpi/foundation-shared-components/components/buttons/FSButtonEdit.vue";
 import FSButtonRemove from "@dative-gpi/foundation-shared-components/components/buttons/FSButtonRemove.vue";
-import FSLoader from '@dative-gpi/foundation-shared-components/components/FSLoader.vue';
-import FSCol from '@dative-gpi/foundation-shared-components/components/FSCol.vue';
+import FSLoader from "@dative-gpi/foundation-shared-components/components/FSLoader.vue";
+import FSCol from "@dative-gpi/foundation-shared-components/components/FSCol.vue";
 
 import SimpleViewDefault from "./examples/SimpleViewDefault.vue";
 import SimpleViewDefaultSource from "./examples/SimpleViewDefault.vue?raw";
 
 const meta = {
-  title: 'Shared/Components/views/SimpleView',
+  title: "Shared/Components/views/SimpleView",
   component: FSSimpleView,
-  tags: ['autodocs'],
+  tags: ["autodocs"],
   argTypes: {
   },
 } satisfies Meta<typeof FSSimpleView>;
@@ -28,10 +28,10 @@ export const Default: Story = {
 
 export const Classic: Story = {
   args: {
-    title: 'MIZAR CDC',
+    title: "MIZAR CDC",
     breadcrumbs: [
-      { title: 'Lorem', to: '/' },
-      { title: 'MIZAR CDC', disabled: true }
+      { title: "Lorem", to: "/" },
+      { title: "MIZAR CDC", disabled: true }
     ],
   },
   render: (args) => ({

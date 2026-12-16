@@ -1,26 +1,26 @@
-import type { Meta, StoryObj } from '@storybook/vue3-vite';
+import type { Meta, StoryObj } from "@storybook/vue3-vite";
 import { action } from "storybook/actions";
 
 import FSButton from "@dative-gpi/foundation-shared-components/components/FSButton.vue";
 import FSEditImage from "@dative-gpi/foundation-shared-components/components/FSEditImage.vue";
-import FSEditImageUI from '@dative-gpi/foundation-shared-components/components/FSEditImageUI.vue';
+import FSEditImageUI from "@dative-gpi/foundation-shared-components/components/FSEditImageUI.vue";
 
 const meta = {
-  title: 'Shared/Components/EditImage/EditImage',
+  title: "Shared/Components/EditImage/EditImage",
   component: FSEditImage,
   parameters: {
     docs: {
       description: {
-        component: 'EditImage will fetch the image from Foundation API by asking the gateway.'
+        component: "EditImage will fetch the image from Foundation API by asking the gateway."
       }
     }
   },
   subcomponents: { FSEditImageUI },
-  tags: ['autodocs'],
+  tags: ["autodocs"],
   argTypes: {
     variant: {
-      control: 'select',
-      options: ['standard', 'full']
+      control: "select",
+      options: ["standard", "full"]
     },
     "onUpdate:modelValue": { action: "update:modelValue" }
   }
@@ -35,8 +35,8 @@ export const Default: Story = {
     modelValue: null,
     height: 96,
     width: 96,
-    label: 'Edit Image',
-    variant: 'standard',
+    label: "Edit Image",
+    variant: "standard",
     hideHeader: false,
     required: false,
     "onUpdate:modelValue": action("onUpdate:modelValue")

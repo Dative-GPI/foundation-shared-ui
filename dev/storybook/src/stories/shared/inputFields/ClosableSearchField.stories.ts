@@ -1,16 +1,16 @@
-import type { Meta, StoryObj } from '@storybook/vue3-vite';
+import type { Meta, StoryObj } from "@storybook/vue3-vite";
 
-import { addComponentEmits, addSubcomponentsArgTypes } from '@/utils/properties';
+import { addComponentEmits, addSubcomponentsArgTypes } from "@/utils/properties";
 
 import FSCol from "@dative-gpi/foundation-shared-components/components/FSCol.vue";
-import FSTextField from '@dative-gpi/foundation-shared-components/components/fields/FSTextField.vue';
-import FSSearchField from '@dative-gpi/foundation-shared-components/components/fields/FSSearchField.vue';
+import FSTextField from "@dative-gpi/foundation-shared-components/components/fields/FSTextField.vue";
+import FSSearchField from "@dative-gpi/foundation-shared-components/components/fields/FSSearchField.vue";
 import FSClosableSearchField from "@dative-gpi/foundation-shared-components/components/fields/FSClosableSearchField.vue";
 
 const meta = {
-  title: 'Shared/Components/Input fields/ClosableSearchField',
+  title: "Shared/Components/Input fields/ClosableSearchField",
   component: FSClosableSearchField,
-  tags: ['autodocs'],
+  tags: ["autodocs"],
   argTypes: {
     ...addSubcomponentsArgTypes([FSTextField, FSSearchField], FSClosableSearchField),
     ...addComponentEmits(FSClosableSearchField),

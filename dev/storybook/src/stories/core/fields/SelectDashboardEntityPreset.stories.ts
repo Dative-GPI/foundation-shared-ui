@@ -1,19 +1,19 @@
-import type { Meta, StoryObj } from '@storybook/vue3-vite';
-import { addComponentEmits, addSubcomponentsArgTypes } from '@/utils/properties';
+import type { Meta, StoryObj } from "@storybook/vue3-vite";
+import { addComponentEmits, addSubcomponentsArgTypes } from "@/utils/properties";
 
-import FSAutocompleteField from '@dative-gpi/foundation-shared-components/components/fields/FSAutocompleteField.vue';
-import FSSelectDashboardEntityPreset from '@dative-gpi/foundation-core-components/components/fields/FSSelectDashboardEntityPreset.vue';
+import FSAutocompleteField from "@dative-gpi/foundation-shared-components/components/fields/FSAutocompleteField.vue";
+import FSSelectDashboardEntityPreset from "@dative-gpi/foundation-core-components/components/fields/FSSelectDashboardEntityPreset.vue";
 
 const items = [
-  { hiddenCode: 'devices', labelDefault: 'All devices' },
-  { hiddenCode: 'locations', labelDefault: 'All locations' },
-  { hiddenCode: 'groups', labelDefault: 'All groups' },
+  { hiddenCode: "devices", labelDefault: "All devices" },
+  { hiddenCode: "locations", labelDefault: "All locations" },
+  { hiddenCode: "groups", labelDefault: "All groups" },
 ];
 
 const meta: Meta<typeof FSSelectDashboardEntityPreset> = {
-  title: 'Core/Components/Fields/SelectDashboardEntityPreset',
+  title: "Core/Components/Fields/SelectDashboardEntityPreset",
   component: FSSelectDashboardEntityPreset,
-  tags: ['autodocs'],
+  tags: ["autodocs"],
   argTypes: {
     ...addSubcomponentsArgTypes([FSAutocompleteField], FSSelectDashboardEntityPreset),
     ...addComponentEmits(FSSelectDashboardEntityPreset),
@@ -41,7 +41,7 @@ const BaseStory: Story = {
 export const Default: Story = {
   ...BaseStory,
   args: {
-    label: 'Entity preset',
+    label: "Entity preset",
     items,
     modelValue: null,
   },
@@ -50,8 +50,8 @@ export const Default: Story = {
 export const Selected: Story = {
   ...BaseStory,
   args: {
-    label: 'Entity preset',
+    label: "Entity preset",
     items,
-    modelValue: 'locations',
+    modelValue: "locations",
   },
 };

@@ -1,5 +1,5 @@
 import { h } from "vue";
-import type { Meta, StoryObj } from '@storybook/vue3-vite';
+import type { Meta, StoryObj } from "@storybook/vue3-vite";
 
 import FSTreeViewGroup from "@dative-gpi/foundation-core-components/components/treeviews/FSTreeViewGroup.vue";
 
@@ -7,11 +7,11 @@ import TreeViewGroupVariations from "./examples/TreeViewGroupVariations.vue";
 import TreeViewGroupVariationsSource from "./examples/TreeViewGroupVariations.vue?raw";
 
 const meta = {
-  title: 'Core/Components/TreeViews/TreeViewGroup',
+  title: "Core/Components/TreeViews/TreeViewGroup",
   component: FSTreeViewGroup,
-  tags: ['autodocs'],
+  tags: ["autodocs"],
   argTypes: {
-    onClick: { action: 'clicked' }
+    onClick: { action: "clicked" }
   },
 } satisfies Meta<typeof FSTreeViewGroup>;
 

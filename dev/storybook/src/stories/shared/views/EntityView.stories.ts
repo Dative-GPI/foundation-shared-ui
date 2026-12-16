@@ -1,14 +1,14 @@
 import { h } from "vue";
-import type { Meta, StoryObj } from '@storybook/vue3-vite';
+import type { Meta, StoryObj } from "@storybook/vue3-vite";
 
-import { addSubcomponentsArgTypes } from '@/utils/properties';
+import { addSubcomponentsArgTypes } from "@/utils/properties";
 
-import FSBaseView from '@dative-gpi/foundation-shared-components/components/views/FSBaseView.vue';
+import FSBaseView from "@dative-gpi/foundation-shared-components/components/views/FSBaseView.vue";
 import FSEntityView from "@dative-gpi/foundation-shared-components/components/views/FSEntityView.vue";
-import FSBaseMobileView from '@dative-gpi/foundation-shared-components/components/views/mobile/FSBaseMobileView.vue';
-import FSBaseDesktopView from '@dative-gpi/foundation-shared-components/components/views/desktop/FSBaseDesktopView.vue';
-import FSBaseEntityMobileView from '@dative-gpi/foundation-shared-components/components/views/mobile/FSBaseEntityMobileView.vue';
-import FSBaseEntityDesktopView from '@dative-gpi/foundation-shared-components/components/views/desktop/FSBaseEntityDesktopView.vue';
+import FSBaseMobileView from "@dative-gpi/foundation-shared-components/components/views/mobile/FSBaseMobileView.vue";
+import FSBaseDesktopView from "@dative-gpi/foundation-shared-components/components/views/desktop/FSBaseDesktopView.vue";
+import FSBaseEntityMobileView from "@dative-gpi/foundation-shared-components/components/views/mobile/FSBaseEntityMobileView.vue";
+import FSBaseEntityDesktopView from "@dative-gpi/foundation-shared-components/components/views/desktop/FSBaseEntityDesktopView.vue";
 
 import EntityViewDefault from "./examples/EntityViewDefault.vue";
 import EntityViewDefaultSource from "./examples/EntityViewDefault.vue?raw";
@@ -22,9 +22,9 @@ import EntityViewExtensionMock from "./examples/EntityViewExtensionMock.vue";
 import EntityViewExtensionMockSource from "./examples/EntityViewExtensionMock.vue?raw";
 
 const meta = {
-  title: 'Shared/Components/views/EntityView',
+  title: "Shared/Components/views/EntityView",
   component: FSEntityView,
-  tags: ['autodocs'],
+  tags: ["autodocs"],
   argTypes: {
     ...addSubcomponentsArgTypes([FSBaseView, FSBaseMobileView, FSBaseDesktopView, FSBaseEntityDesktopView, FSBaseEntityMobileView], FSEntityView)
   },

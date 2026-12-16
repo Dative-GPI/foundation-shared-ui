@@ -1,12 +1,12 @@
-import { ref, watch } from 'vue';
-import type { Meta, StoryObj } from '@storybook/vue3-vite';
+import { ref, watch } from "vue";
+import type { Meta, StoryObj } from "@storybook/vue3-vite";
 
 import FSSimpleList from "@dative-gpi/foundation-shared-components/components/lists/FSSimpleList.vue";
 
 const meta = {
-  title: 'Shared/Components/Lists/SimpleList',
+  title: "Shared/Components/Lists/SimpleList",
   component: FSSimpleList,
-  tags: ['autodocs'],
+  tags: ["autodocs"],
 } satisfies Meta<typeof FSSimpleList>;
 
 export default meta;

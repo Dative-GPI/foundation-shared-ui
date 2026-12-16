@@ -1,12 +1,12 @@
-import type { Meta, StoryObj } from '@storybook/vue3-vite';
-import { addComponentEmits } from '@/utils/properties';
+import type { Meta, StoryObj } from "@storybook/vue3-vite";
+import { addComponentEmits } from "@/utils/properties";
 
 import FSMarkdown from "@dative-gpi/foundation-shared-components/components/FSMarkdown.vue";
 
 const meta: Meta<typeof FSMarkdown> = {
-  title: 'Shared/Components/Markdown',
+  title: "Shared/Components/Markdown",
   component: FSMarkdown,
-  tags: ['autodocs'],
+  tags: ["autodocs"],
   argTypes: {
     ...addComponentEmits(FSMarkdown),
   },

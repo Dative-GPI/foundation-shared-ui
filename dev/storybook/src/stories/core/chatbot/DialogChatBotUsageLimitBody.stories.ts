@@ -1,13 +1,13 @@
-import type { Meta, StoryObj } from '@storybook/vue3-vite';
-import { addComponentEmits, addSubcomponentsArgTypes } from '@/utils/properties';
+import type { Meta, StoryObj } from "@storybook/vue3-vite";
+import { addComponentEmits, addSubcomponentsArgTypes } from "@/utils/properties";
 
-import FSCol from '@dative-gpi/foundation-shared-components/components/FSCol.vue';
+import FSCol from "@dative-gpi/foundation-shared-components/components/FSCol.vue";
 import FSDialogChatBotUsageLimitBody from "@dative-gpi/foundation-core-components/components/chatbot/FSDialogChatBotUsageLimitBody.vue";
 
 const meta: Meta<typeof FSDialogChatBotUsageLimitBody> = {
-  title: 'Core/Components/DialogChatBotUsageLimitBody',
+  title: "Core/Components/DialogChatBotUsageLimitBody",
   component: FSDialogChatBotUsageLimitBody,
-  tags: ['autodocs'],
+  tags: ["autodocs"],
   argTypes: {
     ...addSubcomponentsArgTypes([FSCol], FSDialogChatBotUsageLimitBody),
     ...addComponentEmits(FSDialogChatBotUsageLimitBody),

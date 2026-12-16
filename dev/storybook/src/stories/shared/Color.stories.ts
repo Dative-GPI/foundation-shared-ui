@@ -1,5 +1,5 @@
 import { h } from "vue";
-import type { Meta, StoryObj } from '@storybook/vue3-vite';
+import type { Meta, StoryObj } from "@storybook/vue3-vite";
 
 import FSColor from "@dative-gpi/foundation-shared-components/components/FSColor.vue";
 import FSSpan from "@dative-gpi/foundation-shared-components/components/FSSpan.vue";
@@ -8,11 +8,11 @@ import ColorVariations from "./examples/ColorVariations.vue";
 import ColorVariationsSource from "./examples/ColorVariations.vue?raw";
 
 const meta = {
-  title: 'Shared/Components/Color',
+  title: "Shared/Components/Color",
   component: FSColor,
-  tags: ['autodocs'],
+  tags: ["autodocs"],
   argTypes: {
-    onClick: { action: 'clicked' }
+    onClick: { action: "clicked" }
   },
 } satisfies Meta<typeof FSColor>;
 

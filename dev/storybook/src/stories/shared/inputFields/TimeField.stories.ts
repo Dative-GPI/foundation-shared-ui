@@ -1,5 +1,5 @@
 import { h } from "vue";
-import type { Meta, StoryObj } from '@storybook/vue3-vite';
+import type { Meta, StoryObj } from "@storybook/vue3-vite";
 import { expect } from "storybook/test";
 
 import FSTimeField from "@dative-gpi/foundation-shared-components/components/fields/FSTimeField.vue";
@@ -13,11 +13,11 @@ import TimeFieldEmptiedPart from "./examples/TimeFieldEmptiedPart.vue";
 import TimeFieldEmptiedPartSource from "./examples/TimeFieldEmptiedPart.vue?raw";
 
 const meta = {
-  title: 'Shared/Components/Input fields/TimeField',
+  title: "Shared/Components/Input fields/TimeField",
   component: FSTimeField,
-  tags: ['autodocs'],
+  tags: ["autodocs"],
   argTypes: {
-    onClick: { action: 'clicked' }
+    onClick: { action: "clicked" }
   },
 } satisfies Meta<typeof FSTimeField>;
 

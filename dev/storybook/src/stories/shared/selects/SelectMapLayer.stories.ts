@@ -1,12 +1,12 @@
-import type { Meta, StoryObj } from '@storybook/vue3-vite';
+import type { Meta, StoryObj } from "@storybook/vue3-vite";
 
 import FSSelectedMapLayer from "@dative-gpi/foundation-shared-components/components/selects/FSSelectMapLayer.vue";
-import { MapLayers } from '@dative-gpi/foundation-shared-components/models';
+import { MapLayers } from "@dative-gpi/foundation-shared-components/models";
 
 const meta = {
-  title: 'Shared/Components/Selects/SelectMapLayer',
+  title: "Shared/Components/Selects/SelectMapLayer",
   component: FSSelectedMapLayer,
-  tags: ['autodocs'],
+  tags: ["autodocs"],
 } satisfies Meta<typeof FSSelectedMapLayer>;
 
 export default meta;

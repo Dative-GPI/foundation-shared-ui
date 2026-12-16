@@ -1,12 +1,12 @@
-import type { Meta, StoryObj } from '@storybook/vue3-vite';
+import type { Meta, StoryObj } from "@storybook/vue3-vite";
 import { expect, fn, waitFor } from "storybook/test";
 
 import FSImageUI from "@dative-gpi/foundation-shared-components/components/FSImageUI.vue";
 
 const meta = {
-  title: 'Shared/Components/ImageUI',
+  title: "Shared/Components/ImageUI",
   component: FSImageUI,
-  tags: ['autodocs']
+  tags: ["autodocs"]
 } satisfies Meta<typeof FSImageUI>;
 
 export default meta;

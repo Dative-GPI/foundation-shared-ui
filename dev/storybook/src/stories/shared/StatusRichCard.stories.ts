@@ -1,5 +1,5 @@
 import { h } from "vue";
-import type { Meta, StoryObj } from '@storybook/vue3-vite';
+import type { Meta, StoryObj } from "@storybook/vue3-vite";
 import { expect, fn } from "storybook/test";
 
 import FSStatusRichCard from "@dative-gpi/foundation-shared-components/components/deviceOrganisations/FSStatusRichCard.vue";
@@ -12,9 +12,9 @@ import StatusRichCardCorner from "./examples/StatusRichCardCorner.vue";
 import StatusRichCardCornerSource from "./examples/StatusRichCardCorner.vue?raw";
 
 const meta = {
-  title: 'Shared/Components/StatusRichCard',
+  title: "Shared/Components/StatusRichCard",
   component: FSStatusRichCard,
-  tags: ['autodocs'],
+  tags: ["autodocs"],
   argTypes: {
   }
 } satisfies Meta<typeof FSStatusRichCard>;
@@ -25,17 +25,17 @@ type Story = StoryObj<typeof meta>;
 export const Default: Story = {
   args: {
     modelStatus: {
-      id: '1',
-      label: 'Status label that should clamp after two lines',
+      id: "1",
+      label: "Status label that should clamp after two lines",
       index: 1,
       showDefault: false
     },
     statusGroup: {
-      label: '',
-      value: '70',
-      unit: '°C',
-      icon: 'mdi-thermometer',
-      color: '#E01515',
+      label: "",
+      value: "70",
+      unit: "°C",
+      icon: "mdi-thermometer",
+      color: "#E01515",
       sourceTimestamp: 1726547886000,
       enqueuedTimestamp: 1726547952000,
       processedTimestamp: 1726547958156,
@@ -70,11 +70,11 @@ export const Corner: Story = {
 export const Clickable: Story = {
   args: {
     modelStatus: {
-      id: '1',
-      label: 'Status label',
+      id: "1",
+      label: "Status label",
       index: 1,
-      iconDefault: 'mdi-information-outline',
-      colorDefault: '#00ff00',
+      iconDefault: "mdi-information-outline",
+      colorDefault: "#00ff00",
       showDefault: true
     },
     titleClamp: 2,
@@ -101,19 +101,19 @@ export const Clickable: Story = {
 export const OtherClickable: Story = {
   args: {
     modelStatus: {
-      id: '1',
-      label: 'Status label',
+      id: "1",
+      label: "Status label",
       index: 1,
-      iconDefault: 'mdi-information-outline',
-      colorDefault: '#00ff00',
+      iconDefault: "mdi-information-outline",
+      colorDefault: "#00ff00",
       showDefault: true
     },
     statusGroup: {
-      label: 'Too cold',
-      value: '',
-      unit: '',
-      icon: 'mdi-thermometer',
-      color: '#0088BB',
+      label: "Too cold",
+      value: "",
+      unit: "",
+      icon: "mdi-thermometer",
+      color: "#0088BB",
       sourceTimestamp: 1726547886000,
       enqueuedTimestamp: 1726547952000,
       processedTimestamp: 1726547958156,

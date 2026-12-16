@@ -1,5 +1,5 @@
 import { h } from "vue";
-import type { Meta, StoryObj } from '@storybook/vue3-vite';
+import type { Meta, StoryObj } from "@storybook/vue3-vite";
 import { expect, fn, screen, waitFor } from "storybook/test";
 
 import { DateRules } from "@dative-gpi/foundation-shared-components/models";
@@ -12,11 +12,11 @@ import DateTimeFieldRules from "./examples/DateTimeFieldRules.vue";
 import DateTimeFieldRulesSource from "./examples/DateTimeFieldRules.vue?raw";
 
 const meta = {
-  title: 'Shared/Components/Input fields/DateTimeField',
+  title: "Shared/Components/Input fields/DateTimeField",
   component: FSDateTimeField,
-  tags: ['autodocs'],
+  tags: ["autodocs"],
   argTypes: {
-    onClick: { action: 'clicked' }
+    onClick: { action: "clicked" }
   },
 } satisfies Meta<typeof FSDateTimeField>;
 

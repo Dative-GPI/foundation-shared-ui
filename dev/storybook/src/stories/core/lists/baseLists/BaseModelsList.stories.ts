@@ -1,17 +1,17 @@
-import type { Meta, StoryObj } from '@storybook/vue3-vite';
+import type { Meta, StoryObj } from "@storybook/vue3-vite";
 
 import FSBaseModelsList from "@dative-gpi/foundation-core-components/components/lists/models/FSBaseModelsList.vue";
-import FSDataTable from '@dative-gpi/foundation-core-components/components/lists/FSDataTable.vue';
+import FSDataTable from "@dative-gpi/foundation-core-components/components/lists/FSDataTable.vue";
 
 const meta: Meta<typeof FSBaseModelsList> = {
-  title: 'Core/Components/Lists/Base Lists/BaseModelsList',
+  title: "Core/Components/Lists/Base Lists/BaseModelsList",
   component: FSBaseModelsList,
   subcomponents: { FSDataTable },
-  tags: ['autodocs'],
+  tags: ["autodocs"],
   argTypes: {
     tableCode: {
-      control: 'select',
-      options: ['models1'],
+      control: "select",
+      options: ["models1"],
     }
   },
 };
@@ -33,7 +33,7 @@ export const Default: Story = {
     `,
   }),
   args: {
-    tableCode: 'models1',
+    tableCode: "models1",
     modelValue: [],
   },
 };

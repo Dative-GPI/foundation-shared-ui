@@ -1,14 +1,14 @@
-import type { Meta, StoryObj } from '@storybook/vue3-vite';
+import type { Meta, StoryObj } from "@storybook/vue3-vite";
 
 import FSUserTileUI from "@dative-gpi/foundation-shared-components/components/tiles/FSUserTileUI.vue";
-import { addComponentEmits, addSubcomponentsArgTypes } from '@/utils/properties';
-import FSTile from '@dative-gpi/foundation-shared-components/components/tiles/FSTile.vue';
-import FSCard from '@dative-gpi/foundation-shared-components/components/FSCard.vue';
+import { addComponentEmits, addSubcomponentsArgTypes } from "@/utils/properties";
+import FSTile from "@dative-gpi/foundation-shared-components/components/tiles/FSTile.vue";
+import FSCard from "@dative-gpi/foundation-shared-components/components/FSCard.vue";
 
 const meta = {
-  title: 'Shared/Components/Tiles/User',
+  title: "Shared/Components/Tiles/User",
   component: FSUserTileUI,
-  tags: ['autodocs'],
+  tags: ["autodocs"],
   argTypes: {
     ...addSubcomponentsArgTypes([FSTile, FSCard], FSUserTileUI),
     ...addComponentEmits(FSUserTileUI)
@@ -20,9 +20,9 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
   args: {
-    firstName: 'John',
-    lastName: 'Doe',
-    email: 'john.doe@example.com'
+    firstName: "John",
+    lastName: "Doe",
+    email: "john.doe@example.com"
   },
   render: (args) => ({
   components: { FSUserTileUI },

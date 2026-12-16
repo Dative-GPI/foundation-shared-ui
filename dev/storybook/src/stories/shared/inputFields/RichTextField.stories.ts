@@ -1,5 +1,5 @@
-import type { Meta, StoryObj } from '@storybook/vue3-vite';
-import { addComponentEmits, addSubcomponentsArgTypes } from '@/utils/properties';
+import type { Meta, StoryObj } from "@storybook/vue3-vite";
+import { addComponentEmits, addSubcomponentsArgTypes } from "@/utils/properties";
 
 import FSLexicalField from "@dative-gpi/foundation-shared-components/components/fields/FSLexicalField.vue";
 import FSRichTextField from "@dative-gpi/foundation-shared-components/components/fields/FSRichTextField.vue";
@@ -7,9 +7,9 @@ import FSMarkdownField from "@dative-gpi/foundation-shared-components/components
 import FSCol from "@dative-gpi/foundation-shared-components/components/FSCol.vue";
 
 const meta: Meta<typeof FSRichTextField> = {
-  title: 'Shared/Components/Input fields/RichTextField',
+  title: "Shared/Components/Input fields/RichTextField",
   component: FSRichTextField,
-  tags: ['autodocs'],
+  tags: ["autodocs"],
   argTypes: {
     ...addSubcomponentsArgTypes([FSLexicalField, FSMarkdownField, FSCol], FSRichTextField),
     ...addComponentEmits(FSRichTextField),

@@ -1,5 +1,5 @@
 import { h } from "vue";
-import type { Meta, StoryObj } from '@storybook/vue3-vite';
+import type { Meta, StoryObj } from "@storybook/vue3-vite";
 
 import FSTextArea from "@dative-gpi/foundation-shared-components/components/fields/FSTextArea.vue";
 
@@ -9,11 +9,11 @@ import TextAreaRules from "./examples/TextAreaRules.vue";
 import TextAreaRulesSource from "./examples/TextAreaRules.vue?raw";
 
 const meta = {
-  title: 'Shared/Components/Input fields/TextArea',
+  title: "Shared/Components/Input fields/TextArea",
   component: FSTextArea,
-  tags: ['autodocs'],
+  tags: ["autodocs"],
   argTypes: {
-    onClick: { action: 'clicked' }
+    onClick: { action: "clicked" }
   },
 } satisfies Meta<typeof FSTextArea>;
 
