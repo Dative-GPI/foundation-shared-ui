@@ -1,9 +1,8 @@
 import type { Meta, StoryObj } from "@storybook/vue3-vite";
 
-import { FilterType, PropertyDataType } from "@dative-gpi/foundation-shared-domain/enums";
+import { PropertyDataType } from "@dative-gpi/foundation-shared-domain/enums";
 
 import FSMetaValue from "@dative-gpi/foundation-core-components/components/customProperties/FSMetaValue.vue";
-import FSCol from "@dative-gpi/foundation-shared-components/components/FSCol.vue";
 
 const meta = {
   title: "Core/Components/CustomProperties/MetaValue",

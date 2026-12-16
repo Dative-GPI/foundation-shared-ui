@@ -25,6 +25,7 @@
           <FSCol>
             <FSLoader
               v-for="j in 4"
+              :key="j"
               variant="text-body"
             />
           </FSCol>

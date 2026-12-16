@@ -1,4 +1,3 @@
-import { ref, watch } from "vue";
 import type { Meta, StoryObj } from "@storybook/vue3-vite";
 
 import { EntityType } from "@dative-gpi/foundation-shared-domain/enums";

@@ -17,7 +17,7 @@
       </div>
     </div>
     <div
-      :style="innerStyle"
+      :style="contentStyle"
     >
       <div
         v-for="row in rows"
@@ -69,7 +69,7 @@ export default defineComponent({
     const headerStyle = { ...gridRow, position: "sticky" as const, top: "0", zIndex: 1, height: `${ROW_HEIGHT}px`, fontWeight: "bold" };
     const cellStyle = { height: `${ROW_HEIGHT}px`, display: "flex", alignItems: "center", padding: "0 8px", background: "white", whiteSpace: "nowrap" as const, overflow: "hidden" };
 
-    const innerStyle = computed(() => ({ height: `${virtualizer.value.getTotalSize()}px`, width, position: "relative" as const }));
+    const contentStyle = computed(() => ({ height: `${virtualizer.value.getTotalSize()}px`, width, position: "relative" as const }));
 
     const rows = computed(() => virtualizer.value.getVirtualItems().map(row => ({
       key: row.key,
@@ -83,7 +83,7 @@ export default defineComponent({
       containerStyle,
       headerStyle,
       cellStyle,
-      innerStyle,
+      contentStyle,
       rows
     };
   }

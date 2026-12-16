@@ -23,8 +23,6 @@ export const Variations: Story = {
     setup() {
       const value = ref("iterator");
 
-      console.log(args);
-
       watch(() => args.modelValue, () => {
         if(args.modelValue) {
           value.value = args.modelValue;

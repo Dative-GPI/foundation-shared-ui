@@ -1,4 +1,4 @@
-import type { PlaylistDashboard, PlaylistInfosDTO } from "@dative-gpi/foundation-core-domain/models";
+import type { PlaylistInfosDTO } from "@dative-gpi/foundation-core-domain/models";
 
 export const PLAYLISTS: PlaylistInfosDTO[] = [{
   id: "playlist1",

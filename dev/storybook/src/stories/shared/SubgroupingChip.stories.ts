@@ -5,7 +5,6 @@ import { addComponentEmits, addSubcomponentsArgTypes } from "@/utils/properties"
 import { SUBGROUPINGS } from "@/mocks/subgroupings.mock";
 
 import FSSubgroupingChip from "@dative-gpi/foundation-shared-components/components/FSSubgroupingChip.vue";
-import FSText from "@dative-gpi/foundation-shared-components/components/FSText.vue";
 import FSChip from "@dative-gpi/foundation-shared-components/components/FSChip.vue";
 
 const meta = {

@@ -1,4 +1,3 @@
-import { IMAGES } from "@/mocks/images.mock";
 import type { ModelInfosDTO } from "@dative-gpi/foundation-core-domain/models";
 
 export const MODELS: ModelInfosDTO[] = [{

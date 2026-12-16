@@ -3,8 +3,6 @@ import type { Meta, StoryObj } from "@storybook/vue3-vite";
 import { defineComponent } from "vue";
 import { expect } from "storybook/test";
 
-import { Address } from "@dative-gpi/foundation-shared-domain/models";
-
 import { addComponentEmits } from "@/utils/properties";
 
 import FSMapAddressField from "@dative-gpi/foundation-shared-components/components/fields/FSMapAddressField.vue";

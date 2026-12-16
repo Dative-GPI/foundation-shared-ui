@@ -12,7 +12,7 @@
       v-model:year="year"
     >
       <template
-        #day="{ date, isToday, isPast, isFutur, isNextMonth, isPreviousMonth, isCurrentMonth }"
+        #day="{ date, isToday, isPast, isCurrentMonth }"
       >
         <FSCard
           height="100px"

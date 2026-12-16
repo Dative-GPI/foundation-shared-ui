@@ -8,8 +8,6 @@ import AutocompleteFieldVariationsSource from "./examples/AutocompleteFieldVaria
 import AutocompleteFieldRules from "./examples/AutocompleteFieldRules.vue";
 import AutocompleteFieldRulesSource from "./examples/AutocompleteFieldRules.vue?raw";
 
-const international = ["Alpha", "Beta", "Charly", "Delta", "Echo", "Foxtrot", "Golf", "Hotel", "India", "Juliett", "Kilo", "Lima", "Mike", "November", "Oscar", "Papa", "Quebec", "Romeo", "Sierra", "Tango", "Uniform", "Victor", "Whiskey", "X-ray", "Yankee", "Zulu"];
-
 const meta = {
   title: "Shared/Components/Input fields/AutocompleteField",
   component: FSAutocompleteField,

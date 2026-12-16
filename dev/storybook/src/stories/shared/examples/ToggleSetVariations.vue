@@ -47,15 +47,15 @@
       v-model="value3"
     >
       <template
-        #item="props"
+        #item="{ item, getVariant, getColor, getClass, toggle }"
       >
         <FSButton
           appendIcon="mdi-ski-water"
-          :variant="props.getVariant(props.item)"
-          :color="props.getColor(props.item)"
-          :class="props.getClass(props.item)"
-          :label="props.item.label"
-          @click="props.toggle(props.item)"
+          :variant="getVariant(item)"
+          :color="getColor(item)"
+          :class="getClass(item)"
+          :label="item.label"
+          @click="toggle(item)"
         />
       </template>
     </FSToggleSet>

@@ -116,18 +116,6 @@ const locations = [
   }
 ];
 
-const areas = [{
-  id: "area1",
-  color: "error",
-  coordinates: [
-    { latitude: 45.799455, longitude: 4.886445 },
-    { latitude: 45.904229, longitude: 5.193776 },
-    { latitude: 45.582651, longitude: 5.308631 },
-    { latitude: 45.476594, longitude: 5.001300 },
-    { latitude: 45.836335, longitude: 4.754118 },
-  ]
-}];
-
 export const SingleLocationMap: Story = {
   args: {
     overlayMode: MapOverlayPositions.Collapse,
@@ -147,7 +135,6 @@ export const SingleLocationMap: Story = {
         const location = ref(locations[0]);
 
         const onNewClick = (event: any) => {
-          console.log(event);
           location.value.address.latitude = event.lat;
           location.value.address.longitude = event.lng;
         };

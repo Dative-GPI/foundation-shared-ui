@@ -5,7 +5,7 @@
     :style="containerStyle"
   >
     <div
-      :style="innerStyle"
+      :style="contentStyle"
     >
       <div
         v-for="row in rows"
@@ -65,7 +65,7 @@ export default defineComponent({
 
     const containerStyle = computed(() => props.pageMode ? {} : { height: `${CONTAINER_HEIGHT}px`, overflowY: "auto" as const });
 
-    const innerStyle = computed(() => ({ height: `${virtualizer.value.getTotalSize()}px`, width: "100%", position: "relative" as const }));
+    const contentStyle = computed(() => ({ height: `${virtualizer.value.getTotalSize()}px`, width: "100%", position: "relative" as const }));
 
     const rows = computed(() => virtualizer.value.getVirtualItems().map(row => ({
       key: row.key,
@@ -90,7 +90,7 @@ export default defineComponent({
     return {
       parent,
       containerStyle,
-      innerStyle,
+      contentStyle,
       rows
     };
   }
