@@ -732,22 +732,22 @@
         ],
         "events": [
           {
-            "name": "update",
+            "name": "update:modelValue",
             "description": "",
             "tags": [],
             "type": "any[]",
-            "signature": "(event: \"update\", ...args: any[]): void",
+            "signature": "(event: \"update:modelValue\" | \"update\" | \"update:entityType\", ...args: any[]): void",
             "schema": [
               "any"
             ],
             "declarations": []
           },
           {
-            "name": "update:modelValue",
+            "name": "update",
             "description": "",
             "tags": [],
             "type": "any[]",
-            "signature": "(event: \"update:modelValue\", ...args: any[]): void",
+            "signature": "(event: \"update:modelValue\" | \"update\" | \"update:entityType\", ...args: any[]): void",
             "schema": [
               "any"
             ],
@@ -758,7 +758,7 @@
             "description": "",
             "tags": [],
             "type": "any[]",
-            "signature": "(event: \"update:entityType\", ...args: any[]): void",
+            "signature": "(event: \"update:modelValue\" | \"update\" | \"update:entityType\", ...args: any[]): void",
             "schema": [
               "any"
             ],
@@ -1296,8 +1296,8 @@
             "category": "props"
           }
         },
-        "update": {
-          "name": "update",
+        "update:modelValue": {
+          "name": "update:modelValue",
           "description": "",
           "type": {
             "name": "other",
@@ -1313,8 +1313,8 @@
             "disable": true
           }
         },
-        "update:modelValue": {
-          "name": "update:modelValue",
+        "update": {
+          "name": "update",
           "description": "",
           "type": {
             "name": "other",
@@ -1450,7 +1450,7 @@
           }
         }
       },
-      "apiDescription": "## Models\n\nTwo-way bindings. Bind each one with the `v-model` syntax shown next to it — do not pass the prop and listen to its `update:` event separately.\n\n```\nexport type FSEntityFieldModels = {\n  modelValue: string[]; // v-model=\"...\"\n  entityType: EntityType; // v-model:entityType=\"...\"\n}\n```\n\n## Props\n\n```\nexport type FSEntityFieldProps = {\n  /** @default null */\n  label?: string | null;\n  /** @default false */\n  required?: boolean;\n  /** @default null */\n  description?: string | null;\n  /** @default false */\n  hideHeader?: boolean;\n  /** @default null */\n  messages?: string[] | null;\n  /** @default [] */\n  rules?: any[];\n  /** @default false */\n  disabled?: boolean;\n  /** @default null */\n  filters?: object | null;\n  /** @default [] */\n  allowedEntityTypes?: EntityType[];\n  /** @default true */\n  showEntities?: boolean;\n  /** @default true */\n  showCount?: boolean;\n  /** @default false */\n  singleSelect?: boolean;\n}\n```\n\n## Events\n\n```\nexport type FSEntityFieldEvents = {\n  update: any[];\n  \"update:modelValue\": any[];\n  \"update:entityType\": any[];\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSEntityFieldExposed = {\n  props: LooseRequired<Readonly<ExtractPropTypes<{ label: { type: PropType<string | null>; required: false; default: null; }; description: { type: PropType<string | null>; required: false; default: null; }; modelValue: { type: PropType<string[]>; required: true; }; hideHeader: { type: BooleanConstructor; required: false; default: boolean; }; required: { type: BooleanConstructor; required: false; default: boolean; }; filters: { type: PropType<object | null>; required: false; default: null; }; rules: { type: PropType<any[]>; required: false; default: () => never[]; }; messages: { type: PropType<string[] | null>; required: false; default: null; }; disabled: { type: BooleanConstructor; required: false; default: boolean; }; entityType: { type: PropType<EntityType>; required: true; }; allowedEntityTypes: { type: PropType<EntityType[]>; required: false; default: () => never[]; }; showEntities: { type: BooleanConstructor; required: false; default: boolean; }; singleSelect: { type: BooleanConstructor; required: false; default: boolean; }; showCount: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; onUpdate?: ((...args: any[]) => any) | undefined; \"onUpdate:entityType\"?: ((...args: any[]) => any) | undefined; }> & {}>;\n  dialog: boolean;\n  simpleListFilters: { deviceOrganisationsIds: string[]; dashboardExplorerElementsIds?: undefined; groupsIds?: undefined; foldersIds?: undefined; locationsIds?: undefined; userOrganisationsIds?: undefined; modelsIds?: undefined; groupingsIds?: undefined; subgroupingsIds?: undefined; } | { dashboardExplorerElementsIds: string[]; deviceOrganisationsIds?: undefined; groupsIds?: undefined; foldersIds?: undefined; locationsIds?: undefined; userOrganisationsIds?: undefined; modelsIds?: undefined; groupingsIds?: undefined; subgroupingsIds?: undefined; } | { groupsIds: string[]; deviceOrganisationsIds?: undefined; dashboardExplorerElementsIds?: undefined; foldersIds?: undefined; locationsIds?: undefined; userOrganisationsIds?: undefined; modelsIds?: undefined; groupingsIds?: undefined; subgroupingsIds?: undefined; } | { foldersIds: string[]; deviceOrganisationsIds?: undefined; dashboardExplorerElementsIds?: undefined; groupsIds?: undefined; locationsIds?: undefined; userOrganisationsIds?: undefined; modelsIds?: undefined; groupingsIds?: undefined; subgroupingsIds?: undefined; } | { locationsIds: string[]; deviceOrganisationsIds?: undefined; dashboardExplorerElementsIds?: undefined; groupsIds?: undefined; foldersIds?: undefined; userOrganisationsIds?: undefined; modelsIds?: undefined; groupingsIds?: undefined; subgroupingsIds?: undefined; } | { userOrganisationsIds: string[]; deviceOrganisationsIds?: undefined; dashboardExplorerElementsIds?: undefined; groupsIds?: undefined; foldersIds?: undefined; locationsIds?: undefined; modelsIds?: undefined; groupingsIds?: undefined; subgroupingsIds?: undefined; } | { modelsIds: string[]; deviceOrganisationsIds?: undefined; dashboardExplorerElementsIds?: undefined; groupsIds?: undefined; foldersIds?: undefined; locationsIds?: undefined; userOrganisationsIds?: undefined; groupingsIds?: undefined; subgroupingsIds?: undefined; } | { groupingsIds: string[]; deviceOrganisationsIds?: undefined; dashboardExplorerElementsIds?: undefined; groupsIds?: undefined; foldersIds?: undefined; locationsIds?: undefined; userOrganisationsIds?: undefined; modelsIds?: undefined; subgroupingsIds?: undefined; } | { subgroupingsIds: string[]; deviceOrganisationsIds?: undefined; dashboardExplorerElementsIds?: undefined; groupsIds?: undefined; foldersIds?: undefined; locationsIds?: undefined; userOrganisationsIds?: undefined; modelsIds?: undefined; groupingsIds?: undefined; } | undefined;\n  onRemove: (id: string) => void;\n  onEntityTypeChanged: (entityType: EntityType) => void;\n  onModelValueChanged: (modelValue: string[]) => void;\n}\n```",
+      "apiDescription": "## Models\n\nTwo-way bindings. Bind each one with the `v-model` syntax shown next to it — do not pass the prop and listen to its `update:` event separately.\n\n```\nexport type FSEntityFieldModels = {\n  modelValue: string[]; // v-model=\"...\"\n  entityType: EntityType; // v-model:entityType=\"...\"\n}\n```\n\n## Props\n\n```\nexport type FSEntityFieldProps = {\n  /** @default null */\n  label?: string | null;\n  /** @default false */\n  required?: boolean;\n  /** @default null */\n  description?: string | null;\n  /** @default false */\n  hideHeader?: boolean;\n  /** @default null */\n  messages?: string[] | null;\n  /** @default [] */\n  rules?: any[];\n  /** @default false */\n  disabled?: boolean;\n  /** @default null */\n  filters?: object | null;\n  /** @default [] */\n  allowedEntityTypes?: EntityType[];\n  /** @default true */\n  showEntities?: boolean;\n  /** @default true */\n  showCount?: boolean;\n  /** @default false */\n  singleSelect?: boolean;\n}\n```\n\n## Events\n\n```\nexport type FSEntityFieldEvents = {\n  \"update:modelValue\": any[];\n  update: any[];\n  \"update:entityType\": any[];\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSEntityFieldExposed = {\n  props: LooseRequired<Readonly<ExtractPropTypes<{ label: { type: PropType<string | null>; required: false; default: null; }; description: { type: PropType<string | null>; required: false; default: null; }; modelValue: { type: PropType<string[]>; required: true; }; hideHeader: { type: BooleanConstructor; required: false; default: boolean; }; required: { type: BooleanConstructor; required: false; default: boolean; }; filters: { type: PropType<object | null>; required: false; default: null; }; rules: { type: PropType<any[]>; required: false; default: () => never[]; }; messages: { type: PropType<string[] | null>; required: false; default: null; }; disabled: { type: BooleanConstructor; required: false; default: boolean; }; entityType: { type: PropType<EntityType>; required: true; }; allowedEntityTypes: { type: PropType<EntityType[]>; required: false; default: () => never[]; }; showEntities: { type: BooleanConstructor; required: false; default: boolean; }; singleSelect: { type: BooleanConstructor; required: false; default: boolean; }; showCount: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; onUpdate?: ((...args: any[]) => any) | undefined; \"onUpdate:entityType\"?: ((...args: any[]) => any) | undefined; }> & {}>;\n  dialog: boolean;\n  simpleListFilters: { deviceOrganisationsIds: string[]; dashboardExplorerElementsIds?: undefined; groupsIds?: undefined; foldersIds?: undefined; locationsIds?: undefined; userOrganisationsIds?: undefined; modelsIds?: undefined; groupingsIds?: undefined; subgroupingsIds?: undefined; } | { dashboardExplorerElementsIds: string[]; deviceOrganisationsIds?: undefined; groupsIds?: undefined; foldersIds?: undefined; locationsIds?: undefined; userOrganisationsIds?: undefined; modelsIds?: undefined; groupingsIds?: undefined; subgroupingsIds?: undefined; } | { groupsIds: string[]; deviceOrganisationsIds?: undefined; dashboardExplorerElementsIds?: undefined; foldersIds?: undefined; locationsIds?: undefined; userOrganisationsIds?: undefined; modelsIds?: undefined; groupingsIds?: undefined; subgroupingsIds?: undefined; } | { foldersIds: string[]; deviceOrganisationsIds?: undefined; dashboardExplorerElementsIds?: undefined; groupsIds?: undefined; locationsIds?: undefined; userOrganisationsIds?: undefined; modelsIds?: undefined; groupingsIds?: undefined; subgroupingsIds?: undefined; } | { locationsIds: string[]; deviceOrganisationsIds?: undefined; dashboardExplorerElementsIds?: undefined; groupsIds?: undefined; foldersIds?: undefined; userOrganisationsIds?: undefined; modelsIds?: undefined; groupingsIds?: undefined; subgroupingsIds?: undefined; } | { userOrganisationsIds: string[]; deviceOrganisationsIds?: undefined; dashboardExplorerElementsIds?: undefined; groupsIds?: undefined; foldersIds?: undefined; locationsIds?: undefined; modelsIds?: undefined; groupingsIds?: undefined; subgroupingsIds?: undefined; } | { modelsIds: string[]; deviceOrganisationsIds?: undefined; dashboardExplorerElementsIds?: undefined; groupsIds?: undefined; foldersIds?: undefined; locationsIds?: undefined; userOrganisationsIds?: undefined; groupingsIds?: undefined; subgroupingsIds?: undefined; } | { groupingsIds: string[]; deviceOrganisationsIds?: undefined; dashboardExplorerElementsIds?: undefined; groupsIds?: undefined; foldersIds?: undefined; locationsIds?: undefined; userOrganisationsIds?: undefined; modelsIds?: undefined; subgroupingsIds?: undefined; } | { subgroupingsIds: string[]; deviceOrganisationsIds?: undefined; dashboardExplorerElementsIds?: undefined; groupsIds?: undefined; foldersIds?: undefined; locationsIds?: undefined; userOrganisationsIds?: undefined; modelsIds?: undefined; groupingsIds?: undefined; } | undefined;\n  onRemove: (id: string) => void;\n  onEntityTypeChanged: (entityType: EntityType) => void;\n  onModelValueChanged: (modelValue: string[]) => void;\n}\n```",
       "renderer": "vue3"
     }
   }

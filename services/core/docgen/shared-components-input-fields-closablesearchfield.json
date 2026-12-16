@@ -353,7 +353,7 @@
             "description": "",
             "tags": [],
             "type": "any[]",
-            "signature": "(event: \"update:modelValue\", ...args: any[]): void",
+            "signature": "(event: \"update:modelValue\" | \"close\", ...args: any[]): void",
             "schema": [
               "any"
             ],
@@ -364,7 +364,7 @@
             "description": "",
             "tags": [],
             "type": "any[]",
-            "signature": "(event: \"close\", ...args: any[]): void",
+            "signature": "(event: \"update:modelValue\" | \"close\", ...args: any[]): void",
             "schema": [
               "any"
             ],

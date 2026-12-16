@@ -430,7 +430,7 @@
             "description": "",
             "tags": [],
             "type": "any[]",
-            "signature": "(event: \"update:modelValue\", ...args: any[]): void",
+            "signature": "(event: \"update:modelValue\" | \"update:translations\", ...args: any[]): void",
             "schema": [
               "any"
             ],
@@ -441,7 +441,7 @@
             "description": "",
             "tags": [],
             "type": "any[]",
-            "signature": "(event: \"update:translations\", ...args: any[]): void",
+            "signature": "(event: \"update:modelValue\" | \"update:translations\", ...args: any[]): void",
             "schema": [
               "any"
             ],

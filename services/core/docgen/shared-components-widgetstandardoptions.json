@@ -295,7 +295,7 @@
             "description": "",
             "tags": [],
             "type": "any[]",
-            "signature": "(event: \"update:widgetWidth\", ...args: any[]): void",
+            "signature": "(event: \"update:widgetWidth\" | \"update:widgetHeight\" | \"update:hideBorders\", ...args: any[]): void",
             "schema": [
               "any"
             ],
@@ -306,7 +306,7 @@
             "description": "",
             "tags": [],
             "type": "any[]",
-            "signature": "(event: \"update:widgetHeight\", ...args: any[]): void",
+            "signature": "(event: \"update:widgetWidth\" | \"update:widgetHeight\" | \"update:hideBorders\", ...args: any[]): void",
             "schema": [
               "any"
             ],
@@ -317,7 +317,7 @@
             "description": "",
             "tags": [],
             "type": "any[]",
-            "signature": "(event: \"update:hideBorders\", ...args: any[]): void",
+            "signature": "(event: \"update:widgetWidth\" | \"update:widgetHeight\" | \"update:hideBorders\", ...args: any[]): void",
             "schema": [
               "any"
             ],

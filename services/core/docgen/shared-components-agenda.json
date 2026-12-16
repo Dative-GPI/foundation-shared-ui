@@ -423,22 +423,11 @@
         ],
         "events": [
           {
-            "name": "update:start",
+            "name": "update",
             "description": "",
             "tags": [],
             "type": "any[]",
-            "signature": "(event: \"update:start\", ...args: any[]): void",
-            "schema": [
-              "any"
-            ],
-            "declarations": []
-          },
-          {
-            "name": "update:end",
-            "description": "",
-            "tags": [],
-            "type": "any[]",
-            "signature": "(event: \"update:end\", ...args: any[]): void",
+            "signature": "(event: \"update\" | \"update:mode\" | \"update:start\" | \"update:end\" | \"click:eventId\", ...args: any[]): void",
             "schema": [
               "any"
             ],
@@ -449,7 +438,29 @@
             "description": "",
             "tags": [],
             "type": "any[]",
-            "signature": "(event: \"update:mode\", ...args: any[]): void",
+            "signature": "(event: \"update\" | \"update:mode\" | \"update:start\" | \"update:end\" | \"click:eventId\", ...args: any[]): void",
+            "schema": [
+              "any"
+            ],
+            "declarations": []
+          },
+          {
+            "name": "update:start",
+            "description": "",
+            "tags": [],
+            "type": "any[]",
+            "signature": "(event: \"update\" | \"update:mode\" | \"update:start\" | \"update:end\" | \"click:eventId\", ...args: any[]): void",
+            "schema": [
+              "any"
+            ],
+            "declarations": []
+          },
+          {
+            "name": "update:end",
+            "description": "",
+            "tags": [],
+            "type": "any[]",
+            "signature": "(event: \"update\" | \"update:mode\" | \"update:start\" | \"update:end\" | \"click:eventId\", ...args: any[]): void",
             "schema": [
               "any"
             ],
@@ -460,18 +471,7 @@
             "description": "",
             "tags": [],
             "type": "any[]",
-            "signature": "(event: \"click:eventId\", ...args: any[]): void",
-            "schema": [
-              "any"
-            ],
-            "declarations": []
-          },
-          {
-            "name": "update",
-            "description": "",
-            "tags": [],
-            "type": "any[]",
-            "signature": "(event: \"update\", ...args: any[]): void",
+            "signature": "(event: \"update\" | \"update:mode\" | \"update:start\" | \"update:end\" | \"click:eventId\", ...args: any[]): void",
             "schema": [
               "any"
             ],
@@ -741,6 +741,40 @@
             "category": "props"
           }
         },
+        "update": {
+          "name": "update",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "any[]"
+          },
+          "table": {
+            "type": {
+              "summary": "any[]"
+            },
+            "category": "events"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "update:mode": {
+          "name": "update:mode",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "any[]"
+          },
+          "table": {
+            "type": {
+              "summary": "any[]"
+            },
+            "category": "events"
+          },
+          "control": {
+            "disable": true
+          }
+        },
         "update:start": {
           "name": "update:start",
           "description": "",
@@ -775,42 +809,8 @@
             "disable": true
           }
         },
-        "update:mode": {
-          "name": "update:mode",
-          "description": "",
-          "type": {
-            "name": "other",
-            "value": "any[]"
-          },
-          "table": {
-            "type": {
-              "summary": "any[]"
-            },
-            "category": "events"
-          },
-          "control": {
-            "disable": true
-          }
-        },
         "click:eventId": {
           "name": "click:eventId",
-          "description": "",
-          "type": {
-            "name": "other",
-            "value": "any[]"
-          },
-          "table": {
-            "type": {
-              "summary": "any[]"
-            },
-            "category": "events"
-          },
-          "control": {
-            "disable": true
-          }
-        },
-        "update": {
-          "name": "update",
           "description": "",
           "type": {
             "name": "other",
@@ -912,7 +912,7 @@
           }
         }
       },
-      "apiDescription": "## Models\n\nTwo-way bindings. Bind each one with the `v-model` syntax shown next to it — do not pass the prop and listen to its `update:` event separately.\n\n```\nexport type FSAgendaModels = {\n  /** @default AgendaMode.Week */\n  mode?: AgendaMode; // v-model:mode=\"...\"\n  start?: number | null; // v-model:start=\"...\"\n  end?: number | null; // v-model:end=\"...\"\n}\n```\n\n## Props\n\n```\nexport type FSAgendaProps = {\n  /** @default \"100%\" */\n  height?: string | number | string[] | number[] | null;\n  /** @default \"100%\" */\n  width?: string | number | string[] | number[] | null;\n  /** @default false */\n  loading?: boolean;\n  /** @default [] */\n  events?: FSAgendaEvent[];\n}\n```\n\n## Events\n\n```\nexport type FSAgendaEvents = {\n  \"update:start\": any[];\n  \"update:end\": any[];\n  \"update:mode\": any[];\n  \"click:eventId\": any[];\n  update: any[];\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSAgendaExposed = {\n  props: LooseRequired<Readonly<ExtractPropTypes<{ mode: { type: PropType<AgendaMode>; default: AgendaMode; }; height: { type: PropType<string | number | string[] | number[] | null>; required: false; default: string; }; width: { type: PropType<string | number | string[] | number[] | null>; required: false; default: string; }; loading: { type: BooleanConstructor; default: boolean; }; events: { type: PropType<FSAgendaEvent[]>; default: () => never[]; }; start: { type: PropType<number | null>; required: false; }; end: { type: PropType<number | null>; required: false; }; }>> & Readonly<{ onUpdate?: ((...args: any[]) => any) | undefined; \"onUpdate:mode\"?: ((...args: any[]) => any) | undefined; \"onUpdate:start\"?: ((...args: any[]) => any) | undefined; \"onUpdate:end\"?: ((...args: any[]) => any) | undefined; \"onClick:eventId\"?: ((...args: any[]) => any) | undefined; }> & {}>;\n  AgendaMode: typeof AgendaMode;\n  dayColumnWidth: string;\n  now: number;\n  nowIsInSelectedRange: boolean;\n}\n```",
+      "apiDescription": "## Models\n\nTwo-way bindings. Bind each one with the `v-model` syntax shown next to it — do not pass the prop and listen to its `update:` event separately.\n\n```\nexport type FSAgendaModels = {\n  /** @default AgendaMode.Week */\n  mode?: AgendaMode; // v-model:mode=\"...\"\n  start?: number | null; // v-model:start=\"...\"\n  end?: number | null; // v-model:end=\"...\"\n}\n```\n\n## Props\n\n```\nexport type FSAgendaProps = {\n  /** @default \"100%\" */\n  height?: string | number | string[] | number[] | null;\n  /** @default \"100%\" */\n  width?: string | number | string[] | number[] | null;\n  /** @default false */\n  loading?: boolean;\n  /** @default [] */\n  events?: FSAgendaEvent[];\n}\n```\n\n## Events\n\n```\nexport type FSAgendaEvents = {\n  update: any[];\n  \"update:mode\": any[];\n  \"update:start\": any[];\n  \"update:end\": any[];\n  \"click:eventId\": any[];\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSAgendaExposed = {\n  props: LooseRequired<Readonly<ExtractPropTypes<{ mode: { type: PropType<AgendaMode>; default: AgendaMode; }; height: { type: PropType<string | number | string[] | number[] | null>; required: false; default: string; }; width: { type: PropType<string | number | string[] | number[] | null>; required: false; default: string; }; loading: { type: BooleanConstructor; default: boolean; }; events: { type: PropType<FSAgendaEvent[]>; default: () => never[]; }; start: { type: PropType<number | null>; required: false; }; end: { type: PropType<number | null>; required: false; }; }>> & Readonly<{ onUpdate?: ((...args: any[]) => any) | undefined; \"onUpdate:mode\"?: ((...args: any[]) => any) | undefined; \"onUpdate:start\"?: ((...args: any[]) => any) | undefined; \"onUpdate:end\"?: ((...args: any[]) => any) | undefined; \"onClick:eventId\"?: ((...args: any[]) => any) | undefined; }> & {}>;\n  AgendaMode: typeof AgendaMode;\n  dayColumnWidth: string;\n  now: number;\n  nowIsInSelectedRange: boolean;\n}\n```",
       "renderer": "vue3",
       "subcomponents": {
         "FSAgendaDialogCalendar": {
@@ -948,8 +948,8 @@
                 "category": "props"
               }
             },
-            "update:dialog": {
-              "name": "update:dialog",
+            "update:modelValue": {
+              "name": "update:modelValue",
               "description": "",
               "type": {
                 "name": "other",
@@ -965,8 +965,8 @@
                 "disable": true
               }
             },
-            "update:modelValue": {
-              "name": "update:modelValue",
+            "update:dialog": {
+              "name": "update:dialog",
               "description": "",
               "type": {
                 "name": "other",
@@ -1034,7 +1034,7 @@
               }
             }
           },
-          "apiDescription": "## Models\n\nTwo-way bindings. Bind each one with the `v-model` syntax shown next to it — do not pass the prop and listen to its `update:` event separately.\n\n```\nexport type FSAgendaDialogCalendarModels = {\n  modelValue: number; // v-model=\"...\"\n  dialog: boolean; // v-model:dialog=\"...\"\n}\n```\n\n## Events\n\n```\nexport type FSAgendaDialogCalendarEvents = {\n  \"update:dialog\": any[];\n  \"update:modelValue\": any[];\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSAgendaDialogCalendarExposed = {\n  props: LooseRequired<Readonly<ExtractPropTypes<{ dialog: { type: BooleanConstructor; required: true; }; modelValue: { type: NumberConstructor; required: true; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; \"onUpdate:dialog\"?: ((...args: any[]) => any) | undefined; }> & {}>;\n  calendarValue: number;\n  onSubmit: () => void;\n}\n```",
+          "apiDescription": "## Models\n\nTwo-way bindings. Bind each one with the `v-model` syntax shown next to it — do not pass the prop and listen to its `update:` event separately.\n\n```\nexport type FSAgendaDialogCalendarModels = {\n  modelValue: number; // v-model=\"...\"\n  dialog: boolean; // v-model:dialog=\"...\"\n}\n```\n\n## Events\n\n```\nexport type FSAgendaDialogCalendarEvents = {\n  \"update:modelValue\": any[];\n  \"update:dialog\": any[];\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSAgendaDialogCalendarExposed = {\n  props: LooseRequired<Readonly<ExtractPropTypes<{ dialog: { type: BooleanConstructor; required: true; }; modelValue: { type: NumberConstructor; required: true; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; \"onUpdate:dialog\"?: ((...args: any[]) => any) | undefined; }> & {}>;\n  calendarValue: number;\n  onSubmit: () => void;\n}\n```",
           "renderer": "vue3"
         },
         "FSAgendaHorizontalEvent": {

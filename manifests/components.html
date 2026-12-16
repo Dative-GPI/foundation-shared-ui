@@ -626,7 +626,7 @@
 <main>
   <div class="wrap">
     <div class="note ok" style="margin-bottom: 16px;">
-              Using <code>vue-component-meta</code>. Generation took <strong>0.1s</strong>.
+              Using <code>vue-component-meta</code>. Generation took <strong>0.0s</strong>.
             </div>
     <h2 class="section-title">Components</h2>
     <div class="grid" role="list">
@@ -1831,11 +1831,11 @@ export type FSAgendaProps = {
 
 ```
 export type FSAgendaEvents = {
+  update: any[];
+  &quot;update:mode&quot;: any[];
   &quot;update:start&quot;: any[];
   &quot;update:end&quot;: any[];
-  &quot;update:mode&quot;: any[];
   &quot;click:eventId&quot;: any[];
-  update: any[];
 }
 ```
 
@@ -1955,8 +1955,8 @@ export type FSAgendaDialogCalendarModels = {
 
 ```
 export type FSAgendaDialogCalendarEvents = {
-  &quot;update:dialog&quot;: any[];
   &quot;update:modelValue&quot;: any[];
+  &quot;update:dialog&quot;: any[];
 }
 ```
 
@@ -2764,8 +2764,8 @@ export type FSAutocompleteChartProps = {
 
 ```
 export type FSAutocompleteChartEvents = {
-  update: any[];
   &quot;update:modelValue&quot;: any[];
+  update: any[];
   &quot;update:type&quot;: any[];
 }
 ```
@@ -2907,8 +2907,8 @@ export type FSAutocompleteDashboardProps = {
 
 ```
 export type FSAutocompleteDashboardEvents = {
-  update: any[];
   &quot;update:modelValue&quot;: any[];
+  update: any[];
   &quot;update:type&quot;: any[];
 }
 ```
@@ -3458,9 +3458,9 @@ export type FSAutocompleteFieldProps = {
 
 ```
 export type FSAutocompleteFieldEvents = {
-  &quot;add:item&quot;: any[];
   &quot;update:modelValue&quot;: any[];
   &quot;update:search&quot;: any[];
+  &quot;add:item&quot;: any[];
 }
 ```
 
@@ -4791,8 +4791,8 @@ export type FSAutocompleteRoleProps = {
 
 ```
 export type FSAutocompleteRoleEvents = {
-  update: any[];
   &quot;update:modelValue&quot;: any[];
+  update: any[];
   &quot;update:type&quot;: any[];
 }
 ```
@@ -6298,8 +6298,8 @@ export type FSBaseChartsListProps = {
 
 ```
 export type FSBaseChartsListEvents = {
-  update: any[];
   &quot;update:modelValue&quot;: any[];
+  update: any[];
   &quot;update:scope&quot;: any[];
 }
 ```
@@ -6618,8 +6618,8 @@ export type FSCommentFieldProps = {
 
 ```
 export type FSCommentFieldEvents = {
-  cancel: any[];
   submit: any[];
+  cancel: any[];
 }
 ```
 
@@ -9801,15 +9801,15 @@ export type FSBaseSelectPresetConfigurationProps = {
 
 ```
 export type FSBaseSelectPresetConfigurationEvents = {
-  &quot;update:useEntityPreset&quot;: any[];
-  &quot;update:entityPresetCode&quot;: any[];
+  update: any[];
   &quot;update:entityType&quot;: any[];
   &quot;update:entitiesIds&quot;: any[];
-  update: any[];
-  &quot;update:useDatePreset&quot;: any[];
-  &quot;update:datePresetCode&quot;: any[];
+  &quot;update:useEntityPreset&quot;: any[];
+  &quot;update:entityPresetCode&quot;: any[];
   &quot;update:startDate&quot;: any[];
   &quot;update:endDate&quot;: any[];
+  &quot;update:useDatePreset&quot;: any[];
+  &quot;update:datePresetCode&quot;: any[];
 }
 ```
 
@@ -10338,8 +10338,8 @@ export type FSBaseTitleConfigurationProps = {
 
 ```
 export type FSBaseTitleConfigurationEvents = {
-  &quot;update:title&quot;: any[];
   &quot;update:translations&quot;: any[];
+  &quot;update:title&quot;: any[];
   &quot;update:subtitle&quot;: any[];
 }
 ```
@@ -13046,9 +13046,9 @@ export type FSChatBotUIProps = {
 
 ```
 export type FSChatBotUIEvents = {
+  submit: any[];
   &quot;update:modelValue&quot;: any[];
   stop: any[];
-  submit: any[];
 }
 ```
 
@@ -14692,8 +14692,8 @@ export type FSColorFieldProps = {
 
 ```
 export type FSColorFieldEvents = {
-  update: any[];
   &quot;update:modelValue&quot;: any[];
+  update: any[];
   &quot;update:opacity&quot;: any[];
 }
 ```
@@ -15528,8 +15528,8 @@ export type FSDataTableUIProps = {
 ```
 export type FSDataTableUIEvents = {
   &quot;update:modelValue&quot;: any[];
-  &quot;update:headers&quot;: any[];
   &quot;update:search&quot;: any[];
+  &quot;update:headers&quot;: any[];
   &quot;update:showFilters&quot;: any[];
   &quot;update:filters&quot;: any[];
   &quot;update:mode&quot;: any[];
@@ -17120,11 +17120,11 @@ export type FSDateSelectPresetConfigurationProps = {
 
 ```
 export type FSDateSelectPresetConfigurationEvents = {
-  &quot;update:useDatePreset&quot;: any[];
   update: any[];
-  &quot;update:datePresetCode&quot;: any[];
   &quot;update:startDate&quot;: any[];
   &quot;update:endDate&quot;: any[];
+  &quot;update:useDatePreset&quot;: any[];
+  &quot;update:datePresetCode&quot;: any[];
 }
 ```
 
@@ -19104,8 +19104,8 @@ export type FSDialogProps = {
 
 ```
 export type FSDialogEvents = {
-  &quot;update:modelValue&quot;: any[];
   click: any[];
+  &quot;update:modelValue&quot;: any[];
 }
 ```
 
@@ -19881,8 +19881,8 @@ export default defineComponent({
 
 ```
 export type FSDialogChatBotUsageLimitBodyEvents = {
-  &quot;click:cancel&quot;: any[];
   &quot;click:askForAuthorization&quot;: any[];
+  &quot;click:cancel&quot;: any[];
 }
 ```
 
@@ -20508,8 +20508,8 @@ export type FSEditImageUIProps = {
 
 ```
 export type FSEditImageUIEvents = {
-  update: any[];
   &quot;update:modelValue&quot;: any[];
+  update: any[];
   &quot;update:source&quot;: any[];
 }
 ```
@@ -20639,8 +20639,8 @@ export type FSEditImageUIProps = {
 
 ```
 export type FSEditImageUIEvents = {
-  update: any[];
   &quot;update:modelValue&quot;: any[];
+  update: any[];
   &quot;update:source&quot;: any[];
 }
 ```
@@ -20817,8 +20817,8 @@ export type FSEntityFieldProps = {
 
 ```
 export type FSEntityFieldEvents = {
-  update: any[];
   &quot;update:modelValue&quot;: any[];
+  update: any[];
   &quot;update:entityType&quot;: any[];
 }
 ```
@@ -20991,11 +20991,11 @@ export type FSEntitySelectPresetConfigurationProps = {
 
 ```
 export type FSEntitySelectPresetConfigurationEvents = {
-  &quot;update:useEntityPreset&quot;: any[];
   update: any[];
-  &quot;update:entityPresetCode&quot;: any[];
   &quot;update:entityType&quot;: any[];
   &quot;update:entitiesIds&quot;: any[];
+  &quot;update:useEntityPreset&quot;: any[];
+  &quot;update:entityPresetCode&quot;: any[];
 }
 ```
 
@@ -24328,9 +24328,9 @@ export type FSInstantPickerProps = {
 
 ```
 export type FSInstantPickerEvents = {
+  &quot;update:modelValue&quot;: any[];
   &quot;update:startDate&quot;: any[];
   &quot;update:endDate&quot;: any[];
-  &quot;update:modelValue&quot;: any[];
 }
 ```
 
@@ -25034,11 +25034,11 @@ export type FSMagicConfigFieldProps = {
 
 ```
 export type FSMagicConfigFieldEvents = {
-  &quot;update:labelDefault&quot;: any[];
-  &quot;update:translations&quot;: any[];
-  &quot;click:remove&quot;: any[];
-  &quot;click:add&quot;: any[];
   &quot;update:modelValue&quot;: any[];
+  &quot;click:remove&quot;: any[];
+  &quot;update:translations&quot;: any[];
+  &quot;click:add&quot;: any[];
+  &quot;update:labelDefault&quot;: any[];
 }
 ```
 
@@ -25618,8 +25618,8 @@ export type FSMapProps = {
 
 ```
 export type FSMapEvents = {
-  &quot;update:currentLayer&quot;: any[];
   &quot;update:overlayMode&quot;: any[];
+  &quot;update:currentLayer&quot;: any[];
   &quot;click:latlng&quot;: any[];
   &quot;update:zoom&quot;: any[];
   &quot;update:center&quot;: any[];
@@ -30318,9 +30318,9 @@ export type FSRangePickerProps = {
 
 ```
 export type FSRangePickerEvents = {
+  &quot;update:modelValue&quot;: any[];
   &quot;update:startDate&quot;: any[];
   &quot;update:endDate&quot;: any[];
-  &quot;update:modelValue&quot;: any[];
 }
 ```
 
@@ -31369,9 +31369,9 @@ export type FSSelectEntitiesFieldProps = {
 
 ```
 export type FSSelectEntitiesFieldEvents = {
-  &quot;update:entitiesIds&quot;: any[];
   update: any[];
   &quot;update:entityType&quot;: any[];
+  &quot;update:entitiesIds&quot;: any[];
 }
 ```
 
@@ -33861,9 +33861,9 @@ export type FSSimpleCalendarHeaderModels = {
 
 ```
 export type FSSimpleCalendarHeaderEvents = {
-  &quot;update:year&quot;: any[];
-  &quot;update:month&quot;: any[];
   update: any[];
+  &quot;update:month&quot;: any[];
+  &quot;update:year&quot;: any[];
 }
 ```
 
@@ -34286,9 +34286,9 @@ export type FSSimpleListProps = {
 
 ```
 export type FSSimpleListEvents = {
+  &quot;update:search&quot;: any[];
   &quot;click:edit&quot;: any[];
   &quot;click:remove&quot;: any[];
-  &quot;update:search&quot;: any[];
 }
 ```
 
@@ -34491,9 +34491,9 @@ export type FSSimpleListProps = {
 
 ```
 export type FSSimpleListEvents = {
+  &quot;update:search&quot;: any[];
   &quot;click:edit&quot;: any[];
   &quot;click:remove&quot;: any[];
-  &quot;update:search&quot;: any[];
 }
 ```
 
@@ -35153,9 +35153,9 @@ export type FSSimpleListProps = {
 
 ```
 export type FSSimpleListEvents = {
+  &quot;update:search&quot;: any[];
   &quot;click:edit&quot;: any[];
   &quot;click:remove&quot;: any[];
-  &quot;update:search&quot;: any[];
 }
 ```
 
@@ -40968,8 +40968,8 @@ export type FSTileListProps = {
 
 ```
 export type FSTileListEvents = {
-  &quot;update:search&quot;: any[];
   &quot;update:modelValue&quot;: any[];
+  &quot;update:search&quot;: any[];
 }
 ```
 
@@ -43507,8 +43507,8 @@ export type FSTranslateRichTextFieldProps = {
 ```
 export type FSTranslateRichTextFieldEvents = {
   &quot;update:modelValue&quot;: any[];
-  &quot;update:translationsExpanded&quot;: any[];
   &quot;update:translations&quot;: any[];
+  &quot;update:translationsExpanded&quot;: any[];
 }
 ```
 
@@ -49084,6 +49084,55 @@ The rest of this Storybook documents the latest `main`. An application pinned to
 what it shows yet: check here since which version a prop, an event or a behaviour exists.
 
 ## Next version (unreleased, after 1.1.40)
+
+### A device list replaces a device when its status changes ([#807](https://github.com/Dative-GPI/foundation-shared-ui/pull/807))
+
+`useDeviceOrganisations` and `useDeviceExplorerElements` used to write each status and connectivity they received into
+the device. They now replace the device with a copy that has the new value, in a new array; the other devices keep their
+reference. What arrives within 250 ms is applied together. As a result:
+
+- a device updated or added after the list was loaded keeps receiving its status and connectivity. It used to keep the
+  ones it had;
+- calling `getMany` again, or leaving the page during a load, no longer leaves subscriptions to statuses and
+  connectivities behind;
+- the lists block the page for less time. With 2,000 devices, 30 notifications received in half a second and the CPU
+  slowed down 4 times, `FSBaseDeviceOrganisationsList` (tiles) blocked it for 55 s, and now does for 3.6 s.
+
+`FSSimpleDeviceOrganisationsList` and `FSTileDeviceOrganisationsList` no longer load again when they receive a new
+`deviceOrganisationFilters` object with the same content, as `FSBaseDeviceOrganisationsList` already did.
+
+`useSubscribeToDeviceStatuses` and `useSubscribeToDeviceConnectivities` are new: they call your code for each status or
+connectivity received, while a list or a `watchMany` of `useWatchDeviceStatuses` / `useWatchDeviceConnectivity` keeps
+the connection open.
+
+To check in your application: what you compute from `entities` runs again when any device of the list receives a status,
+up to 4 times per second. It used to run only if it read that status.
+
+- **A `watch` that loads data from a value computed on the list** now sends a request each time. Give it the same value
+  back when nothing changed, as below. In DAT-Foundation, `useResolvedEntityPreset`: once a `SubgroupingFilterWidget`
+  filters the dashboard, `AbsoluteProfitsWidget`, `AlertsWidget`, `DeviceConnectivityStatusesWidget`, `DeviceMapWidget`,
+  `RelativeProfitsWidget`, `SubgroupingFilterWidget` and `TopAlertsWidget` would load again.
+- **A long computation on the list**: compute it from what it needs, kept the same way. In DAT-Foundation,
+  `disabledSubgroupingIds` of `SubgroupingFilterWidget` (about 80 ms for 50 subgroupings and 2,000 devices).
+- **A device you keep aside** no longer follows the list, and is no longer `===` to the one in the list: keep and
+  compare its `id`. In X-Controls, `DialogCreateControlledZoneStatus` (`selectedDevice === item`): the panel of the
+  selected device would close when the device receives a status.
+
+```ts
+import _ from &quot;lodash&quot;;
+import { computed } from &quot;vue&quot;;
+
+const { entities, getMany } = useDeviceOrganisations();
+
+// A status received gives a new list, but the same ids: returning the previous value does not trigger the `watch` on it.
+const locatedDevicesIds = computed((previous?: string[]): string[] =&gt; {
+  const ids = entities.value.filter(device =&gt; device.locationId != null).map(device =&gt; device.id);
+  return previous &amp;&amp; _.isEqual(previous, ids) ? previous : ids;
+});
+```
+
+`useDeviceOrganisation`, for a single device, does not change: it still writes the status into the device. The stories
+`Tests/DeviceNotifications` and `Tests/EqualFilters` check these behaviours.
 
 ### Virtual lists: `FSVirtualCol`, `FSVirtualRow`, `FSVirtualWrap`, `FSVirtualGrid` ([#591](https://github.com/Dative-GPI/foundation-shared-ui/pull/591))
 

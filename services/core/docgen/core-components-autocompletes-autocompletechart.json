@@ -452,22 +452,22 @@
         ],
         "events": [
           {
-            "name": "update",
+            "name": "update:modelValue",
             "description": "",
             "tags": [],
             "type": "any[]",
-            "signature": "(event: \"update\", ...args: any[]): void",
+            "signature": "(event: \"update:modelValue\" | \"update\" | \"update:type\", ...args: any[]): void",
             "schema": [
               "any"
             ],
             "declarations": []
           },
           {
-            "name": "update:modelValue",
+            "name": "update",
             "description": "",
             "tags": [],
             "type": "any[]",
-            "signature": "(event: \"update:modelValue\", ...args: any[]): void",
+            "signature": "(event: \"update:modelValue\" | \"update\" | \"update:type\", ...args: any[]): void",
             "schema": [
               "any"
             ],
@@ -478,7 +478,7 @@
             "description": "",
             "tags": [],
             "type": "any[]",
-            "signature": "(event: \"update:type\", ...args: any[]): void",
+            "signature": "(event: \"update:modelValue\" | \"update\" | \"update:type\", ...args: any[]): void",
             "schema": [
               "any"
             ],
@@ -803,8 +803,8 @@
             "category": "props"
           }
         },
-        "update": {
-          "name": "update",
+        "update:modelValue": {
+          "name": "update:modelValue",
           "description": "",
           "type": {
             "name": "other",
@@ -820,8 +820,8 @@
             "disable": true
           }
         },
-        "update:modelValue": {
-          "name": "update:modelValue",
+        "update": {
+          "name": "update",
           "description": "",
           "type": {
             "name": "other",
@@ -974,7 +974,7 @@
           }
         }
       },
-      "apiDescription": "## Models\n\nTwo-way bindings. Bind each one with the `v-model` syntax shown next to it — do not pass the prop and listen to its `update:` event separately.\n\n```\nexport type FSAutocompleteChartModels = {\n  /** @default ChartOrigin.None */\n  type?: ChartOrigin | ChartOrigin[]; // v-model:type=\"...\"\n  /** @default null */\n  modelValue?: string | string[] | null; // v-model=\"...\"\n}\n```\n\n## Props\n\n```\nexport type FSAutocompleteChartProps = {\n  /** @default null */\n  label?: string | null;\n  /** @default false */\n  multiple?: boolean;\n  /** @default null */\n  chartOrganisationTypeFilters?: ChartOrganisationTypeFilters | null;\n  /** @default null */\n  chartOrganisationFilters?: ChartOrganisationFilters | null;\n  /** @default false */\n  ignoreChartOrganisationTypes?: boolean;\n  /** @default false */\n  ignoreChartOrganisations?: boolean;\n  /** @default false */\n  toggleSetDisabled?: boolean;\n}\n```\n\n## Events\n\n```\nexport type FSAutocompleteChartEvents = {\n  update: any[];\n  \"update:modelValue\": any[];\n  \"update:type\": any[];\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSAutocompleteChartExposed = {\n  props: LooseRequired<Readonly<ExtractPropTypes<{ chartOrganisationTypeFilters: { type: PropType<ChartOrganisationTypeFilters | null>; required: false; default: null; }; chartOrganisationFilters: { type: PropType<ChartOrganisationFilters | null>; required: false; default: null; }; modelValue: { type: PropType<string | string[] | null>; required: false; default: null; }; type: { type: PropType<ChartOrigin | ChartOrigin[]>; required: false; default: ChartOrigin; }; ignoreChartOrganisationTypes: { type: BooleanConstructor; required: false; default: boolean; }; ignoreChartOrganisations: { type: BooleanConstructor; required: false; default: boolean; }; multiple: { type: BooleanConstructor; required: false; default: boolean; }; toggleSetDisabled: { type: BooleanConstructor; required: false; default: boolean; }; label: { type: PropType<string | null>; required: false; default: null; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; onUpdate?: ((...args: any[]) => any) | undefined; \"onUpdate:type\"?: ((...args: any[]) => any) | undefined; }> & {}>;\n  placeholder: string | null;\n  toggleSet: boolean;\n  loading: boolean;\n  charts: { id: string; icon: string; label: string; type: ChartOrigin; }[];\n  chartOriginColor: (type: ChartOrigin) => string;\n  chartOriginLabel: (type: ChartOrigin) => string;\n}\n```",
+      "apiDescription": "## Models\n\nTwo-way bindings. Bind each one with the `v-model` syntax shown next to it — do not pass the prop and listen to its `update:` event separately.\n\n```\nexport type FSAutocompleteChartModels = {\n  /** @default ChartOrigin.None */\n  type?: ChartOrigin | ChartOrigin[]; // v-model:type=\"...\"\n  /** @default null */\n  modelValue?: string | string[] | null; // v-model=\"...\"\n}\n```\n\n## Props\n\n```\nexport type FSAutocompleteChartProps = {\n  /** @default null */\n  label?: string | null;\n  /** @default false */\n  multiple?: boolean;\n  /** @default null */\n  chartOrganisationTypeFilters?: ChartOrganisationTypeFilters | null;\n  /** @default null */\n  chartOrganisationFilters?: ChartOrganisationFilters | null;\n  /** @default false */\n  ignoreChartOrganisationTypes?: boolean;\n  /** @default false */\n  ignoreChartOrganisations?: boolean;\n  /** @default false */\n  toggleSetDisabled?: boolean;\n}\n```\n\n## Events\n\n```\nexport type FSAutocompleteChartEvents = {\n  \"update:modelValue\": any[];\n  update: any[];\n  \"update:type\": any[];\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSAutocompleteChartExposed = {\n  props: LooseRequired<Readonly<ExtractPropTypes<{ chartOrganisationTypeFilters: { type: PropType<ChartOrganisationTypeFilters | null>; required: false; default: null; }; chartOrganisationFilters: { type: PropType<ChartOrganisationFilters | null>; required: false; default: null; }; modelValue: { type: PropType<string | string[] | null>; required: false; default: null; }; type: { type: PropType<ChartOrigin | ChartOrigin[]>; required: false; default: ChartOrigin; }; ignoreChartOrganisationTypes: { type: BooleanConstructor; required: false; default: boolean; }; ignoreChartOrganisations: { type: BooleanConstructor; required: false; default: boolean; }; multiple: { type: BooleanConstructor; required: false; default: boolean; }; toggleSetDisabled: { type: BooleanConstructor; required: false; default: boolean; }; label: { type: PropType<string | null>; required: false; default: null; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; onUpdate?: ((...args: any[]) => any) | undefined; \"onUpdate:type\"?: ((...args: any[]) => any) | undefined; }> & {}>;\n  placeholder: string | null;\n  toggleSet: boolean;\n  loading: boolean;\n  charts: { id: string; icon: string; label: string; type: ChartOrigin; }[];\n  chartOriginColor: (type: ChartOrigin) => string;\n  chartOriginLabel: (type: ChartOrigin) => string;\n}\n```",
       "renderer": "vue3"
     }
   }

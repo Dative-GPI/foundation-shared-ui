@@ -305,7 +305,7 @@
             "description": "",
             "tags": [],
             "type": "any[]",
-            "signature": "(event: \"submit\", ...args: any[]): void",
+            "signature": "(event: \"submit\" | \"update:modelValue\" | \"click:askForAuthorization\", ...args: any[]): void",
             "schema": [
               "any"
             ],
@@ -316,7 +316,7 @@
             "description": "",
             "tags": [],
             "type": "any[]",
-            "signature": "(event: \"update:modelValue\", ...args: any[]): void",
+            "signature": "(event: \"submit\" | \"update:modelValue\" | \"click:askForAuthorization\", ...args: any[]): void",
             "schema": [
               "any"
             ],
@@ -327,7 +327,7 @@
             "description": "",
             "tags": [],
             "type": "any[]",
-            "signature": "(event: \"click:askForAuthorization\", ...args: any[]): void",
+            "signature": "(event: \"submit\" | \"update:modelValue\" | \"click:askForAuthorization\", ...args: any[]): void",
             "schema": [
               "any"
             ],

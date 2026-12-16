@@ -394,22 +394,11 @@
         ],
         "events": [
           {
-            "name": "update:labelDefault",
+            "name": "update:modelValue",
             "description": "",
             "tags": [],
             "type": "any[]",
-            "signature": "(event: \"update:labelDefault\", ...args: any[]): void",
-            "schema": [
-              "any"
-            ],
-            "declarations": []
-          },
-          {
-            "name": "update:translations",
-            "description": "",
-            "tags": [],
-            "type": "any[]",
-            "signature": "(event: \"update:translations\", ...args: any[]): void",
+            "signature": "(event: \"update:modelValue\" | \"click:remove\" | \"update:translations\" | \"click:add\" | \"update:labelDefault\", ...args: any[]): void",
             "schema": [
               "any"
             ],
@@ -420,7 +409,18 @@
             "description": "",
             "tags": [],
             "type": "any[]",
-            "signature": "(event: \"click:remove\", ...args: any[]): void",
+            "signature": "(event: \"update:modelValue\" | \"click:remove\" | \"update:translations\" | \"click:add\" | \"update:labelDefault\", ...args: any[]): void",
+            "schema": [
+              "any"
+            ],
+            "declarations": []
+          },
+          {
+            "name": "update:translations",
+            "description": "",
+            "tags": [],
+            "type": "any[]",
+            "signature": "(event: \"update:modelValue\" | \"click:remove\" | \"update:translations\" | \"click:add\" | \"update:labelDefault\", ...args: any[]): void",
             "schema": [
               "any"
             ],
@@ -431,18 +431,18 @@
             "description": "",
             "tags": [],
             "type": "any[]",
-            "signature": "(event: \"click:add\", ...args: any[]): void",
+            "signature": "(event: \"update:modelValue\" | \"click:remove\" | \"update:translations\" | \"click:add\" | \"update:labelDefault\", ...args: any[]): void",
             "schema": [
               "any"
             ],
             "declarations": []
           },
           {
-            "name": "update:modelValue",
+            "name": "update:labelDefault",
             "description": "",
             "tags": [],
             "type": "any[]",
-            "signature": "(event: \"update:modelValue\", ...args: any[]): void",
+            "signature": "(event: \"update:modelValue\" | \"click:remove\" | \"update:translations\" | \"click:add\" | \"update:labelDefault\", ...args: any[]): void",
             "schema": [
               "any"
             ],
@@ -659,25 +659,8 @@
             "category": "props"
           }
         },
-        "update:labelDefault": {
-          "name": "update:labelDefault",
-          "description": "",
-          "type": {
-            "name": "other",
-            "value": "any[]"
-          },
-          "table": {
-            "type": {
-              "summary": "any[]"
-            },
-            "category": "events"
-          },
-          "control": {
-            "disable": true
-          }
-        },
-        "update:translations": {
-          "name": "update:translations",
+        "update:modelValue": {
+          "name": "update:modelValue",
           "description": "",
           "type": {
             "name": "other",
@@ -710,6 +693,23 @@
             "disable": true
           }
         },
+        "update:translations": {
+          "name": "update:translations",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "any[]"
+          },
+          "table": {
+            "type": {
+              "summary": "any[]"
+            },
+            "category": "events"
+          },
+          "control": {
+            "disable": true
+          }
+        },
         "click:add": {
           "name": "click:add",
           "description": "",
@@ -727,8 +727,8 @@
             "disable": true
           }
         },
-        "update:modelValue": {
-          "name": "update:modelValue",
+        "update:labelDefault": {
+          "name": "update:labelDefault",
           "description": "",
           "type": {
             "name": "other",
@@ -847,7 +847,7 @@
           }
         }
       },
-      "apiDescription": "## Models\n\nTwo-way bindings. Bind each one with the `v-model` syntax shown next to it — do not pass the prop and listen to its `update:` event separately.\n\n```\nexport type FSMagicConfigFieldModels = {\n  /** @default null */\n  modelValue?: string | null; // v-model=\"...\"\n  /** @default [] */\n  translations?: { languageCode: string; label: string; }[]; // v-model:translations=\"...\"\n  /** @default null */\n  labelDefault?: string | null; // v-model:labelDefault=\"...\"\n}\n```\n\n## Props\n\n```\nexport type FSMagicConfigFieldProps = {\n  /** @default MagicFieldType.TextField */\n  type?: MagicFieldType;\n  /** @default false */\n  disabled?: boolean;\n}\n```\n\n## Events\n\n```\nexport type FSMagicConfigFieldEvents = {\n  \"update:labelDefault\": any[];\n  \"update:translations\": any[];\n  \"click:remove\": any[];\n  \"click:add\": any[];\n  \"update:modelValue\": any[];\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSMagicConfigFieldExposed = {\n  props: LooseRequired<Readonly<ExtractPropTypes<{ type: { type: PropType<MagicFieldType>; required: false; default: MagicFieldType; }; labelDefault: { type: PropType<string | null>; required: false; default: null; }; modelValue: { type: PropType<string | null>; required: false; default: null; }; translations: { type: PropType<{ languageCode: string; label: string; }[]>; required: false; default: () => never[]; }; disabled: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; \"onClick:remove\"?: ((...args: any[]) => any) | undefined; \"onUpdate:translations\"?: ((...args: any[]) => any) | undefined; \"onClick:add\"?: ((...args: any[]) => any) | undefined; \"onUpdate:labelDefault\"?: ((...args: any[]) => any) | undefined; }> & {}>;\n  MagicFieldType: typeof MagicFieldType;\n  valueToInput: any;\n  rules: Function[];\n  inputToValue: (value: any) => void;\n  get: (code: MagicFieldType) => Component | null;\n}\n```",
+      "apiDescription": "## Models\n\nTwo-way bindings. Bind each one with the `v-model` syntax shown next to it — do not pass the prop and listen to its `update:` event separately.\n\n```\nexport type FSMagicConfigFieldModels = {\n  /** @default null */\n  modelValue?: string | null; // v-model=\"...\"\n  /** @default [] */\n  translations?: { languageCode: string; label: string; }[]; // v-model:translations=\"...\"\n  /** @default null */\n  labelDefault?: string | null; // v-model:labelDefault=\"...\"\n}\n```\n\n## Props\n\n```\nexport type FSMagicConfigFieldProps = {\n  /** @default MagicFieldType.TextField */\n  type?: MagicFieldType;\n  /** @default false */\n  disabled?: boolean;\n}\n```\n\n## Events\n\n```\nexport type FSMagicConfigFieldEvents = {\n  \"update:modelValue\": any[];\n  \"click:remove\": any[];\n  \"update:translations\": any[];\n  \"click:add\": any[];\n  \"update:labelDefault\": any[];\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSMagicConfigFieldExposed = {\n  props: LooseRequired<Readonly<ExtractPropTypes<{ type: { type: PropType<MagicFieldType>; required: false; default: MagicFieldType; }; labelDefault: { type: PropType<string | null>; required: false; default: null; }; modelValue: { type: PropType<string | null>; required: false; default: null; }; translations: { type: PropType<{ languageCode: string; label: string; }[]>; required: false; default: () => never[]; }; disabled: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; \"onClick:remove\"?: ((...args: any[]) => any) | undefined; \"onUpdate:translations\"?: ((...args: any[]) => any) | undefined; \"onClick:add\"?: ((...args: any[]) => any) | undefined; \"onUpdate:labelDefault\"?: ((...args: any[]) => any) | undefined; }> & {}>;\n  MagicFieldType: typeof MagicFieldType;\n  valueToInput: any;\n  rules: Function[];\n  inputToValue: (value: any) => void;\n  get: (code: MagicFieldType) => Component | null;\n}\n```",
       "renderer": "vue3"
     }
   }

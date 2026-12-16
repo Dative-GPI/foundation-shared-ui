@@ -455,7 +455,7 @@
             "description": "",
             "tags": [],
             "type": "any[]",
-            "signature": "(event: \"update:modelValue\", ...args: any[]): void",
+            "signature": "(event: \"update:modelValue\" | \"update:types\", ...args: any[]): void",
             "schema": [
               "any"
             ],
@@ -466,7 +466,7 @@
             "description": "",
             "tags": [],
             "type": "any[]",
-            "signature": "(event: \"update:types\", ...args: any[]): void",
+            "signature": "(event: \"update:modelValue\" | \"update:types\", ...args: any[]): void",
             "schema": [
               "any"
             ],

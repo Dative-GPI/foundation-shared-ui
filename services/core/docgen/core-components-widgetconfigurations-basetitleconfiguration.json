@@ -327,22 +327,22 @@
         ],
         "events": [
           {
-            "name": "update:title",
+            "name": "update:translations",
             "description": "",
             "tags": [],
             "type": "any[]",
-            "signature": "(event: \"update:title\", ...args: any[]): void",
+            "signature": "(event: \"update:translations\" | \"update:title\" | \"update:subtitle\", ...args: any[]): void",
             "schema": [
               "any"
             ],
             "declarations": []
           },
           {
-            "name": "update:translations",
+            "name": "update:title",
             "description": "",
             "tags": [],
             "type": "any[]",
-            "signature": "(event: \"update:translations\", ...args: any[]): void",
+            "signature": "(event: \"update:translations\" | \"update:title\" | \"update:subtitle\", ...args: any[]): void",
             "schema": [
               "any"
             ],
@@ -353,7 +353,7 @@
             "description": "",
             "tags": [],
             "type": "any[]",
-            "signature": "(event: \"update:subtitle\", ...args: any[]): void",
+            "signature": "(event: \"update:translations\" | \"update:title\" | \"update:subtitle\", ...args: any[]): void",
             "schema": [
               "any"
             ],
@@ -434,8 +434,8 @@
             "category": "props"
           }
         },
-        "update:title": {
-          "name": "update:title",
+        "update:translations": {
+          "name": "update:translations",
           "description": "",
           "type": {
             "name": "other",
@@ -451,8 +451,8 @@
             "disable": true
           }
         },
-        "update:translations": {
-          "name": "update:translations",
+        "update:title": {
+          "name": "update:title",
           "description": "",
           "type": {
             "name": "other",
@@ -503,7 +503,7 @@
           }
         }
       },
-      "apiDescription": "## Models\n\nTwo-way bindings. Bind each one with the `v-model` syntax shown next to it — do not pass the prop and listen to its `update:` event separately.\n\n```\nexport type FSBaseTitleConfigurationModels = {\n  title?: string; // v-model:title=\"...\"\n  subtitle?: string; // v-model:subtitle=\"...\"\n  translations?: Translation[]; // v-model:translations=\"...\"\n}\n```\n\n## Props\n\n```\nexport type FSBaseTitleConfigurationProps = {\n  /** @default true */\n  showSubtitle?: boolean;\n}\n```\n\n## Events\n\n```\nexport type FSBaseTitleConfigurationEvents = {\n  \"update:title\": any[];\n  \"update:translations\": any[];\n  \"update:subtitle\": any[];\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSBaseTitleConfigurationExposed = {\n  props: LooseRequired<Readonly<ExtractPropTypes<{ title: { type: StringConstructor; required: false; }; subtitle: { type: StringConstructor; required: false; }; translations: { type: PropType<Translation[]>; required: false; }; showSubtitle: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ \"onUpdate:translations\"?: ((...args: any[]) => any) | undefined; \"onUpdate:title\"?: ((...args: any[]) => any) | undefined; \"onUpdate:subtitle\"?: ((...args: any[]) => any) | undefined; }> & {}>;\n}\n```",
+      "apiDescription": "## Models\n\nTwo-way bindings. Bind each one with the `v-model` syntax shown next to it — do not pass the prop and listen to its `update:` event separately.\n\n```\nexport type FSBaseTitleConfigurationModels = {\n  title?: string; // v-model:title=\"...\"\n  subtitle?: string; // v-model:subtitle=\"...\"\n  translations?: Translation[]; // v-model:translations=\"...\"\n}\n```\n\n## Props\n\n```\nexport type FSBaseTitleConfigurationProps = {\n  /** @default true */\n  showSubtitle?: boolean;\n}\n```\n\n## Events\n\n```\nexport type FSBaseTitleConfigurationEvents = {\n  \"update:translations\": any[];\n  \"update:title\": any[];\n  \"update:subtitle\": any[];\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSBaseTitleConfigurationExposed = {\n  props: LooseRequired<Readonly<ExtractPropTypes<{ title: { type: StringConstructor; required: false; }; subtitle: { type: StringConstructor; required: false; }; translations: { type: PropType<Translation[]>; required: false; }; showSubtitle: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ \"onUpdate:translations\"?: ((...args: any[]) => any) | undefined; \"onUpdate:title\"?: ((...args: any[]) => any) | undefined; \"onUpdate:subtitle\"?: ((...args: any[]) => any) | undefined; }> & {}>;\n}\n```",
       "renderer": "vue3"
     }
   }

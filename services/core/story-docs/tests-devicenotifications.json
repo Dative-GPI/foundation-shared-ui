@@ -1,0 +1,26 @@
+{
+  "components": {
+    "tests-devicenotifications": {
+      "id": "tests-devicenotifications",
+      "name": "DeviceNotifications",
+      "path": "./src/stories/core/lists/DeviceNotifications.stories.ts",
+      "stories": {}
+    }
+  },
+  "nonManifestStories": {
+    "tests-devicenotifications": {
+      "tests-devicenotifications--base-list": {
+        "id": "tests-devicenotifications--base-list",
+        "name": "Base List"
+      },
+      "tests-devicenotifications--tile-list": {
+        "id": "tests-devicenotifications--tile-list",
+        "name": "Tile List"
+      },
+      "tests-devicenotifications--explorer": {
+        "id": "tests-devicenotifications--explorer",
+        "name": "Explorer"
+      }
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "components": {
+    "tests-equalfilters": {
+      "id": "tests-equalfilters",
+      "name": "EqualFilters",
+      "path": "./src/stories/core/lists/EqualFilters.stories.ts",
+      "stories": {}
+    }
+  },
+  "nonManifestStories": {
+    "tests-equalfilters": {
+      "tests-equalfilters--simple-list": {
+        "id": "tests-equalfilters--simple-list",
+        "name": "Simple List"
+      },
+      "tests-equalfilters--tile-list": {
+        "id": "tests-equalfilters--tile-list",
+        "name": "Tile List"
+      }
+    }
+  }
+}

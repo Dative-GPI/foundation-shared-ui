@@ -294,7 +294,7 @@
             "description": "",
             "tags": [],
             "type": "any[]",
-            "signature": "(event: \"update:generalConditions\", ...args: any[]): void",
+            "signature": "(event: \"update:generalConditions\" | \"update:privacyPolicy\", ...args: any[]): void",
             "schema": [
               "any"
             ],
@@ -305,7 +305,7 @@
             "description": "",
             "tags": [],
             "type": "any[]",
-            "signature": "(event: \"update:privacyPolicy\", ...args: any[]): void",
+            "signature": "(event: \"update:generalConditions\" | \"update:privacyPolicy\", ...args: any[]): void",
             "schema": [
               "any"
             ],

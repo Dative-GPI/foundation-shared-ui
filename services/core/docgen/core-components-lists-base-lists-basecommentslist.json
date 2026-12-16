@@ -1099,8 +1099,8 @@
                 "category": "props"
               }
             },
-            "cancel": {
-              "name": "cancel",
+            "submit": {
+              "name": "submit",
               "description": "",
               "type": {
                 "name": "other",
@@ -1116,8 +1116,8 @@
                 "disable": true
               }
             },
-            "submit": {
-              "name": "submit",
+            "cancel": {
+              "name": "cancel",
               "description": "",
               "type": {
                 "name": "other",
@@ -1185,7 +1185,7 @@
               }
             }
           },
-          "apiDescription": "## Props\n\n```\nexport type FSCommentFieldProps = {\n  /** @default null */\n  text?: string | null;\n  /** @default false */\n  showCancelButton?: boolean;\n  creating?: boolean;\n  buttonLabel?: string;\n  userImageId?: string | null;\n}\n```\n\n## Events\n\n```\nexport type FSCommentFieldEvents = {\n  cancel: any[];\n  submit: any[];\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSCommentFieldExposed = {\n  props: LooseRequired<Readonly<ExtractPropTypes<{ buttonLabel: { type: StringConstructor; required: false; }; creating: { type: BooleanConstructor; required: false; }; userImageId: { type: PropType<string | null>; required: false; }; text: { type: PropType<string | null>; required: false; default: null; }; showCancelButton: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ onSubmit?: ((...args: any[]) => any) | undefined; onCancel?: ((...args: any[]) => any) | undefined; }> & {}>;\n  innertext: string | null;\n  ColorEnum: typeof ColorEnum;\n}\n```",
+          "apiDescription": "## Props\n\n```\nexport type FSCommentFieldProps = {\n  /** @default null */\n  text?: string | null;\n  /** @default false */\n  showCancelButton?: boolean;\n  creating?: boolean;\n  buttonLabel?: string;\n  userImageId?: string | null;\n}\n```\n\n## Events\n\n```\nexport type FSCommentFieldEvents = {\n  submit: any[];\n  cancel: any[];\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSCommentFieldExposed = {\n  props: LooseRequired<Readonly<ExtractPropTypes<{ buttonLabel: { type: StringConstructor; required: false; }; creating: { type: BooleanConstructor; required: false; }; userImageId: { type: PropType<string | null>; required: false; }; text: { type: PropType<string | null>; required: false; default: null; }; showCancelButton: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ onSubmit?: ((...args: any[]) => any) | undefined; onCancel?: ((...args: any[]) => any) | undefined; }> & {}>;\n  innertext: string | null;\n  ColorEnum: typeof ColorEnum;\n}\n```",
           "renderer": "vue3"
         }
       }

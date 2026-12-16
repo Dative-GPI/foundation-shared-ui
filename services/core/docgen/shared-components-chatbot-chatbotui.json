@@ -400,11 +400,22 @@
         ],
         "events": [
           {
+            "name": "submit",
+            "description": "",
+            "tags": [],
+            "type": "any[]",
+            "signature": "(event: \"submit\" | \"update:modelValue\" | \"stop\", ...args: any[]): void",
+            "schema": [
+              "any"
+            ],
+            "declarations": []
+          },
+          {
             "name": "update:modelValue",
             "description": "",
             "tags": [],
             "type": "any[]",
-            "signature": "(event: \"update:modelValue\", ...args: any[]): void",
+            "signature": "(event: \"submit\" | \"update:modelValue\" | \"stop\", ...args: any[]): void",
             "schema": [
               "any"
             ],
@@ -415,18 +426,7 @@
             "description": "",
             "tags": [],
             "type": "any[]",
-            "signature": "(event: \"stop\", ...args: any[]): void",
-            "schema": [
-              "any"
-            ],
-            "declarations": []
-          },
-          {
-            "name": "submit",
-            "description": "",
-            "tags": [],
-            "type": "any[]",
-            "signature": "(event: \"submit\", ...args: any[]): void",
+            "signature": "(event: \"submit\" | \"update:modelValue\" | \"stop\", ...args: any[]): void",
             "schema": [
               "any"
             ],
@@ -663,6 +663,23 @@
             "category": "props"
           }
         },
+        "submit": {
+          "name": "submit",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "any[]"
+          },
+          "table": {
+            "type": {
+              "summary": "any[]"
+            },
+            "category": "events"
+          },
+          "control": {
+            "disable": true
+          }
+        },
         "update:modelValue": {
           "name": "update:modelValue",
           "description": "",
@@ -682,23 +699,6 @@
         },
         "stop": {
           "name": "stop",
-          "description": "",
-          "type": {
-            "name": "other",
-            "value": "any[]"
-          },
-          "table": {
-            "type": {
-              "summary": "any[]"
-            },
-            "category": "events"
-          },
-          "control": {
-            "disable": true
-          }
-        },
-        "submit": {
-          "name": "submit",
           "description": "",
           "type": {
             "name": "other",
@@ -831,7 +831,7 @@
           }
         }
       },
-      "apiDescription": "## Models\n\nTwo-way bindings. Bind each one with the `v-model` syntax shown next to it — do not pass the prop and listen to its `update:` event separately.\n\n```\nexport type FSChatBotUIModels = {\n  /** @default \"\" */\n  modelValue?: string; // v-model=\"...\"\n}\n```\n\n## Props\n\n```\nexport type FSChatBotUIProps = {\n  /** @default \"1016px\" */\n  maxWidth?: string;\n  /** @default [] */\n  suggestions?: ChatbotSuggestion[];\n  /** @default [] */\n  events?: ChatbotEvent[];\n  /** @default false */\n  thinking?: boolean;\n  /** @default false */\n  disableSubmit?: boolean;\n  placeholder: string;\n  title: string;\n  subtitle: string;\n}\n```\n\n## Events\n\n```\nexport type FSChatBotUIEvents = {\n  \"update:modelValue\": any[];\n  stop: any[];\n  submit: any[];\n}\n```\n\n## Slots\n\nEach slot is typed with the props it passes to its content.\n\n```\nexport type FSChatBotUISlots = {\n  \"append-inner\": {};\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSChatBotUIExposed = {\n  props: LooseRequired<Readonly<ExtractPropTypes<{ title: { type: StringConstructor; required: true; }; subtitle: { type: StringConstructor; required: true; }; placeholder: { type: StringConstructor; required: true; }; suggestions: { type: PropType<ChatbotSuggestion[]>; required: false; default: () => never[]; }; events: { type: PropType<ChatbotEvent[]>; required: false; default: () => never[]; }; modelValue: { type: StringConstructor; required: false; default: string; }; thinking: { type: BooleanConstructor; required: false; default: boolean; }; maxWidth: { type: StringConstructor; required: false; default: string; }; disableSubmit: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; onSubmit?: ((...args: any[]) => any) | undefined; onStop?: ((...args: any[]) => any) | undefined; }> & {}>;\n  ChatbotEventType: typeof ChatbotEventType;\n  scrollContainer: ComponentPublicInstance | null;\n  CardVariants: typeof CardVariants;\n  ColorEnum: typeof ColorEnum;\n  onPressEnter: (event: KeyboardEvent) => void;\n}\n```",
+      "apiDescription": "## Models\n\nTwo-way bindings. Bind each one with the `v-model` syntax shown next to it — do not pass the prop and listen to its `update:` event separately.\n\n```\nexport type FSChatBotUIModels = {\n  /** @default \"\" */\n  modelValue?: string; // v-model=\"...\"\n}\n```\n\n## Props\n\n```\nexport type FSChatBotUIProps = {\n  /** @default \"1016px\" */\n  maxWidth?: string;\n  /** @default [] */\n  suggestions?: ChatbotSuggestion[];\n  /** @default [] */\n  events?: ChatbotEvent[];\n  /** @default false */\n  thinking?: boolean;\n  /** @default false */\n  disableSubmit?: boolean;\n  placeholder: string;\n  title: string;\n  subtitle: string;\n}\n```\n\n## Events\n\n```\nexport type FSChatBotUIEvents = {\n  submit: any[];\n  \"update:modelValue\": any[];\n  stop: any[];\n}\n```\n\n## Slots\n\nEach slot is typed with the props it passes to its content.\n\n```\nexport type FSChatBotUISlots = {\n  \"append-inner\": {};\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSChatBotUIExposed = {\n  props: LooseRequired<Readonly<ExtractPropTypes<{ title: { type: StringConstructor; required: true; }; subtitle: { type: StringConstructor; required: true; }; placeholder: { type: StringConstructor; required: true; }; suggestions: { type: PropType<ChatbotSuggestion[]>; required: false; default: () => never[]; }; events: { type: PropType<ChatbotEvent[]>; required: false; default: () => never[]; }; modelValue: { type: StringConstructor; required: false; default: string; }; thinking: { type: BooleanConstructor; required: false; default: boolean; }; maxWidth: { type: StringConstructor; required: false; default: string; }; disableSubmit: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; onSubmit?: ((...args: any[]) => any) | undefined; onStop?: ((...args: any[]) => any) | undefined; }> & {}>;\n  ChatbotEventType: typeof ChatbotEventType;\n  scrollContainer: ComponentPublicInstance | null;\n  CardVariants: typeof CardVariants;\n  ColorEnum: typeof ColorEnum;\n  onPressEnter: (event: KeyboardEvent) => void;\n}\n```",
       "renderer": "vue3"
     }
   }
