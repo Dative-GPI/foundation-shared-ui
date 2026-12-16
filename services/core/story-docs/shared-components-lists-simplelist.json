@@ -30,7 +30,7 @@
             },
             " />\n  </div>\n</template>"
           ],
-          "warning": "Incomplete snippet: `tileProps: (item) => ({\n  leftColor: item.id == \"1\" ? \"red\" : null,\n  bottomColor: item.id == \"3\" ? \"blue\" : null,\n})` could not be resolved statically."
+          "warning": "Incomplete snippet: `tileProps: (item) => ({\n  leftColor: item.id === \"1\" ? \"red\" : null,\n  bottomColor: item.id === \"3\" ? \"blue\" : null,\n})` could not be resolved statically."
         }
       }
     }

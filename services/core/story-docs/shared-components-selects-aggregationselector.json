@@ -25,7 +25,7 @@
         "shared-components-selects-aggregationselector--variations": {
           "id": "shared-components-selects-aggregationselector--variations",
           "name": "Variations",
-          "snippet": "<template>\n  <FSCol>\n    <FSAggregationSelector\n      v-model=\"value\"\n    />\n  </FSCol>\n</template>\n\n<script lang=\"ts\">\nimport { defineComponent, ref } from \"vue\";\n\nimport { AggregationType } from \"@dative-gpi/foundation-shared-domain/enums\";\n\nexport default defineComponent({\n  name: \"AggregationSelectorVariations\",\n  setup() {\n    const value = ref<AggregationType | null>(null);\n\n    return {\n      value\n    };\n  }\n});\n</script>\n"
+          "snippet": "<template>\n  <FSCol>\n    <FSAggregationSelector\n      v-model=\"value\"\n    />\n  </FSCol>\n</template>\n\n<script lang=\"ts\">\nimport { defineComponent, ref } from \"vue\";\n\nimport type { AggregationType } from \"@dative-gpi/foundation-shared-domain/enums\";\n\nexport default defineComponent({\n  name: \"AggregationSelectorVariations\",\n  setup() {\n    const value = ref<AggregationType | null>(null);\n\n    return {\n      value\n    };\n  }\n});\n</script>\n"
         },
         "shared-components-selects-aggregationselector--selected": {
           "id": "shared-components-selects-aggregationselector--selected",

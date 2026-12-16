@@ -8,7 +8,7 @@
         "shared-components-menu-optionsmenu--default": {
           "id": "shared-components-menu-optionsmenu--default",
           "name": "Default",
-          "warning": "No static snippet: `items: [\n  { label: 'Display alert', icon: 'mdi-alert', onClick: () => alert('Alert triggered!') },\n  { label: 'Display notification', icon: 'mdi-bell', onClick: () => alert('Notification triggered!') },\n  { label: 'Display print', icon: 'mdi-printer', onClick: () => alert('Print triggered!') }\n]` could not be resolved statically."
+          "warning": "No static snippet: `items: [\n  { label: \"Display alert\", icon: \"mdi-alert\", onClick: () => alert(\"Alert triggered!\") },\n  { label: \"Display notification\", icon: \"mdi-bell\", onClick: () => alert(\"Notification triggered!\") },\n  { label: \"Display print\", icon: \"mdi-printer\", onClick: () => alert(\"Print triggered!\") }\n]` could not be resolved statically."
         },
         "shared-components-menu-optionsmenu--button": {
           "id": "shared-components-menu-optionsmenu--button",
@@ -44,7 +44,7 @@
             },
             "\n  />\n</template>"
           ],
-          "warning": "Incomplete snippet: `items: [\n  { label: 'Display alert', icon: 'mdi-alert', onClick: () => alert('Alert triggered!') },\n  { label: 'Display notification with a longer longer name and longer and longer and longer and longer', onClick: () => alert('Notification triggered!') },\n  { label: 'Display print', onClick: () => alert('Print triggered!') }\n]` could not be resolved statically."
+          "warning": "Incomplete snippet: `items: [\n  { label: \"Display alert\", icon: \"mdi-alert\", onClick: () => alert(\"Alert triggered!\") },\n  { label: \"Display notification with a longer longer name and longer and longer and longer and longer\", onClick: () => alert(\"Notification triggered!\") },\n  { label: \"Display print\", onClick: () => alert(\"Print triggered!\") }\n]` could not be resolved statically."
         },
         "shared-components-menu-optionsmenu--items-fade-out": {
           "id": "shared-components-menu-optionsmenu--items-fade-out",
@@ -80,7 +80,7 @@
             },
             "\n  />\n</template>"
           ],
-          "warning": "Incomplete snippet: `items: Array.from({ length: 80 }, (_, i) => ({\n  label: `Item ${i + 1}`,\n  icon: 'mdi-check',\n  onClick: () => alert(`Item ${i + 1} clicked!`),\n  closeOnContentClick: false\n}))` could not be resolved statically."
+          "warning": "Incomplete snippet: `items: Array.from({ length: 80 }, (_, i) => ({\n  label: `Item ${i + 1}`,\n  icon: \"mdi-check\",\n  onClick: () => alert(`Item ${i + 1} clicked!`),\n  closeOnContentClick: false\n}))` could not be resolved statically."
         }
       }
     }

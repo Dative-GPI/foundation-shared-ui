@@ -14,7 +14,7 @@
           {
             "name": "color",
             "global": false,
-            "default": "'#F0FFF0'",
+            "default": "\"#F0FFF0\"",
             "description": "",
             "tags": [],
             "required": false,
@@ -311,7 +311,7 @@
               "summary": "string"
             },
             "defaultValue": {
-              "summary": "'#F0FFF0'"
+              "summary": "\"#F0FFF0\""
             },
             "category": "props"
           }
@@ -351,7 +351,7 @@
           }
         }
       },
-      "apiDescription": "## Props\n\n```\nexport type ContrastsProps = {\n  /** @default '#F0FFF0' */\n  color?: string;\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type ContrastsExposed = {\n  describeColor: (color: string) => { h: string; s: string; b: string; d: boolean; };\n  colors: ColorVariations;\n}\n```",
+      "apiDescription": "## Props\n\n```\nexport type ContrastsProps = {\n  /** @default \"#F0FFF0\" */\n  color?: string;\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type ContrastsExposed = {\n  describeColor: (color: string) => { h: string; s: string; b: string; d: boolean; };\n  colors: ColorVariations;\n}\n```",
       "renderer": "vue3"
     }
   }

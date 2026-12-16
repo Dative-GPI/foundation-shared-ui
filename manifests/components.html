@@ -679,15 +679,15 @@ src/stories/shared/global/Colors.stories.ts: (7:0)
     | ^
 
 ./src/stories/shared/global/Colors.stories.ts:
-import type { StoryObj } from &#39;@storybook/vue3-vite&#39;;
+import type { StoryObj } from &quot;@storybook/vue3-vite&quot;;
 
 import FSColor from &quot;@dative-gpi/foundation-shared-components/components/FSColor.vue&quot;;
 import FSRow from &quot;@dative-gpi/foundation-shared-components/components/FSRow.vue&quot;;
-import FSSpan from &#39;@dative-gpi/foundation-shared-components/components/FSSpan.vue&#39;;
+import FSSpan from &quot;@dative-gpi/foundation-shared-components/components/FSSpan.vue&quot;;
 
 const meta = {
-  title: &#39;Shared/Components/Global/Colors&#39;,
-  tags: [&#39;autodocs&#39;]
+  title: &quot;Shared/Components/Global/Colors&quot;,
+  tags: [&quot;autodocs&quot;]
 };
 
 export default meta;
@@ -975,7 +975,7 @@ export const ColorContainer: Story = {
 
 ```
 export type ContrastsProps = {
-  /** @default &#39;#F0FFF0&#39; */
+  /** @default &quot;#F0FFF0&quot; */
   color?: string;
 }
 ```
@@ -1196,7 +1196,7 @@ src/stories/shared/global/DateTimes.stories.ts: (11:0)
      | ^
 
 ./src/stories/shared/global/DateTimes.stories.ts:
-import type { StoryObj } from &#39;@storybook/vue3-vite&#39;;
+import type { StoryObj } from &quot;@storybook/vue3-vite&quot;;
 
 import FSButton from &quot;@dative-gpi/foundation-shared-components/components/FSButton.vue&quot;;
 import FSText from &quot;@dative-gpi/foundation-shared-components/components/FSText.vue&quot;;
@@ -1207,10 +1207,10 @@ import { useAppTimeZone, useDateFormat } from &quot;@dative-gpi/foundation-share
 import { isoToEpoch } from &quot;@dative-gpi/foundation-shared-domain/tools&quot;;
 
 const meta = {
-  title: &#39;Shared/Components/Global/DateTimes&#39;,
-  tags: [&#39;autodocs&#39;],
+  title: &quot;Shared/Components/Global/DateTimes&quot;,
+  tags: [&quot;autodocs&quot;],
   argTypes: {
-    onClick: { action: &#39;clicked&#39; }
+    onClick: { action: &quot;clicked&quot; }
   }
 };
 
@@ -2370,7 +2370,7 @@ import FSAggregationSelector from &#39;@dative-gpi/foundation-shared-components/
 &lt;script lang=&quot;ts&quot;&gt;
 import { defineComponent, ref } from &quot;vue&quot;;
 
-import { AggregationType } from &quot;@dative-gpi/foundation-shared-domain/enums&quot;;
+import type { AggregationType } from &quot;@dative-gpi/foundation-shared-domain/enums&quot;;
 
 export default defineComponent({
   name: &quot;AggregationSelectorVariations&quot;,
@@ -12355,16 +12355,16 @@ import FSChart from &#39;@dative-gpi/foundation-shared-visualization/components/
 
 const option = {
   xAxis: {
-    type: &#39;category&#39;,
-    data: [&#39;Mon&#39;, &#39;Tue&#39;, &#39;Wed&#39;, &#39;Thu&#39;, &#39;Fri&#39;, &#39;Sat&#39;, &#39;Sun&#39;]
+    type: &quot;category&quot;,
+    data: [&quot;Mon&quot;, &quot;Tue&quot;, &quot;Wed&quot;, &quot;Thu&quot;, &quot;Fri&quot;, &quot;Sat&quot;, &quot;Sun&quot;]
   },
   yAxis: {
-    type: &#39;value&#39;
+    type: &quot;value&quot;
   },
   series: [
     {
       data: [120, 200, 150, 80, 70, 110, 130],
-      type: &#39;bar&#39;
+      type: &quot;bar&quot;
     }
   ]
 };
@@ -12386,10 +12386,10 @@ const option = {
 import FSChart from &#39;@dative-gpi/foundation-shared-visualization/components/FSChart.vue&#39;;
 
 const option = {
-  title: { text: &#39;Line Chart&#39; },
-  xAxis: { type: &#39;category&#39;, data: [&#39;Jan&#39;, &#39;Feb&#39;, &#39;Mar&#39;, &#39;Apr&#39;, &#39;May&#39;, &#39;Jun&#39;] },
-  yAxis: { type: &#39;value&#39; },
-  series: [{ data: [820, 932, 901, 934, 1290, 1330], type: &#39;line&#39;, smooth: true }]
+  title: { text: &quot;Line Chart&quot; },
+  xAxis: { type: &quot;category&quot;, data: [&quot;Jan&quot;, &quot;Feb&quot;, &quot;Mar&quot;, &quot;Apr&quot;, &quot;May&quot;, &quot;Jun&quot;] },
+  yAxis: { type: &quot;value&quot; },
+  series: [{ data: [820, 932, 901, 934, 1290, 1330], type: &quot;line&quot;, smooth: true }]
 };
 &lt;/script&gt;
 
@@ -12409,17 +12409,17 @@ const option = {
 import FSChart from &#39;@dative-gpi/foundation-shared-visualization/components/FSChart.vue&#39;;
 
 const option = {
-  title: { text: &#39;Pie Chart&#39;, left: &#39;center&#39; },
-  tooltip: { trigger: &#39;item&#39; },
+  title: { text: &quot;Pie Chart&quot;, left: &quot;center&quot; },
+  tooltip: { trigger: &quot;item&quot; },
   series: [{
-    type: &#39;pie&#39;,
-    radius: &#39;50%&#39;,
+    type: &quot;pie&quot;,
+    radius: &quot;50%&quot;,
     data: [
-      { value: 1048, name: &#39;Search Engine&#39; },
-      { value: 735, name: &#39;Direct&#39; },
-      { value: 580, name: &#39;Email&#39; },
-      { value: 484, name: &#39;Union Ads&#39; },
-      { value: 300, name: &#39;Video Ads&#39; }
+      { value: 1048, name: &quot;Search Engine&quot; },
+      { value: 735, name: &quot;Direct&quot; },
+      { value: 580, name: &quot;Email&quot; },
+      { value: 484, name: &quot;Union Ads&quot; },
+      { value: 300, name: &quot;Video Ads&quot; }
     ]
   }]
 };
@@ -12441,14 +12441,14 @@ const option = {
 import FSChart from &#39;@dative-gpi/foundation-shared-visualization/components/FSChart.vue&#39;;
 
 const option = {
-  title: { text: &#39;Multi-Series&#39; },
-  tooltip: { trigger: &#39;axis&#39; },
-  legend: { data: [&#39;Email&#39;, &#39;Union Ads&#39;] },
-  xAxis: { type: &#39;category&#39;, data: [&#39;Mon&#39;, &#39;Tue&#39;, &#39;Wed&#39;, &#39;Thu&#39;, &#39;Fri&#39;, &#39;Sat&#39;, &#39;Sun&#39;] },
-  yAxis: { type: &#39;value&#39; },
+  title: { text: &quot;Multi-Series&quot; },
+  tooltip: { trigger: &quot;axis&quot; },
+  legend: { data: [&quot;Email&quot;, &quot;Union Ads&quot;] },
+  xAxis: { type: &quot;category&quot;, data: [&quot;Mon&quot;, &quot;Tue&quot;, &quot;Wed&quot;, &quot;Thu&quot;, &quot;Fri&quot;, &quot;Sat&quot;, &quot;Sun&quot;] },
+  yAxis: { type: &quot;value&quot; },
   series: [
-    { name: &#39;Email&#39;, type: &#39;line&#39;, data: [120, 132, 101, 134, 90, 230, 210] },
-    { name: &#39;Union Ads&#39;, type: &#39;line&#39;, data: [220, 182, 191, 234, 290, 330, 310] }
+    { name: &quot;Email&quot;, type: &quot;line&quot;, data: [120, 132, 101, 134, 90, 230, 210] },
+    { name: &quot;Union Ads&quot;, type: &quot;line&quot;, data: [220, 182, 191, 234, 290, 330, 310] }
   ]
 };
 &lt;/script&gt;
@@ -12892,7 +12892,7 @@ Available on the component instance through a template ref.
 
 ```
 export type FSChatBotExposed = {
-  props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ title: { type: StringConstructor; required: true; }; subtitle: { type: StringConstructor; required: true; }; placeholder: { type: StringConstructor; required: true; }; modelValue: { type: StringConstructor; required: false; }; }&gt;&gt; &amp; Readonly&lt;{ &quot;onUpdate:modelValue&quot;?: ((...args: any[]) =&gt; any) | undefined; onSubmit?: ((...args: any[]) =&gt; any) | undefined; &quot;onClick:askForAuthorization&quot;?: ((...args: any[]) =&gt; any) | undefined; }&gt; &amp; {}&gt;;
+  props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ title: { type: StringConstructor; required: true; }; subtitle: { type: StringConstructor; required: true; }; placeholder: { type: StringConstructor; required: true; }; modelValue: { type: StringConstructor; required: false; }; }&gt;&gt; &amp; Readonly&lt;{ &quot;onUpdate:modelValue&quot;?: ((...args: any[]) =&gt; any) | undefined; &quot;onClick:askForAuthorization&quot;?: ((...args: any[]) =&gt; any) | undefined; onSubmit?: ((...args: any[]) =&gt; any) | undefined; }&gt; &amp; {}&gt;;
   ColorEnum: typeof ColorEnum;
   chatBudget: ChatBudgetInfos | null;
   budgetDialog: boolean;
@@ -14034,11 +14034,11 @@ export default defineComponent({
     &lt;FSChipGroup
       variant=&quot;menu&quot;
       :items=&quot;[
-          { groupingIcon: &#39;mdi-flash&#39;, groupingLabel: &#39;Usage énergétique&#39;, groupingColor: &#39;#FF9800&#39;, icon: &#39;mdi-office-building&#39;, label: &#39;Bâtiment&#39; },
-          { groupingIcon: &#39;mdi-office-building&#39;, groupingLabel: &#39;Bâtiment&#39;, groupingColor: &#39;#2196F3&#39;, icon: &#39;mdi-flash&#39;, label: &#39;Usage énergétique&#39; },
-          { groupingIcon: &#39;mdi-snowflake&#39;, groupingLabel: &#39;Station de ski&#39;, groupingColor: &#39;#4CAF50&#39;, icon: &#39;mdi-gondola&#39;, label: &#39;Remontées mécaniques&#39; },
-          { groupingIcon: &#39;mdi-car&#39;, groupingLabel: &#39;Transport&#39;, groupingColor: &#39;#9C27B0&#39;, icon: &#39;mdi-parking&#39;, label: &#39;Parking&#39; }
-        ]&quot;
+        { groupingIcon: &#39;mdi-flash&#39;, groupingLabel: &#39;Usage énergétique&#39;, groupingColor: &#39;#FF9800&#39;, icon: &#39;mdi-office-building&#39;, label: &#39;Bâtiment&#39; },
+        { groupingIcon: &#39;mdi-office-building&#39;, groupingLabel: &#39;Bâtiment&#39;, groupingColor: &#39;#2196F3&#39;, icon: &#39;mdi-flash&#39;, label: &#39;Usage énergétique&#39; },
+        { groupingIcon: &#39;mdi-snowflake&#39;, groupingLabel: &#39;Station de ski&#39;, groupingColor: &#39;#4CAF50&#39;, icon: &#39;mdi-gondola&#39;, label: &#39;Remontées mécaniques&#39; },
+        { groupingIcon: &#39;mdi-car&#39;, groupingLabel: &#39;Transport&#39;, groupingColor: &#39;#9C27B0&#39;, icon: &#39;mdi-parking&#39;, label: &#39;Parking&#39; }
+      ]&quot;
       :maxItems=&quot;1&quot;
     &gt;
       &lt;template
@@ -16188,72 +16188,72 @@ export default defineComponent({
     }]);
     const modelValue = ref&lt;string[]&gt;([]);
     const items = Array.from(Array(20).keys()).map((i) =&gt; ({
-          id: i.toString(),
-          column1: `Row ${i} - Column 1`,
-          column2: `Row ${i} - Column 2`,
-          column3: `Row ${i} - Column 3`,
-          column4: `Row ${i} - Column 4`,
-          column5: `Row ${i} - Column 5`,
-          column6: `Row ${i} - Column 6`,
-          column7: `Row ${i} - Column 7`,
-          column8: `Row ${i} - Column 8`,
-          modelStatuses: [{
-            id: &quot;1&quot;,
-            modelId: &quot;1&quot;,
-            dataCategoryId: &quot;1&quot;,
-            dataCategoryLabel: &quot;Category 1&quot;,
-            dataDefinitionId: &quot;1&quot;,
-            dataDefinitionLabel: &quot;Definition 1&quot;,
-            label: &quot;Status 1&quot;,
-            index: 0,
-            lifetime: 24 * 3600,
-            timeToLive: 7 * 24 * 3600,
-            showDefault: true,
-            iconDefault: &quot;mdi-power-standby&quot;,
-            colorDefault: &quot;#E3E3E3&quot;
-          }, {
-            id: &quot;2&quot;,
-            modelId: &quot;1&quot;,
-            dataCategoryId: &quot;1&quot;,
-            dataCategoryLabel: &quot;Category 1&quot;,
-            dataDefinitionId: &quot;2&quot;,
-            dataDefinitionLabel: &quot;Definition 2&quot;,
-            label: &quot;Status 2&quot;,
-            index: 0,
-            lifetime: 24 * 3600,
-            timeToLive: 7 * 24 * 3600,
-            showDefault: true,
-            iconDefault: &quot;mdi-thermometer-probe&quot;,
-            colorDefault: &quot;#E3E3E3&quot;
-          }],
-          status: {
-            id: &quot;1&quot;,
-            statuses: [{
-              modelStatusId: &quot;1&quot;,
-              statusGroups: [{
-                sourceTimestamp: (new Date()).toISOString(),
-                enqueuedTimestamp: (new Date()).toISOString(),
-                processedTimestamp: (new Date()).toISOString(),
-                value: &quot;On&quot;,
-                label: &quot;&quot;,
-                icon: &quot;mdi-power-standby&quot;,
-                color: &quot;#33FF33&quot;
-              }]
-            }, {
-              modelStatusId: &quot;2&quot;,
-              statusGroups: Array.from(Array(5).keys()).map((i) =&gt; ({
-                sourceTimestamp: (new Date()).toISOString(),
-                enqueuedTimestamp: (new Date()).toISOString(),
-                processedTimestamp: (new Date()).toISOString(),
-                groupByValue: (i + 1).toString(),
-                value: (i * 100).toString(),
-                label: &quot;&quot;,
-                icon: &quot;mdi-thermometer-probe&quot;,
-                color: &quot;#33FF33&quot;
-              }))
-            }]
-          }
-        }));
+      id: i.toString(),
+      column1: `Row ${i} - Column 1`,
+      column2: `Row ${i} - Column 2`,
+      column3: `Row ${i} - Column 3`,
+      column4: `Row ${i} - Column 4`,
+      column5: `Row ${i} - Column 5`,
+      column6: `Row ${i} - Column 6`,
+      column7: `Row ${i} - Column 7`,
+      column8: `Row ${i} - Column 8`,
+      modelStatuses: [{
+        id: &quot;1&quot;,
+        modelId: &quot;1&quot;,
+        dataCategoryId: &quot;1&quot;,
+        dataCategoryLabel: &quot;Category 1&quot;,
+        dataDefinitionId: &quot;1&quot;,
+        dataDefinitionLabel: &quot;Definition 1&quot;,
+        label: &quot;Status 1&quot;,
+        index: 0,
+        lifetime: 24 * 3600,
+        timeToLive: 7 * 24 * 3600,
+        showDefault: true,
+        iconDefault: &quot;mdi-power-standby&quot;,
+        colorDefault: &quot;#E3E3E3&quot;
+      }, {
+        id: &quot;2&quot;,
+        modelId: &quot;1&quot;,
+        dataCategoryId: &quot;1&quot;,
+        dataCategoryLabel: &quot;Category 1&quot;,
+        dataDefinitionId: &quot;2&quot;,
+        dataDefinitionLabel: &quot;Definition 2&quot;,
+        label: &quot;Status 2&quot;,
+        index: 0,
+        lifetime: 24 * 3600,
+        timeToLive: 7 * 24 * 3600,
+        showDefault: true,
+        iconDefault: &quot;mdi-thermometer-probe&quot;,
+        colorDefault: &quot;#E3E3E3&quot;
+      }],
+      status: {
+        id: &quot;1&quot;,
+        statuses: [{
+          modelStatusId: &quot;1&quot;,
+          statusGroups: [{
+            sourceTimestamp: (new Date()).toISOString(),
+            enqueuedTimestamp: (new Date()).toISOString(),
+            processedTimestamp: (new Date()).toISOString(),
+            value: &quot;On&quot;,
+            label: &quot;&quot;,
+            icon: &quot;mdi-power-standby&quot;,
+            color: &quot;#33FF33&quot;
+          }]
+        }, {
+          modelStatusId: &quot;2&quot;,
+          statusGroups: Array.from(Array(5).keys()).map((i) =&gt; ({
+            sourceTimestamp: (new Date()).toISOString(),
+            enqueuedTimestamp: (new Date()).toISOString(),
+            processedTimestamp: (new Date()).toISOString(),
+            groupByValue: (i + 1).toString(),
+            value: (i * 100).toString(),
+            label: &quot;&quot;,
+            icon: &quot;mdi-thermometer-probe&quot;,
+            color: &quot;#33FF33&quot;
+          }))
+        }]
+      }
+    }));
 
     return {
       headers,
@@ -19881,8 +19881,8 @@ export default defineComponent({
 
 ```
 export type FSDialogChatBotUsageLimitBodyEvents = {
-  &quot;click:askForAuthorization&quot;: any[];
   &quot;click:cancel&quot;: any[];
+  &quot;click:askForAuthorization&quot;: any[];
 }
 ```
 
@@ -21149,9 +21149,9 @@ export default defineComponent({
   name: &quot;EntityViewDefault&quot;,
   setup() {
     const breadcrumbs = [
-          { title: &#39;Lorem&#39;, to: &#39;/&#39; },
-          { title: &#39;MIZAR CDC&#39;, disabled: true }
-        ];
+      { title: &quot;Lorem&quot;, to: &quot;/&quot; },
+      { title: &quot;MIZAR CDC&quot;, disabled: true }
+    ];
 
     return {
       breadcrumbs
@@ -21204,6 +21204,7 @@ export default defineComponent({
           &lt;FSCol&gt;
             &lt;FSLoader
               v-for=&quot;j in 4&quot;
+              :key=&quot;j&quot;
               variant=&quot;text-body&quot;
             /&gt;
           &lt;/FSCol&gt;
@@ -21222,9 +21223,9 @@ export default defineComponent({
   name: &quot;EntityViewVariation0&quot;,
   setup() {
     const breadcrumbs = [
-          { title: &#39;Lorem&#39;, to: &#39;/&#39; },
-          { title: &#39;MIZAR CDC&#39;, disabled: true }
-        ];
+      { title: &quot;Lorem&quot;, to: &quot;/&quot; },
+      { title: &quot;MIZAR CDC&quot;, disabled: true }
+    ];
 
     return {
       ColorEnum,
@@ -21378,6 +21379,7 @@ export default defineComponent({
           &lt;FSCol&gt;
             &lt;FSLoader
               v-for=&quot;j in 4&quot;
+              :key=&quot;j&quot;
               variant=&quot;text-body&quot;
             /&gt;
           &lt;/FSCol&gt;
@@ -21396,9 +21398,9 @@ export default defineComponent({
   name: &quot;EntityViewExtensionMock&quot;,
   setup() {
     const breadcrumbs = [
-          { title: &#39;Lorem&#39;, to: &#39;/&#39; },
-          { title: &#39;MIZAR CDC&#39;, disabled: true }
-        ];
+      { title: &quot;Lorem&quot;, to: &quot;/&quot; },
+      { title: &quot;MIZAR CDC&quot;, disabled: true }
+    ];
 
     return {
       ColorEnum,
@@ -22438,14 +22440,14 @@ const items = [
           {{ item.value }}
         &lt;/template&gt;
         &lt;template
-          #header.permission1=&quot;{ item }&quot;
+          #header.permission1
         &gt;
           &lt;FSIcon&gt;
             mdi-check-circle
           &lt;/FSIcon&gt;
         &lt;/template&gt;
         &lt;template
-          #item-end.permission1=&quot;{ item }&quot;
+          #item-end.permission1
         &gt;
           &lt;FSIcon&gt;
             mdi-check-circle
@@ -28333,9 +28335,9 @@ export type FSOptionsMenuExposed = {
               
               
               <div class="snippet-warning">No static snippet: `items: [
-  { label: &#39;Display alert&#39;, icon: &#39;mdi-alert&#39;, onClick: () =&gt; alert(&#39;Alert triggered!&#39;) },
-  { label: &#39;Display notification&#39;, icon: &#39;mdi-bell&#39;, onClick: () =&gt; alert(&#39;Notification triggered!&#39;) },
-  { label: &#39;Display print&#39;, icon: &#39;mdi-printer&#39;, onClick: () =&gt; alert(&#39;Print triggered!&#39;) }
+  { label: &quot;Display alert&quot;, icon: &quot;mdi-alert&quot;, onClick: () =&gt; alert(&quot;Alert triggered!&quot;) },
+  { label: &quot;Display notification&quot;, icon: &quot;mdi-bell&quot;, onClick: () =&gt; alert(&quot;Notification triggered!&quot;) },
+  { label: &quot;Display print&quot;, icon: &quot;mdi-printer&quot;, onClick: () =&gt; alert(&quot;Print triggered!&quot;) }
 ]` could not be resolved statically.</div>
             </div>
             <div class="note ok">
@@ -28355,9 +28357,9 @@ import FSOptionsMenu from &#39;@dative-gpi/foundation-shared-components/componen
   /&gt;
 &lt;/template&gt;</code></pre>
               <div class="snippet-warning">Incomplete snippet: `items: [
-  { label: &#39;Display alert&#39;, icon: &#39;mdi-alert&#39;, onClick: () =&gt; alert(&#39;Alert triggered!&#39;) },
-  { label: &#39;Display notification with a longer longer name and longer and longer and longer and longer&#39;, onClick: () =&gt; alert(&#39;Notification triggered!&#39;) },
-  { label: &#39;Display print&#39;, onClick: () =&gt; alert(&#39;Print triggered!&#39;) }
+  { label: &quot;Display alert&quot;, icon: &quot;mdi-alert&quot;, onClick: () =&gt; alert(&quot;Alert triggered!&quot;) },
+  { label: &quot;Display notification with a longer longer name and longer and longer and longer and longer&quot;, onClick: () =&gt; alert(&quot;Notification triggered!&quot;) },
+  { label: &quot;Display print&quot;, onClick: () =&gt; alert(&quot;Print triggered!&quot;) }
 ]` could not be resolved statically.</div>
             </div>
             <div class="note ok">
@@ -28378,7 +28380,7 @@ import FSOptionsMenu from &#39;@dative-gpi/foundation-shared-components/componen
 &lt;/template&gt;</code></pre>
               <div class="snippet-warning">Incomplete snippet: `items: Array.from({ length: 80 }, (_, i) =&gt; ({
   label: `Item ${i + 1}`,
-  icon: &#39;mdi-check&#39;,
+  icon: &quot;mdi-check&quot;,
   onClick: () =&gt; alert(`Item ${i + 1} clicked!`),
   closeOnContentClick: false
 }))` could not be resolved statically.</div>
@@ -32666,23 +32668,23 @@ export type FSSelectFieldExposed = {
         /&gt;
       &lt;/template&gt;
       &lt;template
-        #toggle-set-item=&quot;props&quot;
+        #toggle-set-item=&quot;{ item, getVariant, getColor, getClass, toggle }&quot;
       &gt;
         &lt;FSButton
-          :prependIcon=&quot;props.item.icon&quot;
-          :variant=&quot;props.getVariant(props.item)&quot;
-          :color=&quot;props.getColor(props.item)&quot;
-          :class=&quot;props.getClass(props.item)&quot;
-          :label=&quot;props.item.label&quot;
-          @click=&quot;props.toggle(props.item)&quot;
+          :prependIcon=&quot;item.icon&quot;
+          :variant=&quot;getVariant(item)&quot;
+          :color=&quot;getColor(item)&quot;
+          :class=&quot;getClass(item)&quot;
+          :label=&quot;item.label&quot;
+          @click=&quot;toggle(item)&quot;
         &gt;
           &lt;template
-            v-if=&quot;props.item.type&quot;
+            v-if=&quot;item.type&quot;
             #append
           &gt;
             &lt;FSChip
-              :color=&quot;props.item.chipColor&quot;
-              :label=&quot;props.item.chipLabel&quot;
+              :color=&quot;item.chipColor&quot;
+              :label=&quot;item.chipLabel&quot;
             /&gt;
           &lt;/template&gt;
         &lt;/FSButton&gt;
@@ -32713,23 +32715,23 @@ export type FSSelectFieldExposed = {
         /&gt;
       &lt;/template&gt;
       &lt;template
-        #toggle-set-item=&quot;props&quot;
+        #toggle-set-item=&quot;{ item, getVariant, getColor, getClass, toggle }&quot;
       &gt;
         &lt;FSButton
-          :prependIcon=&quot;props.item.icon&quot;
-          :variant=&quot;props.getVariant(props.item)&quot;
-          :color=&quot;props.getColor(props.item)&quot;
-          :class=&quot;props.getClass(props.item)&quot;
-          :label=&quot;props.item.label&quot;
-          @click=&quot;props.toggle(props.item)&quot;
+          :prependIcon=&quot;item.icon&quot;
+          :variant=&quot;getVariant(item)&quot;
+          :color=&quot;getColor(item)&quot;
+          :class=&quot;getClass(item)&quot;
+          :label=&quot;item.label&quot;
+          @click=&quot;toggle(item)&quot;
         &gt;
           &lt;template
-            v-if=&quot;props.item.type&quot;
+            v-if=&quot;item.type&quot;
             #append
           &gt;
             &lt;FSChip
-              :color=&quot;props.item.chipColor&quot;
-              :label=&quot;props.item.chipLabel&quot;
+              :color=&quot;item.chipColor&quot;
+              :label=&quot;item.chipLabel&quot;
             /&gt;
           &lt;/template&gt;
         &lt;/FSButton&gt;
@@ -32762,23 +32764,23 @@ export type FSSelectFieldExposed = {
         /&gt;
       &lt;/template&gt;
       &lt;template
-        #toggle-set-item=&quot;props&quot;
+        #toggle-set-item=&quot;{ item, getVariant, getColor, getClass, toggle }&quot;
       &gt;
         &lt;FSButton
-          :prependIcon=&quot;props.item.icon&quot;
-          :variant=&quot;props.getVariant(props.item)&quot;
-          :color=&quot;props.getColor(props.item)&quot;
-          :class=&quot;props.getClass(props.item)&quot;
-          :label=&quot;props.item.label&quot;
-          @click=&quot;props.toggle(props.item)&quot;
+          :prependIcon=&quot;item.icon&quot;
+          :variant=&quot;getVariant(item)&quot;
+          :color=&quot;getColor(item)&quot;
+          :class=&quot;getClass(item)&quot;
+          :label=&quot;item.label&quot;
+          @click=&quot;toggle(item)&quot;
         &gt;
           &lt;template
-            v-if=&quot;props.item.type&quot;
+            v-if=&quot;item.type&quot;
             #append
           &gt;
             &lt;FSChip
-              :color=&quot;props.item.chipColor&quot;
-              :label=&quot;props.item.chipLabel&quot;
+              :color=&quot;item.chipColor&quot;
+              :label=&quot;item.chipLabel&quot;
             /&gt;
           &lt;/template&gt;
         &lt;/FSButton&gt;
@@ -32810,23 +32812,23 @@ export type FSSelectFieldExposed = {
         /&gt;
       &lt;/template&gt;
       &lt;template
-        #toggle-set-item=&quot;props&quot;
+        #toggle-set-item=&quot;{ item, getVariant, getColor, getClass, toggle }&quot;
       &gt;
         &lt;FSButton
-          :prependIcon=&quot;props.item.icon&quot;
-          :variant=&quot;props.getVariant(props.item)&quot;
-          :color=&quot;props.getColor(props.item)&quot;
-          :class=&quot;props.getClass(props.item)&quot;
-          :label=&quot;props.item.label&quot;
-          @click=&quot;props.toggle(props.item)&quot;
+          :prependIcon=&quot;item.icon&quot;
+          :variant=&quot;getVariant(item)&quot;
+          :color=&quot;getColor(item)&quot;
+          :class=&quot;getClass(item)&quot;
+          :label=&quot;item.label&quot;
+          @click=&quot;toggle(item)&quot;
         &gt;
           &lt;template
-            v-if=&quot;props.item.type&quot;
+            v-if=&quot;item.type&quot;
             #append
           &gt;
             &lt;FSChip
-              :color=&quot;props.item.chipColor&quot;
-              :label=&quot;props.item.chipLabel&quot;
+              :color=&quot;item.chipColor&quot;
+              :label=&quot;item.chipLabel&quot;
             /&gt;
           &lt;/template&gt;
         &lt;/FSButton&gt;
@@ -33085,24 +33087,24 @@ export type FSSelectFieldExposed = {
         /&gt;
       &lt;/template&gt;
       &lt;template
-        #toggle-set-item=&quot;props&quot;
+        #toggle-set-item=&quot;{ item, getVariant, getColor, getClass, toggle }&quot;
       &gt;
         &lt;FSButton
-          :padding=&quot;props.item.imageId ? [&#39;6px 16px&#39;, &#39;4px 12px&#39;] : null&quot;
-          :variant=&quot;props.getVariant(props.item)&quot;
-          :color=&quot;props.getColor(props.item)&quot;
-          :class=&quot;props.getClass(props.item)&quot;
-          :label=&quot;props.item.name&quot;
-          @click=&quot;props.toggle(props.item)&quot;
+          :padding=&quot;item.imageId ? [&#39;6px 16px&#39;, &#39;4px 12px&#39;] : null&quot;
+          :variant=&quot;getVariant(item)&quot;
+          :color=&quot;getColor(item)&quot;
+          :class=&quot;getClass(item)&quot;
+          :label=&quot;item.name&quot;
+          @click=&quot;toggle(item)&quot;
         &gt;
           &lt;template
-            v-if=&quot;props.item.imageId&quot;
+            v-if=&quot;item.imageId&quot;
             #prepend
           &gt;
             &lt;FSImage
               height=&quot;26px&quot;
               width=&quot;26px&quot;
-              :imageId=&quot;props.item.imageId&quot;
+              :imageId=&quot;item.imageId&quot;
             /&gt;
           &lt;/template&gt;
         &lt;/FSButton&gt;
@@ -33127,24 +33129,24 @@ export type FSSelectFieldExposed = {
         /&gt;
       &lt;/template&gt;
       &lt;template
-        #toggle-set-item=&quot;props&quot;
+        #toggle-set-item=&quot;{ item, getVariant, getColor, getClass, toggle }&quot;
       &gt;
         &lt;FSButton
-          :padding=&quot;props.item.imageId ? [&#39;6px 16px&#39;, &#39;4px 12px&#39;] : null&quot;
-          :variant=&quot;props.getVariant(props.item)&quot;
-          :color=&quot;props.getColor(props.item)&quot;
-          :class=&quot;props.getClass(props.item)&quot;
-          :label=&quot;props.item.name&quot;
-          @click=&quot;props.toggle(props.item)&quot;
+          :padding=&quot;item.imageId ? [&#39;6px 16px&#39;, &#39;4px 12px&#39;] : null&quot;
+          :variant=&quot;getVariant(item)&quot;
+          :color=&quot;getColor(item)&quot;
+          :class=&quot;getClass(item)&quot;
+          :label=&quot;item.name&quot;
+          @click=&quot;toggle(item)&quot;
         &gt;
           &lt;template
-            v-if=&quot;props.item.imageId&quot;
+            v-if=&quot;item.imageId&quot;
             #prepend
           &gt;
             &lt;FSImage
               height=&quot;26px&quot;
               width=&quot;26px&quot;
-              :imageId=&quot;props.item.imageId&quot;
+              :imageId=&quot;item.imageId&quot;
             /&gt;
           &lt;/template&gt;
         &lt;/FSButton&gt;
@@ -33170,24 +33172,24 @@ export type FSSelectFieldExposed = {
         &lt;/FSIcon&gt;
       &lt;/template&gt;
       &lt;template
-        #toggle-set-item=&quot;props&quot;
+        #toggle-set-item=&quot;{ item, getVariant, getColor, getClass, toggle }&quot;
       &gt;
         &lt;FSButton
-          :padding=&quot;props.item.imageId ? [&#39;6px 16px&#39;, &#39;4px 12px&#39;] : null&quot;
-          :variant=&quot;props.getVariant(props.item)&quot;
-          :color=&quot;props.getColor(props.item)&quot;
-          :class=&quot;props.getClass(props.item)&quot;
-          :label=&quot;props.item.name&quot;
-          @click=&quot;props.toggle(props.item)&quot;
+          :padding=&quot;item.imageId ? [&#39;6px 16px&#39;, &#39;4px 12px&#39;] : null&quot;
+          :variant=&quot;getVariant(item)&quot;
+          :color=&quot;getColor(item)&quot;
+          :class=&quot;getClass(item)&quot;
+          :label=&quot;item.name&quot;
+          @click=&quot;toggle(item)&quot;
         &gt;
           &lt;template
-            v-if=&quot;props.item.imageId&quot;
+            v-if=&quot;item.imageId&quot;
             #prepend
           &gt;
             &lt;FSImage
               height=&quot;26px&quot;
               width=&quot;26px&quot;
-              :imageId=&quot;props.item.imageId&quot;
+              :imageId=&quot;item.imageId&quot;
             /&gt;
           &lt;/template&gt;
         &lt;/FSButton&gt;
@@ -33213,24 +33215,24 @@ export type FSSelectFieldExposed = {
         /&gt;
       &lt;/template&gt;
       &lt;template
-        #toggle-set-item=&quot;props&quot;
+        #toggle-set-item=&quot;{ item, getVariant, getColor, getClass, toggle }&quot;
       &gt;
         &lt;FSButton
-          :padding=&quot;props.item.imageId ? [&#39;6px 16px&#39;, &#39;4px 12px&#39;] : null&quot;
-          :variant=&quot;props.getVariant(props.item)&quot;
-          :color=&quot;props.getColor(props.item)&quot;
-          :class=&quot;props.getClass(props.item)&quot;
-          :label=&quot;props.item.name&quot;
-          @click=&quot;props.toggle(props.item)&quot;
+          :padding=&quot;item.imageId ? [&#39;6px 16px&#39;, &#39;4px 12px&#39;] : null&quot;
+          :variant=&quot;getVariant(item)&quot;
+          :color=&quot;getColor(item)&quot;
+          :class=&quot;getClass(item)&quot;
+          :label=&quot;item.name&quot;
+          @click=&quot;toggle(item)&quot;
         &gt;
           &lt;template
-            v-if=&quot;props.item.imageId&quot;
+            v-if=&quot;item.imageId&quot;
             #prepend
           &gt;
             &lt;FSImage
               height=&quot;26px&quot;
               width=&quot;26px&quot;
-              :imageId=&quot;props.item.imageId&quot;
+              :imageId=&quot;item.imageId&quot;
             /&gt;
           &lt;/template&gt;
         &lt;/FSButton&gt;
@@ -33933,7 +33935,7 @@ const year = ref(2026);
       v-model:year=&quot;year&quot;
     &gt;
       &lt;template
-        #day=&quot;{ date, isToday, isPast, isFutur, isNextMonth, isPreviousMonth, isCurrentMonth }&quot;
+        #day=&quot;{ date, isToday, isPast, isCurrentMonth }&quot;
       &gt;
         &lt;FSCard
           height=&quot;100px&quot;
@@ -34559,8 +34561,8 @@ const items = [
   &lt;/div&gt;
 &lt;/template&gt;</code></pre>
               <div class="snippet-warning">Incomplete snippet: `tileProps: (item) =&gt; ({
-  leftColor: item.id == &quot;1&quot; ? &quot;red&quot; : null,
-  bottomColor: item.id == &quot;3&quot; ? &quot;blue&quot; : null,
+  leftColor: item.id === &quot;1&quot; ? &quot;red&quot; : null,
+  bottomColor: item.id === &quot;3&quot; ? &quot;blue&quot; : null,
 })` could not be resolved statically.</div>
             </div>
         </div>
@@ -35352,6 +35354,7 @@ export type FSTileExposed = {
           &lt;FSCol&gt;
             &lt;FSLoader
               v-for=&quot;j in 4&quot;
+              :key=&quot;j&quot;
               variant=&quot;text-body&quot;
             /&gt;
           &lt;/FSCol&gt;
@@ -35368,9 +35371,9 @@ export default defineComponent({
   name: &quot;SimpleViewDefault&quot;,
   setup() {
     const breadcrumbs = [
-          { title: &#39;Lorem&#39;, to: &#39;/&#39; },
-          { title: &#39;MIZAR CDC&#39;, disabled: true }
-        ];
+      { title: &quot;Lorem&quot;, to: &quot;/&quot; },
+      { title: &quot;MIZAR CDC&quot;, disabled: true }
+    ];
 
     return {
       breadcrumbs
@@ -36744,21 +36747,21 @@ export default defineComponent({
   name: &quot;StatusRichCardFooter&quot;,
   setup() {
     const modelStatus = {
-          id: &#39;1&#39;,
-          label: &#39;Status label&#39;,
-          index: 1,
-          showDefault: false
-        };
+      id: &quot;1&quot;,
+      label: &quot;Status label&quot;,
+      index: 1,
+      showDefault: false
+    };
     const statusGroup = {
-          label: &#39;&#39;,
-          value: &#39;70&#39;,
-          unit: &#39;°C&#39;,
-          icon: &#39;mdi-thermometer&#39;,
-          color: &#39;#E01515&#39;,
-          sourceTimestamp: 1726547886000,
-          enqueuedTimestamp: 1726547952000,
-          processedTimestamp: 1726547958156,
-        };
+      label: &quot;&quot;,
+      value: &quot;70&quot;,
+      unit: &quot;°C&quot;,
+      icon: &quot;mdi-thermometer&quot;,
+      color: &quot;#E01515&quot;,
+      sourceTimestamp: 1726547886000,
+      enqueuedTimestamp: 1726547952000,
+      processedTimestamp: 1726547958156,
+    };
 
     return {
       modelStatus,
@@ -36803,21 +36806,21 @@ export default defineComponent({
   name: &quot;StatusRichCardCorner&quot;,
   setup() {
     const modelStatus = {
-          id: &#39;1&#39;,
-          label: &#39;Status label&#39;,
-          index: 1,
-          showDefault: false
-        };
+      id: &quot;1&quot;,
+      label: &quot;Status label&quot;,
+      index: 1,
+      showDefault: false
+    };
     const statusGroup = {
-          label: &#39;Too hot&#39;,
-          value: &#39;&#39;,
-          unit: &#39;&#39;,
-          icon: &#39;mdi-thermometer&#39;,
-          color: &#39;#E01515&#39;,
-          sourceTimestamp: 1726547886000,
-          enqueuedTimestamp: 1726547952000,
-          processedTimestamp: 1726547958156,
-        };
+      label: &quot;Too hot&quot;,
+      value: &quot;&quot;,
+      unit: &quot;&quot;,
+      icon: &quot;mdi-thermometer&quot;,
+      color: &quot;#E01515&quot;,
+      sourceTimestamp: 1726547886000,
+      enqueuedTimestamp: 1726547952000,
+      processedTimestamp: 1726547958156,
+    };
 
     return {
       modelStatus,
@@ -42930,15 +42933,15 @@ const values = [
       v-model=&quot;value3&quot;
     &gt;
       &lt;template
-        #item=&quot;props&quot;
+        #item=&quot;{ item, getVariant, getColor, getClass, toggle }&quot;
       &gt;
         &lt;FSButton
           appendIcon=&quot;mdi-ski-water&quot;
-          :variant=&quot;props.getVariant(props.item)&quot;
-          :color=&quot;props.getColor(props.item)&quot;
-          :class=&quot;props.getClass(props.item)&quot;
-          :label=&quot;props.item.label&quot;
-          @click=&quot;props.toggle(props.item)&quot;
+          :variant=&quot;getVariant(item)&quot;
+          :color=&quot;getColor(item)&quot;
+          :class=&quot;getClass(item)&quot;
+          :label=&quot;item.label&quot;
+          @click=&quot;toggle(item)&quot;
         /&gt;
       &lt;/template&gt;
     &lt;/FSToggleSet&gt;
@@ -46738,14 +46741,14 @@ src/stories/shared/global/Layout.stories.ts: (6:0)
     | ^
 
 ./src/stories/shared/global/Layout.stories.ts:
-import type { StoryObj } from &#39;@storybook/vue3-vite&#39;;
+import type { StoryObj } from &quot;@storybook/vue3-vite&quot;;
 
 import FSRow from &quot;@dative-gpi/foundation-shared-components/components/FSRow.vue&quot;;
 import FSCol from &quot;@dative-gpi/foundation-shared-components/components/FSCol.vue&quot;;
 
 const meta = {
-  title: &#39;Shared/Components/Global/Layout&#39;,
-  tags: [&#39;autodocs&#39;]
+  title: &quot;Shared/Components/Global/Layout&quot;,
+  tags: [&quot;autodocs&quot;]
 };
 
 export default meta;
@@ -47292,17 +47295,16 @@ export const Compositions: Story = {
     <div class="note err">
       <div class="note-title">API error</div>
       <div class="note-body"><pre><code>We could not detect the component from your story file. Specify meta.component.
-src/stories/shared/animations/CountUpAnimation.stories.ts: (10:0)
-&gt; 10 | const meta: Meta&lt;typeof CountUpDemo&gt; = {
-     | ^
+src/stories/shared/animations/CountUpAnimation.stories.ts: (9:0)
+&gt; 9 | const meta: Meta&lt;typeof CountUpDemo&gt; = {
+    | ^
 
 ./src/stories/shared/animations/CountUpAnimation.stories.ts:
 import type { Meta, StoryObj } from &quot;@storybook/vue3-vite&quot;;
-import { defineComponent, toRefs, ref, onMounted, onBeforeUnmount, type ComponentPublicInstance, watch } from &quot;vue&quot;;
+import { defineComponent, toRefs, ref, type ComponentPublicInstance } from &quot;vue&quot;;
 import { expect, spyOn } from &quot;storybook/test&quot;;
 
 import { useCountUp } from &quot;@dative-gpi/foundation-shared-components/composables&quot;;
-import { useElementVisibility } from &quot;@dative-gpi/foundation-shared-components/composables&quot;;
 import FSCol from &quot;@dative-gpi/foundation-shared-components/components/FSCol.vue&quot;;
 import FSText from &quot;@dative-gpi/foundation-shared-components/components/FSText.vue&quot;;
 
@@ -47418,7 +47420,7 @@ export const StartOnVisible: Story = {
   play: async () =&gt; {
     await expect(visibleLog).not.toHaveBeenCalled();
   },
-  render: (args) =&gt; ({
+  render: () =&gt; ({
     components: { FSCol, FSText },
     props: {
       value: { 
@@ -47576,15 +47578,15 @@ src/stories/shared/global/Colors.stories.ts: (7:0)
     | ^
 
 ./src/stories/shared/global/Colors.stories.ts:
-import type { StoryObj } from &#39;@storybook/vue3-vite&#39;;
+import type { StoryObj } from &quot;@storybook/vue3-vite&quot;;
 
 import FSColor from &quot;@dative-gpi/foundation-shared-components/components/FSColor.vue&quot;;
 import FSRow from &quot;@dative-gpi/foundation-shared-components/components/FSRow.vue&quot;;
-import FSSpan from &#39;@dative-gpi/foundation-shared-components/components/FSSpan.vue&#39;;
+import FSSpan from &quot;@dative-gpi/foundation-shared-components/components/FSSpan.vue&quot;;
 
 const meta = {
-  title: &#39;Shared/Components/Global/Colors&#39;,
-  tags: [&#39;autodocs&#39;]
+  title: &quot;Shared/Components/Global/Colors&quot;,
+  tags: [&quot;autodocs&quot;]
 };
 
 export default meta;
@@ -47974,7 +47976,7 @@ src/stories/shared/global/DateTimes.stories.ts: (11:0)
      | ^
 
 ./src/stories/shared/global/DateTimes.stories.ts:
-import type { StoryObj } from &#39;@storybook/vue3-vite&#39;;
+import type { StoryObj } from &quot;@storybook/vue3-vite&quot;;
 
 import FSButton from &quot;@dative-gpi/foundation-shared-components/components/FSButton.vue&quot;;
 import FSText from &quot;@dative-gpi/foundation-shared-components/components/FSText.vue&quot;;
@@ -47985,10 +47987,10 @@ import { useAppTimeZone, useDateFormat } from &quot;@dative-gpi/foundation-share
 import { isoToEpoch } from &quot;@dative-gpi/foundation-shared-domain/tools&quot;;
 
 const meta = {
-  title: &#39;Shared/Components/Global/DateTimes&#39;,
-  tags: [&#39;autodocs&#39;],
+  title: &quot;Shared/Components/Global/DateTimes&quot;,
+  tags: [&quot;autodocs&quot;],
   argTypes: {
-    onClick: { action: &#39;clicked&#39; }
+    onClick: { action: &quot;clicked&quot; }
   }
 };
 
@@ -48261,14 +48263,14 @@ src/stories/shared/global/Layout.stories.ts: (6:0)
     | ^
 
 ./src/stories/shared/global/Layout.stories.ts:
-import type { StoryObj } from &#39;@storybook/vue3-vite&#39;;
+import type { StoryObj } from &quot;@storybook/vue3-vite&quot;;
 
 import FSRow from &quot;@dative-gpi/foundation-shared-components/components/FSRow.vue&quot;;
 import FSCol from &quot;@dative-gpi/foundation-shared-components/components/FSCol.vue&quot;;
 
 const meta = {
-  title: &#39;Shared/Components/Global/Layout&#39;,
-  tags: [&#39;autodocs&#39;]
+  title: &quot;Shared/Components/Global/Layout&quot;,
+  tags: [&quot;autodocs&quot;]
 };
 
 export default meta;
@@ -48815,17 +48817,16 @@ export const Compositions: Story = {
     <div class="note err">
       <div class="note-title">API error</div>
       <div class="note-body"><pre><code>We could not detect the component from your story file. Specify meta.component.
-src/stories/shared/animations/CountUpAnimation.stories.ts: (10:0)
-&gt; 10 | const meta: Meta&lt;typeof CountUpDemo&gt; = {
-     | ^
+src/stories/shared/animations/CountUpAnimation.stories.ts: (9:0)
+&gt; 9 | const meta: Meta&lt;typeof CountUpDemo&gt; = {
+    | ^
 
 ./src/stories/shared/animations/CountUpAnimation.stories.ts:
 import type { Meta, StoryObj } from &quot;@storybook/vue3-vite&quot;;
-import { defineComponent, toRefs, ref, onMounted, onBeforeUnmount, type ComponentPublicInstance, watch } from &quot;vue&quot;;
+import { defineComponent, toRefs, ref, type ComponentPublicInstance } from &quot;vue&quot;;
 import { expect, spyOn } from &quot;storybook/test&quot;;
 
 import { useCountUp } from &quot;@dative-gpi/foundation-shared-components/composables&quot;;
-import { useElementVisibility } from &quot;@dative-gpi/foundation-shared-components/composables&quot;;
 import FSCol from &quot;@dative-gpi/foundation-shared-components/components/FSCol.vue&quot;;
 import FSText from &quot;@dative-gpi/foundation-shared-components/components/FSText.vue&quot;;
 
@@ -48941,7 +48942,7 @@ export const StartOnVisible: Story = {
   play: async () =&gt; {
     await expect(visibleLog).not.toHaveBeenCalled();
   },
-  render: (args) =&gt; ({
+  render: () =&gt; ({
     components: { FSCol, FSText },
     props: {
       value: { 
