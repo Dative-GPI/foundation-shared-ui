@@ -1,5 +1,5 @@
 import { h } from "vue";
-import type { Meta, StoryObj } from '@storybook/vue3-vite';
+import type { Meta, StoryObj } from "@storybook/vue3-vite";
 
 import FSAutocompleteField from "@dative-gpi/foundation-shared-components/components/fields/FSAutocompleteField.vue";
 
@@ -8,10 +8,8 @@ import AutocompleteFieldVariationsSource from "./examples/AutocompleteFieldVaria
 import AutocompleteFieldRules from "./examples/AutocompleteFieldRules.vue";
 import AutocompleteFieldRulesSource from "./examples/AutocompleteFieldRules.vue?raw";
 
-const international = ["Alpha", "Beta", "Charly", "Delta", "Echo", "Foxtrot", "Golf", "Hotel", "India", "Juliett", "Kilo", "Lima", "Mike", "November", "Oscar", "Papa", "Quebec", "Romeo", "Sierra", "Tango", "Uniform", "Victor", "Whiskey", "X-ray", "Yankee", "Zulu"];
-
 const meta = {
-  title: 'Shared/Components/Input fields/AutocompleteField',
+  title: "Shared/Components/Input fields/AutocompleteField",
   component: FSAutocompleteField,
   args: {
     items: [
@@ -20,9 +18,9 @@ const meta = {
       { id: "3", label: "Option 3" }
     ]
   },
-  tags: ['autodocs'],
+  tags: ["autodocs"],
   argTypes: {
-    onClick: { action: 'clicked' }
+    onClick: { action: "clicked" }
   },
 } satisfies Meta<typeof FSAutocompleteField>;
 

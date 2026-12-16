@@ -1,5 +1,5 @@
 import { h } from "vue";
-import type { Meta, StoryObj } from '@storybook/vue3-vite';
+import type { Meta, StoryObj } from "@storybook/vue3-vite";
 import { expect, fn, screen, waitFor } from "storybook/test";
 
 import { DateRules } from "@dative-gpi/foundation-shared-components/models";
@@ -14,11 +14,11 @@ import DateTimeRangeFieldRulesEachDate from "./examples/DateTimeRangeFieldRulesE
 import DateTimeRangeFieldRulesEachDateSource from "./examples/DateTimeRangeFieldRulesEachDate.vue?raw";
 
 const meta = {
-  title: 'Shared/Components/Input fields/DateTimeRangeField',
+  title: "Shared/Components/Input fields/DateTimeRangeField",
   component: FSDateTimeRangeField,
-  tags: ['autodocs'],
+  tags: ["autodocs"],
   argTypes: {
-    onClick: { action: 'clicked' }
+    onClick: { action: "clicked" }
   },
 } satisfies Meta<typeof FSDateTimeRangeField>;
 

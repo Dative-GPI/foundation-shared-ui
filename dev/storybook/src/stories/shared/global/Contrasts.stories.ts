@@ -1,14 +1,14 @@
-import type { Meta, StoryObj } from '@storybook/vue3-vite';
+import type { Meta, StoryObj } from "@storybook/vue3-vite";
 
-import Contrasts from './Contrasts.vue';
-import { useColors } from '@dative-gpi/foundation-shared-components/composables';
-import FSCol from '@dative-gpi/foundation-shared-components/components/FSCol.vue';
-import FSRow from '@dative-gpi/foundation-shared-components/components/FSRow.vue';
+import Contrasts from "./Contrasts.vue";
+import { useColors } from "@dative-gpi/foundation-shared-components/composables";
+import FSCol from "@dative-gpi/foundation-shared-components/components/FSCol.vue";
+import FSRow from "@dative-gpi/foundation-shared-components/components/FSRow.vue";
 
 const meta = {
-  title: 'Shared/Components/Global/Contrasts',
+  title: "Shared/Components/Global/Contrasts",
   component: Contrasts,
-  tags: ['autodocs'],
+  tags: ["autodocs"],
   argTypes: {
   }
 } satisfies Meta<typeof Contrasts>;

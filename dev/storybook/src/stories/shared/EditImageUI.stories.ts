@@ -1,17 +1,17 @@
-import type { Meta, StoryObj } from '@storybook/vue3-vite';
+import type { Meta, StoryObj } from "@storybook/vue3-vite";
 import { action } from "storybook/actions";
 
 import FSEditImageUI from "@dative-gpi/foundation-shared-components/components/FSEditImageUI.vue";
 import FSButton from "@dative-gpi/foundation-shared-components/components/FSButton.vue";
 
 const meta = {
-  title: 'Shared/Components/EditImage/EditImageUI',
+  title: "Shared/Components/EditImage/EditImageUI",
   component: FSEditImageUI,
-  tags: ['autodocs'],
+  tags: ["autodocs"],
   argTypes: {
     variant: {
-      control: 'select',
-      options: ['standard', 'full']
+      control: "select",
+      options: ["standard", "full"]
     },
     "onUpdate:modelValue": { action: "update:modelValue" },
     "onUpdate:source": { action: "update:source" }
@@ -29,8 +29,8 @@ export const Default: Story = {
     modelValue: imageTdata,
     height: 96,
     width: 96,
-    label: 'Edit Image',
-    variant: 'standard',
+    label: "Edit Image",
+    variant: "standard",
     hideHeader: false,
     required: false,
     "onUpdate:modelValue": action("onUpdate:modelValue"),
@@ -63,9 +63,9 @@ export const VariationFull: Story = {
     source: null,
     modelValue: null,
     height: 280,
-    width: '100%',
-    label: 'Edit Image',
-    variant: 'full',
+    width: "100%",
+    label: "Edit Image",
+    variant: "full",
     hideHeader: false,
     required: false,
     "onUpdate:modelValue": action("onUpdate:modelValue"),
@@ -98,9 +98,9 @@ export const VariationFullSource: Story = {
     source: "https://www.dative-gpi.com/assets/images/illustration-home-opt.jpg",
     modelValue: null,
     height: 280,
-    width: '300px',
-    label: 'Edit Image',
-    variant: 'full',
+    width: "300px",
+    label: "Edit Image",
+    variant: "full",
     hideHeader: false,
     required: false,
     "onUpdate:modelValue": action("onUpdate:modelValue"),

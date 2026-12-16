@@ -1,28 +1,28 @@
 import { h } from "vue";
-import type { Meta, StoryObj } from '@storybook/vue3-vite';
+import type { Meta, StoryObj } from "@storybook/vue3-vite";
 import { expect, fn, waitFor } from "storybook/test";
 
 import { findPlayButton, spyOnPlayback } from "../utils/playback";
-import { ref } from 'vue';
+import { ref } from "vue";
 
-import { addComponentEmits } from '@/utils/properties';
+import { addComponentEmits } from "@/utils/properties";
 
 import FSCol from "@dative-gpi/foundation-shared-components/components/FSCol.vue";
-import FSButton from '@dative-gpi/foundation-shared-components/components/FSButton.vue';
+import FSButton from "@dative-gpi/foundation-shared-components/components/FSButton.vue";
 import FSRangePicker from "@dative-gpi/foundation-shared-components/components/FSRangePicker.vue";
 
 import RangePickerWithRefresh from "./examples/RangePickerWithRefresh.vue";
 import RangePickerWithRefreshSource from "./examples/RangePickerWithRefresh.vue?raw";
 
 const meta = {
-  title: 'Shared/Components/RangePicker',
+  title: "Shared/Components/RangePicker",
   component: FSRangePicker,
   args: {
-    startDate: 'now - 3d',
-    endDate: 'now',
+    startDate: "now - 3d",
+    endDate: "now",
     modelValue: [0, 0]
   },
-  tags: ['autodocs'],
+  tags: ["autodocs"],
   argTypes: {
     ...addComponentEmits(FSRangePicker)
   },

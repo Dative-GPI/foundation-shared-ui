@@ -82,21 +82,21 @@
 </template>
 
 <script lang="ts">
-import { computed, defineComponent } from 'vue';
+import { computed, defineComponent } from "vue";
 
 import Color from "color";
 
-import { useColors } from '@dative-gpi/foundation-shared-components/composables';
+import { useColors } from "@dative-gpi/foundation-shared-components/composables";
 
 export default defineComponent({
-  name: 'Contrasts',
+  name: "Contrasts",
   components: {
   },
   props: {
     color: {
       type: String,
       required: false,
-      default: '#F0FFF0'
+      default: "#F0FFF0"
     },
   },
   setup(props) {

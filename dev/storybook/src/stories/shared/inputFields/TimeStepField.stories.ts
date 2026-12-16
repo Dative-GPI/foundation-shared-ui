@@ -1,23 +1,23 @@
 import { h } from "vue";
-import type { Meta, StoryObj } from '@storybook/vue3-vite';
+import type { Meta, StoryObj } from "@storybook/vue3-vite";
 import { expect } from "storybook/test";
 
 import FSTimeStepField from "@dative-gpi/foundation-shared-components/components/fields/FSTimeStepField.vue";
 
-import { addComponentEmits } from '@/utils/properties';
+import { addComponentEmits } from "@/utils/properties";
 
 import TimeStepFieldEmptiedPart from "./examples/TimeStepFieldEmptiedPart.vue";
 import TimeStepFieldEmptiedPartSource from "./examples/TimeStepFieldEmptiedPart.vue?raw";
 
 const meta = {
-  title: 'Shared/Components/Input fields/TimeStepField',
+  title: "Shared/Components/Input fields/TimeStepField",
   component: FSTimeStepField,
-  tags: ['autodocs'],
+  tags: ["autodocs"],
   argTypes: {
     ...addComponentEmits(FSTimeStepField),
     rules: {
       control: {
-        type: 'select'
+        type: "select"
       } 
     }
   }

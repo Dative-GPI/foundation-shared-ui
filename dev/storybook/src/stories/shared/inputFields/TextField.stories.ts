@@ -1,5 +1,5 @@
 import { h } from "vue";
-import type { Meta, StoryObj } from '@storybook/vue3-vite';
+import type { Meta, StoryObj } from "@storybook/vue3-vite";
 import { expect, fn } from "storybook/test";
 
 import FSTextField from "@dative-gpi/foundation-shared-components/components/fields/FSTextField.vue";
@@ -10,11 +10,11 @@ import TextFieldRules from "./examples/TextFieldRules.vue";
 import TextFieldRulesSource from "./examples/TextFieldRules.vue?raw";
 
 const meta = {
-  title: 'Shared/Components/Input fields/TextField',
+  title: "Shared/Components/Input fields/TextField",
   component: FSTextField,
-  tags: ['autodocs'],
+  tags: ["autodocs"],
   argTypes: {
-    onClick: { action: 'clicked' }
+    onClick: { action: "clicked" }
   },
 } satisfies Meta<typeof FSTextField>;
 

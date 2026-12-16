@@ -1,5 +1,5 @@
 import { h } from "vue";
-import type { Meta, StoryObj } from '@storybook/vue3-vite';
+import type { Meta, StoryObj } from "@storybook/vue3-vite";
 import { expect, fn } from "storybook/test";
 
 import FSSlider from "@dative-gpi/foundation-shared-components/components/FSSlider.vue";
@@ -8,9 +8,9 @@ import SliderVariations from "./examples/SliderVariations.vue";
 import SliderVariationsSource from "./examples/SliderVariations.vue?raw";
 
 const meta = {
-  title: 'Shared/Components/Slider',
+  title: "Shared/Components/Slider",
   component: FSSlider,
-  tags: ['autodocs'],
+  tags: ["autodocs"],
   argTypes: {
   },
 } satisfies Meta<typeof FSSlider>;

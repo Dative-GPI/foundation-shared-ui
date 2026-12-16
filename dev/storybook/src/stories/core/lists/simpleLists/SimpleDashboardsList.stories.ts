@@ -3,7 +3,7 @@ import { action } from "storybook/actions";
 
 import FSSimpleDashboardsList from "@dative-gpi/foundation-core-components/components/lists/dashboards/FSSimpleDashboardsList.vue";
 import FSSimpleList from "@dative-gpi/foundation-shared-components/components/lists/FSSimpleList.vue";
-import { addComponentEmits, addSubcomponentsArgTypes } from '@/utils/properties';
+import { addComponentEmits, addSubcomponentsArgTypes } from "@/utils/properties";
 
 const meta: Meta<typeof FSSimpleDashboardsList> = {
   title: "Core/Components/Lists/Simple Lists/SimpleDashboardsList",

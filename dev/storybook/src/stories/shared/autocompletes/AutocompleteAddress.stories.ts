@@ -1,5 +1,5 @@
 import { h } from "vue";
-import type { Meta, StoryObj } from '@storybook/vue3-vite';
+import type { Meta, StoryObj } from "@storybook/vue3-vite";
 
 import FSAutocompleteAddress from "@dative-gpi/foundation-shared-components/components/autocompletes/FSAutoCompleteAddress.vue";
 
@@ -11,9 +11,9 @@ import AutocompleteAddressReverseSearch from "./examples/AutocompleteAddressReve
 import AutocompleteAddressReverseSearchSource from "./examples/AutocompleteAddressReverseSearch.vue?raw";
 
 const meta = {
-  title: 'Shared/Components/Autocompletes/AutocompleteAddress',
+  title: "Shared/Components/Autocompletes/AutocompleteAddress",
   component: FSAutocompleteAddress,
-  tags: ['autodocs'],
+  tags: ["autodocs"],
   argTypes: {
     "onUpdate:modelValue": { action: "update:modelValue" }
   },

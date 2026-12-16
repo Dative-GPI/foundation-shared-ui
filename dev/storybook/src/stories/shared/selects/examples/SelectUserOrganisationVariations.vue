@@ -19,24 +19,24 @@
         />
       </template>
       <template
-        #toggle-set-item="props"
+        #toggle-set-item="{ item, getVariant, getColor, getClass, toggle }"
       >
         <FSButton
-          :padding="props.item.imageId ? ['6px 16px', '4px 12px'] : null"
-          :variant="props.getVariant(props.item)"
-          :color="props.getColor(props.item)"
-          :class="props.getClass(props.item)"
-          :label="props.item.name"
-          @click="props.toggle(props.item)"
+          :padding="item.imageId ? ['6px 16px', '4px 12px'] : null"
+          :variant="getVariant(item)"
+          :color="getColor(item)"
+          :class="getClass(item)"
+          :label="item.name"
+          @click="toggle(item)"
         >
           <template
-            v-if="props.item.imageId"
+            v-if="item.imageId"
             #prepend
           >
             <FSImage
               height="26px"
               width="26px"
-              :imageId="props.item.imageId"
+              :imageId="item.imageId"
             />
           </template>
         </FSButton>
@@ -61,24 +61,24 @@
         />
       </template>
       <template
-        #toggle-set-item="props"
+        #toggle-set-item="{ item, getVariant, getColor, getClass, toggle }"
       >
         <FSButton
-          :padding="props.item.imageId ? ['6px 16px', '4px 12px'] : null"
-          :variant="props.getVariant(props.item)"
-          :color="props.getColor(props.item)"
-          :class="props.getClass(props.item)"
-          :label="props.item.name"
-          @click="props.toggle(props.item)"
+          :padding="item.imageId ? ['6px 16px', '4px 12px'] : null"
+          :variant="getVariant(item)"
+          :color="getColor(item)"
+          :class="getClass(item)"
+          :label="item.name"
+          @click="toggle(item)"
         >
           <template
-            v-if="props.item.imageId"
+            v-if="item.imageId"
             #prepend
           >
             <FSImage
               height="26px"
               width="26px"
-              :imageId="props.item.imageId"
+              :imageId="item.imageId"
             />
           </template>
         </FSButton>
@@ -104,24 +104,24 @@
         </FSIcon>
       </template>
       <template
-        #toggle-set-item="props"
+        #toggle-set-item="{ item, getVariant, getColor, getClass, toggle }"
       >
         <FSButton
-          :padding="props.item.imageId ? ['6px 16px', '4px 12px'] : null"
-          :variant="props.getVariant(props.item)"
-          :color="props.getColor(props.item)"
-          :class="props.getClass(props.item)"
-          :label="props.item.name"
-          @click="props.toggle(props.item)"
+          :padding="item.imageId ? ['6px 16px', '4px 12px'] : null"
+          :variant="getVariant(item)"
+          :color="getColor(item)"
+          :class="getClass(item)"
+          :label="item.name"
+          @click="toggle(item)"
         >
           <template
-            v-if="props.item.imageId"
+            v-if="item.imageId"
             #prepend
           >
             <FSImage
               height="26px"
               width="26px"
-              :imageId="props.item.imageId"
+              :imageId="item.imageId"
             />
           </template>
         </FSButton>
@@ -147,24 +147,24 @@
         />
       </template>
       <template
-        #toggle-set-item="props"
+        #toggle-set-item="{ item, getVariant, getColor, getClass, toggle }"
       >
         <FSButton
-          :padding="props.item.imageId ? ['6px 16px', '4px 12px'] : null"
-          :variant="props.getVariant(props.item)"
-          :color="props.getColor(props.item)"
-          :class="props.getClass(props.item)"
-          :label="props.item.name"
-          @click="props.toggle(props.item)"
+          :padding="item.imageId ? ['6px 16px', '4px 12px'] : null"
+          :variant="getVariant(item)"
+          :color="getColor(item)"
+          :class="getClass(item)"
+          :label="item.name"
+          @click="toggle(item)"
         >
           <template
-            v-if="props.item.imageId"
+            v-if="item.imageId"
             #prepend
           >
             <FSImage
               height="26px"
               width="26px"
-              :imageId="props.item.imageId"
+              :imageId="item.imageId"
             />
           </template>
         </FSButton>

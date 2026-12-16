@@ -1,5 +1,5 @@
 import { h } from "vue";
-import type { Meta, StoryObj } from '@storybook/vue3-vite';
+import type { Meta, StoryObj } from "@storybook/vue3-vite";
 
 import FSTreeViewFolder from "@dative-gpi/foundation-core-components/components/treeviews/FSTreeViewFolder.vue";
 
@@ -7,11 +7,11 @@ import TreeViewFolderVariations from "./examples/TreeViewFolderVariations.vue";
 import TreeViewFolderVariationsSource from "./examples/TreeViewFolderVariations.vue?raw";
 
 const meta = {
-  title: 'Core/Components/TreeViews/TreeViewFolder',
+  title: "Core/Components/TreeViews/TreeViewFolder",
   component: FSTreeViewFolder,
-  tags: ['autodocs'],
+  tags: ["autodocs"],
   argTypes: {
-    onClick: { action: 'clicked' }
+    onClick: { action: "clicked" }
   },
 } satisfies Meta<typeof FSTreeViewFolder>;
 

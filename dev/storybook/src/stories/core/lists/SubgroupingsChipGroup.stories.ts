@@ -1,17 +1,17 @@
-import type { Meta, StoryObj } from '@storybook/vue3-vite';
+import type { Meta, StoryObj } from "@storybook/vue3-vite";
 
-import { addComponentEmits, addSubcomponentsArgTypes } from '@/utils/properties';
+import { addComponentEmits, addSubcomponentsArgTypes } from "@/utils/properties";
 
 import FSSubgroupingsChipGroup from "@dative-gpi/foundation-core-components/components/lists/subgroupings/FSSubgroupingsChipGroup.vue";
-import FSChipGroup from '@dative-gpi/foundation-shared-components/components/FSChipGroup.vue';
+import FSChipGroup from "@dative-gpi/foundation-shared-components/components/FSChipGroup.vue";
 
 import { SubgroupingInfos } from "@dative-gpi/foundation-core-domain/models";
 
 const meta: Meta<typeof FSSubgroupingsChipGroup> = {
-    title: 'Core/Components/Lists/SubgroupingsChipGroup',
+    title: "Core/Components/Lists/SubgroupingsChipGroup",
     subcomponents: { FSChipGroup },
     component: FSSubgroupingsChipGroup,
-    tags: ['autodocs'],
+    tags: ["autodocs"],
     argTypes: {
         ...addSubcomponentsArgTypes([FSChipGroup], FSSubgroupingsChipGroup),
         ...addComponentEmits(FSSubgroupingsChipGroup)

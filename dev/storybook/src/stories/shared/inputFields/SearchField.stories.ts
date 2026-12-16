@@ -1,13 +1,13 @@
-import type { Meta, StoryObj } from '@storybook/vue3-vite';
+import type { Meta, StoryObj } from "@storybook/vue3-vite";
 import { expect, fn } from "storybook/test";
 
 import FSSearchField from "@dative-gpi/foundation-shared-components/components/fields/FSSearchField.vue";
-import { addComponentEmits } from '@/utils/properties';
+import { addComponentEmits } from "@/utils/properties";
 
 const meta = {
-  title: 'Shared/Components/Input fields/SearchField',
+  title: "Shared/Components/Input fields/SearchField",
   component: FSSearchField,
-  tags: ['autodocs'],
+  tags: ["autodocs"],
   argTypes: {
     ...addComponentEmits(FSSearchField),
   },

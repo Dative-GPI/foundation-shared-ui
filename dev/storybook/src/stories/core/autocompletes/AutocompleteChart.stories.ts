@@ -1,16 +1,16 @@
-import type { Meta, StoryObj } from '@storybook/vue3-vite';
-import { addComponentEmits, addSubcomponentsArgTypes } from '@/utils/properties';
+import type { Meta, StoryObj } from "@storybook/vue3-vite";
+import { addComponentEmits, addSubcomponentsArgTypes } from "@/utils/properties";
 
-import { ChartOrigin } from '@dative-gpi/foundation-shared-domain/enums';
+import { ChartOrigin } from "@dative-gpi/foundation-shared-domain/enums";
 
-import { VAutocomplete } from 'vuetify/components';
-import FSAutocompleteField from '@dative-gpi/foundation-shared-components/components/fields/FSAutocompleteField.vue';
+import { VAutocomplete } from "vuetify/components";
+import FSAutocompleteField from "@dative-gpi/foundation-shared-components/components/fields/FSAutocompleteField.vue";
 import FSAutocompleteChart from "@dative-gpi/foundation-core-components/components/autocompletes/FSAutocompleteChart.vue";
 
 const meta: Meta<typeof FSAutocompleteChart> = {
-  title: 'Core/Components/Autocompletes/AutocompleteChart',
+  title: "Core/Components/Autocompletes/AutocompleteChart",
   component: FSAutocompleteChart,
-  tags: ['autodocs'],
+  tags: ["autodocs"],
   argTypes: {
     ...addSubcomponentsArgTypes([FSAutocompleteField, VAutocomplete], FSAutocompleteChart),
     ...addComponentEmits(FSAutocompleteChart),

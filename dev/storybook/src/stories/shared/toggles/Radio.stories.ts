@@ -1,5 +1,5 @@
 import { h } from "vue";
-import type { Meta, StoryObj } from '@storybook/vue3-vite';
+import type { Meta, StoryObj } from "@storybook/vue3-vite";
 
 import FSRadioGroup from "@dative-gpi/foundation-shared-components/components/FSRadioGroup.vue";
 
@@ -7,11 +7,11 @@ import RadioVariations from "./examples/RadioVariations.vue";
 import RadioVariationsSource from "./examples/RadioVariations.vue?raw";
 
 const meta = {
-  title: 'Shared/Components/Toggles/Radio',
+  title: "Shared/Components/Toggles/Radio",
   component: FSRadioGroup,
-  tags: ['autodocs'],
+  tags: ["autodocs"],
   argTypes: {
-    onClick: { action: 'clicked' }
+    onClick: { action: "clicked" }
   }
 } satisfies Meta<typeof FSRadioGroup>;
 

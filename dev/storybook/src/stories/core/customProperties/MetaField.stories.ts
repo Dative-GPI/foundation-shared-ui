@@ -1,16 +1,16 @@
-import type { Meta, StoryObj } from '@storybook/vue3-vite';
+import type { Meta, StoryObj } from "@storybook/vue3-vite";
 import { expect, fn } from "storybook/test";
-import { addComponentEmits } from '@/utils/properties';
+import { addComponentEmits } from "@/utils/properties";
 
-import { PropertyDataType, PropertyEntity } from '@dative-gpi/foundation-shared-domain/enums';
+import { PropertyDataType, PropertyEntity } from "@dative-gpi/foundation-shared-domain/enums";
 
 import FSMetaField from "@dative-gpi/foundation-core-components/components/customProperties/FSMetaField.vue";
-import { CustomPropertyInfos } from '@dative-gpi/foundation-core-domain/models';
+import { CustomPropertyInfos } from "@dative-gpi/foundation-core-domain/models";
 
 const meta: Meta<typeof FSMetaField> = {
-  title: 'Core/Components/CustomProperties/MetaField',
+  title: "Core/Components/CustomProperties/MetaField",
   component: FSMetaField,
-  tags: ['autodocs'],
+  tags: ["autodocs"],
   argTypes: {
     ...addComponentEmits(FSMetaField),
   },

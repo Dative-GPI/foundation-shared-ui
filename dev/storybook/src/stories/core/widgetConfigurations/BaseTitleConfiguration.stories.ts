@@ -1,13 +1,13 @@
-import type { Meta, StoryObj } from '@storybook/vue3-vite';
-import { addComponentEmits, addSubcomponentsArgTypes } from '@/utils/properties';
+import type { Meta, StoryObj } from "@storybook/vue3-vite";
+import { addComponentEmits, addSubcomponentsArgTypes } from "@/utils/properties";
 
-import FSTranslateField from '@dative-gpi/foundation-shared-components/components/fields/FSTranslateField.vue';
-import FSBaseTitleConfiguration from '@dative-gpi/foundation-core-components/components/widgetConfigurations/FSBaseTitleConfiguration.vue';
+import FSTranslateField from "@dative-gpi/foundation-shared-components/components/fields/FSTranslateField.vue";
+import FSBaseTitleConfiguration from "@dative-gpi/foundation-core-components/components/widgetConfigurations/FSBaseTitleConfiguration.vue";
 
 const meta: Meta<typeof FSBaseTitleConfiguration> = {
-  title: 'Core/Components/WidgetConfigurations/BaseTitleConfiguration',
+  title: "Core/Components/WidgetConfigurations/BaseTitleConfiguration",
   component: FSBaseTitleConfiguration,
-  tags: ['autodocs'],
+  tags: ["autodocs"],
   argTypes: {
     ...addSubcomponentsArgTypes([FSTranslateField], FSBaseTitleConfiguration),
     ...addComponentEmits(FSBaseTitleConfiguration),
@@ -37,8 +37,8 @@ const BaseStory: Story = {
 export const Default: Story = {
   ...BaseStory,
   args: {
-    title: 'My widget',
-    subtitle: 'A short description',
+    title: "My widget",
+    subtitle: "A short description",
     translations: [],
   },
 };
@@ -46,7 +46,7 @@ export const Default: Story = {
 export const WithoutSubtitle: Story = {
   ...BaseStory,
   args: {
-    title: 'My widget',
+    title: "My widget",
     translations: [],
     showSubtitle: false,
   },

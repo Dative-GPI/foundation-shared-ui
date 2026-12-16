@@ -1,5 +1,5 @@
 import { h } from "vue";
-import type { Meta, StoryObj } from '@storybook/vue3-vite';
+import type { Meta, StoryObj } from "@storybook/vue3-vite";
 import FSFadeOut from "@dative-gpi/foundation-shared-components/components/FSFadeOut.vue";
 import FSText from "@dative-gpi/foundation-shared-components/components/FSText.vue";
 
@@ -9,9 +9,9 @@ import FadeOutNestedFadeOut from "./examples/FadeOutNestedFadeOut.vue";
 import FadeOutNestedFadeOutSource from "./examples/FadeOutNestedFadeOut.vue?raw";
 
 const meta = {
-  title: 'Shared/Components/Global/Containers/FadeOut',
+  title: "Shared/Components/Global/Containers/FadeOut",
   component: FSFadeOut,
-  tags: ['autodocs'],
+  tags: ["autodocs"],
   argTypes: {}
 } satisfies Meta<typeof FSFadeOut>;
 

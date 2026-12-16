@@ -1,5 +1,5 @@
 import { h } from "vue";
-import type { Meta, StoryObj } from '@storybook/vue3-vite';
+import type { Meta, StoryObj } from "@storybook/vue3-vite";
 
 import FSSpan from "@dative-gpi/foundation-shared-components/components/FSSpan.vue";
 
@@ -9,11 +9,11 @@ import TextsVTextDirective from "./examples/TextsVTextDirective.vue";
 import TextsVTextDirectiveSource from "./examples/TextsVTextDirective.vue?raw";
 
 const meta = {
-  title: 'Shared/Components/Global/Texts',
+  title: "Shared/Components/Global/Texts",
   component: FSSpan,
-  tags: ['autodocs'],
+  tags: ["autodocs"],
   argTypes: {
-    onClick: { action: 'clicked' }
+    onClick: { action: "clicked" }
   }
 } satisfies Meta<typeof FSSpan>;
 

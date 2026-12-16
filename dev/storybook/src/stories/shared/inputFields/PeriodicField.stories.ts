@@ -1,19 +1,19 @@
 import { h } from "vue";
-import type { Meta, StoryObj } from '@storybook/vue3-vite';
+import type { Meta, StoryObj } from "@storybook/vue3-vite";
 import { expect } from "storybook/test";
 
 import FSPeriodicField from "@dative-gpi/foundation-shared-components/components/fields/periodicField/FSPeriodicField.vue";
 import FSCol from "@dative-gpi/foundation-shared-components/components/FSCol.vue";
-import FSDivider from '@dative-gpi/foundation-shared-components/components/FSDivider.vue';
-import { addComponentEmits } from '@/utils/properties';
+import FSDivider from "@dative-gpi/foundation-shared-components/components/FSDivider.vue";
+import { addComponentEmits } from "@/utils/properties";
 
 import PeriodicFieldEmptiedPart from "./examples/PeriodicFieldEmptiedPart.vue";
 import PeriodicFieldEmptiedPartSource from "./examples/PeriodicFieldEmptiedPart.vue?raw";
 
 const meta = {
-  title: 'Shared/Components/Input fields/PeriodicField',
+  title: "Shared/Components/Input fields/PeriodicField",
   component: FSPeriodicField,
-  tags: ['autodocs'],
+  tags: ["autodocs"],
   argTypes: {
     ...addComponentEmits(FSPeriodicField),
   },

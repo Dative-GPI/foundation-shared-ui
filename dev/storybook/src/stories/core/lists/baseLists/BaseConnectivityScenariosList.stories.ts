@@ -1,22 +1,22 @@
-import type { Meta, StoryObj } from '@storybook/vue3-vite';
+import type { Meta, StoryObj } from "@storybook/vue3-vite";
 
-import { addComponentEmits, addSubcomponentsArgTypes } from '@/utils/properties';
+import { addComponentEmits, addSubcomponentsArgTypes } from "@/utils/properties";
 
-import FSDataTable from '@dative-gpi/foundation-core-components/components/lists/FSDataTable.vue';
-import FSDataTableUI from '@dative-gpi/foundation-shared-components/components/lists/FSDataTableUI.vue';
+import FSDataTable from "@dative-gpi/foundation-core-components/components/lists/FSDataTable.vue";
+import FSDataTableUI from "@dative-gpi/foundation-shared-components/components/lists/FSDataTableUI.vue";
 import FSBaseConnectivityScenariosList from "@dative-gpi/foundation-core-components/components/lists/connectivityScenarios/FSBaseConnectivityScenariosList.vue";
 
 const meta: Meta<typeof FSBaseConnectivityScenariosList> = {
-  title: 'Core/Components/Lists/Base Lists/BaseConnectivityScenariosList',
+  title: "Core/Components/Lists/Base Lists/BaseConnectivityScenariosList",
   component: FSBaseConnectivityScenariosList,
   subcomponents: { FSDataTable },
-  tags: ['autodocs'],
+  tags: ["autodocs"],
   argTypes: {
     ...addSubcomponentsArgTypes([FSDataTable, FSDataTableUI], FSBaseConnectivityScenariosList),
     ...addComponentEmits(FSBaseConnectivityScenariosList),
     tableCode: {
-      control: 'select',
-      options: ['connectivityScenarios1'],
+      control: "select",
+      options: ["connectivityScenarios1"],
     }
   },
 };
@@ -38,7 +38,7 @@ export const Default: Story = {
     `,
   }),
   args: {
-    tableCode: 'connectivityScenarios1',
+    tableCode: "connectivityScenarios1",
     modelValue: [],
     "onClick:row": null
   },

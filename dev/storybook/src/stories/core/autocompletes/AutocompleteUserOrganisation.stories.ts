@@ -1,14 +1,14 @@
-import type { Meta, StoryObj } from '@storybook/vue3-vite';
-import { addComponentEmits, addSubcomponentsArgTypes } from '@/utils/properties';
+import type { Meta, StoryObj } from "@storybook/vue3-vite";
+import { addComponentEmits, addSubcomponentsArgTypes } from "@/utils/properties";
 
-import { VAutocomplete } from 'vuetify/components';
-import FSAutocompleteField from '@dative-gpi/foundation-shared-components/components/fields/FSAutocompleteField.vue';
+import { VAutocomplete } from "vuetify/components";
+import FSAutocompleteField from "@dative-gpi/foundation-shared-components/components/fields/FSAutocompleteField.vue";
 import FSAutocompleteUserOrganisation from "@dative-gpi/foundation-core-components/components/autocompletes/FSAutocompleteUserOrganisation.vue";
 
 const meta: Meta<typeof FSAutocompleteUserOrganisation> = {
-  title: 'Core/Components/Autocompletes/AutocompleteUserOrganisation',
+  title: "Core/Components/Autocompletes/AutocompleteUserOrganisation",
   component: FSAutocompleteUserOrganisation,
-  tags: ['autodocs'],
+  tags: ["autodocs"],
   argTypes: {
     ...addSubcomponentsArgTypes([FSAutocompleteField, VAutocomplete], FSAutocompleteUserOrganisation),
     ...addComponentEmits(FSAutocompleteUserOrganisation),

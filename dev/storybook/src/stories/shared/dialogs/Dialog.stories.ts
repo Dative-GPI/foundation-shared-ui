@@ -1,6 +1,6 @@
 import { h } from "vue";
-import type { Meta, StoryObj } from '@storybook/vue3-vite';
-import { addComponentEmits, addSubcomponentsArgTypes } from '@/utils/properties';
+import type { Meta, StoryObj } from "@storybook/vue3-vite";
+import { addComponentEmits, addSubcomponentsArgTypes } from "@/utils/properties";
 
 import FSDialogContent from "@dative-gpi/foundation-shared-components/components/FSDialogContent.vue";
 import FSDialog from "@dative-gpi/foundation-shared-components/components/FSDialog.vue";
@@ -26,9 +26,9 @@ import DialogFormRef from "./examples/DialogFormRef.vue";
 import DialogFormRefSource from "./examples/DialogFormRef.vue?raw";
 
 const meta: Meta<typeof FSDialog> = {
-  title: 'Shared/Components/Dialog',
+  title: "Shared/Components/Dialog",
   component: FSDialog,
-  tags: ['autodocs'],
+  tags: ["autodocs"],
   argTypes: {
     ...addSubcomponentsArgTypes([FSDialogContent], FSDialog),
     ...addComponentEmits(FSDialog),

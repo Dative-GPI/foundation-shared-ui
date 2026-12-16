@@ -24,21 +24,21 @@ export default defineComponent({
   name: "StatusRichCardFooter",
   setup() {
     const modelStatus = {
-          id: '1',
-          label: 'Status label',
-          index: 1,
-          showDefault: false
-        };
+      id: "1",
+      label: "Status label",
+      index: 1,
+      showDefault: false
+    };
     const statusGroup = {
-          label: '',
-          value: '70',
-          unit: '°C',
-          icon: 'mdi-thermometer',
-          color: '#E01515',
-          sourceTimestamp: 1726547886000,
-          enqueuedTimestamp: 1726547952000,
-          processedTimestamp: 1726547958156,
-        };
+      label: "",
+      value: "70",
+      unit: "°C",
+      icon: "mdi-thermometer",
+      color: "#E01515",
+      sourceTimestamp: 1726547886000,
+      enqueuedTimestamp: 1726547952000,
+      processedTimestamp: 1726547958156,
+    };
 
     return {
       modelStatus,

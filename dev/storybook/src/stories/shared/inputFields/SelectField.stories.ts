@@ -1,5 +1,5 @@
 import { h } from "vue";
-import type { Meta, StoryObj } from '@storybook/vue3-vite';
+import type { Meta, StoryObj } from "@storybook/vue3-vite";
 
 import FSSelectField from "@dative-gpi/foundation-shared-components/components/fields/FSSelectField.vue";
 
@@ -9,7 +9,7 @@ import SelectFieldRules from "./examples/SelectFieldRules.vue";
 import SelectFieldRulesSource from "./examples/SelectFieldRules.vue?raw";
 
 const meta = {
-  title: 'Shared/Components/Input fields/SelectField',
+  title: "Shared/Components/Input fields/SelectField",
   component: FSSelectField,
   args: {
     items: [
@@ -18,9 +18,9 @@ const meta = {
       { id: "3", label: "Option 3" }
     ]
   },
-  tags: ['autodocs'],
+  tags: ["autodocs"],
   argTypes: {
-    onClick: { action: 'clicked' }
+    onClick: { action: "clicked" }
   },
 } satisfies Meta<typeof FSSelectField>;
 

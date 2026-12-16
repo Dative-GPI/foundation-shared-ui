@@ -3,7 +3,7 @@ import { action } from "storybook/actions";
 
 import FSSimpleServiceAccountOrganisationsList from "@dative-gpi/foundation-core-components/components/lists/serviceAccountOrganisations/FSSimpleServiceAccountOrganisationsList.vue";
 import FSSimpleList from "@dative-gpi/foundation-shared-components/components/lists/FSSimpleList.vue";
-import { addComponentEmits, addSubcomponentsArgTypes } from '@/utils/properties';
+import { addComponentEmits, addSubcomponentsArgTypes } from "@/utils/properties";
 
 const meta: Meta<typeof FSSimpleServiceAccountOrganisationsList> = {
   title: "Core/Components/Lists/Simple Lists/SimpleServiceAccountOrganisationsList",

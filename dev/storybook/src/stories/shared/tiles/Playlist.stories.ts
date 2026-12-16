@@ -1,13 +1,13 @@
-import type { Meta, StoryObj } from '@storybook/vue3-vite';
-import { addComponentEmits, addSubcomponentsArgTypes } from '@/utils/properties';
+import type { Meta, StoryObj } from "@storybook/vue3-vite";
+import { addComponentEmits, addSubcomponentsArgTypes } from "@/utils/properties";
 
-import FSTile from '@dative-gpi/foundation-shared-components/components/tiles/FSTile.vue';
-import FSPlaylistTileUI from '@dative-gpi/foundation-shared-components/components/tiles/FSPlaylistTileUI.vue';
+import FSTile from "@dative-gpi/foundation-shared-components/components/tiles/FSTile.vue";
+import FSPlaylistTileUI from "@dative-gpi/foundation-shared-components/components/tiles/FSPlaylistTileUI.vue";
 
 const meta: Meta<typeof FSPlaylistTileUI> = {
-  title: 'Shared/Components/Tiles/Playlist',
+  title: "Shared/Components/Tiles/Playlist",
   component: FSPlaylistTileUI,
-  tags: ['autodocs'],
+  tags: ["autodocs"],
   argTypes: {
     ...addSubcomponentsArgTypes([FSTile], FSPlaylistTileUI),
     ...addComponentEmits(FSPlaylistTileUI),
@@ -32,7 +32,7 @@ export const Default: Story = {
   }),
   args: {
     modelValue: false,
-    label: 'Playlist test',
+    label: "Playlist test",
     dashboardsCount: 8,
     delay: 5000,
     looped: false,
@@ -54,7 +54,7 @@ export const Selectable: Story = {
   }),
   args: {
     modelValue: false,
-    label: 'Playlist selectable',
+    label: "Playlist selectable",
     dashboardsCount: 5,
     delay: 3000,
     looped: true,
@@ -77,7 +77,7 @@ export const SingleSelect: Story = {
   }),
   args: {
     modelValue: true,
-    label: 'Playlist single select',
+    label: "Playlist single select",
     dashboardsCount: 3,
     delay: 10000,
     looped: true,

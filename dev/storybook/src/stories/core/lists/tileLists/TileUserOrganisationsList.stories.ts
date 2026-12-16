@@ -1,17 +1,17 @@
-import type { Meta, StoryObj } from '@storybook/vue3-vite';
+import type { Meta, StoryObj } from "@storybook/vue3-vite";
 import { expect, fn } from "storybook/test";
 
 import { findTileCheckbox } from "../../../utils/selection";
 
-import { addComponentEmits, addSubcomponentsArgTypes } from '@/utils/properties';
+import { addComponentEmits, addSubcomponentsArgTypes } from "@/utils/properties";
 
-import FSTileList from '@dative-gpi/foundation-shared-components/components/lists/FSTileList.vue';
+import FSTileList from "@dative-gpi/foundation-shared-components/components/lists/FSTileList.vue";
 import FSTileUserOrganisationsList from "@dative-gpi/foundation-core-components/components/lists/userOrganisations/FSTileUserOrganisationsList.vue";
 
 const meta: Meta<typeof FSTileUserOrganisationsList> = {
-  title: 'Core/Components/Lists/Tile Lists/TileUserOrganisationsList',
+  title: "Core/Components/Lists/Tile Lists/TileUserOrganisationsList",
   component: FSTileUserOrganisationsList,
-  tags: ['autodocs'],
+  tags: ["autodocs"],
   argTypes: {
     ...addSubcomponentsArgTypes([FSTileList], FSTileUserOrganisationsList),
     ...addComponentEmits(FSTileUserOrganisationsList),

@@ -1,8 +1,8 @@
 import { h } from "vue";
-import type { Meta, StoryObj } from '@storybook/vue3-vite';
+import type { Meta, StoryObj } from "@storybook/vue3-vite";
 import { expect } from "storybook/test";
 
-import { addComponentEmits } from '@/utils/properties';
+import { addComponentEmits } from "@/utils/properties";
 
 import FSTermField from "@dative-gpi/foundation-shared-components/components/fields/FSTermField.vue";
 
@@ -12,18 +12,18 @@ import TermFieldEmptiedPart from "./examples/TermFieldEmptiedPart.vue";
 import TermFieldEmptiedPartSource from "./examples/TermFieldEmptiedPart.vue?raw";
 
 const meta = {
-  title: 'Shared/Components/Input fields/TermField',
+  title: "Shared/Components/Input fields/TermField",
   component: FSTermField,
   args: {
-    startDate: 'now - 1d',
-    endDate: 'now'
+    startDate: "now - 1d",
+    endDate: "now"
   },
-  tags: ['autodocs'],
+  tags: ["autodocs"],
   argTypes: {
     ...addComponentEmits(FSTermField),
     variant: {
-      control: { type: 'select' },
-      options: ['default', 'before-after']
+      control: { type: "select" },
+      options: ["default", "before-after"]
     }
   },
 } satisfies Meta<typeof FSTermField>;
@@ -34,7 +34,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
   args: {
-    variant: 'default'
+    variant: "default"
   },
   render: (args) => ({
     components: {

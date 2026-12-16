@@ -1,9 +1,9 @@
 import { h } from "vue";
-import type { Meta, StoryObj } from '@storybook/vue3-vite';
+import type { Meta, StoryObj } from "@storybook/vue3-vite";
 
-import { VDataTable } from 'vuetify/components';
+import { VDataTable } from "vuetify/components";
 import FSDataTableUI from "@dative-gpi/foundation-shared-components/components/lists/FSDataTableUI.vue";
-import { addComponentEmits, addSubcomponentsArgTypes } from '@/utils/properties';
+import { addComponentEmits, addSubcomponentsArgTypes } from "@/utils/properties";
 
 import DataTableRouterTest from "./examples/DataTableRouterTest.vue";
 import DataTableRouterTestSource from "./examples/DataTableRouterTest.vue?raw";
@@ -48,48 +48,6 @@ const items1 = Array.from(Array(80).keys()).map((i) => ({
   column4: i < 9 ? 1704067200000 : i < 13 ? 1704153600000 : i < 27 ? 1704240000000 : i < 36 ? 1704326400000 : i < 45 ? 1704412800000 : i < 54 ? 1704499200000 : i < 63 ? 1704585600000 : 1704672000000
 }));
 
-const items2 = Array.from(Array(25).keys()).map(i => ({
-  id: i.toString(),
-  column1: `${i}`,
-  column2: `${i}${String.fromCharCode(65 + i)}`,
-  column3: `${String.fromCharCode(65 + i)}`,
-  column4: (i % 5 !== 0) ? `${i}${String.fromCharCode(65 + i)}` : null
-}));
-
-const headers2 = [{
-  text: "Column 1 - sortable",
-  value: "column1",
-  index: 0,
-  hidden: false,
-  width: "100px",
-  sortable: true,
-  filterable: false
-}, {
-  text: "Column 2",
-  value: "column2",
-  index: 1,
-  hidden: false,
-  width: "80px",
-  sortable: true,
-  filterable: false
-}, {
-  text: "Column 3",
-  value: "column3",
-  index: 2,
-  hidden: false,
-  width: "120px",
-  sortable: true,
-  filterable: false
-}, {
-  text: "Column 4",
-  value: "column4",
-  index: 3,
-  hidden: false,
-  width: "120px",
-  sortable: true,
-  filterable: false
-}];
-
 const value1: string[] = [];
 const groupBy = {
   key: "column4",
@@ -97,13 +55,13 @@ const groupBy = {
 };
 
 const meta = {
-  title: 'Shared/Components/Lists/DataTable',
+  title: "Shared/Components/Lists/DataTable",
   component: FSDataTableUI,
   args: {
     headers: headers1,
     items: items1
   },
-  tags: ['autodocs'],
+  tags: ["autodocs"],
   argTypes: {
     ...addSubcomponentsArgTypes([VDataTable], FSDataTableUI),
     ...addComponentEmits(FSDataTableUI)
@@ -128,7 +86,7 @@ export const GroupBy: Story = {
     showSearch: false,
     disableIterator: true,
     groupBy: groupBy,
-    sneakyHeaders: ['column1']
+    sneakyHeaders: ["column1"]
   },
   render: (args) => ({
     components: { FSDataTableUI },
@@ -156,7 +114,7 @@ export const SortDraggable: Story = {
     items: items1,
     modelValue: value1,
     selectable: true,
-    sneakyHeaders: ['column1'],
+    sneakyHeaders: ["column1"],
     disableIterator: true,
     sortDraggable: true
   },
@@ -187,7 +145,7 @@ export const IncludeDraggable: Story = {
     modelValue: value1,
     selectable: false,
     showSearch: false,
-    sneakyHeaders: ['column1'],
+    sneakyHeaders: ["column1"],
     includeDraggable: true
   },
   render: (args) => ({
@@ -215,7 +173,7 @@ export const SelectableIncludeSortDraggable: Story = {
     items: items1,
     modelValue: value1,
     selectable: true,
-    sneakyHeaders: ['column1'],
+    sneakyHeaders: ["column1"],
     includeDraggable: true,
     sortDraggable: true
   },

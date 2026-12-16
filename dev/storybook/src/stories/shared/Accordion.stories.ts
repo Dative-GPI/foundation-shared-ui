@@ -1,10 +1,10 @@
 import { h } from "vue";
-import type { Meta, StoryObj } from '@storybook/vue3-vite';
+import type { Meta, StoryObj } from "@storybook/vue3-vite";
 
 import FSAccordion from "@dative-gpi/foundation-shared-components/components/FSAccordion.vue";
 import FSAccordionPanel from "@dative-gpi/foundation-shared-components/components/FSAccordionPanel.vue";
-import { addSubcomponentsArgTypes } from '@/utils/properties';
-import { VExpansionPanels } from 'vuetify/components';
+import { addSubcomponentsArgTypes } from "@/utils/properties";
+import { VExpansionPanels } from "vuetify/components";
 
 import AccordionSlotPanelOne from "./examples/AccordionSlotPanelOne.vue";
 import AccordionSlotPanelOneSource from "./examples/AccordionSlotPanelOne.vue?raw";
@@ -16,9 +16,9 @@ import AccordionPropPanelTwo from "./examples/AccordionPropPanelTwo.vue";
 import AccordionPropPanelTwoSource from "./examples/AccordionPropPanelTwo.vue?raw";
 
 const meta: Meta<typeof FSAccordion> = {
-  title: 'Shared/Components/Accordion',
+  title: "Shared/Components/Accordion",
   component: FSAccordion,
-  tags: ['autodocs'],
+  tags: ["autodocs"],
   argTypes: {
     ...addSubcomponentsArgTypes([VExpansionPanels], FSAccordion),
   },

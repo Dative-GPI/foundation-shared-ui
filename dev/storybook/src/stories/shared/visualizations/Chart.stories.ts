@@ -1,9 +1,9 @@
 import { h } from "vue";
-import type { Meta, StoryObj } from '@storybook/vue3-vite';
-import { addComponentEmits, addSubcomponentsArgTypes } from '@/utils/properties';
+import type { Meta, StoryObj } from "@storybook/vue3-vite";
+import { addComponentEmits, addSubcomponentsArgTypes } from "@/utils/properties";
 
-import FSChart from '@dative-gpi/foundation-shared-visualization/components/FSChart.vue';
-import FSCol from '@dative-gpi/foundation-shared-components/components/FSCol.vue';
+import FSChart from "@dative-gpi/foundation-shared-visualization/components/FSChart.vue";
+import FSCol from "@dative-gpi/foundation-shared-components/components/FSCol.vue";
 
 import ChartWithLegend from "./examples/ChartWithLegend.vue";
 import ChartWithLegendSource from "./examples/ChartWithLegend.vue?raw";
@@ -11,26 +11,26 @@ import ChartWithTooltip from "./examples/ChartWithTooltip.vue";
 import ChartWithTooltipSource from "./examples/ChartWithTooltip.vue?raw";
 
 const meta = {
-  title: 'Shared/Visualizations/Chart',
+  title: "Shared/Visualizations/Chart",
   component: FSChart,
   args: {
     option: {
       xAxis: {
-        type: 'category',
-        data: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']
+        type: "category",
+        data: ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
       },
       yAxis: {
-        type: 'value'
+        type: "value"
       },
       series: [
         {
           data: [120, 200, 150, 80, 70, 110, 130],
-          type: 'bar'
+          type: "bar"
         }
       ]
     }
   },
-  tags: ['autodocs'],
+  tags: ["autodocs"],
   argTypes: {
     ...addSubcomponentsArgTypes([FSCol], FSChart),
     ...addComponentEmits(FSChart),
@@ -53,10 +53,10 @@ export const Default: Story = {
 export const LineChart: Story = {
   args: {
     option: {
-      title: { text: 'Line Chart' },
-      xAxis: { type: 'category', data: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'] },
-      yAxis: { type: 'value' },
-      series: [{ data: [820, 932, 901, 934, 1290, 1330], type: 'line', smooth: true }]
+      title: { text: "Line Chart" },
+      xAxis: { type: "category", data: ["Jan", "Feb", "Mar", "Apr", "May", "Jun"] },
+      yAxis: { type: "value" },
+      series: [{ data: [820, 932, 901, 934, 1290, 1330], type: "line", smooth: true }]
     }
   },
   render: (args) => ({
@@ -71,17 +71,17 @@ export const LineChart: Story = {
 export const PieChart: Story = {
   args: {
     option: {
-      title: { text: 'Pie Chart', left: 'center' },
-      tooltip: { trigger: 'item' },
+      title: { text: "Pie Chart", left: "center" },
+      tooltip: { trigger: "item" },
       series: [{
-        type: 'pie',
-        radius: '50%',
+        type: "pie",
+        radius: "50%",
         data: [
-          { value: 1048, name: 'Search Engine' },
-          { value: 735, name: 'Direct' },
-          { value: 580, name: 'Email' },
-          { value: 484, name: 'Union Ads' },
-          { value: 300, name: 'Video Ads' }
+          { value: 1048, name: "Search Engine" },
+          { value: 735, name: "Direct" },
+          { value: 580, name: "Email" },
+          { value: 484, name: "Union Ads" },
+          { value: 300, name: "Video Ads" }
         ]
       }]
     }
@@ -98,14 +98,14 @@ export const PieChart: Story = {
 export const MultiSeries: Story = {
   args: {
     option: {
-      title: { text: 'Multi-Series' },
-      tooltip: { trigger: 'axis' },
-      legend: { data: ['Email', 'Union Ads'] },
-      xAxis: { type: 'category', data: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'] },
-      yAxis: { type: 'value' },
+      title: { text: "Multi-Series" },
+      tooltip: { trigger: "axis" },
+      legend: { data: ["Email", "Union Ads"] },
+      xAxis: { type: "category", data: ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"] },
+      yAxis: { type: "value" },
       series: [
-        { name: 'Email', type: 'line', data: [120, 132, 101, 134, 90, 230, 210] },
-        { name: 'Union Ads', type: 'line', data: [220, 182, 191, 234, 290, 330, 310] }
+        { name: "Email", type: "line", data: [120, 132, 101, 134, 90, 230, 210] },
+        { name: "Union Ads", type: "line", data: [220, 182, 191, 234, 290, 330, 310] }
       ]
     }
   },

@@ -1,4 +1,4 @@
-import { LegalInformationDetails } from "@dative-gpi/foundation-shared-domain/models";
+import type { LegalInformationDetails } from "@dative-gpi/foundation-shared-domain/models";
 
 export const LEGAL_INFORMATIONS: LegalInformationDetails = {
    id: "1",

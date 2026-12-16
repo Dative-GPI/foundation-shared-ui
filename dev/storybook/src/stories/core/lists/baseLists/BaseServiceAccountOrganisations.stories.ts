@@ -1,17 +1,17 @@
-import type { Meta, StoryObj } from '@storybook/vue3-vite';
+import type { Meta, StoryObj } from "@storybook/vue3-vite";
 
 import FSBaseServiceAccountOrganisationsList from "@dative-gpi/foundation-core-components/components/lists/serviceAccountOrganisations/FSBaseServiceAccountOrganisationsList.vue";
-import FSDataTable from '@dative-gpi/foundation-core-components/components/lists/FSDataTable.vue';
+import FSDataTable from "@dative-gpi/foundation-core-components/components/lists/FSDataTable.vue";
 
 const meta: Meta<typeof FSBaseServiceAccountOrganisationsList> = {
-  title: 'Core/Components/Lists/Base Lists/BaseServiceAccountOrganisationsList',
+  title: "Core/Components/Lists/Base Lists/BaseServiceAccountOrganisationsList",
   component: FSBaseServiceAccountOrganisationsList,
   subcomponents: { FSDataTable },
-  tags: ['autodocs'],
+  tags: ["autodocs"],
   argTypes: {
     tableCode: {
-      control: 'select',
-      options: ['serviceAccountOrganisations1'],
+      control: "select",
+      options: ["serviceAccountOrganisations1"],
     }
   },
 };
@@ -33,7 +33,7 @@ export const Default: Story = {
     `,
   }),
   args: {
-    tableCode: 'serviceAccountOrganisations1',
+    tableCode: "serviceAccountOrganisations1",
     modelValue: [],
   },
 };

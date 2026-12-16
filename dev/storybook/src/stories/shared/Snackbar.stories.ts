@@ -1,8 +1,8 @@
 import { h } from "vue";
-import type { Meta, StoryObj } from '@storybook/vue3-vite';
-import { addComponentEmits, addSubcomponentsArgTypes } from '@/utils/properties';
+import type { Meta, StoryObj } from "@storybook/vue3-vite";
+import { addComponentEmits, addSubcomponentsArgTypes } from "@/utils/properties";
 
-import { VSnackbar } from 'vuetify/components';
+import { VSnackbar } from "vuetify/components";
 import FSSnackbar from "@dative-gpi/foundation-shared-components/components/FSSnackbar.vue";
 
 import SnackbarVariations from "./examples/SnackbarVariations.vue";
@@ -15,9 +15,9 @@ import SnackbarMultiLine from "./examples/SnackbarMultiLine.vue";
 import SnackbarMultiLineSource from "./examples/SnackbarMultiLine.vue?raw";
 
 const meta: Meta<typeof FSSnackbar> = {
-  title: 'Shared/Components/Snackbar',
+  title: "Shared/Components/Snackbar",
   component: FSSnackbar,
-  tags: ['autodocs'],
+  tags: ["autodocs"],
   argTypes: {
     ...addSubcomponentsArgTypes([VSnackbar], FSSnackbar),
     ...addComponentEmits(FSSnackbar),

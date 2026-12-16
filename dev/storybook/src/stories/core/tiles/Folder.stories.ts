@@ -1,5 +1,5 @@
 import { h } from "vue";
-import type { Meta, StoryObj } from '@storybook/vue3-vite';
+import type { Meta, StoryObj } from "@storybook/vue3-vite";
 import { expect, fn } from "storybook/test";
 
 import { findTileCheckbox } from "../../utils/selection";
@@ -10,14 +10,14 @@ import FolderVariations from "./examples/FolderVariations.vue";
 import FolderVariationsSource from "./examples/FolderVariations.vue?raw";
 
 const meta = {
-  title: 'Core/Components/Tiles/Folder',
+  title: "Core/Components/Tiles/Folder",
   component: FSFolderTile,
   args: {
     folderId: "1"
   },
-  tags: ['autodocs'],
+  tags: ["autodocs"],
   argTypes: {
-    onClick: { action: 'clicked' }
+    onClick: { action: "clicked" }
   },
 } satisfies Meta<typeof FSFolderTile>;
 

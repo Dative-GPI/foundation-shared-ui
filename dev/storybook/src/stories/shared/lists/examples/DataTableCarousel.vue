@@ -89,72 +89,72 @@ export default defineComponent({
     }]);
     const modelValue = ref<string[]>([]);
     const items = Array.from(Array(20).keys()).map((i) => ({
-          id: i.toString(),
-          column1: `Row ${i} - Column 1`,
-          column2: `Row ${i} - Column 2`,
-          column3: `Row ${i} - Column 3`,
-          column4: `Row ${i} - Column 4`,
-          column5: `Row ${i} - Column 5`,
-          column6: `Row ${i} - Column 6`,
-          column7: `Row ${i} - Column 7`,
-          column8: `Row ${i} - Column 8`,
-          modelStatuses: [{
-            id: "1",
-            modelId: "1",
-            dataCategoryId: "1",
-            dataCategoryLabel: "Category 1",
-            dataDefinitionId: "1",
-            dataDefinitionLabel: "Definition 1",
-            label: "Status 1",
-            index: 0,
-            lifetime: 24 * 3600,
-            timeToLive: 7 * 24 * 3600,
-            showDefault: true,
-            iconDefault: "mdi-power-standby",
-            colorDefault: "#E3E3E3"
-          }, {
-            id: "2",
-            modelId: "1",
-            dataCategoryId: "1",
-            dataCategoryLabel: "Category 1",
-            dataDefinitionId: "2",
-            dataDefinitionLabel: "Definition 2",
-            label: "Status 2",
-            index: 0,
-            lifetime: 24 * 3600,
-            timeToLive: 7 * 24 * 3600,
-            showDefault: true,
-            iconDefault: "mdi-thermometer-probe",
-            colorDefault: "#E3E3E3"
-          }],
-          status: {
-            id: "1",
-            statuses: [{
-              modelStatusId: "1",
-              statusGroups: [{
-                sourceTimestamp: (new Date()).toISOString(),
-                enqueuedTimestamp: (new Date()).toISOString(),
-                processedTimestamp: (new Date()).toISOString(),
-                value: "On",
-                label: "",
-                icon: "mdi-power-standby",
-                color: "#33FF33"
-              }]
-            }, {
-              modelStatusId: "2",
-              statusGroups: Array.from(Array(5).keys()).map((i) => ({
-                sourceTimestamp: (new Date()).toISOString(),
-                enqueuedTimestamp: (new Date()).toISOString(),
-                processedTimestamp: (new Date()).toISOString(),
-                groupByValue: (i + 1).toString(),
-                value: (i * 100).toString(),
-                label: "",
-                icon: "mdi-thermometer-probe",
-                color: "#33FF33"
-              }))
-            }]
-          }
-        }));
+      id: i.toString(),
+      column1: `Row ${i} - Column 1`,
+      column2: `Row ${i} - Column 2`,
+      column3: `Row ${i} - Column 3`,
+      column4: `Row ${i} - Column 4`,
+      column5: `Row ${i} - Column 5`,
+      column6: `Row ${i} - Column 6`,
+      column7: `Row ${i} - Column 7`,
+      column8: `Row ${i} - Column 8`,
+      modelStatuses: [{
+        id: "1",
+        modelId: "1",
+        dataCategoryId: "1",
+        dataCategoryLabel: "Category 1",
+        dataDefinitionId: "1",
+        dataDefinitionLabel: "Definition 1",
+        label: "Status 1",
+        index: 0,
+        lifetime: 24 * 3600,
+        timeToLive: 7 * 24 * 3600,
+        showDefault: true,
+        iconDefault: "mdi-power-standby",
+        colorDefault: "#E3E3E3"
+      }, {
+        id: "2",
+        modelId: "1",
+        dataCategoryId: "1",
+        dataCategoryLabel: "Category 1",
+        dataDefinitionId: "2",
+        dataDefinitionLabel: "Definition 2",
+        label: "Status 2",
+        index: 0,
+        lifetime: 24 * 3600,
+        timeToLive: 7 * 24 * 3600,
+        showDefault: true,
+        iconDefault: "mdi-thermometer-probe",
+        colorDefault: "#E3E3E3"
+      }],
+      status: {
+        id: "1",
+        statuses: [{
+          modelStatusId: "1",
+          statusGroups: [{
+            sourceTimestamp: (new Date()).toISOString(),
+            enqueuedTimestamp: (new Date()).toISOString(),
+            processedTimestamp: (new Date()).toISOString(),
+            value: "On",
+            label: "",
+            icon: "mdi-power-standby",
+            color: "#33FF33"
+          }]
+        }, {
+          modelStatusId: "2",
+          statusGroups: Array.from(Array(5).keys()).map((i) => ({
+            sourceTimestamp: (new Date()).toISOString(),
+            enqueuedTimestamp: (new Date()).toISOString(),
+            processedTimestamp: (new Date()).toISOString(),
+            groupByValue: (i + 1).toString(),
+            value: (i * 100).toString(),
+            label: "",
+            icon: "mdi-thermometer-probe",
+            color: "#33FF33"
+          }))
+        }]
+      }
+    }));
 
     return {
       headers,

@@ -1,29 +1,29 @@
 import { h } from "vue";
-import type { Meta, StoryObj } from '@storybook/vue3-vite';
+import type { Meta, StoryObj } from "@storybook/vue3-vite";
 import { expect, fn, waitFor } from "storybook/test";
 
 import { findPlayButton, spyOnPlayback } from "../utils/playback";
-import { ref } from 'vue';
+import { ref } from "vue";
 
 import FSCol from "@dative-gpi/foundation-shared-components/components/FSCol.vue";
-import FSButton from '@dative-gpi/foundation-shared-components/components/FSButton.vue';
+import FSButton from "@dative-gpi/foundation-shared-components/components/FSButton.vue";
 import FSInstantPicker from "@dative-gpi/foundation-shared-components/components/FSInstantPicker.vue";
 
 import InstantPickerWithRefresh from "./examples/InstantPickerWithRefresh.vue";
 import InstantPickerWithRefreshSource from "./examples/InstantPickerWithRefresh.vue?raw";
 
 const meta = {
-  title: 'Shared/Components/InstantPicker',
+  title: "Shared/Components/InstantPicker",
   component: FSInstantPicker,
   args: {
-    startDate: 'now - 3d',
-    endDate: 'now'
+    startDate: "now - 3d",
+    endDate: "now"
   },
-  tags: ['autodocs'],
+  tags: ["autodocs"],
   argTypes: {
-    'onUpdate:startDate': { action: 'update:startDate' },
-    'onUpdate:endDate': { action: 'update:endDate' },
-    'onUpdate:modelValue': { action: 'update:modelValue' },
+    "onUpdate:startDate": { action: "update:startDate" },
+    "onUpdate:endDate": { action: "update:endDate" },
+    "onUpdate:modelValue": { action: "update:modelValue" },
   },
 } satisfies Meta<typeof FSInstantPicker>;
 

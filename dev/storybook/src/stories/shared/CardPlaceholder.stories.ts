@@ -1,5 +1,5 @@
 import { h } from "vue";
-import type { Meta, StoryObj } from '@storybook/vue3-vite';
+import type { Meta, StoryObj } from "@storybook/vue3-vite";
 
 import FSCardPlaceholder from "@dative-gpi/foundation-shared-components/components/FSCardPlaceholder.vue";
 
@@ -7,11 +7,11 @@ import CardPlaceholderVariations from "./examples/CardPlaceholderVariations.vue"
 import CardPlaceholderVariationsSource from "./examples/CardPlaceholderVariations.vue?raw";
 
 const meta = {
-  title: 'Shared/Components/CardPlaceholder',
+  title: "Shared/Components/CardPlaceholder",
   component: FSCardPlaceholder,
-  tags: ['autodocs'],
+  tags: ["autodocs"],
   argTypes: {
-    onClick: { action: 'clicked' }
+    onClick: { action: "clicked" }
   },
 } satisfies Meta<typeof FSCardPlaceholder>;
 

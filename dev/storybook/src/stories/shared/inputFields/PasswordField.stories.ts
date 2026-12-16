@@ -1,5 +1,5 @@
 import { h } from "vue";
-import type { Meta, StoryObj } from '@storybook/vue3-vite';
+import type { Meta, StoryObj } from "@storybook/vue3-vite";
 import { expect, fn } from "storybook/test";
 
 import FSPasswordField from "@dative-gpi/foundation-shared-components/components/fields/FSPasswordField.vue";
@@ -10,11 +10,11 @@ import PasswordFieldRules from "./examples/PasswordFieldRules.vue";
 import PasswordFieldRulesSource from "./examples/PasswordFieldRules.vue?raw";
 
 const meta = {
-  title: 'Shared/Components/Input fields/PasswordField',
+  title: "Shared/Components/Input fields/PasswordField",
   component: FSPasswordField,
-  tags: ['autodocs'],
+  tags: ["autodocs"],
   argTypes: {
-    onClick: { action: 'clicked' }
+    onClick: { action: "clicked" }
   },
 } satisfies Meta<typeof FSPasswordField>;
 

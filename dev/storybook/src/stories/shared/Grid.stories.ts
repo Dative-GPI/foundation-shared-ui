@@ -1,5 +1,5 @@
 import { h } from "vue";
-import type { Meta, StoryObj } from '@storybook/vue3-vite';
+import type { Meta, StoryObj } from "@storybook/vue3-vite";
 
 import FSGrid from "@dative-gpi/foundation-shared-components/components/FSGrid.vue";
 
@@ -7,11 +7,11 @@ import GridVariations from "./examples/GridVariations.vue";
 import GridVariationsSource from "./examples/GridVariations.vue?raw";
 
 const meta = {
-  title: 'Shared/Components/Lists/Grid',
+  title: "Shared/Components/Lists/Grid",
   component: FSGrid,
-  tags: ['autodocs'],
+  tags: ["autodocs"],
   argTypes: {
-    onClick: { action: 'clicked' }
+    onClick: { action: "clicked" }
   },
 } satisfies Meta<typeof FSGrid>;
 

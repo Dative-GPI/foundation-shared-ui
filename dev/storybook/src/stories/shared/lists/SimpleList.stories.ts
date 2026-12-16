@@ -1,12 +1,11 @@
-import { ref, watch } from 'vue';
-import type { Meta, StoryObj } from '@storybook/vue3-vite';
+import type { Meta, StoryObj } from "@storybook/vue3-vite";
 
 import FSSimpleList from "@dative-gpi/foundation-shared-components/components/lists/FSSimpleList.vue";
 
 const meta = {
-  title: 'Shared/Components/Lists/SimpleList',
+  title: "Shared/Components/Lists/SimpleList",
   component: FSSimpleList,
-  tags: ['autodocs'],
+  tags: ["autodocs"],
 } satisfies Meta<typeof FSSimpleList>;
 
 export default meta;
@@ -36,8 +35,8 @@ const BaseStory: Story = {
       },
     ],
     tileProps: (item) => ({
-      leftColor: item.id == "1" ? "red" : null,
-      bottomColor: item.id == "3" ? "blue" : null,
+      leftColor: item.id === "1" ? "red" : null,
+      bottomColor: item.id === "3" ? "blue" : null,
     })
   },
   render: (args) => ({

@@ -1,15 +1,15 @@
-import type { Meta, StoryObj } from '@storybook/vue3-vite';
-import { addComponentEmits, addSubcomponentsArgTypes } from '@/utils/properties';
+import type { Meta, StoryObj } from "@storybook/vue3-vite";
+import { addComponentEmits, addSubcomponentsArgTypes } from "@/utils/properties";
 
 import FSTileList from "@dative-gpi/foundation-shared-components/components/lists/FSTileList.vue";
 import FSSimpleTileUI from "@dative-gpi/foundation-shared-components/components/tiles/FSSimpleTileUI.vue";
-import { ref } from 'vue';
-import { ColorEnum } from '@dative-gpi/foundation-shared-components/models';
+import { ref } from "vue";
+import { ColorEnum } from "@dative-gpi/foundation-shared-components/models";
 
 const meta: Meta<typeof FSTileList> = {
-  title: 'Shared/Components/Lists/TileList',
+  title: "Shared/Components/Lists/TileList",
   component: FSTileList,
-  tags: ['autodocs'],
+  tags: ["autodocs"],
   argTypes: {
     ...addSubcomponentsArgTypes([FSSimpleTileUI], FSTileList),
     ...addComponentEmits(FSTileList),

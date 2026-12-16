@@ -1,11 +1,11 @@
 import { h } from "vue";
-import type { Meta, StoryObj } from '@storybook/vue3-vite';
+import type { Meta, StoryObj } from "@storybook/vue3-vite";
 import { expect, fn } from "storybook/test";
 
 import FSCard from "@dative-gpi/foundation-shared-components/components/FSCard.vue";
 import FSSpan from "@dative-gpi/foundation-shared-components/components/FSSpan.vue";
-import { CardVariants } from '@dative-gpi/foundation-shared-components/models';
-import { addComponentEmits } from '@/utils/properties';
+import { CardVariants } from "@dative-gpi/foundation-shared-components/models";
+import { addComponentEmits } from "@/utils/properties";
 
 import CardDefault from "./examples/CardDefault.vue";
 import CardDefaultSource from "./examples/CardDefault.vue?raw";
@@ -15,17 +15,17 @@ import CardClickables from "./examples/CardClickables.vue";
 import CardClickablesSource from "./examples/CardClickables.vue?raw";
 
 const meta = {
-  title: 'Shared/Components/Card',
+  title: "Shared/Components/Card",
   component: FSCard,
-  tags: ['autodocs'],
+  tags: ["autodocs"],
   argTypes: {
     variant: {
-      control: { type: 'select' },
+      control: { type: "select" },
       options: [CardVariants.Standard, CardVariants.Background, CardVariants.Gradient, CardVariants.Full],
-      description: 'Mode of the agenda view',
+      description: "Mode of the agenda view",
     },
     clickable: {
-      control: { type: 'boolean' }
+      control: { type: "boolean" }
     },
     ...addComponentEmits(FSCard)
   },

@@ -1,15 +1,15 @@
-import type { Meta, StoryObj } from '@storybook/vue3-vite';
-import { defineComponent } from 'vue';
+import type { Meta, StoryObj } from "@storybook/vue3-vite";
+import { defineComponent } from "vue";
 
-import { addComponentEmits } from '@/utils/properties';
+import { addComponentEmits } from "@/utils/properties";
 
 import FSPoliciesValidationField from "@dative-gpi/foundation-shared-components/components/fields/FSPoliciesValidationField.vue";
-import FSForm from '@dative-gpi/foundation-shared-components/components/FSForm.vue';
+import FSForm from "@dative-gpi/foundation-shared-components/components/FSForm.vue";
 
 const meta = {
-  title: 'Shared/Components/PoliciesValidationField',
+  title: "Shared/Components/PoliciesValidationField",
   component: FSPoliciesValidationField,
-  tags: ['autodocs'],
+  tags: ["autodocs"],
   argTypes: {
     ...addComponentEmits(FSPoliciesValidationField)
   },

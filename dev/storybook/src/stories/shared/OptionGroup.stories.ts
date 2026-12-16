@@ -1,5 +1,5 @@
 import { h } from "vue";
-import type { Meta, StoryObj } from '@storybook/vue3-vite';
+import type { Meta, StoryObj } from "@storybook/vue3-vite";
 
 import FSOptionGroup from "@dative-gpi/foundation-shared-components/components/FSOptionGroup.vue";
 
@@ -7,11 +7,11 @@ import OptionGroupVariations from "./examples/OptionGroupVariations.vue";
 import OptionGroupVariationsSource from "./examples/OptionGroupVariations.vue?raw";
 
 const meta = {
-  title: 'Shared/Components/OptionGroup',
+  title: "Shared/Components/OptionGroup",
   component: FSOptionGroup,
-  tags: ['autodocs'],
+  tags: ["autodocs"],
   argTypes: {
-    onClick: { action: 'clicked' }
+    onClick: { action: "clicked" }
   }
 } satisfies Meta<typeof FSOptionGroup>;
 

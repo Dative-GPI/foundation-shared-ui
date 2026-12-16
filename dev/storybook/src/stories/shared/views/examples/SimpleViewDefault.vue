@@ -25,6 +25,7 @@
           <FSCol>
             <FSLoader
               v-for="j in 4"
+              :key="j"
               variant="text-body"
             />
           </FSCol>
@@ -41,9 +42,9 @@ export default defineComponent({
   name: "SimpleViewDefault",
   setup() {
     const breadcrumbs = [
-          { title: 'Lorem', to: '/' },
-          { title: 'MIZAR CDC', disabled: true }
-        ];
+      { title: "Lorem", to: "/" },
+      { title: "MIZAR CDC", disabled: true }
+    ];
 
     return {
       breadcrumbs

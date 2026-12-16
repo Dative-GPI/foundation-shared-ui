@@ -1,10 +1,10 @@
 import { h } from "vue";
-import type { Meta, StoryObj } from '@storybook/vue3-vite';
-import { addComponentEmits, addSubcomponentsArgTypes } from '@/utils/properties';
+import type { Meta, StoryObj } from "@storybook/vue3-vite";
+import { addComponentEmits, addSubcomponentsArgTypes } from "@/utils/properties";
 
-import { EntityType } from '@dative-gpi/foundation-shared-domain/enums';
+import { EntityType } from "@dative-gpi/foundation-shared-domain/enums";
 
-import FSBaseEntitiesList from '@dative-gpi/foundation-core-components/components/entities/FSBaseEntitiesList.vue';
+import FSBaseEntitiesList from "@dative-gpi/foundation-core-components/components/entities/FSBaseEntitiesList.vue";
 import FSSelectEntitiesList from "@dative-gpi/foundation-core-components/components/entities/FSSelectEntitiesList.vue";
 
 import SelectEntitiesListDeviceOrganisations from "./examples/SelectEntitiesListDeviceOrganisations.vue";
@@ -17,9 +17,9 @@ import SelectEntitiesListDialogSubgroupings from "./examples/SelectEntitiesListD
 import SelectEntitiesListDialogSubgroupingsSource from "./examples/SelectEntitiesListDialogSubgroupings.vue?raw";
 
 const meta: Meta<typeof FSSelectEntitiesList> = {
-  title: 'Core/Components/Lists/SelectEntitiesList',
+  title: "Core/Components/Lists/SelectEntitiesList",
   component: FSSelectEntitiesList,
-  tags: ['autodocs'],
+  tags: ["autodocs"],
   argTypes: {
     ...addSubcomponentsArgTypes([FSBaseEntitiesList], FSSelectEntitiesList),
     ...addComponentEmits(FSSelectEntitiesList),

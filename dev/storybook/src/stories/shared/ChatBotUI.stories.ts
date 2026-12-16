@@ -1,5 +1,5 @@
-import type { Meta, StoryObj } from '@storybook/vue3-vite';
-import { addComponentEmits, addSubcomponentsArgTypes } from '@/utils/properties';
+import type { Meta, StoryObj } from "@storybook/vue3-vite";
+import { addComponentEmits, addSubcomponentsArgTypes } from "@/utils/properties";
 
 import FSChatBotUI from "@dative-gpi/foundation-shared-components/components/chatbot/FSChatBotUI.vue";
 import FSCard from "@dative-gpi/foundation-shared-components/components/FSCard.vue";
@@ -7,9 +7,9 @@ import FSCard from "@dative-gpi/foundation-shared-components/components/FSCard.v
 import { ChatbotEventType } from "@dative-gpi/foundation-shared-components/models";
 
 const meta: Meta<typeof FSChatBotUI> = {
-  title: 'Shared/Components/ChatBot/ChatBotUI',
+  title: "Shared/Components/ChatBot/ChatBotUI",
   component: FSChatBotUI,
-  tags: ['autodocs'],
+  tags: ["autodocs"],
   argTypes: {
     ...addSubcomponentsArgTypes([FSCard], FSChatBotUI),
     ...addComponentEmits(FSChatBotUI),

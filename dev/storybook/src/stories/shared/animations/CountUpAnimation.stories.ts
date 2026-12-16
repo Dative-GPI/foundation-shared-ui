@@ -1,9 +1,8 @@
 import type { Meta, StoryObj } from "@storybook/vue3-vite";
-import { defineComponent, toRefs, ref, onMounted, onBeforeUnmount, type ComponentPublicInstance, watch } from "vue";
+import { defineComponent, toRefs, ref, type ComponentPublicInstance } from "vue";
 import { expect, spyOn } from "storybook/test";
 
 import { useCountUp } from "@dative-gpi/foundation-shared-components/composables";
-import { useElementVisibility } from "@dative-gpi/foundation-shared-components/composables";
 import FSCol from "@dative-gpi/foundation-shared-components/components/FSCol.vue";
 import FSText from "@dative-gpi/foundation-shared-components/components/FSText.vue";
 
@@ -119,7 +118,7 @@ export const StartOnVisible: Story = {
   play: async () => {
     await expect(visibleLog).not.toHaveBeenCalled();
   },
-  render: (args) => ({
+  render: () => ({
     components: { FSCol, FSText },
     props: {
       value: { 

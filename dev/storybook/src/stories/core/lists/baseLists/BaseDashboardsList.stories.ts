@@ -1,16 +1,16 @@
-import type { Meta, StoryObj } from '@storybook/vue3-vite';
+import type { Meta, StoryObj } from "@storybook/vue3-vite";
 
-import { addComponentEmits, addSubcomponentsArgTypes } from '@/utils/properties';
+import { addComponentEmits, addSubcomponentsArgTypes } from "@/utils/properties";
 
 import FSBaseDashboardsList from "@dative-gpi/foundation-core-components/components/lists/dashboards/FSBaseDashboardsList.vue";
 import FSBaseDashboardsExplorer from "@dative-gpi/foundation-core-components/components/explorers/FSBaseDashboardsExplorer.vue";
-import FSDataTable from '@dative-gpi/foundation-core-components/components/lists/FSDataTable.vue';
-import FSDataTableUI from '@dative-gpi/foundation-shared-components/components/lists/FSDataTableUI.vue';
+import FSDataTable from "@dative-gpi/foundation-core-components/components/lists/FSDataTable.vue";
+import FSDataTableUI from "@dative-gpi/foundation-shared-components/components/lists/FSDataTableUI.vue";
 
 const meta: Meta<typeof FSBaseDashboardsList> = {
-  title: 'Core/Components/Lists/Base Lists/BaseDashboardsList',
+  title: "Core/Components/Lists/Base Lists/BaseDashboardsList",
   component: FSBaseDashboardsList,
-  tags: ['autodocs'],
+  tags: ["autodocs"],
   argTypes: {
     ...addSubcomponentsArgTypes([FSBaseDashboardsExplorer, FSDataTable, FSDataTableUI], FSBaseDashboardsList),
     ...addComponentEmits(FSBaseDashboardsList),
@@ -39,6 +39,6 @@ export const Default: Story = {
   }),
   args: {
     modelValue: [],
-    tableCode: 'dashboardsExplorer1'
+    tableCode: "dashboardsExplorer1"
   },
 };

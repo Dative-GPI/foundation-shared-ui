@@ -1,5 +1,5 @@
 import { h } from "vue";
-import type { Meta, StoryObj } from '@storybook/vue3-vite';
+import type { Meta, StoryObj } from "@storybook/vue3-vite";
 
 import FSToggleSet from "@dative-gpi/foundation-shared-components/components/FSToggleSet.vue";
 
@@ -7,11 +7,11 @@ import ToggleSetVariations from "./examples/ToggleSetVariations.vue";
 import ToggleSetVariationsSource from "./examples/ToggleSetVariations.vue?raw";
 
 const meta = {
-  title: 'Shared/Components/ToggleSet',
+  title: "Shared/Components/ToggleSet",
   component: FSToggleSet,
-  tags: ['autodocs'],
+  tags: ["autodocs"],
   argTypes: {
-    onClick: { action: 'clicked' }
+    onClick: { action: "clicked" }
   }
 } satisfies Meta<typeof FSToggleSet>;
 

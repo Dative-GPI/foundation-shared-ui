@@ -1,5 +1,5 @@
 import { h } from "vue";
-import type { Meta, StoryObj } from '@storybook/vue3-vite';
+import type { Meta, StoryObj } from "@storybook/vue3-vite";
 
 import FSAutocompleteLanguage from "@dative-gpi/foundation-shared-components/components/autocompletes/FSAutocompleteLanguage.vue";
 
@@ -7,11 +7,11 @@ import AutocompleteLanguageVariations from "./examples/AutocompleteLanguageVaria
 import AutocompleteLanguageVariationsSource from "./examples/AutocompleteLanguageVariations.vue?raw";
 
 const meta = {
-  title: 'Shared/Components/Autocompletes/AutocompleteLanguage',
+  title: "Shared/Components/Autocompletes/AutocompleteLanguage",
   component: FSAutocompleteLanguage,
-  tags: ['autodocs'],
+  tags: ["autodocs"],
   argTypes: {
-    onClick: { action: 'clicked' }
+    onClick: { action: "clicked" }
   },
 } satisfies Meta<typeof FSAutocompleteLanguage>;
 

@@ -1,5 +1,5 @@
 import { h } from "vue";
-import type { Meta, StoryObj } from '@storybook/vue3-vite';
+import type { Meta, StoryObj } from "@storybook/vue3-vite";
 
 import FSTabs from "@dative-gpi/foundation-shared-components/components/FSTabs.vue";
 import FSTab from "@dative-gpi/foundation-shared-components/components/FSTab.vue";
@@ -12,11 +12,11 @@ import TabsErrors from "./examples/TabsErrors.vue";
 import TabsErrorsSource from "./examples/TabsErrors.vue?raw";
 
 const meta = {
-  title: 'Shared/Components/Tabs',
+  title: "Shared/Components/Tabs",
   component: FSTabs,
-  tags: ['autodocs'],
+  tags: ["autodocs"],
   argTypes: {
-    onClick: { action: 'clicked' }
+    onClick: { action: "clicked" }
   }
 } satisfies Meta<typeof FSTabs>;
 

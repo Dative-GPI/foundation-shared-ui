@@ -1,15 +1,15 @@
-import type { Meta, StoryObj } from '@storybook/vue3-vite';
+import type { Meta, StoryObj } from "@storybook/vue3-vite";
 
 import FSProgressBar from "@dative-gpi/foundation-shared-components/components/FSProgressBar.vue";
 
 const meta = {
-  title: 'Shared/Components/ProgressBar',
+  title: "Shared/Components/ProgressBar",
   component: FSProgressBar,
-  tags: ['autodocs'],
+  tags: ["autodocs"],
   argTypes: {
     valueFormat: {
-      control: 'radio',
-      options: ['percentage', 'raw']
+      control: "radio",
+      options: ["percentage", "raw"]
     }
   },
 } satisfies Meta<typeof FSProgressBar>;
@@ -41,7 +41,7 @@ export const Interval: Story = {
     modelValue: -0.6,
     min: -1,
     max: 1,
-    valueFormat: 'raw',
+    valueFormat: "raw",
     showValue: true,
     labels: [{ value: -1 }, { value: 0 }, { value: 1 }],
   },

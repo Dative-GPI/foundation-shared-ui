@@ -1,18 +1,17 @@
-import type { Meta, StoryObj } from '@storybook/vue3-vite';
+import type { Meta, StoryObj } from "@storybook/vue3-vite";
 
-import { addComponentEmits, addSubcomponentsArgTypes } from '@/utils/properties';
+import { addComponentEmits, addSubcomponentsArgTypes } from "@/utils/properties";
 
-import { SUBGROUPINGS } from '@/mocks/subgroupings.mock';
+import { SUBGROUPINGS } from "@/mocks/subgroupings.mock";
 
 import FSSubgroupingChip from "@dative-gpi/foundation-shared-components/components/FSSubgroupingChip.vue";
-import FSText from "@dative-gpi/foundation-shared-components/components/FSText.vue";
-import FSChip from '@dative-gpi/foundation-shared-components/components/FSChip.vue';
+import FSChip from "@dative-gpi/foundation-shared-components/components/FSChip.vue";
 
 const meta = {
-  title: 'Shared/Components/SubgroupingChip',
+  title: "Shared/Components/SubgroupingChip",
   component: FSSubgroupingChip,
   subcomponents: { FSChip },
-  tags: ['autodocs'],
+  tags: ["autodocs"],
   argTypes: {
     ...addSubcomponentsArgTypes([FSChip], FSSubgroupingChip),
     ...addComponentEmits(FSSubgroupingChip)

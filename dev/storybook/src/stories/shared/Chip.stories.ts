@@ -1,14 +1,14 @@
 import { h } from "vue";
-import type { Meta, StoryObj } from '@storybook/vue3-vite';
+import type { Meta, StoryObj } from "@storybook/vue3-vite";
 import { expect } from "storybook/test";
 
-import { addComponentEmits, addSubcomponentsArgTypes } from '@/utils/properties';
+import { addComponentEmits, addSubcomponentsArgTypes } from "@/utils/properties";
 
 import FSText from "@dative-gpi/foundation-shared-components/components/FSText.vue";
 import FSIcon from "@dative-gpi/foundation-shared-components/components/FSIcon.vue";
 import FSSpan from "@dative-gpi/foundation-shared-components/components/FSSpan.vue";
 import FSChip from "@dative-gpi/foundation-shared-components/components/FSChip.vue";
-import FSCard from '@dative-gpi/foundation-shared-components/components/FSCard.vue';
+import FSCard from "@dative-gpi/foundation-shared-components/components/FSCard.vue";
 
 import { ColorEnum } from "@dative-gpi/foundation-shared-components/models";
 
@@ -16,9 +16,9 @@ import ChipVariations from "./examples/ChipVariations.vue";
 import ChipVariationsSource from "./examples/ChipVariations.vue?raw";
 
 const meta = {
-  title: 'Shared/Components/Chip',
+  title: "Shared/Components/Chip",
   component: FSChip,
-  tags: ['autodocs'],
+  tags: ["autodocs"],
   argTypes: {
     ...addSubcomponentsArgTypes([FSCard], FSChip),
     ...addComponentEmits(FSChip)
@@ -30,9 +30,9 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
   args: {
-    color: 'primary',
-    variant: 'standard',
-    label: 'I am a chip to dative-gpi',
+    color: "primary",
+    variant: "standard",
+    label: "I am a chip to dative-gpi",
     clickable: false,
   },
   render: (args) => ({

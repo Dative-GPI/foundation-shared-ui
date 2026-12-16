@@ -20,14 +20,14 @@
           {{ item.value }}
         </template>
         <template
-          #header.permission1="{ item }"
+          #header.permission1
         >
           <FSIcon>
             mdi-check-circle
           </FSIcon>
         </template>
         <template
-          #item-end.permission1="{ item }"
+          #item-end.permission1
         >
           <FSIcon>
             mdi-check-circle

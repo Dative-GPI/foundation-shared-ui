@@ -1,6 +1,6 @@
-import type { Meta, StoryObj } from '@storybook/vue3-vite';
+import type { Meta, StoryObj } from "@storybook/vue3-vite";
 
-import FSIconField from '@dative-gpi/foundation-shared-components/components/fields/FSIconField.vue';
+import FSIconField from "@dative-gpi/foundation-shared-components/components/fields/FSIconField.vue";
 import FSSlideGroup from "@dative-gpi/foundation-shared-components/components/FSSlideGroup.vue";
 import FSFadeOut from "@dative-gpi/foundation-shared-components/components/FSFadeOut.vue";
 import FSButton from "@dative-gpi/foundation-shared-components/components/FSButton.vue";
@@ -11,11 +11,11 @@ import FSTab from "@dative-gpi/foundation-shared-components/components/FSTab.vue
 import FSCol from "@dative-gpi/foundation-shared-components/components/FSCol.vue";
 
 const meta = {
-  title: 'Shared/Components/Tests',
+  title: "Shared/Components/Tests",
   component: FSTabs,
-  tags: ['autodocs'],
+  tags: ["autodocs"],
   argTypes: {
-    onClick: { action: 'clicked' }
+    onClick: { action: "clicked" }
   }
 } satisfies Meta<typeof FSTabs>;
 

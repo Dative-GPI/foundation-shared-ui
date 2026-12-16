@@ -1,13 +1,13 @@
-import type { Meta, StoryObj } from '@storybook/vue3-vite';
+import type { Meta, StoryObj } from "@storybook/vue3-vite";
 
 import FSBaseFoldersList from "@dative-gpi/foundation-core-components/components/lists/folders/FSBaseFoldersList.vue";
-import FSDataTable from '@dative-gpi/foundation-core-components/components/lists/FSDataTable.vue';
+import FSDataTable from "@dative-gpi/foundation-core-components/components/lists/FSDataTable.vue";
 
 const meta: Meta<typeof FSBaseFoldersList> = {
-  title: 'Core/Components/Lists/Base Lists/BaseFoldersList',
+  title: "Core/Components/Lists/Base Lists/BaseFoldersList",
   component: FSBaseFoldersList,
   subcomponents: { FSDataTable },
-  tags: ['autodocs'],
+  tags: ["autodocs"],
   argTypes: {
   },
 };
@@ -28,6 +28,6 @@ export const Default: Story = {
     `,
   }),
   args: {
-    tableCode: 'folders1'
+    tableCode: "folders1"
   },
 };

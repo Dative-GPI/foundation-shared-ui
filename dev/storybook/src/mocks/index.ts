@@ -36,7 +36,7 @@ export * from "./scenarioOrganisations.mock";
 export * from "./scenarioOrganisationTypes.mock";
 export * from "./subgroupings.mock";
 export * from "./timeZones.mock";
-export * from './translations.mock';
+export * from "./translations.mock";
 export * from "./userOrganisations.mock";
 export * from "./userOrganisationTables.mock";
 export * from "./users.mock";

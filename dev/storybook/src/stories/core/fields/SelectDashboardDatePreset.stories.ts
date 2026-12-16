@@ -1,19 +1,19 @@
-import type { Meta, StoryObj } from '@storybook/vue3-vite';
-import { addComponentEmits, addSubcomponentsArgTypes } from '@/utils/properties';
+import type { Meta, StoryObj } from "@storybook/vue3-vite";
+import { addComponentEmits, addSubcomponentsArgTypes } from "@/utils/properties";
 
-import FSSelectField from '@dative-gpi/foundation-shared-components/components/fields/FSSelectField.vue';
-import FSSelectDashboardDatePreset from '@dative-gpi/foundation-core-components/components/fields/FSSelectDashboardDatePreset.vue';
+import FSSelectField from "@dative-gpi/foundation-shared-components/components/fields/FSSelectField.vue";
+import FSSelectDashboardDatePreset from "@dative-gpi/foundation-core-components/components/fields/FSSelectDashboardDatePreset.vue";
 
 const items = [
-  { hiddenCode: 'last-day', labelDefault: 'Last day' },
-  { hiddenCode: 'last-week', labelDefault: 'Last week' },
-  { hiddenCode: 'last-month', labelDefault: 'Last month' },
+  { hiddenCode: "last-day", labelDefault: "Last day" },
+  { hiddenCode: "last-week", labelDefault: "Last week" },
+  { hiddenCode: "last-month", labelDefault: "Last month" },
 ];
 
 const meta: Meta<typeof FSSelectDashboardDatePreset> = {
-  title: 'Core/Components/Fields/SelectDashboardDatePreset',
+  title: "Core/Components/Fields/SelectDashboardDatePreset",
   component: FSSelectDashboardDatePreset,
-  tags: ['autodocs'],
+  tags: ["autodocs"],
   argTypes: {
     ...addSubcomponentsArgTypes([FSSelectField], FSSelectDashboardDatePreset),
     ...addComponentEmits(FSSelectDashboardDatePreset),
@@ -41,7 +41,7 @@ const BaseStory: Story = {
 export const Default: Story = {
   ...BaseStory,
   args: {
-    label: 'Date preset',
+    label: "Date preset",
     items,
     modelValue: null,
   },
@@ -50,8 +50,8 @@ export const Default: Story = {
 export const Selected: Story = {
   ...BaseStory,
   args: {
-    label: 'Date preset',
+    label: "Date preset",
     items,
-    modelValue: 'last-week',
+    modelValue: "last-week",
   },
 };

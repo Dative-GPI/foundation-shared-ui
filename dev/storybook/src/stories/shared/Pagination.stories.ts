@@ -1,7 +1,7 @@
 import { h } from "vue";
-import type { Meta, StoryObj } from '@storybook/vue3-vite';
+import type { Meta, StoryObj } from "@storybook/vue3-vite";
 
-import { addComponentEmits } from '@/utils/properties';
+import { addComponentEmits } from "@/utils/properties";
 
 import FSPagination from "@dative-gpi/foundation-shared-components/components/FSPagination.vue";
 
@@ -9,9 +9,9 @@ import PaginationVariations from "./examples/PaginationVariations.vue";
 import PaginationVariationsSource from "./examples/PaginationVariations.vue?raw";
 
 const meta = {
-  title: 'Shared/Components/Pagination',
+  title: "Shared/Components/Pagination",
   component: FSPagination,
-  tags: ['autodocs'],
+  tags: ["autodocs"],
   argTypes: {
     ...addComponentEmits(FSPagination),
   }

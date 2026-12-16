@@ -1,8 +1,8 @@
 import { h } from "vue";
-import type { Meta, StoryObj } from '@storybook/vue3-vite';
+import type { Meta, StoryObj } from "@storybook/vue3-vite";
 import { expect } from "storybook/test";
 
-import { addComponentEmits, addSubcomponentsArgTypes } from '@/utils/properties';
+import { addComponentEmits, addSubcomponentsArgTypes } from "@/utils/properties";
 
 import FSDurationField from "@dative-gpi/foundation-shared-components/components/fields/FSDurationField.vue";
 import FSNumberField from "@dative-gpi/foundation-shared-components/components/fields/FSNumberField.vue";
@@ -13,9 +13,9 @@ import DurationFieldEmptiedPart from "./examples/DurationFieldEmptiedPart.vue";
 import DurationFieldEmptiedPartSource from "./examples/DurationFieldEmptiedPart.vue?raw";
 
 const meta = {
-  title: 'Shared/Components/Input fields/DurationField',
+  title: "Shared/Components/Input fields/DurationField",
   component: FSDurationField,
-  tags: ['autodocs'],
+  tags: ["autodocs"],
   argTypes: {
     ...addSubcomponentsArgTypes([FSNumberField], FSDurationField),
     ...addComponentEmits(FSDurationField)

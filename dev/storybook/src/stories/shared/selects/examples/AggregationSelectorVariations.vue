@@ -9,7 +9,7 @@
 <script lang="ts">
 import { defineComponent, ref } from "vue";
 
-import { AggregationType } from "@dative-gpi/foundation-shared-domain/enums";
+import type { AggregationType } from "@dative-gpi/foundation-shared-domain/enums";
 
 export default defineComponent({
   name: "AggregationSelectorVariations",

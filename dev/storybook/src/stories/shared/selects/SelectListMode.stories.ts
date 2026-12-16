@@ -1,17 +1,17 @@
-import { ref, watch } from 'vue';
-import type { Meta, StoryObj } from '@storybook/vue3-vite';
+import { ref, watch } from "vue";
+import type { Meta, StoryObj } from "@storybook/vue3-vite";
 
 import { ListModes } from "@dative-gpi/foundation-shared-domain/enums";
 
 import FSSelectListMode from "@dative-gpi/foundation-shared-components/components/selects/FSSelectListMode.vue";
 
 const meta = {
-  title: 'Shared/Components/Selects/SelectListMode',
+  title: "Shared/Components/Selects/SelectListMode",
   component: FSSelectListMode,
   args: {
     modelValue: ListModes.Iterator
   },
-  tags: ['autodocs'],
+  tags: ["autodocs"],
 } satisfies Meta<typeof FSSelectListMode>;
 
 export default meta;
@@ -22,8 +22,6 @@ export const Variations: Story = {
     components: { FSSelectListMode },
     setup() {
       const value = ref("iterator");
-
-      console.log(args);
 
       watch(() => args.modelValue, () => {
         if(args.modelValue) {

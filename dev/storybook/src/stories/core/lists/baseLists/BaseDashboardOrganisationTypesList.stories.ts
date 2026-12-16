@@ -1,22 +1,22 @@
-import type { Meta, StoryObj } from '@storybook/vue3-vite';
+import type { Meta, StoryObj } from "@storybook/vue3-vite";
 
-import { addComponentEmits, addSubcomponentsArgTypes } from '@/utils/properties';
+import { addComponentEmits, addSubcomponentsArgTypes } from "@/utils/properties";
 
-import FSDataTable from '@dative-gpi/foundation-core-components/components/lists/FSDataTable.vue';
-import FSDataTableUI from '@dative-gpi/foundation-shared-components/components/lists/FSDataTableUI.vue';
+import FSDataTable from "@dative-gpi/foundation-core-components/components/lists/FSDataTable.vue";
+import FSDataTableUI from "@dative-gpi/foundation-shared-components/components/lists/FSDataTableUI.vue";
 import FSBaseDashboardOrganisationTypesList from "@dative-gpi/foundation-core-components/components/lists/dashboardOrganisationTypes/FSBaseDashboardOrganisationTypesList.vue";
 
 const meta: Meta<typeof FSBaseDashboardOrganisationTypesList> = {
-  title: 'Core/Components/Lists/Base Lists/BaseDashboardOrganisationTypesList',
+  title: "Core/Components/Lists/Base Lists/BaseDashboardOrganisationTypesList",
   component: FSBaseDashboardOrganisationTypesList,
   subcomponents: { FSDataTable },
-  tags: ['autodocs'],
+  tags: ["autodocs"],
   argTypes: {
     ...addSubcomponentsArgTypes([FSDataTable, FSDataTableUI], FSBaseDashboardOrganisationTypesList),
     ...addComponentEmits(FSBaseDashboardOrganisationTypesList),
     tableCode: {
-      control: 'select',
-      options: ['dashboardOrganisationTypes1'],
+      control: "select",
+      options: ["dashboardOrganisationTypes1"],
     }
   },
 };
@@ -38,6 +38,6 @@ export const Default: Story = {
     `,
   }),
   args: {
-    tableCode: 'dashboardOrganisationTypes1'
+    tableCode: "dashboardOrganisationTypes1"
   },
 };

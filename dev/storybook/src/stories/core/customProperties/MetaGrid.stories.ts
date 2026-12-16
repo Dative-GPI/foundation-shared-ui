@@ -1,15 +1,15 @@
 import { h } from "vue";
-import type { Meta, StoryObj } from '@storybook/vue3-vite';
+import type { Meta, StoryObj } from "@storybook/vue3-vite";
 
 import FSMetaGrid from "@dative-gpi/foundation-core-components/components/customProperties/FSMetaGrid.vue";
-import FSIcon from '@dative-gpi/foundation-shared-components/components/FSIcon.vue';
-import { FilterType, PropertyDataType, PropertyEntity } from '@dative-gpi/foundation-shared-domain/enums';
+import FSIcon from "@dative-gpi/foundation-shared-components/components/FSIcon.vue";
+import { FilterType, PropertyDataType, PropertyEntity } from "@dative-gpi/foundation-shared-domain/enums";
 
 import MetaGridVariations from "./examples/MetaGridVariations.vue";
 import MetaGridVariationsSource from "./examples/MetaGridVariations.vue?raw";
 
 const meta = {
-  title: 'Core/Components/CustomProperties/MetaGrid',
+  title: "Core/Components/CustomProperties/MetaGrid",
   component: FSMetaGrid,
   args: {
     meta: {
@@ -18,7 +18,7 @@ const meta = {
       lastMaintenance: "1704346065004"
     }
   },
-  tags: ['autodocs'],
+  tags: ["autodocs"],
   argTypes: {
   },
 } satisfies Meta<typeof FSMetaGrid>;

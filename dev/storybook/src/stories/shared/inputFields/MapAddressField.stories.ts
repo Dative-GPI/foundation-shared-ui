@@ -1,23 +1,21 @@
 import { h } from "vue";
-import type { Meta, StoryObj } from '@storybook/vue3-vite';
-import { defineComponent } from 'vue';
+import type { Meta, StoryObj } from "@storybook/vue3-vite";
+import { defineComponent } from "vue";
 import { expect } from "storybook/test";
 
-import { Address } from "@dative-gpi/foundation-shared-domain/models";
-
-import { addComponentEmits } from '@/utils/properties';
+import { addComponentEmits } from "@/utils/properties";
 
 import FSMapAddressField from "@dative-gpi/foundation-shared-components/components/fields/FSMapAddressField.vue";
-import FSRow from '@dative-gpi/foundation-shared-components/components/FSRow.vue';
+import FSRow from "@dative-gpi/foundation-shared-components/components/FSRow.vue";
 
 
 import MapAddressFieldEmptiedPart from "./examples/MapAddressFieldEmptiedPart.vue";
 import MapAddressFieldEmptiedPartSource from "./examples/MapAddressFieldEmptiedPart.vue?raw";
 
 const meta = {
-  title: 'Shared/Components/MapAddressField',
+  title: "Shared/Components/MapAddressField",
   component: FSMapAddressField,
-  tags: ['autodocs'],
+  tags: ["autodocs"],
   args: {
     icon: "mdi-map-marker"
   },

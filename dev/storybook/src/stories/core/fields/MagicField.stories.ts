@@ -1,5 +1,5 @@
 import { h } from "vue";
-import type { Meta, StoryObj } from '@storybook/vue3-vite';
+import type { Meta, StoryObj } from "@storybook/vue3-vite";
 import { expect, fn, within } from "storybook/test";
 import { MagicFieldType } from "@dative-gpi/foundation-shared-domain/enums";
 
@@ -11,11 +11,11 @@ import MagicFieldSelects from "./examples/MagicFieldSelects.vue";
 import MagicFieldSelectsSource from "./examples/MagicFieldSelects.vue?raw";
 
 const meta = {
-  title: 'Core/Components/Input fields/MagicField',
+  title: "Core/Components/Input fields/MagicField",
   component: FSMagicField,
-  tags: ['autodocs'],
+  tags: ["autodocs"],
   argTypes: {
-    onClick: { action: 'clicked' }
+    onClick: { action: "clicked" }
   },
 } satisfies Meta<typeof FSMagicField>;
 

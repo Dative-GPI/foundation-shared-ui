@@ -1,13 +1,13 @@
 import { h } from "vue";
-import type { Meta, StoryObj } from '@storybook/vue3-vite';
-import { defineComponent, ref } from 'vue';
+import type { Meta, StoryObj } from "@storybook/vue3-vite";
+import { defineComponent, ref } from "vue";
 
-import { addComponentEmits } from '@/utils/properties';
+import { addComponentEmits } from "@/utils/properties";
 
 import FSMap from "@dative-gpi/foundation-shared-components/components/map/FSMap.vue";
-import FSRow from '@dative-gpi/foundation-shared-components/components/FSRow.vue';
-import FSMapMarker from '@dative-gpi/foundation-shared-components/components/map/FSMapMarker.vue';
-import { MapLayers, MapOverlayPositions } from '@dative-gpi/foundation-shared-components/models';
+import FSRow from "@dative-gpi/foundation-shared-components/components/FSRow.vue";
+import FSMapMarker from "@dative-gpi/foundation-shared-components/components/map/FSMapMarker.vue";
+import { MapLayers, MapOverlayPositions } from "@dative-gpi/foundation-shared-components/models";
 
 import MapMultiLocationMap from "./examples/MapMultiLocationMap.vue";
 import MapMultiLocationMapSource from "./examples/MapMultiLocationMap.vue?raw";
@@ -19,17 +19,17 @@ import MapGeneratePinMap from "./examples/MapGeneratePinMap.vue";
 import MapGeneratePinMapSource from "./examples/MapGeneratePinMap.vue?raw";
 
 const meta = {
-  title: 'Shared/Components/Map',
+  title: "Shared/Components/Map",
   component: FSMap,
-  tags: ['autodocs'],
+  tags: ["autodocs"],
   argTypes: {
     ...addComponentEmits(FSMap),
     currentLayer: {
-      control: 'select',
+      control: "select",
       options: [MapLayers.Map, MapLayers.Imagery, MapLayers.Snow],
     },
     overlayMode: {
-      control: 'select',
+      control: "select",
       options: [MapOverlayPositions.Expand, MapOverlayPositions.Half, MapOverlayPositions.Collapse],
     },
   },
@@ -116,24 +116,12 @@ const locations = [
   }
 ];
 
-const areas = [{
-  id: 'area1',
-  color: 'error',
-  coordinates: [
-    { latitude: 45.799455, longitude: 4.886445 },
-    { latitude: 45.904229, longitude: 5.193776 },
-    { latitude: 45.582651, longitude: 5.308631 },
-    { latitude: 45.476594, longitude: 5.001300 },
-    { latitude: 45.836335, longitude: 4.754118 },
-  ]
-}];
-
 export const SingleLocationMap: Story = {
   args: {
     overlayMode: MapOverlayPositions.Collapse,
     currentLayer: MapLayers.Map,
-    height: '100%',
-    width: '100%',
+    height: "100%",
+    width: "100%",
     grayscale: false,
     showMyLocation: true,
     showZoomButtons: true,
@@ -147,7 +135,6 @@ export const SingleLocationMap: Story = {
         const location = ref(locations[0]);
 
         const onNewClick = (event: any) => {
-          console.log(event);
           location.value.address.latitude = event.lat;
           location.value.address.longitude = event.lng;
         };

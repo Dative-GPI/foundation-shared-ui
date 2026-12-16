@@ -1,14 +1,14 @@
-import type { Meta, StoryObj } from '@storybook/vue3-vite';
+import type { Meta, StoryObj } from "@storybook/vue3-vite";
 import FSWrapGroup from "@dative-gpi/foundation-shared-components/components/FSWrapGroup.vue";
 import FSChip from "@dative-gpi/foundation-shared-components/components/FSChip.vue";
 
 const meta: Meta<typeof FSWrapGroup> = {
-  title: 'Shared/Components/Global/Containers/WrapGroup',
+  title: "Shared/Components/Global/Containers/WrapGroup",
   component: FSWrapGroup,
-  tags: ['autodocs'],
+  tags: ["autodocs"],
   argTypes: {
-    width: { control: 'text' },
-    height: { control: 'text' },
+    width: { control: "text" },
+    height: { control: "text" },
   },
 };
 

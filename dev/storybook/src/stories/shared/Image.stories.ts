@@ -1,5 +1,5 @@
 import { h } from "vue";
-import type { Meta, StoryObj } from '@storybook/vue3-vite';
+import type { Meta, StoryObj } from "@storybook/vue3-vite";
 
 import FSImage from "@dative-gpi/foundation-shared-components/components/FSImage.vue";
 
@@ -11,11 +11,11 @@ import ImageImageB64 from "./examples/ImageImageB64.vue";
 import ImageImageB64Source from "./examples/ImageImageB64.vue?raw";
 
 const meta = {
-  title: 'Shared/Components/Image',
+  title: "Shared/Components/Image",
   component: FSImage,
-  tags: ['autodocs'],
+  tags: ["autodocs"],
   argTypes: {
-    onClick: { action: 'clicked' }
+    onClick: { action: "clicked" }
   }
 } satisfies Meta<typeof FSImage>;
 

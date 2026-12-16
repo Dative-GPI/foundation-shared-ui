@@ -25,23 +25,23 @@
         />
       </template>
       <template
-        #toggle-set-item="props"
+        #toggle-set-item="{ item, getVariant, getColor, getClass, toggle }"
       >
         <FSButton
-          :prependIcon="props.item.icon"
-          :variant="props.getVariant(props.item)"
-          :color="props.getColor(props.item)"
-          :class="props.getClass(props.item)"
-          :label="props.item.label"
-          @click="props.toggle(props.item)"
+          :prependIcon="item.icon"
+          :variant="getVariant(item)"
+          :color="getColor(item)"
+          :class="getClass(item)"
+          :label="item.label"
+          @click="toggle(item)"
         >
           <template
-            v-if="props.item.type"
+            v-if="item.type"
             #append
           >
             <FSChip
-              :color="props.item.chipColor"
-              :label="props.item.chipLabel"
+              :color="item.chipColor"
+              :label="item.chipLabel"
             />
           </template>
         </FSButton>
@@ -72,23 +72,23 @@
         />
       </template>
       <template
-        #toggle-set-item="props"
+        #toggle-set-item="{ item, getVariant, getColor, getClass, toggle }"
       >
         <FSButton
-          :prependIcon="props.item.icon"
-          :variant="props.getVariant(props.item)"
-          :color="props.getColor(props.item)"
-          :class="props.getClass(props.item)"
-          :label="props.item.label"
-          @click="props.toggle(props.item)"
+          :prependIcon="item.icon"
+          :variant="getVariant(item)"
+          :color="getColor(item)"
+          :class="getClass(item)"
+          :label="item.label"
+          @click="toggle(item)"
         >
           <template
-            v-if="props.item.type"
+            v-if="item.type"
             #append
           >
             <FSChip
-              :color="props.item.chipColor"
-              :label="props.item.chipLabel"
+              :color="item.chipColor"
+              :label="item.chipLabel"
             />
           </template>
         </FSButton>
@@ -121,23 +121,23 @@
         />
       </template>
       <template
-        #toggle-set-item="props"
+        #toggle-set-item="{ item, getVariant, getColor, getClass, toggle }"
       >
         <FSButton
-          :prependIcon="props.item.icon"
-          :variant="props.getVariant(props.item)"
-          :color="props.getColor(props.item)"
-          :class="props.getClass(props.item)"
-          :label="props.item.label"
-          @click="props.toggle(props.item)"
+          :prependIcon="item.icon"
+          :variant="getVariant(item)"
+          :color="getColor(item)"
+          :class="getClass(item)"
+          :label="item.label"
+          @click="toggle(item)"
         >
           <template
-            v-if="props.item.type"
+            v-if="item.type"
             #append
           >
             <FSChip
-              :color="props.item.chipColor"
-              :label="props.item.chipLabel"
+              :color="item.chipColor"
+              :label="item.chipLabel"
             />
           </template>
         </FSButton>
@@ -169,23 +169,23 @@
         />
       </template>
       <template
-        #toggle-set-item="props"
+        #toggle-set-item="{ item, getVariant, getColor, getClass, toggle }"
       >
         <FSButton
-          :prependIcon="props.item.icon"
-          :variant="props.getVariant(props.item)"
-          :color="props.getColor(props.item)"
-          :class="props.getClass(props.item)"
-          :label="props.item.label"
-          @click="props.toggle(props.item)"
+          :prependIcon="item.icon"
+          :variant="getVariant(item)"
+          :color="getColor(item)"
+          :class="getClass(item)"
+          :label="item.label"
+          @click="toggle(item)"
         >
           <template
-            v-if="props.item.type"
+            v-if="item.type"
             #append
           >
             <FSChip
-              :color="props.item.chipColor"
-              :label="props.item.chipLabel"
+              :color="item.chipColor"
+              :label="item.chipLabel"
             />
           </template>
         </FSButton>

@@ -1,5 +1,5 @@
 import { h } from "vue";
-import type { Meta, StoryObj } from '@storybook/vue3-vite';
+import type { Meta, StoryObj } from "@storybook/vue3-vite";
 
 import FSSelectField from "@dative-gpi/foundation-shared-components/components/fields/FSSelectField.vue";
 
@@ -7,14 +7,14 @@ import SelectUserOrganisationVariations from "./examples/SelectUserOrganisationV
 import SelectUserOrganisationVariationsSource from "./examples/SelectUserOrganisationVariations.vue?raw";
 
 const meta = {
-  title: 'Shared/Components/Selects/SelectUserOrganisation',
+  title: "Shared/Components/Selects/SelectUserOrganisation",
   component: FSSelectField,
   args: {
     items: []
   },
-  tags: ['autodocs'],
+  tags: ["autodocs"],
   argTypes: {
-    onClick: { action: 'clicked' }
+    onClick: { action: "clicked" }
   },
 } satisfies Meta<typeof FSSelectField>;
 

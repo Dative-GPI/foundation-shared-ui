@@ -1,5 +1,5 @@
 import { h } from "vue";
-import type { Meta, StoryObj } from '@storybook/vue3-vite';
+import type { Meta, StoryObj } from "@storybook/vue3-vite";
 
 import FSCarousel from "@dative-gpi/foundation-shared-components/components/carousels/FSCarousel.vue";
 import FSCarouselItem from "@dative-gpi/foundation-shared-components/components/carousels/FSCarouselItem.vue";
@@ -8,11 +8,11 @@ import CarouselVariations from "./examples/CarouselVariations.vue";
 import CarouselVariationsSource from "./examples/CarouselVariations.vue?raw";
 
 const meta = {
-  title: 'Shared/Components/Carousel',
+  title: "Shared/Components/Carousel",
   component: FSCarousel,
-  tags: ['autodocs'],
+  tags: ["autodocs"],
   argTypes: {
-    onClick: { action: 'clicked' }
+    onClick: { action: "clicked" }
   },
 } satisfies Meta<typeof FSCarousel>;
 

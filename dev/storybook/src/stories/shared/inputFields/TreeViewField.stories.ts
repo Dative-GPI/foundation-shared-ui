@@ -1,5 +1,5 @@
 import { h } from "vue";
-import type { Meta, StoryObj } from '@storybook/vue3-vite';
+import type { Meta, StoryObj } from "@storybook/vue3-vite";
 
 import FSTreeViewField from "@dative-gpi/foundation-shared-components/components/fields/FSTreeViewField.vue";
 
@@ -9,7 +9,7 @@ import TreeViewFieldRules from "./examples/TreeViewFieldRules.vue";
 import TreeViewFieldRulesSource from "./examples/TreeViewFieldRules.vue?raw";
 
 const meta = {
-  title: 'Shared/Components/Input fields/TreeViewField',
+  title: "Shared/Components/Input fields/TreeViewField",
   component: FSTreeViewField,
   args: {
     items: [
@@ -18,7 +18,7 @@ const meta = {
       { id: 2, label: "Child of group 1", parentId: 0 }
     ]
   },
-  tags: ['autodocs'],
+  tags: ["autodocs"],
   argTypes: {
   },
 } satisfies Meta<typeof FSTreeViewField>;

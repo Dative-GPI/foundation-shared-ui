@@ -1,5 +1,5 @@
 import { h } from "vue";
-import type { Meta, StoryObj } from '@storybook/vue3-vite';
+import type { Meta, StoryObj } from "@storybook/vue3-vite";
 
 import FSIconField from "@dative-gpi/foundation-shared-components/components/fields/FSIconField.vue";
 
@@ -9,9 +9,9 @@ import IconFieldRules from "./examples/IconFieldRules.vue";
 import IconFieldRulesSource from "./examples/IconFieldRules.vue?raw";
 
 const meta = {
-  title: 'Shared/Components/Input fields/IconField',
+  title: "Shared/Components/Input fields/IconField",
   component: FSIconField,
-  tags: ['autodocs'],
+  tags: ["autodocs"],
   argTypes: {
   },
 } satisfies Meta<typeof FSIconField>;

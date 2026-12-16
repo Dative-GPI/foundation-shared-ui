@@ -1,11 +1,11 @@
-import type { StoryObj } from '@storybook/vue3-vite';
+import type { StoryObj } from "@storybook/vue3-vite";
 
 import FSRow from "@dative-gpi/foundation-shared-components/components/FSRow.vue";
 import FSCol from "@dative-gpi/foundation-shared-components/components/FSCol.vue";
 
 const meta = {
-  title: 'Shared/Components/Global/Layout',
-  tags: ['autodocs']
+  title: "Shared/Components/Global/Layout",
+  tags: ["autodocs"]
 };
 
 export default meta;

@@ -1,20 +1,20 @@
-import type { Meta, StoryObj } from '@storybook/vue3-vite';
-import { addComponentEmits, addSubcomponentsArgTypes } from '@/utils/properties';
-import { ColorEnum } from '@dative-gpi/foundation-shared-components/models';
+import type { Meta, StoryObj } from "@storybook/vue3-vite";
+import { addComponentEmits, addSubcomponentsArgTypes } from "@/utils/properties";
+import { ColorEnum } from "@dative-gpi/foundation-shared-components/models";
 
 import FSProgressCircle from "@dative-gpi/foundation-shared-components/components/FSProgressCircle.vue";
 import FSRow from "@dative-gpi/foundation-shared-components/components/FSRow.vue";
 
 const meta = {
-  title: 'Shared/Components/ProgressCircle',
+  title: "Shared/Components/ProgressCircle",
   component: FSProgressCircle,
-  tags: ['autodocs'],
+  tags: ["autodocs"],
   argTypes: {
     ...addSubcomponentsArgTypes([FSRow], FSProgressCircle),
     ...addComponentEmits(FSProgressCircle),
     valueFormat: {
-      control: 'radio',
-      options: ['percentage', 'raw']
+      control: "radio",
+      options: ["percentage", "raw"]
     }
   },
 } satisfies Meta<typeof FSProgressCircle>;
@@ -73,7 +73,7 @@ export const Interval: Story = {
     min: -1,
     max: 1,
     size: "120px",
-    valueFormat: 'raw',
+    valueFormat: "raw",
     showValue: true,
     labels: [{ value: -0.5 }, { value: 0 }, { value: 0.5 }],
   },

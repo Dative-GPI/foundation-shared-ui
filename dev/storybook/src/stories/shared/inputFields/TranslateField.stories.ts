@@ -1,5 +1,5 @@
 import { h } from "vue";
-import type { Meta, StoryObj } from '@storybook/vue3-vite';
+import type { Meta, StoryObj } from "@storybook/vue3-vite";
 import { expect, fn, screen } from "storybook/test";
 
 import FSTranslateField from "@dative-gpi/foundation-shared-components/components/fields/FSTranslateField.vue";
@@ -14,11 +14,11 @@ import TranslateFieldCancel from "./examples/TranslateFieldCancel.vue";
 import TranslateFieldCancelSource from "./examples/TranslateFieldCancel.vue?raw";
 
 const meta = {
-  title: 'Shared/Components/Input fields/TranslateField',
+  title: "Shared/Components/Input fields/TranslateField",
   component: FSTranslateField,
-  tags: ['autodocs'],
+  tags: ["autodocs"],
   argTypes: {
-    onClick: { action: 'clicked' }
+    onClick: { action: "clicked" }
   },
 } satisfies Meta<typeof FSTranslateField>;
 

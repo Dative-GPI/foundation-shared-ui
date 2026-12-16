@@ -1,16 +1,16 @@
-import type { Meta, StoryObj } from '@storybook/vue3-vite';
+import type { Meta, StoryObj } from "@storybook/vue3-vite";
 import { expect, fn, within } from "storybook/test";
 
 import { PlotPer } from "@dative-gpi/foundation-shared-domain/enums";
 
-import { addComponentEmits } from '@/utils/properties';
+import { addComponentEmits } from "@/utils/properties";
 
 import FSSelectPlotPer from "@dative-gpi/foundation-shared-components/components/selects/FSSelectPlotPer.vue";
 
 const meta = {
-  title: 'Shared/Components/Selects/SelectPlotPer',
+  title: "Shared/Components/Selects/SelectPlotPer",
   component: FSSelectPlotPer,
-  tags: ['autodocs'],
+  tags: ["autodocs"],
   argTypes: {
     ...addComponentEmits(FSSelectPlotPer)
   }

@@ -1,11 +1,11 @@
-import type { Meta, StoryObj } from '@storybook/vue3-vite';
+import type { Meta, StoryObj } from "@storybook/vue3-vite";
 
 import FSUserOrganisationsChipGroup from "@dative-gpi/foundation-core-components/components/lists/userOrganisations/FSUserOrganisationsChipGroup.vue";
 
 const meta: Meta<typeof FSUserOrganisationsChipGroup> = {
-    title: 'Core/Components/Lists/FSUserOrganisationsChipGroup',
+    title: "Core/Components/Lists/FSUserOrganisationsChipGroup",
     component: FSUserOrganisationsChipGroup,
-    tags: ['autodocs']
+    tags: ["autodocs"]
 };
 
 export default meta;
