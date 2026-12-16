@@ -78,12 +78,12 @@ export default defineComponent({
     const showSecondBlock = ref(true);
 
     const columns = [
-      { text: "Label", value: "label", index: 0, hidden: false, width: 200, grow: true },
-      { text: "Code", value: "code", index: 1, hidden: false, width: 150, grow: true },
-      { text: "Type", value: "type", index: 2, hidden: false, width: 150 },
-      { text: "Connectivity", value: "connectivity", index: 3, hidden: false, width: 150 },
-      { text: "Status", value: "status", index: 4, hidden: false, width: 150 },
-      { text: "Alerts", value: "alerts", index: 5, hidden: false, width: 150 }
+      { text: "Label", value: "label", width: 200, grow: true },
+      { text: "Code", value: "code", width: 150, grow: true },
+      { text: "Type", value: "type", width: 150 },
+      { text: "Connectivity", value: "connectivity", width: 150 },
+      { text: "Status", value: "status", width: 150 },
+      { text: "Alerts", value: "alerts", width: 150 }
     ];
     const items = Array.from({ length: 500 }, (_, index) => ({
       id: index.toString(),
