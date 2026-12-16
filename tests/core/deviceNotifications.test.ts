@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import type { Ref } from "vue";
+import type * as Vue from "vue";
 
 import type { CreateDeviceOrganisationDTO, CreateGroupDTO, DeviceConnectivityDetailsDTO, DeviceExplorerElementInfosDTO, DeviceOrganisationDetailsDTO, DeviceStatusDetailsDTO, GroupDetailsDTO, UpdateDeviceOrganisationDTO } from "@dative-gpi/foundation-core-domain/models";
 import { ConnectivityStatus, DeviceExplorerElementType } from "@dative-gpi/foundation-shared-domain/enums";
@@ -82,7 +82,7 @@ const loadLibrary = async (shallow: boolean) => {
   vi.resetModules();
   hub.handlers.clear();
   vi.doMock("vue", async (importOriginal) => {
-    const vue = await importOriginal<typeof import("vue")>();
+    const vue = await importOriginal<typeof Vue>();
     return shallow ? { ...vue, ref: vue.shallowRef } : vue;
   });
 
@@ -133,7 +133,7 @@ const loadLibrary = async (shallow: boolean) => {
     post: vi.spyOn(ServiceFactory.http, "post"),
     subscriptions: () => subscribed.mock.calls.length - unsubscribed.mock.calls.length,
     // Compte les nouvelles valeurs du `ref` de la liste, sans suivre ce qu'elle contient.
-    countReplacements: (entities: Ref<unknown[]>) => {
+    countReplacements: (entities: Vue.Ref<unknown[]>) => {
       const onReplaced = vi.fn();
       vue.watch(entities, onReplaced, { flush: "sync" });
       return onReplaced;
@@ -197,7 +197,7 @@ describe.each([
 
     const response = Promise.withResolvers<{ data: DeviceExplorerElementInfosDTO[] }>();
     library.get.mockReturnValueOnce(response.promise);
-    const { entities, getMany, unmount } = library.mount<{ entities: Ref<unknown[]>, getMany: () => Promise<unknown> }>(library[composable]);
+    const { entities, getMany, unmount } = library.mount<{ entities: Vue.Ref<unknown[]>, getMany: () => Promise<unknown> }>(library[composable]);
     const loading = getMany();
     unmount();
     response.resolve({ data: [deviceElementDTO("1")] });
