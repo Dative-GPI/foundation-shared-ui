@@ -12,6 +12,55 @@ what it shows yet: check here since which version a prop, an event or a behaviou
 
 ## Next version (unreleased, after 1.1.40)
 
+### A device list replaces a device when its status changes ([#807](https://github.com/Dative-GPI/foundation-shared-ui/pull/807))
+
+`useDeviceOrganisations` and `useDeviceExplorerElements` used to write each status and connectivity they received into
+the device. They now replace the device with a copy that has the new value, in a new array; the other devices keep their
+reference. What arrives within 250 ms is applied together. As a result:
+
+- a device updated or added after the list was loaded keeps receiving its status and connectivity. It used to keep the
+  ones it had;
+- calling `getMany` again, or leaving the page during a load, no longer leaves subscriptions to statuses and
+  connectivities behind;
+- the lists block the page for less time. With 2,000 devices, 30 notifications received in half a second and the CPU
+  slowed down 4 times, `FSBaseDeviceOrganisationsList` (tiles) blocked it for 55 s, and now does for 3.6 s.
+
+`FSSimpleDeviceOrganisationsList` and `FSTileDeviceOrganisationsList` no longer load again when they receive a new
+`deviceOrganisationFilters` object with the same content, as `FSBaseDeviceOrganisationsList` already did.
+
+`useSubscribeToDeviceStatuses` and `useSubscribeToDeviceConnectivities` are new: they call your code for each status or
+connectivity received, while a list or a `watchMany` of `useWatchDeviceStatuses` / `useWatchDeviceConnectivity` keeps
+the connection open.
+
+To check in your application: what you compute from `entities` runs again when any device of the list receives a status,
+up to 4 times per second. It used to run only if it read that status.
+
+- **A `watch` that loads data from a value computed on the list** now sends a request each time. Give it the same value
+  back when nothing changed, as below. In DAT-Foundation, `useResolvedEntityPreset`: once a `SubgroupingFilterWidget`
+  filters the dashboard, `AbsoluteProfitsWidget`, `AlertsWidget`, `DeviceConnectivityStatusesWidget`, `DeviceMapWidget`,
+  `RelativeProfitsWidget`, `SubgroupingFilterWidget` and `TopAlertsWidget` would load again.
+- **A long computation on the list**: compute it from what it needs, kept the same way. In DAT-Foundation,
+  `disabledSubgroupingIds` of `SubgroupingFilterWidget` (about 80 ms for 50 subgroupings and 2,000 devices).
+- **A device you keep aside** no longer follows the list, and is no longer `===` to the one in the list: keep and
+  compare its `id`. In X-Controls, `DialogCreateControlledZoneStatus` (`selectedDevice === item`): the panel of the
+  selected device would close when the device receives a status.
+
+```ts
+import _ from "lodash";
+import { computed } from "vue";
+
+const { entities, getMany } = useDeviceOrganisations();
+
+// A status received gives a new list, but the same ids: returning the previous value does not trigger the `watch` on it.
+const locatedDevicesIds = computed((previous?: string[]): string[] => {
+  const ids = entities.value.filter(device => device.locationId != null).map(device => device.id);
+  return previous && _.isEqual(previous, ids) ? previous : ids;
+});
+```
+
+`useDeviceOrganisation`, for a single device, does not change: it still writes the status into the device. The stories
+`Tests/DeviceNotifications` and `Tests/EqualFilters` check these behaviours.
+
 ### Virtual lists: `FSVirtualCol`, `FSVirtualRow`, `FSVirtualWrap`, `FSVirtualGrid` ([#591](https://github.com/Dative-GPI/foundation-shared-ui/pull/591))
 
 Four new components render only the items in view, plus a margin (`bufferHeight`). In Chromium with the CPU slowed down

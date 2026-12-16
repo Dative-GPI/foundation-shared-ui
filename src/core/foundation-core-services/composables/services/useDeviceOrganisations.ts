@@ -7,6 +7,7 @@ import { DEVICE_ORGANISATIONS_URL, DEVICE_ORGANISATION_URL, DEVICE_ORGANISATION_
 
 import { useTrackDeviceConnectivity, useWatchDeviceConnectivity } from "./useDeviceConnectivities";
 import { useTrackDeviceStatuses, useWatchDeviceStatuses } from "./useDeviceStatuses";
+import { useTrackDevices } from "./useTrackDevices";
 
 const DeviceOrganisationServiceFactory = new ServiceFactory<DeviceOrganisationDetailsDTO, DeviceOrganisationDetails>("deviceOrganisation", DeviceOrganisationDetails).create(factory => factory.build(
   factory.addGet(DEVICE_ORGANISATION_URL),
@@ -45,30 +46,12 @@ const trackDeviceOrganisation = () => {
   }
 };
 
-const trackDeviceOrganisations = () => {
-  const { track: trackDeviceStatuses } = useTrackDeviceStatuses();
-  const { track: trackDeviceConnectivity } = useTrackDeviceConnectivity();
-
-  const { watchMany: watchDevicesStatuses } = useWatchDeviceStatuses();
-  const { watchMany: watchDevicesConnectivity } = useWatchDeviceConnectivity();
-
-  return (deviceOrganisations: Ref<DeviceOrganisationInfos[]>) => {
-    watchDevicesStatuses();
-    watchDevicesConnectivity();
-
-    for (const deviceOrganisation of deviceOrganisations.value) {
-      trackDeviceStatuses(deviceOrganisation.status, s => deviceOrganisation.status = s);
-      trackDeviceConnectivity(deviceOrganisation.connectivity, c => deviceOrganisation.connectivity = c);
-    }
-  }
-}
-
 export const useSubscribeToDeviceOrganisations = ComposableFactory.subscribe(DeviceOrganisationServiceFactory);
 
 export const resetDeviceOrganisations = DeviceOrganisationServiceFactory.notifyReset;
 
 export const useDeviceOrganisation = ComposableFactory.get(DeviceOrganisationServiceFactory, trackDeviceOrganisation);
-export const useDeviceOrganisations = ComposableFactory.getMany(DeviceOrganisationServiceFactory, trackDeviceOrganisations);
+export const useDeviceOrganisations = ComposableFactory.getMany(DeviceOrganisationServiceFactory, useTrackDevices<DeviceOrganisationInfos>);
 export const useCreateDeviceOrganisation = ComposableFactory.create(DeviceOrganisationServiceFactory, trackDeviceOrganisation);
 export const useUpdateDeviceOrganisation = ComposableFactory.update(DeviceOrganisationServiceFactory, trackDeviceOrganisation);
 export const useRemoveDeviceOrganisation = ComposableFactory.remove(DeviceOrganisationServiceFactory);

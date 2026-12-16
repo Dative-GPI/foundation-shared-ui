@@ -228,7 +228,7 @@ import { alphanumericSort, connectivityLabel, connectivityIcon, connectivityColo
 import { CardVariants, ColorEnum } from "@dative-gpi/foundation-shared-components/models";
 import { AlertTools } from "@dative-gpi/foundation-shared-components/tools";
 
-import type { DeviceConnectivityDetails, DeviceOrganisationAlert, DeviceOrganisationFilters, DeviceOrganisationInfos, DeviceStatusDetails} from "@dative-gpi/foundation-core-domain/models";
+import type { DeviceConnectivityDetails, DeviceOrganisationAlert, DeviceOrganisationFilters, DeviceOrganisationInfos, DeviceStatusDetails, SubgroupingInfos } from "@dative-gpi/foundation-core-domain/models";
 import { useCustomProperties, useDeviceOrganisations } from "@dative-gpi/foundation-core-services/composables";
 
 import FSMetaValue from "../../customProperties/FSMetaValue.vue";
@@ -319,18 +319,20 @@ export default defineComponent({
       return entities.value;
     });
 
+    // Un statut reçu remplace la liste sans changer les sous-groupes : rendre alors la même valeur évite de recalculer les
+    // options des colonnes, et avec elles tous les filtres de la table.
+    const subgroupings = computed((previous?: SubgroupingInfos[]): SubgroupingInfos[] => {
+      const current = _.uniqBy(entities.value.flatMap(device => device.subgroupings), "id");
+      return previous && _.isEqual(previous, current) ? previous : current;
+    });
+
     const subgroupingFilters = computed(() => {
       const filters: { value: string | null, text: string }[] = [{
         value: null,
         text: "—"
       }];
 
-      const uniqueSubgroupings = _.uniqBy(
-        entities.value.flatMap(device => device.subgroupings),
-        "id"
-      );
-
-      filters.push(...uniqueSubgroupings.map(subgrouping => ({
+      filters.push(...subgroupings.value.map(subgrouping => ({
         value: subgrouping.id,
         text: `${subgrouping.groupingLabel} - ${subgrouping.label}`
       })));
@@ -338,12 +340,7 @@ export default defineComponent({
       return filters.sort((a, b) => a.text.localeCompare(b.text));
     });
 
-    const subgroupingMap = computed(() => {
-      return _.chain(entities.value)
-        .flatMap(device => device.subgroupings)
-        .keyBy("id")
-        .value();
-    });
+    const subgroupingMap = computed(() => _.keyBy(subgroupings.value, "id"));
 
     const headersOptions = computed((): Record<string, any> => ({
       status: {
