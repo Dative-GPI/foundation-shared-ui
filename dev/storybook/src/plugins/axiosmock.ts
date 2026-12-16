@@ -16,6 +16,14 @@ export const onGetWithRegex = (endpoint: string, data: any) => {
     mock.onGet(regex).reply(200, data);
 };
 
+// Les serveurs simulés en place, par URL (`/api/simulator/...`). Un simulateur calcule chaque réponse et choisit son délai.
+type SimulatedReply = (url: string) => Promise<{ status: number; data: unknown; headers: Record<string, string> }>;
+const simulatedReplies = new Map<string, SimulatedReply>();
+
+export const onSimulatedGet = (endpoint: string, reply: SimulatedReply) => {
+    simulatedReplies.set(endpoint, reply);
+};
+
 export function mockApp() {
     onGetWithRegex("/api/foundation/shared/v1/translations/fr-FR", TRANSLATIONS);
     onGetWithRegex("/api/foundation/shared/v1/time-zones", TIMEZONES);
@@ -147,6 +155,14 @@ export function mockApp() {
     mock.onPost(TABLE_URL).reply((config) => {
         const { mode, rowsPerPage, sortByKey, sortByOrder } = JSON.parse(config.data);
         return [200, { ...tableOf(config.url!), mode, rowsPerPage, sortByKey, sortByOrder }];
+    });
+
+    // Les serveurs simulés rendent la réponse entière plutôt que `[status, data, headers]` : le délai commun
+    // (`delayResponse`) ne s'y ajoute pas. axios-mock-adapter l'accepte, mais ses types ne le disent pas, d'où le `any`.
+    mock.onGet(/^\/api\/simulator\//).reply(async (config): Promise<any> => {
+        const url = config.url!;
+        const reply = simulatedReplies.get(url.split("?")[0]);
+        return reply ? { ...await reply(url), config } : [404];
     });
 
     // Dernier recours : une requête sans mock répond 404, et on la nomme pour savoir quoi ajouter ici.

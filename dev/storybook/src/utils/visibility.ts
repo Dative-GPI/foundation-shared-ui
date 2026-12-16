@@ -24,3 +24,12 @@ export const rendersDownToVisibleBottom = (list: Element, items: Element[]): boo
   }
   return items.some(item => item.getBoundingClientRect().bottom >= visibleBottom - 1);
 };
+
+/** Le conteneur qui fait défiler `element` de haut en bas : le plus proche parent plus petit que son contenu. */
+export const verticalScroller = (element: Element): Element => {
+  let scroller = element.parentElement;
+  while (scroller && !(["auto", "scroll"].includes(getComputedStyle(scroller).overflowY) && scroller.scrollHeight > scroller.clientHeight)) {
+    scroller = scroller.parentElement;
+  }
+  return scroller ?? document.documentElement;
+};
