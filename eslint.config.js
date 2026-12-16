@@ -34,7 +34,7 @@ export default tseslint.config(
       '**/vite.config.ts',
       '**/tsconfig.app.json',
       '**/tsconfig.node.json',
-      '**/dev',
+      '**/storybook-static',
       '.verify-logs'
     ],
   },
@@ -109,6 +109,27 @@ export default tseslint.config(
       }],
       'tr-kebab-case/tr-kebab-case-tr': 'error',
       'null-default-props/null-default-props': 'error',
+    },
+  },
+  {
+    // Le template d'une story s'écrit entre accents graves, même sur une ligne : ses attributs ont des guillemets doubles.
+    files: ["dev/storybook/**"],
+    rules: {
+      "quotes": ["error", "double", { "avoidEscape": true, "allowTemplateLiterals": true }]
+    },
+  },
+  {
+    // L'exemple qui montre v-text sur FSSpan. Ailleurs, v-text remplacerait le contenu d'un composant.
+    files: ["dev/storybook/src/stories/shared/global/examples/TextsVTextDirective.vue"],
+    rules: {
+      "vue/no-v-text-v-html-on-component": ["error", { "allow": ["FSSpan"] }]
+    },
+  },
+  {
+    // Un script Node écrit son résultat dans la console.
+    files: ["dev/storybook/scripts/**"],
+    rules: {
+      "no-console": "off"
     },
   }
 );

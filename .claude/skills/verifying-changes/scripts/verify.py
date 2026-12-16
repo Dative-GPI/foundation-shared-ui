@@ -49,6 +49,7 @@ def plan(files: List[str], args: argparse.Namespace, base: str) -> List[Step]:
     root_configs = ("package.json", "package-lock.json", "tsconfig.json", "tsconfig.app.json", "tsconfig.node.json",
                     "env.d.ts", "vite.d.ts", "eslint.config.js")
     code = [path for path in files if path.endswith((".ts", ".vue"))]
+    touches_linted = any(path.endswith((".ts", ".vue", ".js", ".mjs")) for path in files)
     touches_src = any(path.startswith("src/") for path in files)
     touches_config = any(path in root_configs or path.endswith("/package.json") or path.startswith("dev/eslint/") for path in files)
     touches_storybook = any(path.startswith("dev/storybook/") for path in files)
@@ -57,9 +58,11 @@ def plan(files: List[str], args: argparse.Namespace, base: str) -> List[Step]:
     steps = [Step("conventions", ["python3", ".claude/hooks/check_conventions.py", "--base", base],
                   "lignes ajoutées depuis la base")]
 
-    if args.all or touches_config or code:
-        # La commande de la CI, sur tout le dépôt (3 s) : choisir les fichiers ici en laisserait échapper, comme ceux de tests/.
+    if args.all or touches_config or touches_linted:
+        # La commande de la CI, sur tout le dépôt (4 s) : choisir les fichiers ici en laisserait échapper, comme ceux de tests/.
         steps.append(Step("lint", ["npm", "run", "lint"], "code ou configuration modifié : tout le dépôt, comme la CI"))
+
+    if args.all or touches_config or code:
         steps.append(Step("types", ["npm", "run", "type-check"], "code ou configuration TypeScript modifié"))
 
     if not args.skip_tests and (args.all or touches_src or touches_tests or touches_config):
