@@ -6,7 +6,7 @@ tests de stories (Vitest en navigateur, dans l'image Docker Playwright), build S
 
 Usage : python3 .claude/skills/verifying-changes/scripts/verify.py [options]
   --base REF        Référence de comparaison (défaut : origin/main ; la base est merge-base(HEAD, REF)).
-  --all             Tout lancer, quel que soit le diff (lint de tout le dépôt compris).
+  --all             Tout lancer, quel que soit le diff.
   --plan            Afficher les étapes qui seraient lancées, sans rien exécuter.
   --skip-build      Ne pas construire Storybook.
   --skip-tests      Ne pas lancer les tests unitaires.
@@ -49,7 +49,6 @@ def plan(files: List[str], args: argparse.Namespace, base: str) -> List[Step]:
     root_configs = ("package.json", "package-lock.json", "tsconfig.json", "tsconfig.app.json", "tsconfig.node.json",
                     "env.d.ts", "vite.d.ts", "eslint.config.js")
     code = [path for path in files if path.endswith((".ts", ".vue"))]
-    src_code = [path for path in code if path.startswith("src/") and os.path.isfile(path)]
     touches_src = any(path.startswith("src/") for path in files)
     touches_config = any(path in root_configs or path.endswith("/package.json") or path.startswith("dev/eslint/") for path in files)
     touches_storybook = any(path.startswith("dev/storybook/") for path in files)
@@ -58,12 +57,9 @@ def plan(files: List[str], args: argparse.Namespace, base: str) -> List[Step]:
     steps = [Step("conventions", ["python3", ".claude/hooks/check_conventions.py", "--base", base],
                   "lignes ajoutées depuis la base")]
 
-    if args.all or touches_config:
-        steps.append(Step("lint", ["npm", "run", "lint"], "tout le dépôt" if args.all else "configuration modifiée"))
-    elif src_code:
-        steps.append(Step("lint", ["npx", "eslint", *src_code], f"{len(src_code)} fichier(s) de src/ modifié(s)"))
-
     if args.all or touches_config or code:
+        # La commande de la CI, sur tout le dépôt (3 s) : choisir les fichiers ici en laisserait échapper, comme ceux de tests/.
+        steps.append(Step("lint", ["npm", "run", "lint"], "code ou configuration modifié : tout le dépôt, comme la CI"))
         steps.append(Step("types", ["npm", "run", "type-check"], "code ou configuration TypeScript modifié"))
 
     if not args.skip_tests and (args.all or touches_src or touches_tests or touches_config):
