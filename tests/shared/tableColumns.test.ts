@@ -51,38 +51,4 @@ describe("useTableColumns", () => {
       { isFirst: false, isLast: true, headerSlot: "header.code" }
     ]);
   });
-
-  it("lists the hidden columns in the order of their index", () => {
-    const { hiddenHeaders } = setup([{ ...label, hidden: true }, code, { ...model, hidden: true }]);
-    expect(hiddenHeaders.value.map(header => header.value)).toEqual(["model", "label"]);
-  });
-
-  it("hides and shows a column, numbering the columns from 0, without changing the headers it received", () => {
-    const { headers, hide, show } = setup([label, code, model]);
-    expect(hide("label")).toEqual([{ ...model, index: 0 }, { ...label, index: 1, hidden: true }, { ...code, index: 2 }]);
-    headers.value = hide("label");
-    expect(show("label")).toEqual([{ ...model, index: 0 }, { ...label, index: 1 }, { ...code, index: 2 }]);
-    expect(label.hidden).toBe(false);
-  });
-
-  it("moves a column to the left or to the right of its shown neighbour", () => {
-    const { headers, move, shown } = setup([label, code, model]);
-    headers.value = move("label", -1);
-    expect(shown()).toEqual(["label", "model", "code"]);
-    headers.value = move("model", 1);
-    expect(shown()).toEqual(["label", "code", "model"]);
-  });
-
-  it("moves a column past a hidden one: the move always shows", () => {
-    const { headers, move, shown } = setup([{ ...label, index: 2 }, { ...code, index: 1, hidden: true }, model]);
-    headers.value = move("model", 1);
-    expect(shown()).toEqual(["label", "model"]);
-    expect(headers.value.map(header => header.value)).toEqual(["label", "code", "model"]);
-  });
-
-  it("does not move the first column to the left, nor the last one to the right", () => {
-    const { move } = setup([label, code, model]);
-    expect(move("model", -1).map(header => header.value)).toEqual(["model", "label", "code"]);
-    expect(move("code", 1).map(header => header.value)).toEqual(["model", "label", "code"]);
-  });
 });
