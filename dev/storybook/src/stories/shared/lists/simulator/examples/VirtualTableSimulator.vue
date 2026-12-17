@@ -5,11 +5,37 @@
     <FSRow>
       <FSButton
         :label="$tr('ui.simulator.front-mode', 'Front mode: 2,000 devices at once')"
-        @click="start('client')"
+        @click="start('client', 2000)"
       />
       <FSButton
         :label="$tr('ui.simulator.server-mode', 'Server mode: 50,000 devices by blocks')"
-        @click="start('server')"
+        @click="start('server', 50000)"
+      />
+      <FSButton
+        :label="$tr('ui.simulator.empty-list', 'Server mode: empty list')"
+        @click="start('server', 0)"
+      />
+    </FSRow>
+    <FSRow>
+      <FSButton
+        :label="$tr('ui.simulator.normal-network', 'Normal server (0.5 s)')"
+        @click="setNetwork('normal')"
+      />
+      <FSButton
+        :label="$tr('ui.simulator.slow-network', 'Slow server (3 s)')"
+        @click="setNetwork('slow')"
+      />
+      <FSButton
+        :label="$tr('ui.simulator.irregular-network', 'Irregular server (0.1 s or 1.5 s)')"
+        @click="setNetwork('irregular')"
+      />
+      <FSButton
+        :label="$tr('ui.simulator.network-down', 'Server down')"
+        @click="setNetwork('down')"
+      />
+      <FSButton
+        :label="$tr('ui.simulator.add-devices', 'Add 5 devices at the top')"
+        @click="addDevices(5)"
       />
     </FSRow>
     <FSRow>
@@ -48,10 +74,16 @@
         width="220px"
       >
         <FSText>
+          {{ $tr("ui.simulator.network", "Server: {0}", network) }}
+        </FSText>
+        <FSText>
           {{ $tr("ui.simulator.rendered-rows", "Rendered rows: {0}", renderedRows) }}
         </FSText>
         <FSText>
           {{ $tr("ui.simulator.requests", "Requests: {0}", requestsCount) }}
+        </FSText>
+        <FSText>
+          {{ $tr("ui.simulator.cancelled-requests", "Cancelled: {0}", cancelledCount) }}
         </FSText>
         <FSCol
           role="log"
@@ -75,14 +107,22 @@ import { computed, defineComponent, ref } from "vue";
 import type { VirtualRange } from "@dative-gpi/foundation-shared-components/utils";
 
 import { useSimulatedScroll } from "../simulatedScroll";
-import { useSimulatedServer } from "../simulatedServer";
+import { useSimulatedServer, type SimulatedNetwork, type SimulatedRequest } from "../simulatedServer";
 import SimulatedDevicesList from "./SimulatedDevicesList.vue";
 
-const DEVICES_COUNT = { client: 2000, server: 50000 };
 const LOG_LENGTH = 25;
 // Un défilement de lecture (60 lignes par seconde), et une barre tirée jusqu'au bout en une seconde.
 const READING = { rows: 300, duration: 5000 };
 const DRAG_DURATION = 1000;
+
+const outcomeOf = ({ status, answer, duration }: SimulatedRequest): string => {
+  switch (status) {
+    case "waiting": return "waiting";
+    case "answered": return `${answer} in ${duration} ms`;
+    case "failed": return `failed in ${duration} ms`;
+    case "cancelled": return `cancelled after ${duration} ms`;
+  }
+};
 
 export default defineComponent({
   name: "VirtualTableSimulator",
@@ -90,36 +130,44 @@ export default defineComponent({
     SimulatedDevicesList
   },
   setup() {
-    const { requests, restart } = useSimulatedServer();
+    const { network, requests, restart, addDevices } = useSimulatedServer();
     const { scroll, stop } = useSimulatedScroll(index => list.value?.scrollToIndex(index));
 
     const list = ref<InstanceType<typeof SimulatedDevicesList> | null>(null);
     const loadMode = ref<"client" | "server">("client");
+    const devicesCount = ref(0);
     // Chaque scénario repart d'une liste neuve.
     const run = ref(0);
     const renderedRange = ref<VirtualRange | null>(null);
 
     const firstRendered = computed((): number => renderedRange.value?.first ?? 0);
 
-    const lastIndex = computed((): number => DEVICES_COUNT[loadMode.value] - 1);
+    const lastIndex = computed((): number => devicesCount.value - 1);
 
-    const middleIndex = computed((): number => Math.floor(DEVICES_COUNT[loadMode.value] / 2));
+    const middleIndex = computed((): number => Math.floor(devicesCount.value / 2));
 
     const renderedRows = computed((): string => renderedRange.value ? `${renderedRange.value.first + 1} to ${renderedRange.value.end}` : "-");
 
     const requestsCount = computed((): string => requests.value.length.toString());
 
-    const log = computed(() => requests.value.slice(0, LOG_LENGTH).map(({ id, query, rows, duration }) => ({
-      id,
-      text: `GET ${query ? `?${query}` : "everything"}: ${rows == null ? "waiting" : `${rows} rows in ${duration} ms`}`
+    const cancelledCount = computed((): string => requests.value.filter(request => request.status === "cancelled").length.toString());
+
+    const log = computed(() => requests.value.slice(0, LOG_LENGTH).map(request => ({
+      id: request.id,
+      text: `GET ${request.label}: ${outcomeOf(request)}`
     })));
 
-    const start = (mode: "client" | "server") => {
+    const start = (mode: "client" | "server", count: number) => {
       stop();
-      restart(DEVICES_COUNT[mode]);
+      restart(count);
+      devicesCount.value = count;
       loadMode.value = mode;
       renderedRange.value = null;
       run.value++;
+    };
+
+    const setNetwork = (value: SimulatedNetwork) => {
+      network.value = value;
     };
 
     const goTo = async (index: number): Promise<void> => {
@@ -139,9 +187,10 @@ export default defineComponent({
       renderedRange.value = range;
     };
 
-    start("client");
+    start("client", 2000);
 
     return {
+      network,
       list,
       loadMode,
       run,
@@ -149,8 +198,11 @@ export default defineComponent({
       middleIndex,
       renderedRows,
       requestsCount,
+      cancelledCount,
       log,
       start,
+      setNetwork,
+      addDevices,
       goTo,
       scrollDown,
       dragToEnd,
