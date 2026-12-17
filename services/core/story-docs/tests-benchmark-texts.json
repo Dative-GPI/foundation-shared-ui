@@ -1,0 +1,46 @@
+{
+  "components": {
+    "tests-benchmark-texts": {
+      "id": "tests-benchmark-texts",
+      "name": "TextsBenchmark",
+      "path": "./src/stories/shared/benchmark/TextsBenchmark.stories.ts",
+      "stories": {}
+    }
+  },
+  "nonManifestStories": {
+    "tests-benchmark-texts": {
+      "tests-benchmark-texts--mount": {
+        "id": "tests-benchmark-texts--mount",
+        "name": "Mount",
+        "snippet": "<script lang=\"ts\" setup>\nimport TextsBenchmark from './TextsBenchmark.vue';\n</script>\n\n<template>\n  <TextsBenchmark component=\"FSText\" :count=\"2000\" />\n</template>",
+        "template": [
+          "<script lang=\"ts\" setup>\nimport TextsBenchmark from './TextsBenchmark.vue';\n</script>\n\n<template>\n  <TextsBenchmark",
+          {
+            "kind": "attr",
+            "arg": "component",
+            "text": " component=\"FSText\"",
+            "space": " "
+          },
+          {
+            "kind": "attr",
+            "arg": "count",
+            "text": " :count=\"2000\"",
+            "space": " "
+          },
+          {
+            "kind": "props",
+            "except": [
+              "component",
+              "count"
+            ],
+            "separator": " ",
+            "spread": true,
+            "text": "",
+            "space": " "
+          },
+          " />\n</template>"
+        ]
+      }
+    }
+  }
+}

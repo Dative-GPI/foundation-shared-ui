@@ -1,0 +1,18 @@
+{
+  "components": {
+    "tests-textfonts": {
+      "id": "tests-textfonts",
+      "name": "TextFonts",
+      "path": "./src/stories/shared/TextFonts.stories.ts",
+      "stories": {}
+    }
+  },
+  "nonManifestStories": {
+    "tests-textfonts": {
+      "tests-textfonts--body-font": {
+        "id": "tests-textfonts--body-font",
+        "name": "Body Font"
+      }
+    }
+  }
+}

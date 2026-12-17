@@ -1,0 +1,54 @@
+{
+  "components": {
+    "shared-components-span": {
+      "id": "shared-components-span",
+      "name": "FSSpan",
+      "path": "./src/stories/shared/Span.stories.ts",
+      "stories": {
+        "shared-components-span--default": {
+          "id": "shared-components-span--default",
+          "name": "Default",
+          "snippet": "<script lang=\"ts\" setup>\nimport FSSpan from '@dative-gpi/foundation-shared-components/components/FSSpan.vue';\n</script>\n\n<template>\n  <FSSpan label=\"Pumping station, north building\" />\n</template>",
+          "template": [
+            "<script lang=\"ts\" setup>\nimport FSSpan from '@dative-gpi/foundation-shared-components/components/FSSpan.vue';\n</script>\n\n<template>\n  <FSSpan",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": " label=\"Pumping station, north building\"",
+              "space": " "
+            },
+            {
+              "kind": "props",
+              "except": [
+                "label",
+                "default"
+              ],
+              "separator": " ",
+              "spread": true,
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "slots",
+              "slots": [
+                "default"
+              ],
+              "indent": "    ",
+              "spread": true,
+              "tag": "FSSpan",
+              "closing": " />",
+              "text": " />"
+            },
+            "\n</template>"
+          ]
+        },
+        "shared-components-span--fonts": {
+          "id": "shared-components-span--fonts",
+          "name": "Fonts",
+          "snippet": "<template>\n  <FSCol\n    gap=\"16px\"\n  >\n    <FSSpan\n      font=\"text-h1\"\n      :label=\"$tr('ui.examples.heading-1', 'Heading 1')\"\n    />\n    <FSSpan\n      font=\"text-h2\"\n      :label=\"$tr('ui.examples.heading-2', 'Heading 2')\"\n    />\n    <FSSpan\n      font=\"text-h3\"\n      :label=\"$tr('ui.examples.heading-3', 'Heading 3')\"\n    />\n    <FSSpan\n      font=\"text-body\"\n      :label=\"$tr('ui.examples.body', 'Body')\"\n    />\n    <FSSpan\n      font=\"text-button\"\n      :label=\"$tr('ui.examples.button', 'Button')\"\n    />\n    <FSSpan\n      font=\"text-overline\"\n      :label=\"$tr('ui.examples.overline', 'Overline')\"\n    />\n    <FSSpan\n      font=\"text-formula\"\n      :label=\"$tr('ui.examples.formula', 'Formula')\"\n    />\n  </FSCol>\n</template>\n\n<script lang=\"ts\">\nimport { defineComponent } from \"vue\";\n\nexport default defineComponent({\n  name: \"SpanFonts\"\n});\n</script>\n"
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}
