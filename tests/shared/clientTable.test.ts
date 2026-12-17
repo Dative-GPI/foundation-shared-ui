@@ -114,9 +114,9 @@ describe("useClientTable: filters", () => {
 
     expect(filters.value).toEqual({
       model: [
-        { value: null, text: "—", hidden: false },
-        { value: "Model 2", text: "Model 2", hidden: false },
-        { value: "Model 10", text: "Model 10", hidden: false }
+        { value: null, text: "—", checked: false },
+        { value: "Model 2", text: "Model 2", checked: false },
+        { value: "Model 10", text: "Model 10", checked: false }
       ]
     });
   });
@@ -129,25 +129,38 @@ describe("useClientTable: filters", () => {
     expect(filters.value.model.map(({ value }) => value)).toEqual(["m2", "m1"]);
   });
 
-  it("keeps the rows whose value the user did not hide, and remembers it when the rows change", async () => {
+  it("keeps only the rows of the checked values, every row when none is, and remembers them when the rows change", async () => {
     const { ids, filters, respond, onUpdateFilters } = setup([column("model", { filterable: true })]);
     await respond([{ id: "a", model: "M1" }, { id: "b", model: "M2" }, { id: "c", model: null }]);
+    expect(ids()).toEqual(["a", "b", "c"]);
 
-    await onUpdateFilters({ model: filters.value.model.map(option => ({ ...option, hidden: option.value === "M2" })) });
+    await onUpdateFilters({ model: filters.value.model.map(option => ({ ...option, checked: option.value === "M1" || option.value === null })) });
     expect(ids()).toEqual(["a", "c"]);
-    expect(filters.value.model.map(({ hidden }) => hidden)).toEqual([false, false, true]);
+    expect(filters.value.model.map(({ checked }) => checked)).toEqual([true, true, false]);
 
-    await respond([{ id: "d", model: "M2" }, { id: "e", model: "M3" }]);
+    await respond([{ id: "d", model: "M2" }, { id: "e", model: "M1" }]);
     expect(ids()).toEqual(["e"]);
+
+    await onUpdateFilters({ model: filters.value.model.map(option => ({ ...option, checked: false })) });
+    expect(ids()).toEqual(["d", "e"]);
   });
 
-  it("keeps a row when one element of its list is kept, and counts an empty list as no value", async () => {
+  it("forgets a checked value that no row takes any more: the column filters nothing", async () => {
+    const { ids, filters, respond, onUpdateFilters } = setup([column("model", { filterable: true })]);
+    await respond([{ id: "a", model: "M1" }, { id: "b", model: "M2" }]);
+    await onUpdateFilters({ model: filters.value.model.map(option => ({ ...option, checked: option.value === "M1" })) });
+
+    await respond([{ id: "b", model: "M2" }, { id: "c", model: "M3" }]);
+    expect(ids()).toEqual(["b", "c"]);
+  });
+
+  it("keeps a row when one element of its list is checked, and counts an empty list as no value", async () => {
     const { ids, filters, respond, onUpdateFilters } = setup([column("tags", { filterable: true })]);
     await respond([{ id: "a", tags: ["north", "south"] }, { id: "b", tags: ["north"] }, { id: "c", tags: [] }]);
 
     expect(filters.value.tags.map(({ text }) => text)).toEqual(["—", "north", "south"]);
-    await onUpdateFilters({ tags: filters.value.tags.map(option => ({ ...option, hidden: option.value === "north" })) });
-    expect(ids()).toEqual(["a", "c"]);
+    await onUpdateFilters({ tags: filters.value.tags.map(option => ({ ...option, checked: option.value === "south" })) });
+    expect(ids()).toEqual(["a"]);
   });
 
   it("filters with the functions of the column: innerValue, methodFilter, methodFilterRaw", async () => {
@@ -155,20 +168,20 @@ describe("useClientTable: filters", () => {
     const { ids, filters, respond, onUpdateFilters } = setup([status]);
     await respond([{ id: "a", status: { code: "ok" } }, { id: "b", status: { code: "ko" } }]);
     expect(filters.value.status.map(({ value }) => value)).toEqual(["ko", "ok"]);
-    await onUpdateFilters({ status: filters.value.status.map(option => ({ ...option, hidden: option.value === "ko" })) });
+    await onUpdateFilters({ status: filters.value.status.map(option => ({ ...option, checked: option.value === "ok" })) });
     expect(ids()).toEqual(["a"]);
 
     const methodFilter = vi.fn((value: unknown, property: unknown) => value === "big" ? Number(property) > 10 : Number(property) <= 10);
     const size = setup([column("size", { filterable: true, fixedFilters: [{ value: "small", text: "Small" }, { value: "big", text: "Big" }], methodFilter })]);
     await size.respond([{ id: "a", size: 5 }, { id: "b", size: 50 }]);
-    await size.onUpdateFilters({ size: size.filters.value.size.map(option => ({ ...option, hidden: option.value === "small" })) });
+    await size.onUpdateFilters({ size: size.filters.value.size.map(option => ({ ...option, checked: option.value === "big" })) });
     expect(size.ids()).toEqual(["b"]);
     expect(methodFilter).toHaveBeenCalledWith("big", 50);
 
     const methodFilterRaw = (modelId: unknown, row: Device) => row.modelId === modelId;
     const model = setup([column("modelLabel", { filterable: true, fixedFilters: [{ value: "1", text: "Model 1" }, { value: "2", text: "Model 2" }], methodFilterRaw })]);
     await model.respond([{ id: "a", modelId: "1", modelLabel: "Model 1" }, { id: "b", modelId: "2", modelLabel: "Model 2" }]);
-    await model.onUpdateFilters({ modelLabel: model.filters.value.modelLabel.map(option => ({ ...option, hidden: option.value === "1" })) });
+    await model.onUpdateFilters({ modelLabel: model.filters.value.modelLabel.map(option => ({ ...option, checked: option.value === "2" })) });
     expect(model.ids()).toEqual(["b"]);
   });
 });
@@ -219,7 +232,7 @@ describe("useClientTable: sort", () => {
     await respond([{ id: "a", label: "Pump 2", model: "M1" }, { id: "b", label: "Pump 1", model: "M1" }, { id: "c", label: "Pump 3", model: "M2" }, { id: "d", label: "Valve", model: "M1" }]);
 
     await onUpdateSearch("pump");
-    await onUpdateFilters({ model: filters.value.model.map(option => ({ ...option, hidden: option.value === "M2" })) });
+    await onUpdateFilters({ model: filters.value.model.map(option => ({ ...option, checked: option.value === "M1" })) });
     await onUpdateSortBy({ key: "label", order: "asc" });
     expect(ids()).toEqual(["b", "a"]);
   });
@@ -232,7 +245,7 @@ describe("useClientTable: select all and notifications", () => {
     const { filters, respond, onUpdateSearch, onUpdateFilters, onUpdateSortBy, selectAll } = setup([column("label", { sortable: true }), column("model", { filterable: true })]);
     await respond(devices(30));
     await onUpdateSearch("device 1");
-    await onUpdateFilters({ model: filters.value.model.map(option => ({ ...option, hidden: option.value === "M2" })) });
+    await onUpdateFilters({ model: filters.value.model.map(option => ({ ...option, checked: option.value === "M1" })) });
     await onUpdateSortBy({ key: "label", order: "desc" });
 
     await expect(selectAll()).resolves.toEqual(["18", "16", "14", "12", "10"]);

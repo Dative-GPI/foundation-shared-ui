@@ -161,8 +161,17 @@ export default defineComponent({
       required: true
     },
     rowHeight: {
+      // La hauteur de l'en-tête, et des lignes sans `itemHeight`.
       type: Number,
       required: true
+    },
+    itemHeight: {
+      // La hauteur d'une ligne reçue, quand elles n'ont pas toutes la même (séparateur d'un groupe). Calculée une fois par
+      // ligne, sur l'objet brut. Une ligne pas encore reçue a la hauteur `rowHeight`.
+      // `any` : la ligne est celle du consommateur (voir `items`).
+      type: [Function, null] as PropType<((item: any) => number) | null>,
+      required: false,
+      default: null
     },
     bufferHeight: {
       type: Number,
@@ -226,7 +235,15 @@ export default defineComponent({
 
     const headerSize = computed((): number => props.showHeader ? rowSize.value : 0);
 
-    const rowsHeight = computed((): number => Math.max(0, props.items.length * rowSize.value - varToSize(props.gap)));
+    // La position de chaque ligne : calculée sans rien stocker quand elles ont toutes la même hauteur.
+    const layout = computed(() => {
+      const itemHeight = props.itemHeight;
+      return itemHeight
+        ? axisLayout(props.items, item => item == null ? props.rowHeight : itemHeight(item), varToSize(props.gap), false)
+        : axisLayout(props.items, props.rowHeight, varToSize(props.gap), false);
+    });
+
+    const rowsHeight = computed((): number => layout.value.total);
 
     const totalHeight = computed((): number => headerSize.value + rowsHeight.value);
 
@@ -257,9 +274,6 @@ export default defineComponent({
       return { absTop, absBottom };
     });
 
-    // Toutes les lignes ont la même hauteur : leur position se calcule, rien n'est stocké par ligne.
-    const layout = computed(() => axisLayout(props.items, props.rowHeight, varToSize(props.gap), false));
-
     // Position de chaque ligne à l'écran comme si toutes étaient rendues : sous l'en-tête, en haut de la grille.
     // Quand la grille défile avec son parent, son propre défilement vertical reste à 0.
     const renderedRange = computed(() => {
@@ -268,11 +282,15 @@ export default defineComponent({
       return indexesInWindow(layout.value, absTop - offset, absBottom - offset);
     });
 
-    const renderedItems = computed(() => placeItems(props.items, props.itemKey, renderedRange.value.first, renderedRange.value.end, index => ({ row: index })));
+    const renderedItems = computed(() => placeItems(props.items, props.itemKey, renderedRange.value.first, renderedRange.value.end, index => ({
+      row: index,
+      y: layout.value.start(index),
+      height: layout.value.size(index)
+    })));
 
-    // Les lignes de la grille CSS comptent à partir de 1.
     const rowStyles = computed((): StyleValue[] => renderedItems.value.map(item => ({
-      "--fs-virtual-grid-row": (item.row + 1).toString()
+      "--fs-virtual-grid-row-top": sizeToVar(item.y),
+      "--fs-virtual-grid-row-size": sizeToVar(item.height)
     })));
 
     // Les lignes hors de la fenêtre ne sont pas dans le DOM : ARIA dit combien la table en a, en-tête compris, et
@@ -318,7 +336,7 @@ export default defineComponent({
 
     const containerStyle = computed(() : StyleValue => ({
       "--fs-virtual-grid-sticky-top": sizeToVar(varToSize(props.topOffset)),
-      "--fs-virtual-grid-rows-count": props.items.length.toString(),
+      "--fs-virtual-grid-width": sizeToVar(columnsWidth.value.reduce((acc, size) => acc + size, 0) + Math.max(0, props.columns.length - 1) * varToSize(props.gap)),
       "--fs-virtual-grid-row-height": sizeToVar(props.rowHeight),
       "--fs-virtual-grid-template-columns": columnsWidth.value.map(size => sizeToVar(size)).join(" "),
       "--fs-virtual-grid-gap": sizeToVar(props.gap),
@@ -384,9 +402,9 @@ export default defineComponent({
       // Sous l'en-tête, à la position horizontale actuelle, qui ne change pas.
       await scrollToBox({
         x: followsParentScroll.value ? 0 : scrollLeft.value,
-        y: headerSize.value + index * rowSize.value,
+        y: headerSize.value + layout.value.start(index),
         width: 1,
-        height: props.rowHeight,
+        height: layout.value.size(index),
         scrollMarginTop: headerSize.value + (followsParentScroll.value ? varToSize(props.topOffset) : 0)
       }, options);
     };

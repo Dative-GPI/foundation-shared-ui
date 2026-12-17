@@ -468,14 +468,26 @@
         "FSDataTableUI": {
             "from": "@dative-gpi/foundation-shared-components/components/lists/FSDataTableUI.vue"
         },
+        "FSTableColumnFilter": {
+            "from": "@dative-gpi/foundation-shared-components/components/lists/FSTableColumnFilter.vue"
+        },
         "FSFilterButton": {
             "from": "@dative-gpi/foundation-shared-components/components/lists/FSFilterButton.vue"
         },
         "FSDraggable": {
             "from": "@dative-gpi/foundation-shared-components/components/lists/FSDraggable.vue"
         },
+        "FSTableSortButton": {
+            "from": "@dative-gpi/foundation-shared-components/components/lists/FSTableSortButton.vue"
+        },
+        "FSTableFiltersButton": {
+            "from": "@dative-gpi/foundation-shared-components/components/lists/FSTableFiltersButton.vue"
+        },
         "FSHiddenButton": {
             "from": "@dative-gpi/foundation-shared-components/components/lists/FSHiddenButton.vue"
+        },
+        "FSTableFilterMenu": {
+            "from": "@dative-gpi/foundation-shared-components/components/lists/FSTableFilterMenu.vue"
         },
         "FSLoadDataTable": {
             "from": "@dative-gpi/foundation-shared-components/components/lists/FSLoadDataTable.vue"

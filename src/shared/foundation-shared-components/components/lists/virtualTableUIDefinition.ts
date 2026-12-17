@@ -1,7 +1,8 @@
 import type { PropType } from "vue";
 import type { RouteLocationRaw } from "vue-router";
 
-import type { FSDataTableColumn, FSDataTableFilter, FSDataTableOrder } from "@dative-gpi/foundation-shared-components/models";
+import type { FSDataTableColumn, FSDataTableOrder } from "@dative-gpi/foundation-shared-components/models";
+import type { TableFilters } from "@dative-gpi/foundation-shared-components/composables";
 import type { VirtualRange } from "@dative-gpi/foundation-shared-components/utils";
 
 /** L'affichage d'une table : un tableau, ou des tuiles. */
@@ -27,8 +28,8 @@ export const virtualTableUIPropsDefinition = {
     default: null
   },
   filters: {
-    // Pour chaque colonne filtrable, ses valeurs, et celles que l'utilisateur a masquées : la liste les fournit.
-    type: Object as PropType<Record<string, FSDataTableFilter[]>>,
+    // Pour chaque colonne filtrable, ses valeurs, et celles que l'utilisateur a cochées : la liste les fournit.
+    type: Object as PropType<TableFilters>,
     required: false,
     default: () => ({})
   },
@@ -60,11 +61,11 @@ export const virtualTableUIPropsDefinition = {
     default: false
   },
   selectableGroups: {
-    // Une case par groupe sélectionne toutes ses lignes. La liste la retire quand elle n'a pas toutes ses lignes (mode
-    // serveur, Q21).
+    // Une case par groupe sélectionne toutes ses lignes, en option (D38). La liste ne la propose que quand elle a toutes
+    // ses lignes (mode front, Q21).
     type: Boolean,
     required: false,
-    default: true
+    default: false
   },
   itemTo: {
     // La page qu'ouvre un clic sur une ligne. Sans elle, la table lève `click:row`.
@@ -77,12 +78,6 @@ export const virtualTableUIPropsDefinition = {
     type: Boolean,
     required: false,
     default: true
-  },
-  showFilters: {
-    // La ligne des filtres est affichée. Un bouton à côté de la recherche l'affiche ou la masque.
-    type: Boolean,
-    required: false,
-    default: false
   },
   mode: {
     type: String as PropType<VirtualTableMode>,
@@ -118,13 +113,14 @@ export const virtualTableUIPropsDefinition = {
   tileWidth: {
     type: Number,
     required: false,
-    default: 352
+    default: 348
   },
   tileHeight: {
-    // Toutes les tuiles ont la même hauteur : elles se placent sans être mesurées.
+    // Toutes les tuiles ont la même hauteur : elles se placent sans être mesurées. Une hauteur par tuile est en attente
+    // (D38).
     type: Number,
     required: false,
-    default: 200
+    default: 172
   },
   height: {
     // Sans hauteur, la table défile avec la page ou le FSFadeOut parent.
@@ -137,8 +133,7 @@ export const virtualTableUIPropsDefinition = {
 // Chaque validateur vérifie l'argument de l'événement : un argument invalide déclenche un avertissement de Vue.
 // - `update:range` : les lignes de la liste affichées, à chaque fois qu'elles changent ;
 // - `update:search`, `update:filters`, `update:sortBy` : l'utilisateur a changé la recherche, un filtre ou le tri ;
-// - `update:headers` : l'utilisateur a masqué, réaffiché ou déplacé une colonne (toutes les colonnes) ;
-// - `update:showFilters`, `update:mode` : il a affiché ou masqué les filtres, choisi le tableau ou les tuiles ;
+// - `update:mode` : il a choisi le tableau ou les tuiles ;
 // - `update:modelValue` : il a coché ou décoché une ligne ou un groupe, ou vidé la sélection ;
 // - `select:all` : il a coché « Tout sélectionner ». La liste sélectionne ses lignes : en mode serveur, elle seule les
 //   connaît toutes ;
@@ -146,10 +141,8 @@ export const virtualTableUIPropsDefinition = {
 export const virtualTableUIEmitsDefinition = {
   "update:range": (range: VirtualRange) => range != null,
   "update:search": (value: string | null) => value === null || typeof value === "string",
-  "update:filters": (filters: Record<string, FSDataTableFilter[]>) => filters != null,
+  "update:filters": (filters: TableFilters) => filters != null,
   "update:sortBy": (order: FSDataTableOrder | null) => order === null || typeof order === "object",
-  "update:headers": (headers: FSDataTableColumn[]) => Array.isArray(headers),
-  "update:showFilters": (value: boolean) => typeof value === "boolean",
   "update:mode": (mode: VirtualTableMode) => mode === "table" || mode === "iterator",
   "update:modelValue": (ids: string[]) => Array.isArray(ids),
   "select:all": () => true,
