@@ -345,13 +345,15 @@ const positionVars = () => ({ "--position": sizeToVar(position.value) });
 Declare it in the component (`directives: { cssVars: vCssVars }`). Nothing to do: it is new. A component that writes
 a style straight into the DOM to avoid a re-render, like the dashboards of DAT-Foundation, can use it instead.
 
-### `FSText` no longer writes the font variables into its style ([#813](https://github.com/Dative-GPI/foundation-shared-ui/pull/813))
+### Text components no longer write the font variables into their style ([#813](https://github.com/Dative-GPI/foundation-shared-ui/pull/813), [#814](https://github.com/Dative-GPI/foundation-shared-ui/pull/814))
 
-Each `FSText` used to write the 21 font variables of the application (`fontStyles` of `useBreakpoints`, which the
-`text-*` classes read) into its own `style`. They are now declared once, in a stylesheet that the library adds to the
-page, on the class `fs-text-fonts` that `FSText` carries. Texts look the same, at every window width. With the CPU slowed
-down 4 times, 2,000 `FSText` mount with 54 ms of script instead of 90 ms, and are painted 35 ms sooner. Story
-`shared-components-text--fonts` checks the size of each `font`.
+`FSText`, `FSSpan`, `FSLink`, `FSMarkdown`, `FSTextField`, `FSTextArea`, `FSSelectField`, `FSAutocompleteField`,
+`FSMarkdownField` and `FSLexicalField` used to write the 21 font variables of the application (`fontStyles` of
+`useBreakpoints`, which the `text-*` classes read) into their own `style`. They are now declared once, in a stylesheet
+that the library adds to the page, on the class `fs-text-fonts` that these components carry. Texts look the same, at
+every window width. With the CPU slowed down 4 times, 2,000 `FSText` mount with 54 ms of script instead of 90 ms, and
+2,000 `FSSpan` with 57 ms instead of 83 ms. Stories `shared-components-text--fonts` and `shared-components-span--fonts`
+check the size of each `font`, and `tests-textfonts--body-font` the text of each of these components.
 
 Nothing to do. `useTextFonts` (`@dative-gpi/foundation-shared-components/composables`) is exported for the components of
 the library: its first call adds the stylesheet, which then follows the window across the width of `isMobileSized`.

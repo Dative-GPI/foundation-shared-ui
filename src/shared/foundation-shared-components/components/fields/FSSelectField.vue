@@ -201,6 +201,7 @@
   </FSCol>
   <FSBaseField
     v-else
+    class="fs-text-fonts"
     :style="style"
     :description="props.description"
     :hideHeader="props.hideHeader"
@@ -245,7 +246,7 @@
         :multiple="props.multiple"
         :validateOn="validateOn"
         :persistentClear="true"
-        :listProps="listStyle"
+        :listProps="listProps"
         :returnObject="false"
         :items="props.items"
         :rules="props.rules"
@@ -431,7 +432,7 @@
 <script lang="ts">
 import { computed, defineComponent, type PropType, ref, type Slot, type StyleValue } from "vue";
 
-import { useBreakpoints, useColors, useRules, useSlots } from "@dative-gpi/foundation-shared-components/composables";
+import { useBreakpoints, useColors, useRules, useSlots, useTextFonts } from "@dative-gpi/foundation-shared-components/composables";
 import { innerAttrs, rootAttrs } from "@dative-gpi/foundation-shared-components/utils";
 import { ColorEnum } from "@dative-gpi/foundation-shared-components/models";
 
@@ -557,10 +558,11 @@ export default defineComponent({
   },
   emits: ["update:modelValue"],
   setup(props, { emit }) {
-    const { fontStyles, isExtraSmall, isMobileSized } = useBreakpoints();
+    const { isExtraSmall, isMobileSized } = useBreakpoints();
     const { validateOn, getMessages } = useRules();
     const { getColors } = useColors();
     const { slots } = useSlots();
+    useTextFonts();
 
     delete slots.label;
     delete slots.description;
@@ -580,8 +582,7 @@ export default defineComponent({
           "--fs-select-field-color"              : lights.dark,
           "--fs-select-field-active-border-color": lights.base,
           "--fs-select-field-multiple-opacity"   : "var(--v-disabled-opacity)",
-          "--fs-base-field-input-height"         : isMobileSized.value ? "34px" : "38px",
-          ...fontStyles.value
+          "--fs-base-field-input-height"         : isMobileSized.value ? "34px" : "38px"
         };
       }
       return {
@@ -592,8 +593,7 @@ export default defineComponent({
         "--fs-select-field-active-border-color": darks.dark,
         "--fs-select-field-error-border-color" : errors.base,
         "--fs-select-field-multiple-opacity"   : "1",
-        "--fs-base-field-input-height"         : isMobileSized.value ? "34px" : "38px",
-        ...fontStyles.value
+        "--fs-base-field-input-height"         : isMobileSized.value ? "34px" : "38px"
       };
     });
 
@@ -611,8 +611,9 @@ export default defineComponent({
       }, {});
     });
 
-    const listStyle = computed((): { style: StyleValue } => {
+    const listProps = computed((): { class: string, style: StyleValue } => {
       return {
+        class: "fs-text-fonts",
         style: style.value
       };
     });
@@ -714,7 +715,7 @@ export default defineComponent({
       selectSlots,
       validateOn,
       ColorEnum,
-      listStyle,
+      listProps,
       maxHeight,
       messages,
       dialog,

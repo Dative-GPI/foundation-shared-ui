@@ -235,7 +235,7 @@ import { $createLinkNode, $isLinkNode, LinkNode } from "@lexical/link";
 import { $wrapNodes } from "@lexical/selection";
 
 import { emptyLexicalState, getAncestor, getSelectedNode } from "@dative-gpi/foundation-shared-components/utils";
-import { useBreakpoints, useColors } from "@dative-gpi/foundation-shared-components/composables";
+import { useBreakpoints, useColors, useTextFonts } from "@dative-gpi/foundation-shared-components/composables";
 import { type ColorBase, ColorEnum } from "@dative-gpi/foundation-shared-components/models";
 
 import { $createVariableNode, $isVariableNode, VariableNode } from "../../models/variableNode";
@@ -322,8 +322,9 @@ export default defineComponent({
   },
   emits: ["update:modelValue"],
   setup(props, { emit }) {
-    const { fontStyles, isMobileSized } = useBreakpoints();
+    const { isMobileSized } = useBreakpoints();
     const { getColors } = useColors();
+    useTextFonts();
 
     const linkColors = computed(() => getColors(props.linkColor));
     const lights = getColors(ColorEnum.Light);
@@ -413,8 +414,7 @@ export default defineComponent({
               "--fs-rich-text-field-active-border-color": lights.base,
               "--fs-rich-text-field-link-color"         : linkColors.value.light,
               "--fs-rich-text-field-min-height"         : minHeight,
-              "--fs-rich-text-field-padding"            : isMobileSized.value ? "6px 16px" : "10px 12px",
-              ...fontStyles.value
+              "--fs-rich-text-field-padding"            : isMobileSized.value ? "6px 16px" : "10px 12px"
             };
           }
           else {
@@ -428,8 +428,7 @@ export default defineComponent({
               "--fs-rich-text-field-min-height"              : minHeight,
               "--fs-rich-text-field-variable-backgroundcolor": getColors(ColorEnum.Primary).light,
               "--fs-rich-text-field-variable-color"          : getColors(ColorEnum.Primary).lightContrast!,
-              "--fs-rich-text-field-padding"                 : isMobileSized.value ? "6px 16px" : "10px 12px",
-              ...fontStyles.value
+              "--fs-rich-text-field-padding"                 : isMobileSized.value ? "6px 16px" : "10px 12px"
             };
           }
         }
@@ -439,14 +438,13 @@ export default defineComponent({
           "--fs-rich-text-field-active-border-color": "transparent",
           "--fs-rich-text-field-link-color"         : linkColors.value.dark,
           "--fs-rich-text-field-min-height"         : minHeight,
-          "--fs-rich-text-field-padding"            : "0",
-          ...fontStyles.value
+          "--fs-rich-text-field-padding"            : "0"
         }
       }
     });
 
     const classes = computed((): string[] => {
-      const classNames = ["fs-rich-text-field"];
+      const classNames = ["fs-rich-text-field", "fs-text-fonts"];
       if (!readonly.value) {
         classNames.push("fs-rich-text-field-readonly");
       }
