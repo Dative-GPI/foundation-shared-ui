@@ -20,6 +20,7 @@ export * from "./useTableFilters";
 export * from "./useTableLoader";
 export * from "./useTableStyles";
 export * from "./useTables";
+export * from "./useTextFonts";
 export * from "./useTreeView";
 export * from "./useVirtualAnchor";
 export * from "./useCompositeValue";

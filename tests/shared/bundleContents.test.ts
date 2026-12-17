@@ -39,6 +39,7 @@ describe("bundle contents", () => {
       "shared/foundation-shared-components/composables/useBreakpoints.ts",
       "shared/foundation-shared-components/composables/useColors.ts",
       "shared/foundation-shared-components/composables/useSlots.ts",
+      "shared/foundation-shared-components/composables/useTextFonts.ts",
       "shared/foundation-shared-components/models/colors.ts"
     ]);
   });
@@ -97,6 +98,7 @@ describe("bundle contents", () => {
       "shared/foundation-shared-components/composables/useBreakpoints.ts",
       "shared/foundation-shared-components/composables/useColors.ts",
       "shared/foundation-shared-components/composables/useSlots.ts",
+      "shared/foundation-shared-components/composables/useTextFonts.ts",
       "shared/foundation-shared-components/models/colors.ts",
       "shared/foundation-shared-components/models/variants.ts",
       "shared/foundation-shared-components/utils/attrs.ts",
@@ -140,6 +142,7 @@ describe("bundle contents", () => {
       "shared/foundation-shared-components/composables/useColors.ts",
       "shared/foundation-shared-components/composables/useRules.ts",
       "shared/foundation-shared-components/composables/useSlots.ts",
+      "shared/foundation-shared-components/composables/useTextFonts.ts",
       "shared/foundation-shared-components/models/colors.ts",
       "shared/foundation-shared-components/models/variants.ts",
       "shared/foundation-shared-components/utils/attrs.ts",
@@ -179,6 +182,7 @@ describe("bundle contents", () => {
       "shared/foundation-shared-components/composables/useRules.ts",
       "shared/foundation-shared-components/composables/useSlots.ts",
       "shared/foundation-shared-components/composables/useStickyOffset.ts",
+      "shared/foundation-shared-components/composables/useTextFonts.ts",
       "shared/foundation-shared-components/models/colors.ts",
       "shared/foundation-shared-components/models/variants.ts",
       "shared/foundation-shared-components/utils/attrs.ts",
@@ -203,6 +207,7 @@ describe("bundle contents", () => {
       "shared/foundation-shared-components/composables/useBreakpoints.ts",
       "shared/foundation-shared-components/composables/useColors.ts",
       "shared/foundation-shared-components/composables/useSlots.ts",
+      "shared/foundation-shared-components/composables/useTextFonts.ts",
       "shared/foundation-shared-components/models/colors.ts",
       "shared/foundation-shared-components/models/variants.ts",
       "shared/foundation-shared-components/utils/attrs.ts",
