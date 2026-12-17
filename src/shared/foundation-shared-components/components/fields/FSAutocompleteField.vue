@@ -249,7 +249,7 @@
       v-else
     >
       <v-autocomplete
-        class="fs-autocomplete-field"
+        class="fs-autocomplete-field fs-text-fonts"
         variant="outlined"
         :clearable="props.clearable && !props.disabled && !!props.modelValue"
         :itemTitle="props.itemTitle"
@@ -260,7 +260,7 @@
         :validateOn="validateOn"
         :autoSelectFirst="true"
         :persistentClear="true"
-        :listProps="listStyle"
+        :listProps="listProps"
         :returnObject="false"
         :items="props.items"
         :rules="props.rules"
@@ -464,7 +464,7 @@
 <script lang="ts">
 import { computed, defineComponent, type PropType, ref, type Slot, type StyleValue, watch } from "vue";
 
-import { useBreakpoints, useColors, useRules, useSlots } from "@dative-gpi/foundation-shared-components/composables";
+import { useBreakpoints, useColors, useRules, useSlots, useTextFonts } from "@dative-gpi/foundation-shared-components/composables";
 import { ColorEnum } from "@dative-gpi/foundation-shared-components/models";
 
 import FSSearchField from "./FSSearchField.vue";
@@ -601,10 +601,11 @@ export default defineComponent({
   },
   emits: ["update:modelValue", "update:search", "add:item"],
   setup: (props, { emit }) => {
-    const { fontStyles, isExtraSmall, isMobileSized } = useBreakpoints();
+    const { isExtraSmall, isMobileSized } = useBreakpoints();
     const { validateOn, getMessages } = useRules();
     const { getColors } = useColors();
     const { slots } = useSlots();
+    useTextFonts();
 
     delete slots.label;
     delete slots.description;
@@ -625,8 +626,7 @@ export default defineComponent({
           "--fs-autocomplete-field-border-color"       : lights.base,
           "--fs-autocomplete-field-color"              : lights.dark,
           "--fs-autocomplete-field-active-border-color": lights.base,
-          "--fs-base-field-input-height"               : isMobileSized.value ? "34px" : "38px",
-          ...fontStyles.value
+          "--fs-base-field-input-height"               : isMobileSized.value ? "34px" : "38px"
         };
       }
       return {
@@ -638,8 +638,7 @@ export default defineComponent({
         "--fs-autocomplete-field-active-border-color"     : darks.dark,
         "--fs-autocomplete-field-error-color"             : errors.base,
         "--fs-autocomplete-field-error-border-color"      : errors.base,
-        "--fs-base-field-input-height"                    : isMobileSized.value ? "34px" : "38px",
-        ...fontStyles.value
+        "--fs-base-field-input-height"                    : isMobileSized.value ? "34px" : "38px"
       };
     });
 
@@ -657,8 +656,9 @@ export default defineComponent({
       }, {});
     });
 
-    const listStyle = computed((): { style: StyleValue } => {
+    const listProps = computed((): { class: string, style: StyleValue } => {
       return {
+        class: "fs-text-fonts",
         style: style.value
       };
     });
@@ -788,7 +788,7 @@ export default defineComponent({
       searchItems,
       validateOn,
       ColorEnum,
-      listStyle,
+      listProps,
       maxHeight,
       showExtra,
       messages,

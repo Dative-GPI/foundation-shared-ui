@@ -1,6 +1,6 @@
 <template>
   <div
-    class="fs-markdown"
+    class="fs-markdown fs-text-fonts"
     :style="style"
     v-html="html"
   />
@@ -11,7 +11,7 @@ import { computed, defineComponent, type PropType, type StyleValue } from "vue";
 
 import MarkdownIt from "markdown-it";
 
-import { useBreakpoints, useColors } from "@dative-gpi/foundation-shared-components/composables";
+import { useColors, useTextFonts } from "@dative-gpi/foundation-shared-components/composables";
 
 import { type ColorBase, ColorEnum } from "@dative-gpi/foundation-shared-components/models";
 
@@ -55,8 +55,8 @@ export default defineComponent({
     }
   },
   setup(props) {
-    const { fontStyles } = useBreakpoints();
     const { getColors } = useColors();
+    useTextFonts();
 
     const lights = getColors(ColorEnum.Light);
 
@@ -64,8 +64,7 @@ export default defineComponent({
       "--fs-markdown-color"       : getColors(props.color).base,
       "--fs-markdown-link-color"  : getColors(props.linkColor).dark,
       "--fs-markdown-border-color": lights.dark,
-      "--fs-markdown-code-color"  : lights.base,
-      ...fontStyles.value
+      "--fs-markdown-code-color"  : lights.base
     }));
 
     const markdownIt = computed(() => {

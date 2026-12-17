@@ -28,6 +28,7 @@ pnpm-debug.log*
 # Storybook
 dev/storybook/storybook-static/*
 dev/storybook/benchmark-virtuals.jsonl
+dev/storybook/benchmark-texts.jsonl
 
 # Vérification locale (.claude/skills/verifying-changes)
 .verify-logs/

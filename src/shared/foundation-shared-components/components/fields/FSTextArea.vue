@@ -19,7 +19,7 @@
       />
     </template>
     <v-textarea
-      class="fs-text-area"
+      class="fs-text-area fs-text-fonts"
       variant="outlined"
       :style="style"
       :class="classes"
@@ -67,7 +67,7 @@
 <script lang="ts">
 import { computed, defineComponent, type PropType, type StyleValue } from "vue";
 
-import { useColors, useBreakpoints, useRules, useSlots } from "@dative-gpi/foundation-shared-components/composables";
+import { useColors, useBreakpoints, useRules, useSlots, useTextFonts } from "@dative-gpi/foundation-shared-components/composables";
 import { innerAttrs, rootAttrs } from "@dative-gpi/foundation-shared-components/utils";
 import { ColorEnum } from "@dative-gpi/foundation-shared-components/models";
 
@@ -145,10 +145,11 @@ export default defineComponent({
   },
   emits: ["update:modelValue"],
   setup(props) {
-    const { fontStyles, isMobileSized } = useBreakpoints();
+    const { isMobileSized } = useBreakpoints();
     const { validateOn, getMessages } = useRules();
     const { getColors } = useColors();
     const { slots } = useSlots();
+    useTextFonts();
 
     delete slots.label;
 
@@ -179,8 +180,7 @@ export default defineComponent({
           "--fs-text-area-height"             : height,
           "--fs-text-area-field-height"       : fieldHeight,
           "--fs-text-area-padding"            : isMobileSized.value ? "10px 16px" : "11px 16px",
-          "--fs-base-field-input-height"      : isMobileSized.value ? "34px" : "38px",
-          ...fontStyles.value
+          "--fs-base-field-input-height"      : isMobileSized.value ? "34px" : "38px"
         };
       }
       return {
@@ -192,8 +192,7 @@ export default defineComponent({
         "--fs-text-area-height"             : height,
         "--fs-text-area-field-height"       : fieldHeight,
         "--fs-text-area-padding"            : isMobileSized.value ? "10px 16px" : "11px 16px",
-        "--fs-base-field-input-height"      : isMobileSized.value ? "34px" : "38px",
-        ...fontStyles.value
+        "--fs-base-field-input-height"      : isMobileSized.value ? "34px" : "38px"
       };
     });
 
