@@ -1,0 +1,417 @@
+// La table virtuelle (FSVirtualTableUI) et ses menus, d'après la maquette « Data display » (page Figma Dative - UX/UI
+// 2026). Les couleurs et les polices sont des variables posées une fois sur la table et sur chaque menu
+// (`useTableStyles`) : les cellules en héritent, sans style par cellule.
+
+.fs-virtual-table {
+    position: relative;
+    color: var(--fs-virtual-table-text-color);
+}
+
+// La barre d'outils : la recherche et les boutons à gauche, le choix tableau ou tuiles à droite.
+.fs-virtual-table__toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.fs-virtual-table__search {
+    width: 600px !important;
+    max-width: 100%;
+    min-width: 200px;
+}
+
+// Les valeurs cochées, rappelées sous la recherche : par colonne, puis un chip qui efface tout.
+.fs-virtual-table__recall {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.fs-virtual-table__recall-columns {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+}
+
+.fs-virtual-table__recall-column {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--fs-virtual-table-secondary-text-color);
+}
+
+.fs-virtual-table__recall-column + .fs-virtual-table__recall-column {
+    padding-left: 12px;
+    border-left: 1px solid var(--fs-virtual-table-strong-border-color);
+}
+
+.fs-virtual-table__recall-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 24px;
+    padding: 0 8px 0 16px;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    color: var(--fs-virtual-table-text-color);
+    background-color: var(--fs-virtual-table-border-color);
+}
+
+.fs-virtual-table__recall-more {
+    padding: 0 8px;
+    cursor: default;
+}
+
+.fs-virtual-table__recall-clear {
+    flex: none;
+    padding: 0 16px 0 8px;
+    color: var(--fs-virtual-table-secondary-text-color);
+    background-color: transparent;
+    border: 1px solid var(--fs-virtual-table-secondary-text-color);
+}
+
+// Le choix tableau ou tuiles : deux boutons dans un cadre, celui du mode actif sur fond gris.
+.fs-virtual-table__modes {
+    display: flex;
+    gap: 8px;
+    height: 40px;
+    padding: 4px;
+    border: 1px solid var(--fs-virtual-table-strong-border-color);
+    border-radius: 4px;
+    background-color: var(--fs-virtual-table-background-color);
+}
+
+.fs-virtual-table__mode {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    color: var(--fs-virtual-table-text-color);
+    background-color: transparent;
+}
+
+.fs-virtual-table__mode--active {
+    background-color: var(--fs-virtual-table-strong-border-color);
+}
+
+// Un bouton de la barre d'outils (« Filtrer », « Trier »), ou l'entonnoir d'une colonne : ouvert sur fond gris, actif
+// en bleu, avec le nombre de valeurs cochées.
+.fs-virtual-table__button {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 40px;
+    padding: 0 16px;
+    border: 1px solid var(--fs-virtual-table-strong-border-color);
+    border-radius: 4px;
+    cursor: pointer;
+    color: var(--fs-virtual-table-text-color);
+    background-color: var(--fs-virtual-table-background-color);
+}
+
+.fs-virtual-table__button--icon {
+    gap: 6px;
+    height: 30px;
+    padding: 0 8px;
+    border-color: transparent;
+    background-color: transparent;
+}
+
+.fs-virtual-table__button--open {
+    background-color: var(--fs-virtual-table-strong-border-color);
+}
+
+.fs-virtual-table__button--active {
+    color: var(--fs-virtual-table-primary-color);
+    border-color: var(--fs-virtual-table-primary-color);
+    background-color: var(--fs-virtual-table-primary-light-color);
+}
+
+.fs-virtual-table__count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 16px;
+    height: 16px;
+    padding: 0 4px;
+    border-radius: 999px;
+    color: var(--fs-virtual-table-background-color);
+    background-color: var(--fs-virtual-table-primary-color);
+}
+
+// L'en-tête : une bordure dessous, un trait entre les colonnes.
+.fs-virtual-table .fs-virtual-grid__header {
+    border-bottom: 1px solid var(--fs-virtual-table-border-color);
+    border-radius: 4px 4px 0 0;
+}
+
+.fs-virtual-table .fs-virtual-grid__header-cell {
+    display: flex;
+    align-items: center;
+    min-width: 0;
+    padding: 0 8px;
+}
+
+.fs-virtual-table .fs-virtual-grid__header-cell + .fs-virtual-grid__header-cell {
+    border-left: 1px solid var(--fs-virtual-table-strong-border-color);
+}
+
+.fs-virtual-table .fs-virtual-grid__header-cell:first-child {
+    justify-content: flex-end;
+}
+
+.fs-virtual-table__header {
+    display: flex;
+    flex: 1 1 auto;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    min-width: 0;
+}
+
+.fs-virtual-table__header-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    padding: 0;
+    border: none;
+    color: inherit;
+    background-color: transparent;
+    white-space: nowrap;
+}
+
+button.fs-virtual-table__header-title {
+    cursor: pointer;
+}
+
+// Tout est sélectionné : le message déborde sur les colonnes suivantes, vides.
+.fs-virtual-table__all-selected {
+    position: relative;
+    z-index: 1;
+    white-space: nowrap;
+}
+
+// Les lignes : une bordure dessous, le texte centré verticalement.
+.fs-virtual-table .fs-virtual-grid__row {
+    border-bottom: 1px solid var(--fs-virtual-table-border-color);
+    background-color: var(--fs-virtual-table-background-color);
+}
+
+.fs-virtual-table .fs-virtual-grid__cell {
+    display: flex;
+    align-items: center;
+    min-width: 0;
+    padding: 0 8px;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.fs-virtual-table .fs-virtual-grid__cell:first-child {
+    justify-content: flex-end;
+}
+
+// Le séparateur d'un groupe : une bande grise sur toute la largeur, le libellé dans un chip.
+.fs-virtual-table__group {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 0 16px 0 56px;
+    background-color: var(--fs-virtual-table-border-color);
+}
+
+.fs-virtual-table__group--selectable {
+    padding-left: 16px;
+}
+
+.fs-virtual-table__group-label {
+    display: inline-flex;
+    align-items: center;
+    max-width: 100%;
+    height: 24px;
+    padding: 0 16px;
+    border: 1px solid var(--fs-virtual-table-strong-border-color);
+    border-radius: 999px;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    background-color: var(--fs-virtual-table-background-color);
+}
+
+// Un rechargement (recherche, tri, filtre) : un liseré bleu sous l'en-tête, qui va de gauche à droite, pendant que la
+// table garde l'ancienne liste (D34).
+.fs-virtual-table__reloading {
+    position: absolute;
+    left: 0;
+    right: 0;
+    z-index: 2;
+    height: 2px;
+    overflow: hidden;
+    top: var(--fs-virtual-table-reloading-top);
+}
+
+.fs-virtual-table__reloading::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 30%;
+    height: 100%;
+    background-color: var(--fs-virtual-table-primary-color);
+    animation: fs-virtual-table-reloading 1.2s ease-in-out infinite;
+}
+
+@keyframes fs-virtual-table-reloading {
+    from {
+        transform: translateX(-100%);
+    }
+    to {
+        transform: translateX(340%);
+    }
+}
+
+// Les menus : filtre d'une colonne, filtres de la table, tri des tuiles.
+.fs-table-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    flex: none;
+    width: 393px;
+    padding: 16px 16px 24px;
+    border: 1px solid var(--fs-virtual-table-strong-border-color);
+    border-radius: 8px;
+    color: var(--fs-virtual-table-text-color);
+    background-color: var(--fs-virtual-table-background-color);
+    box-shadow: 0 3px 12px 0 rgba(0, 0, 0, 0.11);
+}
+
+.fs-table-menu__title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    min-height: 24px;
+}
+
+.fs-table-menu__back {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 0;
+    border: none;
+    cursor: pointer;
+    color: inherit;
+    background-color: transparent;
+}
+
+.fs-table-menu__link {
+    padding: 0;
+    border: none;
+    cursor: pointer;
+    white-space: nowrap;
+    color: var(--fs-virtual-table-primary-color);
+    background-color: transparent;
+}
+
+// Une longue liste de valeurs défile dans le menu, sous la recherche.
+.fs-table-menu__options {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-height: 320px;
+    overflow-y: auto;
+}
+
+.fs-table-menu__option {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 6px 16px 6px 6px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    color: inherit;
+    background-color: transparent;
+    text-align: left;
+}
+
+.fs-table-menu__option:hover {
+    background-color: var(--fs-virtual-table-border-color);
+}
+
+// Une colonne du menu des filtres : son nom, le rappel de ses valeurs cochées, et une flèche.
+.fs-table-menu__column {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    height: 24px;
+    padding: 0;
+    border: none;
+    cursor: pointer;
+    color: inherit;
+    background-color: transparent;
+    text-align: left;
+}
+
+.fs-table-menu__column-values {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    min-width: 0;
+    color: var(--fs-virtual-table-secondary-text-color);
+    white-space: nowrap;
+}
+
+.fs-table-menu__ellipsis {
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.fs-table-menu__heading {
+    color: var(--fs-virtual-table-secondary-text-color);
+}
+
+// Un choix du menu de tri : coché par une marque devant lui.
+.fs-table-menu__choice {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 8px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    color: inherit;
+    background-color: transparent;
+    text-align: left;
+}
+
+.fs-table-menu__choice:hover,
+.fs-table-menu__choice--active {
+    background-color: var(--fs-virtual-table-border-color);
+}
+
+.fs-table-menu__mark {
+    width: 20px;
+    visibility: hidden;
+}
+
+.fs-table-menu__choice--active .fs-table-menu__mark {
+    visibility: visible;
+}

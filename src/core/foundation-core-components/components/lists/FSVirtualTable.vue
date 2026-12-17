@@ -8,12 +8,9 @@
     :headers="headers"
     :items="props.items"
     :mode="actualMode"
-    :showFilters="actualShowFilters"
     v-bind="virtualTableUIProps"
     v-on="virtualTableUIListeners"
-    @update:headers="onUpdateHeaders"
     @update:mode="onUpdateMode"
-    @update:showFilters="onUpdateShowFilters"
   >
     <template
       v-for="(_, name) in $slots"
@@ -41,15 +38,16 @@ import { virtualTableUIEmitsDefinition, virtualTableUIPropsDefinition, type Virt
 import FSLoadDataTable from "@dative-gpi/foundation-shared-components/components/lists/FSLoadDataTable.vue";
 import FSVirtualTableUI from "@dative-gpi/foundation-shared-components/components/lists/FSVirtualTableUI.vue";
 
-// Les colonnes, l'affichage des filtres et le mode viennent de la configuration de l'utilisateur : la table les tient.
-const virtualTableUIForwardedProps = omitProps(virtualTableUIPropsDefinition, ["headers", "mode", "showFilters"]);
-const virtualTableUIForwardedEmits = omitEmits(virtualTableUIEmitsDefinition, ["update:headers", "update:mode", "update:showFilters"]);
+// Les colonnes et le mode viennent de la configuration de l'utilisateur : la table les tient.
+const virtualTableUIForwardedProps = omitProps(virtualTableUIPropsDefinition, ["headers", "mode"]);
+const virtualTableUIForwardedEmits = omitEmits(virtualTableUIEmitsDefinition, ["update:mode"]);
 
 // Un tri sans colonne n'en est pas un : la configuration enregistrée l'écrit `{ key: null, order: null }`.
 const savedOrder = (order: FSDataTableOrder | null): FSDataTableOrder | null => order?.key != null && order.order != null ? order : null;
 
 // La table d'une liste (D21) : `FSVirtualTableUI`, avec la configuration de l'utilisateur (`tableCode`), qu'elle charge
-// et enregistre comme `FSDataTable` : colonnes masquées et déplacées, tri, tableau ou tuiles. La liste charge les lignes,
+// et enregistre comme `FSDataTable` : colonnes masquées et leur ordre, tri, tableau ou tuiles. La table ne propose pas,
+// pour le moment, de masquer ni de déplacer une colonne (D38) : la configuration enregistrée est lue telle quelle. La liste charge les lignes,
 // les cherche, les filtre, les trie et les groupe ; la table lui donne ses colonnes et son tri enregistré.
 export default defineComponent({
   name: "FSVirtualTable",
@@ -125,29 +123,15 @@ export default defineComponent({
 
     const actualMode = computed((): VirtualTableMode => table.value?.mode ?? props.defaultMode);
 
-    const actualShowFilters = computed((): boolean => table.value?.showFilters ?? false);
-
     const save = (): void => {
       if (props.tableCode) {
         updateTable(updateUserOrganisationTable, setTable, props.tableCode, props.defaultMode);
       }
     };
 
-    const onUpdateHeaders = (value: FSDataTableColumn[]): void => {
-      if (table.value) {
-        table.value.headers = value;
-      }
-    };
-
     const onUpdateMode = (value: VirtualTableMode): void => {
       if (table.value) {
         table.value.mode = value;
-      }
-    };
-
-    const onUpdateShowFilters = (value: boolean): void => {
-      if (table.value) {
-        table.value.showFilters = value;
       }
     };
 
@@ -198,14 +182,11 @@ export default defineComponent({
       tableUI,
       headers,
       actualMode,
-      actualShowFilters,
       isConfiguring,
       virtualTableUIProps,
       virtualTableUIListeners,
       scrollToIndex,
-      onUpdateHeaders,
-      onUpdateMode,
-      onUpdateShowFilters
+      onUpdateMode
     };
   }
 });

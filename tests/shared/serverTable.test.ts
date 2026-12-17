@@ -623,17 +623,17 @@ describe("useServerTable: search, filters and sort", () => {
   };
   // La liste traduit le filtre de la colonne en filtre de l'API.
   const toFilters = ({ modelLabel }: Record<string, unknown[]>) => ({ modelsIds: modelLabel ?? null });
-  const hiding = (value: string) => ({ modelLabel: model.fixedFilters!.map(option => ({ ...option, hidden: option.value === value })) });
+  const keeping = (value: string) => ({ modelLabel: model.fixedFilters!.map(option => ({ ...option, checked: option.value === value })) });
 
   const last = <T>(list: T[]): T => list[list.length - 1];
 
-  it("gives the table the values of the filters that the list provides, and the ones the user hid", async () => {
+  it("gives the table the values of the filters that the list provides, and the ones the user checked", async () => {
     const { filters, open, onUpdateFilters } = setup(50_000, { toFilters }, { headers: [model] });
-    expect(filters.value).toEqual({ modelLabel: [{ value: "m1", text: "Model 1", hidden: false }, { value: "m2", text: "Model 2", hidden: false }] });
+    expect(filters.value).toEqual({ modelLabel: [{ value: "m1", text: "Model 1", checked: false }, { value: "m2", text: "Model 2", checked: false }] });
 
     await open();
-    onUpdateFilters(hiding("m2"));
-    expect(filters.value.modelLabel.map(({ hidden }) => hidden)).toEqual([false, true]);
+    onUpdateFilters(keeping("m1"));
+    expect(filters.value.modelLabel.map(({ checked }) => checked)).toEqual([true, false]);
   });
 
   it("asks for the first rows of the new sort, keeps the former list until they arrive, and does not count again", async () => {
@@ -779,7 +779,7 @@ describe("useServerTable: search, filters and sort", () => {
     await open();
     expect(last(queries())).toEqual({ modelsIds: null, search: null, sortBy: null, sortDesc: null, skip: 0, take: 200 });
 
-    onUpdateFilters(hiding("m2"));
+    onUpdateFilters(keeping("m1"));
     expect(last(queries())).toEqual({ modelsIds: ["m1"], search: null, sortBy: null, sortDesc: null, skip: 0, take: 200 });
     expect(last(countRequests).criteria).toEqual({ modelsIds: ["m1"], search: null });
   });
@@ -797,7 +797,7 @@ describe("useServerTable: search, filters and sort", () => {
   it("keeps the search, the filters and the sort for the next blocks", async () => {
     const { open, stopAt, respondToAll, onUpdateFilters, onUpdateSortBy, queries } = setup(50_000, { toFilters }, { headers: [model] });
     await open();
-    const filtered = onUpdateFilters(hiding("m1"));
+    const filtered = onUpdateFilters(keeping("m2"));
     await respondToAll();
     await filtered;
     const sorted = onUpdateSortBy({ key: "modelLabel", order: "desc" });
