@@ -14,6 +14,7 @@ export * from "./useServerTable";
 export * from "./useSlots";
 export * from "./useTableBlocks";
 export * from "./useTableColumns";
+export * from "./useTableFilters";
 export * from "./useTableLoader";
 export * from "./useTables";
 export * from "./useTreeView";
