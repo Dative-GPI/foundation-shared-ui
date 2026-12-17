@@ -3,7 +3,6 @@
     :headers="headers"
     :items="devices"
     :height="400"
-    :showFilters="true"
     v-model:filters="filters"
   >
     <template
@@ -37,7 +36,7 @@ export default defineComponent({
 
     // Les valeurs du filtre, que la liste fournit, et ce que le slot affiche pour chacune.
     const filters = ref<TableFilters>({
-      model: [{ value: "Pump", text: "Pump", hidden: false }, { value: "Valve", text: "Valve", hidden: false }]
+      model: [{ value: "Pump", text: "Pump", checked: false }, { value: "Valve", text: "Valve", checked: false }]
     });
     const labels: Record<string, string> = {
       Pump: "Pump, 100 devices",
