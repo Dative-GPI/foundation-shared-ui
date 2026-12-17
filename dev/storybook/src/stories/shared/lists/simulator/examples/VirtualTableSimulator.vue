@@ -73,6 +73,10 @@
         :label="$tr('ui.simulator.remove-next-row', 'Remove the row after the middle')"
         @click="removeAt(nextToMiddleIndex)"
       />
+      <FSButton
+        :label="$tr('ui.simulator.create-device', 'Create a device')"
+        @click="create"
+      />
     </FSRow>
     <FSRow
       gap="24px"
@@ -137,7 +141,7 @@ import { computed, defineComponent, ref } from "vue";
 import type { DeviceOrganisationInfos } from "@dative-gpi/foundation-core-domain/models";
 import type { VirtualRange } from "@dative-gpi/foundation-shared-components/utils";
 
-import { notifySimulatedDeviceRemoval, notifySimulatedDeviceUpdate } from "../simulatedDevices";
+import { notifySimulatedDeviceAdd, notifySimulatedDeviceRemoval, notifySimulatedDeviceUpdate } from "../simulatedDevices";
 import { useSimulatedScroll } from "../simulatedScroll";
 import { useSimulatedServer, type SimulatedNetwork, type SimulatedRequest } from "../simulatedServer";
 import SimulatedDevicesList from "./SimulatedDevicesList.vue";
@@ -162,7 +166,7 @@ export default defineComponent({
     SimulatedDevicesList
   },
   setup() {
-    const { network, requests, restart, addDevices, renameDevice, removeDevice } = useSimulatedServer();
+    const { network, requests, restart, addDevices, renameDevice, createDevice, removeDevice } = useSimulatedServer();
     const { scroll, stop } = useSimulatedScroll(index => list.value?.scrollToIndex(index));
 
     const list = ref<InstanceType<typeof SimulatedDevicesList> | null>(null);
@@ -215,8 +219,8 @@ export default defineComponent({
       run.value++;
     };
 
-    // Ce que ferait un autre utilisateur : il renomme ou retire un équipement, et le hub prévient les listes ouvertes. En
-    // mode serveur, la liste n'en tient pas compte avant son prochain chargement (Q13 de la spec, avec le backend).
+    // Ce que ferait un autre utilisateur : il renomme ou retire un équipement, et le hub prévient les listes ouvertes. Dans
+    // les deux modes, la ligne change sur place ou disparaît, sans requête (D35 de la spec).
     const renameAt = (index: number) => {
       const device = list.value?.deviceAt(index);
       if (device) {
@@ -233,6 +237,13 @@ export default defineComponent({
         notifySimulatedDeviceRemoval(device.id);
         notification.value = `${device.label} removed`;
       }
+    };
+
+    // Un équipement créé en tête de la liste : la liste l'affiche, rangé selon le tri, sans rien redemander.
+    const create = () => {
+      const device = createDevice();
+      notifySimulatedDeviceAdd(device);
+      notification.value = `${device.label} created`;
     };
 
     const onClickRow = (device: DeviceOrganisationInfos) => {
@@ -300,6 +311,7 @@ export default defineComponent({
       onLoading,
       onClickRow,
       renameAt,
+      create,
       removeAt
     };
   }

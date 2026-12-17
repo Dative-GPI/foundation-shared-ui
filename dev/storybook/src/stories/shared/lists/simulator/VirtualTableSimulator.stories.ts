@@ -65,11 +65,11 @@ export const FrontMode: Story = {
     await expect(await canvas.findByText("Device 2000")).toBeVisible();
     await expect(canvas.queryByText("Device 1")).toBeNull();
 
-    // Une seule requête pour les équipements, sans bloc, quel que soit le défilement. L'autre charge les modèles, pour leur
-    // filtre.
-    await expect(canvas.getByText("Requests: 2")).toBeVisible();
+    // Une seule requête, sans bloc, quel que soit le défilement. Les modèles du filtre sont lus dans les équipements reçus :
+    // la liste ne les demande pas (D23).
+    await expect(canvas.getByText("Requests: 1")).toBeVisible();
     await expect(canvas.getByRole("log")).toHaveTextContent("GET everything: 2000 rows");
-    await expect(canvas.getByRole("log")).toHaveTextContent("GET /models: 2 models");
+    await expect(canvas.getByRole("log")).not.toHaveTextContent("GET /models");
   }
 };
 
@@ -246,8 +246,14 @@ export const FrontSearchSortAndFilters: Story = {
     await waitFor(() => expect(table).toHaveAttribute("aria-rowcount", "40"));
     await expect(shownDevices(canvas).slice(0, 3).map(({ label }) => label)).toEqual(["Device 1299", "Device 1296", "Device 1293"]);
 
-    // Les équipements et les modèles, chargés à l'ouverture : rien d'autre.
-    await expect(canvas.getByText("Requests: 2")).toBeVisible();
+    // Le filtre des modèles propose ceux des équipements reçus, sans requête de plus (D23).
+    await userEvent.click(canvas.getByRole("button", { name: "Model: All visible" }));
+    await expect(await screen.findByRole("button", { name: "Model 1" })).toBeVisible();
+    await expect(screen.getByRole("button", { name: "Model 2" })).toBeVisible();
+    await userEvent.keyboard("{Escape}");
+
+    // Les équipements, chargés à l'ouverture : rien d'autre.
+    await expect(canvas.getByText("Requests: 1")).toBeVisible();
   }
 };
 
@@ -411,6 +417,41 @@ export const FrontNotifications: Story = {
     await expect(canvas.getByText("Device 1001 (renamed)")).toBeVisible();
     await expect(checkboxState(checkboxOf(canvas.getByText("Device 1003").closest("[role=row]")!))).toBe("checked");
     await expect(canvas.getByText("Selected: 1")).toBeVisible();
-    await expect(canvas.getByText("Requests: 2")).toBeVisible();
+    await expect(canvas.getByText("Requests: 1")).toBeVisible();
+  }
+};
+
+// La même chose en mode serveur : chaque bloc suit les notifications de son instance de `getMany`, sans requête. La table
+// compte une ligne de moins, puis une de plus avec l'équipement créé (CA-22).
+export const ServerNotifications: Story = {
+  play: async ({ canvas, userEvent }) => {
+    const log = canvas.getByRole("log");
+    await userEvent.click(canvas.getByRole("button", { name: "Server mode: 300 devices by blocks" }));
+    await waitFor(() => expect(log).toHaveTextContent("GET /count: 300"), { timeout: 5000 });
+    await userEvent.click(canvas.getByRole("button", { name: "Go to the middle" }));
+    const selectedRow = (await canvas.findByText("Device 153", {}, { timeout: 5000 })).closest("[role=row]")!;
+    await waitFor(() => expect(log).toHaveTextContent("GET ?skip=200&take=100: 100 rows"), { timeout: 5000 });
+    await userEvent.click(checkboxOf(selectedRow));
+    await expect(canvas.getByText("Selected: 1")).toBeVisible();
+    const requests = canvas.getByText(/^Requests: /).textContent;
+
+    await userEvent.click(canvas.getByRole("button", { name: "Rename the middle row" }));
+    await expect(await canvas.findByText("Device 151 (renamed)")).toBeVisible();
+
+    await userEvent.click(canvas.getByRole("button", { name: "Remove the row after the middle" }));
+    await waitFor(() => expect(canvas.queryByText("Device 152")).toBeNull());
+    await expect(canvas.getByText("Notification: Device 152 removed")).toBeVisible();
+    // 299 équipements, et l'en-tête : la table du mode serveur est une autre que celle de l'ouverture.
+    await expect(canvas.getByRole("table")).toHaveAttribute("aria-rowcount", "300");
+
+    // Un équipement créé apparaît une fois, rangé parmi les lignes reçues.
+    await userEvent.click(canvas.getByRole("button", { name: "Create a device" }));
+    await expect(canvas.getByText("Notification: New device 1 created")).toBeVisible();
+    await waitFor(() => expect(canvas.getByRole("table")).toHaveAttribute("aria-rowcount", "301"));
+
+    await expect(canvas.queryByText("Device 1")).toBeNull();
+    await expect(checkboxState(checkboxOf(canvas.getByText("Device 153").closest("[role=row]")!))).toBe("checked");
+    await expect(canvas.getByText("Selected: 1")).toBeVisible();
+    await expect(canvas.getByText(/^Requests: /)).toHaveTextContent(requests!);
   }
 };
