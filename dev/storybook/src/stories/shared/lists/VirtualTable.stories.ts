@@ -142,6 +142,7 @@ export const Events: Story = {
     headers: criteriaHeaders,
     items: devices.slice(0, 100),
     filters: modelFilters,
+    showFilters: true,
     "onUpdate:search": fn(),
     "onUpdate:filters": fn(),
     "onUpdate:sortBy": fn(),
@@ -201,7 +202,8 @@ export const Events: Story = {
 export const FilterValues: Story = {
   args: {
     headers: criteriaHeaders,
-    filters: modelFilters
+    filters: modelFilters,
+    showFilters: true
   },
   play: async ({ canvas, userEvent }) => {
     await userEvent.click(canvas.getByRole("button", { name: "Model: All visible" }));
@@ -398,3 +400,120 @@ export const NotSelectable: Story = {
     await expect(canvasElement.querySelector(".fs-checkbox")).toBeNull();
   }
 };
+
+// Les en-têtes, sans celui des cases à cocher.
+const columnNames = (canvas: { getAllByRole: (role: string) => HTMLElement[] }) => canvas.getAllByRole("columnheader").slice(1).map(header => header.textContent?.trim());
+
+// Le menu d'une colonne masque la colonne ou la déplace ; un bouton réaffiche les colonnes masquées, un autre la ligne
+// des filtres, un troisième passe aux tuiles. La table lève chaque changement : c'est `FSVirtualTable` qui l'enregistre.
+// Masquer une colonne filtrée remet son filtre à zéro.
+export const ColumnsAndDisplay: Story = {
+  args: {
+    headers: [...criteriaHeaders, { text: "Status", value: "status", index: 3, hidden: true }],
+    filters: { model: [{ value: "Pump", text: "Pump", hidden: true }, { value: "Valve", text: "Valve", hidden: false }] },
+    "onUpdate:headers": fn(),
+    "onUpdate:filters": fn(),
+    "onUpdate:showFilters": fn(),
+    "onUpdate:mode": fn()
+  },
+  play: async ({ canvas, args, userEvent }) => {
+    await canvas.findByText("Device 1");
+    await expect(columnNames(canvas)).toEqual(["Label", "Code", "Model"]);
+    const optionsOf = (index: number) => canvas.getAllByRole("button", { name: "Options for this column" })[index];
+    // Le bouton des filtres n'est là que pour une colonne affichée qui a un filtre : ici, « Model ».
+    await userEvent.click(canvas.getByRole("button", { name: "Filters" }));
+    await expect(args["onUpdate:showFilters"]).toHaveBeenCalledWith(true);
+
+    await userEvent.click(optionsOf(0));
+    await expect(screen.queryByRole("button", { name: "Move to the left" })).toBeNull();
+    await userEvent.click(await untilClickable(await screen.findByRole("button", { name: "Move to the right" })));
+    await expect(args["onUpdate:headers"]).toHaveBeenLastCalledWith([
+      expect.objectContaining({ value: "code", index: 0 }),
+      expect.objectContaining({ value: "label", index: 1 }),
+      expect.objectContaining({ value: "model", index: 2 }),
+      expect.objectContaining({ value: "status", index: 3, hidden: true })
+    ]);
+    await userEvent.keyboard("{Escape}");
+
+    await userEvent.click(optionsOf(2));
+    await userEvent.click(await untilClickable(await screen.findByRole("button", { name: "Hide column" })));
+    await expect(args["onUpdate:headers"]).toHaveBeenLastCalledWith(expect.arrayContaining([expect.objectContaining({ value: "model", hidden: true })]));
+    await expect(args["onUpdate:filters"]).toHaveBeenCalledWith({
+      model: [{ value: "Pump", text: "Pump", hidden: false }, { value: "Valve", text: "Valve", hidden: false }]
+    });
+    await userEvent.keyboard("{Escape}");
+
+    // La story tient lieu de v-model : la colonne masquée s'ajoute à celle qui l'était déjà.
+    await userEvent.click(canvas.getByRole("button", { name: "2 hidden column(s)" }));
+    await userEvent.click(await untilClickable(await screen.findByRole("button", { name: "Status" })));
+    await expect(args["onUpdate:headers"]).toHaveBeenLastCalledWith(expect.arrayContaining([expect.objectContaining({ value: "status", hidden: false })]));
+    await userEvent.keyboard("{Escape}");
+
+    await userEvent.click(canvas.getByRole("button", { name: "Tiles" }));
+    await expect(args["onUpdate:mode"]).toHaveBeenCalledWith("iterator");
+    await expect(args["onUpdate:headers"]).toHaveBeenCalledTimes(3);
+  }
+};
+
+// Groupée, la table sépare les groupes : la liste a trié ses lignes par groupe (D19). La case d'un séparateur
+// sélectionne ses lignes, ou les retire de la sélection ; sans `selectableGroups`, il n'en a pas (CA-17, Q21). Le
+// défilement compte les lignes de la liste, pas les séparateurs.
+export const Groups: Story = {
+  args: {
+    items: [...devices.filter(device => device.model === "Pump"), ...devices.filter(device => device.model === "Valve")],
+    groupBy: { key: "model", order: "asc" },
+    modelValue: [],
+    "onUpdate:modelValue": fn(),
+    "onUpdate:range": fn(),
+    "onClick:row": fn()
+  },
+  play: async ({ canvas, args, userEvent }) => {
+    const firstCells = () => bodyRows(canvas).map(row => row.querySelectorAll("[role=cell]")[1]?.textContent?.trim());
+    await canvas.findByText("Device 1");
+    await expect(firstCells().slice(0, 3)).toEqual(["Pump", "Device 1", "Device 3"]);
+    await expect(canvas.getByRole("table")).toHaveAttribute("aria-rowcount", "1003");
+    await expect(args["onUpdate:range"]).toHaveBeenLastCalledWith(expect.objectContaining({ first: 0 }));
+
+    await userEvent.click(bodyRows(canvas)[0]);
+    await expect(args["onClick:row"]).not.toHaveBeenCalled();
+
+    await userEvent.click(checkboxOf(bodyRows(canvas)[0]));
+    await expect(args["onUpdate:modelValue"]).toHaveBeenCalledTimes(1);
+    await expect((args["onUpdate:modelValue"] as ReturnType<typeof fn>).mock.lastCall?.[0]).toHaveLength(500);
+    await expect(checkboxState(checkboxOf(bodyRows(canvas)[0]))).toBe("checked");
+    await userEvent.click(checkboxOf(bodyRows(canvas)[0]));
+    await expect(args["onUpdate:modelValue"]).toHaveBeenLastCalledWith([]);
+  }
+};
+
+export const GroupsWithoutSelection: Story = {
+  args: {
+    items: devices.slice(0, 10),
+    groupBy: { key: "model", order: "asc" },
+    selectableGroups: false
+  },
+  play: async ({ canvas }) => {
+    await canvas.findByText("Device 1");
+    await expect(bodyRows(canvas)[0].querySelector(".fs-checkbox")).toBeNull();
+    await expect(checkboxOf(bodyRows(canvas)[1])).toBeVisible();
+  }
+};
+
+// Les tuiles reprennent les colonnes, sauf celles de `sneakyHeaders`, et se cochent comme les lignes. Seules les tuiles
+// visibles sont rendues.
+export const Tiles: Story = {
+  args: {
+    mode: "iterator",
+    sneakyHeaders: ["code"],
+    modelValue: [],
+    "onUpdate:modelValue": fn()
+  },
+  play: async ({ canvas }) => {
+    await expect(await canvas.findByText("Device 1")).toBeVisible();
+    await expect(canvas.queryByRole("table")).toBeNull();
+    await expect(canvas.queryByText("D-1")).toBeNull();
+    await expect(canvas.queryByText("Device 1000")).toBeNull();
+    await expect(canvas.getAllByText("Model").length).toBeGreaterThan(0);
+  }
+};
+

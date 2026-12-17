@@ -4,6 +4,8 @@ import { buildURL } from "@dative-gpi/bones-ui/tools";
 import { DeviceOrganisationDetails, DeviceOrganisationInfos, ModelDetails, ModelInfos, type DeviceOrganisationDetailsDTO, type DeviceOrganisationFilters, type DeviceOrganisationInfosDTO, type ModelDetailsDTO, type ModelFilters, type ModelInfosDTO } from "@dative-gpi/foundation-core-domain/models";
 import type { TableQuery } from "@dative-gpi/foundation-shared-components/composables";
 
+import { onSimulatedTable } from "@/plugins/axiosmock";
+
 import { SIMULATED_COUNT_URL, SIMULATED_DEVICES_URL, SIMULATED_MODELS_URL } from "./simulatedServer";
 
 // Le service de la liste simulée, écrit comme ceux de la lib (`useDeviceOrganisations`), et privé comme eux : la liste
@@ -34,3 +36,30 @@ export const notifySimulatedDeviceRemoval = SimulatedDeviceServiceFactory.notify
 export const useSimulatedDevices = ComposableFactory.getMany(SimulatedDeviceServiceFactory);
 export const useSimulatedDevicesCount = ComposableFactory.custom(SimulatedDeviceServiceFactory.countMany);
 export const useSimulatedModels = ComposableFactory.getMany(SimulatedModelServiceFactory);
+
+// Les réglages de la table du simulateur, tels que le serveur les donne à un utilisateur qui n'a rien changé : ses
+// colonnes, triables, et filtrables pour le modèle et le fabricant. Ce qu'il change est enregistré, et retrouvé en
+// revenant sur la liste, dans les deux modes. Chaque simulateur ouvert a ses propres réglages : un scénario ne retrouve
+// pas ceux du précédent.
+let simulatedTablesCount = 0;
+
+const simulatedColumn = (value: string, text: string, index: number) => ({ columnId: value, text, value, sortable: true, filterable: index >= 2, index, hidden: false });
+
+export const createSimulatedTable = (): string => {
+  const code = `simulator-devices-${++simulatedTablesCount}`;
+  onSimulatedTable(code, {
+    id: code,
+    code,
+    mode: null,
+    rowsPerPage: 10,
+    sortByKey: null,
+    sortByOrder: null,
+    columns: [
+      simulatedColumn("label", "Label", 0),
+      simulatedColumn("code", "Code", 1),
+      simulatedColumn("modelLabel", "Model", 2),
+      simulatedColumn("manufacturerLabel", "Manufacturer", 3)
+    ]
+  });
+  return code;
+};
