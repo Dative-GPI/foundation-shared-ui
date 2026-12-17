@@ -35,6 +35,7 @@ const setup = (total: number, options: Partial<ServerTableOptions> = {}, { cance
   const cancelled: TableSlice[] = [];
   const countRequests: (Request & { criteria: TableCriteria })[] = [];
   const resets = new Set<() => void>();
+  const changes = new Set<(event: string, payload: unknown) => void>();
 
   const service = {
     getMany: (query: TableQuery | null | undefined, controller?: AbortController) => new Promise<Device[]>((resolve, reject) => {
@@ -68,6 +69,9 @@ const setup = (total: number, options: Partial<ServerTableOptions> = {}, { cance
       if (event === "reset") {
         resets.add(callback as () => void);
       }
+      if (event === "all") {
+        changes.add(callback as (event: string, payload: unknown) => void);
+      }
       return 0;
     },
     unsubscribe: () => {}
@@ -78,9 +82,8 @@ const setup = (total: number, options: Partial<ServerTableOptions> = {}, { cance
   const useDevicesCount = ComposableFactory.custom(service.countMany);
 
   const useDevicesTable = () => {
-    const { fetching, getMany } = useDevices();
     const { fetch: countMany } = useDevicesCount();
-    return useServerTable(getMany, fetching, countMany, () => headers, options);
+    return useServerTable(useDevices, countMany, () => headers, options);
   };
   let table: ReturnType<typeof useDevicesTable> | null = null;
   const list = createApp({ setup: () => { table = useDevicesTable(); return () => null; } });
@@ -118,7 +121,9 @@ const setup = (total: number, options: Partial<ServerTableOptions> = {}, { cance
   return {
     server, requests, countRequests, slices, queries, cancelled, respondToAll, open, scrollTo, stopAt, shownIds,
     items, loading, search, filters, sortBy, load, onUpdateRange, onUpdateSearch, onUpdateFilters, onUpdateSortBy, selectAll,
-    reset: () => resets.forEach(callback => callback()), close: () => list.unmount()
+    reset: () => resets.forEach(callback => callback()), close: () => list.unmount(),
+    // Bones prévient les listes ouvertes : une entité modifiée (`update`), ajoutée (`add`) ou retirée (`delete`, son id).
+    notify: (event: string, payload: unknown) => changes.forEach(callback => callback(event, payload))
   };
 };
 
@@ -887,5 +892,98 @@ describe("useServerTable: select all", () => {
     expect(queries().at(-1)).toMatchObject({ sortBy: "label", skip: 0 });
     await respondToAll();
     await sorted;
+  });
+});
+
+describe("useServerTable: notifications", () => {
+  it("replaces an updated entity in its block, without a request, and leaves the other blocks unchanged", async () => {
+    const { open, stopAt, notify, items, shownIds, requests } = setup(50_000);
+    await open();
+    await stopAt(5_000);
+    const sent = requests.length;
+
+    const renamed = { id: "device-10", label: "renamed" };
+    notify("update", renamed);
+
+    expect(items.value[10]).toBe(renamed);
+    expect(shownIds(9, 12)).toEqual(idsOf(9, 12));
+    expect(shownIds(5_000, 5_020)).toEqual(idsOf(5_000, 5_020));
+    expect(items.value).toHaveLength(50_000);
+    expect(requests).toHaveLength(sent);
+  });
+
+  it("removes a deleted entity, and the next rows move up one place", async () => {
+    const { open, stopAt, notify, items, shownIds, requests } = setup(50_000);
+    await open();
+    await stopAt(5_000);
+    const sent = requests.length;
+
+    notify("delete", "device-10");
+
+    expect(shownIds(9, 12)).toEqual(["device-9", "device-11", "device-12"]);
+    expect(shownIds(4_999, 5_001)).toEqual(["device-5000", "device-5001"]);
+    expect(items.value).toHaveLength(49_999);
+    expect(requests).toHaveLength(sent);
+  });
+
+  it("asks for the rows of the server after a deleted entity", async () => {
+    const { open, notify, stopAt, slices } = setup(50_000);
+    await open();
+    notify("delete", "device-10");
+
+    // Les lignes affichées de 290 à 309 sont celles du serveur de 291 à 310 : la dernière est dans le quatrième bloc, qui
+    // est demandé avec le troisième et celui d'après. Sans la ligne retirée, ce serait le troisième et le quatrième.
+    await stopAt(290);
+
+    expect(slices().at(-1)).toEqual({ skip: 200, take: 300 });
+  });
+
+  it("shows an added entity once, after the rows its instance received, and an updated one that no block received", async () => {
+    const { open, stopAt, notify, items, shownIds } = setup(50_000);
+    await open();
+    await stopAt(5_000);
+
+    notify("add", { id: "device-new" });
+    notify("update", { id: "device-30000" });
+
+    expect(items.value).toHaveLength(50_002);
+    expect(shownIds(199, 202)).toEqual(["device-199", "device-new", "device-30000"]);
+    expect(items.value.filter(item => item?.id === "device-new")).toHaveLength(1);
+  });
+
+  it("sorts the received rows in the order of the server: an added entity takes its rank among them", async () => {
+    const { open, notify, respondToAll, onUpdateSortBy, shownIds } = setup(50_000);
+    await open();
+    const sorted = onUpdateSortBy({ key: "id", order: "asc" });
+    await respondToAll();
+    await sorted;
+
+    notify("add", { id: "device-5a" });
+
+    expect(shownIds(4, 8)).toEqual(["device-4", "device-5", "device-5a", "device-6"]);
+  });
+
+  it("moves an updated entity to its rank among the received rows", async () => {
+    const { open, notify, respondToAll, onUpdateSortBy, shownIds } = setup(50_000);
+    await open();
+    const sorted = onUpdateSortBy({ key: "label", order: "asc" });
+    await respondToAll();
+    await sorted;
+
+    // Les autres équipements n'ont pas de libellé : une valeur vide se range après les autres.
+    notify("update", { id: "device-3", label: "Anato" });
+
+    expect(shownIds(0, 5)).toEqual(["device-3", "device-0", "device-1", "device-2", "device-4"]);
+  });
+
+  it("keeps a block of an instance that answered before, when another one loads", async () => {
+    const { open, stopAt, notify, items } = setup(50_000);
+    await open();
+    await stopAt(5_000);
+    await stopAt(20_000);
+
+    notify("delete", "device-5005");
+
+    expect(items.value[5_005]?.id).toBe("device-5006");
   });
 });
