@@ -18,13 +18,18 @@ export interface FSDataTableColumn {
 
   innerValue?: ((value: any) => any) | null;
 
+  // Cherchée par la recherche de `FSVirtualTableUI`, affichée ou masquée. Vrai par défaut.
+  searchable?: boolean | null;
+
   // Should not be set directly !
   slotName?: string | null;
 }
 
 export interface FSDataTableFilter {
   text: string;
-  value: string;
+  // Une valeur de la colonne, quel que soit son type (id, libellé, booléen…), ou `null` pour une valeur absente.
+  // `any` et non `unknown` : `FSFilterButton` et les consommateurs la lisent comme une chaîne.
+  value: any;
   hidden: boolean;
   custom?: boolean;
   filter?: ((value: any, property: any, item: any) => boolean) | null;

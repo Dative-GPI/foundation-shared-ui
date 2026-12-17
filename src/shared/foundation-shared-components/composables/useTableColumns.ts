@@ -3,10 +3,11 @@ import { computed } from "vue";
 import type { FSDataTableColumn } from "@dative-gpi/foundation-shared-components/models";
 import type { VirtualGridColumn } from "@dative-gpi/foundation-shared-components/utils";
 
-/** Une colonne affichée : celle de la grille, et le nom du slot de ses cellules, dans la grille et dans la table. */
+/** Une colonne affichée : celle de la grille, le nom du slot de ses cellules, dans la grille et dans la table, et si elle se trie. */
 export interface TableColumn extends VirtualGridColumn {
   cellSlot: string;
   itemSlot: string;
+  sortable: boolean;
 }
 
 /**
@@ -24,7 +25,8 @@ export const useTableColumns = (headers: () => FSDataTableColumn[]) => {
       width: header.width,
       grow: header.width == null,
       cellSlot: `cell.${header.value}`,
-      itemSlot: `item.${header.value}`
+      itemSlot: `item.${header.value}`,
+      sortable: !!header.sortable
     })));
 
   return {

@@ -1,12 +1,15 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { nextTick, ref, shallowRef } from "vue";
 
 import { useClientTable } from "../../src/shared/foundation-shared-components/composables/useClientTable";
+import type { FSDataTableColumn } from "../../src/shared/foundation-shared-components/models/tables";
 
-interface Device { id: string }
+interface Device { id: string; [field: string]: unknown }
 
-// Ce que `getMany` donne à une liste : les entités, et s'il attend une réponse.
-const setup = () => {
+const column = (value: string, settings: Partial<FSDataTableColumn> = {}): FSDataTableColumn => ({ text: value, value, index: 0, hidden: false, ...settings });
+
+// Ce que `getMany` donne à une liste : les entités, et s'il attend une réponse. `headers` : les colonnes de la table.
+const setup = (headers: FSDataTableColumn[] = []) => {
   const entities = shallowRef<Device[]>([]);
   const fetching = ref(false);
   const respond = async (devices: Device[]) => {
@@ -14,7 +17,9 @@ const setup = () => {
     fetching.value = false;
     await nextTick();
   };
-  return { fetching, respond, ...useClientTable(entities, fetching) };
+  const table = useClientTable(entities, fetching, () => headers);
+  const ids = () => table.items.value.map(item => item?.id ?? null);
+  return { fetching, respond, ids, ...table };
 };
 
 describe("useClientTable", () => {
@@ -53,5 +58,169 @@ describe("useClientTable", () => {
 
     fetching.value = true;
     expect(loading.value).toBe(true);
+  });
+});
+
+describe("useClientTable: search", () => {
+  const devices: Device[] = [
+    { id: "a", label: "Pump 1", code: "X1", model: "M" },
+    { id: "b", label: "Valve", code: "PUMP-2", model: "M" },
+    { id: "c", label: "Other", code: "Z", model: "pump" }
+  ];
+
+  it("finds the rows whose searchable columns contain the search, whatever the case, hidden columns included", async () => {
+    const { ids, search, respond, onUpdateSearch } = setup([column("label"), column("code", { hidden: true }), column("model", { searchable: false })]);
+    await respond(devices);
+
+    await onUpdateSearch("pUmP");
+    expect(search.value).toBe("pUmP");
+    expect(ids()).toEqual(["a", "b"]);
+  });
+
+  it("does not look in the fields that no column shows, id included", async () => {
+    const { ids, respond, onUpdateSearch } = setup([column("label")]);
+    await respond(devices);
+
+    await onUpdateSearch("x1");
+    expect(ids()).toEqual([]);
+    await onUpdateSearch("c");
+    expect(ids()).toEqual([]);
+  });
+
+  it("looks in every element of a column that holds a list, and in the fields of a path", async () => {
+    const { ids, respond, onUpdateSearch } = setup([column("tags"), column("model.label")]);
+    await respond([{ id: "a", tags: ["north", "south"], model: { label: "Valve" } }, { id: "b", tags: [], model: null }]);
+
+    await onUpdateSearch("sou");
+    expect(ids()).toEqual(["a"]);
+    await onUpdateSearch("valve");
+    expect(ids()).toEqual(["a"]);
+  });
+
+  it("gives every row back when the search is emptied", async () => {
+    const { ids, respond, onUpdateSearch } = setup([column("label")]);
+    await respond(devices);
+
+    await onUpdateSearch("valve");
+    await onUpdateSearch(null);
+    expect(ids()).toEqual(["a", "b", "c"]);
+  });
+});
+
+describe("useClientTable: filters", () => {
+  it("offers the values that the rows take in a filterable column, once each and in natural order, — for no value", async () => {
+    const { filters, respond } = setup([column("model", { filterable: true }), column("label")]);
+    await respond([{ id: "a", model: "Model 10" }, { id: "b", model: "Model 2" }, { id: "c", model: null }, { id: "d", model: "Model 2" }]);
+
+    expect(filters.value).toEqual({
+      model: [
+        { value: null, text: "—", hidden: false },
+        { value: "Model 2", text: "Model 2", hidden: false },
+        { value: "Model 10", text: "Model 10", hidden: false }
+      ]
+    });
+  });
+
+  it("offers the values that the list provides, in its order", async () => {
+    const fixedFilters = [{ value: "m2", text: "Model 2" }, { value: "m1", text: "Model 1" }];
+    const { filters, respond } = setup([column("model", { filterable: true, fixedFilters })]);
+    await respond([{ id: "a", model: "m1" }]);
+
+    expect(filters.value.model.map(({ value }) => value)).toEqual(["m2", "m1"]);
+  });
+
+  it("keeps the rows whose value the user did not hide, and remembers it when the rows change", async () => {
+    const { ids, filters, respond, onUpdateFilters } = setup([column("model", { filterable: true })]);
+    await respond([{ id: "a", model: "M1" }, { id: "b", model: "M2" }, { id: "c", model: null }]);
+
+    await onUpdateFilters({ model: filters.value.model.map(option => ({ ...option, hidden: option.value === "M2" })) });
+    expect(ids()).toEqual(["a", "c"]);
+    expect(filters.value.model.map(({ hidden }) => hidden)).toEqual([false, false, true]);
+
+    await respond([{ id: "d", model: "M2" }, { id: "e", model: "M3" }]);
+    expect(ids()).toEqual(["e"]);
+  });
+
+  it("keeps a row when one element of its list is kept, and counts an empty list as no value", async () => {
+    const { ids, filters, respond, onUpdateFilters } = setup([column("tags", { filterable: true })]);
+    await respond([{ id: "a", tags: ["north", "south"] }, { id: "b", tags: ["north"] }, { id: "c", tags: [] }]);
+
+    expect(filters.value.tags.map(({ text }) => text)).toEqual(["—", "north", "south"]);
+    await onUpdateFilters({ tags: filters.value.tags.map(option => ({ ...option, hidden: option.value === "north" })) });
+    expect(ids()).toEqual(["a", "c"]);
+  });
+
+  it("filters with the functions of the column: innerValue, methodFilter, methodFilterRaw", async () => {
+    const status = column("status", { filterable: true, innerValue: (value: { code: string }) => value.code });
+    const { ids, filters, respond, onUpdateFilters } = setup([status]);
+    await respond([{ id: "a", status: { code: "ok" } }, { id: "b", status: { code: "ko" } }]);
+    expect(filters.value.status.map(({ value }) => value)).toEqual(["ko", "ok"]);
+    await onUpdateFilters({ status: filters.value.status.map(option => ({ ...option, hidden: option.value === "ko" })) });
+    expect(ids()).toEqual(["a"]);
+
+    const methodFilter = vi.fn((value: unknown, property: unknown) => value === "big" ? Number(property) > 10 : Number(property) <= 10);
+    const size = setup([column("size", { filterable: true, fixedFilters: [{ value: "small", text: "Small" }, { value: "big", text: "Big" }], methodFilter })]);
+    await size.respond([{ id: "a", size: 5 }, { id: "b", size: 50 }]);
+    await size.onUpdateFilters({ size: size.filters.value.size.map(option => ({ ...option, hidden: option.value === "small" })) });
+    expect(size.ids()).toEqual(["b"]);
+    expect(methodFilter).toHaveBeenCalledWith("big", 50);
+
+    const methodFilterRaw = (modelId: unknown, row: Device) => row.modelId === modelId;
+    const model = setup([column("modelLabel", { filterable: true, fixedFilters: [{ value: "1", text: "Model 1" }, { value: "2", text: "Model 2" }], methodFilterRaw })]);
+    await model.respond([{ id: "a", modelId: "1", modelLabel: "Model 1" }, { id: "b", modelId: "2", modelLabel: "Model 2" }]);
+    await model.onUpdateFilters({ modelLabel: model.filters.value.modelLabel.map(option => ({ ...option, hidden: option.value === "1" })) });
+    expect(model.ids()).toEqual(["b"]);
+  });
+});
+
+describe("useClientTable: sort", () => {
+  const devices: Device[] = [{ id: "a", label: "Device 10" }, { id: "b", label: "Device 2" }, { id: "c", label: "Device 1" }, { id: "d", label: "Device 2" }];
+
+  it("sorts the rows by a column in natural order, up then down, equal rows keeping their order", async () => {
+    const { ids, sortBy, respond, onUpdateSortBy } = setup([column("label", { sortable: true })]);
+    await respond(devices);
+
+    await onUpdateSortBy({ key: "label", order: "asc" });
+    expect(sortBy.value).toEqual({ key: "label", order: "asc" });
+    expect(ids()).toEqual(["c", "b", "d", "a"]);
+    await onUpdateSortBy({ key: "label", order: "desc" });
+    expect(ids()).toEqual(["a", "b", "d", "c"]);
+    await onUpdateSortBy(null);
+    expect(ids()).toEqual(["a", "b", "c", "d"]);
+  });
+
+  it("compares the values with the sort of the column, or the rows with its sortRaw", async () => {
+    const byLength = setup([column("label", { sortable: true, sort: (a: string, b: string) => a.length - b.length })]);
+    await byLength.respond([{ id: "a", label: "aaa" }, { id: "b", label: "b" }, { id: "c", label: "cc" }]);
+    await byLength.onUpdateSortBy({ key: "label", order: "asc" });
+    expect(byLength.ids()).toEqual(["b", "c", "a"]);
+
+    const byRank = setup([column("label", { sortable: true, sortRaw: (a: Device, b: Device) => Number(a.rank) - Number(b.rank) })]);
+    await byRank.respond([{ id: "a", label: "x", rank: 3 }, { id: "b", label: "y", rank: 1 }]);
+    await byRank.onUpdateSortBy({ key: "label", order: "desc" });
+    expect(byRank.ids()).toEqual(["a", "b"]);
+  });
+
+  it("does not sort the rows again at each keystroke of a search", async () => {
+    const sort = vi.fn((a: string, b: string) => a.localeCompare(b));
+    const { ids, respond, onUpdateSortBy, onUpdateSearch } = setup([column("label", { sortable: true, sort })]);
+    await respond(devices);
+    await onUpdateSortBy({ key: "label", order: "asc" });
+    expect(ids()).toHaveLength(4);
+    const comparisons = sort.mock.calls.length;
+
+    await onUpdateSearch("device 1");
+    expect(ids()).toEqual(["c", "a"]);
+    expect(sort).toHaveBeenCalledTimes(comparisons);
+  });
+
+  it("searches, filters and sorts together", async () => {
+    const { ids, filters, respond, onUpdateSearch, onUpdateFilters, onUpdateSortBy } = setup([column("label", { sortable: true }), column("model", { filterable: true })]);
+    await respond([{ id: "a", label: "Pump 2", model: "M1" }, { id: "b", label: "Pump 1", model: "M1" }, { id: "c", label: "Pump 3", model: "M2" }, { id: "d", label: "Valve", model: "M1" }]);
+
+    await onUpdateSearch("pump");
+    await onUpdateFilters({ model: filters.value.model.map(option => ({ ...option, hidden: option.value === "M2" })) });
+    await onUpdateSortBy({ key: "label", order: "asc" });
+    expect(ids()).toEqual(["b", "a"]);
   });
 });

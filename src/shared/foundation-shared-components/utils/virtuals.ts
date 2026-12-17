@@ -25,6 +25,8 @@ export interface VirtualGridColumn {
   value: string;
   width?: string | number | null;
   grow?: boolean | null;
+  // Le sens du tri de la liste par cette colonne, annoncé aux lecteurs d'écran (`aria-sort` de son en-tête).
+  sort?: "ascending" | "descending" | null;
 }
 
 const generatedKeys = new WeakMap<object, string>();
