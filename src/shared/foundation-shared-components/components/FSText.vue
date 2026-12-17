@@ -15,7 +15,7 @@
 <script lang="ts">
 import { computed, defineComponent, type PropType, type StyleValue } from "vue";
 
-import { useBreakpoints, useColors, useSlots } from "@dative-gpi/foundation-shared-components/composables";
+import { useColors, useSlots, useTextFonts } from "@dative-gpi/foundation-shared-components/composables";
 import { type ColorBase, ColorEnum } from "@dative-gpi/foundation-shared-components/models";
 
 export default defineComponent({
@@ -58,21 +58,20 @@ export default defineComponent({
     },
   },
   setup(props) {
-    const { fontStyles } = useBreakpoints();
     const { getColors } = useColors();
     const { slots } = useSlots();
+    useTextFonts();
 
     const colors = computed(() => getColors(props.color));
 
     const style = computed((): StyleValue => ({
       "--fs-span-line-clamp": props.lineClamp.toString(),
       "--fs-text-color"     : colors.value[props.variant]!,
-      "--fs-span-word-break": props.wordBreak,
-      ...fontStyles.value
+      "--fs-span-word-break": props.wordBreak
     }));
 
     const classes = computed((): string[] => {
-      const classNames = ["fs-text", props.font];
+      const classNames = ["fs-text", "fs-text-fonts", props.font];
       if (!slots.default) {
         classNames.push("fs-span-pre-wrap");
       }

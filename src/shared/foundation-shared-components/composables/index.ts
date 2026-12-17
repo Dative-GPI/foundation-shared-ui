@@ -11,6 +11,7 @@ export * from "./useMapLayers";
 export * from "./useRules";
 export * from "./useSlots";
 export * from "./useTables";
+export * from "./useTextFonts";
 export * from "./useTreeView";
 export * from "./useVirtualAnchor";
 export * from "./useCompositeValue";
