@@ -162,7 +162,7 @@ import { computed, defineComponent, type PropType, ref, type StyleValue } from "
 
 import { useTranslations as useTranslationsProvider } from "@dative-gpi/bones-ui/composables";
 
-import { useBreakpoints, useColors } from "@dative-gpi/foundation-shared-components/composables";
+import { useColors } from "@dative-gpi/foundation-shared-components/composables";
 import { type ColorBase, ColorEnum } from "@dative-gpi/foundation-shared-components/models";
 
 import { type RichTextVariable } from "../../models/richTextVariable";
@@ -251,7 +251,6 @@ export default defineComponent({
   emits: ["update:modelValue"],
   setup(props) {
     const { $tr } = useTranslationsProvider();
-    const { fontStyles } = useBreakpoints();
     const { getColors } = useColors();
 
     const lights = getColors(ColorEnum.Light);
@@ -270,8 +269,7 @@ export default defineComponent({
 
     const style = computed((): StyleValue => ({
       "--fs-markdown-field-color"       : props.disabled ? lights.dark : darks.base,
-      "--fs-markdown-field-border-color": lights.dark,
-      ...fontStyles.value
+      "--fs-markdown-field-border-color": lights.dark
     }));
 
     const replaceSelection = (transform: (selected: string) => string, wholeLines: boolean = false): void => {

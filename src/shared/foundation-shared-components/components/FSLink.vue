@@ -21,7 +21,7 @@
 import { computed, defineComponent, type PropType, type StyleValue } from "vue";
 import { type RouteLocationRaw } from "vue-router";
 
-import { useBreakpoints, useColors, useSlots } from "@dative-gpi/foundation-shared-components/composables";
+import { useColors, useSlots, useTextFonts } from "@dative-gpi/foundation-shared-components/composables";
 import { type ColorBase, ColorEnum } from "@dative-gpi/foundation-shared-components/models";
 
 import FSRouterLink from "./FSRouterLink.vue";
@@ -76,9 +76,9 @@ export default defineComponent({
     }
   },
   setup(props) {
-    const { fontStyles } = useBreakpoints();
     const { getColors } = useColors();
     const { slots } = useSlots();
+    useTextFonts();
 
     const colors = computed(() => getColors(props.color));
 
@@ -86,24 +86,21 @@ export default defineComponent({
       switch (props.variant) {
         case "base": return {
           "--fs-span-line-clamp": props.lineClamp.toString(),
-          "--fs-link-color"     : colors.value.base,
-          ...fontStyles.value
+          "--fs-link-color"     : colors.value.base
         };
         case "light": return {
           "--fs-span-line-clamp": props.lineClamp.toString(),
-          "--fs-link-color"     : colors.value.light,
-          ...fontStyles.value
+          "--fs-link-color"     : colors.value.light
         };
         case "dark": return {
           "--fs-span-line-clamp": props.lineClamp.toString(),
-          "--fs-link-color"     : colors.value.dark,
-          ...fontStyles.value
+          "--fs-link-color"     : colors.value.dark
         };
       }
     });
 
     const classes = computed((): string[] => {
-      const classNames = ["fs-link", props.font];
+      const classNames = ["fs-link", "fs-text-fonts", props.font];
       if (!slots.default) {
         classNames.push("fs-span-pre-wrap");
       }
