@@ -1,8 +1,11 @@
 import { defineComponent, h } from "vue";
 import type { Meta, StoryObj } from "@storybook/vue3-vite";
-import { expect, fn, screen, waitFor } from "storybook/test";
+import { expect, fn, screen, spyOn, waitFor } from "storybook/test";
 
+import router from "@/plugins/router";
 import { untilClickable, verticalScroller } from "@/utils/visibility";
+
+import { checkboxOf, checkboxState } from "../../utils/selection";
 
 import FSVirtualTableUI from "@dative-gpi/foundation-shared-components/components/lists/FSVirtualTableUI.vue";
 
@@ -83,25 +86,30 @@ export const Empty: Story = {
   },
   play: async ({ canvas }) => {
     await expect(canvas.getByText("No data")).toBeVisible();
-    await expect(canvas.getAllByRole("columnheader")).toHaveLength(3);
+    // Les cases à cocher, puis les trois colonnes.
+    await expect(canvas.getAllByRole("columnheader")).toHaveLength(4);
   }
 };
 
 // Une ligne `null` n'est pas encore reçue : elle a déjà sa place, et les autres restent à la leur.
 export const RowsNotReceived: Story = {
   args: {
-    items: devices.map((device, index) => index > 1 && index < 6 ? null : device)
+    items: devices.map((device, index) => index > 1 && index < 6 ? null : device),
+    "onClick:row": fn()
   },
-  play: async ({ canvas }) => {
+  play: async ({ canvas, args, userEvent }) => {
     const row = (await canvas.findByText("Device 7")).closest("[role=row]");
     await expect(row).toHaveAttribute("aria-rowindex", "8");
     await expect(canvas.getAllByRole("row", { busy: true })).toHaveLength(4);
     // Un lecteur d'écran n'annonce pas une alerte de chargement par ligne.
     await expect(canvas.queryAllByRole("alert")).toEqual([]);
+    // Une ligne pas encore reçue n'a rien à signaler.
+    await userEvent.click(canvas.getAllByRole("row", { busy: true })[0]);
+    await expect(args["onClick:row"]).not.toHaveBeenCalled();
   }
 };
 
-// Les colonnes s'affichent selon leur `index`, sans celles qui sont masquées.
+// Les colonnes s'affichent selon leur `index`, sans celles qui sont masquées, après celle des cases à cocher.
 export const HiddenAndMovedColumns: Story = {
   args: {
     headers: [
@@ -111,7 +119,7 @@ export const HiddenAndMovedColumns: Story = {
     ]
   },
   play: async ({ canvas }) => {
-    await expect(canvas.getAllByRole("columnheader").map(header => header.textContent?.trim())).toEqual(["Model", "Label"]);
+    await expect(canvas.getAllByRole("columnheader").map(header => header.textContent?.trim())).toEqual(["", "Model", "Label"]);
   }
 };
 
@@ -128,7 +136,7 @@ export const CellSlot: Story = {
 };
 
 // Chaque action de l'utilisateur lève son événement, une fois. La table n'affiche que les lignes que la liste lui donne :
-// ici, personne ne les remplace, et rien ne change (CA-19). « Tout sélectionner » viendra avec la sélection (T4).
+// ici, personne ne les remplace, et rien ne change (CA-19).
 export const Events: Story = {
   args: {
     headers: criteriaHeaders,
@@ -137,7 +145,9 @@ export const Events: Story = {
     "onUpdate:search": fn(),
     "onUpdate:filters": fn(),
     "onUpdate:sortBy": fn(),
-    "onUpdate:range": fn()
+    "onUpdate:range": fn(),
+    "onUpdate:modelValue": fn(),
+    "onSelect:all": fn()
   },
   play: async ({ canvas, args, userEvent }) => {
     const shownRows = () => canvas.getAllByRole("row").slice(1).map(row => row.textContent);
@@ -161,14 +171,14 @@ export const Events: Story = {
     const sortButton = canvas.getByRole("button", { name: "Label" });
     await userEvent.click(sortButton);
     await expect(args["onUpdate:sortBy"]).toHaveBeenLastCalledWith({ key: "label", order: "asc" });
-    await expect(canvas.getAllByRole("columnheader")[0]).toHaveAttribute("aria-sort", "ascending");
+    await expect(canvas.getAllByRole("columnheader")[1]).toHaveAttribute("aria-sort", "ascending");
     await userEvent.click(sortButton);
     await expect(args["onUpdate:sortBy"]).toHaveBeenLastCalledWith({ key: "label", order: "desc" });
-    await expect(canvas.getAllByRole("columnheader")[0]).toHaveAttribute("aria-sort", "descending");
+    await expect(canvas.getAllByRole("columnheader")[1]).toHaveAttribute("aria-sort", "descending");
     await userEvent.click(sortButton);
     await expect(args["onUpdate:sortBy"]).toHaveBeenLastCalledWith(null);
     await expect(args["onUpdate:sortBy"]).toHaveBeenCalledTimes(3);
-    await expect(canvas.getAllByRole("columnheader")[0]).not.toHaveAttribute("aria-sort");
+    await expect(canvas.getAllByRole("columnheader")[1]).not.toHaveAttribute("aria-sort");
 
     await expect(shownRows()).toEqual(rows);
 
@@ -178,6 +188,12 @@ export const Events: Story = {
     await expect(args["onUpdate:range"]).not.toHaveBeenLastCalledWith(expect.objectContaining({ first: 0 }));
     await expect(args["onUpdate:search"]).toHaveBeenCalledTimes(1);
     await expect(args["onUpdate:filters"]).toHaveBeenCalledTimes(1);
+
+    // « Tout sélectionner » : la table ne sélectionne rien elle-même, c'est la liste qui le fera.
+    await userEvent.click(checkboxOf(canvas.getAllByRole("columnheader")[0]));
+    await expect(args["onSelect:all"]).toHaveBeenCalledTimes(1);
+    await expect(args["onUpdate:modelValue"]).not.toHaveBeenCalled();
+    await expect(args["onUpdate:sortBy"]).toHaveBeenCalledTimes(3);
   }
 };
 
@@ -206,5 +222,179 @@ export const FilterSlot: Story = {
     await userEvent.click(canvas.getByRole("button", { name: "Model: All visible" }));
     await waitFor(() => expect(screen.getByText("Pump, 100 devices")).toBeVisible());
     await expect(screen.getByText("Valve, 100 devices")).toBeVisible();
+  }
+};
+
+// Les lignes du rendu, en-tête exclu.
+const bodyRows = (canvas: { getAllByRole: (role: string) => HTMLElement[] }) => canvas.getAllByRole("row").slice(1);
+
+// Cocher des lignes les ajoute à la sélection, les décocher les en retire. L'en-tête montre si toutes les lignes, ou
+// certaines, sont cochées, et la table dit combien d'éléments sont sélectionnés. La story tient lieu de v-model.
+export const Selection: Story = {
+  args: {
+    items: devices.slice(0, 100),
+    modelValue: [],
+    "onUpdate:modelValue": fn()
+  },
+  play: async ({ canvas, args, userEvent }) => {
+    await canvas.findByText("Device 1");
+    const header = checkboxOf(canvas.getAllByRole("columnheader")[0]);
+    await expect(checkboxState(header)).toBe("unchecked");
+
+    await userEvent.click(checkboxOf(bodyRows(canvas)[0]));
+    await expect(args["onUpdate:modelValue"]).toHaveBeenLastCalledWith(["0"]);
+    await userEvent.click(checkboxOf(bodyRows(canvas)[2]));
+    await expect(args["onUpdate:modelValue"]).toHaveBeenLastCalledWith(["0", "2"]);
+    await expect(checkboxState(checkboxOf(bodyRows(canvas)[2]))).toBe("checked");
+    await expect(checkboxState(checkboxOf(bodyRows(canvas)[1]))).toBe("unchecked");
+    await expect(checkboxState(checkboxOf(canvas.getAllByRole("columnheader")[0]))).toBe("indeterminate");
+    await expect(canvas.getByText("2 element(s) selected")).toBeVisible();
+
+    await userEvent.click(checkboxOf(bodyRows(canvas)[0]));
+    await expect(args["onUpdate:modelValue"]).toHaveBeenLastCalledWith(["2"]);
+    await expect(canvas.getByText("1 element(s) selected")).toBeVisible();
+    await expect(args["onUpdate:modelValue"]).toHaveBeenCalledTimes(3);
+  }
+};
+
+// Toutes les lignes cochées : l'en-tête l'est aussi, la table prévient, et l'en-tête vide la sélection.
+export const AllSelected: Story = {
+  args: {
+    items: devices.slice(0, 3),
+    modelValue: ["0", "1", "2"],
+    "onUpdate:modelValue": fn(),
+    "onSelect:all": fn()
+  },
+  play: async ({ canvas, args, userEvent }) => {
+    await canvas.findByText("Device 1");
+    await expect(checkboxState(checkboxOf(canvas.getAllByRole("columnheader")[0]))).toBe("checked");
+    await expect(canvas.getByText("All elements selected")).toBeVisible();
+
+    await userEvent.click(checkboxOf(canvas.getAllByRole("columnheader")[0]));
+    await expect(args["onUpdate:modelValue"]).toHaveBeenCalledWith([]);
+    await expect(args["onSelect:all"]).not.toHaveBeenCalled();
+    await waitFor(() => expect(canvas.queryByText("All elements selected")).toBeNull());
+  }
+};
+
+// Une seule ligne à la fois : pas de « Tout sélectionner », et cocher une ligne remplace la sélection.
+export const SingleSelect: Story = {
+  args: {
+    items: devices.slice(0, 100),
+    singleSelect: true,
+    modelValue: [],
+    "onUpdate:modelValue": fn()
+  },
+  play: async ({ canvas, args, userEvent }) => {
+    await canvas.findByText("Device 1");
+    await expect(canvas.getAllByRole("columnheader")[0].querySelector(".fs-checkbox")).toBeNull();
+
+    await userEvent.click(checkboxOf(bodyRows(canvas)[0]));
+    await expect(args["onUpdate:modelValue"]).toHaveBeenLastCalledWith(["0"]);
+    await userEvent.click(checkboxOf(bodyRows(canvas)[1]));
+    await expect(args["onUpdate:modelValue"]).toHaveBeenLastCalledWith(["1"]);
+    await expect(checkboxState(checkboxOf(bodyRows(canvas)[0]))).toBe("unchecked");
+  }
+};
+
+// « Tout sélectionner » jusqu'à 500 lignes (D18). Au-delà, la case ne fait rien, et une info-bulle dit pourquoi.
+export const SelectAllLimit: Story = {
+  args: {
+    items: devices.slice(0, 501),
+    "onSelect:all": fn()
+  },
+  play: async ({ canvas, args, userEvent }) => {
+    await canvas.findByText("Device 1");
+    const header = checkboxOf(canvas.getAllByRole("columnheader")[0]);
+    await userEvent.click(header);
+    await expect(args["onSelect:all"]).not.toHaveBeenCalled();
+    await userEvent.hover(header);
+    await waitFor(() => expect(screen.getByText("Select all is limited to 500 elements")).toBeVisible());
+  }
+};
+
+export const SelectAllAllowed: Story = {
+  args: {
+    items: devices.slice(0, 500),
+    "onSelect:all": fn()
+  },
+  play: async ({ canvas, args, userEvent }) => {
+    await canvas.findByText("Device 1");
+    await userEvent.click(checkboxOf(canvas.getAllByRole("columnheader")[0]));
+    await expect(args["onSelect:all"]).toHaveBeenCalledTimes(1);
+  }
+};
+
+// Pendant un chargement, la liste affichée n'est pas encore celle que « Tout sélectionner » sélectionnerait.
+export const SelectAllWhileLoading: Story = {
+  args: {
+    items: devices.slice(0, 100),
+    loading: true,
+    "onSelect:all": fn()
+  },
+  play: async ({ canvas, args, userEvent }) => {
+    await canvas.findByText("Device 1");
+    await userEvent.click(checkboxOf(canvas.getAllByRole("columnheader")[0]));
+    await expect(args["onSelect:all"]).not.toHaveBeenCalled();
+  }
+};
+
+// Un clic sur une ligne la signale à la liste ; un clic sur sa case la coche, sans plus.
+export const RowClick: Story = {
+  args: {
+    items: devices.slice(0, 100),
+    "onClick:row": fn(),
+    "onUpdate:modelValue": fn()
+  },
+  play: async ({ canvas, args, userEvent }) => {
+    await userEvent.click(await canvas.findByText("Device 3"));
+    await expect(args["onClick:row"]).toHaveBeenCalledTimes(1);
+    await expect(args["onClick:row"]).toHaveBeenCalledWith(devices[2]);
+
+    await userEvent.click(checkboxOf(bodyRows(canvas)[3]));
+    await expect(args["onUpdate:modelValue"]).toHaveBeenCalledWith(["3"]);
+    await expect(args["onClick:row"]).toHaveBeenCalledTimes(1);
+  }
+};
+
+// Avec `itemTo`, un clic sur une ligne ouvre sa page, et Ctrl + clic l'ouvre dans un nouvel onglet. La navigation est
+// interceptée : la page de la story reste en place.
+export const ItemTo: Story = {
+  args: {
+    items: devices.slice(0, 100),
+    itemTo: (device: { id: string }) => ({ name: "Home", query: { device: device.id } }),
+    "onClick:row": fn()
+  },
+  play: async ({ canvas, args, userEvent }) => {
+    const push = spyOn(router, "push").mockImplementation(async () => {});
+    const open = spyOn(window, "open").mockImplementation(() => null);
+    try {
+      const row = await canvas.findByText("Device 3");
+      await userEvent.click(row);
+      await expect(push).toHaveBeenCalledWith({ name: "Home", query: { device: "2" } });
+
+      await userEvent.keyboard("{Control>}");
+      await userEvent.click(row);
+      await userEvent.keyboard("{/Control}");
+      await expect(open).toHaveBeenCalledWith("/?device=2", "_blank");
+      await expect(push).toHaveBeenCalledTimes(1);
+      await expect(args["onClick:row"]).not.toHaveBeenCalled();
+    }
+    finally {
+      push.mockRestore();
+      open.mockRestore();
+    }
+  }
+};
+
+// Sans sélection, pas de cases à cocher.
+export const NotSelectable: Story = {
+  args: {
+    selectable: false
+  },
+  play: async ({ canvas, canvasElement }) => {
+    await canvas.findByText("Device 1");
+    await expect(canvas.getAllByRole("columnheader").map(header => header.textContent?.trim())).toEqual(["Label", "Code", "Model"]);
+    await expect(canvasElement.querySelector(".fs-checkbox")).toBeNull();
   }
 };

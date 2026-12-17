@@ -1,6 +1,6 @@
 import { ref } from "vue";
 
-import type { DeviceOrganisationInfosDTO } from "@dative-gpi/foundation-core-domain/models";
+import type { DeviceOrganisationDetailsDTO } from "@dative-gpi/foundation-core-domain/models";
 import { delay } from "@dative-gpi/bones-ui/tools";
 
 import { onSimulatedGet } from "@/plugins/axiosmock";
@@ -64,13 +64,15 @@ const fieldsAt = (position: number, added: number): SimulatedFields => {
   };
 };
 
+const ID_PREFIX = "device-organisation-";
+
 // Un équipement des mocks, avec ses propres id, libellé, modèle et fabricant.
-const simulatedDevice = ({ id, index, label, code }: SimulatedFields): DeviceOrganisationInfosDTO => {
+const simulatedDevice = ({ id, index, label, code }: SimulatedFields): DeviceOrganisationDetailsDTO => {
   const model = MODELS[index % MODELS.length];
   const manufacturer = MANUFACTURERS[index % MANUFACTURERS.length];
   return {
     ...DEVICEORGANISATIONS[index % DEVICEORGANISATIONS.length],
-    id: `device-organisation-${id}`,
+    id: `${ID_PREFIX}${id}`,
     deviceId: `device-${id}`,
     label,
     code,
@@ -126,6 +128,11 @@ export const useSimulatedServer = () => {
   const devicesCount = ref(0);
   // Les équipements ajoutés en tête de la liste depuis le début du scénario, le plus récent en premier.
   const addedCount = ref(0);
+  // Les équipements renommés (leur nouveau libellé) et retirés pendant le scénario, par id. `changes` les compte : une
+  // liste trouvée avant l'un d'eux est à refaire.
+  const renamed = new Map<string, string>();
+  const removed = new Set<string>();
+  let changes = 0;
   // De la plus récente à la plus ancienne.
   const requests = ref<SimulatedRequest[]>([]);
 
@@ -136,11 +143,40 @@ export const useSimulatedServer = () => {
     devicesCount.value = count;
     addedCount.value = 0;
     requests.value = [];
+    renamed.clear();
+    removed.clear();
+    changes++;
   };
 
   // La liste change sur le serveur : `count` équipements de plus en tête, qui font descendre tous les autres.
   const addDevices = (count: number) => {
     addedCount.value += count;
+  };
+
+  // L'équipement d'une position, avec son nouveau libellé s'il a été renommé.
+  const currentFieldsAt = (position: number, added: number): SimulatedFields => {
+    const fields = fieldsAt(position, added);
+    const label = renamed.get(fields.id);
+    return label == null ? fields : { ...fields, label };
+  };
+
+  // La position d'un équipement d'après son id : ceux de départ ont le leur (« 12 »), ceux ajoutés en tête « new-3 ».
+  const positionOf = (fieldsId: string): number => fieldsId.startsWith("new-")
+    ? addedCount.value - Number(fieldsId.slice("new-".length))
+    : Number(fieldsId) - 1 + addedCount.value;
+
+  // Renomme un équipement, et rend ce qu'en dirait une notification.
+  const renameDevice = (id: string): DeviceOrganisationDetailsDTO => {
+    const fieldsId = id.slice(ID_PREFIX.length);
+    const position = positionOf(fieldsId);
+    renamed.set(fieldsId, `${fieldsAt(position, addedCount.value).label} (renamed)`);
+    changes++;
+    return simulatedDevice(currentFieldsAt(position, addedCount.value));
+  };
+
+  const removeDevice = (id: string) => {
+    removed.add(id.slice(ID_PREFIX.length));
+    changes++;
   };
 
   // La dernière liste trouvée : les blocs suivants d'une même demande ne la recalculent pas.
@@ -149,10 +185,10 @@ export const useSimulatedServer = () => {
   // Les positions des équipements qui correspondent à la demande, dans l'ordre de son tri, puis dans le leur.
   const positionsOf = (count: number, query: SimulatedQuery): number[] => {
     const added = addedCount.value;
-    const key = JSON.stringify({ count, added, query });
+    const key = JSON.stringify({ count, added, changes, query });
     if (lastFound?.key !== key) {
-      const devices = Array.from({ length: count + added }, (_, position) => ({ position, fields: fieldsAt(position, added) }))
-        .filter(({ fields }) => isFound(fields, query));
+      const devices = Array.from({ length: count + added }, (_, position) => ({ position, fields: currentFieldsAt(position, added) }))
+        .filter(({ fields }) => !removed.has(fields.id) && isFound(fields, query));
       const { sortBy, sortDesc } = query;
       if (sortBy != null) {
         const direction = sortDesc ? -1 : 1;
@@ -193,7 +229,7 @@ export const useSimulatedServer = () => {
       const skip = Number(params.get("skip") ?? 0);
       const take = Number(params.get("take") ?? positions.length);
       const added = addedCount.value;
-      const rows = positions.slice(skip, skip + take).map(position => simulatedDevice(fieldsAt(position, added)));
+      const rows = positions.slice(skip, skip + take).map(position => simulatedDevice(currentFieldsAt(position, added)));
       return { data: rows, answer: `${rows.length} rows` };
     });
   });
@@ -216,6 +252,8 @@ export const useSimulatedServer = () => {
     network,
     requests,
     restart,
-    addDevices
+    addDevices,
+    renameDevice,
+    removeDevice
   };
 };
