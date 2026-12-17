@@ -1,3 +1,5 @@
+import { expect, waitFor } from "storybook/test";
+
 /**
  * L'élément est entièrement dans la partie visible de `container`, elle-même limitée à l'écran (à 1 px près) :
  * pour vérifier dans une `play` qu'un défilement a amené un élément sous les yeux de l'utilisateur.
@@ -32,4 +34,13 @@ export const verticalScroller = (element: Element): Element => {
     scroller = scroller.parentElement;
   }
   return scroller ?? document.documentElement;
+};
+
+/**
+ * Attend que `element` accepte les clics, puis le rend : un menu de Vuetify les ignore (`pointer-events: none`) pendant
+ * son animation d'ouverture, et `userEvent.click` refuse alors de cliquer.
+ */
+export const untilClickable = async <T extends Element>(element: T): Promise<T> => {
+  await waitFor(() => expect(getComputedStyle(element).pointerEvents).not.toBe("none"));
+  return element;
 };

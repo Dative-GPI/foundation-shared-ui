@@ -1,7 +1,7 @@
 // Données communes à toutes les variantes du benchmark : chaque bibliothèque reçoit les mêmes items,
 // les mêmes colonnes et les mêmes tailles.
 
-export type BenchmarkKind = "list" | "grid" | "wrap";
+export type BenchmarkKind = "list" | "grid" | "wrap" | "table";
 
 export type BenchmarkImplementation =
   | "fs-virtual"

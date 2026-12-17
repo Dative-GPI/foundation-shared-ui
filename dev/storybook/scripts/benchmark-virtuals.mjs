@@ -72,6 +72,34 @@ const scrollPhase = (step, frames) => page.evaluate(async ({ step, frames }) => 
   return { deltas, blankFrames, blockingMs };
 }, { step, frames });
 
+// Recherche (story table-search) : tape `term` lettre par lettre, au rythme d'une frappe rapide. Pour chaque lettre, le
+// temps de l'appui jusqu'à l'image qui affiche la liste cherchée, et la plus longue tâche pendant la frappe (CA-3).
+const searchPhase = async (term) => {
+  await page.evaluate(() => {
+    const benchmark = window.virtualsBenchmark;
+    const input = benchmark.root().querySelector("input");
+    const measures = { latencies: [], longestTask: 0 };
+    let pressedAt = 0;
+    input.addEventListener("keydown", () => pressedAt = performance.now(), { capture: true });
+    // La liste cherche pendant les microtâches de l'événement `input` : l'image suivante affiche son résultat.
+    input.addEventListener("input", () => {
+      const start = pressedAt;
+      benchmark.afterPaint().then(() => measures.latencies.push(performance.now() - start));
+    }, { capture: true });
+    new PerformanceObserver(list => list.getEntries().forEach(entry => measures.longestTask = Math.max(measures.longestTask, entry.duration))).observe({ type: "longtask" });
+    window.searchMeasures = measures;
+  });
+  await page.locator("[data-benchmark-root] input").first().focus();
+  for (let index = 0; index < term.length; index++) {
+    await page.keyboard.type(term[index]);
+    await page.waitForFunction(typed => window.searchMeasures.latencies.length >= typed, index + 1);
+    await page.waitForTimeout(150);
+  }
+  const { latencies, longestTask } = await page.evaluate(() => window.searchMeasures);
+  const s = stats(latencies);
+  return { avgKeystroke: s.avg, maxKeystroke: s.max, longestTask, keystrokes: latencies.map(latency => Math.round(latency)) };
+};
+
 try {
   const args = `implementation:${implementation}${count ? `;count:${count}` : ""}`;
   await page.goto(`${BASE}/iframe.html?id=tests-virtuals-benchmark--${story}&args=${args}&viewMode=story`, { waitUntil: "networkidle" });
@@ -82,6 +110,12 @@ try {
   result.mountMs = await page.evaluate(() => window.virtualsBenchmark.mount());
   if (result.mountMs == null) {
     result.unsupported = true;
+  }
+  else if (story === "table-search") {
+    result.domNodes = await page.evaluate(() => window.virtualsBenchmark.root().querySelectorAll("*").length);
+    // « 1999 » : la liste entière aux deux premières frappes (les colonnes s'appellent « Column 1 » à « Column 30 »),
+    // puis 12 lignes, puis une.
+    result.search = await searchPhase("1999");
   }
   else {
     result.domNodes = await page.evaluate(() => window.virtualsBenchmark.root().querySelectorAll("*").length);
@@ -141,10 +175,16 @@ await browser.close();
 if (process.env.OUT) {
   appendFileSync(process.env.OUT, JSON.stringify(result) + "\n");
 }
-const { wheel = {}, fling = {}, jumps = {} } = result;
+const { wheel = {}, fling = {}, jumps = {}, search } = result;
 console.log((result.unsupported ? [
   `${story} ${implementation}${count ? ` ${count}` : ""}`,
   "non pris en charge"
+] : search ? [
+  `${story} ${implementation}${count ? ` ${count}` : ""}`,
+  `montage ${format(result.mountMs)} ms, ${format(result.domNodes)} nœuds`,
+  `recherche ${format(search.avgKeystroke)} ms par frappe en moyenne, ${format(search.maxKeystroke)} au plus (${search.keystrokes.join(", ")}), plus longue tâche ${format(search.longestTask)} ms`,
+  ...(result.failure ? [`échec : ${result.failure}`] : []),
+  ...(result.errors.length ? [`erreurs : ${result.errors.join(" | ")}`] : [])
 ] : [
   `${story} ${implementation}${count ? ` ${count}` : ""}`,
   `montage ${format(result.mountMs)} ms, ${format(result.domNodes)} nœuds, ${format(result.heapMB, 1)} Mo`,
