@@ -626,7 +626,7 @@
 <main>
   <div class="wrap">
     <div class="note ok" style="margin-bottom: 16px;">
-              Using <code>vue-component-meta</code>. Generation took <strong>0.0s</strong>.
+              Using <code>vue-component-meta</code>. Generation took <strong>0.1s</strong>.
             </div>
     <h2 class="section-title">Components</h2>
     <div class="grid" role="list">
@@ -30540,7 +30540,6 @@ Available on the component instance through a template ref.
 export type FSRangeSliderExposed = {
   innerAttrs: (attrs: Record&lt;string, unknown&gt;) =&gt; Record&lt;string, unknown&gt;;
   rootAttrs: (attrs: Record&lt;string, unknown&gt;) =&gt; Record&lt;string, unknown&gt;;
-  toVuetify: &lt;T&gt;(value: T | null | undefined) =&gt; T | undefined;
   props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ label: { type: PropType&lt;string | null&gt;; required: false; default: null; }; description: { type: PropType&lt;string | null&gt;; required: false; default: null; }; modelValue: { type: PropType&lt;[number, number] | null&gt;; required: false; default: null; }; color: { type: PropType&lt;string&gt;; required: false; default: ColorEnum; }; required: { type: BooleanConstructor; required: false; default: boolean; }; disabled: { type: BooleanConstructor; required: false; default: boolean; }; }&gt;&gt; &amp; Readonly&lt;{ &quot;onUpdate:modelValue&quot;?: ((...args: any[]) =&gt; any) | undefined; }&gt; &amp; {}&gt;;
 }
 ```</code></pre>
@@ -35671,7 +35670,6 @@ export type FSSliderExposed = {
   rootAttrs: (attrs: Record&lt;string, unknown&gt;) =&gt; Record&lt;string, unknown&gt;;
   props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ label: { type: PropType&lt;string | null&gt;; required: false; default: null; }; description: { type: PropType&lt;string | null&gt;; required: false; default: null; }; modelValue: { type: PropType&lt;string | number | null&gt;; required: false; default: null; }; color: { type: PropType&lt;string&gt;; required: false; default: ColorEnum; }; required: { type: BooleanConstructor; required: false; default: boolean; }; disabled: { type: BooleanConstructor; required: false; default: boolean; }; }&gt;&gt; &amp; Readonly&lt;{ &quot;onUpdate:modelValue&quot;?: ((...args: any[]) =&gt; any) | undefined; }&gt; &amp; {}&gt;;
   colors: ColorVariations;
-  toVuetify: &lt;T&gt;(value: T | null | undefined) =&gt; T | undefined;
 }
 ```</code></pre>
           </div>

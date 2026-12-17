@@ -1,1 +1,0 @@
-import{ag as o,al as s,am as r,ay as n,az as t,as as p}from"./iframe-CHdT1Dsh.js";import{F as e}from"./FSSimpleTileUI-CKW8K2GC.js";const c=o({name:"FSModelTileUI",components:{FSSimpleTileUI:e}});function i(a,l,m,d,f,_){return p(),r(e,n(t(a.$attrs)),null,16)}const $=s(c,[["render",i]]);export{$ as F};

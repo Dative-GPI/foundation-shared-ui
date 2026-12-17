@@ -1,1 +1,0 @@
-import{r as i,a4 as a,W as c,a0 as f,K as u}from"./iframe-CHdT1Dsh.js";function l(v,o){const t=i(),n=a(!1);if(c){const r=new IntersectionObserver(e=>{n.value=!!e.find(s=>s.isIntersecting)},o);f(()=>{r.disconnect()}),u(t,(e,s)=>{s&&(r.unobserve(s),n.value=!1),e&&r.observe(e)},{flush:"post"})}return{intersectionRef:t,isIntersecting:n}}export{l as u};
