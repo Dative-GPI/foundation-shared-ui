@@ -144,6 +144,17 @@ const positionVars = () => ({ "--position": sizeToVar(position.value) });
 Declare it in the component (`directives: { cssVars: vCssVars }`). Nothing to do: it is new. A component that writes
 a style straight into the DOM to avoid a re-render, like the dashboards of DAT-Foundation, can use it instead.
 
+### `FSText` no longer writes the font variables into its style ([#813](https://github.com/Dative-GPI/foundation-shared-ui/pull/813))
+
+Each `FSText` used to write the 21 font variables of the application (`fontStyles` of `useBreakpoints`, which the
+`text-*` classes read) into its own `style`. They are now declared once, in a stylesheet that the library adds to the
+page, on the class `fs-text-fonts` that `FSText` carries. Texts look the same, at every window width. With the CPU slowed
+down 4 times, 2,000 `FSText` mount with 54 ms of script instead of 90 ms, and are painted 35 ms sooner. Story
+`shared-components-text--fonts` checks the size of each `font`.
+
+Nothing to do. `useTextFonts` (`@dative-gpi/foundation-shared-components/composables`) is exported for the components of
+the library: its first call adds the stylesheet, which then follows the window across the width of `isMobileSized`.
+
 ### Undeclared attributes reach a component once ([#761](https://github.com/Dative-GPI/foundation-shared-ui/pull/761))
 
 21 components relay their attributes to an inner element: the fields (`FSTextField`, `FSSelectField`, `FSTagField`,
