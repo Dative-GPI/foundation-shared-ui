@@ -12,9 +12,9 @@ what it shows yet: check here since which version a prop, an event or a behaviou
 
 ## Next version (unreleased, after 1.1.40)
 
-### In progress: `FSVirtualTableUI`, the table that will replace `FSDataTableUI` ([#810](https://github.com/Dative-GPI/foundation-shared-ui/pull/810), [#811](https://github.com/Dative-GPI/foundation-shared-ui/pull/811), [#812](https://github.com/Dative-GPI/foundation-shared-ui/pull/812))
+### In progress: `FSVirtualTableUI`, the table that will replace `FSDataTableUI` ([#810](https://github.com/Dative-GPI/foundation-shared-ui/pull/810), [#811](https://github.com/Dative-GPI/foundation-shared-ui/pull/811), [#812](https://github.com/Dative-GPI/foundation-shared-ui/pull/812), [#816](https://github.com/Dative-GPI/foundation-shared-ui/pull/816))
 
-Do not use it yet: it has no selection, no configuration saved per user, and no design. Keep using `FSDataTable`,
+Do not use it yet: it has no configuration saved per user, no tiles, and no design. Keep using `FSDataTable`,
 `FSDataTableUI` and the `FSBase…List` components, which do not change.
 
 It is published so that it can be tried, in the story `Tests/VirtualTable/Simulator`: buttons play scenarios on a list
@@ -36,6 +36,28 @@ included. In server mode, it is sent when typing pauses for a second; the server
 `sortDesc`, and the filters that the `toFilters` option builds from the column filters. The former rows stay shown,
 and `loading` true, until the first new rows arrive; a sort does not ask for the number of rows again (stories
 `Tests/VirtualTable/Simulator`, `…--server-search`, `…--server-sort-and-filters`).
+
+Rows are selected by their `id`. The table shows a column of checkboxes (`selectable`, true by default, and
+`singleSelect` for one row at a time), and emits `update:modelValue` with the selected ids. Its header checkbox emits
+`select:all`, and the list selects its rows with the `selectAll` of its composable, which returns their ids: in server
+mode, it first asks for the rows it lacks, in one request. The checkbox is disabled past 500 rows after search and
+filters (`SELECT_ALL_LIMIT`, in `@dative-gpi/foundation-shared-components/utils`), with a tooltip that says why, and
+during a load; `FSDataTableUI` selected every filtered row. A click on a row opens its page (`itemTo`, in a new tab with
+Ctrl, Cmd or the mouse wheel), or emits `click:row`; `FSVirtualGrid` emits `click:row` and `auxclick:row` (the item,
+then the event). `selectedOnly` is not carried over: the selection reminder of `FSSelectEntitiesList` covers this need.
+In front mode, an entity that a notification adds, replaces or removes is searched, filtered and sorted like the others;
+in server mode, notifications do not change the rows yet (stories `Shared/Components/Lists/VirtualTable`,
+`…--selection`, `…--select-all-limit`, `…--item-to`, and `Tests/VirtualTable/Simulator`, `…--front-select-all`,
+`…--server-select-all`, `…--front-notifications`).
+
+```ts
+const { items, selectAll } = useClientTable(entities, fetching, () => headers.value);
+
+// Bound to `@select:all` of the table, next to `:modelValue` and `@update:modelValue`.
+const onSelectAll = async (): Promise<void> => {
+  emit("update:modelValue", await selectAll());
+};
+```
 
 ### A device list replaces a device when its status changes ([#807](https://github.com/Dative-GPI/foundation-shared-ui/pull/807))
 
