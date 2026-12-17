@@ -85,7 +85,7 @@ const setup = (total: number, options: Partial<ServerTableOptions> = {}, { cance
   let table: ReturnType<typeof useDevicesTable> | null = null;
   const list = createApp({ setup: () => { table = useDevicesTable(); return () => null; } });
   list.mount({});
-  const { items, loading, search, filters, sortBy, load, onUpdateRange, onUpdateSearch, onUpdateFilters, onUpdateSortBy } = table!;
+  const { items, loading, search, filters, sortBy, load, onUpdateRange, onUpdateSearch, onUpdateFilters, onUpdateSortBy, selectAll } = table!;
 
   const slices = () => requests.map(({ slice }) => slice);
   const queries = () => requests.map(({ query }) => query);
@@ -117,7 +117,7 @@ const setup = (total: number, options: Partial<ServerTableOptions> = {}, { cance
 
   return {
     server, requests, countRequests, slices, queries, cancelled, respondToAll, open, scrollTo, stopAt, shownIds,
-    items, loading, search, filters, sortBy, load, onUpdateRange, onUpdateSearch, onUpdateFilters, onUpdateSortBy,
+    items, loading, search, filters, sortBy, load, onUpdateRange, onUpdateSearch, onUpdateFilters, onUpdateSortBy, selectAll,
     reset: () => resets.forEach(callback => callback()), close: () => list.unmount()
   };
 };
@@ -800,5 +800,92 @@ describe("useServerTable: search, filters and sort", () => {
 
     await stopAt(1_000);
     expect(last(queries())).toEqual({ modelsIds: ["m2"], search: null, sortBy: "modelLabel", sortDesc: true, skip: 900, take: 300 });
+  });
+});
+
+describe("useServerTable: select all", () => {
+  it("asks first for the rows it lacks, in one request, then gives the ids of every row", async () => {
+    const { open, slices, respondToAll, selectAll } = setup(500);
+    await open();
+    expect(slices()).toEqual([{ skip: 0, take: 200 }]);
+
+    const selected = selectAll();
+    expect(slices()).toEqual([{ skip: 0, take: 200 }, { skip: 200, take: 300 }]);
+    await respondToAll();
+    await expect(selected).resolves.toEqual(idsOf(0, 500));
+  });
+
+  it("asks for nothing when every row is already received", async () => {
+    const { open, slices, selectAll } = setup(150);
+    await open();
+
+    await expect(selectAll()).resolves.toEqual(idsOf(0, 150));
+    expect(slices()).toHaveLength(1);
+  });
+
+  it("refuses a list of more than 500 rows, and asks for nothing", async () => {
+    const { open, slices, selectAll } = setup(501);
+    await open();
+
+    await expect(selectAll()).rejects.toThrow("500");
+    expect(slices()).toHaveLength(1);
+  });
+
+  it("is not interrupted by a scroll", async () => {
+    const { open, slices, cancelled, scrollTo, respondToAll, selectAll } = setup(300);
+    await open();
+
+    const selected = selectAll();
+    scrollTo(0);
+    await wait(150);
+    await respondToAll();
+    await expect(selected).resolves.toEqual(idsOf(0, 300));
+    expect(slices()).toEqual([{ skip: 0, take: 200 }, { skip: 200, take: 100 }]);
+    expect(cancelled).toEqual([]);
+  });
+
+  it("selects the list shown when it was asked: a sort chosen meanwhile waits for it", async () => {
+    const { open, queries, requests, respondToAll, onUpdateSortBy, selectAll } = setup(300);
+    await open();
+
+    const selected = selectAll();
+    const sorted = onUpdateSortBy({ key: "label", order: "asc" });
+    await wait(0);
+    expect(requests).toHaveLength(2);
+
+    await respondToAll();
+    await expect(selected).resolves.toEqual(idsOf(0, 300));
+    expect(queries().at(-1)).toMatchObject({ sortBy: "label", sortDesc: false, skip: 0 });
+    await respondToAll();
+    await sorted;
+  });
+
+  it("lets a sort chosen meanwhile go out when its rows fail", async () => {
+    const { open, requests, queries, respondToAll, onUpdateSortBy, selectAll } = setup(300);
+    await open();
+
+    const selected = selectAll();
+    const sorted = onUpdateSortBy({ key: "label", order: "asc" });
+    requests[1].fail();
+    await expect(selected).rejects.toThrow("Network error");
+    await wait(0);
+    expect(queries().at(-1)).toMatchObject({ sortBy: "label", skip: 0 });
+    await respondToAll();
+    await sorted;
+  });
+
+  it("fails when its rows fail, and lets the list load again", async () => {
+    const { open, requests, queries, respondToAll, onUpdateSortBy, selectAll } = setup(300);
+    await open();
+
+    const selected = selectAll();
+    requests[1].fail();
+    await expect(selected).rejects.toThrow("Network error");
+
+    const sorted = onUpdateSortBy({ key: "label", order: "asc" });
+    await wait(0);
+    expect(queries().at(-1)).toMatchObject({ sortBy: "label", skip: 0 });
+    await respondToAll();
+    await sorted;
   });
 });
