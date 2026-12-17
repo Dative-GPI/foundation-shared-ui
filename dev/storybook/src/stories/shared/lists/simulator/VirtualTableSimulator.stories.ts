@@ -3,12 +3,14 @@ import { expect, screen, waitFor } from "storybook/test";
 
 import { untilClickable, verticalScroller } from "@/utils/visibility";
 
+import { checkboxOf, checkboxState } from "../../../utils/selection";
+
 import VirtualTableSimulator from "./examples/VirtualTableSimulator.vue";
 
 // Pour essayer la table virtuelle à la main : des boutons jouent chaque scénario sur une vraie liste, branchée sur un
 // serveur simulé, et le journal montre les requêtes reçues. Chaque scénario est aussi une story, que la CI rejoue en
 // cliquant sur les mêmes boutons. Elles lisent des rôles et des textes, jamais une classe CSS : le design de la table
-// peut changer sans elles.
+// peut changer sans elles. Seule exception, les cases à cocher (`checkboxOf`), que FSCheckbox ne rend pas accessibles.
 const meta = {
   title: "Tests/VirtualTable/Simulator",
   component: VirtualTableSimulator,
@@ -258,7 +260,7 @@ export const ServerSearch: Story = {
     await openServerMode(canvas, userEvent);
     const table = canvas.getByRole("table");
     await userEvent.click(canvas.getByRole("button", { name: "Go to the middle" }));
-    await canvas.findByText("Device 25001");
+    await canvas.findByText("Device 25001", {}, { timeout: 5000 });
 
     // Pendant la frappe, rien ne part : la table revient en haut de la liste d'avant, qui ne charge rien.
     await userEvent.type(canvas.getByRole("textbox"), "Device 12");
@@ -304,14 +306,14 @@ export const ServerSortAndFilters: Story = {
     await openServerMode(canvas, userEvent);
     const table = canvas.getByRole("table");
     await userEvent.click(canvas.getByRole("button", { name: "Go to the middle" }));
-    await canvas.findByText("Device 25001");
+    await canvas.findByText("Device 25001", {}, { timeout: 5000 });
 
     const sortByLabel = canvas.getByRole("button", { name: "Label" });
     await userEvent.click(sortByLabel);
     await userEvent.click(sortByLabel);
     await waitFor(() => expect(log).toHaveTextContent("GET ?sortBy=label&sortDesc=true&skip=0&take=200: 200 rows"), { timeout: 5000 });
     await expect(await canvas.findByText("Device 50000")).toBeVisible();
-    await expect(canvas.getAllByRole("columnheader")[0]).toHaveAttribute("aria-sort", "descending");
+    await expect(canvas.getAllByRole("columnheader")[1]).toHaveAttribute("aria-sort", "descending");
     await expect(log.textContent?.match(/GET \/count/g)).toHaveLength(1);
 
     await userEvent.click(canvas.getByRole("button", { name: "Model: All visible" }));
@@ -340,5 +342,75 @@ export const ServerIgnoresFormerResponses: Story = {
 
     await waitFor(() => expect(log).toHaveTextContent("GET /count?search=Device+12: 1111"), { timeout: 12000 });
     await waitFor(() => expect(table).toHaveAttribute("aria-rowcount", "1112"));
+  }
+};
+
+// La case « Tout sélectionner » de l'en-tête.
+const selectAllCheckbox = (canvas: Canvas) => checkboxOf(canvas.getAllByRole("columnheader")[0]);
+
+// « Tout sélectionner » jusqu'à 500 lignes, après recherche et filtres (CA-16). En mode front, la liste a toutes les lignes.
+export const FrontSelectAll: Story = {
+  play: async ({ canvas, userEvent }) => {
+    await canvas.findByText("Device 1");
+    await userEvent.click(selectAllCheckbox(canvas));
+    await expect(canvas.getByText("Selected: 0")).toBeVisible();
+    await userEvent.hover(selectAllCheckbox(canvas));
+    await waitFor(() => expect(screen.getByText("Select all is limited to 500 elements")).toBeVisible());
+
+    await userEvent.type(canvas.getByRole("textbox"), "Device 12");
+    await waitFor(() => expect(canvas.getByRole("table")).toHaveAttribute("aria-rowcount", "112"));
+    await userEvent.click(selectAllCheckbox(canvas));
+    await expect(await canvas.findByText("Selected: 111")).toBeVisible();
+    await expect(canvas.getByText("All elements selected")).toBeVisible();
+    await expect(checkboxState(selectAllCheckbox(canvas))).toBe("checked");
+  }
+};
+
+// En mode serveur, la liste demande d'abord les lignes qui lui manquent, en une requête, puis les sélectionne toutes
+// (CA-16).
+export const ServerSelectAll: Story = {
+  play: async ({ canvas, userEvent }) => {
+    const log = canvas.getByRole("log");
+    await userEvent.click(canvas.getByRole("button", { name: "Server mode: 300 devices by blocks" }));
+    await waitFor(() => expect(log).toHaveTextContent("GET ?skip=0&take=200: 200 rows"), { timeout: 5000 });
+    await waitFor(() => expect(log).toHaveTextContent("GET /count: 300"), { timeout: 5000 });
+
+    await userEvent.click(selectAllCheckbox(canvas));
+    await waitFor(() => expect(log).toHaveTextContent("GET ?skip=200&take=100: 100 rows"), { timeout: 5000 });
+    await expect(await canvas.findByText("Selected: 300")).toBeVisible();
+    await expect(canvas.getByText("All elements selected")).toBeVisible();
+    await expect(checkboxState(selectAllCheckbox(canvas))).toBe("checked");
+
+    // Avec 50 000 lignes, la case ne fait rien.
+    await openServerMode(canvas, userEvent);
+    await userEvent.click(selectAllCheckbox(canvas));
+    await expect(canvas.getByText("Selected: 0")).toBeVisible();
+    await expect(canvas.getByText("Requests: 3")).toBeVisible();
+  }
+};
+
+// Un équipement renommé, puis un autre retiré, pendant qu'on regarde le milieu de la liste : la table suit les
+// notifications, sans revenir en haut ni perdre la sélection, et sans rien redemander au serveur (CA-11).
+export const FrontNotifications: Story = {
+  play: async ({ canvas, userEvent }) => {
+    await canvas.findByText("Device 1");
+    await userEvent.click(canvas.getByRole("button", { name: "Go to the middle" }));
+    const selectedRow = (await canvas.findByText("Device 1003")).closest("[role=row]")!;
+    await userEvent.click(checkboxOf(selectedRow));
+    await expect(canvas.getByText("Selected: 1")).toBeVisible();
+
+    await userEvent.click(canvas.getByRole("button", { name: "Rename the middle row" }));
+    await expect(await canvas.findByText("Device 1001 (renamed)")).toBeVisible();
+    await expect(canvas.getByText("Notification: Device 1001 renamed")).toBeVisible();
+
+    await userEvent.click(canvas.getByRole("button", { name: "Remove the row after the middle" }));
+    await waitFor(() => expect(canvas.queryByText("Device 1002")).toBeNull());
+    await expect(canvas.getByText("Notification: Device 1002 removed")).toBeVisible();
+
+    await expect(canvas.queryByText("Device 1")).toBeNull();
+    await expect(canvas.getByText("Device 1001 (renamed)")).toBeVisible();
+    await expect(checkboxState(checkboxOf(canvas.getByText("Device 1003").closest("[role=row]")!))).toBe("checked");
+    await expect(canvas.getByText("Selected: 1")).toBeVisible();
+    await expect(canvas.getByText("Requests: 2")).toBeVisible();
   }
 };

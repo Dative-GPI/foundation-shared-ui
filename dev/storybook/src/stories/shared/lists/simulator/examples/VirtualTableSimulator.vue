@@ -12,6 +12,10 @@
         @click="start('server', 50000)"
       />
       <FSButton
+        :label="$tr('ui.simulator.server-mode-small', 'Server mode: 300 devices by blocks')"
+        @click="start('server', 300)"
+      />
+      <FSButton
         :label="$tr('ui.simulator.empty-list', 'Server mode: empty list')"
         @click="start('server', 0)"
       />
@@ -60,6 +64,16 @@
         @click="dragToEnd"
       />
     </FSRow>
+    <FSRow>
+      <FSButton
+        :label="$tr('ui.simulator.rename-middle-row', 'Rename the middle row')"
+        @click="renameAt(middleIndex)"
+      />
+      <FSButton
+        :label="$tr('ui.simulator.remove-next-row', 'Remove the row after the middle')"
+        @click="removeAt(nextToMiddleIndex)"
+      />
+    </FSRow>
     <FSRow
       gap="24px"
       :wrap="false"
@@ -67,10 +81,12 @@
       <SimulatedDevicesList
         ref="list"
         :key="run"
+        v-model="selected"
         :loadMode="loadMode"
         @update:range="onRange"
         @update:rowsCount="onRowsCount"
         @update:loading="onLoading"
+        @click:row="onClickRow"
       />
       <FSCol
         width="220px"
@@ -89,6 +105,15 @@
         </FSText>
         <FSText>
           {{ $tr("ui.simulator.cancelled-requests", "Cancelled: {0}", cancelledCount) }}
+        </FSText>
+        <FSText>
+          {{ $tr("ui.simulator.selected", "Selected: {0}", selectedCount) }}
+        </FSText>
+        <FSText>
+          {{ $tr("ui.simulator.clicked-row", "Clicked row: {0}", clickedRow) }}
+        </FSText>
+        <FSText>
+          {{ $tr("ui.simulator.notification", "Notification: {0}", notification) }}
         </FSText>
         <FSCol
           role="log"
@@ -109,8 +134,10 @@
 <script lang="ts">
 import { computed, defineComponent, ref } from "vue";
 
+import type { DeviceOrganisationInfos } from "@dative-gpi/foundation-core-domain/models";
 import type { VirtualRange } from "@dative-gpi/foundation-shared-components/utils";
 
+import { notifySimulatedDeviceRemoval, notifySimulatedDeviceUpdate } from "../simulatedDevices";
 import { useSimulatedScroll } from "../simulatedScroll";
 import { useSimulatedServer, type SimulatedNetwork, type SimulatedRequest } from "../simulatedServer";
 import SimulatedDevicesList from "./SimulatedDevicesList.vue";
@@ -135,7 +162,7 @@ export default defineComponent({
     SimulatedDevicesList
   },
   setup() {
-    const { network, requests, restart, addDevices } = useSimulatedServer();
+    const { network, requests, restart, addDevices, renameDevice, removeDevice } = useSimulatedServer();
     const { scroll, stop } = useSimulatedScroll(index => list.value?.scrollToIndex(index));
 
     const list = ref<InstanceType<typeof SimulatedDevicesList> | null>(null);
@@ -148,12 +175,21 @@ export default defineComponent({
     // Chaque scénario repart d'une liste neuve.
     const run = ref(0);
     const renderedRange = ref<VirtualRange | null>(null);
+    // Les ids sélectionnés, que la liste tient à jour.
+    const selected = ref<string[]>([]);
+    const clickedRow = ref("-");
+    // La dernière notification envoyée aux listes ouvertes.
+    const notification = ref("-");
 
     const firstRendered = computed((): number => renderedRange.value?.first ?? 0);
 
     const lastIndex = computed((): number => rowsCount.value - 1);
 
     const middleIndex = computed((): number => Math.floor(rowsCount.value / 2));
+
+    const nextToMiddleIndex = computed((): number => middleIndex.value + 1);
+
+    const selectedCount = computed((): string => selected.value.length.toString());
 
     const tableState = computed((): string => isTableLoading.value ? "loading" : "ready");
 
@@ -173,7 +209,34 @@ export default defineComponent({
       restart(count);
       loadMode.value = mode;
       renderedRange.value = null;
+      selected.value = [];
+      clickedRow.value = "-";
+      notification.value = "-";
       run.value++;
+    };
+
+    // Ce que ferait un autre utilisateur : il renomme ou retire un équipement, et le hub prévient les listes ouvertes. En
+    // mode serveur, la liste n'en tient pas compte avant son prochain chargement (Q13 de la spec, avec le backend).
+    const renameAt = (index: number) => {
+      const device = list.value?.deviceAt(index);
+      if (device) {
+        const renamed = renameDevice(device.id);
+        notifySimulatedDeviceUpdate(renamed);
+        notification.value = `${device.label} renamed`;
+      }
+    };
+
+    const removeAt = (index: number) => {
+      const device = list.value?.deviceAt(index);
+      if (device) {
+        removeDevice(device.id);
+        notifySimulatedDeviceRemoval(device.id);
+        notification.value = `${device.label} removed`;
+      }
+    };
+
+    const onClickRow = (device: DeviceOrganisationInfos) => {
+      clickedRow.value = device.label;
     };
 
     const setNetwork = (value: SimulatedNetwork) => {
@@ -216,6 +279,11 @@ export default defineComponent({
       run,
       lastIndex,
       middleIndex,
+      nextToMiddleIndex,
+      selected,
+      selectedCount,
+      clickedRow,
+      notification,
       tableState,
       renderedRows,
       requestsCount,
@@ -229,7 +297,10 @@ export default defineComponent({
       dragToEnd,
       onRange,
       onRowsCount,
-      onLoading
+      onLoading,
+      onClickRow,
+      renameAt,
+      removeAt
     };
   }
 });

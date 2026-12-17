@@ -7,11 +7,15 @@
     :search="search"
     :filters="filters"
     :sortBy="sortBy"
+    :modelValue="props.modelValue"
     :height="600"
     @update:search="onSearch"
     @update:filters="onFilters"
     @update:sortBy="onSortBy"
     @update:range="onRange"
+    @update:modelValue="$emit('update:modelValue', $event)"
+    @select:all="onSelectAll"
+    @click:row="$emit('click:row', $event)"
   />
 </template>
 
@@ -35,11 +39,18 @@ export default defineComponent({
       type: String as PropType<"client" | "server">,
       required: false,
       default: "client"
+    },
+    modelValue: {
+      // Les ids des équipements sélectionnés.
+      type: Array as PropType<string[]>,
+      required: false,
+      default: () => []
     }
   },
   // `update:rowsCount` : le nombre de lignes de la liste, après recherche et filtres.
   // `update:loading` : la liste attend les premières lignes d'un chargement.
-  emits: ["update:range", "update:rowsCount", "update:loading"],
+  // `update:modelValue` : la sélection a changé. `click:row` : un clic sur un équipement.
+  emits: ["update:range", "update:rowsCount", "update:loading", "update:modelValue", "click:row"],
   setup(props, { emit }) {
     // Le mode d'une liste ne change pas pendant qu'elle est affichée.
     const isServerMode = props.loadMode === "server";
@@ -68,7 +79,7 @@ export default defineComponent({
 
     const table = ref<{ scrollToIndex: (index: number) => Promise<void> } | null>(null);
 
-    const { items, loading, search, filters, sortBy, onUpdateSearch, onUpdateFilters, onUpdateSortBy, onUpdateRange } = isServerMode ? serverTable : clientTable;
+    const { items, loading, search, filters, sortBy, onUpdateSearch, onUpdateFilters, onUpdateSortBy, onUpdateRange, selectAll } = isServerMode ? serverTable : clientTable;
 
     // Une panne voulue se lit dans le journal du simulateur. Toute autre erreur reste une erreur.
     const ignoreSimulatedFailure = (error: unknown) => {
@@ -92,6 +103,15 @@ export default defineComponent({
       await onUpdateRange(range).catch(ignoreSimulatedFailure);
     };
 
+    // « Tout sélectionner » : la liste sélectionne toutes ses lignes, après avoir demandé en mode serveur celles qui
+    // manquent.
+    const onSelectAll = safely(async (): Promise<void> => {
+      emit("update:modelValue", await selectAll());
+    });
+
+    // L'équipement de la ligne `index`, `null` s'il n'est pas encore reçu : le simulateur le renomme ou le retire.
+    const deviceAt = (index: number): DeviceOrganisationInfos | null => items.value[index] ?? null;
+
     const scrollToIndex = async (index: number): Promise<void> => {
       await table.value?.scrollToIndex(index);
     };
@@ -112,6 +132,7 @@ export default defineComponent({
     }, { immediate: true });
 
     return {
+      props,
       table,
       headers,
       items,
@@ -123,6 +144,8 @@ export default defineComponent({
       onFilters,
       onSortBy,
       onRange,
+      onSelectAll,
+      deviceAt,
       scrollToIndex
     };
   }

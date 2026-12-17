@@ -8,9 +8,13 @@ import { SIMULATED_COUNT_URL, SIMULATED_DEVICES_URL, SIMULATED_MODELS_URL } from
 
 // Le service de la liste simulée, écrit comme ceux de la lib (`useDeviceOrganisations`), et privé comme eux : la liste
 // n'utilise que ses composables. `getMany` charge toute la liste, ou une partie avec `skip` et `take`, cherchée, filtrée
-// et triée ; `countMany` compte ce que trouvent la même recherche et les mêmes filtres.
+// et triée ; `countMany` compte ce que trouvent la même recherche et les mêmes filtres. Les notifications sont celles
+// qu'enverrait le hub de l'application quand un équipement change ou disparaît.
 const SimulatedDeviceServiceFactory = new ServiceFactory<DeviceOrganisationDetailsDTO, DeviceOrganisationDetails>("simulatedDevice", DeviceOrganisationDetails).create(factory => factory.build(
-  factory.addNotify(),
+  factory.addNotify(notifyService => ({
+    notifyUpdate: (device: DeviceOrganisationDetailsDTO) => notifyService.notify("update", new DeviceOrganisationDetails(device)),
+    notifyRemove: (id: string) => notifyService.notify("delete", id)
+  })),
   factory.addGetMany<DeviceOrganisationInfosDTO, DeviceOrganisationInfos, DeviceOrganisationFilters & Partial<TableQuery>>(SIMULATED_DEVICES_URL, DeviceOrganisationInfos),
   ServiceFactory.addCustom("countMany", (axios, filters: DeviceOrganisationFilters) => axios.get(buildURL(SIMULATED_COUNT_URL, filters)), (count: number) => count)
 ));
@@ -20,6 +24,10 @@ const SimulatedModelServiceFactory = new ServiceFactory<ModelDetailsDTO, ModelDe
   factory.addNotify(),
   factory.addGetMany<ModelInfosDTO, ModelInfos, ModelFilters>(SIMULATED_MODELS_URL, ModelInfos)
 ));
+
+// Comme `resetDeviceOrganisations` dans la lib : le serveur simulé prévient les composables, la liste n'y touche pas.
+export const notifySimulatedDeviceUpdate = SimulatedDeviceServiceFactory.notifyUpdate;
+export const notifySimulatedDeviceRemoval = SimulatedDeviceServiceFactory.notifyRemove;
 
 export const useSimulatedDevices = ComposableFactory.getMany(SimulatedDeviceServiceFactory);
 export const useSimulatedDevicesCount = ComposableFactory.custom(SimulatedDeviceServiceFactory.countMany);
