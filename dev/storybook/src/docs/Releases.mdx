@@ -12,7 +12,7 @@ what it shows yet: check here since which version a prop, an event or a behaviou
 
 ## Next version (unreleased, after 1.1.40)
 
-### In progress: `FSVirtualTableUI`, the table that will replace `FSDataTableUI` ([#810](https://github.com/Dative-GPI/foundation-shared-ui/pull/810))
+### In progress: `FSVirtualTableUI`, the table that will replace `FSDataTableUI` ([#810](https://github.com/Dative-GPI/foundation-shared-ui/pull/810), [#811](https://github.com/Dative-GPI/foundation-shared-ui/pull/811))
 
 Do not use it yet: it has no search, sort, filters or selection, and no design. Keep using `FSDataTable`,
 `FSDataTableUI` and the `FSBase…List` components, which do not change.
@@ -21,6 +21,11 @@ It is published so that it can be tried, in the story `Tests/VirtualTable/Simula
 of 2,000 devices loaded at once, or of 50,000 loaded by blocks of 100 as the user scrolls. The table shows the rows it is
 given and emits events; the list that uses it loads the rows, with `useClientTable` (every entity at once) or
 `useServerTable` (by blocks), both in `@dative-gpi/foundation-shared-components/composables`.
+
+`useServerTable` takes what the list's composables return: the `getMany` and `fetching` of its entities, and the `fetch`
+of the composable that counts them, on a `countMany` method of the service, with the same filters. It sends one request
+at a time, and keeps working on a slow, irregular or failing server, and when entities are added on the server while
+the user reads (story buttons `Slow server (3 s)`, `Server down`, `Add 5 devices at the top`).
 
 ### A device list replaces a device when its status changes ([#807](https://github.com/Dative-GPI/foundation-shared-ui/pull/807))
 
