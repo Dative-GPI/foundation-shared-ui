@@ -3,7 +3,7 @@ import { computed, ref, watch, type Ref } from "vue";
 import type { FSDataTableColumn, FSDataTableOrder } from "@dative-gpi/foundation-shared-components/models";
 import { containsSearchTerm } from "@dative-gpi/foundation-shared-domain/tools";
 import { alphanumericSort } from "@dative-gpi/foundation-shared-components/utils/sort";
-import { columnValue } from "@dative-gpi/foundation-shared-components/utils/tables";
+import { columnValue, SELECT_ALL_LIMIT } from "@dative-gpi/foundation-shared-components/utils/tables";
 
 import { useTableFilters, type TableFilters } from "./useTableFilters";
 
@@ -34,12 +34,17 @@ const sortRows = <T extends object>(rows: T[], headers: FSDataTableColumn[], sor
  * - `search`, `filters`, `sortBy` : ce que la table affiche ;
  * - `onUpdateSearch`, `onUpdateFilters`, `onUpdateSortBy` : l'utilisateur a changé la recherche, les filtres ou le tri.
  *   La recherche porte sur les colonnes cherchables (`searchable`, vrai par défaut), affichées ou masquées ;
- * - `onUpdateRange` : rien à charger au défilement.
+ * - `onUpdateRange` : rien à charger au défilement ;
+ * - `selectAll` : les `id` des lignes que sélectionne « Tout sélectionner » (`select:all` de la table), celles qui
+ *   correspondent à la recherche et aux filtres. La table ne le propose que jusqu'à 500 lignes (`SELECT_ALL_LIMIT`).
+ *
+ * Une entité ajoutée, remplacée ou retirée par une notification (Bones remplace alors le tableau d'`entities`) est
+ * cherchée, filtrée et triée comme les autres.
  * @param entities les entités de `getMany`
  * @param fetching `getMany` attend une réponse
  * @param headers les colonnes de la table
  */
-export const useClientTable = <T extends object>(entities: Ref<T[]>, fetching: Ref<boolean>, headers: () => FSDataTableColumn[]) => {
+export const useClientTable = <T extends { id: string }>(entities: Ref<T[]>, fetching: Ref<boolean>, headers: () => FSDataTableColumn[]) => {
   const { filters, isShown, setFilters } = useTableFilters(headers, () => entities.value);
 
   const loaded = ref(false);
@@ -52,11 +57,14 @@ export const useClientTable = <T extends object>(entities: Ref<T[]>, fetching: R
   const searchedColumns = computed((): SearchedColumn[] => headers()
     .filter((header): header is SearchedColumn => header.value != null && header.searchable !== false));
 
-  const items = computed((): (T | null)[] => {
+  // Toutes reçues : aucune n'est `null`.
+  const found = computed((): T[] => {
     const term = search.value ? search.value.toLowerCase() : null;
     const isFound = (entity: T) => term == null || searchedColumns.value.some(column => containsSearchTerm(columnValue(entity, column.value), term));
     return sorted.value.filter(entity => isShown(entity) && isFound(entity));
   });
+
+  const items = computed((): (T | null)[] => found.value);
 
   const loading = computed((): boolean => fetching.value || !loaded.value);
 
@@ -73,6 +81,13 @@ export const useClientTable = <T extends object>(entities: Ref<T[]>, fetching: R
   };
 
   const onUpdateRange = async (): Promise<void> => {};
+
+  const selectAll = async (): Promise<string[]> => {
+    if (found.value.length > SELECT_ALL_LIMIT) {
+      throw new Error(`Select all is limited to ${SELECT_ALL_LIMIT} rows`);
+    }
+    return found.value.map(entity => entity.id);
+  };
 
   // `sync` : une réponse arrivée avant le rendu suivant remet `fetching` à sa valeur de départ, et un `watch` ordinaire
   // ne verrait aucun changement.
@@ -91,6 +106,7 @@ export const useClientTable = <T extends object>(entities: Ref<T[]>, fetching: R
     onUpdateSearch,
     onUpdateFilters,
     onUpdateSortBy,
-    onUpdateRange
+    onUpdateRange,
+    selectAll
   };
 };

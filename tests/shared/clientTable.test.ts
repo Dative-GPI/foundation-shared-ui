@@ -224,3 +224,38 @@ describe("useClientTable: sort", () => {
     expect(ids()).toEqual(["b", "a"]);
   });
 });
+
+describe("useClientTable: select all and notifications", () => {
+  const devices = (count: number): Device[] => Array.from({ length: count }, (_, index) => ({ id: `${index}`, label: `Device ${index}`, model: index % 2 === 0 ? "M1" : "M2" }));
+
+  it("selects the rows that the search and the filters keep, in their order", async () => {
+    const { filters, respond, onUpdateSearch, onUpdateFilters, onUpdateSortBy, selectAll } = setup([column("label", { sortable: true }), column("model", { filterable: true })]);
+    await respond(devices(30));
+    await onUpdateSearch("device 1");
+    await onUpdateFilters({ model: filters.value.model.map(option => ({ ...option, hidden: option.value === "M2" })) });
+    await onUpdateSortBy({ key: "label", order: "desc" });
+
+    await expect(selectAll()).resolves.toEqual(["18", "16", "14", "12", "10"]);
+  });
+
+  it("selects up to 500 rows, and refuses more", async () => {
+    const { respond, onUpdateSearch, selectAll } = setup([column("label")]);
+    await respond(devices(501));
+    await expect(selectAll()).rejects.toThrow("500");
+
+    await onUpdateSearch("device 5");
+    await expect(selectAll()).resolves.toHaveLength(12);
+  });
+
+  it("searches, filters and sorts the entities that a notification replaces or removes", async () => {
+    const { ids, fetching, respond, onUpdateSortBy } = setup([column("label", { sortable: true })]);
+    const entities = [{ id: "a", label: "Pump 1" }, { id: "b", label: "Pump 2" }, { id: "c", label: "Pump 3" }];
+    await respond(entities);
+    await onUpdateSortBy({ key: "label", order: "asc" });
+
+    // Bones remplace le tableau à chaque notification, sans toucher aux autres entités.
+    await respond([{ id: "a", label: "Pump 9" }, entities[2]]);
+    expect(ids()).toEqual(["c", "a"]);
+    expect(fetching.value).toBe(false);
+  });
+});

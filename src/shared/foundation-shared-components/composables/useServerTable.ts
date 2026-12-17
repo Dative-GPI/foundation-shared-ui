@@ -3,6 +3,7 @@ import { computed, onScopeDispose, ref, shallowRef, watch, type Ref } from "vue"
 
 import type { FSDataTableColumn, FSDataTableOrder } from "@dative-gpi/foundation-shared-components/models";
 import type { VirtualRange } from "@dative-gpi/foundation-shared-components/utils";
+import { SELECT_ALL_LIMIT } from "@dative-gpi/foundation-shared-components/utils/tables";
 
 import { useDebounce } from "./useDebounce";
 import { useTableBlocks, type TableBlocksOptions, type TableSlice } from "./useTableBlocks";
@@ -53,7 +54,14 @@ const DEFAULT_OPTIONS: ServerTableOptions = { blockSize: 100, maxBlocks: 20, scr
  * - `onUpdateRange` : demande les lignes visibles qui manquent, et celles d'avant et d'après, pour qu'elles soient là avant
  *   qu'on les atteigne. Tant que les lignes visibles sont reçues, la demande part tout de suite. Quand le défilement les a
  *   dépassées (barre tirée, saut), elle attend qu'il marque une pause : ce qu'il ne fait que traverser n'est pas demandé.
- *   Des lignes dont la requête échoue seront redemandées quand elles seront visibles.
+ *   Des lignes dont la requête échoue seront redemandées quand elles seront visibles ;
+ * - `selectAll` : les `id` des lignes que sélectionne « Tout sélectionner » (`select:all` de la table), toutes celles de
+ *   la liste. Il demande d'abord celles qui manquent : la table ne le propose que jusqu'à 500 lignes (`SELECT_ALL_LIMIT`),
+ *   que le serveur rend en une requête. Une recherche, un filtre ou un tri changés entre-temps attendent qu'il ait fini :
+ *   il sélectionne la liste affichée quand on l'a coché.
+ *
+ * Les notifications (entité ajoutée, modifiée ou retirée) ne changent pas les lignes reçues : la règle viendra avec le
+ * backend (Q13 de la spec).
  * @param getMany charge des lignes : celui du composable de la liste (`useDeviceOrganisations`…)
  * @param fetching ce composable attend une réponse
  * @param countMany compte les lignes : le `fetch` d'un autre composable (`useDeviceOrganisationsCount`…)
@@ -95,6 +103,9 @@ export const useServerTable = <T extends { id: string }>(
   let lastScroll = 0;
   let lastLoad = 0;
 
+  // « Tout sélectionner » en cours, que les rechargements attendent.
+  let selecting: Promise<string[]> | null = null;
+
   // Pendant un chargement, l'ancienne liste, figée, jusqu'aux premières lignes de la nouvelle.
   const previous = shallowRef<(T | null)[] | null>(null);
 
@@ -132,6 +143,10 @@ export const useServerTable = <T extends { id: string }>(
   // Charge la liste avec la recherche, les filtres et le tri actuels. Le nombre de lignes ne change qu'avec la recherche
   // et les filtres : un tri garde celui de l'ancienne liste. Une liste qui échoue n'affiche plus l'ancienne.
   const reload = async (isCounted: boolean): Promise<void> => {
+    // Sans « Tout sélectionner » en cours, rien à attendre : la demande part tout de suite.
+    if (selecting != null) {
+      await selecting.catch(_.noop);
+    }
     const total = blocks.total.value;
     previous.value = items.value.length > 0 ? items.value : null;
     forget();
@@ -195,6 +210,33 @@ export const useServerTable = <T extends { id: string }>(
     }
   };
 
+  // Demande les lignes qui manquent comme si toute la liste était visible, puis rend leurs ids. Un défilement pendant ce
+  // temps change les lignes visibles : chaque tour les rétablit.
+  const loadAll = async (): Promise<string[]> => {
+    let isLoading = true;
+    while (isLoading && items.value.includes(null)) {
+      show(0, blocks.blockOf(items.value.length - 1));
+      isLoading = await loadNext();
+    }
+    return _.compact(items.value).map(item => item.id);
+  };
+
+  const selectAll = async (): Promise<string[]> => {
+    if (items.value.length > SELECT_ALL_LIMIT) {
+      throw new Error(`Select all is limited to ${SELECT_ALL_LIMIT} rows`);
+    }
+    const loading = loadAll();
+    selecting = loading;
+    try {
+      return await loading;
+    }
+    finally {
+      if (selecting === loading) {
+        selecting = null;
+      }
+    }
+  };
+
   watch(isFirstBlockReceived, (isReceived) => {
     if (isReceived) {
       previous.value = null;
@@ -216,6 +258,7 @@ export const useServerTable = <T extends { id: string }>(
     onUpdateSearch,
     onUpdateFilters,
     onUpdateSortBy,
-    onUpdateRange
+    onUpdateRange,
+    selectAll
   };
 };
