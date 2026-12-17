@@ -25,6 +25,16 @@ export const onSimulatedGet = (endpoint: string, reply: SimulatedReply) => {
     simulatedReplies.set(endpoint, reply);
 };
 
+// Les réglages de table des simulateurs, par code : la mise à jour les enregistre, comme le ferait le serveur. Une table
+// revient donc telle que l'utilisateur l'a laissée, jusqu'au rechargement de la page.
+const simulatedTables = new Map<string, any>();
+
+export const onSimulatedTable = (code: string, table: any) => {
+    if (!simulatedTables.has(code)) {
+        simulatedTables.set(code, table);
+    }
+};
+
 export function mockApp() {
     onGetWithRegex("/api/foundation/shared/v1/translations/fr-FR", TRANSLATIONS);
     onGetWithRegex("/api/foundation/shared/v1/time-zones", TIMEZONES);
@@ -147,15 +157,25 @@ export function mockApp() {
     // Réglages d'une table (FSDataTable) sans mock dédié : une table vierge, comme pour un
     // utilisateur qui n'a encore rien enregistré. La mise à jour renvoie la table avec les réglages envoyés.
     const TABLE_URL = /^\/api\/foundation\/core\/v1\/organisations\/dative\/user-organisation-tables\/([^/?]+)(\?.+)?$/;
+    const codeOf = (url: string) => decodeURIComponent(url.match(TABLE_URL)![1]);
     const tableOf = (url: string) => {
-        const code = decodeURIComponent(url.match(TABLE_URL)![1]);
-        return USERORGANISATIONTABLES.find((candidate) => candidate.code === code)
+        const code = codeOf(url);
+        return simulatedTables.get(code)
+            ?? USERORGANISATIONTABLES.find((candidate) => candidate.code === code)
             ?? { id: code, code, mode: null, rowsPerPage: 10, sortByKey: null, sortByOrder: null, columns: [] };
     };
     mock.onGet(TABLE_URL).reply((config) => [200, tableOf(config.url!)]);
     mock.onPost(TABLE_URL).reply((config) => {
-        const { mode, rowsPerPage, sortByKey, sortByOrder } = JSON.parse(config.data);
-        return [200, { ...tableOf(config.url!), mode, rowsPerPage, sortByKey, sortByOrder }];
+        const { mode, rowsPerPage, sortByKey, sortByOrder, columns } = JSON.parse(config.data);
+        const table = tableOf(config.url!);
+        const updated = {
+            ...table, mode, rowsPerPage, sortByKey, sortByOrder,
+            columns: table.columns.map((column: any) => ({ ...column, ...columns.find((change: any) => change.columnId === column.columnId) }))
+        };
+        if (simulatedTables.has(codeOf(config.url!))) {
+            simulatedTables.set(codeOf(config.url!), updated);
+        }
+        return [200, updated];
     });
 
     // Les serveurs simulés rendent la réponse entière plutôt que `[status, data, headers]` : le délai commun

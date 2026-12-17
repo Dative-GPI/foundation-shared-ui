@@ -1,6 +1,6 @@
 import { type Component, defineComponent, h } from "vue";
 import type { Meta, StoryObj } from "@storybook/vue3-vite";
-import { expect, waitFor } from "storybook/test";
+import { expect, fn, waitFor } from "storybook/test";
 
 import { addSubcomponentsArgTypes } from "@/utils/properties";
 import { isInVisibleArea, rendersDownToVisibleBottom } from "@/utils/visibility";
@@ -83,6 +83,44 @@ export const Default: Story = {
               <FSText>{{ item.label }}</FSText>
             </FSRow>
           </FSCard>
+        </template>
+      </FSVirtualWrap>
+    `
+  })
+};
+
+// Un item `null` n'est pas encore reçu (liste chargée par blocs) : il garde sa place et affiche le slot `placeholder`,
+// et un clic n'y fait rien. Le wrap dit quels items il rend, pour que la liste charge ceux qui manquent.
+export const ItemsNotReceived: Story = {
+  args: {
+    items: items.map((item, index) => index > 1 && index < 6 ? null : item),
+    "onUpdate:range": fn(),
+    "onClick:item": fn()
+  },
+  play: async ({ canvas, args, userEvent }) => {
+    await expect(await canvas.findByText("Item 6")).toBeVisible();
+    await expect(canvas.getAllByText("Waiting")).toHaveLength(4);
+    await expect(args["onUpdate:range"]).toHaveBeenLastCalledWith(expect.objectContaining({ first: 0 }));
+
+    await userEvent.click(canvas.getAllByText("Waiting")[0]);
+    await expect(args["onClick:item"]).not.toHaveBeenCalled();
+    await userEvent.click(canvas.getByText("Item 6"));
+    await expect(args["onClick:item"]).toHaveBeenCalledTimes(1);
+    await expect(args["onClick:item"]).toHaveBeenCalledWith(items[6], expect.any(MouseEvent));
+  },
+  render: (args) => ({
+    props: Object.keys(args),
+    components: { FSVirtualWrap, FSText },
+    setup() {
+      return { args };
+    },
+    template: `
+      <FSVirtualWrap v-bind="args">
+        <template #item="{ item }">
+          <FSText>{{ item.label }}</FSText>
+        </template>
+        <template #placeholder>
+          <FSText>Waiting</FSText>
         </template>
       </FSVirtualWrap>
     `
