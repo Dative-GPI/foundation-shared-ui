@@ -18,7 +18,7 @@
         :trackSize="6"
         :elevation="0"
         :tickSize="4"
-        :modelValue="toVuetify(props.modelValue)"
+        :modelValue="props.modelValue ?? undefined"
         @update:modelValue="$emit('update:modelValue', $event)"
         v-bind="innerAttrs($attrs)"
       >
@@ -41,7 +41,6 @@ import { computed, defineComponent, type PropType, type StyleValue } from "vue";
 
 import { useColors } from "@dative-gpi/foundation-shared-components/composables";
 import { innerAttrs, rootAttrs } from "@dative-gpi/foundation-shared-components/utils";
-import { toVuetify } from "@dative-gpi/foundation-shared-components/utils/vuetify";
 
 import { type ColorBase, ColorEnum } from "@dative-gpi/foundation-shared-components/models";
 
@@ -110,8 +109,7 @@ export default defineComponent({
       rootAttrs,
       props,
       colors,
-      style,
-      toVuetify
+      style
     };
   } 
 });

@@ -77,7 +77,6 @@ import { computed, defineComponent, onMounted, type PropType, ref, type StyleVal
 import { useDateFormat, useAppLanguageCode } from "@dative-gpi/foundation-shared-services/composables";
 import { type ColorBase, ColorEnum } from "@dative-gpi/foundation-shared-components/models";
 import { useColors } from "@dative-gpi/foundation-shared-components/composables";
-import { toVuetify } from "@dative-gpi/foundation-shared-components/utils/vuetify";
 
 import FSSelectField from "./fields/FSSelectField.vue";
 import FSButton from "./FSButton.vue";
@@ -121,7 +120,7 @@ export default defineComponent({
     const displayedYear = ref(new Date().getFullYear());
 
     // `[]` pour Intl et l'absence de locale pour Vuetify : la langue de la machine, tant qu'aucune n'est choisie.
-    const locale = computed(() => toVuetify(languageCode.value));
+    const locale = computed(() => languageCode.value ?? undefined);
 
     const colors = computed(() => getColors(props.color));
     const backgrounds = getColors(ColorEnum.Background);
