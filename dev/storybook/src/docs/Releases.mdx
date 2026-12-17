@@ -14,8 +14,8 @@ what it shows yet: check here since which version a prop, an event or a behaviou
 
 ### In progress: `FSVirtualTableUI`, the table that will replace `FSDataTableUI` ([#810](https://github.com/Dative-GPI/foundation-shared-ui/pull/810), [#811](https://github.com/Dative-GPI/foundation-shared-ui/pull/811), [#812](https://github.com/Dative-GPI/foundation-shared-ui/pull/812), [#816](https://github.com/Dative-GPI/foundation-shared-ui/pull/816), [#817](https://github.com/Dative-GPI/foundation-shared-ui/pull/817))
 
-Do not use it yet: it has no design. Keep using `FSDataTable`, `FSDataTableUI` and the `FSBase…List` components, which
-do not change.
+Do not use it yet: no list uses it, and the pilot lists move to it in a later version. Keep using `FSDataTable`,
+`FSDataTableUI` and the `FSBase…List` components, which do not change.
 
 It is published so that it can be tried, in the story `Tests/VirtualTable/Simulator`: buttons play scenarios on a list
 of 2,000 devices loaded at once, or of 50,000 loaded by blocks of 100 as the user scrolls. The table shows the rows it is
@@ -67,25 +67,42 @@ const onSelectAll = async (): Promise<void> => {
 ```
 
 `FSVirtualTable`, in `@dative-gpi/foundation-core-components`, wraps `FSVirtualTableUI` with the configuration saved for
-the user (`tableCode`), like `FSDataTable`: hidden and moved columns, sort, table or tiles. It takes `extraHeaders` and
+the user (`tableCode`), like `FSDataTable`: hidden columns and their order, sort, table or tiles. It takes `extraHeaders` and
 `headersOptions` like `FSDataTable`, and emits the resulting columns (`update:headers`), which the list gives to its
 composable, then the saved sort (`update:sortBy`), then `load:configuration`: in server mode, the list calls `load` at
 that moment, so its first request already carries the saved sort; before `load`, `useServerTable` sends nothing. The
-menu of a column header hides it or moves it next to its shown neighbour, a button shows the hidden columns again, and
-hiding a column resets its filter (`update:headers`, `update:filters`). The filters row is hidden until its button next
-to the search shows it (`showFilters`, `update:showFilters`).
+table does not offer to hide or move a column for now: the saved configuration is read as it is.
 
 A grouped table (`groupBy`) shows a separator, with its label (slots `group-header`, `group-header-title`), where the
 group changes from one row to the next: both composables take `groupBy` (`onUpdateGroupBy`) and sort by the group
 first, then by the user's sort. In server mode, `sortBy` and `sortDesc` become lists, the group first. The checkbox of
-a separator selects the rows of its group; the list removes it in server mode, where it does not have them all
-(`selectableGroups`). Tiles (`mode: "iterator"`, `disableTable`, `disableIterator`, `update:mode`) use `FSVirtualWrap`,
+a separator selects the rows of its group, as an option (`selectableGroups`, false by default) that a list gives only
+when it has all its rows (front mode). Tiles (`mode: "iterator"`, `disableTable`, `disableIterator`, `update:mode`) use `FSVirtualWrap`,
 with `FSDataIteratorItem` by default, without the `sneakyHeaders` columns, and the slots `item.tile`, `item.top`,
 `item.bottom`; their size is `tileWidth` × `tileHeight`. `FSVirtualWrap` now accepts a `null` item (slot
 `placeholder`), emits `update:range`, and `click:item` and `auxclick:item` for received items (stories
-`Shared/Components/Lists/VirtualTable`, `…--columns-and-display`, `…--groups`, `…--tiles`, and
-`Tests/VirtualTable/Simulator`, `…--saved-columns`, `…--hidden-column-filter`, `…--front-groups`, `…--server-groups`,
-`…--tiles`).
+`Shared/Components/Lists/VirtualTable`, `…--groups`, `…--tiles`, and `Tests/VirtualTable/Simulator`,
+`…--saved-configuration`, `…--front-groups`, `…--server-groups`, `…--tiles`).
+
+The table follows the « Data display » mockup (Figma file Dative - UX/UI 2026). A column is filtered from the funnel
+of its header, or from the `Filter` button, which lists the filterable columns, then the values of one of them. The
+meaning of a filter changes: nothing checked shows every row, and checking values shows only their rows. A filter value
+is now `{ value, text, checked }` (`TableFilterOption`, in `@dative-gpi/foundation-shared-components/composables`),
+and `toFilters` receives the checked values. The checked values are recalled under the search, where a chip removes one
+and another clears them all. Tiles have a `Sort` button (column, then order), 348 px wide tiles by default
+(`tileWidth`, `tileHeight`), and the table or tiles switch on the right of the toolbar. When every row is selected, a
+message replaces the column titles; the `N element(s) selected` line under the table is gone. A reload keeps the former
+rows under a thin blue line below the header. A group separator is 48 px high, a row 40: `FSVirtualGrid` takes an
+`itemHeight` function for rows of their own height, and places its rows at their position (stories
+`Shared/Components/Lists/VirtualTable`, `…--filters`, `…--display`, `…--groups`, `…--tiles`, and
+`Tests/VirtualTable/Simulator`, `…--filter-menus`).
+
+```ts
+// The list sends the checked models to the API.
+const table = useServerTable(useDevices, countMany, () => headers.value, {
+  toFilters: ({ modelLabel }) => ({ modelsIds: modelLabel ?? null })
+});
+```
 
 ```vue
 <FSVirtualTable
