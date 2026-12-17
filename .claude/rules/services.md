@@ -18,7 +18,8 @@ paths:
 ## Services
 - Une ServiceFactory par entité : `new ServiceFactory<DetailsDTO, Details>("<entité>", Details).createComplete<...>(ENTITIES_URL, ENTITY_URL, Infos)` ou `.create(factory => factory.build(...))`. Un appel non standard passe par `factory.addCustom(...)`.
 - Un composable s'écrit `export const useX = () => { ... }`, jamais `function`.
-- Composables exportés : `use<Entité>` (`get`), `use<Entités>` (`getMany`), `useCreate<Entité>`, `useUpdate<Entité>`, `useRemove<Entité>`, `useSubscribeTo<Entités>`.
+- **Un service ne s'utilise jamais directement, seulement par ses composables.** La ServiceFactory reste privée dans son fichier, qui n'exporte que des composables, jamais le service ni une de ses méthodes (`export const getX = XServiceFactory.getMany`). Un composable qui a besoin d'un service reçoit ce que rend un composable (`getMany`, `fetching`, le `fetch` d'un `ComposableFactory.custom`), jamais une ServiceFactory.
+- Composables exportés : `use<Entité>` (`get`), `use<Entités>` (`getMany`), `useCreate<Entité>`, `useUpdate<Entité>`, `useRemove<Entité>`, `useSubscribeTo<Entités>`, `use<Entités>Count` (`ComposableFactory.custom` sur la méthode `countMany` du service, qui rend le nombre d'entités pour les mêmes filtres que `getMany`).
 - URLs : fonctions de `config/urls/` (`ENTITIES_URL()`, `ENTITY_URL(id)`), construites sur `CORE_URL()` / `GATEWAY_URL()` ; jamais de chaîne brute ailleurs. Tout paramètre placé dans un chemin passe par `encodeURIComponent`.
 - `addUpdate` envoie un **POST** sur `ENTITY_URL(id)`.
 
