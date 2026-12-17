@@ -39,11 +39,16 @@ const openServerMode = async (canvas: Canvas, userEvent: UserEvent) => {
   await waitFor(() => expect(log).toHaveTextContent("GET /count: 50000"), { timeout: 5000 });
 };
 
-// La ligne des filtres est masquée à l'ouverture : son bouton, à côté de la recherche, l'affiche.
-const showFilters = (canvas: Canvas, userEvent: UserEvent) => clickOn(canvas, userEvent, "Filters");
+// L'entonnoir d'une colonne ouvre son filtre : cocher une valeur n'affiche qu'elle (D38).
+const checkInFilter = async (canvas: Canvas, userEvent: UserEvent, column: string, value: string) => {
+  await clickOn(canvas, userEvent, `Filter ${column}`);
+  await userEvent.click(await untilClickable(await screen.findByRole("menuitemcheckbox", { name: value })));
+  await userEvent.keyboard("{Escape}");
+};
 
-// Les équipements affichés : le numéro de chaque ligne (la première de la liste est la 1) et son libellé.
-const shownDevices = (canvas: Canvas) => canvas.getAllByText(/^Device \d+$/).map(cell => ({
+// Les équipements affichés : le numéro de chaque ligne (la première de la liste est la 1) et son libellé. Aucun quand
+// les lignes visibles ne sont pas encore reçues.
+const shownDevices = (canvas: Canvas) => canvas.queryAllByText(/^Device \d+$/).map(cell => ({
   row: Number(cell.closest("[role=row]")?.getAttribute("aria-rowindex")) - 1,
   label: cell.textContent?.trim() ?? ""
 }));
@@ -244,17 +249,15 @@ export const FrontSearchSortAndFilters: Story = {
     await userEvent.click(sortByLabel);
     await waitFor(() => expect(shownDevices(canvas).slice(0, 3).map(({ label }) => label)).toEqual(["Device 1299", "Device 1298", "Device 1297"]));
 
-    await showFilters(canvas, userEvent);
-    await userEvent.click(canvas.getByRole("button", { name: "Manufacturer: All visible" }));
-    await userEvent.click(await untilClickable(await screen.findByRole("button", { name: "DCorp" })));
-    await userEvent.keyboard("{Escape}");
+    await checkInFilter(canvas, userEvent, "Manufacturer", "DCorp");
     await waitFor(() => expect(table).toHaveAttribute("aria-rowcount", "40"));
     await expect(shownDevices(canvas).slice(0, 3).map(({ label }) => label)).toEqual(["Device 1299", "Device 1296", "Device 1293"]);
 
     // Le filtre des modèles propose ceux des équipements reçus, sans requête de plus (D23).
-    await userEvent.click(canvas.getByRole("button", { name: "Model: All visible" }));
-    await expect(await screen.findByRole("button", { name: "Model 1" })).toBeVisible();
-    await expect(screen.getByRole("button", { name: "Model 2" })).toBeVisible();
+    await clickOn(canvas, userEvent, "Filter Model");
+    const modelFilter = await screen.findByRole("dialog", { name: "Model" });
+    await waitFor(() => expect(within(modelFilter).getByRole("menuitemcheckbox", { name: "Model 1" })).toBeVisible());
+    await expect(within(modelFilter).getByRole("menuitemcheckbox", { name: "Model 2" })).toBeVisible();
     await userEvent.keyboard("{Escape}");
 
     // Les équipements, chargés à l'ouverture : rien d'autre.
@@ -327,10 +330,7 @@ export const ServerSortAndFilters: Story = {
     await expect(canvas.getAllByRole("columnheader")[1]).toHaveAttribute("aria-sort", "descending");
     await expect(log.textContent?.match(/GET \/count/g)).toHaveLength(1);
 
-    await showFilters(canvas, userEvent);
-    await userEvent.click(canvas.getByRole("button", { name: "Model: All visible" }));
-    await userEvent.click(await untilClickable(await screen.findByRole("button", { name: "Model 1" })));
-    await userEvent.keyboard("{Escape}");
+    await checkInFilter(canvas, userEvent, "Model", "Model 1");
     await waitFor(() => expect(log).toHaveTextContent("GET ?modelsIds[0]=1&sortBy[0]=label&sortDesc[0]=true&skip=0&take=200: 200 rows"), { timeout: 5000 });
     await waitFor(() => expect(log).toHaveTextContent("GET /count?modelsIds[0]=1: 25000"), { timeout: 5000 });
     await waitFor(() => expect(table).toHaveAttribute("aria-rowcount", "25001"));
@@ -374,7 +374,7 @@ export const FrontSelectAll: Story = {
     await waitFor(() => expect(canvas.getByRole("table")).toHaveAttribute("aria-rowcount", "112"));
     await userEvent.click(selectAllCheckbox(canvas));
     await expect(await canvas.findByText("Selected: 111")).toBeVisible();
-    await expect(canvas.getByText("All elements selected")).toBeVisible();
+    await expect(canvas.getByText(/all elements are selected/)).toBeVisible();
     await expect(checkboxState(selectAllCheckbox(canvas))).toBe("checked");
   }
 };
@@ -391,7 +391,7 @@ export const ServerSelectAll: Story = {
     await userEvent.click(selectAllCheckbox(canvas));
     await waitFor(() => expect(log).toHaveTextContent("GET ?skip=200&take=100: 100 rows"), { timeout: 5000 });
     await expect(await canvas.findByText("Selected: 300")).toBeVisible();
-    await expect(canvas.getByText("All elements selected")).toBeVisible();
+    await expect(canvas.getByText(/all elements are selected/)).toBeVisible();
     await expect(checkboxState(selectAllCheckbox(canvas))).toBe("checked");
 
     // Avec 50 000 lignes, la case ne fait rien.
@@ -463,28 +463,14 @@ export const ServerNotifications: Story = {
   }
 };
 
-// Les colonnes de la table, dans l'ordre affiché.
-const columnNames = (canvas: Canvas) => canvas.getAllByRole("columnheader").slice(1).map(header => header.textContent?.trim());
-
 const columnHeader = (canvas: Canvas, name: string) => canvas.getAllByRole("columnheader").find(header => header.textContent?.trim() === name)!;
 
-// Le menu d'une colonne, dans son en-tête : la masquer, ou la déplacer d'un cran.
-const onColumn = async (canvas: Canvas, userEvent: UserEvent, name: string, action: string) => {
-  await userEvent.click(within(columnHeader(canvas, name)).getByRole("button", { name: "Options for this column" }));
-  await userEvent.click(await untilClickable(await screen.findByRole("button", { name: action })));
-};
-
-// L'utilisateur masque une colonne, en déplace une autre et trie la liste. En revenant, il retrouve sa table telle qu'il
-// l'a laissée, et la liste du mode serveur demande ses premières lignes avec le tri enregistré (CA-12, D37).
-export const SavedColumns: Story = {
+// L'utilisateur trie la liste et passe aux tuiles. En revenant, il retrouve sa table telle qu'il l'a laissée, et la
+// liste du mode serveur demande ses premières lignes avec le tri enregistré (CA-12, D37). Masquer et déplacer des
+// colonnes ne se propose pas pour le moment (D38) : la configuration enregistrée est lue telle quelle.
+export const SavedConfiguration: Story = {
   play: async ({ canvas, userEvent }) => {
     await canvas.findByText("Device 1");
-    await expect(columnNames(canvas)).toEqual(["Label", "Code", "Model", "Manufacturer"]);
-
-    await onColumn(canvas, userEvent, "Code", "Hide column");
-    await waitFor(() => expect(columnNames(canvas)).toEqual(["Label", "Model", "Manufacturer"]));
-    await onColumn(canvas, userEvent, "Manufacturer", "Move to the left");
-    await waitFor(() => expect(columnNames(canvas)).toEqual(["Label", "Manufacturer", "Model"]));
     const sortByLabel = canvas.getByRole("button", { name: "Label" });
     await userEvent.click(sortByLabel);
     await userEvent.click(sortByLabel);
@@ -492,13 +478,7 @@ export const SavedColumns: Story = {
 
     await clickOn(canvas, userEvent, "Leave the list and come back");
     await expect(await canvas.findByText("Device 2000")).toBeVisible();
-    await expect(columnNames(canvas)).toEqual(["Label", "Manufacturer", "Model"]);
     await expect(columnHeader(canvas, "Label")).toHaveAttribute("aria-sort", "descending");
-
-    // La colonne masquée se réaffiche depuis son bouton.
-    await clickOn(canvas, userEvent, "1 hidden column(s)");
-    await userEvent.click(await untilClickable(await screen.findByRole("button", { name: "Code" })));
-    await waitFor(() => expect(columnNames(canvas)).toContain("Code"));
 
     // Le mode serveur attend les réglages : sa première demande porte déjà le tri.
     const log = canvas.getByRole("log");
@@ -509,31 +489,38 @@ export const SavedColumns: Story = {
   }
 };
 
-// Masquer une colonne remet son filtre à zéro : on ne filtre pas sur ce qu'on ne voit pas.
-export const HiddenColumnFilter: Story = {
+// Le filtre d'une colonne et le bouton « Filtrer » : cocher une valeur n'affiche qu'elle, rappelée sous la recherche, où
+// on peut la retirer ; rien de coché, tout est affiché (D38). Dans les deux modes, sans requête de plus en mode front.
+export const FilterMenus: Story = {
   play: async ({ canvas, userEvent }) => {
     const table = await canvas.findByRole("table");
+    const rowCount = () => Number(table.getAttribute("aria-rowcount"));
     await canvas.findByText("Device 1");
-    await showFilters(canvas, userEvent);
-    await userEvent.click(canvas.getByRole("button", { name: "Manufacturer: All visible" }));
-    await userEvent.click(await untilClickable(await screen.findByRole("button", { name: "DCorp" })));
+    await checkInFilter(canvas, userEvent, "Manufacturer", "DCorp");
+    await waitFor(() => expect(rowCount()).toBeLessThan(2001));
+    const dcorp = rowCount();
+    await expect(canvas.getByRole("button", { name: "Remove DCorp" })).toBeVisible();
+
+    // Le bouton « Filtrer » : les colonnes, puis les valeurs de l'une d'elles.
+    await userEvent.click(canvas.getByRole("button", { name: /^Filter( \d+)?$/ }));
+    await userEvent.click(await untilClickable(within(await screen.findByRole("dialog", { name: "Filter the content" })).getByRole("button", { name: /^Model/ })));
+    await userEvent.click(await untilClickable(await screen.findByRole("menuitemcheckbox", { name: "Model 1" })));
     await userEvent.keyboard("{Escape}");
-    await waitFor(() => expect(table).not.toHaveAttribute("aria-rowcount", "2001"));
+    await waitFor(() => expect(rowCount()).toBeLessThan(dcorp));
 
-    await onColumn(canvas, userEvent, "Manufacturer", "Hide column");
+    // Retirer DCorp garde Model 1, la moitié des équipements.
+    await clickOn(canvas, userEvent, "Remove DCorp");
+    await waitFor(() => expect(table).toHaveAttribute("aria-rowcount", "1001"));
+    await clickOn(canvas, userEvent, "Clear filters");
     await waitFor(() => expect(table).toHaveAttribute("aria-rowcount", "2001"));
-    await expect(canvas.queryByRole("button", { name: /^Manufacturer:/ })).toBeNull();
-
-    // Les filtres se masquent avec leur bouton.
-    await expect(canvas.getByRole("button", { name: /^Model:/ })).toBeVisible();
-    await showFilters(canvas, userEvent);
-    await expect(canvas.queryByRole("button", { name: /^Model:/ })).toBeNull();
+    await expect(canvas.getByText("Requests: 1")).toBeVisible();
   }
 };
 
 // Les lignes de la grille, en-tête exclu, lues par leur première colonne de données : le libellé d'un équipement, ou
 // celui du groupe pour un séparateur.
-const firstCells = (canvas: Canvas) => canvas.getAllByRole("row").slice(1).map(row => row.querySelectorAll("[role=cell]")[1]?.textContent?.trim());
+const firstCells = (canvas: Canvas) => canvas.getAllByRole("row").slice(1)
+  .map(row => (row.querySelectorAll("[role=cell]")[1] ?? row).textContent?.trim());
 
 // Groupée par modèle, la liste trie d'abord par groupe ; la table sépare les groupes, et la case d'un séparateur
 // sélectionne tout le groupe (CA-17, Q21).
