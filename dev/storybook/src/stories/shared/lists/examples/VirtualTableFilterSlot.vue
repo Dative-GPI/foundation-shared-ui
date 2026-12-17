@@ -3,6 +3,7 @@
     :headers="headers"
     :items="devices"
     :height="400"
+    :showFilters="true"
     v-model:filters="filters"
   >
     <template

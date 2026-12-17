@@ -1,14 +1,18 @@
 <template>
-  <FSVirtualTableUI
+  <FSVirtualTable
     ref="table"
-    :headers="headers"
+    :tableCode="props.tableCode"
+    :headersOptions="headersOptions"
     :items="items"
     :loading="loading"
     :search="search"
     :filters="filters"
     :sortBy="sortBy"
+    :groupBy="props.groupBy"
+    :selectableGroups="selectableGroups"
     :modelValue="props.modelValue"
     :height="600"
+    @update:headers="onHeaders"
     @update:search="onSearch"
     @update:filters="onFilters"
     @update:sortBy="onSortBy"
@@ -16,6 +20,7 @@
     @update:modelValue="$emit('update:modelValue', $event)"
     @select:all="onSelectAll"
     @click:row="$emit('click:row', $event)"
+    @load:configuration="onConfigured"
   />
 </template>
 
@@ -24,21 +29,32 @@ import { computed, defineComponent, ref, watch, type PropType } from "vue";
 
 import type { DeviceOrganisationInfos } from "@dative-gpi/foundation-core-domain/models";
 import { useClientTable, useServerTable } from "@dative-gpi/foundation-shared-components/composables";
-import type { FSDataTableColumn } from "@dative-gpi/foundation-shared-components/models";
+import type { FSDataTableColumn, FSDataTableOrder } from "@dative-gpi/foundation-shared-components/models";
 import type { VirtualRange } from "@dative-gpi/foundation-shared-components/utils";
 
 import { useSimulatedDevices, useSimulatedDevicesCount, useSimulatedModels } from "../simulatedDevices";
 import { isSimulatedFailure } from "../simulatedServer";
 
-// Une liste d'équipements dans les deux modes : elle charge, cherche, filtre et trie les lignes, la table les affiche. Le
-// template est le même.
+// Une liste d'équipements dans les deux modes : elle charge, cherche, filtre, trie et groupe les lignes, la table les
+// affiche avec les réglages de l'utilisateur. Le template est le même.
 export default defineComponent({
   name: "SimulatedDevicesList",
   props: {
+    tableCode: {
+      // Les réglages de la table, enregistrés pour l'utilisateur.
+      type: String,
+      required: true
+    },
     loadMode: {
       type: String as PropType<"client" | "server">,
       required: false,
       default: "client"
+    },
+    groupBy: {
+      // La colonne qui groupe les équipements.
+      type: Object as PropType<FSDataTableOrder | null>,
+      required: false,
+      default: null
     },
     modelValue: {
       // Les ids des équipements sélectionnés.
@@ -58,20 +74,20 @@ export default defineComponent({
     const { fetch: countMany } = useSimulatedDevicesCount();
     const { entities: models, getMany: getModels } = useSimulatedModels();
 
-    // En mode front, la table lit les valeurs des filtres dans les équipements reçus. En mode serveur, elle n'a pas tous
-    // les équipements : la liste charge les modèles, et le filtre des fabricants n'existe pas, l'API ne sachant pas
-    // filtrer par fabricant.
-    const headers = computed((): FSDataTableColumn[] => [
-      { text: "Label", value: "label", index: 0, hidden: false, sortable: true },
-      { text: "Code", value: "code", index: 1, hidden: false, width: 160, sortable: true },
-      isServerMode
+    // Les colonnes viennent des réglages de la table ; la liste y ajoute ce qu'elle sait. En mode front, la table lit
+    // les valeurs des filtres dans les équipements reçus. En mode serveur, elle n'a pas tous les équipements : la liste
+    // charge les modèles, et le filtre des fabricants n'existe pas, l'API ne sachant pas filtrer par fabricant.
+    const headersOptions = computed((): Record<string, Partial<FSDataTableColumn>> => ({
+      code: { width: 160 },
+      ...(isServerMode
         ? {
-          text: "Model", value: "modelLabel", index: 2, hidden: false, sortable: true, filterable: true,
-          fixedFilters: models.value.map(model => ({ value: model.id, text: model.label }))
+          modelLabel: { fixedFilters: models.value.map(model => ({ value: model.id, text: model.label })) },
+          manufacturerLabel: { filterable: false }
         }
-        : { text: "Model", value: "modelLabel", index: 2, hidden: false, sortable: true, filterable: true },
-      { text: "Manufacturer", value: "manufacturerLabel", index: 3, hidden: false, sortable: true, filterable: !isServerMode }
-    ]);
+        : {})
+    }));
+
+    const headers = ref<FSDataTableColumn[]>([]);
 
     // En mode front, une instance charge toute la liste. En mode serveur, la table en crée une par bloc.
     const useFrontTable = () => {
@@ -85,7 +101,9 @@ export default defineComponent({
 
     const table = ref<{ scrollToIndex: (index: number) => Promise<void> } | null>(null);
 
-    const { items, loading, search, filters, sortBy, load, onUpdateSearch, onUpdateFilters, onUpdateSortBy, onUpdateRange, selectAll } = isServerMode ? useBlocksTable() : useFrontTable();
+    const {
+      items, loading, search, filters, sortBy, load, onUpdateSearch, onUpdateFilters, onUpdateSortBy, onUpdateGroupBy, onUpdateRange, selectAll
+    } = isServerMode ? useBlocksTable() : useFrontTable();
 
     // Une panne voulue se lit dans le journal du simulateur. Toute autre erreur reste une erreur.
     const ignoreSimulatedFailure = (error: unknown) => {
@@ -96,6 +114,10 @@ export default defineComponent({
 
     const safely = <T>(handler: (value: T) => Promise<void>) => async (value: T): Promise<void> => {
       await handler(value).catch(ignoreSimulatedFailure);
+    };
+
+    const onHeaders = (value: FSDataTableColumn[]): void => {
+      headers.value = value;
     };
 
     const onSearch = safely(onUpdateSearch);
@@ -111,9 +133,17 @@ export default defineComponent({
 
     // « Tout sélectionner » : la liste sélectionne toutes ses lignes, après avoir demandé en mode serveur celles qui
     // manquent.
-    const onSelectAll = safely(async (): Promise<void> => {
-      emit("update:modelValue", await selectAll());
-    });
+    const onSelectAll = async (): Promise<void> => {
+      await selectAll().then(ids => emit("update:modelValue", ids), ignoreSimulatedFailure);
+    };
+
+    // En mode serveur, la première requête attend les réglages de la table, qui donnent son tri (D37). En mode front, la
+    // liste est déjà en route : elle trie en mémoire.
+    const onConfigured = async (): Promise<void> => {
+      if (isServerMode) {
+        await load().catch(ignoreSimulatedFailure);
+      }
+    };
 
     // L'équipement de la ligne `index`, `null` s'il n'est pas encore reçu : le simulateur le renomme ou le retire.
     const deviceAt = (index: number): DeviceOrganisationInfos | null => items.value[index] ?? null;
@@ -122,10 +152,16 @@ export default defineComponent({
       await table.value?.scrollToIndex(index);
     };
 
-    load().catch(ignoreSimulatedFailure);
     if (isServerMode) {
       getModels().catch(ignoreSimulatedFailure);
     }
+    else {
+      load().catch(ignoreSimulatedFailure);
+    }
+
+    watch(() => props.groupBy, (value) => {
+      onUpdateGroupBy(value).catch(ignoreSimulatedFailure);
+    }, { immediate: true });
 
     watch(() => items.value.length, (count) => {
       emit("update:rowsCount", count);
@@ -138,17 +174,20 @@ export default defineComponent({
     return {
       props,
       table,
-      headers,
+      selectableGroups: !isServerMode,
+      headersOptions,
       items,
       loading,
       search,
       filters,
       sortBy,
+      onHeaders,
       onSearch,
       onFilters,
       onSortBy,
       onRange,
       onSelectAll,
+      onConfigured,
       deviceAt,
       scrollToIndex
     };
