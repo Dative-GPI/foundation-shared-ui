@@ -259,3 +259,41 @@ describe("useClientTable: select all and notifications", () => {
     expect(fetching.value).toBe(false);
   });
 });
+
+describe("useClientTable: groups", () => {
+  const devices: Device[] = [
+    { id: "a", model: "M2", label: "Device 3" },
+    { id: "b", model: "M1", label: "Device 2" },
+    { id: "c", model: "M2", label: "Device 1" },
+    { id: "d", model: "M1", label: "Device 10" }
+  ];
+
+  it("sorts the rows by group, up when the group has no order, the rows of a group keeping their order", async () => {
+    const { ids, groupBy, respond, onUpdateGroupBy } = setup([column("label", { sortable: true })]);
+    await respond(devices);
+
+    await onUpdateGroupBy({ key: "model", order: null });
+    expect(groupBy.value).toEqual({ key: "model", order: null });
+    expect(ids()).toEqual(["b", "d", "a", "c"]);
+    await onUpdateGroupBy({ key: "model", order: "desc" });
+    expect(ids()).toEqual(["a", "c", "b", "d"]);
+  });
+
+  it("sorts the rows of each group by the sort of the user", async () => {
+    const { ids, respond, onUpdateGroupBy, onUpdateSortBy } = setup([column("label", { sortable: true })]);
+    await respond(devices);
+    await onUpdateGroupBy({ key: "model", order: "asc" });
+
+    await onUpdateSortBy({ key: "label", order: "desc" });
+    expect(ids()).toEqual(["d", "b", "a", "c"]);
+  });
+
+  it("sorts the group with the sort of its column, when the table has it", async () => {
+    const reversed = (a: string, b: string) => b.localeCompare(a);
+    const { ids, respond, onUpdateGroupBy } = setup([column("model", { sort: reversed })]);
+    await respond(devices);
+
+    await onUpdateGroupBy({ key: "model", order: "asc" });
+    expect(ids()).toEqual(["a", "c", "b", "d"]);
+  });
+});

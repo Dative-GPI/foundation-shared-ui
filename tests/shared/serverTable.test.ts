@@ -88,7 +88,7 @@ const setup = (total: number, options: Partial<ServerTableOptions> = {}, { cance
   let table: ReturnType<typeof useDevicesTable> | null = null;
   const list = createApp({ setup: () => { table = useDevicesTable(); return () => null; } });
   list.mount({});
-  const { items, loading, search, filters, sortBy, load, onUpdateRange, onUpdateSearch, onUpdateFilters, onUpdateSortBy, selectAll } = table!;
+  const { items, loading, search, filters, sortBy, groupBy, load, onUpdateRange, onUpdateSearch, onUpdateFilters, onUpdateSortBy, onUpdateGroupBy, selectAll } = table!;
 
   const slices = () => requests.map(({ slice }) => slice);
   const queries = () => requests.map(({ query }) => query);
@@ -120,7 +120,8 @@ const setup = (total: number, options: Partial<ServerTableOptions> = {}, { cance
 
   return {
     server, requests, countRequests, slices, queries, cancelled, respondToAll, open, scrollTo, stopAt, shownIds,
-    items, loading, search, filters, sortBy, load, onUpdateRange, onUpdateSearch, onUpdateFilters, onUpdateSortBy, selectAll,
+    items, loading, search, filters, sortBy, groupBy, load, onUpdateRange, onUpdateSearch, onUpdateFilters, onUpdateSortBy,
+    onUpdateGroupBy, selectAll,
     reset: () => resets.forEach(callback => callback()), close: () => list.unmount(),
     // Bones prévient les listes ouvertes : une entité modifiée (`update`), ajoutée (`add`) ou retirée (`delete`, son id).
     notify: (event: string, payload: unknown) => changes.forEach(callback => callback(event, payload))
@@ -643,7 +644,7 @@ describe("useServerTable: search, filters and sort", () => {
 
     const sorted = onUpdateSortBy({ key: "label", order: "desc" });
     expect(sortBy.value).toEqual({ key: "label", order: "desc" });
-    expect(last(queries())).toEqual({ search: null, sortBy: "label", sortDesc: true, skip: 0, take: 200 });
+    expect(last(queries())).toEqual({ search: null, sortBy: ["label"], sortDesc: [true], skip: 0, take: 200 });
     expect(countRequests).toHaveLength(counted);
     expect(loading.value).toBe(true);
     expect(shownIds(25_000, 25_002)).toEqual(idsOf(25_000, 25_002));
@@ -770,7 +771,7 @@ describe("useServerTable: search, filters and sort", () => {
     onUpdateSearch("Device 12");
     onUpdateSortBy({ key: "label", order: "asc" });
     await wait(2000);
-    expect(queries().slice(before)).toEqual([{ search: "Device 12", sortBy: "label", sortDesc: false, skip: 0, take: 200 }]);
+    expect(queries().slice(before)).toEqual([{ search: "Device 12", sortBy: ["label"], sortDesc: [false], skip: 0, take: 200 }]);
   });
 
   it("sends the filters of the API that the list builds from the column filters, with the rows and with their number", async () => {
@@ -804,7 +805,7 @@ describe("useServerTable: search, filters and sort", () => {
     await sorted;
 
     await stopAt(1_000);
-    expect(last(queries())).toEqual({ modelsIds: ["m2"], search: null, sortBy: "modelLabel", sortDesc: true, skip: 900, take: 300 });
+    expect(last(queries())).toEqual({ modelsIds: ["m2"], search: null, sortBy: ["modelLabel"], sortDesc: [true], skip: 900, take: 300 });
   });
 });
 
@@ -860,7 +861,7 @@ describe("useServerTable: select all", () => {
 
     await respondToAll();
     await expect(selected).resolves.toEqual(idsOf(0, 300));
-    expect(queries().at(-1)).toMatchObject({ sortBy: "label", sortDesc: false, skip: 0 });
+    expect(queries().at(-1)).toMatchObject({ sortBy: ["label"], sortDesc: [false], skip: 0 });
     await respondToAll();
     await sorted;
   });
@@ -874,7 +875,7 @@ describe("useServerTable: select all", () => {
     requests[1].fail();
     await expect(selected).rejects.toThrow("Network error");
     await wait(0);
-    expect(queries().at(-1)).toMatchObject({ sortBy: "label", skip: 0 });
+    expect(queries().at(-1)).toMatchObject({ sortBy: ["label"], skip: 0 });
     await respondToAll();
     await sorted;
   });
@@ -889,7 +890,7 @@ describe("useServerTable: select all", () => {
 
     const sorted = onUpdateSortBy({ key: "label", order: "asc" });
     await wait(0);
-    expect(queries().at(-1)).toMatchObject({ sortBy: "label", skip: 0 });
+    expect(queries().at(-1)).toMatchObject({ sortBy: ["label"], skip: 0 });
     await respondToAll();
     await sorted;
   });
@@ -985,5 +986,53 @@ describe("useServerTable: notifications", () => {
     notify("delete", "device-5005");
 
     expect(items.value[5_005]?.id).toBe("device-5006");
+  });
+});
+
+describe("useServerTable: configuration and groups", () => {
+  it("sends nothing before load, then sends the sort chosen before it with the first request", async () => {
+    const { requests, countRequests, load, onUpdateSortBy, queries } = setup(50_000);
+    await onUpdateSortBy({ key: "label", order: "desc" });
+    expect(requests).toHaveLength(0);
+    expect(countRequests).toHaveLength(0);
+
+    load();
+    expect(queries()).toEqual([{ search: null, sortBy: ["label"], sortDesc: [true], skip: 0, take: 200 }]);
+  });
+
+  it("sorts by the group first, then by the sort of the user, and does not count again", async () => {
+    const { open, respondToAll, onUpdateGroupBy, onUpdateSortBy, groupBy, queries, countRequests } = setup(50_000);
+    await open();
+    const counted = countRequests.length;
+
+    const grouped = onUpdateGroupBy({ key: "modelLabel", order: null });
+    expect(groupBy.value).toEqual({ key: "modelLabel", order: null });
+    expect(queries().at(-1)).toEqual({ search: null, sortBy: ["modelLabel"], sortDesc: [false], skip: 0, take: 200 });
+    await respondToAll();
+    await grouped;
+
+    const sorted = onUpdateSortBy({ key: "label", order: "desc" });
+    expect(queries().at(-1)).toEqual({ search: null, sortBy: ["modelLabel", "label"], sortDesc: [false, true], skip: 0, take: 200 });
+    await respondToAll();
+    await sorted;
+    expect(countRequests).toHaveLength(counted);
+  });
+
+  it("ranks an updated entity by its group, then by the sort of the user", async () => {
+    const { open, notify, respondToAll, onUpdateGroupBy, onUpdateSortBy, shownIds } = setup(50_000);
+    await open();
+    const grouped = onUpdateGroupBy({ key: "group", order: "desc" });
+    await respondToAll();
+    await grouped;
+    const sorted = onUpdateSortBy({ key: "id", order: "asc" });
+    await respondToAll();
+    await sorted;
+
+    // Les autres équipements n'ont pas de groupe : une valeur vide se range en premier dans l'ordre décroissant.
+    notify("update", { id: "device-2", group: "B" });
+    notify("update", { id: "device-1", group: "A" });
+    notify("update", { id: "device-0", group: "B" });
+
+    expect(shownIds(197, 200)).toEqual(["device-0", "device-2", "device-1"]);
   });
 });

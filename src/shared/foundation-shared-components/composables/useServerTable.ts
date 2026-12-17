@@ -16,10 +16,13 @@ export interface TableCriteria {
   search?: string | null;
 }
 
-/** Ce qu'il reçoit pour un bloc : en plus, le tri et les lignes voulues. Les noms sont ceux de l'API prévue. */
+/**
+ * Ce qu'il reçoit pour un bloc : en plus, le tri et les lignes voulues. Les noms sont ceux de l'API prévue. Le tri est
+ * une liste de colonnes, le groupe d'abord, avec le sens de chacune dans le même ordre (D36).
+ */
 export interface TableQuery extends TableCriteria, TableSlice {
-  sortBy?: string | null;
-  sortDesc?: boolean | null;
+  sortBy?: string[] | null;
+  sortDesc?: boolean[] | null;
 }
 
 /** Le `getMany` du composable de la liste (`useDeviceOrganisations`…). */
@@ -51,10 +54,13 @@ const DEFAULT_OPTIONS: ServerTableOptions = { blockSize: 100, maxBlocks: 20, scr
  * - `items` : une entrée par ligne de la liste, `null` tant qu'elle n'est pas reçue. Pendant un chargement, l'ancienne
  *   liste reste affichée, figée, jusqu'aux premières lignes de la nouvelle ;
  * - `loading` : la liste attend les premières lignes d'un chargement ;
- * - `search`, `filters`, `sortBy` : ce que la table affiche ;
+ * - `search`, `filters`, `sortBy`, `groupBy` : ce que la table affiche ;
  * - `onUpdateSearch`, `onUpdateFilters`, `onUpdateSortBy` : l'utilisateur a changé la recherche, les filtres ou le tri.
  *   La liste demande les premières lignes, et leur nombre si la recherche ou les filtres ont changé : le tri ne le change
- *   pas. Une recherche part quand la frappe marque une pause ;
+ *   pas. Une recherche part quand la frappe marque une pause. Avant `load`, rien ne part : la liste attend la
+ *   configuration de la table, qui donne le tri enregistré (D37) ;
+ * - `onUpdateGroupBy` : la liste se groupe par une colonne, ou plus. Le serveur trie d'abord par groupe, puis selon le tri
+ *   de l'utilisateur (D19, D36) ;
  * - `onUpdateRange` : demande les lignes visibles qui manquent, et celles d'avant et d'après, pour qu'elles soient là avant
  *   qu'on les atteigne. Tant que les lignes visibles sont reçues, la demande part tout de suite. Quand le défilement les a
  *   dépassées (barre tirée, saut), elle attend qu'il marque une pause : ce qu'il ne fait que traverser n'est pas demandé.
@@ -85,14 +91,25 @@ export const useServerTable = <T extends { id: string }>(
 
   const search = ref<string | null>(null);
   const sortBy = ref<FSDataTableOrder | null>(null);
+  const groupBy = ref<FSDataTableOrder | null>(null);
 
   const { filters, shown, setFilters } = useTableFilters(headers);
 
   const criteriaOf = (): TableCriteria => ({ ...toFilters(shown.value), search: search.value || null });
-  const orderOf = (): Pick<TableQuery, "sortBy" | "sortDesc"> => ({
-    sortBy: sortBy.value?.key ?? null,
-    sortDesc: sortBy.value ? sortBy.value.order === "desc" : null
-  });
+
+  // Le groupe d'abord, croissant sans sens donné, puis le tri de l'utilisateur ; sans l'un ni l'autre, `null`.
+  const orderOf = (): Pick<TableQuery, "sortBy" | "sortDesc"> => {
+    const orders: { key: string, isDesc: boolean }[] = [];
+    if (groupBy.value?.key != null) {
+      orders.push({ key: groupBy.value.key, isDesc: groupBy.value.order === "desc" });
+    }
+    if (sortBy.value?.key != null && sortBy.value.order != null) {
+      orders.push({ key: sortBy.value.key, isDesc: sortBy.value.order === "desc" });
+    }
+    return orders.length > 0
+      ? { sortBy: orders.map(order => order.key), sortDesc: orders.map(order => order.isDesc) }
+      : { sortBy: null, sortDesc: null };
+  };
 
   // La recherche, les filtres et le tri du dernier chargement : chaque bloc les envoie, le nombre de lignes la recherche
   // et les filtres.
@@ -107,12 +124,20 @@ export const useServerTable = <T extends { id: string }>(
   // L'ordre du dernier chargement, tel que le serveur l'applique : il range aussi les entités que les notifications
   // modifient ou ajoutent.
   const compare = (): ((a: T, b: T) => number) | null => {
-    const { sortBy: key, sortDesc } = order;
-    if (key == null) {
+    const { sortBy: keys, sortDesc } = order;
+    if (keys == null) {
       return null;
     }
-    const direction = sortDesc ? -1 : 1;
-    return (a, b) => direction * collatedSort(columnValue(a, key), columnValue(b, key));
+    const directions = keys.map((_key, index) => sortDesc?.[index] ? -1 : 1);
+    return (a, b) => {
+      for (let index = 0; index < keys.length; index++) {
+        const result = collatedSort(columnValue(a, keys[index]), columnValue(b, keys[index]));
+        if (result !== 0) {
+          return directions[index] * result;
+        }
+      }
+      return 0;
+    };
   };
 
   const blocks = useTableBlocks<T>({ blockSize, maxBlocks }, compare);
@@ -139,6 +164,9 @@ export const useServerTable = <T extends { id: string }>(
   const { show, loadNext, reset } = useTableLoader(fetchSlice, blocks, blockSize);
   const scrollPause = useDebounce();
   const searchPause = useDebounce();
+
+  // `load` a été appelé : une recherche, un filtre, un tri ou un groupe changés rechargent la liste.
+  let isStarted = false;
 
   // Le numéro du dernier défilement et celui du dernier chargement : eux seuls vont au bout.
   let lastScroll = 0;
@@ -206,11 +234,16 @@ export const useServerTable = <T extends { id: string }>(
   };
 
   const load = async (): Promise<void> => {
+    isStarted = true;
     await reload(true);
   };
 
-  // Une recherche, un filtre ou un tri qui ne change pas la demande ne recharge rien.
+  // Une recherche, un filtre ou un tri qui ne change pas la demande ne recharge rien. Avant `load` non plus : c'est lui
+  // qui enverra la première demande, avec eux.
   const loadIfChanged = async (): Promise<void> => {
+    if (!isStarted) {
+      return;
+    }
     const isCounted = !_.isEqual(criteriaOf(), criteria);
     if (isCounted || !_.isEqual(orderOf(), order)) {
       await reload(isCounted);
@@ -231,6 +264,11 @@ export const useServerTable = <T extends { id: string }>(
 
   const onUpdateSortBy = async (value: FSDataTableOrder | null): Promise<void> => {
     sortBy.value = value;
+    await loadIfChanged();
+  };
+
+  const onUpdateGroupBy = async (value: FSDataTableOrder | null): Promise<void> => {
+    groupBy.value = value;
     await loadIfChanged();
   };
 
@@ -295,10 +333,12 @@ export const useServerTable = <T extends { id: string }>(
     search,
     filters,
     sortBy,
+    groupBy,
     load,
     onUpdateSearch,
     onUpdateFilters,
     onUpdateSortBy,
+    onUpdateGroupBy,
     onUpdateRange,
     selectAll
   };

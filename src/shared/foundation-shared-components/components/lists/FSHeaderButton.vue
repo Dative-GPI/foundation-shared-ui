@@ -10,6 +10,7 @@
         icon="mdi-dots-vertical"
         variant="icon"
         :color="ColorEnum.Light"
+        :aria-label="$tr('data-table.column-options', 'Options for this column')"
         v-bind="activatorProps"
       />
     </template>

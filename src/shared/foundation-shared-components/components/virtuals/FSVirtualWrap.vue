@@ -26,9 +26,17 @@
           :key="item.key"
           class="fs-virtual-wrap__item"
           :style="itemStyles[index]"
+          @click="onClickItem(item.item, $event)"
+          @auxclick="onAuxclickItem(item.item, $event)"
         >
           <slot
+            v-if="item.item != null"
             name="item"
+            v-bind="item"
+          />
+          <slot
+            v-else
+            name="placeholder"
             v-bind="item"
           />
         </div>
@@ -38,7 +46,7 @@
 </template>
   
 <script lang="ts">
-import { computed, defineComponent, ref, type PropType, type StyleValue } from "vue";
+import { computed, defineComponent, ref, watch, type PropType, type StyleValue } from "vue";
 
 import { indexesInWindow, placeItems, sizeToVar, varToSize, wrapLayout, type VirtualItemKey } from "@dative-gpi/foundation-shared-components/utils";
 import { useElementPosition, useVirtualAnchor, type VirtualScrollOptions } from "@dative-gpi/foundation-shared-components/composables";
@@ -56,6 +64,8 @@ export default defineComponent({
     items: {
       // `any` : sans générique (defineComponent), le type des items du consommateur ne peut pas être exprimé ;
       // avec `object`, ses champs seraient inaccessibles dans les slots.
+      // Un item `null` n'est pas encore reçu (liste chargée par blocs) : il garde sa place et affiche le slot
+      // `placeholder`.
       type: Array as PropType<any[]>,
       required: true
     },
@@ -100,7 +110,10 @@ export default defineComponent({
       default: () => []
     }
   },
-  setup(props) {
+  // `update:range` : les items rendus (`VirtualRange`), à chaque fois qu'ils changent.
+  // `click:item`, `auxclick:item` : un clic sur un item reçu (l'item, puis l'événement).
+  emits: ["update:range", "click:item", "auxclick:item"],
+  setup(props, { emit }) {
     const root = ref<InstanceType<typeof FSCol> | null>(null);
     const {
       top, width, scrollTop, refresh, onScroll, viewportTop, viewportBottom
@@ -115,14 +128,16 @@ export default defineComponent({
       return { absTop, absBottom };
     });
 
-    // Les rangées visibles, dans la fenêtre ramenée au repère des tuiles (y part du haut de la liste).
-    const renderedItems = computed(() => {
+    // Les items des rangées visibles, dans la fenêtre ramenée au repère des tuiles (y part du haut de la liste).
+    const renderedRange = computed(() => {
       const { absTop, absBottom } = visibleWindow.value;
       const offset = top.value - scrollTop.value;
-      const { perRow, rows, place } = layout.value;
+      const { perRow, rows } = layout.value;
       const { first, end } = indexesInWindow(rows, absTop - offset, absBottom - offset);
-      return placeItems(props.items, props.itemKey, first * perRow, Math.min(props.items.length, end * perRow), place);
+      return { first: Math.min(props.items.length, first * perRow), end: Math.min(props.items.length, end * perRow) };
     });
+
+    const renderedItems = computed(() => placeItems(props.items, props.itemKey, renderedRange.value.first, renderedRange.value.end, layout.value.place));
 
     const itemStyles = computed((): StyleValue[] => renderedItems.value.map(item => ({
       "--fs-virtual-wrap-item-left": sizeToVar(item.x),
@@ -143,6 +158,20 @@ export default defineComponent({
       await scrollToBox({ ...layout.value.place(index), scrollMarginTop: 0 }, options);
     };
 
+    const onClickItem = (item: unknown, event: MouseEvent): void => {
+      if (item != null) {
+        emit("click:item", item, event);
+      }
+    };
+
+    const onAuxclickItem = (item: unknown, event: MouseEvent): void => {
+      if (item != null) {
+        emit("auxclick:item", item, event);
+      }
+    };
+
+    watch([() => renderedRange.value.first, () => renderedRange.value.end], ([first, end]) => emit("update:range", { first, end }));
+
     return {
       props,
       anchor,
@@ -153,6 +182,8 @@ export default defineComponent({
       renderedItems,
       itemStyles,
       containerStyle,
+      onClickItem,
+      onAuxclickItem,
       onScroll,
       refresh
     };
