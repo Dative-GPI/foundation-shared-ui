@@ -2,6 +2,7 @@ import { ref } from "vue";
 
 import type { DeviceOrganisationDetailsDTO } from "@dative-gpi/foundation-core-domain/models";
 import { delay } from "@dative-gpi/bones-ui/tools";
+import { collatedSort } from "@dative-gpi/foundation-shared-components/utils";
 
 import { onSimulatedGet } from "@/plugins/axiosmock";
 import { DEVICEORGANISATIONS, MANUFACTURERS, MODELS } from "@/mocks";
@@ -113,9 +114,6 @@ const isFound = (fields: SimulatedFields, { search, modelsIds }: SimulatedQuery)
   (search == null || fields.label.toLowerCase().includes(search) || fields.code.toLowerCase().includes(search))
   && (modelsIds.length === 0 || modelsIds.includes(fields.modelId));
 
-// Ordre naturel, comme une collation numérique en base : « Device 2 » avant « Device 10 ».
-const collator = new Intl.Collator("en", { numeric: true });
-
 /**
  * Le serveur du simulateur : une liste d'équipements, qui répond selon l'état du réseau (`network`) et tient le journal
  * des requêtes. Il suit l'API prévue pour le mode serveur : les équipements d'un bloc (`skip`, `take`), cherchés
@@ -174,6 +172,12 @@ export const useSimulatedServer = () => {
     return simulatedDevice(currentFieldsAt(position, addedCount.value));
   };
 
+  // Crée un équipement en tête de la liste, et rend ce qu'en dirait une notification.
+  const createDevice = (): DeviceOrganisationDetailsDTO => {
+    addDevices(1);
+    return simulatedDevice(currentFieldsAt(0, addedCount.value));
+  };
+
   const removeDevice = (id: string) => {
     removed.add(id.slice(ID_PREFIX.length));
     changes++;
@@ -192,7 +196,7 @@ export const useSimulatedServer = () => {
       const { sortBy, sortDesc } = query;
       if (sortBy != null) {
         const direction = sortDesc ? -1 : 1;
-        devices.sort((a, b) => direction * collator.compare(String(a.fields[sortBy]), String(b.fields[sortBy])) || a.position - b.position);
+        devices.sort((a, b) => direction * collatedSort(a.fields[sortBy], b.fields[sortBy]) || a.position - b.position);
       }
       lastFound = { key, positions: devices.map(({ position }) => position) };
     }
@@ -254,6 +258,7 @@ export const useSimulatedServer = () => {
     restart,
     addDevices,
     renameDevice,
+    createDevice,
     removeDevice
   };
 };
