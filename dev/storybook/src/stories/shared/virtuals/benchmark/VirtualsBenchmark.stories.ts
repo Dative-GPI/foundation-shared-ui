@@ -17,7 +17,7 @@ const meta = {
     },
     kind: {
       control: "select",
-      options: ["list", "grid", "wrap"]
+      options: ["list", "grid", "wrap", "table"]
     }
   },
   args: {
@@ -53,4 +53,9 @@ export const GridInPage: Story = {
 
 export const Wrap: Story = {
   args: { kind: "wrap" }
+};
+
+// Une table en mode front, 2 000 lignes de 30 colonnes : le banc tape une recherche lettre par lettre (CA-3).
+export const TableSearch: Story = {
+  args: { kind: "table", count: 2000 }
 };

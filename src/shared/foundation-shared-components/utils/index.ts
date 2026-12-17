@@ -13,6 +13,7 @@ export * from "./operations";
 export * from "./picker";
 export * from "./sort";
 export * from "./statuses";
+export * from "./tables";
 export * from "./time";
 export * from "./props";
 export * from "./virtuals";

@@ -12,9 +12,9 @@ what it shows yet: check here since which version a prop, an event or a behaviou
 
 ## Next version (unreleased, after 1.1.40)
 
-### In progress: `FSVirtualTableUI`, the table that will replace `FSDataTableUI` ([#810](https://github.com/Dative-GPI/foundation-shared-ui/pull/810), [#811](https://github.com/Dative-GPI/foundation-shared-ui/pull/811))
+### In progress: `FSVirtualTableUI`, the table that will replace `FSDataTableUI` ([#810](https://github.com/Dative-GPI/foundation-shared-ui/pull/810), [#811](https://github.com/Dative-GPI/foundation-shared-ui/pull/811), [#812](https://github.com/Dative-GPI/foundation-shared-ui/pull/812))
 
-Do not use it yet: it has no search, sort, filters or selection, and no design. Keep using `FSDataTable`,
+Do not use it yet: it has no selection, no configuration saved per user, and no design. Keep using `FSDataTable`,
 `FSDataTableUI` and the `FSBase…List` components, which do not change.
 
 It is published so that it can be tried, in the story `Tests/VirtualTable/Simulator`: buttons play scenarios on a list
@@ -26,6 +26,16 @@ given and emits events; the list that uses it loads the rows, with `useClientTab
 of the composable that counts them, on a `countMany` method of the service, with the same filters. It sends one request
 at a time, and keeps working on a slow, irregular or failing server, and when entities are added on the server while
 the user reads (story buttons `Slow server (3 s)`, `Server down`, `Add 5 devices at the top`).
+
+The table shows a search field, a filter for each `filterable` column and a sort button in the header of each
+`sortable` one. It emits `update:search`, `update:filters` and `update:sortBy`, and the list searches, filters and
+sorts: both composables take the table's `headers`, and return `search`, `filters`, `sortBy` and the handlers of these
+events (`onUpdateSearch`, `onUpdateFilters`, `onUpdateSortBy`). Unlike `FSDataTableUI`, the search only looks in the
+columns that are `searchable` (true by default), shown or hidden, and no longer in every field of the entity, id
+included. In server mode, it is sent when typing pauses for a second; the server receives `search`, `sortBy`,
+`sortDesc`, and the filters that the `toFilters` option builds from the column filters. The former rows stay shown,
+and `loading` true, until the first new rows arrive; a sort does not ask for the number of rows again (stories
+`Tests/VirtualTable/Simulator`, `…--server-search`, `…--server-sort-and-filters`).
 
 ### A device list replaces a device when its status changes ([#807](https://github.com/Dative-GPI/foundation-shared-ui/pull/807))
 

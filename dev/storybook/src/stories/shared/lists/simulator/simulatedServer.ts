@@ -4,10 +4,11 @@ import type { DeviceOrganisationInfosDTO } from "@dative-gpi/foundation-core-dom
 import { delay } from "@dative-gpi/bones-ui/tools";
 
 import { onSimulatedGet } from "@/plugins/axiosmock";
-import { DEVICEORGANISATIONS } from "@/mocks";
+import { DEVICEORGANISATIONS, MANUFACTURERS, MODELS } from "@/mocks";
 
 export const SIMULATED_DEVICES_URL = "/api/simulator/device-organisations";
 export const SIMULATED_COUNT_URL = `${SIMULATED_DEVICES_URL}/count`;
+export const SIMULATED_MODELS_URL = "/api/simulator/models";
 
 /** Une requête reçue par le serveur simulé. `answer` et `duration` sont `null` tant qu'elle attend sa réponse. */
 export interface SimulatedRequest {
@@ -34,19 +35,91 @@ const UNAVAILABLE = 503;
 /** L'erreur vient d'une panne voulue par le simulateur, pas d'un défaut du code. */
 export const isSimulatedFailure = (error: unknown): boolean => (error as { response?: { status: number } | null }).response?.status === UNAVAILABLE;
 
-// Un équipement des mocks, avec son propre id et son propre libellé.
-const simulatedDevice = (id: string, label: string, index: number): DeviceOrganisationInfosDTO => ({
-  ...DEVICEORGANISATIONS[index % DEVICEORGANISATIONS.length],
-  id: `device-organisation-${id}`,
-  deviceId: `device-${id}`,
-  label,
-  code: `D-${id}`
-});
+// Ce que le serveur sait d'un équipement pour chercher, filtrer et trier, sans construire tout l'équipement. Les modèles
+// et les fabricants alternent d'une ligne à l'autre.
+interface SimulatedFields {
+  id: string;
+  index: number;
+  label: string;
+  code: string;
+  modelId: string;
+  modelLabel: string;
+  manufacturerLabel: string;
+}
+
+// L'équipement d'une position de la liste : les `added` ajoutés en tête, puis ceux de départ, qui descendent d'autant.
+const fieldsAt = (position: number, added: number): SimulatedFields => {
+  const index = position - added;
+  const isNew = index < 0;
+  const id = isNew ? `new-${-index}` : `${index + 1}`;
+  const model = MODELS[Math.max(index, 0) % MODELS.length];
+  return {
+    id,
+    index: Math.max(index, 0),
+    label: isNew ? `New device ${-index}` : `Device ${index + 1}`,
+    code: `D-${id}`,
+    modelId: model.id,
+    modelLabel: model.label,
+    manufacturerLabel: MANUFACTURERS[Math.max(index, 0) % MANUFACTURERS.length].label
+  };
+};
+
+// Un équipement des mocks, avec ses propres id, libellé, modèle et fabricant.
+const simulatedDevice = ({ id, index, label, code }: SimulatedFields): DeviceOrganisationInfosDTO => {
+  const model = MODELS[index % MODELS.length];
+  const manufacturer = MANUFACTURERS[index % MANUFACTURERS.length];
+  return {
+    ...DEVICEORGANISATIONS[index % DEVICEORGANISATIONS.length],
+    id: `device-organisation-${id}`,
+    deviceId: `device-${id}`,
+    label,
+    code,
+    modelId: model.id,
+    modelLabel: model.label,
+    manufacturerId: manufacturer.id,
+    manufacturerLabel: manufacturer.label
+  };
+};
+
+// Ce que le serveur lit dans une demande : la recherche, le filtre des modèles et le tri, comme l'API prévue.
+interface SimulatedQuery {
+  search: string | null;
+  modelsIds: string[];
+  sortBy: keyof SimulatedFields | null;
+  sortDesc: boolean;
+}
+
+const SORTABLE_FIELDS: (keyof SimulatedFields)[] = ["label", "code", "modelLabel", "manufacturerLabel"];
+
+const queryOf = (params: URLSearchParams): SimulatedQuery => {
+  // Bones envoie un tableau élément par élément, avec son index : `modelsIds[0]=1&modelsIds[1]=2`.
+  const modelsIds: string[] = [];
+  params.forEach((value, key) => {
+    if (/^modelsIds\[\d+\]$/.test(key)) {
+      modelsIds.push(value);
+    }
+  });
+  return {
+    search: params.get("search")?.toLowerCase() || null,
+    modelsIds,
+    sortBy: SORTABLE_FIELDS.find(field => field === params.get("sortBy")) ?? null,
+    sortDesc: params.get("sortDesc") === "true"
+  };
+};
+
+const isFound = (fields: SimulatedFields, { search, modelsIds }: SimulatedQuery): boolean =>
+  (search == null || fields.label.toLowerCase().includes(search) || fields.code.toLowerCase().includes(search))
+  && (modelsIds.length === 0 || modelsIds.includes(fields.modelId));
+
+// Ordre naturel, comme une collation numérique en base : « Device 2 » avant « Device 10 ».
+const collator = new Intl.Collator("en", { numeric: true });
 
 /**
  * Le serveur du simulateur : une liste d'équipements, qui répond selon l'état du réseau (`network`) et tient le journal
- * des requêtes. Il suit l'API prévue pour le mode serveur : les équipements d'un bloc (`skip`, `take`), et leur nombre à
- * une adresse à part. Sans `take`, il envoie toute la liste, comme l'API actuelle.
+ * des requêtes. Il suit l'API prévue pour le mode serveur : les équipements d'un bloc (`skip`, `take`), cherchés
+ * (`search`, dans le libellé et le code), filtrés (`modelsIds`) et triés (`sortBy`, `sortDesc`), et leur nombre à une
+ * adresse à part, avec la même recherche et les mêmes filtres. Sans `take`, il envoie toute la liste, comme l'API
+ * actuelle.
  */
 export const useSimulatedServer = () => {
   const network = ref<SimulatedNetwork>("normal");
@@ -70,9 +143,24 @@ export const useSimulatedServer = () => {
     addedCount.value += count;
   };
 
-  const deviceAt = (position: number): DeviceOrganisationInfosDTO => {
-    const index = position - addedCount.value;
-    return index < 0 ? simulatedDevice(`new-${-index}`, `New device ${-index}`, 0) : simulatedDevice(`${index + 1}`, `Device ${index + 1}`, index);
+  // La dernière liste trouvée : les blocs suivants d'une même demande ne la recalculent pas.
+  let lastFound: { key: string, positions: number[] } | null = null;
+
+  // Les positions des équipements qui correspondent à la demande, dans l'ordre de son tri, puis dans le leur.
+  const positionsOf = (count: number, query: SimulatedQuery): number[] => {
+    const added = addedCount.value;
+    const key = JSON.stringify({ count, added, query });
+    if (lastFound?.key !== key) {
+      const devices = Array.from({ length: count + added }, (_, position) => ({ position, fields: fieldsAt(position, added) }))
+        .filter(({ fields }) => isFound(fields, query));
+      const { sortBy, sortDesc } = query;
+      if (sortBy != null) {
+        const direction = sortDesc ? -1 : 1;
+        devices.sort((a, b) => direction * collator.compare(String(a.fields[sortBy]), String(b.fields[sortBy])) || a.position - b.position);
+      }
+      lastFound = { key, positions: devices.map(({ position }) => position) };
+    }
+    return lastFound.positions;
   };
 
   // Attend, puis répond ce que `read` lit dans la liste à ce moment-là. `label` et `answer` sont pour le journal.
@@ -97,26 +185,32 @@ export const useSimulatedServer = () => {
 
   onSimulatedGet(SIMULATED_DEVICES_URL, (url, signal) => {
     const search = url.split("?")[1];
-    const query = new URLSearchParams(search);
+    const params = new URLSearchParams(search);
     // Un autre scénario, avec une autre liste, peut commencer avant la réponse.
     const count = devicesCount.value;
     return reply(search ? `?${search}` : "everything", 1, signal, () => {
-      const total = count + addedCount.value;
-      const skip = Number(query.get("skip") ?? 0);
-      const take = Number(query.get("take") ?? total);
-      const length = Math.max(0, Math.min(take, total - skip));
-      return { data: Array.from({ length }, (_, index) => deviceAt(skip + index)), answer: `${length} rows` };
+      const positions = positionsOf(count, queryOf(params));
+      const skip = Number(params.get("skip") ?? 0);
+      const take = Number(params.get("take") ?? positions.length);
+      const added = addedCount.value;
+      const rows = positions.slice(skip, skip + take).map(position => simulatedDevice(fieldsAt(position, added)));
+      return { data: rows, answer: `${rows.length} rows` };
     });
   });
 
   // Compter toute la liste prend plus de temps que d'en lire un bloc.
-  onSimulatedGet(SIMULATED_COUNT_URL, (_, signal) => {
+  onSimulatedGet(SIMULATED_COUNT_URL, (url, signal) => {
+    const search = url.split("?")[1];
+    const params = new URLSearchParams(search);
     const count = devicesCount.value;
-    return reply("/count", 2, signal, () => {
-      const total = count + addedCount.value;
+    return reply(search ? `/count?${search}` : "/count", 2, signal, () => {
+      const total = positionsOf(count, queryOf(params)).length;
       return { data: total, answer: total.toString() };
     });
   });
+
+  // Les modèles des équipements : la liste les charge pour les valeurs du filtre de sa colonne « Model ».
+  onSimulatedGet(SIMULATED_MODELS_URL, (_, signal) => reply("/models", 1, signal, () => ({ data: MODELS, answer: `${MODELS.length} models` })));
 
   return {
     network,
