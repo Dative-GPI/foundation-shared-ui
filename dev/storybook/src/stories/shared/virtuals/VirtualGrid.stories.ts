@@ -84,7 +84,9 @@ const checkStickyStage = async (
   await expect(gap(header.getBoundingClientRect().top, visibleArea().top)).toBeLessThanOrEqual(1);
   await expect(gap(scrollbar.getBoundingClientRect().bottom, visibleArea().bottom)).toBeLessThanOrEqual(1);
   await waitFor(() => expect(misplacedRows()).toEqual([]));
-  await expect(rendersDownToVisibleBottom(stage, rows())).toBe(true);
+  // Le navigateur déplace les lignes tout de suite ; celles qui entrent dans la partie visible se rendent à l'événement
+  // `scroll`, jusqu'en bas de celle-ci.
+  await waitFor(() => expect(rows().some(row => row.getBoundingClientRect().bottom >= visibleArea().bottom - 1)).toBe(true));
 
   scrollbar.scrollLeft = 300;
   await waitFor(() => expect(stage.scrollLeft).toBe(300));

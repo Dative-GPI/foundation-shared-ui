@@ -49,7 +49,7 @@
 import { computed, defineComponent, ref, watch, type PropType, type StyleValue } from "vue";
 
 import { indexesInWindow, placeItems, sizeToVar, varToSize, wrapLayout, type VirtualItemKey } from "@dative-gpi/foundation-shared-components/utils";
-import { useElementPosition, useVirtualAnchor, type VirtualScrollOptions } from "@dative-gpi/foundation-shared-components/composables";
+import { provideEagerImages, useElementPosition, useVirtualAnchor, type VirtualScrollOptions } from "@dative-gpi/foundation-shared-components/composables";
 
 import FSFadeOut from "@dative-gpi/foundation-shared-components/components/FSFadeOut.vue";
 import FSCol from "@dative-gpi/foundation-shared-components/components/FSCol.vue";
@@ -114,6 +114,8 @@ export default defineComponent({
   // `click:item`, `auxclick:item` : un clic sur un item reçu (l'item, puis l'événement).
   emits: ["update:range", "click:item", "auxclick:item"],
   setup(props, { emit }) {
+    // Les lignes rendues d'avance, hors de l'écran, chargent leurs images tout de suite.
+    provideEagerImages();
     const root = ref<InstanceType<typeof FSCol> | null>(null);
     const {
       top, width, scrollTop, refresh, onScroll, viewportTop, viewportBottom
@@ -137,7 +139,13 @@ export default defineComponent({
       return { first: Math.min(props.items.length, first * perRow), end: Math.min(props.items.length, end * perRow) };
     });
 
-    const renderedItems = computed(() => placeItems(props.items, props.itemKey, renderedRange.value.first, renderedRange.value.end, layout.value.place));
+    // Le premier et le dernier item rendus : des nombres, qui ne changent qu'en passant d'un item à l'autre. Les items
+    // rendus, et le rendu de la liste et de ses cellules, ne suivent qu'eux, et non chaque pixel de défilement.
+    const renderedFirst = computed((): number => renderedRange.value.first);
+
+    const renderedEnd = computed((): number => renderedRange.value.end);
+
+    const renderedItems = computed(() => placeItems(props.items, props.itemKey, renderedFirst.value, renderedEnd.value, layout.value.place));
 
     const itemStyles = computed((): StyleValue[] => renderedItems.value.map(item => ({
       "--fs-virtual-wrap-item-left": sizeToVar(item.x),
@@ -173,7 +181,7 @@ export default defineComponent({
       }
     };
 
-    watch([() => renderedRange.value.first, () => renderedRange.value.end], ([first, end]) => emit("update:range", { first, end }));
+    watch([renderedFirst, renderedEnd], ([first, end]) => emit("update:range", { first, end }));
 
     return {
       props,

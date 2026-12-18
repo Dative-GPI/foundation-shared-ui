@@ -6,6 +6,7 @@ export * from "./useClientTable";
 export * from "./useColors";
 export * from "./useCountUp";
 export * from "./useDebounce";
+export * from "./useEagerImages";
 export * from "./useElementPosition";
 export * from "./useElementVisibility";
 export * from "./useMapLayers";

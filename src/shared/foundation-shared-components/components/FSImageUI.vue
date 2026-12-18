@@ -7,6 +7,7 @@
     :cover="props.cover"
     :src="realSource"
     :style="style"
+    :eager="eager"
     @error="$emit('error')"
     v-bind="$attrs"
   >
@@ -43,6 +44,7 @@ import { computed, defineComponent, type PropType, ref, type StyleValue, watch }
 import { decode, isBlurhashValid } from "blurhash";
 
 import { sizeToVar, varToSize } from "@dative-gpi/foundation-shared-components/utils";
+import { useEagerImages } from "@dative-gpi/foundation-shared-components/composables/useEagerImages";
 import { type ImageDetails } from "@dative-gpi/foundation-shared-domain/models";
 
 import FSLoader from "./FSLoader.vue";
@@ -101,6 +103,8 @@ export default defineComponent({
   },
   emits: ["error"],
   setup(props) {
+    // Dans une liste virtuelle, l'image se charge dès le montage de sa ligne, rendue d'avance hors de l'écran.
+    const eager = useEagerImages();
 
     const imageRef = ref<HTMLFormElement | null>(null);
     const canvasRef = ref<HTMLCanvasElement | null>(null);
@@ -201,6 +205,7 @@ export default defineComponent({
     });
 
     return {
+      eager,
       props,
       computedHeight,
       computedWidth,

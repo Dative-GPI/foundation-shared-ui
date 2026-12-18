@@ -21,7 +21,8 @@ export default meta;
 
 type Story = StoryObj<typeof meta>;
 
-// Le nombre de lignes, de 40 px chacune, auquel correspond la barre de défilement (en-tête compris).
+// Le nombre de lignes, de 40 px chacune, auquel correspond la barre de défilement : l'en-tête, qui ne défile pas, n'y est
+// pas.
 const scrollableRows = (row: Element) => Math.floor(verticalScroller(row).scrollHeight / 40);
 
 const nextFrame = () => new Promise(resolve => requestAnimationFrame(resolve));
@@ -68,7 +69,7 @@ export const FrontMode: Story = {
     await expect(table).toHaveAttribute("aria-busy", "false");
     await expect(table).toHaveAttribute("aria-rowcount", "2001");
     await expect(canvas.getAllByRole("row").length).toBeLessThan(60);
-    await expect(scrollableRows(firstRow)).toBe(2001);
+    await expect(scrollableRows(firstRow)).toBe(2000);
 
     await userEvent.click(canvas.getByRole("button", { name: "Go to the last row" }));
     await expect(await canvas.findByText("Device 2000")).toBeVisible();
@@ -93,7 +94,7 @@ export const ServerMode: Story = {
     await expect(log).toHaveTextContent("GET ?skip=0&take=200: 200 rows");
     await expect(log).toHaveTextContent("GET /count: waiting");
     await waitFor(() => expect(canvas.getByRole("table")).toHaveAttribute("aria-rowcount", "50001"));
-    await expect(scrollableRows(firstRow)).toBe(50001);
+    await expect(scrollableRows(firstRow)).toBe(50000);
 
     // À la fin : une seule requête, pour les dernières lignes et celles d'avant. Elles ont déjà leur place, et s'affichent
     // à la réponse.
@@ -292,7 +293,7 @@ export const ServerSearch: Story = {
     await expect(table).toHaveAttribute("aria-busy", "false");
     const firstRow = await canvas.findByText("Device 12");
     await expect(firstRow).toBeVisible();
-    await expect(scrollableRows(firstRow)).toBe(1112);
+    await expect(scrollableRows(firstRow)).toBe(1111);
     // Une seule recherche pour toute la frappe : ses lignes et leur nombre.
     await expect(log.textContent?.match(/search=/g)).toHaveLength(2);
   }
