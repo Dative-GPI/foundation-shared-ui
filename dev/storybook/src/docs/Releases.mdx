@@ -12,7 +12,7 @@ what it shows yet: check here since which version a prop, an event or a behaviou
 
 ## Next version (unreleased, after 1.1.40)
 
-### In progress: `FSVirtualTableUI`, the table that will replace `FSDataTableUI` ([#810](https://github.com/Dative-GPI/foundation-shared-ui/pull/810), [#811](https://github.com/Dative-GPI/foundation-shared-ui/pull/811), [#812](https://github.com/Dative-GPI/foundation-shared-ui/pull/812), [#816](https://github.com/Dative-GPI/foundation-shared-ui/pull/816), [#817](https://github.com/Dative-GPI/foundation-shared-ui/pull/817), [#818](https://github.com/Dative-GPI/foundation-shared-ui/pull/818))
+### In progress: `FSVirtualTableUI`, the table that will replace `FSDataTableUI` ([#810](https://github.com/Dative-GPI/foundation-shared-ui/pull/810), [#811](https://github.com/Dative-GPI/foundation-shared-ui/pull/811), [#812](https://github.com/Dative-GPI/foundation-shared-ui/pull/812), [#816](https://github.com/Dative-GPI/foundation-shared-ui/pull/816), [#817](https://github.com/Dative-GPI/foundation-shared-ui/pull/817), [#818](https://github.com/Dative-GPI/foundation-shared-ui/pull/818), [#819](https://github.com/Dative-GPI/foundation-shared-ui/pull/819))
 
 Do not use it yet: no list uses it, and the pilot lists move to it in a later version. Keep using `FSDataTable`,
 `FSDataTableUI` and the `FSBase…List` components, which do not change.
@@ -95,7 +95,8 @@ message replaces the column titles; the `N element(s) selected` line under the t
 rows under a thin blue line below the header. A group separator is 48 px high, a row 40: `FSVirtualGrid` takes an
 `itemHeight` function for rows of their own height, and places its rows at their position (stories
 `Shared/Components/Lists/VirtualTable`, `…--filters`, `…--display`, `…--groups`, `…--tiles`, and
-`Tests/VirtualTable/Simulator`, `…--filter-menus`).
+`Tests/VirtualTable/Simulator`, `…--filter-menus`). Its buttons, links, chips and switch are components of the lib
+(`FSButton`, `FSLink`, `FSChip`, `FSOptionGroup`, `FSCard`).
 
 ```ts
 // The list sends the checked models to the API.
@@ -117,7 +118,7 @@ const table = useServerTable(useDevices, countMany, () => headers.value, {
 />
 ```
 
-### `FSChip` takes a `padding`, `FSOptionGroup` a `borderColor`
+### `FSChip` takes a `padding`, `FSOptionGroup` a `borderColor` ([#819](https://github.com/Dative-GPI/foundation-shared-ui/pull/819))
 
 `FSChip` takes the space between its edge and its content (`padding`, `"2px 20px"` by default, as before), for example
 less on the side of an icon. `FSOptionGroup` takes the color of its frame (`borderColor`, the light grey of the theme
