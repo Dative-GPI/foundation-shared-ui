@@ -1,16 +1,32 @@
 <template>
-  <FSDataTable
-    defaultMode="iterator"
-    :loading="fetchingDeviceOrganisations"
-    :singleSelect="props.singleSelect"
-    :headersOptions="headersOptions"
-    :selectable="props.selectable"
-    :tableCode="props.tableCode"
-    :items="deviceOrganisations"
-    :itemTo="props.itemTo"
-    :modelValue="props.modelValue"
-    @update:modelValue="$emit('update:modelValue', $event)"
+  <!-- Les attributs d'abord : un écran qui passe une prop de la table (`search`) ne remplace pas l'état de la liste. -->
+  <FSVirtualTable
+    ref="table"
     v-bind="$attrs"
+    defaultMode="iterator"
+    :tableCode="props.tableCode"
+    :headersOptions="headersOptions"
+    :items="items"
+    :loading="loading"
+    :search="search"
+    :filters="filters"
+    :sortBy="sortBy"
+    :groupBy="props.groupBy"
+    :selectableGroups="isClientMode"
+    :selectable="props.selectable"
+    :singleSelect="props.singleSelect"
+    :itemTo="props.itemTo"
+    :tileWidth="tileWidth"
+    :tileHeight="tileHeight"
+    :modelValue="props.modelValue"
+    @update:headers="onUpdateHeaders"
+    @update:search="onSearch"
+    @update:filters="onFilters"
+    @update:sortBy="onSortBy"
+    @update:range="onRange"
+    @update:modelValue="$emit('update:modelValue', $event)"
+    @select:all="onSelectAll"
+    @load:configuration="onConfigured"
   >
     <template
       v-for="(_, name) in $slots"
@@ -36,6 +52,13 @@
       </FSIcon>
     </template>
     <template
+      #header.alerts-title
+    >
+      <FSIcon>
+        mdi-bell-outline
+      </FSIcon>
+    </template>
+    <template
       #item.imageId="{ item }"
     >
       <FSImage
@@ -49,12 +72,10 @@
     <template
       #item.connectivity="{ item }"
     >
-      <FSCol>
-        <FSConnectivity
-          v-if="item.connectivity.status != ConnectivityStatus.None"
-          :deviceConnectivity="item.connectivity"
-        />
-      </FSCol>
+      <FSConnectivity
+        v-if="item.connectivity.status != ConnectivityStatus.None"
+        :deviceConnectivity="item.connectivity"
+      />
     </template>
     <template
       #item.unrestricted="{ item }"
@@ -81,9 +102,6 @@
         :deviceAlerts="item.alerts"
         :alertTo="props.alertTo"
       />
-      <div
-        v-else
-      />
     </template>
     <template
       #item.alerts="{ item }"
@@ -93,9 +111,6 @@
         :deviceWorstAlert="item.worstAlert"
         :deviceAlerts="item.alerts"
         :alertTo="props.alertTo"
-      />
-      <div
-        v-else
       />
     </template>
     <template
@@ -112,7 +127,7 @@
       <FSSpan
         font="text-overline"
       >
-        {{ item.ownerAddress ? item.ownerAddress.formattedAddress : '' }}
+        {{ item.ownerAddress ? item.ownerAddress.formattedAddress : "" }}
       </FSSpan>
     </template>
     <template
@@ -122,47 +137,46 @@
         :subgroupings="item.subgroupings"
       />
     </template>
+    <!-- Une valeur du filtre de la connectivité : son icône, en couleur, et son libellé (maquette « Filter menu »). -->
     <template
-      #filter.connectivity-custom="{ filter, toggle, variant }"
+      #filter.connectivity="{ filter }"
     >
-      <FSChip
+      <FSRow
         align="center-left"
-        :variant="variant"
-        :height="['30px', '24px']"
-        :color="ColorEnum.Primary"
-        :label="filter.text"
-        :clickable="true"
-        :border="false"
-        @click="toggle()"
+        gap="10px"
+        :wrap="false"
       >
-        <template
-          #prepend
+        <FSIcon
+          v-if="connectivityIcon(filter.value)"
+          :color="connectivityColor(filter.value)"
         >
-          <FSIcon
-            v-if="connectivityIcon(filter.value)"
-            size="s"
-            :color="variant === CardVariants.Full ? null : connectivityColor(filter.value)"
-          >
-            {{ connectivityIcon(filter.value) }}
-          </FSIcon>
-        </template>
-      </FSChip>
+          {{ connectivityIcon(filter.value) }}
+        </FSIcon>
+        <FSSpan
+          font="text-overline"
+        >
+          {{ filter.text }}
+        </FSSpan>
+      </FSRow>
     </template>
     <template
-      #filter.subgroupings-custom="{ filter, toggle, variant }"
+      #filter.subgroupings="{ filter }"
     >
       <FSSubgroupingChip
         v-if="filter.value && subgroupingMap[filter.value]"
-        width="100%"
         :groupingLabel="subgroupingMap[filter.value].groupingLabel"
         :groupingIcon="subgroupingMap[filter.value].groupingIcon"
         :groupingColor="subgroupingMap[filter.value].groupingColor"
         :label="subgroupingMap[filter.value].label"
         :icon="subgroupingMap[filter.value].icon"
-        :color="'primary'"
-        :variant="variant"
-        @click="toggle()"
+        :color="ColorEnum.Primary"
       />
+      <FSSpan
+        v-else
+        font="text-overline"
+      >
+        {{ filter.text }}
+      </FSSpan>
     </template>
     <template
       #item.actions="{ item }"
@@ -170,8 +184,7 @@
       <slot
         name="actions"
         v-bind="{ item }"
-      >
-      </slot>
+      />
     </template>
     <template
       v-for="(property, index) in customProperties"
@@ -196,11 +209,11 @@
       />
     </template>
     <template
-      #item.tile="{ index, item, toggleSelect }"
+      #item.tile="{ item, width, toggleSelect }"
     >
       <FSDeviceOrganisationTileUI
-        :key="index"
-        :to="props.itemTo && props.itemTo(item)"
+        :width="width"
+        :to="tileTo(item)"
         :selectable="props.selectable"
         :deviceConnectivity="item.connectivity"
         :deviceStatuses="item.status.statuses"
@@ -213,26 +226,27 @@
         v-bind="item"
       />
     </template>
-  </FSDataTable>
+  </FSVirtualTable>
 </template>
 
 <script lang="ts">
-import { computed, defineComponent, onMounted, type PropType, watch } from "vue";
-import { type RouteLocationRaw } from "vue-router";
+import { computed, defineComponent, ref, watch, type PropType } from "vue";
+import type { RouteLocationRaw } from "vue-router";
 import _ from "lodash";
 
 import { useTranslations as useTranslationsProvider } from "@dative-gpi/bones-ui";
 
 import { ConnectivityStatus, Criticity, PropertyEntity } from "@dative-gpi/foundation-shared-domain/enums";
-import { alphanumericSort, connectivityLabel, connectivityIcon, connectivityColor } from "@dative-gpi/foundation-shared-components/utils";
-import { CardVariants, ColorEnum } from "@dative-gpi/foundation-shared-components/models";
+import { alphanumericSort, connectivityLabel, connectivityIcon, connectivityColor, type VirtualRange } from "@dative-gpi/foundation-shared-components/utils";
+import { ColorEnum, type FSDataTableColumn, type FSDataTableOrder } from "@dative-gpi/foundation-shared-components/models";
+import { useClientTable, useServerTable, type TableColumnFilters } from "@dative-gpi/foundation-shared-components/composables";
 import { AlertTools } from "@dative-gpi/foundation-shared-components/tools";
 
 import type { DeviceConnectivityDetails, DeviceOrganisationAlert, DeviceOrganisationFilters, DeviceOrganisationInfos, DeviceStatusDetails, SubgroupingInfos } from "@dative-gpi/foundation-core-domain/models";
-import { useCustomProperties, useDeviceOrganisations } from "@dative-gpi/foundation-core-services/composables";
+import { useCustomProperties, useDeviceOrganisations, useDeviceOrganisationsCount, useModels } from "@dative-gpi/foundation-core-services/composables";
 
 import FSMetaValue from "../../customProperties/FSMetaValue.vue";
-import FSDataTable from "../FSDataTable.vue";
+import FSVirtualTable from "../FSVirtualTable.vue";
 
 import FSDeviceOrganisationTileUI from "@dative-gpi/foundation-shared-components/components/tiles/FSDeviceOrganisationTileUI.vue";
 import FSStatusesCarousel from "@dative-gpi/foundation-shared-components/components/deviceOrganisations/FSStatusesCarousel.vue";
@@ -243,10 +257,27 @@ import FSIconCheck from "@dative-gpi/foundation-shared-components/components/FSI
 import FSTagGroup from "@dative-gpi/foundation-shared-components/components/FSTagGroup.vue";
 import FSImage from "@dative-gpi/foundation-shared-components/components/FSImage.vue";
 import FSSpan from "@dative-gpi/foundation-shared-components/components/FSSpan.vue";
-import FSChip from "@dative-gpi/foundation-shared-components/components/FSChip.vue";
 import FSIcon from "@dative-gpi/foundation-shared-components/components/FSIcon.vue";
+import FSRow from "@dative-gpi/foundation-shared-components/components/FSRow.vue";
 import FSSubgroupingsChipGroup from "../subgroupings/FSSubgroupingsChipGroup.vue";
 
+// En mode serveur, le serveur ne trie et ne filtre que ce qu'il sait faire en SQL (spec des tables virtuelles,
+// « Chapitre backend ») : les autres colonnes ne se trient ni ne se filtrent.
+const SERVER_SORTABLE_COLUMNS = ["label", "code", "modelLabel", "articleLabel", "manufacturerLabel"];
+const SERVER_FILTERABLE_COLUMNS = ["modelLabel"];
+
+// Les colonnes qui n'affichent qu'une image ou une icône : juste la place de leur titre, de son tri et de son filtre.
+const IMAGE_COLUMN_WIDTH = 56;
+const ICON_COLUMN_WIDTH = 104;
+
+// La taille d'une tuile d'équipement (`FSDeviceOrganisationTileUI`), toutes de la même hauteur dans la liste.
+const TILE_WIDTH = 352;
+const TILE_HEIGHT = 170;
+
+// La liste des équipements d'une organisation (liste pilote de la table virtuelle, D20). Elle charge toute la liste en
+// une requête (mode front, par défaut), ou par blocs au fil du défilement (`loadMode="server"`), et la cherche, la
+// filtre, la trie et la groupe avec `useClientTable` ou `useServerTable`. La table (`FSVirtualTable`) l'affiche, avec la
+// configuration de l'utilisateur (`tableCode`).
 export default defineComponent({
   name: "FSBaseDeviceOrganisationsList",
   components: {
@@ -255,21 +286,30 @@ export default defineComponent({
     FSSubgroupingChip,
     FSStatusesCarousel,
     FSConnectivity,
+    FSVirtualTable,
     FSWorstAlert,
-    FSDataTable,
     FSIconCheck,
     FSMetaValue,
     FSTagGroup,
     FSImage,
     FSSpan,
-    FSChip,
-    FSIcon
+    FSIcon,
+    FSRow
   },
+  // Les attributs vont à la table, avant les props de la liste : voir le template.
+  inheritAttrs: false,
   props: {
     tableCode: {
       type: String as PropType<string | null>,
       required: false,
       default: null
+    },
+    loadMode: {
+      // Toute la liste en une requête (`client`), ou par blocs au fil du défilement (`server`) : à partir de 2 000
+      // équipements (D1, D11).
+      type: String as PropType<"client" | "server">,
+      required: false,
+      default: "client"
     },
     deviceOrganisationFilters: {
       type: Object as PropType<DeviceOrganisationFilters | null>,
@@ -281,9 +321,16 @@ export default defineComponent({
       required: false,
       default: false
     },
+    groupBy: {
+      // La colonne qui groupe les équipements : la liste les trie d'abord par elle (D19).
+      type: Object as PropType<FSDataTableOrder | null>,
+      required: false,
+      default: null
+    },
     itemTo: {
-      type: Function as PropType<(item: DeviceOrganisationInfos) => RouteLocationRaw>,
-      required: false
+      type: [Function, null] as PropType<((item: DeviceOrganisationInfos) => RouteLocationRaw) | null>,
+      required: false,
+      default: null
     },
     alertTo: {
       type: [Function, null] as PropType<((alertId: string) => RouteLocationRaw) | null>,
@@ -302,47 +349,84 @@ export default defineComponent({
     },
     modelValue: {
       type: Array as PropType<string[]>,
-      default: () => [],
-      required: false
+      required: false,
+      default: () => []
     }
   },
   emits: ["update:modelValue"],
-  setup(props) {
-    const { fetching: fecthingCustomProperties, entities: customProperties, getMany: getManyCustomProperties } = useCustomProperties();
-    const { entities, fetching: fetchingDeviceOrganisations, getMany: getManyDeviceOrganisations } = useDeviceOrganisations();
+  setup(props, { emit }) {
+    const isClientMode = props.loadMode === "client";
+
+    const { entities: customProperties, getMany: getManyCustomProperties } = useCustomProperties();
+    const { fetch: countMany } = useDeviceOrganisationsCount();
+    const { entities: models, getMany: getManyModels } = useModels();
     const { $tr } = useTranslationsProvider();
 
-    const deviceOrganisations = computed((): DeviceOrganisationInfos[] => {
-      if (props.connectedOnly) {
-        return entities.value.filter(d => d.connectivity != null && d.connectivity.status !== ConnectivityStatus.None);
-      }
-      return entities.value;
+    const table = ref<{ scrollToIndex: (index: number) => Promise<void> } | null>(null);
+    // La configuration de la table est chargée : en mode serveur, la liste peut charger.
+    const isConfigured = ref(false);
+
+    // Les colonnes de la configuration, avec les options de la liste : la table les lève une fois chargées.
+    const headers = ref<FSDataTableColumn[]>([]);
+
+    // En mode serveur, seules les colonnes que le serveur sait trier ou filtrer le restent.
+    const tableHeaders = computed((): FSDataTableColumn[] => isClientMode ? headers.value : headers.value.map(header => ({
+      ...header,
+      sortable: !!header.sortable && SERVER_SORTABLE_COLUMNS.includes(header.value ?? ""),
+      filterable: !!header.filterable && SERVER_FILTERABLE_COLUMNS.includes(header.value ?? "")
+    })));
+
+    // Les filtres de l'écran, et en mode serveur les modèles cochés et « Connected only » (`seenOnly`, D16).
+    const toFilters = ({ modelLabel }: TableColumnFilters): DeviceOrganisationFilters => ({
+      ...props.deviceOrganisationFilters,
+      modelsIds: (modelLabel as string[] | undefined) ?? props.deviceOrganisationFilters?.modelsIds ?? null,
+      seenOnly: props.connectedOnly || null
     });
 
-    // Un statut reçu remplace la liste sans changer les sous-groupes : rendre alors la même valeur évite de recalculer les
-    // options des colonnes, et avec elles tous les filtres de la table.
-    const subgroupings = computed((previous?: SubgroupingInfos[]): SubgroupingInfos[] => {
-      const current = _.uniqBy(entities.value.flatMap(device => device.subgroupings), "id");
-      return previous && _.isEqual(previous, current) ? previous : current;
+    // En mode front, une instance charge toute la liste ; « Connected only » se lit dans la connectivité reçue.
+    const useFrontTable = () => {
+      const { entities, fetching, getMany } = useDeviceOrganisations();
+      const deviceOrganisations = computed((): DeviceOrganisationInfos[] => props.connectedOnly
+        ? entities.value.filter(device => device.connectivity != null && device.connectivity.status !== ConnectivityStatus.None)
+        : entities.value);
+      const subgroupings = computed((previous?: SubgroupingInfos[]): SubgroupingInfos[] => {
+        // Un statut reçu remplace la liste sans changer les sous-groupes : rendre alors la même valeur évite de
+        // recalculer les options des colonnes, et avec elles tous les filtres de la table.
+        const current = _.uniqBy(entities.value.flatMap(device => device.subgroupings), "id");
+        return previous && _.isEqual(previous, current) ? previous : current;
+      });
+      return {
+        ...useClientTable(deviceOrganisations, fetching, () => tableHeaders.value),
+        subgroupings,
+        load: async () => {
+          await getMany(props.deviceOrganisationFilters);
+        }
+      };
+    };
+
+    // En mode serveur, la table crée une instance par bloc ; les sous-groupes ne se filtrent pas.
+    const useBlocksTable = () => ({
+      ...useServerTable(useDeviceOrganisations, countMany, () => tableHeaders.value, { toFilters }),
+      subgroupings: computed((): SubgroupingInfos[] => [])
     });
 
-    const subgroupingFilters = computed(() => {
-      const filters: { value: string | null, text: string }[] = [{
-        value: null,
-        text: "—"
-      }];
+    const {
+      items, loading, search, filters, sortBy, subgroupings, load,
+      onUpdateSearch, onUpdateFilters, onUpdateSortBy, onUpdateGroupBy, onUpdateRange, selectAll
+    } = isClientMode ? useFrontTable() : useBlocksTable();
 
-      filters.push(...subgroupings.value.map(subgrouping => ({
-        value: subgrouping.id,
-        text: `${subgrouping.groupingLabel} - ${subgrouping.label}`
-      })));
-
-      return filters.sort((a, b) => a.text.localeCompare(b.text));
-    });
+    const subgroupingFilters = computed(() => [
+      { value: null, text: "—" },
+      ...subgroupings.value.map(subgrouping => ({ value: subgrouping.id, text: `${subgrouping.groupingLabel} - ${subgrouping.label}` }))
+    ].sort((a, b) => a.text.localeCompare(b.text)));
 
     const subgroupingMap = computed(() => _.keyBy(subgroupings.value, "id"));
 
-    const headersOptions = computed((): Record<string, any> => ({
+    const headersOptions = computed((): Record<string, Partial<FSDataTableColumn>> => ({
+      imageId: {
+        width: IMAGE_COLUMN_WIDTH,
+        align: "center"
+      },
       status: {
         fixedFilters: [{
           value: true,
@@ -351,39 +435,20 @@ export default defineComponent({
           value: false,
           text: $tr("ui.device-organisation.has-no-statuses", "Has no statuses")
         }],
-        methodFilter: (value: boolean, item: DeviceStatusDetails) => {
-          return value ? item.statuses.length > 0 : item.statuses.length === 0;
-        },
+        methodFilter: (value: boolean, item: DeviceStatusDetails) => value ? item.statuses.length > 0 : item.statuses.length === 0,
         sort: (a: DeviceStatusDetails, b: DeviceStatusDetails) => a.statuses.length - b.statuses.length
       },
       connectivity: {
-        fixedFilters: [{
-          value: ConnectivityStatus.None,
-          text: connectivityLabel(ConnectivityStatus.None)
-        }, {
-          value: ConnectivityStatus.Offline,
-          text: connectivityLabel(ConnectivityStatus.Offline)
-        }, {
-          value: ConnectivityStatus.AlmostOffline,
-          text: connectivityLabel(ConnectivityStatus.AlmostOffline)
-        }, {
-          value: ConnectivityStatus.PartiallyConnected,
-          text: connectivityLabel(ConnectivityStatus.PartiallyConnected)
-        }, {
-          value: ConnectivityStatus.Connected,
-          text: connectivityLabel(ConnectivityStatus.Connected)
-        }],
-        methodFilter: (value: ConnectivityStatus, item: DeviceConnectivityDetails) => {
-          switch(value) {
-            case ConnectivityStatus.None:
-              return !item.status;
-            default:
-              return item.status === value;
-          }
-        },
+        width: ICON_COLUMN_WIDTH,
+        align: "center",
+        fixedFilters: [ConnectivityStatus.None, ConnectivityStatus.Offline, ConnectivityStatus.AlmostOffline, ConnectivityStatus.PartiallyConnected, ConnectivityStatus.Connected]
+          .map(status => ({ value: status, text: connectivityLabel(status) })),
+        methodFilter: (value: ConnectivityStatus, item: DeviceConnectivityDetails) => value === ConnectivityStatus.None ? !item.status : item.status === value,
         sort: (a: DeviceConnectivityDetails, b: DeviceConnectivityDetails) => alphanumericSort(a?.status, b?.status)
       },
       alerts: {
+        width: ICON_COLUMN_WIDTH,
+        align: "center",
         fixedFilters: [{
           value: true,
           text: $tr("ui.device-organisation.has-alerts", "Has alerts")
@@ -391,97 +456,135 @@ export default defineComponent({
           value: false,
           text: $tr("ui.device-organisation.has-no-alerts", "Has no alerts")
         }],
-        methodFilter: (value: boolean, item: DeviceOrganisationAlert[]) => {
-          return value ? item.length > 0 : item.length === 0;
-        },
+        methodFilter: (value: boolean, item: DeviceOrganisationAlert[]) => value ? item.length > 0 : item.length === 0,
         sort: (a: DeviceOrganisationAlert[], b: DeviceOrganisationAlert[]) => a.length - b.length
       },
       worstAlert: {
-        fixedFilters: [{
-          value: Criticity.None,
-          text: "—"
-        }, {
-          value: Criticity.Information,
-          text: AlertTools.criticityLabel(Criticity.Information)
-        }, {
-          value: Criticity.Warning,
-          text: AlertTools.criticityLabel(Criticity.Warning)
-        }, {
-          value: Criticity.Error,
-          text: AlertTools.criticityLabel(Criticity.Error)
-        }],
-        methodFilter: (value: Criticity, item: DeviceOrganisationAlert | null) => {
-          switch(value) {
-            case Criticity.None:
-              return !item;
-            default:
-              return item != null && item.criticity === value;
-          }
-        },
+        fixedFilters: [
+          { value: Criticity.None, text: "—" },
+          ...[Criticity.Information, Criticity.Warning, Criticity.Error].map(criticity => ({ value: criticity, text: AlertTools.criticityLabel(criticity) }))
+        ],
+        methodFilter: (value: Criticity, item: DeviceOrganisationAlert | null) => value === Criticity.None ? !item : item != null && item.criticity === value,
         sort: (a: DeviceOrganisationAlert, b: DeviceOrganisationAlert) => alphanumericSort(a?.criticity, b?.criticity)
       },
       subgroupings: {
-
         fixedFilters: subgroupingFilters.value,
-        methodFilterRaw: (value: string | null, item: DeviceOrganisationInfos) => {
-          if (!value) {
-            return item.subgroupings.length === 0;
-          }
-          return item.subgroupings.some(s => s.id === value);
-        },
-        sort: (a: any[], b: any[]) => a.length - b.length
+        methodFilterRaw: (value: string | null, item: DeviceOrganisationInfos) => value ? item.subgroupings.some(subgrouping => subgrouping.id === value) : item.subgroupings.length === 0,
+        sort: (a: unknown[], b: unknown[]) => a.length - b.length
       },
-      ...customProperties.value.reduce((acc, cp) => ({
-        ...acc,
-        [`meta.${cp.code}`]: {
-          fixedFilters: cp.useOnlyAllowedValues ? [{
-            value: (null as string | null),
-            text: "—"
-          }].concat(Object.keys(cp.allowedValues).map(av => ({
-            value: av,
-            text: av
-          }))): undefined,
-          methodFilterRaw: (value: any, item: DeviceOrganisationInfos) => {
-            if (cp.useOnlyAllowedValues) {
-              return (!Object.keys(cp.allowedValues).includes(item.meta[cp.code])) && !value || (item.meta[cp.code] ?? null) === value
-            }
-            return (item.meta[cp.code] ?? null) === value
-          },
-          sort: (a: string, b: string) => alphanumericSort(a, b)
-        }
-      }), {})
+      // En mode serveur, les valeurs du filtre des modèles viennent de la liste des modèles (D23).
+      ...(isClientMode ? {} : {
+        modelLabel: { fixedFilters: models.value.map(model => ({ value: model.id, text: model.label })) }
+      }),
+      ...Object.fromEntries(customProperties.value.map(property => [`meta.${property.code}`, {
+        fixedFilters: property.useOnlyAllowedValues
+          ? [{ value: null as string | null, text: "—" }, ...Object.keys(property.allowedValues).map(value => ({ value, text: value }))]
+          : null,
+        methodFilterRaw: (value: string | null, item: DeviceOrganisationInfos) => {
+          const meta = item.meta[property.code] ?? null;
+          if (property.useOnlyAllowedValues) {
+            return (!Object.keys(property.allowedValues).includes(item.meta[property.code]) && !value) || meta === value;
+          }
+          return meta === value;
+        },
+        sort: (a: string, b: string) => alphanumericSort(a, b)
+      }]))
     }));
 
-    const isSelected = (id: string): boolean => {
-      return props.modelValue.includes(id);
+    const tileWidth = computed((): number => TILE_WIDTH);
+
+    const tileHeight = computed((): number => TILE_HEIGHT);
+
+    const isSelected = (id: string): boolean => props.modelValue.includes(id);
+
+    const tileTo = (item: DeviceOrganisationInfos): RouteLocationRaw | null => props.itemTo ? props.itemTo(item) : null;
+
+    const onUpdateHeaders = (value: FSDataTableColumn[]): void => {
+      headers.value = value;
     };
 
-    onMounted((): void => {
-      getManyCustomProperties({
-        entities: [PropertyEntity.Device, PropertyEntity.DeviceOrganisation]
-      });
-    });
+    const onSearch = async (value: string | null): Promise<void> => {
+      await onUpdateSearch(value);
+    };
 
-    watch(() => props.deviceOrganisationFilters, (next, previous) => {
-      if ((!next && !previous) || !_.isEqual(next, previous)) {
-        getManyDeviceOrganisations(props.deviceOrganisationFilters);
+    const onFilters = async (value: Parameters<typeof onUpdateFilters>[0]): Promise<void> => {
+      await onUpdateFilters(value);
+    };
+
+    const onSortBy = async (value: FSDataTableOrder | null): Promise<void> => {
+      await onUpdateSortBy(value);
+    };
+
+    const onRange = async (range: VirtualRange): Promise<void> => {
+      await onUpdateRange(range);
+    };
+
+    // « Tout sélectionner » : en mode serveur, la liste demande d'abord les lignes qui lui manquent.
+    const onSelectAll = async (): Promise<void> => {
+      emit("update:modelValue", await selectAll());
+    };
+
+    // En mode serveur, la première requête attend la configuration, qui donne le tri enregistré (D37). En mode front,
+    // la liste est déjà en route : elle trie en mémoire.
+    const onConfigured = async (): Promise<void> => {
+      isConfigured.value = true;
+      if (!isClientMode) {
+        await load();
+      }
+    };
+
+    getManyCustomProperties({ entities: [PropertyEntity.Device, PropertyEntity.DeviceOrganisation] });
+    if (!isClientMode) {
+      getManyModels();
+    }
+
+    watch(() => props.groupBy, async (value) => {
+      await onUpdateGroupBy(value);
+    }, { immediate: true });
+
+    // De nouveaux filtres d'écran rechargent la liste. En mode front, la première fois aussi : elle n'attend pas la
+    // configuration ; en mode serveur, si : c'est `load:configuration` qui lance le premier chargement.
+    watch(() => props.deviceOrganisationFilters, async (next, previous) => {
+      const isFirst = previous === undefined;
+      if (isFirst ? isClientMode : isConfigured.value && !_.isEqual(next, previous)) {
+        await load();
       }
     }, { immediate: true });
 
+    // En mode serveur, « Connected only » est un filtre de l'API. En mode front, la liste le lit dans ce qu'elle a.
+    watch(() => props.connectedOnly, async () => {
+      if (!isClientMode && isConfigured.value) {
+        await load();
+      }
+    });
+
     return {
       props,
-      fetchingDeviceOrganisations,
-      fecthingCustomProperties,
-      deviceOrganisations,
-      connectivityColor,
-      connectivityIcon,
-      ConnectivityStatus,
+      table,
+      isClientMode,
+      items,
+      loading,
+      search,
+      filters,
+      sortBy,
       customProperties,
       subgroupingMap,
       headersOptions,
-      CardVariants,
+      tileWidth,
+      tileHeight,
+      ConnectivityStatus,
       ColorEnum,
-      isSelected
+      connectivityColor,
+      connectivityIcon,
+      isSelected,
+      tileTo,
+      onUpdateHeaders,
+      onSearch,
+      onFilters,
+      onSortBy,
+      onRange,
+      onSelectAll,
+      onConfigured
     };
   }
 });

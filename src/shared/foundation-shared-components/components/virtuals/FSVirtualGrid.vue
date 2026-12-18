@@ -40,7 +40,7 @@
           v-for="(header, col) in props.columns"
           :key="col"
           role="columnheader"
-          class="fs-virtual-grid__header-cell"
+          :class="headerClasses[col]"
           v-bind="headerAria[col]"
         >
           <slot
@@ -77,7 +77,7 @@
                 v-for="(column, col) in props.columns"
                 :key="col"
                 role="cell"
-                class="fs-virtual-grid__cell"
+                :class="cellClasses[col]"
               >
                 <slot
                   :name="`cell.${column.value}`"
@@ -304,6 +304,15 @@ export default defineComponent({
       "aria-busy": item.item == null
     })));
 
+    // Une colonne centrée l'est dans son en-tête et dans ses cellules.
+    const headerClasses = computed((): string[][] => props.columns.map(column => column.align === "center"
+      ? ["fs-virtual-grid__header-cell", "fs-virtual-grid__header-cell--center"]
+      : ["fs-virtual-grid__header-cell"]));
+
+    const cellClasses = computed((): string[][] => props.columns.map(column => column.align === "center"
+      ? ["fs-virtual-grid__cell", "fs-virtual-grid__cell--center"]
+      : ["fs-virtual-grid__cell"]));
+
     // Le sens du tri, sur l'en-tête de la seule colonne qui trie la liste.
     const headerAria = computed(() => props.columns.map(column => column.sort ? { "aria-sort": column.sort } : {}));
 
@@ -451,6 +460,8 @@ export default defineComponent({
       rowAria,
       ariaRowCount,
       headerAria,
+      headerClasses,
+      cellClasses,
       containerStyle,
       refresh,
       onScroll,

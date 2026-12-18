@@ -41,7 +41,7 @@
 </template>
 
 <script lang="ts">
-import { computed, defineComponent, ref, type PropType } from "vue";
+import { computed, defineComponent, ref, watch, type PropType } from "vue";
 
 import type { TableFilterOption } from "@dative-gpi/foundation-shared-components/composables";
 
@@ -68,10 +68,12 @@ export default defineComponent({
       required: true
     }
   },
+  // `update:expanded` : le menu s'ouvre ou se ferme.
   emits: {
-    "update:options": (options: TableFilterOption[]) => Array.isArray(options)
+    "update:options": (options: TableFilterOption[]) => Array.isArray(options),
+    "update:expanded": (expanded: boolean) => typeof expanded === "boolean"
   },
-  setup(props) {
+  setup(props, { emit }) {
     const expanded = ref(false);
 
     const checkedCount = computed((): number => props.options.filter(option => option.checked).length);
@@ -85,6 +87,10 @@ export default defineComponent({
         classNames.push("fs-virtual-table__button--open");
       }
       return classNames;
+    });
+
+    watch(expanded, (isExpanded) => {
+      emit("update:expanded", isExpanded);
     });
 
     return {

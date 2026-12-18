@@ -89,6 +89,13 @@
     transform: translateY(var(--fs-virtual-grid-offset));
 }
 
+// Une colonne centrée (image, icône).
+.fs-virtual-grid__header-cell--center,
+.fs-virtual-grid__cell--center {
+    justify-content: center;
+    text-align: center;
+}
+
 .fs-virtual-grid__row {
     position: absolute;
     left: 0;

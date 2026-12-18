@@ -167,6 +167,10 @@
     border-left: 1px solid var(--fs-virtual-table-strong-border-color);
 }
 
+.fs-virtual-table .fs-virtual-grid__header-cell--center .fs-virtual-table__header {
+    justify-content: center;
+}
+
 .fs-virtual-table .fs-virtual-grid__header-cell:first-child {
     justify-content: flex-end;
 }
@@ -217,6 +221,45 @@ button.fs-virtual-table__header-title {
     overflow: hidden;
     white-space: nowrap;
     text-overflow: ellipsis;
+}
+
+// Le contenu d'un slot de cellule, sans boîte à lui : il se place comme s'il était directement dans la cellule.
+.fs-virtual-table__slot {
+    display: contents;
+}
+
+// Le contenu d'une cellule rétrécit avec sa colonne au lieu d'être coupé net.
+.fs-virtual-table .fs-virtual-grid__cell > *,
+.fs-virtual-table__slot > * {
+    min-width: 0;
+    max-width: 100%;
+    flex-shrink: 1;
+}
+
+// Le texte simple d'une cellule (sans composant, pour la frappe, T3). `FSText` et `FSSpan` coupent déjà le leur par
+// « … » (`ellipsis`, vrai par défaut) : il leur suffit de pouvoir rétrécir.
+.fs-virtual-table .fs-virtual-grid__cell > .text-body {
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.fs-virtual-table .fs-virtual-grid__cell .fs-card,
+.fs-virtual-table .fs-virtual-grid__cell .fs-row {
+    min-width: 0;
+    max-width: 100%;
+}
+
+// Un chip rétrécit avant ceux qui le suivent (« +3 »), qui restent entiers.
+.fs-virtual-table .fs-virtual-grid__cell .fs-card-wrapper {
+    min-width: 0;
+    flex-shrink: 1;
+    overflow: hidden;
+}
+
+.fs-virtual-table .fs-virtual-grid__cell .fs-card-wrapper + .fs-card-wrapper {
+    flex-shrink: 0;
 }
 
 .fs-virtual-table .fs-virtual-grid__cell:first-child {
@@ -347,6 +390,12 @@ button.fs-virtual-table__header-title {
     color: inherit;
     background-color: transparent;
     text-align: left;
+}
+
+// La case d'une valeur n'est qu'une image : le clic, où qu'il tombe, va à la ligne qui la coche.
+.fs-table-menu__checkbox,
+.fs-table-menu__checkbox * {
+    pointer-events: none;
 }
 
 .fs-table-menu__option:hover {
