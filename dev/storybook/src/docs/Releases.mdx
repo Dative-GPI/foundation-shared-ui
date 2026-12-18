@@ -14,8 +14,8 @@ what it shows yet: check here since which version a prop, an event or a behaviou
 
 ### In progress: `FSVirtualTableUI`, the table that will replace `FSDataTableUI` ([#810](https://github.com/Dative-GPI/foundation-shared-ui/pull/810), [#811](https://github.com/Dative-GPI/foundation-shared-ui/pull/811), [#812](https://github.com/Dative-GPI/foundation-shared-ui/pull/812), [#816](https://github.com/Dative-GPI/foundation-shared-ui/pull/816), [#817](https://github.com/Dative-GPI/foundation-shared-ui/pull/817), [#818](https://github.com/Dative-GPI/foundation-shared-ui/pull/818), [#819](https://github.com/Dative-GPI/foundation-shared-ui/pull/819))
 
-Do not use it yet: no list uses it, and the pilot lists move to it in a later version. Keep using `FSDataTable`,
-`FSDataTableUI` and the `FSBase…List` components, which do not change.
+`FSBaseDeviceOrganisationsList` uses it (see below); the other `FSBase…List` components keep `FSDataTable` and
+`FSDataTableUI` until they move to it, one at a time.
 
 It is published so that it can be tried, in the story `Tests/VirtualTable/Simulator`: buttons play scenarios on a list
 of 2,000 devices loaded at once, or of 50,000 loaded by blocks of 100 as the user scrolls. The table shows the rows it is
@@ -84,12 +84,13 @@ with `FSDataIteratorItem` by default, without the `sneakyHeaders` columns, and t
 `Shared/Components/Lists/VirtualTable`, `…--groups`, `…--tiles`, and `Tests/VirtualTable/Simulator`,
 `…--saved-configuration`, `…--front-groups`, `…--server-groups`, `…--tiles`).
 
-The table follows the « Data display » mockup (Figma file Dative - UX/UI 2026). A column is filtered from the funnel
-of its header, or from the `Filter` button, which lists the filterable columns, then the values of one of them. The
+The table follows the « Data display » mockup (Figma file Dative - UX/UI 2026). In the table, a column is filtered from
+the funnel of its header, which shows how many values are checked. Tiles have no header: their `Filter` button lists
+the filterable columns, then the values of one of them, and the checked values are recalled under the search. The
 meaning of a filter changes: nothing checked shows every row, and checking values shows only their rows. A filter value
 is now `{ value, text, checked }` (`TableFilterOption`, in `@dative-gpi/foundation-shared-components/composables`),
-and `toFilters` receives the checked values. The checked values are recalled under the search, where a chip removes one
-and another clears them all. Tiles have a `Sort` button (column, then order), 348 px wide tiles by default
+and `toFilters` receives the checked values. In the recall, a chip removes one value and another clears them all.
+Tiles also have a `Sort` button (column, then order), 348 px wide tiles by default
 (`tileWidth`, `tileHeight`), and the table or tiles switch on the right of the toolbar. When every row is selected, a
 message replaces the column titles; the `N element(s) selected` line under the table is gone. A reload keeps the former
 rows under a thin blue line below the header. A group separator is 48 px high, a row 40: `FSVirtualGrid` takes an
@@ -149,6 +150,37 @@ checked filters of `FSVirtualTableUI`, and its table or tiles switch, use them (
   :borderColor="ColorEnum.Dark"
   :values="periods"
   v-model="period"
+/>
+```
+
+### `FSBaseDeviceOrganisationsList` uses the virtual table
+
+The device list is the first to move to `FSVirtualTable` (pilot list of the virtual tables). Its props stay, and the
+screens keep passing `tableCode`, `mode`, `disableTable`, `disableIterator`, `showSearch`, `selectable`, `singleSelect`,
+`itemTo`, `connectedOnly` and `deviceOrganisationFilters`. What changes for the user is the table itself: rows rendered
+only when visible, the filters and the tiles of the new design, filters where nothing checked shows every device.
+
+- **New prop `loadMode`**: `"client"` (default) loads every device in one request, as before; `"server"` asks for them
+  by blocks as the user scrolls (`skip`, `take`, `search`, `sortBy`, `sortDesc`, `modelsIds`, `seenOnly`) and counts
+  them with `useDeviceOrganisationsCount` (`GET device-organisations/count`, with the same filters). The API does not
+  have these yet: keep the default until it does. In server mode, only the label, code, model, article and manufacturer
+  sort, and only the model filters (`modelsIds`); « Connected only » sends `seenOnly`.
+- **New prop `groupBy`**: the column that groups the devices, which the list sorts first.
+- `itemTo` accepts `null` (no navigation), like `alertTo`.
+- `rowsPerPage` is gone with the pagination, and the slots `filter.connectivity-custom` and `filter.subgroupings-custom`
+  become `filter.connectivity` and `filter.subgroupings`, which show one value of the filter menu (`{ filter }`). The
+  `item.tile` slot receives `{ item, width, toggleSelect }`, without `index`.
+- `DeviceOrganisationFilters` gains `skip`, `take`, `sortBy`, `sortDesc` and `seenOnly`.
+
+Stories `Core/Components/Lists/Base Lists/BaseDeviceOrganisationsList`, `…--default` (one request, no `skip` nor `take`)
+and `…--server-mode` (blocks and count).
+
+```vue
+<FSBaseDeviceOrganisationsList
+  loadMode="server"
+  :tableCode="tableCode"
+  :deviceOrganisationFilters="filters"
+  v-model="selected"
 />
 ```
 
