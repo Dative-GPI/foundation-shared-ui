@@ -116,7 +116,7 @@
 
 <script lang="ts">
 import { ref, computed, defineComponent, watch, type PropType, type StyleValue } from "vue";
-import { useColors, useElementPosition, useVirtualAnchor, type VirtualScrollOptions } from "@dative-gpi/foundation-shared-components/composables";
+import { useColors, useElementPosition, useStickyOffset, useVirtualAnchor, type VirtualScrollOptions } from "@dative-gpi/foundation-shared-components/composables";
 import { ColorEnum } from "@dative-gpi/foundation-shared-components/models";
 import { axisLayout, indexesInWindow, placeItems, sizeToVar, varToSize, type VirtualGridColumn, type VirtualItemKey } from "@dative-gpi/foundation-shared-components/utils";
 
@@ -222,6 +222,7 @@ export default defineComponent({
     const scrollbarSyncedScrollLeft = ref<number | null>(null);
 
     const { top, scrollTop, scrollLeft, refresh, onScroll, viewportTop, viewportBottom, width } = useElementPosition(root, [".fs-fade-out", ...props.scrollableParentSelectors]);
+    const stickyOffset = useStickyOffset();
     const { anchor, anchorBox, anchorStyle, scrollToBox } = useVirtualAnchor("vertical");
 
     // Sans hauteur, la grille prend la hauteur de toutes ses lignes et défile avec la page ou le FSFadeOut parent.
@@ -230,6 +231,14 @@ export default defineComponent({
     // y apparaît : ni l'en-tête ni la barre ne bougent pendant le défilement vertical, aucun JS ne les replace.
     // Avec une hauteur, elle défile elle-même : l'en-tête est collé en haut de son propre défilement.
     const followsParentScroll = computed((): boolean => props.height == null);
+    // Sans `topOffset`, l'en-tête se colle sous ce qui reste collé en haut du parent qui défile (le titre d'une vue).
+    // Une grille qui défile seule (`height`) colle le sien en haut de son propre défilement.
+    const actualTopOffset = computed((): number => {
+      if (props.topOffset != null) {
+        return varToSize(props.topOffset);
+      }
+      return followsParentScroll.value ? stickyOffset.value : 0;
+    });
 
     const rowSize = computed((): number => varToSize(props.rowHeight) + varToSize(props.gap));
 
@@ -344,7 +353,7 @@ export default defineComponent({
     });
 
     const containerStyle = computed(() : StyleValue => ({
-      "--fs-virtual-grid-sticky-top": sizeToVar(varToSize(props.topOffset)),
+      "--fs-virtual-grid-sticky-top": sizeToVar(actualTopOffset.value),
       "--fs-virtual-grid-width": sizeToVar(columnsWidth.value.reduce((acc, size) => acc + size, 0) + Math.max(0, props.columns.length - 1) * varToSize(props.gap)),
       "--fs-virtual-grid-row-height": sizeToVar(props.rowHeight),
       "--fs-virtual-grid-template-columns": columnsWidth.value.map(size => sizeToVar(size)).join(" "),
@@ -365,7 +374,7 @@ export default defineComponent({
       const rootElement = root.value.$el as HTMLElement;
       const stageElement = container.value.$el as HTMLElement;
       const scroller = rootElement.parentElement?.closest([".fs-fade-out", ...props.scrollableParentSelectors].join(", "));
-      const available = (scroller ? scroller.clientHeight : window.innerHeight) - varToSize(props.topOffset);
+      const available = (scroller ? scroller.clientHeight : window.innerHeight) - actualTopOffset.value;
 
       scrollbarHeight.value = scrollbar.value ? (scrollbar.value.$el as HTMLElement).offsetHeight : 0;
       stageHeight.value = Math.max(0, Math.min(totalHeight.value, available));
@@ -414,7 +423,7 @@ export default defineComponent({
         y: headerSize.value + layout.value.start(index),
         width: 1,
         height: layout.value.size(index),
-        scrollMarginTop: headerSize.value + (followsParentScroll.value ? varToSize(props.topOffset) : 0)
+        scrollMarginTop: headerSize.value + (followsParentScroll.value ? actualTopOffset.value : 0)
       }, options);
     };
 
@@ -436,7 +445,7 @@ export default defineComponent({
 
     // Après le rendu : la barre est affichée ou masquée, et mesurable. Avant l'affichage quand même :
     // Vue enchaîne le rendu du décalage dans le même passage.
-    watch([top, viewportTop, viewportBottom, totalHeight, horizontalOverflow], syncStage, { flush: "post" });
+    watch([top, viewportTop, viewportBottom, totalHeight, horizontalOverflow, actualTopOffset], syncStage, { flush: "post" });
 
     // Les deux bornes sont comparées : un défilement de quelques pixels, qui rend les mêmes lignes, ne lève rien.
     watch([() => renderedRange.value.first, () => renderedRange.value.end], ([first, end]) => emit("update:range", { first, end }));

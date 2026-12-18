@@ -12,6 +12,7 @@ export * from "./useMapLayers";
 export * from "./useRules";
 export * from "./useServerTable";
 export * from "./useSlots";
+export * from "./useStickyOffset";
 export * from "./useTableBlocks";
 export * from "./useTableColumns";
 export * from "./useTableGroups";

@@ -178,7 +178,7 @@ export const InEntityView: Story = {
     await userEvent.click(canvas.getByRole("button", { name: "Remove" }));
     await waitFor(() => expect(rendersDownToVisibleBottom(list, items())).toBe(true));
 
-    // La vue défile au-delà du haut de la liste : l'en-tête reste visible sous le titre collé, grâce à `topOffset`.
+    // La vue défile au-delà du haut de la liste : l'en-tête reste visible sous le titre collé, que la vue lui donne.
     const view = canvasElement.querySelector(".fs-fade-out") as HTMLElement;
     view.scrollTop = list.offsetTop + 2000;
     const header = list.querySelector(".fs-virtual-grid__header") as HTMLElement;

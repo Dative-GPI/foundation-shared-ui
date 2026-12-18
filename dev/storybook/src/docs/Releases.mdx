@@ -284,6 +284,18 @@ The type of its `columns`, `VirtualGridColumn`, is exported from `@dative-gpi/fo
 `useElementPosition` and `useVirtualAnchor` (`@dative-gpi/foundation-shared-components/composables`) and the
 `utils/virtuals` functions are exported for these components. Nothing to do: no application uses them yet.
 
+### The header of `FSVirtualGrid` sticks under the title of a view
+
+In an `FSEntityView` or an `FSSimpleView`, the title and the toolbar stay at the top when the page scrolls. The header of
+an `FSVirtualGrid` that scrolls with the page now sticks below them, without a `topOffset`: the view measures what stays
+at the top and gives it to its content. A `topOffset` you pass still wins, and a grid with a `height`, or inside an
+`FSFadeOut` of its own, keeps its header at the top of its own scroll. Stories `…-virtualgrid--in-entity-view` and
+`Tests/VirtualTable/Pages` (a device page with tabs, the devices page).
+
+Nothing to do in an application. A `topOffset` written to sit under the title of a view (`[152, 140]`) can go. Behind
+it, `FSFadeOut` takes a `stickyOffset` (default `0`) that it gives to what scrolls in it; `useStickyHeight`,
+`useStickyOffset` and `provideStickyOffset` are exported from `@dative-gpi/foundation-shared-components/composables`.
+
 ### `FSFadeOut` no longer fades its edges ([#591](https://github.com/Dative-GPI/foundation-shared-ui/pull/591))
 
 - The content no longer fades out at the top and bottom edges: the mask is gone. `disableTopMask`, `disableBottomMask`
