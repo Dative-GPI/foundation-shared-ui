@@ -304,13 +304,17 @@ no longer at each scroll event: their content, and the components of their cells
 An `FSVirtualGrid` that scrolls with the page or an `FSFadeOut` no longer moves its rows in JavaScript after each scroll
 event, one frame or more behind the page: they sit at their place in its whole height, and the browser scrolls them with
 the page. Its header is out of the area that scrolls sideways, and stays at the top in CSS (`position: sticky`); it
-follows the sideways scroll of the rows. In Storybook, on the device list, a scroll step of 4 px takes 1.7 ms of script
-instead of 4.1, and a new row 5.8 ms instead of 8.2; above all, this work no longer holds the rows back.
+follows the sideways scroll of the rows. Each row of the grid is a component of its own: when a row comes in or goes out,
+the others, which did not change, are not rendered again. In Storybook, on the device list, a scroll step of 4 px takes
+1.4 ms of script instead of 4.1, and a new row about 5 ms instead of 8.2; above all, this work no longer holds the rows
+back.
 
 An image in a virtual list (`FSImage`, `FSImageUI`) loads as soon as its row is rendered, ahead and out of the screen,
-instead of waiting to be on screen (`eager` of `v-img`): after a scroll of 10 rows, the 20 images on screen are shown,
-against 11 before. Elsewhere, an image still loads when it shows. `provideEagerImages` and `useEagerImages`
-(`@dative-gpi/foundation-shared-components/composables`) carry this to the images of a list.
+instead of waiting to be on screen (`eager` of `v-img`), and shows without fading in: a row that comes on screen already
+has its image, where a white square filled in over 0.3 s. Tiles are rendered two rows ahead, rows of a table ten. After
+a scroll of half a screen, no image on screen is white, in a table or in tiles. Elsewhere, an image still loads when it
+shows, and fades in. `provideEagerImages` and `useEagerImages` (`@dative-gpi/foundation-shared-components/composables`)
+carry this to the images of a list.
 
 `FSBadge` takes a `dot`: a dot alone, without text, at the top right corner of its content (story
 `Shared/Components/Badge`, `…--dot`).
