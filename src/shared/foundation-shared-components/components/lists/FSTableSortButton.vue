@@ -1,5 +1,6 @@
 <template>
   <FSMenu
+    scrollStrategy="reposition"
     :closeOnContentClick="false"
     v-model="expanded"
   >

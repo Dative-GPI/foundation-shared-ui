@@ -144,6 +144,7 @@
       :columns="gridColumns"
       :rowHeight="props.rowHeight"
       :itemHeight="rowHeightOf"
+      :bufferHeight="bufferHeight"
       :height="props.height"
       :aria-busy="props.loading"
       @update:range="onUpdateRange"
@@ -328,8 +329,8 @@
         </template>
       </template>
       <!--
-        Du texte, sans composant : chaque nouvel écran de lignes (recherche, saut) en monte des centaines. Une colonne qui a
-        son slot n'affiche que lui, même vide, dans un élément : sinon la grille afficherait la valeur brute (un objet).
+        Le texte d'une cellule passe par `FSText`, comme toute la lib : même police, coupé par « … ». Une colonne qui a son
+        slot n'affiche que lui, même vide, dans un élément : sinon la grille afficherait la valeur brute (un objet).
       -->
       <template
         v-for="column in cellColumns"
@@ -344,12 +345,12 @@
             v-bind="{ item }"
           />
         </span>
-        <span
+        <FSText
           v-else
-          class="text-body"
+          :key="column.value"
         >
           {{ item[column.value] }}
-        </span>
+        </FSText>
       </template>
       <template
         #[selectionCellSlot]="{ item }"
@@ -504,6 +505,9 @@ const SORTS = {
   desc: { sort: "descending", sortIcon: "mdi-arrow-down" },
   none: { sort: null, sortIcon: "mdi-swap-vertical" }
 } as const;
+
+// Les lignes rendues d'avance, de part et d'autre de l'écran.
+const BUFFER_ROWS = 10;
 
 // Une ligne fait 40 px, le séparateur d'un groupe 48 (maquette « Table separator »).
 const GROUP_HEIGHT = 48;
@@ -732,6 +736,10 @@ export default defineComponent({
     // Le sens du tri d'une colonne, `none` si la liste n'est pas triée par elle.
     const orderOf = (key: string): keyof typeof SORTS => props.sortBy?.key === key && props.sortBy.order ? props.sortBy.order : "none";
 
+    // Dix lignes rendues d'avance, au-dessus et au-dessous de l'écran : une ligne qui apparaît (ses images, ses
+    // composants) le fait hors de l'écran, sans clignoter au moindre défilement.
+    const bufferHeight = computed((): number => props.rowHeight * BUFFER_ROWS);
+
     // Un séparateur de groupe est plus haut qu'une ligne.
     const rowHeightOf = (row: unknown): number => isGroupRow(row) ? GROUP_HEIGHT : props.rowHeight;
 
@@ -745,6 +753,15 @@ export default defineComponent({
       }
       else {
         await wrap.value?.scrollToIndex(index, options);
+      }
+    };
+
+    // Ramène en haut de la liste, si elle n'y est pas déjà : un défilement fermerait le menu de filtre encore ouvert et
+    // cacherait la barre d'outils sans raison.
+    const scrollToStart = async (): Promise<void> => {
+      const isAtTop = isTable.value ? grid.value?.isAtTop() : wrap.value?.isAtTop();
+      if (!isAtTop) {
+        await scrollToIndex(0);
       }
     };
 
@@ -764,12 +781,12 @@ export default defineComponent({
     // Une recherche, un filtre ou un tri changé par l'utilisateur ramène en haut de la liste.
     const onUpdateSearch = async (value: string | null): Promise<void> => {
       emit("update:search", value);
-      await scrollToIndex(0);
+      await scrollToStart();
     };
 
     const onUpdateFilter = async (key: string, values: TableFilterOption[]): Promise<void> => {
       emit("update:filters", { ...props.filters, [key]: values });
-      await scrollToIndex(0);
+      await scrollToStart();
     };
 
     const onUncheck = async (key: string, value: unknown): Promise<void> => {
@@ -778,7 +795,7 @@ export default defineComponent({
 
     const onResetFilters = async (): Promise<void> => {
       emit("update:filters", _.mapValues(props.filters, values => values.map(value => ({ ...value, checked: false }))));
-      await scrollToIndex(0);
+      await scrollToStart();
     };
 
     // Un clic sur une colonne la trie dans l'ordre croissant, puis décroissant, puis retire le tri.
@@ -792,13 +809,13 @@ export default defineComponent({
       else {
         emit("update:sortBy", null);
       }
-      await scrollToIndex(0);
+      await scrollToStart();
     };
 
     // Le tri choisi dans le menu « Trier » des tuiles.
     const onUpdateSortBy = async (value: FSDataTableOrder | null): Promise<void> => {
       emit("update:sortBy", value);
-      await scrollToIndex(0);
+      await scrollToStart();
     };
 
     // Cocher une ligne l'ajoute à la sélection, ou la remplace quand on n'en sélectionne qu'une. La décocher l'en retire.
@@ -894,6 +911,7 @@ export default defineComponent({
       showNoData,
       isGroupRow,
       rowHeightOf,
+      bufferHeight,
       scrollToIndex,
       onUpdateRange,
       onUpdateTilesRange,
