@@ -6,6 +6,10 @@
     :aria-label="props.title"
     :style="tableStyles"
   >
+    <!-- Ce qui précède le filtre dans un menu qui fait plus que filtrer : le sens du tri d'une colonne en icône. -->
+    <slot
+      name="before"
+    />
     <FSRow
       class="fs-table-menu__title"
       :wrap="false"

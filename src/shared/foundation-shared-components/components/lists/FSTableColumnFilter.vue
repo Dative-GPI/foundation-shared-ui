@@ -7,19 +7,7 @@
     <template
       #activator="{ props: activatorProps }"
     >
-      <!-- Une colonne en icône seule n'a la place que de l'entonnoir : gris au repos, bleu quand il filtre. -->
       <FSButton
-        v-if="props.variant === 'icon'"
-        class="fs-table-header-control"
-        variant="icon"
-        icon="mdi-filter-outline"
-        :iconSize="12"
-        :color="iconColor"
-        :aria-label="$tr('data-table.filter-column', 'Filter {0}', props.title)"
-        v-bind="activatorProps"
-      />
-      <FSButton
-        v-else
         padding="2px 3px"
         :variant="buttonVariant"
         :color="buttonColor"
@@ -81,8 +69,7 @@ import FSIcon from "@dative-gpi/foundation-shared-components/components/FSIcon.v
 import FSMenu from "@dative-gpi/foundation-shared-components/components/FSMenu.vue";
 
 // L'entonnoir d'une colonne de table (maquette « Table header ») : gris sur le fond de l'en-tête, sur fond gris quand son
-// menu est ouvert, en bleu avec le nombre de valeurs cochées quand il filtre. En variante `icon`, pour une colonne en icône
-// seule, l'entonnoir seul : gris au repos, bleu quand il filtre (maquette « Étape 1 · Repos »).
+// menu est ouvert, en bleu avec le nombre de valeurs cochées quand il filtre.
 export default defineComponent({
   name: "FSTableColumnFilter",
   components: {
@@ -100,11 +87,6 @@ export default defineComponent({
     options: {
       type: Array as PropType<TableFilterOption[]>,
       required: true
-    },
-    variant: {
-      type: String as PropType<"button" | "icon">,
-      required: false,
-      default: "button"
     }
   },
   emits: {
@@ -135,8 +117,14 @@ export default defineComponent({
       return expanded.value ? lights.dark : ColorEnum.Background;
     });
 
-    // Gris au repos (« Black/Light » de la maquette), bleu quand des valeurs sont cochées.
-    const iconColor = computed((): ColorBase => checkedCount.value > 0 ? ColorEnum.Primary : darks.soft);
+    // Gris clair au repos (« White/Dark » de la maquette), bleu quand des valeurs sont cochées. Menu ouvert, sur le fond
+    // gris du bouton, il fonce (« Black/Light »).
+    const iconColor = computed((): ColorBase => {
+      if (checkedCount.value > 0) {
+        return ColorEnum.Primary;
+      }
+      return expanded.value ? darks.soft : lights.dark;
+    });
 
     return {
       props,

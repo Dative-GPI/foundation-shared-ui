@@ -217,3 +217,11 @@ $nthOverlay: 25;
     min-width: 16px !important;
     height: 16px !important;
 }
+
+// Un badge en point seul (`dot` de FSBadge) garde la taille de Vuetify : un rond de 9 px, sans contenu.
+.v-badge--dot .v-badge__badge {
+    padding: 0 !important;
+    min-width: 0 !important;
+    width: 9px;
+    height: 9px !important;
+}
