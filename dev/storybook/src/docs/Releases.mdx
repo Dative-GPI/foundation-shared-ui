@@ -118,13 +118,14 @@ const table = useServerTable(useDevices, countMany, () => headers.value, {
 />
 ```
 
-### `FSChip` takes a `padding`, `FSOptionGroup` a `borderColor` ([#819](https://github.com/Dative-GPI/foundation-shared-ui/pull/819))
+### `FSChip` takes a `padding` and a `borderColor`, `FSOptionGroup` a `borderColor` ([#819](https://github.com/Dative-GPI/foundation-shared-ui/pull/819))
 
 `FSChip` takes the space between its edge and its content (`padding`, `"2px 20px"` by default, as before), for example
-less on the side of an icon. `FSOptionGroup` takes the color of its frame (`borderColor`, the light grey of the theme
-by default, as before). Nothing to do. The chips that recall the checked filters of `FSVirtualTableUI`, and its table
-or tiles switch, use them (stories `Shared/Components/Chip`, `…--variations`, and `Shared/Components/OptionGroup`,
-`…--variations`).
+less on the side of an icon, and the color of its outline (`borderColor`, the one of its variant by default, as
+before; it does not apply to a clickable `standard` chip in Light or Dark). `FSOptionGroup` takes the color of its
+frame (`borderColor`, the light grey of the theme by default, as before). Nothing to do. The chips that recall the
+checked filters of `FSVirtualTableUI`, and its table or tiles switch, use them (stories `Shared/Components/Chip`,
+`…--variations`, and `Shared/Components/OptionGroup`, `…--variations`).
 
 ```vue
 <FSChip
@@ -132,7 +133,17 @@ or tiles switch, use them (stories `Shared/Components/Chip`, `…--variations`, 
   padding="0 8px 0 16px"
   :color="ColorEnum.Light"
   :label="model.label"
+  :aria-label="$tr('ui.common.remove-value', 'Remove {0}', model.label)"
   @click="onRemove(model.id)"
+/>
+<FSChip
+  prependIcon="mdi-close"
+  padding="0 16px 0 8px"
+  variant="background"
+  :color="ColorEnum.Light"
+  :borderColor="ColorEnum.Dark"
+  :label="$tr('ui.common.clear-filters', 'Clear filters')"
+  @click="onClear"
 />
 <FSOptionGroup
   :borderColor="ColorEnum.Dark"

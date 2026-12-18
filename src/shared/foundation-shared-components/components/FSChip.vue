@@ -3,6 +3,7 @@
     class="fs-chip"
     :padding="props.padding"
     :borderRadius="50"
+    :borderColor="props.borderColor"
     :color="props.color"
     :variant="props.variant"
     :height="props.height"
@@ -107,6 +108,13 @@ export default defineComponent({
       type: [Array, String] as PropType<ColorBase | ColorBase[]>,
       required: false,
       default: ColorEnum.Primary
+    },
+    // La couleur du contour ; sans elle, celle de la variante. FSCard l'ignore pour un chip `standard` cliquable en
+    // Light ou Dark, qui garde le gris de ses boutons.
+    borderColor: {
+      type: String as PropType<ColorBase | null>,
+      required: false,
+      default: null
     },
     align: {
       type: String as PropType<"top-left" | "top-center" | "top-right" | "center-left" | "center-center" | "center-right" | "bottom-left" | "bottom-center" | "bottom-right">,
