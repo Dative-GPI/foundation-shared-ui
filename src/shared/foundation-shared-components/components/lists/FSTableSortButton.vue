@@ -6,20 +6,13 @@
     <template
       #activator="{ props: activatorProps }"
     >
-      <button
-        type="button"
-        :class="classes"
+      <FSButton
+        :prependIcon="sortIcon"
+        :variant="buttonVariant"
+        :color="buttonColor"
+        :label="$tr('data-table.sort', 'Sort')"
         v-bind="activatorProps"
-      >
-        <FSIcon>
-          {{ sortIcon }}
-        </FSIcon>
-        <span
-          class="text-body"
-        >
-          {{ $tr("data-table.sort", "Sort") }}
-        </span>
-      </button>
+      />
     </template>
     <FSCol
       class="fs-table-menu"
@@ -33,53 +26,72 @@
       >
         {{ $tr("data-table.sort-by", "Sort by") }}
       </span>
-      <button
+      <FSCard
         v-for="column in columnChoices"
         :key="column.key"
-        type="button"
         role="menuitemradio"
+        padding="6px 8px"
+        width="100%"
+        :variant="column.variant"
+        :color="ColorEnum.Light"
+        :border="false"
         :aria-checked="column.isActive"
-        :class="column.classes"
         @click="onSortBy(column.key)"
       >
-        <FSIcon
-          class="fs-table-menu__mark"
+        <FSRow
+          align="center-left"
+          :wrap="false"
         >
-          mdi-check
-        </FSIcon>
-        <span
-          class="text-body"
-        >
-          {{ column.title }}
-        </span>
-      </button>
+          <FSIcon
+            :class="column.markClasses"
+          >
+            mdi-check
+          </FSIcon>
+          <span
+            class="text-body"
+          >
+            {{ column.title }}
+          </span>
+        </FSRow>
+      </FSCard>
       <FSDivider />
       <span
         class="fs-table-menu__heading text-overline"
       >
         {{ $tr("data-table.sort-order", "Sort order") }}
       </span>
-      <button
+      <!-- Sans colonne choisie, le sens ne trie rien : désactivé, il est grisé et n'est plus un bouton. -->
+      <FSCard
         v-for="order in orderChoices"
         :key="order.order"
-        type="button"
         role="menuitemradio"
+        padding="6px 8px"
+        width="100%"
+        :variant="order.variant"
+        :color="ColorEnum.Light"
+        :border="false"
+        :clickable="true"
+        :disabled="isOrderDisabled"
         :aria-checked="order.isActive"
-        :class="order.classes"
-        :disabled="!props.sortBy"
+        :aria-disabled="isOrderDisabled"
         @click="onOrder(order.order)"
       >
-        <FSIcon
-          class="fs-table-menu__mark"
+        <FSRow
+          align="center-left"
+          :wrap="false"
         >
-          mdi-check
-        </FSIcon>
-        <span
-          class="text-body"
-        >
-          {{ order.title }}
-        </span>
-      </button>
+          <FSIcon
+            :class="order.markClasses"
+          >
+            mdi-check
+          </FSIcon>
+          <span
+            class="text-body"
+          >
+            {{ order.title }}
+          </span>
+        </FSRow>
+      </FSCard>
     </FSCol>
   </FSMenu>
 </template>
@@ -89,13 +101,16 @@ import { computed, defineComponent, ref, type PropType } from "vue";
 
 import { useTranslations as useTranslationsProvider } from "@dative-gpi/bones-ui/composables";
 
-import type { FSDataTableOrder } from "@dative-gpi/foundation-shared-components/models";
-import { useTableStyles } from "@dative-gpi/foundation-shared-components/composables";
+import { ColorEnum, type ColorBase, type FSDataTableOrder } from "@dative-gpi/foundation-shared-components/models";
+import { useColors, useTableStyles } from "@dative-gpi/foundation-shared-components/composables";
 
 import FSDivider from "@dative-gpi/foundation-shared-components/components/FSDivider.vue";
+import FSButton from "@dative-gpi/foundation-shared-components/components/FSButton.vue";
+import FSCard from "@dative-gpi/foundation-shared-components/components/FSCard.vue";
 import FSIcon from "@dative-gpi/foundation-shared-components/components/FSIcon.vue";
 import FSMenu from "@dative-gpi/foundation-shared-components/components/FSMenu.vue";
 import FSCol from "@dative-gpi/foundation-shared-components/components/FSCol.vue";
+import FSRow from "@dative-gpi/foundation-shared-components/components/FSRow.vue";
 
 /** Une colonne qui trie la liste : sa clé et son titre. */
 export interface TableSortColumn {
@@ -103,7 +118,11 @@ export interface TableSortColumn {
   title: string;
 }
 
-const choiceClasses = (isActive: boolean): string[] => isActive ? ["fs-table-menu__choice", "fs-table-menu__choice--active"] : ["fs-table-menu__choice"];
+// Un choix coché sur fond gris, avec la marque devant lui ; les autres gardent la place de la marque.
+const choiceStyle = (isActive: boolean) => ({
+  variant: isActive ? "full" as const : "background" as const,
+  markClasses: isActive ? ["fs-table-menu__mark", "fs-table-menu__mark--checked"] : ["fs-table-menu__mark"]
+});
 
 // Le bouton « Trier » des tuiles (maquette « Tri des tuiles ») : la colonne qui trie la liste, puis le sens. Choisir
 // une colonne trie dans l'ordre croissant ; la choisir de nouveau retire le tri.
@@ -111,9 +130,12 @@ export default defineComponent({
   name: "FSTableSortButton",
   components: {
     FSDivider,
+    FSButton,
+    FSCard,
     FSIcon,
     FSMenu,
-    FSCol
+    FSCol,
+    FSRow
   },
   props: {
     columns: {
@@ -132,6 +154,9 @@ export default defineComponent({
   setup(props, { emit }) {
     const { tableStyles } = useTableStyles();
     const { $tr } = useTranslationsProvider();
+    const { getColors } = useColors();
+
+    const lights = getColors(ColorEnum.Light);
 
     const expanded = ref(false);
 
@@ -146,7 +171,7 @@ export default defineComponent({
 
     const columnChoices = computed(() => props.columns.map((column) => {
       const isActive = isSorted.value && props.sortBy?.key === column.key;
-      return { ...column, isActive, classes: choiceClasses(isActive) };
+      return { ...column, isActive, ...choiceStyle(isActive) };
     }));
 
     const orderChoices = computed(() => [
@@ -154,16 +179,15 @@ export default defineComponent({
       { order: "desc" as const, title: $tr("data-table.sort-desc", "From Z to A") }
     ].map((choice) => {
       const isActive = isSorted.value && props.sortBy?.order === choice.order;
-      return { ...choice, isActive, classes: choiceClasses(isActive) };
+      return { ...choice, isActive, ...choiceStyle(isActive) };
     }));
 
-    const classes = computed((): string[] => {
-      const classNames = ["fs-virtual-table__button"];
-      if (expanded.value) {
-        classNames.push("fs-virtual-table__button--open");
-      }
-      return classNames;
-    });
+    const isOrderDisabled = computed((): boolean => props.sortBy == null);
+
+    // Sur fond gris quand le menu est ouvert.
+    const buttonVariant = computed((): "standard" | "full" => expanded.value ? "full" : "standard");
+
+    const buttonColor = computed((): ColorBase => expanded.value ? lights.dark : ColorEnum.Light);
 
     const onSortBy = (key: string): void => {
       if (isSorted.value && props.sortBy?.key === key) {
@@ -182,12 +206,15 @@ export default defineComponent({
 
     return {
       props,
+      ColorEnum,
       tableStyles,
       expanded,
       sortIcon,
       columnChoices,
       orderChoices,
-      classes,
+      isOrderDisabled,
+      buttonVariant,
+      buttonColor,
       onSortBy,
       onOrder
     };
