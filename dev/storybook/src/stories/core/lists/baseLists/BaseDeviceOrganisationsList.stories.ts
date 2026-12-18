@@ -29,6 +29,9 @@ const meta: Meta<typeof FSBaseDeviceOrganisationsList> = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
+// 500 équipements, que les mocks donnent pour ce lieu : de quoi voir défiler, filtrer et trier la liste.
+const MANY_DEVICES = { locationId: "storybook-500-devices" };
+
 const render: Story["render"] = (args) => ({
   components: { FSBaseDeviceOrganisationsList },
   setup() {
@@ -50,7 +53,8 @@ const COUNT_REQUEST = /\/device-organisations\/count/;
 export const Default: Story = {
   args: {
     modelValue: [],
-    tableCode: "devices1"
+    tableCode: "devices1",
+    deviceOrganisationFilters: MANY_DEVICES
   },
   render,
   play: async ({ canvas }) => {
@@ -59,19 +63,20 @@ export const Default: Story = {
   }
 };
 
-// Avec `loadMode="server"`, la liste demande ses équipements par blocs (`skip`, `take`) et leur nombre à part, une fois
-// la configuration de la table chargée (CA-14, D37).
+// Avec `loadMode="server"`, la liste demande ses équipements par blocs de 200 (`skip`, `take`) et leur nombre à part,
+// une fois la configuration de la table chargée (CA-14, D37). Les deux premiers blocs partent ensemble.
 export const ServerMode: Story = {
   args: {
     modelValue: [],
     tableCode: "devices2",
     loadMode: "server",
+    deviceOrganisationFilters: MANY_DEVICES,
     defaultMode: "table"
   },
   render,
   play: async ({ canvas }) => {
     await canvas.findByText(DEVICEORGANISATIONS[0].label, {}, { timeout: 5000 });
-    await waitFor(() => expect(requestedUrls(DEVICES_REQUEST).some(url => /skip=0&take=200/.test(url))).toBe(true), { timeout: 5000 });
+    await waitFor(() => expect(requestedUrls(DEVICES_REQUEST).some(url => /skip=0&take=400/.test(url))).toBe(true), { timeout: 5000 });
     await waitFor(() => expect(requestedUrls(COUNT_REQUEST).length).toBeGreaterThan(0), { timeout: 5000 });
   }
 };

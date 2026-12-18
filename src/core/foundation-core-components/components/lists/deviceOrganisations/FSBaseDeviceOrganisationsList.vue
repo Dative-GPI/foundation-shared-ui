@@ -270,6 +270,10 @@ const SERVER_FILTERABLE_COLUMNS = ["modelLabel"];
 const IMAGE_COLUMN_WIDTH = 56;
 const ICON_COLUMN_WIDTH = 104;
 
+// En mode serveur, des blocs de 200 équipements : moins de requêtes pendant la lecture d'une longue liste (D26 laisse
+// la taille à chaque liste).
+const SERVER_BLOCK_SIZE = 200;
+
 // La taille d'une tuile d'équipement (`FSDeviceOrganisationTileUI`), toutes de la même hauteur dans la liste.
 const TILE_WIDTH = 352;
 const TILE_HEIGHT = 170;
@@ -406,7 +410,7 @@ export default defineComponent({
 
     // En mode serveur, la table crée une instance par bloc ; les sous-groupes ne se filtrent pas.
     const useBlocksTable = () => ({
-      ...useServerTable(useDeviceOrganisations, countMany, () => tableHeaders.value, { toFilters }),
+      ...useServerTable(useDeviceOrganisations, countMany, () => tableHeaders.value, { toFilters, blockSize: SERVER_BLOCK_SIZE }),
       subgroupings: computed((): SubgroupingInfos[] => [])
     });
 
