@@ -99,6 +99,12 @@ rows under a thin blue line below the header. A group separator is 48 px high, a
 `Tests/VirtualTable/Simulator`, `…--filter-menus`). Its buttons, links, chips and switch are components of the lib
 (`FSButton`, `FSLink`, `FSChip`, `FSOptionGroup`, `FSCard`).
 
+A column can show an icon instead of its text in the header (`icon: "mdi-wifi"`, in the `headersOptions` of the list):
+the icon, the name of the column in a tooltip, then its funnel and its sort arrow stacked beside it, grey at rest and
+blue when they are active (story `…--icon-columns`). Its text stays its name: read by screen readers, and listed by the
+sort and filter menus of the tiles. `FSTableColumnFilter` takes a `variant`, `"button"` (default) or `"icon"` for these
+columns. In the other columns, the funnel and the sort arrows are grey at rest, and a sorted column has a blue arrow.
+
 Checking a filter value keeps its menu open, to check the next one: the table goes back to its first row only when it is
 not already in view, and its menus follow the page when it scrolls instead of closing (story
 `…--filters-in-page`). Ten rows are rendered above and below the screen, and plain cells are `FSText`.
@@ -175,6 +181,8 @@ only when visible, the filters and the tiles of the new design, filters where no
   become `filter.connectivity` and `filter.subgroupings`, which show one value of the filter menu (`{ filter }`). The
   `item.tile` slot receives `{ item, width, toggleSelect }`, without `index`.
 - `DeviceOrganisationFilters` gains `skip`, `take`, `sortBy`, `sortDesc` and `seenOnly`.
+- The image, connectivity and alerts columns show their icon (`icon`), and the last two their funnel and sort arrow
+  stacked beside it, in 80 px.
 
 Stories `Core/Components/Lists/Base Lists/BaseDeviceOrganisationsList`, `…--default` (one request, no `skip` nor `take`)
 and `…--server-mode` (blocks and count).

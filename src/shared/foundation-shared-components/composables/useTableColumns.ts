@@ -7,9 +7,11 @@ type ShownColumn = FSDataTableColumn & { value: string };
 
 /**
  * Une colonne affichée : celle de la grille, le nom du slot de ses cellules, dans la grille et dans la table, celui de son
- * en-tête, si elle se trie, et si elle est la première ou la dernière (elle ne se déplace pas au-delà).
+ * en-tête, l'icône qui remplace son texte dans l'en-tête, si elle se trie, et si elle est la première ou la dernière (elle
+ * ne se déplace pas au-delà).
  */
 export interface TableColumn extends VirtualGridColumn {
+  icon: string | null;
   cellSlot: string;
   itemSlot: string;
   headerSlot: string;
@@ -35,6 +37,7 @@ export const useTableColumns = (headers: () => FSDataTableColumn[]) => {
     width: header.width,
     grow: header.width == null,
     align: header.align ?? "start",
+    icon: header.icon ?? null,
     cellSlot: `cell.${header.value}`,
     itemSlot: `item.${header.value}`,
     headerSlot: `header.${header.value}`,

@@ -24,6 +24,11 @@ export interface FSDataTableColumn {
   // Le contenu de l'en-tête et des cellules dans `FSVirtualTableUI` : au début (par défaut), ou centré (image, icône).
   align?: "start" | "center" | null;
 
+  // L'icône qui remplace le texte dans l'en-tête de `FSVirtualTableUI` (`mdi-wifi`), avec l'entonnoir et la flèche du
+  // tri empilés à côté. Le texte reste le nom de la colonne : au survol de l'icône, pour les lecteurs d'écran, et dans
+  // les menus de tri et de filtre des tuiles.
+  icon?: string | null;
+
   // Should not be set directly !
   slotName?: string | null;
 }

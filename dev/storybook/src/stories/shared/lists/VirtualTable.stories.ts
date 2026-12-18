@@ -446,6 +446,36 @@ export const FiltersInPage: Story = {
   }
 };
 
+// Une colonne en icône seule (`icon`) : l'icône porte le nom de la colonne, au survol et pour les lecteurs d'écran ;
+// l'entonnoir et la flèche du tri, empilés à côté, filtrent et trient comme dans les autres colonnes, gris au repos et
+// bleus quand ils sont actifs (maquette « Étape 1 · Repos »).
+export const IconColumns: Story = {
+  args: {
+    headers: criteriaHeaders.map(header => header.value === "model"
+      ? { ...header, icon: "mdi-water-pump", align: "center", width: 80, sortable: true }
+      : header),
+    filters: modelFilters,
+    "onUpdate:filters": fn(),
+    "onUpdate:sortBy": fn()
+  },
+  play: async ({ canvas, args, userEvent }) => {
+    await canvas.findByText("Device 1");
+    await userEvent.hover(canvas.getByRole("img", { name: "Model" }));
+    await expect(await screen.findByRole("tooltip", { name: "Model" })).toBeVisible();
+
+    await userEvent.click(canvas.getByRole("button", { name: "Filter Model" }));
+    await userEvent.click(await untilClickable(await screen.findByRole("menuitemcheckbox", { name: "Pump" })));
+    await expect(args["onUpdate:filters"]).toHaveBeenLastCalledWith({
+      model: [{ value: "Pump", text: "Pump", checked: true }, { value: "Valve", text: "Valve", checked: false }]
+    });
+    await userEvent.keyboard("{Escape}");
+
+    await userEvent.click(canvas.getByRole("button", { name: "Sort by Model" }));
+    await expect(args["onUpdate:sortBy"]).toHaveBeenLastCalledWith({ key: "model", order: "asc" });
+    await expect(canvas.getAllByRole("columnheader")[3]).toHaveAttribute("aria-sort", "ascending");
+  }
+};
+
 // En tuiles, sans en-tête, le bouton « Filter » ouvre les colonnes, puis leurs valeurs ; les valeurs cochées sont
 // rappelées sous la recherche, où on peut les retirer.
 export const TileFilters: Story = {

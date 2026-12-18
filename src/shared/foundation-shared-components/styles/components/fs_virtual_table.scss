@@ -240,6 +240,22 @@
     justify-content: center;
 }
 
+// Une colonne en icône seule : l'icône et ses commandes ne prennent que leur place, que la colonne place (`align`).
+.fs-virtual-table__header--icon {
+    flex: 0 0 auto;
+    justify-content: flex-start;
+}
+
+// L'entonnoir et la flèche empilés d'une colonne en icône : des cases de 16 px, qui se chevauchent de 2 px (maquette
+// « Étape 1 · Repos »), autour d'icônes de 12 px.
+.fs-table-header-control {
+    padding: 2px;
+}
+
+.fs-virtual-table__header-controls > * + * {
+    margin-top: -2px;
+}
+
 // La case d'une valeur n'est qu'une image : le clic, où qu'il tombe, va à la ligne qui la coche. `FSCheckbox` arrête
 // sinon le clic (`@click.prevent.stop` de son champ Vuetify).
 .fs-table-menu__checkbox,

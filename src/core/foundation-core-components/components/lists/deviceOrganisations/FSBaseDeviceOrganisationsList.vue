@@ -38,27 +38,6 @@
       />
     </template>
     <template
-      #header.imageId-title
-    >
-      <FSIcon>
-        mdi-panorama-variant-outline
-      </FSIcon>
-    </template>
-    <template
-      #header.connectivity-title
-    >
-      <FSIcon>
-        mdi-wifi
-      </FSIcon>
-    </template>
-    <template
-      #header.alerts-title
-    >
-      <FSIcon>
-        mdi-bell-outline
-      </FSIcon>
-    </template>
-    <template
       #item.imageId="{ item }"
     >
       <FSImage
@@ -266,9 +245,10 @@ import FSSubgroupingsChipGroup from "../subgroupings/FSSubgroupingsChipGroup.vue
 const SERVER_SORTABLE_COLUMNS = ["label", "code", "modelLabel", "articleLabel", "manufacturerLabel"];
 const SERVER_FILTERABLE_COLUMNS = ["modelLabel"];
 
-// Les colonnes qui n'affichent qu'une image ou une icône : juste la place de leur titre, de son tri et de son filtre.
+// Les colonnes qui n'affichent qu'une image ou une icône : juste la place de leur icône, et de l'entonnoir et de la flèche
+// du tri empilés à côté (maquette « Étape 1 · Repos » : 80 px).
 const IMAGE_COLUMN_WIDTH = 56;
-const ICON_COLUMN_WIDTH = 104;
+const ICON_COLUMN_WIDTH = 80;
 
 // En mode serveur, des blocs de 200 équipements : moins de requêtes pendant la lecture d'une longue liste (D26 laisse
 // la taille à chaque liste).
@@ -429,7 +409,8 @@ export default defineComponent({
     const headersOptions = computed((): Record<string, Partial<FSDataTableColumn>> => ({
       imageId: {
         width: IMAGE_COLUMN_WIDTH,
-        align: "center"
+        align: "center",
+        icon: "mdi-panorama-variant-outline"
       },
       status: {
         fixedFilters: [{
@@ -445,6 +426,7 @@ export default defineComponent({
       connectivity: {
         width: ICON_COLUMN_WIDTH,
         align: "center",
+        icon: "mdi-wifi",
         fixedFilters: [ConnectivityStatus.None, ConnectivityStatus.Offline, ConnectivityStatus.AlmostOffline, ConnectivityStatus.PartiallyConnected, ConnectivityStatus.Connected]
           .map(status => ({ value: status, text: connectivityLabel(status) })),
         methodFilter: (value: ConnectivityStatus, item: DeviceConnectivityDetails) => value === ConnectivityStatus.None ? !item.status : item.status === value,
@@ -453,6 +435,7 @@ export default defineComponent({
       alerts: {
         width: ICON_COLUMN_WIDTH,
         align: "center",
+        icon: "mdi-bell-outline",
         fixedFilters: [{
           value: true,
           text: $tr("ui.device-organisation.has-alerts", "Has alerts")
