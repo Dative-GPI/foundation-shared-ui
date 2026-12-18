@@ -27,6 +27,8 @@ export interface VirtualGridColumn {
   grow?: boolean | null;
   // Le sens du tri de la liste par cette colonne, annoncé aux lecteurs d'écran (`aria-sort` de son en-tête).
   sort?: "ascending" | "descending" | null;
+  // Le contenu de l'en-tête et des cellules, au début (par défaut) ou centré : une image, une icône.
+  align?: "start" | "center" | null;
 }
 
 const generatedKeys = new WeakMap<object, string>();

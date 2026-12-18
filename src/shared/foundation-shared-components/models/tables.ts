@@ -21,6 +21,9 @@ export interface FSDataTableColumn {
   // Cherchée par la recherche de `FSVirtualTableUI`, affichée ou masquée. Vrai par défaut.
   searchable?: boolean | null;
 
+  // Le contenu de l'en-tête et des cellules dans `FSVirtualTableUI` : au début (par défaut), ou centré (image, icône).
+  align?: "start" | "center" | null;
+
   // Should not be set directly !
   slotName?: string | null;
 }

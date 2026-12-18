@@ -34,6 +34,7 @@ export const useTableColumns = (headers: () => FSDataTableColumn[]) => {
     value: header.value,
     width: header.width,
     grow: header.width == null,
+    align: header.align ?? "start",
     cellSlot: `cell.${header.value}`,
     itemSlot: `item.${header.value}`,
     headerSlot: `header.${header.value}`,

@@ -156,11 +156,13 @@ export default defineComponent({
     }
   },
   // `update:options` : les valeurs d'une colonne (sa clé, puis ses valeurs). `clear` : décocher toutes les valeurs.
+  // `update:expanded` : le menu s'ouvre ou se ferme.
   emits: {
     "update:options": (key: string, options: TableFilterOption[]) => typeof key === "string" && Array.isArray(options),
+    "update:expanded": (expanded: boolean) => typeof expanded === "boolean",
     "clear": () => true
   },
-  setup(props) {
+  setup(props, { emit }) {
     const { tableStyles } = useTableStyles();
 
     const expanded = ref(false);
@@ -206,6 +208,7 @@ export default defineComponent({
       if (!isExpanded) {
         openedKey.value = null;
       }
+      emit("update:expanded", isExpanded);
     });
 
     return {

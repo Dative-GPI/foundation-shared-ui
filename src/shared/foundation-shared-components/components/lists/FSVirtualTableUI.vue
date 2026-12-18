@@ -32,6 +32,7 @@
           v-if="hasFilters"
           :columns="columnFilters"
           @update:options="onUpdateFilter"
+          @update:expanded="onFilterMenu"
           @clear="onResetFilters"
         >
           <template
@@ -200,30 +201,37 @@
                 :name="header.prependSlot"
                 v-bind="{ header }"
               />
-              <slot
-                :name="header.titleSlot"
-                v-bind="{ header }"
+              <!-- Le titre, remplaçable par son slot, reste dans le bouton de tri : une icône en titre trie aussi. -->
+              <button
+                v-if="header.sortable"
+                type="button"
+                class="fs-virtual-table__header-title text-body"
+                :aria-label="header.text"
+                @click="onToggleSort(header.value)"
               >
-                <button
-                  v-if="header.sortable"
-                  type="button"
-                  class="fs-virtual-table__header-title text-body"
-                  @click="onToggleSort(header.value)"
+                <slot
+                  :name="header.titleSlot"
+                  v-bind="{ header }"
                 >
                   {{ header.text }}
-                  <FSIcon
-                    size="s"
-                  >
-                    {{ header.sortIcon }}
-                  </FSIcon>
-                </button>
-                <span
-                  v-else
-                  class="fs-virtual-table__header-title text-body"
+                </slot>
+                <FSIcon
+                  size="s"
+                >
+                  {{ header.sortIcon }}
+                </FSIcon>
+              </button>
+              <span
+                v-else
+                class="fs-virtual-table__header-title text-body"
+              >
+                <slot
+                  :name="header.titleSlot"
+                  v-bind="{ header }"
                 >
                   {{ header.text }}
-                </span>
-              </slot>
+                </slot>
+              </span>
               <slot
                 :name="header.appendSlot"
                 v-bind="{ header }"
@@ -234,6 +242,7 @@
               :title="header.filter.title"
               :options="header.filter.options"
               @update:options="onUpdateFilter(header.value, $event)"
+              @update:expanded="onFilterMenu"
             >
               <template
                 #option="optionProps"
@@ -287,21 +296,30 @@
           </div>
         </template>
       </template>
-      <!-- Du texte, sans composant : chaque nouvel écran de lignes (recherche, saut) en monte des centaines. -->
+      <!--
+        Du texte, sans composant : chaque nouvel écran de lignes (recherche, saut) en monte des centaines. Une colonne qui a
+        son slot n'affiche que lui, même vide : sa valeur brute (un objet) n'a rien à faire à l'écran.
+      -->
       <template
-        v-for="column in columns"
+        v-for="column in cellColumns"
         #[column.cellSlot]="{ item }"
       >
-        <slot
-          :name="column.itemSlot"
-          v-bind="{ item }"
+        <!-- Un élément, même autour d'un slot vide : sinon la grille afficherait la valeur brute à sa place. -->
+        <span
+          v-if="column.hasSlot"
+          class="fs-virtual-table__slot"
         >
-          <span
-            class="text-body"
-          >
-            {{ item[column.value] }}
-          </span>
-        </slot>
+          <slot
+            :name="column.itemSlot"
+            v-bind="{ item }"
+          />
+        </span>
+        <span
+          v-else
+          class="text-body"
+        >
+          {{ item[column.value] }}
+        </span>
       </template>
       <template
         #[selectionCellSlot]="{ item }"
@@ -337,17 +355,18 @@
       @auxclick:item="onAuxclickRow"
     >
       <template
-        #item="{ item }"
+        #item="{ item, width }"
       >
+        <!-- `width` : la largeur de la case de la tuile, qui s'étire pour remplir la ligne. -->
         <slot
           name="item.tile"
-          v-bind="{ item, toggleSelect: onToggleRow }"
+          v-bind="{ item, width, toggleSelect: onToggleRow }"
         >
           <FSDataIteratorItem
             :headers="tileHeaders"
             :item="item"
             :modelValue="selected[item.id]"
-            :width="props.tileWidth"
+            :width="width"
             @update:modelValue="onToggleRow(item)"
           >
             <template
@@ -411,7 +430,7 @@
 
 <script lang="ts">
 import _ from "lodash";
-import { computed, defineComponent, ref, type StyleValue } from "vue";
+import { computed, defineComponent, ref, watch, type StyleValue } from "vue";
 
 import { useTranslations as useTranslationsProvider } from "@dative-gpi/bones-ui/composables";
 
@@ -499,6 +518,10 @@ export default defineComponent({
 
     const grid = ref<InstanceType<typeof FSVirtualGrid> | null>(null);
     const wrap = ref<InstanceType<typeof FSVirtualWrap> | null>(null);
+    // Les filtres rappelés sous la recherche. Ils ne changent pas tant qu'un menu de filtre est ouvert : la ligne du
+    // rappel apparaîtrait, et la table et le menu descendraient sous la souris.
+    const recalledFilters = ref(props.filters);
+    const isFilterMenuOpen = ref(false);
 
     // Le tableau ou les tuiles ; quand l'un est désactivé, l'autre.
     const actualMode = computed((): VirtualTableMode => props.disableTable ? "iterator" : props.disableIterator ? "table" : props.mode);
@@ -544,6 +567,9 @@ export default defineComponent({
       return props.selectable ? [SELECTION_COLUMN, ...shown] : shown;
     });
 
+    // Les colonnes de la grille, et si la liste remplace leurs cellules par un slot.
+    const cellColumns = computed(() => columns.value.map(column => ({ ...column, hasSlot: slots[column.itemSlot] != null })));
+
     // Les colonnes qui trient les tuiles, qui n'ont pas d'en-tête.
     const sortColumns = computed(() => columns.value
       .filter(column => column.sortable)
@@ -563,7 +589,7 @@ export default defineComponent({
     // Les valeurs cochées, rappelées sous la recherche : les premières de chaque colonne, puis combien d'autres.
     const recallColumns = computed(() => columnFilters.value
       .map((column) => {
-        const checked = column.options.filter(option => option.checked);
+        const checked = (recalledFilters.value[column.key] ?? []).filter(option => option.checked);
         return {
           key: column.key,
           label: `${column.title} :`,
@@ -756,6 +782,14 @@ export default defineComponent({
       }
     };
 
+    // Un menu de filtre fermé, le rappel montre les valeurs cochées.
+    const onFilterMenu = (isOpen: boolean): void => {
+      isFilterMenuOpen.value = isOpen;
+      if (!isOpen) {
+        recalledFilters.value = props.filters;
+      }
+    };
+
     // Un clic sur une ligne ouvre sa page, dans un nouvel onglet avec Ctrl ou Cmd. Sans page, la table le signale. Un
     // séparateur de groupe n'ouvre rien.
     const onClickRow = (item: unknown, event: MouseEvent): void => {
@@ -777,13 +811,20 @@ export default defineComponent({
       }
     };
 
+    // Un filtre changé hors d'un menu (chip du rappel, liste), le rappel suit.
+    watch(() => props.filters, (value) => {
+      if (!isFilterMenuOpen.value) {
+        recalledFilters.value = value;
+      }
+    });
+
     return {
       props,
       ColorEnum,
       grid,
       wrap,
       rows,
-      columns,
+      cellColumns,
       gridColumns,
       columnFilters,
       sortColumns,
@@ -822,6 +863,7 @@ export default defineComponent({
       onUpdateSearch,
       onUpdateFilter,
       onUncheck,
+      onFilterMenu,
       onResetFilters,
       onToggleSort,
       onUpdateSortBy,
