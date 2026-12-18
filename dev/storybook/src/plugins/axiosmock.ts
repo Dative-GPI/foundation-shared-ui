@@ -63,6 +63,13 @@ export function mockApp() {
     // (`skip`, `take`), et leur nombre avec les mêmes filtres. Sans `skip` ni `take`, toute la liste, comme aujourd'hui.
     const DEVICES_URL = /^\/api\/foundation\/core\/v1\/organisations\/dative\/device-organisations(\?.+)?$/;
     const DEVICES_COUNT_URL = /^\/api\/foundation\/core\/v1\/organisations\/dative\/device-organisations\/count(\?.+)?$/;
+    // Les stories de la liste des équipements en demandent 500 par ce lieu : de quoi voir défiler, filtrer et trier une
+    // vraie liste. Les autres stories gardent les quatre équipements des mocks.
+    const MANY_DEVICES_LOCATION = "storybook-500-devices";
+    const MANY_DEVICES = Array.from({ length: 500 }, (_, index) => {
+        const device: any = DEVICEORGANISATIONS[index % DEVICEORGANISATIONS.length];
+        return { ...device, id: `generated-${index + 1}`, label: `Device ${index + 1}`, code: `98${String(index + 1).padStart(4, "0")}` };
+    });
     const devicesOf = (url: string) => {
         const params = new URLSearchParams(url.split("?")[1] ?? "");
         const listOf = (name: string) => {
@@ -78,7 +85,8 @@ export function mockApp() {
         const modelsIds = listOf("modelsIds");
         const sortBy = listOf("sortBy");
         const sortDesc = listOf("sortDesc");
-        const devices = DEVICEORGANISATIONS.filter((device: any) =>
+        const source = params.get("locationId") === MANY_DEVICES_LOCATION ? MANY_DEVICES : DEVICEORGANISATIONS;
+        const devices = source.filter((device: any) =>
             (search == null || device.label.toLowerCase().includes(search) || device.code.toLowerCase().includes(search))
             && (modelsIds.length === 0 || modelsIds.includes(device.modelId)));
         return { params, devices: sortBy.length === 0 ? devices : [...devices].sort((a: any, b: any) => {
