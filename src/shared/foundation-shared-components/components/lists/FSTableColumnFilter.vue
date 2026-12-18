@@ -14,15 +14,18 @@
         :aria-label="$tr('data-table.filter-column', 'Filter {0}', props.title)"
         v-bind="activatorProps"
       >
+        <!-- Le nombre de valeurs cochées, dans une pastille qui n'est pas un bouton. -->
         <template
           v-if="checkedCount > 0"
           #append
         >
-          <span
-            class="fs-virtual-table__count text-overline"
-          >
-            {{ checkedCount }}
-          </span>
+          <FSChip
+            padding="0 4px"
+            :height="16"
+            :color="ColorEnum.Primary"
+            :label="checkedCountLabel"
+            :clickable="false"
+          />
         </template>
       </FSButton>
     </template>
@@ -51,6 +54,7 @@ import { useColors, type TableFilterOption } from "@dative-gpi/foundation-shared
 
 import FSTableFilterMenu from "@dative-gpi/foundation-shared-components/components/lists/FSTableFilterMenu.vue";
 import FSButton from "@dative-gpi/foundation-shared-components/components/FSButton.vue";
+import FSChip from "@dative-gpi/foundation-shared-components/components/FSChip.vue";
 import FSMenu from "@dative-gpi/foundation-shared-components/components/FSMenu.vue";
 
 // L'entonnoir d'une colonne de table (maquette « Table header ») : seul sur le fond de l'en-tête, sur fond gris quand son
@@ -60,6 +64,7 @@ export default defineComponent({
   components: {
     FSTableFilterMenu,
     FSButton,
+    FSChip,
     FSMenu
   },
   props: {
@@ -84,6 +89,8 @@ export default defineComponent({
 
     const checkedCount = computed((): number => props.options.filter(option => option.checked).length);
 
+    const checkedCountLabel = computed((): string => checkedCount.value.toString());
+
     // Le bouton garde son cadre dans tous les états, aux couleurs du fond quand il est fermé : il ne change pas de taille.
     const buttonVariant = computed((): "standard" | "full" => checkedCount.value > 0 ? "standard" : "full");
 
@@ -96,8 +103,10 @@ export default defineComponent({
 
     return {
       props,
+      ColorEnum,
       expanded,
       checkedCount,
+      checkedCountLabel,
       buttonVariant,
       buttonColor
     };
