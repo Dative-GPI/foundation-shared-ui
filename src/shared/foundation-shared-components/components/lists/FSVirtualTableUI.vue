@@ -51,27 +51,24 @@
           name="append-toolbar"
         />
       </FSRow>
-      <FSRow
+      <!-- Le cadre gris foncé des autres contrôles de la barre (recherche, « Filtrer »). -->
+      <FSOptionGroup
         v-if="canChangeMode"
-        class="fs-virtual-table__modes"
-        width="hug"
         role="group"
+        :borderColor="lights.dark"
         :aria-label="$tr('data-table.display', 'Display')"
       >
-        <button
+        <FSOptionItem
           v-for="mode in modeButtons"
           :key="mode.id"
-          type="button"
-          :class="mode.classes"
+          :icon="mode.icon"
+          :variant="mode.variant"
+          :color="mode.color"
           :aria-label="mode.label"
           :aria-pressed="mode.isActive"
           @click="onUpdateMode(mode.id)"
-        >
-          <FSIcon>
-            {{ mode.icon }}
-          </FSIcon>
-        </button>
-      </FSRow>
+        />
+      </FSOptionGroup>
     </FSRow>
     <FSRow
       v-if="recallColumns.length > 0"
@@ -93,41 +90,33 @@
           >
             {{ column.label }}
           </span>
-          <button
+          <FSChip
             v-for="chip in column.chips"
             :key="chip.key"
-            type="button"
-            class="fs-virtual-table__recall-chip text-overline"
+            appendIcon="mdi-close"
+            padding="0 8px 0 16px"
+            :color="ColorEnum.Light"
+            :label="chip.text"
             :aria-label="chip.removeLabel"
             @click="onUncheck(column.key, chip.value)"
-          >
-            {{ chip.text }}
-            <FSIcon
-              size="s"
-            >
-              mdi-close
-            </FSIcon>
-          </button>
-          <span
+          />
+          <FSChip
             v-if="column.more"
-            class="fs-virtual-table__recall-chip fs-virtual-table__recall-more text-overline"
-          >
-            {{ column.more }}
-          </span>
+            padding="0 8px"
+            :color="ColorEnum.Light"
+            :label="column.more"
+            :clickable="false"
+          />
         </FSRow>
       </FSRow>
-      <button
-        type="button"
-        class="fs-virtual-table__recall-chip fs-virtual-table__recall-clear text-overline"
+      <FSChip
+        prependIcon="mdi-close"
+        padding="0 16px 0 8px"
+        variant="standard"
+        :color="ColorEnum.Dark"
+        :label="$tr('data-table.clear-filters', 'Clear filters')"
         @click="onResetFilters"
-      >
-        <FSIcon
-          size="s"
-        >
-          mdi-close
-        </FSIcon>
-        {{ $tr("data-table.clear-filters", "Clear filters") }}
-      </button>
+      />
     </FSRow>
     <FSVirtualGrid
       v-if="isTable"
@@ -204,19 +193,17 @@
                 :name="header.titleSlot"
                 v-bind="{ header }"
               >
-                <button
+                <!-- Sans cadre : aux couleurs du fond de l'en-tête. -->
+                <FSButton
                   v-if="header.sortable"
-                  type="button"
-                  class="fs-virtual-table__header-title text-body"
+                  variant="full"
+                  padding="0"
+                  iconSize="s"
+                  :color="ColorEnum.Background"
+                  :label="header.text"
+                  :appendIcon="header.sortIcon"
                   @click="onToggleSort(header.value)"
-                >
-                  {{ header.text }}
-                  <FSIcon
-                    size="s"
-                  >
-                    {{ header.sortIcon }}
-                  </FSIcon>
-                </button>
+                />
                 <span
                   v-else
                   class="fs-virtual-table__header-title text-body"
@@ -416,7 +403,7 @@ import { computed, defineComponent, ref, type StyleValue } from "vue";
 import { useTranslations as useTranslationsProvider } from "@dative-gpi/bones-ui/composables";
 
 import { ColorEnum, type FSDataTableColumn, type FSDataTableOrder } from "@dative-gpi/foundation-shared-components/models";
-import { isGroupRow, useTableColumns, useTableGroups, useTableStyles, type TableFilterOption, type TableGroupRow, type VirtualScrollOptions } from "@dative-gpi/foundation-shared-components/composables";
+import { isGroupRow, useColors, useTableColumns, useTableGroups, useTableStyles, type TableFilterOption, type TableGroupRow, type VirtualScrollOptions } from "@dative-gpi/foundation-shared-components/composables";
 import { SELECT_ALL_LIMIT, sizeToVar, type VirtualRange } from "@dative-gpi/foundation-shared-components/utils";
 import { useRouting } from "@dative-gpi/foundation-shared-services/composables";
 
@@ -427,10 +414,13 @@ import FSTableSortButton from "@dative-gpi/foundation-shared-components/componen
 import FSVirtualGrid from "@dative-gpi/foundation-shared-components/components/virtuals/FSVirtualGrid.vue";
 import FSVirtualWrap from "@dative-gpi/foundation-shared-components/components/virtuals/FSVirtualWrap.vue";
 import FSSearchField from "@dative-gpi/foundation-shared-components/components/fields/FSSearchField.vue";
+import FSOptionGroup from "@dative-gpi/foundation-shared-components/components/FSOptionGroup.vue";
+import FSOptionItem from "@dative-gpi/foundation-shared-components/components/FSOptionItem.vue";
 import FSCheckbox from "@dative-gpi/foundation-shared-components/components/FSCheckbox.vue";
 import FSTooltip from "@dative-gpi/foundation-shared-components/components/FSTooltip.vue";
+import FSButton from "@dative-gpi/foundation-shared-components/components/FSButton.vue";
 import FSLoader from "@dative-gpi/foundation-shared-components/components/FSLoader.vue";
-import FSIcon from "@dative-gpi/foundation-shared-components/components/FSIcon.vue";
+import FSChip from "@dative-gpi/foundation-shared-components/components/FSChip.vue";
 import FSText from "@dative-gpi/foundation-shared-components/components/FSText.vue";
 import FSCol from "@dative-gpi/foundation-shared-components/components/FSCol.vue";
 import FSRow from "@dative-gpi/foundation-shared-components/components/FSRow.vue";
@@ -480,10 +470,13 @@ export default defineComponent({
     FSVirtualGrid,
     FSVirtualWrap,
     FSSearchField,
+    FSOptionGroup,
+    FSOptionItem,
     FSCheckbox,
     FSTooltip,
+    FSButton,
     FSLoader,
-    FSIcon,
+    FSChip,
     FSText,
     FSCol,
     FSRow
@@ -496,6 +489,9 @@ export default defineComponent({
     const { tableStyles } = useTableStyles();
     const { handleRoutingEvent } = useRouting();
     const { $tr } = useTranslationsProvider();
+    const { getColors } = useColors();
+
+    const lights = getColors(ColorEnum.Light);
 
     const grid = ref<InstanceType<typeof FSVirtualGrid> | null>(null);
     const wrap = ref<InstanceType<typeof FSVirtualWrap> | null>(null);
@@ -507,14 +503,19 @@ export default defineComponent({
 
     const canChangeMode = computed((): boolean => !props.disableTable && !props.disableIterator);
 
+    // Le mode actif sur fond gris, l'autre sur le fond de la barre d'outils (maquette « Switch view »).
     const modeButtons = computed(() => [
       { id: "iterator" as const, icon: "mdi-view-grid-outline", label: $tr("data-table.tiles-mode", "Tiles") },
       { id: "table" as const, icon: "mdi-format-list-bulleted", label: $tr("data-table.table-mode", "Table") }
-    ].map(mode => ({
-      ...mode,
-      isActive: mode.id === actualMode.value,
-      classes: mode.id === actualMode.value ? ["fs-virtual-table__mode", "fs-virtual-table__mode--active"] : ["fs-virtual-table__mode"]
-    })));
+    ].map((mode) => {
+      const isActive = mode.id === actualMode.value;
+      return {
+        ...mode,
+        isActive,
+        variant: isActive ? "full" as const : "background" as const,
+        color: isActive ? lights.dark : ColorEnum.Light
+      };
+    }));
 
     // Pour chaque colonne affichée qui a un filtre, son titre, ses valeurs et le slot de leur affichage.
     const columnFilters = computed(() => props.headers
@@ -780,6 +781,7 @@ export default defineComponent({
     return {
       props,
       ColorEnum,
+      lights,
       grid,
       wrap,
       rows,

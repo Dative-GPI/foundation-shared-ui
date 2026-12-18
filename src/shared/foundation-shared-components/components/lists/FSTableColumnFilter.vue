@@ -6,22 +6,25 @@
     <template
       #activator="{ props: activatorProps }"
     >
-      <button
-        type="button"
-        :class="classes"
+      <FSButton
+        prependIcon="mdi-filter-outline"
+        padding="2px 3px"
+        :variant="buttonVariant"
+        :color="buttonColor"
         :aria-label="$tr('data-table.filter-column', 'Filter {0}', props.title)"
         v-bind="activatorProps"
       >
-        <FSIcon>
-          mdi-filter-outline
-        </FSIcon>
-        <span
+        <template
           v-if="checkedCount > 0"
-          class="fs-virtual-table__count text-overline"
+          #append
         >
-          {{ checkedCount }}
-        </span>
-      </button>
+          <span
+            class="fs-virtual-table__count text-overline"
+          >
+            {{ checkedCount }}
+          </span>
+        </template>
+      </FSButton>
     </template>
     <FSTableFilterMenu
       :title="props.title"
@@ -43,19 +46,20 @@
 <script lang="ts">
 import { computed, defineComponent, ref, type PropType } from "vue";
 
-import type { TableFilterOption } from "@dative-gpi/foundation-shared-components/composables";
+import { ColorEnum, type ColorBase } from "@dative-gpi/foundation-shared-components/models";
+import { useColors, type TableFilterOption } from "@dative-gpi/foundation-shared-components/composables";
 
 import FSTableFilterMenu from "@dative-gpi/foundation-shared-components/components/lists/FSTableFilterMenu.vue";
-import FSIcon from "@dative-gpi/foundation-shared-components/components/FSIcon.vue";
+import FSButton from "@dative-gpi/foundation-shared-components/components/FSButton.vue";
 import FSMenu from "@dative-gpi/foundation-shared-components/components/FSMenu.vue";
 
-// L'entonnoir d'une colonne de table (maquette « Table header ») : sur fond gris quand son menu est ouvert, en bleu avec
-// le nombre de valeurs cochées quand il filtre.
+// L'entonnoir d'une colonne de table (maquette « Table header ») : seul sur le fond de l'en-tête, sur fond gris quand son
+// menu est ouvert, en bleu avec le nombre de valeurs cochées quand il filtre.
 export default defineComponent({
   name: "FSTableColumnFilter",
   components: {
     FSTableFilterMenu,
-    FSIcon,
+    FSButton,
     FSMenu
   },
   props: {
@@ -72,26 +76,30 @@ export default defineComponent({
     "update:options": (options: TableFilterOption[]) => Array.isArray(options)
   },
   setup(props) {
+    const { getColors } = useColors();
+
+    const lights = getColors(ColorEnum.Light);
+
     const expanded = ref(false);
 
     const checkedCount = computed((): number => props.options.filter(option => option.checked).length);
 
-    const classes = computed((): string[] => {
-      const classNames = ["fs-virtual-table__button", "fs-virtual-table__button--icon"];
+    // Le bouton garde son cadre dans tous les états, aux couleurs du fond quand il est fermé : il ne change pas de taille.
+    const buttonVariant = computed((): "standard" | "full" => checkedCount.value > 0 ? "standard" : "full");
+
+    const buttonColor = computed((): ColorBase => {
       if (checkedCount.value > 0) {
-        classNames.push("fs-virtual-table__button--active");
+        return ColorEnum.Primary;
       }
-      else if (expanded.value) {
-        classNames.push("fs-virtual-table__button--open");
-      }
-      return classNames;
+      return expanded.value ? lights.dark : ColorEnum.Background;
     });
 
     return {
       props,
       expanded,
       checkedCount,
-      classes
+      buttonVariant,
+      buttonColor
     };
   }
 });

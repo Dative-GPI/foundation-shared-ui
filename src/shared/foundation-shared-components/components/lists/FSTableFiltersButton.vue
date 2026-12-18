@@ -6,26 +6,24 @@
     <template
       #activator="{ props: activatorProps }"
     >
-      <button
-        type="button"
-        :class="classes"
+      <FSButton
+        prependIcon="mdi-filter-outline"
+        :variant="buttonVariant"
+        :color="buttonColor"
+        :label="$tr('data-table.filter', 'Filter')"
         v-bind="activatorProps"
       >
-        <FSIcon>
-          mdi-filter-outline
-        </FSIcon>
-        <span
-          class="text-body"
-        >
-          {{ $tr("data-table.filter", "Filter") }}
-        </span>
-        <span
+        <template
           v-if="checkedCount > 0"
-          class="fs-virtual-table__count text-overline"
+          #append
         >
-          {{ checkedCount }}
-        </span>
-      </button>
+          <span
+            class="fs-virtual-table__count text-overline"
+          >
+            {{ checkedCount }}
+          </span>
+        </template>
+      </FSButton>
     </template>
     <FSTableFilterMenu
       v-if="openedColumn"
@@ -36,17 +34,21 @@
       <template
         #title
       >
-        <button
-          type="button"
-          class="fs-table-menu__back text-button"
+        <!-- Sans cadre : aux couleurs du fond du menu. -->
+        <FSButton
+          prependIcon="mdi-chevron-left"
+          variant="full"
+          padding="0"
+          :color="ColorEnum.Background"
           :aria-label="$tr('data-table.back-to-filters', 'Back to the filters')"
           @click="onBack"
         >
-          <FSIcon>
-            mdi-chevron-left
-          </FSIcon>
-          {{ openedColumn.title }}
-        </button>
+          <FSSpan
+            font="text-button"
+          >
+            {{ openedColumn.title }}
+          </FSSpan>
+        </FSButton>
       </template>
       <template
         #option="optionProps"
@@ -74,44 +76,55 @@
         >
           {{ $tr("data-table.filter-content", "Filter the content") }}
         </span>
-        <button
+        <FSLink
           v-if="checkedCount > 0"
-          type="button"
-          class="fs-table-menu__link text-overline"
+          font="text-overline"
+          variant="base"
           @click="$emit('clear')"
         >
           {{ $tr("data-table.clear-filters", "Clear filters") }}
-        </button>
+        </FSLink>
       </FSRow>
       <FSDivider />
       <FSCol
         gap="16px"
       >
-        <button
+        <FSCard
           v-for="column in columnRows"
           :key="column.key"
-          type="button"
-          class="fs-table-menu__column"
+          width="100%"
+          height="24px"
+          :border="false"
+          :disableHoverStyle="true"
           @click="onOpen(column.key)"
         >
-          <span
-            class="text-body"
-          >
-            {{ column.title }}
-          </span>
-          <span
-            class="fs-table-menu__column-values text-overline"
+          <FSRow
+            align="center-left"
+            gap="24px"
+            :wrap="false"
           >
             <span
-              class="fs-table-menu__ellipsis"
+              class="text-body"
             >
-              {{ column.checkedTexts }}
+              {{ column.title }}
             </span>
-            <FSIcon>
-              mdi-chevron-right
-            </FSIcon>
-          </span>
-        </button>
+            <FSRow
+              class="fs-table-menu__column-values text-overline"
+              align="center-right"
+              gap="4px"
+              :wrap="false"
+            >
+              <span
+                class="fs-table-menu__ellipsis"
+              >
+                {{ column.checkedTexts }}
+              </span>
+              <FSIcon>
+                mdi-chevron-right
+              </FSIcon>
+            </FSRow>
+          </FSRow>
+        </FSCard>
       </FSCol>
     </FSCol>
   </FSMenu>
@@ -120,12 +133,17 @@
 <script lang="ts">
 import { computed, defineComponent, ref, watch, type PropType } from "vue";
 
-import { useTableStyles, type TableFilterOption } from "@dative-gpi/foundation-shared-components/composables";
+import { ColorEnum, type ColorBase } from "@dative-gpi/foundation-shared-components/models";
+import { useColors, useTableStyles, type TableFilterOption } from "@dative-gpi/foundation-shared-components/composables";
 
 import FSTableFilterMenu from "@dative-gpi/foundation-shared-components/components/lists/FSTableFilterMenu.vue";
 import FSDivider from "@dative-gpi/foundation-shared-components/components/FSDivider.vue";
+import FSButton from "@dative-gpi/foundation-shared-components/components/FSButton.vue";
+import FSCard from "@dative-gpi/foundation-shared-components/components/FSCard.vue";
 import FSIcon from "@dative-gpi/foundation-shared-components/components/FSIcon.vue";
+import FSLink from "@dative-gpi/foundation-shared-components/components/FSLink.vue";
 import FSMenu from "@dative-gpi/foundation-shared-components/components/FSMenu.vue";
+import FSSpan from "@dative-gpi/foundation-shared-components/components/FSSpan.vue";
 import FSCol from "@dative-gpi/foundation-shared-components/components/FSCol.vue";
 import FSRow from "@dative-gpi/foundation-shared-components/components/FSRow.vue";
 
@@ -144,8 +162,12 @@ export default defineComponent({
   components: {
     FSTableFilterMenu,
     FSDivider,
+    FSButton,
+    FSCard,
     FSIcon,
+    FSLink,
     FSMenu,
+    FSSpan,
     FSCol,
     FSRow
   },
@@ -162,6 +184,9 @@ export default defineComponent({
   },
   setup(props) {
     const { tableStyles } = useTableStyles();
+    const { getColors } = useColors();
+
+    const lights = getColors(ColorEnum.Light);
 
     const expanded = ref(false);
     const openedKey = ref<string | null>(null);
@@ -182,15 +207,14 @@ export default defineComponent({
       };
     }));
 
-    const classes = computed((): string[] => {
-      const classNames = ["fs-virtual-table__button"];
+    // Sur fond gris quand le menu est ouvert, en bleu quand un filtre est actif.
+    const buttonVariant = computed((): "standard" | "full" => checkedCount.value === 0 && expanded.value ? "full" : "standard");
+
+    const buttonColor = computed((): ColorBase => {
       if (checkedCount.value > 0) {
-        classNames.push("fs-virtual-table__button--active");
+        return ColorEnum.Primary;
       }
-      else if (expanded.value) {
-        classNames.push("fs-virtual-table__button--open");
-      }
-      return classNames;
+      return expanded.value ? lights.dark : ColorEnum.Light;
     });
 
     const onOpen = (key: string): void => {
@@ -210,12 +234,14 @@ export default defineComponent({
 
     return {
       props,
+      ColorEnum,
       tableStyles,
       expanded,
       openedColumn,
       checkedCount,
       columnRows,
-      classes,
+      buttonVariant,
+      buttonColor,
       onOpen,
       onBack
     };

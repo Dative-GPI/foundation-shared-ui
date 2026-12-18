@@ -425,7 +425,8 @@ export const Filters: Story = {
     await expect(canvas.getByRole("button", { name: "Filter Model" })).toHaveTextContent("1");
 
     await userEvent.click(canvas.getByRole("button", { name: /^Filter\b(?! Model)/ }));
-    await userEvent.click(await untilClickable(within(await screen.findByRole("dialog", { name: "Filter the content" })).getByRole("button", { name: /^Model/ })));
+    // Une colonne est un FSCard, visible une image après le menu (sa transition) : on l'attend, comme les valeurs.
+    await userEvent.click(await untilClickable(await within(await screen.findByRole("dialog", { name: "Filter the content" })).findByRole("button", { name: /^Model/ })));
     await userEvent.click(await untilClickable(await screen.findByRole("menuitemcheckbox", { name: "Valve" })));
     await expect(args["onUpdate:filters"]).toHaveBeenLastCalledWith({
       model: [{ value: "Pump", text: "Pump", checked: true }, { value: "Valve", text: "Valve", checked: true }]

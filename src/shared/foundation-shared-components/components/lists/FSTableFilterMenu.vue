@@ -19,22 +19,23 @@
           {{ props.title }}
         </span>
       </slot>
-      <button
+      <!-- Un lien de la maquette, qui agit sans naviguer : sans `to` ni `href`, FSLink rend un bouton. -->
+      <FSLink
         v-if="hasChecked"
-        type="button"
-        class="fs-table-menu__link text-overline"
+        font="text-overline"
+        variant="base"
         @click="onClear"
       >
         {{ $tr("data-table.clear-filters", "Clear filters") }}
-      </button>
-      <button
+      </FSLink>
+      <FSLink
         v-else
-        type="button"
-        class="fs-table-menu__link text-overline"
+        font="text-overline"
+        variant="base"
         @click="onCheckAll"
       >
         {{ $tr("data-table.check-all", "Select all") }}
-      </button>
+      </FSLink>
     </FSRow>
     <FSSearchField
       :hideHeader="true"
@@ -46,31 +47,39 @@
       gap="8px"
     >
       <!-- Toute la ligne coche la valeur : la case n'est qu'une image de son état, que la ligne annonce elle-même. -->
-      <button
+      <FSCard
         v-for="option in foundOptions"
         :key="option.key"
-        type="button"
         role="menuitemcheckbox"
-        class="fs-table-menu__option"
+        padding="6px 16px 6px 6px"
+        width="100%"
+        :color="ColorEnum.Light"
+        :border="false"
         :aria-checked="option.checked"
         @click="onToggle(option.value)"
       >
-        <FSCheckbox
-          :color="ColorEnum.Dark"
-          aria-hidden="true"
-          :modelValue="option.checked"
-        />
-        <slot
-          name="option"
-          v-bind="{ filter: option.filter }"
+        <FSRow
+          align="center-left"
+          gap="16px"
+          :wrap="false"
         >
-          <span
-            class="text-overline"
+          <FSCheckbox
+            :color="ColorEnum.Dark"
+            aria-hidden="true"
+            :modelValue="option.checked"
+          />
+          <slot
+            name="option"
+            v-bind="{ filter: option.filter }"
           >
-            {{ option.text }}
-          </span>
-        </slot>
-      </button>
+            <span
+              class="text-overline"
+            >
+              {{ option.text }}
+            </span>
+          </slot>
+        </FSRow>
+      </FSCard>
     </FSCol>
   </FSCol>
 </template>
@@ -83,6 +92,8 @@ import { useTableStyles, type TableFilterOption } from "@dative-gpi/foundation-s
 
 import FSSearchField from "@dative-gpi/foundation-shared-components/components/fields/FSSearchField.vue";
 import FSCheckbox from "@dative-gpi/foundation-shared-components/components/FSCheckbox.vue";
+import FSCard from "@dative-gpi/foundation-shared-components/components/FSCard.vue";
+import FSLink from "@dative-gpi/foundation-shared-components/components/FSLink.vue";
 import FSCol from "@dative-gpi/foundation-shared-components/components/FSCol.vue";
 import FSRow from "@dative-gpi/foundation-shared-components/components/FSRow.vue";
 
@@ -93,6 +104,8 @@ export default defineComponent({
   components: {
     FSSearchField,
     FSCheckbox,
+    FSCard,
+    FSLink,
     FSCol,
     FSRow
   },

@@ -503,7 +503,8 @@ export const FilterMenus: Story = {
 
     // Le bouton « Filtrer » : les colonnes, puis les valeurs de l'une d'elles.
     await userEvent.click(canvas.getByRole("button", { name: /^Filter( \d+)?$/ }));
-    await userEvent.click(await untilClickable(within(await screen.findByRole("dialog", { name: "Filter the content" })).getByRole("button", { name: /^Model/ })));
+    // Une colonne est un FSCard, visible une image après le menu (sa transition) : on l'attend, comme les valeurs.
+    await userEvent.click(await untilClickable(await within(await screen.findByRole("dialog", { name: "Filter the content" })).findByRole("button", { name: /^Model/ })));
     await userEvent.click(await untilClickable(await screen.findByRole("menuitemcheckbox", { name: "Model 1" })));
     await userEvent.keyboard("{Escape}");
     await waitFor(() => expect(rowCount()).toBeLessThan(dcorp));
