@@ -29,7 +29,7 @@
           @update:sortBy="onUpdateSortBy"
         />
         <FSTableFiltersButton
-          v-if="hasFilters"
+          v-if="showFiltersButton"
           :columns="columnFilters"
           @update:options="onUpdateFilter"
           @clear="onResetFilters"
@@ -210,37 +210,46 @@
                 :name="header.prependSlot"
                 v-bind="{ header }"
               />
-              <slot
-                :name="header.titleSlot"
-                v-bind="{ header }"
+              <!--
+                Sans cadre : aux couleurs du fond de l'en-tête. Son titre a la couleur des autres. Remplacé par son slot (une
+                icône), il reste dans le bouton : il trie aussi.
+              -->
+              <FSButton
+                v-if="header.sortable"
+                variant="full"
+                padding="0"
+                :color="ColorEnum.Background"
+                :aria-label="header.text"
+                @click="onToggleSort(header.value)"
               >
-                <!-- Sans cadre : aux couleurs du fond de l'en-tête. Son titre a la couleur des autres. -->
-                <FSButton
-                  v-if="header.sortable"
-                  variant="full"
-                  padding="0"
-                  :color="ColorEnum.Background"
-                  @click="onToggleSort(header.value)"
+                <slot
+                  :name="header.titleSlot"
+                  v-bind="{ header }"
                 >
                   <FSText
                     variant="dark"
                   >
                     {{ header.text }}
                   </FSText>
-                  <template
-                    #append
+                </slot>
+                <template
+                  #append
+                >
+                  <FSIcon
+                    size="s"
+                    variant="dark"
+                    :color="ColorEnum.Dark"
                   >
-                    <FSIcon
-                      size="s"
-                      variant="dark"
-                      :color="ColorEnum.Dark"
-                    >
-                      {{ header.sortIcon }}
-                    </FSIcon>
-                  </template>
-                </FSButton>
+                    {{ header.sortIcon }}
+                  </FSIcon>
+                </template>
+              </FSButton>
+              <slot
+                v-else
+                :name="header.titleSlot"
+                v-bind="{ header }"
+              >
                 <FSText
-                  v-else
                   variant="dark"
                 >
                   {{ header.text }}
@@ -318,21 +327,29 @@
           </div>
         </template>
       </template>
-      <!-- Du texte, sans composant : chaque nouvel écran de lignes (recherche, saut) en monte des centaines. -->
+      <!--
+        Du texte, sans composant : chaque nouvel écran de lignes (recherche, saut) en monte des centaines. Une colonne qui a
+        son slot n'affiche que lui, même vide, dans un élément : sinon la grille afficherait la valeur brute (un objet).
+      -->
       <template
-        v-for="column in columns"
+        v-for="column in cellColumns"
         #[column.cellSlot]="{ item }"
       >
-        <slot
-          :name="column.itemSlot"
-          v-bind="{ item }"
+        <span
+          v-if="column.hasSlot"
+          class="fs-virtual-table__slot"
         >
-          <span
-            class="text-body"
-          >
-            {{ item[column.value] }}
-          </span>
-        </slot>
+          <slot
+            :name="column.itemSlot"
+            v-bind="{ item }"
+          />
+        </span>
+        <span
+          v-else
+          class="text-body"
+        >
+          {{ item[column.value] }}
+        </span>
       </template>
       <template
         #[selectionCellSlot]="{ item }"
@@ -368,17 +385,18 @@
       @auxclick:item="onAuxclickRow"
     >
       <template
-        #item="{ item }"
+        #item="{ item, width }"
       >
+        <!-- `width` : la largeur de la case de la tuile, qui s'étire pour remplir la rangée. -->
         <slot
           name="item.tile"
-          v-bind="{ item, toggleSelect: onToggleRow }"
+          v-bind="{ item, width, toggleSelect: onToggleRow }"
         >
           <FSDataIteratorItem
             :headers="tileHeaders"
             :item="item"
             :modelValue="selected[item.id]"
-            :width="props.tileWidth"
+            :width="width"
             @update:modelValue="onToggleRow(item)"
           >
             <template
@@ -600,7 +618,14 @@ export default defineComponent({
       .filter(column => column.sortable)
       .map(column => ({ key: column.value, title: column.text ?? column.value })));
 
+    // Les colonnes de la grille, et si la liste remplace leurs cellules par un slot.
+    const cellColumns = computed(() => columns.value.map(column => ({ ...column, hasSlot: slots[column.itemSlot] != null })));
+
     const showSortButton = computed((): boolean => !isTable.value && sortColumns.value.length > 0);
+
+    // En tableau, chaque colonne a son entonnoir, qui montre ses valeurs cochées : ni bouton « Filter » ni rappel sous
+    // la recherche (maquette « Filtres sur tableau »). En tuiles, sans en-tête, le bouton et le rappel les remplacent.
+    const showFiltersButton = computed((): boolean => !isTable.value && hasFilters.value);
 
     // Les colonnes d'une tuile, sans celles que la liste leur retire.
     const tileColumns = computed(() => columns.value.filter(column => !props.sneakyHeaders.includes(column.value)));
@@ -612,7 +637,7 @@ export default defineComponent({
     const tileGap = computed((): number => TILE_GAP);
 
     // Les valeurs cochées, rappelées sous la recherche : les premières de chaque colonne, puis combien d'autres.
-    const recallColumns = computed(() => columnFilters.value
+    const recallColumns = computed(() => isTable.value ? [] : columnFilters.value
       .map((column) => {
         const checked = column.options.filter(option => option.checked);
         return {
@@ -677,7 +702,7 @@ export default defineComponent({
 
     const selectionCount = computed((): string => props.modelValue.length.toString());
 
-    const showToolbar = computed((): boolean => props.showSearch || hasFilters.value || canChangeMode.value || showSortButton.value
+    const showToolbar = computed((): boolean => props.showSearch || showFiltersButton.value || canChangeMode.value || showSortButton.value
       || slots["prepend-toolbar"] != null || slots["toolbar"] != null || slots["append-toolbar"] != null);
 
     const showLoader = computed((): boolean => props.loading && props.items.length === 0);
@@ -836,7 +861,7 @@ export default defineComponent({
       grid,
       wrap,
       rows,
-      columns,
+      cellColumns,
       gridColumns,
       columnFilters,
       sortColumns,
@@ -851,6 +876,7 @@ export default defineComponent({
       selectionCellSlot: `cell.${SELECTION_COLUMN.value}`,
       selectAllLimit: SELECT_ALL_LIMIT.toString(),
       hasFilters,
+      showFiltersButton,
       isMultiple,
       showGroupSelection,
       groupClasses,
