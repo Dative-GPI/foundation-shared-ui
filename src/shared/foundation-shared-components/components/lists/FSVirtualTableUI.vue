@@ -193,13 +193,98 @@
             {{ $tr("data-table.all-selected-count", "Warning: all elements are selected ({0} elements)", selectionCount) }}
           </FSText>
         </template>
+        <!--
+          Une colonne en icône seule (`icon`) : l'icône, son nom au survol, puis l'entonnoir et la flèche du tri empilés,
+          gris au repos et bleus quand ils sont actifs (maquette « Étape 1 · Repos »).
+        -->
+        <slot
+          v-else-if="header.icon"
+          :name="header.headerSlot"
+          v-bind="{ header }"
+        >
+          <FSRow
+            :class="header.headerClasses"
+            gap="8px"
+            :wrap="false"
+          >
+            <slot
+              :name="header.prependSlot"
+              v-bind="{ header }"
+            />
+            <slot
+              :name="header.titleSlot"
+              v-bind="{ header }"
+            >
+              <FSTooltip
+                :text="header.text"
+              >
+                <!-- Le nom de la colonne pour les lecteurs d'écran : Vuetify leur cache l'icône (`aria-hidden`). -->
+                <template
+                  #activator="{ props: activatorProps }"
+                >
+                  <FSRow
+                    width="hug"
+                    role="img"
+                    :aria-label="header.text"
+                    v-bind="activatorProps"
+                  >
+                    <FSIcon
+                      size="l"
+                      variant="dark"
+                      :color="ColorEnum.Dark"
+                    >
+                      {{ header.icon }}
+                    </FSIcon>
+                  </FSRow>
+                </template>
+              </FSTooltip>
+            </slot>
+            <slot
+              :name="header.appendSlot"
+              v-bind="{ header }"
+            />
+            <FSCol
+              v-if="header.filter || header.sortable"
+              class="fs-virtual-table__header-controls"
+              width="hug"
+              gap="0px"
+            >
+              <FSTableColumnFilter
+                v-if="header.filter"
+                variant="icon"
+                :title="header.filter.title"
+                :options="header.filter.options"
+                @update:options="onUpdateFilter(header.value, $event)"
+              >
+                <template
+                  #option="optionProps"
+                >
+                  <slot
+                    :name="header.filter.optionSlot"
+                    v-bind="optionProps"
+                  />
+                </template>
+              </FSTableColumnFilter>
+              <FSButton
+                v-if="header.sortable"
+                class="fs-table-header-control"
+                variant="icon"
+                :icon="header.sortArrow"
+                :iconSize="12"
+                :color="header.sortColor"
+                :aria-label="$tr('data-table.sort-column', 'Sort by {0}', header.text)"
+                @click="onToggleSort(header.value)"
+              />
+            </FSCol>
+          </FSRow>
+        </slot>
         <slot
           v-else
           :name="header.headerSlot"
           v-bind="{ header }"
         >
           <FSRow
-            class="fs-virtual-table__header"
+            :class="header.headerClasses"
             :wrap="false"
           >
             <FSRow
@@ -238,8 +323,7 @@
                 >
                   <FSIcon
                     size="s"
-                    variant="dark"
-                    :color="ColorEnum.Dark"
+                    :color="header.sortColor"
                   >
                     {{ header.sortIcon }}
                   </FSIcon>
@@ -496,14 +580,15 @@ type ShownColumn = FSDataTableColumn & { value: string };
 // La colonne des cases à cocher, avant les autres quand les lignes se sélectionnent. Elle ne se trie pas.
 const SELECTION_COLUMN = {
   value: "data-table-select", text: null, width: 56, grow: false, sortable: false, sort: null, sortIcon: null,
-  isSelection: true, isFirst: false, filter: null
+  sortArrow: null, sortColor: null, icon: null, headerClasses: [], isSelection: true, isFirst: false, filter: null
 };
 
-// Le sens d'un tri, annoncé aux lecteurs d'écran (`aria-sort`), et l'icône de son bouton.
+// Le sens d'un tri, annoncé aux lecteurs d'écran (`aria-sort`), l'icône de son bouton, et la flèche seule d'une colonne
+// en icône, vers le bas quand elle n'est pas triée (maquette « Étape 1 · Repos »).
 const SORTS = {
-  asc: { sort: "ascending", sortIcon: "mdi-arrow-up" },
-  desc: { sort: "descending", sortIcon: "mdi-arrow-down" },
-  none: { sort: null, sortIcon: "mdi-swap-vertical" }
+  asc: { sort: "ascending", sortIcon: "mdi-arrow-up", sortArrow: "mdi-arrow-up" },
+  desc: { sort: "descending", sortIcon: "mdi-arrow-down", sortArrow: "mdi-arrow-down" },
+  none: { sort: null, sortIcon: "mdi-swap-vertical", sortArrow: "mdi-arrow-down" }
 } as const;
 
 // Les lignes rendues d'avance, de part et d'autre de l'écran.
@@ -608,6 +693,10 @@ export default defineComponent({
       const shown = columns.value.map(column => ({
         ...column,
         ...SORTS[orderOf(column.value)],
+        // Gris au repos (« Black/Light » de la maquette), bleu quand la colonne est triée.
+        sortColor: orderOf(column.value) === "none" ? darks.soft : ColorEnum.Primary,
+        // L'en-tête d'une colonne en icône prend la place de son contenu, que la colonne place (`align`).
+        headerClasses: column.icon ? ["fs-virtual-table__header", "fs-virtual-table__header--icon"] : ["fs-virtual-table__header"],
         prependSlot: `${column.headerSlot}-prepend`,
         titleSlot: `${column.headerSlot}-title`,
         appendSlot: `${column.headerSlot}-append`,
