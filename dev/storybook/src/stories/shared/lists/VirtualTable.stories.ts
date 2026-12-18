@@ -426,6 +426,26 @@ export const Filters: Story = {
   }
 };
 
+// Sans hauteur, la table défile avec la page. Cocher une valeur ne fait pas défiler la page quand la table est déjà en
+// haut : le menu reste ouvert, pour cocher la suivante.
+export const FiltersInPage: Story = {
+  args: {
+    headers: criteriaHeaders,
+    filters: modelFilters,
+    height: null
+  },
+  play: async ({ canvas, userEvent }) => {
+    await canvas.findByText("Device 1");
+    await userEvent.click(canvas.getByRole("button", { name: "Filter Model" }));
+    const menu = within(await screen.findByRole("dialog", { name: "Model" }));
+    await userEvent.click(await untilClickable(await menu.findByRole("menuitemcheckbox", { name: "Pump" })));
+    await new Promise(resolve => setTimeout(resolve, 500));
+    await expect(screen.getByRole("dialog", { name: "Model" })).toBeVisible();
+    await userEvent.click(await untilClickable(await menu.findByRole("menuitemcheckbox", { name: "Valve" })));
+    await expect(menu.getByRole("menuitemcheckbox", { name: "Valve" })).toHaveAttribute("aria-checked", "true");
+  }
+};
+
 // En tuiles, sans en-tête, le bouton « Filter » ouvre les colonnes, puis leurs valeurs ; les valeurs cochées sont
 // rappelées sous la recherche, où on peut les retirer.
 export const TileFilters: Story = {

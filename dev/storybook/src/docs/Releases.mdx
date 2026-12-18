@@ -99,6 +99,10 @@ rows under a thin blue line below the header. A group separator is 48 px high, a
 `Tests/VirtualTable/Simulator`, `…--filter-menus`). Its buttons, links, chips and switch are components of the lib
 (`FSButton`, `FSLink`, `FSChip`, `FSOptionGroup`, `FSCard`).
 
+Checking a filter value keeps its menu open, to check the next one: the table goes back to its first row only when it is
+not already in view, and its menus follow the page when it scrolls instead of closing (story
+`…--filters-in-page`). Ten rows are rendered above and below the screen, and plain cells are `FSText`.
+
 ```ts
 // The list sends the checked models to the API.
 const table = useServerTable(useDevices, countMany, () => headers.value, {
