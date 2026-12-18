@@ -7,7 +7,8 @@
     :cover="props.cover"
     :src="realSource"
     :style="style"
-    :eager="eager"
+    :eager="inVirtualList"
+    :transition="transition"
     @error="$emit('error')"
     v-bind="$attrs"
   >
@@ -103,8 +104,9 @@ export default defineComponent({
   },
   emits: ["error"],
   setup(props) {
-    // Dans une liste virtuelle, l'image se charge dès le montage de sa ligne, rendue d'avance hors de l'écran.
-    const eager = useEagerImages();
+    // Dans une liste virtuelle, l'image se charge dès le montage de sa ligne, rendue d'avance hors de l'écran, et
+    // s'affiche sans fondu : une ligne qui arrive à l'écran a déjà son image, au lieu d'un blanc qui se remplit en 0,3 s.
+    const inVirtualList = useEagerImages();
 
     const imageRef = ref<HTMLFormElement | null>(null);
     const canvasRef = ref<HTMLCanvasElement | null>(null);
@@ -116,6 +118,9 @@ export default defineComponent({
       iVBORw0KGgo: "image/png",
       "/9j/"     : "image/jpg",
     });
+
+    // Le fondu de `v-img` (son défaut), sauf dans une liste virtuelle.
+    const transition = computed((): string | false => inVirtualList ? false : "fade-transition");
 
     const style = computed((): StyleValue => ({
       "--fs-image-border-radius"   : sizeToVar(props.borderRadius),
@@ -205,7 +210,8 @@ export default defineComponent({
     });
 
     return {
-      eager,
+      inVirtualList,
+      transition,
       props,
       computedHeight,
       computedWidth,

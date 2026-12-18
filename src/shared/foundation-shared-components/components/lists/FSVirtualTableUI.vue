@@ -442,6 +442,7 @@
       :itemWidth="props.tileWidth"
       :itemHeight="props.tileHeight"
       :gap="tileGap"
+      :bufferHeight="tileBufferHeight"
       :height="props.height"
       :aria-busy="props.loading"
       @update:range="onUpdateTilesRange"
@@ -572,8 +573,10 @@ const SORTS = {
   none: { order: null, sort: null, sortIcon: "mdi-swap-vertical" }
 } as const;
 
-// Les lignes rendues d'avance, de part et d'autre de l'écran.
+// Les lignes rendues d'avance, de part et d'autre de l'écran, et les rangées de tuiles : une ligne ou une tuile qui arrive à
+// l'écran est déjà rendue, son image comprise.
 const BUFFER_ROWS = 10;
+const BUFFER_TILE_ROWS = 2;
 
 // Une ligne fait 40 px, le séparateur d'un groupe 48 (maquette « Table separator »).
 const GROUP_HEIGHT = 48;
@@ -820,6 +823,8 @@ export default defineComponent({
     // composants) le fait hors de l'écran, sans clignoter au moindre défilement.
     const bufferHeight = computed((): number => props.rowHeight * BUFFER_ROWS);
 
+    const tileBufferHeight = computed((): number => (props.tileHeight + tileGap.value) * BUFFER_TILE_ROWS);
+
     // Un séparateur de groupe est plus haut qu'une ligne.
     const rowHeightOf = (row: unknown): number => isGroupRow(row) ? GROUP_HEIGHT : props.rowHeight;
 
@@ -997,6 +1002,7 @@ export default defineComponent({
       isGroupRow,
       rowHeightOf,
       bufferHeight,
+      tileBufferHeight,
       scrollToIndex,
       onUpdateRange,
       onUpdateTilesRange,
