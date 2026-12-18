@@ -4,7 +4,7 @@ import vue from "@vitejs/plugin-vue";
 import vuetify, { transformAssetUrls } from "vite-plugin-vuetify";
 
 // Utilities
-import { defineConfig } from "vite";
+import { defineConfig, type Plugin } from "vite";
 import { fileURLToPath, URL } from "node:url";
 
 import FoundationSharedAutoImport from "@dative-gpi/foundation-shared-loader";
@@ -30,9 +30,31 @@ function vuetifyModules(): string[] {
   return [...modules, "vuetify/directives"];
 }
 
+// Le navigateur charge les images (`<img src>`) sans passer par axios, donc sans ses mocks : le serveur de Storybook sert
+// la même image pour toute vignette et tout fichier d'image, comme le ferait l'API. Sans elle, chaque image qui apparaît
+// redemande une réponse 404 puis n'affiche que son flou.
+function mockImageFiles(): Plugin {
+  const image = readFileSync(fileURLToPath(new URL("./src/assets/logo.png", import.meta.url)));
+  return {
+    name: "storybook-mock-image-files",
+    configureServer(server) {
+      server.middlewares.use((request, response, next) => {
+        if (!/^\/api\/foundation\/shared\/v1\/images\/[^/]+\/(thumbnail|raw)(\?|$)/.test(request.url ?? "")) {
+          next();
+          return;
+        }
+        response.setHeader("Content-Type", "image/png");
+        response.setHeader("Cache-Control", "max-age=3600");
+        response.end(image);
+      });
+    }
+  };
+}
+
 // https://vitejs.dev/config/
 export default defineConfig({
   plugins: [
+    mockImageFiles(),
     vue({
       template: { transformAssetUrls },
     }),
