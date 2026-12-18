@@ -7,9 +7,12 @@
 #   dev/storybook/scripts/test-stories.sh src/stories/shared/FSButton.stories.ts
 #
 # Les arguments sont passés à `vitest run --project storybook` (`--changed <ref>` : seulement
-# les stories dont le graphe d'imports contient un fichier modifié depuis <ref>). Le dépôt et ses
-# node_modules (installés sur l'hôte par `npm ci`) sont montés dans le conteneur.
-# Hors Docker (CI déjà dans l'image) : FSUI_NO_DOCKER=1.
+# les stories dont le graphe d'imports contient un fichier modifié depuis <ref>). Le dépôt est
+# monté dans le conteneur avec le node_modules de l'hôte, où un `npm ci` sur le Mac n'a mis que
+# les paquets natifs de darwin (esbuild, rollup, oxc…) : avant Vitest, install-native-bindings.mjs
+# y ajoute ceux de Linux, aux versions du verrou (rien quand ils y sont : en CI, l'hôte est sous
+# Linux).
+# Déjà dans l'image (le conteneur relance ce script ainsi) : FSUI_NO_DOCKER=1.
 set -euo pipefail
 
 STORYBOOK_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -17,6 +20,7 @@ REPO_ROOT="$(cd "$STORYBOOK_DIR/../.." && pwd)"
 
 if [[ "${FSUI_NO_DOCKER:-}" == "1" ]]; then
   cd "$STORYBOOK_DIR"
+  node scripts/install-native-bindings.mjs
   exec npx vitest run --project storybook "$@"
 fi
 
@@ -31,7 +35,7 @@ MOUNTS=(-v "$REPO_ROOT:$REPO_ROOT")
 
 exec docker run --rm --init --ipc=host \
   --user "$(id -u):$(id -g)" \
-  -e HOME=/tmp -e CI=1 -e STORYBOOK_DISABLE_TELEMETRY=1 \
+  -e HOME=/tmp -e CI=1 -e STORYBOOK_DISABLE_TELEMETRY=1 -e FSUI_NO_DOCKER=1 \
   "${MOUNTS[@]}" -w "$STORYBOOK_DIR" \
   "$IMAGE" \
-  npx vitest run --project storybook "$@"
+  "$STORYBOOK_DIR/scripts/test-stories.sh" "$@"
