@@ -2,6 +2,7 @@ import tseslint from "typescript-eslint";
 import pluginVue from "eslint-plugin-vue";
 import trKebabCaseRule from './dev/eslint/rules/eslint-plugin-tr-kebab-case.js';
 import nullDefaultPropsRule from './dev/eslint/rules/eslint-plugin-null-default-props.js';
+import noNativeControlsRule from './dev/eslint/rules/eslint-plugin-no-native-controls.js';
 
 export default tseslint.config(
   // eslint.configs.recommended,
@@ -12,6 +13,7 @@ export default tseslint.config(
       'typescript-eslint': tseslint.plugin,
       'tr-kebab-case': trKebabCaseRule,
       'null-default-props': nullDefaultPropsRule,
+      'no-native-controls': noNativeControlsRule,
     },
     languageOptions: {
       parserOptions: {
@@ -109,6 +111,14 @@ export default tseslint.config(
       }],
       'tr-kebab-case/tr-kebab-case-tr': 'error',
       'null-default-props/null-default-props': 'error',
+    },
+  },
+  {
+    // Un composant, et un exemple de story qui s'écrit comme lui (stories.md), utilise les contrôles de la lib, pas un
+    // élément natif habillé à la main (components.md, « Affichage »).
+    files: ["src/**/*.vue", "dev/storybook/src/**/*.vue"],
+    rules: {
+      'no-native-controls/no-native-controls': 'error',
     },
   },
   {

@@ -10,6 +10,7 @@
       v-bind="innerAttrs($attrs)"
     />
     <form>
+      <!-- eslint-disable-next-line no-native-controls/no-native-controls -- Le sélecteur de fichier du navigateur, caché : le bouton l'ouvre, et la lib n'en a pas d'autre. -->
       <input
         v-show="false"
         type="file"
