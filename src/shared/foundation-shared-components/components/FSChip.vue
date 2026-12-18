@@ -1,7 +1,7 @@
 <template>
   <FSCard
     class="fs-chip"
-    padding="2px 20px"
+    :padding="props.padding"
     :borderRadius="50"
     :color="props.color"
     :variant="props.variant"
@@ -91,6 +91,12 @@ export default defineComponent({
       type: [Array, String, Number] as PropType<string[] | number[] | string | number | null>,
       required: false,
       default: () => [24, 20]
+    },
+    // L'espace entre le bord du chip et son contenu : moins du côté d'une icône, par exemple (« 0 8px 0 16px »).
+    padding: {
+      type: [Array, String, Number] as PropType<string[] | number[] | string | number | null>,
+      required: false,
+      default: "2px 20px"
     },
     variant: {
       type: String as PropType<CardVariant>,
