@@ -233,6 +233,28 @@
         :clickable="true"
       />
     </FSRow>
+    <FSDivider />
+    <FSText>
+      {{ $tr("ui.examples.padding", "Padding") }}
+    </FSText>
+    <FSRow
+      gap="10px"
+      :wrap="false"
+    >
+      <FSChip
+        appendIcon="mdi-close"
+        padding="0 8px 0 16px"
+        :color="ColorEnum.Light"
+        :label="$tr('ui.examples.less-padding-next-to-the-icon', 'Less padding next to the icon')"
+        :clickable="true"
+      />
+      <FSChip
+        padding="0 8px"
+        label="+2"
+        :color="ColorEnum.Light"
+        :clickable="false"
+      />
+    </FSRow>
   </FSCol>
 </template>
 
