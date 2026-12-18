@@ -43,7 +43,7 @@
 import { computed, defineComponent, ref, type PropType, type StyleValue } from "vue";
 
 import { axisLayout, indexesInWindow, placeItems, sizeToVar, varToSize, type VirtualItemSize, type VirtualItemKey } from "@dative-gpi/foundation-shared-components/utils";
-import { useElementPosition, useVirtualAnchor, type VirtualScrollOptions } from "@dative-gpi/foundation-shared-components/composables";
+import { provideEagerImages, useElementPosition, useVirtualAnchor, type VirtualScrollOptions } from "@dative-gpi/foundation-shared-components/composables";
   
 import FSFadeOut from "@dative-gpi/foundation-shared-components/components/FSFadeOut.vue";
 import FSRow from "@dative-gpi/foundation-shared-components/components/FSRow.vue";
@@ -104,6 +104,8 @@ export default defineComponent({
     }
   },
   setup(props) {
+    // Les lignes rendues d'avance, hors de l'écran, chargent leurs images tout de suite.
+    provideEagerImages();
     const root = ref<InstanceType<typeof FSRow> | null>(null);
     const {
       left, scrollLeft, refresh, onScroll,
@@ -120,17 +122,24 @@ export default defineComponent({
     const layout = computed(() => axisLayout(props.items, props.itemWidth, varToSize(props.gap), props.reactiveSize));
 
     // La fenêtre visible, ramenée au repère des items (x part du début de la liste).
-    const renderedItems = computed(() => {
+    const renderedRange = computed(() => {
       const { absLeft, absRight } = visibleWindow.value;
       const offset = left.value - scrollLeft.value;
-      const { first, end } = indexesInWindow(layout.value, absLeft - offset, absRight - offset);
-      return placeItems(props.items, props.itemKey, first, end, index => ({
-        x: layout.value.start(index),
-        y: 0,
-        width: layout.value.size(index),
-        height: "100%"
-      }));
+      return indexesInWindow(layout.value, absLeft - offset, absRight - offset);
     });
+
+    // Le premier et le dernier item rendus : des nombres, qui ne changent qu'en passant d'un item à l'autre. Les items
+    // rendus, et le rendu de la liste et de ses cellules, ne suivent qu'eux, et non chaque pixel de défilement.
+    const renderedFirst = computed((): number => renderedRange.value.first);
+
+    const renderedEnd = computed((): number => renderedRange.value.end);
+
+    const renderedItems = computed(() => placeItems(props.items, props.itemKey, renderedFirst.value, renderedEnd.value, index => ({
+      x: layout.value.start(index),
+      y: 0,
+      width: layout.value.size(index),
+      height: "100%"
+    })));
 
     // Sans largeur, la liste prend celle de son contenu.
     const rootWidth = computed(() => props.width || "hug");

@@ -15,23 +15,17 @@
       class="fs-virtual-anchor"
       :style="anchorStyle"
     />
-    <FSFadeOut
-      ref="container"
-      class="fs-virtual-grid__scroller"
-      :height="scrollerHeight"
-      :scrollOutside="scrollerScrollOutside"
-      :hideHorizontalOverflow="false"
-      :hideVerticalOverflow="followsParentScroll"
-      @scroll="onStageScroll"
+    <!--
+      L'en-tête est hors de la zone qui défile horizontalement : quand la grille défile avec la page, il y reste collé
+      (sticky) sans JavaScript ; avec une hauteur, il est au-dessus de la zone qui défile. Il suit le défilement
+      horizontal des lignes.
+    -->
+    <div
+      v-if="props.showHeader"
+      ref="headerViewport"
+      class="fs-virtual-grid__header-viewport"
     >
       <div
-        v-if="anchorInStage"
-        ref="anchor"
-        class="fs-virtual-anchor"
-        :style="anchorStyle"
-      />
-      <div
-        v-if="props.showHeader"
         role="row"
         aria-rowindex="1"
         class="fs-virtual-grid__header"
@@ -51,11 +45,25 @@
           </slot>
         </div>
       </div>
+    </div>
+    <FSFadeOut
+      ref="container"
+      class="fs-virtual-grid__scroller"
+      :scrollOutside="scrollerScrollOutside"
+      :hideHorizontalOverflow="false"
+      :hideVerticalOverflow="followsParentScroll"
+      @scroll="onScrollerScroll"
+    >
+      <div
+        v-if="anchorInScroller"
+        ref="anchor"
+        class="fs-virtual-anchor"
+        :style="anchorStyle"
+      />
       <div
         class="fs-virtual-grid__body"
       >
         <div
-          v-css-vars="stageVars"
           class="fs-virtual-grid__container"
         >
           <div
@@ -116,11 +124,10 @@
 
 <script lang="ts">
 import { ref, computed, defineComponent, watch, type PropType, type StyleValue } from "vue";
-import { useColors, useElementPosition, useStickyOffset, useVirtualAnchor, type VirtualScrollOptions } from "@dative-gpi/foundation-shared-components/composables";
+import { provideEagerImages, useColors, useElementPosition, useStickyOffset, useVirtualAnchor, type VirtualScrollOptions } from "@dative-gpi/foundation-shared-components/composables";
 import { ColorEnum } from "@dative-gpi/foundation-shared-components/models";
 import { axisLayout, indexesInWindow, placeItems, sizeToVar, varToSize, type VirtualGridColumn, type VirtualItemKey } from "@dative-gpi/foundation-shared-components/utils";
 
-import { vCssVars } from "@dative-gpi/foundation-shared-components/directives";
 
 import FSFadeOut from "@dative-gpi/foundation-shared-components/components/FSFadeOut.vue";
 import FSCol from "@dative-gpi/foundation-shared-components/components/FSCol.vue";
@@ -130,9 +137,6 @@ export default defineComponent({
   components: {
     FSFadeOut,
     FSCol
-  },
-  directives: {
-    cssVars: vCssVars
   },
   props: {
     items: {
@@ -204,32 +208,29 @@ export default defineComponent({
   // autre (molette).
   emits: ["update:range", "click:row", "auxclick:row"],
   setup(props, { emit }) {
+    // Les lignes rendues d'avance, hors de l'écran, chargent leurs images tout de suite.
+    provideEagerImages();
     const { getColors } = useColors();
 
     const backgrounds = getColors(ColorEnum.Background);
 
     const root = ref<InstanceType<typeof FSCol> | null>(null);
+    const headerViewport = ref<HTMLElement | null>(null);
     const container = ref<InstanceType<typeof FSFadeOut> | null>(null);
     const scrollbar = ref<InstanceType<typeof FSFadeOut> | null>(null);
-    // Hauteur de la zone qui défile et décalage de son contenu, quand la grille défile avec la page ou un FSFadeOut parent.
-    const stageHeight = ref(0);
-    // Le décalage change à chaque défilement, après le rendu : `v-css-vars` l'écrit sur le seul conteneur des lignes,
-    // sans second rendu de la grille.
-    const stageOffset = ref(0);
     const scrollbarHeight = ref(0);
-    // Position horizontale que la synchronisation vient d'écrire dans la scène et dans la barre.
-    const stageSyncedScrollLeft = ref<number | null>(null);
+    // Position horizontale que la synchronisation vient d'écrire dans la zone qui défile et dans la barre.
+    const scrollerSyncedScrollLeft = ref<number | null>(null);
     const scrollbarSyncedScrollLeft = ref<number | null>(null);
 
     const { top, scrollTop, scrollLeft, refresh, onScroll, viewportTop, viewportBottom, width } = useElementPosition(root, [".fs-fade-out", ...props.scrollableParentSelectors]);
     const stickyOffset = useStickyOffset();
     const { anchor, anchorBox, anchorStyle, scrollToBox } = useVirtualAnchor("vertical");
 
-    // Sans hauteur, la grille prend la hauteur de toutes ses lignes et défile avec la page ou le FSFadeOut parent.
-    // Elle ne montre alors qu'une scène collée (sticky) en haut de la partie visible, dont le contenu est décalé
-    // à chaque défilement, et une barre de défilement horizontal collée en bas de la partie visible dès que la grille
-    // y apparaît : ni l'en-tête ni la barre ne bougent pendant le défilement vertical, aucun JS ne les replace.
-    // Avec une hauteur, elle défile elle-même : l'en-tête est collé en haut de son propre défilement.
+    // Sans hauteur, la grille prend la hauteur de toutes ses lignes et défile avec la page ou le FSFadeOut parent. Ses
+    // lignes sont à leur place dans cette hauteur : c'est le navigateur qui les fait défiler, sans attendre le
+    // JavaScript. Son en-tête est collé (sticky) en haut de la partie visible, et une barre de défilement horizontal en
+    // bas, dès que la grille y apparaît. Avec une hauteur, elle défile elle-même, sous son en-tête.
     const followsParentScroll = computed((): boolean => props.height == null);
     // Sans `topOffset`, l'en-tête se colle sous ce qui reste collé en haut du parent qui défile (le titre d'une vue).
     // Une grille qui défile seule (`height`) colle le sien en haut de son propre défilement.
@@ -259,15 +260,14 @@ export default defineComponent({
     // La barre a sa place sous la dernière ligne, pour que celle-ci reste visible au bout du défilement.
     const rootHeight = computed(() => followsParentScroll.value ? totalHeight.value + scrollbarHeight.value : props.height);
 
-    const scrollerHeight = computed((): number | string => followsParentScroll.value ? stageHeight.value : "100%");
 
     // Quand la grille défile avec son parent, c'est lui qui affiche la barre verticale.
     const scrollerScrollOutside = computed((): boolean => props.scrollOutside && !followsParentScroll.value);
 
-    // L'ancre est dans la hauteur totale de la grille quand elle défile avec son parent, dans la scène sinon.
+    // L'ancre est dans la hauteur totale de la grille quand elle défile avec son parent, parmi ses lignes sinon.
     const anchorInRoot = computed((): boolean => anchorBox.value != null && followsParentScroll.value);
 
-    const anchorInStage = computed((): boolean => anchorBox.value != null && !followsParentScroll.value);
+    const anchorInScroller = computed((): boolean => anchorBox.value != null && !followsParentScroll.value);
 
     const classes = computed((): string[] => {
       const classNames = ["fs-virtual-grid"];
@@ -291,7 +291,13 @@ export default defineComponent({
       return indexesInWindow(layout.value, absTop - offset, absBottom - offset);
     });
 
-    const renderedItems = computed(() => placeItems(props.items, props.itemKey, renderedRange.value.first, renderedRange.value.end, index => ({
+    // Le premier et le dernier item rendus : des nombres, qui ne changent qu'en passant d'un item à l'autre. Les items
+    // rendus, et le rendu de la liste et de ses cellules, ne suivent qu'eux, et non chaque pixel de défilement.
+    const renderedFirst = computed((): number => renderedRange.value.first);
+
+    const renderedEnd = computed((): number => renderedRange.value.end);
+
+    const renderedItems = computed(() => placeItems(props.items, props.itemKey, renderedFirst.value, renderedEnd.value, index => ({
       row: index,
       y: layout.value.start(index),
       height: layout.value.size(index)
@@ -362,26 +368,12 @@ export default defineComponent({
       "--fs-virtual-grid-header-background-color": backgrounds.base,
     }));
 
-    // Lu par `v-css-vars`, qui suit `stageOffset` lui-même : changer le décalage ne re-rend pas la grille.
-    const stageVars = () => ({ "--fs-virtual-grid-offset": sizeToVar(-stageOffset.value) });
-
-    // La scène prend la hauteur du parent qui défile, sous `topOffset` : collée, elle en occupe toute la partie visible.
-    // Son contenu est décalé d'autant qu'elle est descendue dans la grille : chaque ligne reste à sa place.
-    const syncStage = () => {
-      if (!followsParentScroll.value || !root.value || !container.value) {
-        return;
-      }
-      const rootElement = root.value.$el as HTMLElement;
-      const stageElement = container.value.$el as HTMLElement;
-      const scroller = rootElement.parentElement?.closest([".fs-fade-out", ...props.scrollableParentSelectors].join(", "));
-      const available = (scroller ? scroller.clientHeight : window.innerHeight) - actualTopOffset.value;
-
+    // La barre a sa place sous la dernière ligne : sa hauteur se mesure une fois affichée.
+    const measureScrollbar = (): void => {
       scrollbarHeight.value = scrollbar.value ? (scrollbar.value.$el as HTMLElement).offsetHeight : 0;
-      stageHeight.value = Math.max(0, Math.min(totalHeight.value, available));
-      stageOffset.value = Math.max(0, stageElement.getBoundingClientRect().top - rootElement.getBoundingClientRect().top);
     };
 
-    // La barre et la scène défilent ensemble horizontalement, chacune à partir de l'autre.
+    // La barre et la zone qui défile défilent ensemble horizontalement, chacune à partir de l'autre.
     // Le défilement qu'une écriture provoque n'est pas recopié en retour : il arrive une image plus tard,
     // avec une position déjà dépassée par l'élément de départ, et l'écrire là-bas annulerait son défilement
     // animé (molette avec défilement fluide), qui n'avancerait plus que d'une image par cran.
@@ -396,23 +388,36 @@ export default defineComponent({
       return to.scrollLeft;
     };
 
-    const onStageScroll = (event: Event) => {
-      onScroll(event);
-      if (scrollbar.value && container.value) {
-        scrollbarSyncedScrollLeft.value = syncScrollLeft(container.value.$el as HTMLElement, scrollbar.value.$el as HTMLElement, stageSyncedScrollLeft.value);
-        stageSyncedScrollLeft.value = null;
+    // L'en-tête suit le défilement horizontal des lignes ; le défilement vertical ne le touche pas.
+    const syncHeader = (scrollLeftValue: number): void => {
+      if (headerViewport.value && headerViewport.value.scrollLeft !== scrollLeftValue) {
+        headerViewport.value.scrollLeft = scrollLeftValue;
       }
     };
 
+    const onScrollerScroll = (event: Event) => {
+      onScroll(event);
+      const scroller = event.target as HTMLElement;
+      syncHeader(scroller.scrollLeft);
+      if (scrollbar.value) {
+        scrollbarSyncedScrollLeft.value = syncScrollLeft(scroller, scrollbar.value.$el as HTMLElement, scrollerSyncedScrollLeft.value);
+        scrollerSyncedScrollLeft.value = null;
+      }
+    };
+
+    // L'en-tête suit tout de suite, sans attendre l'événement `scroll` de la zone que la barre vient de déplacer.
     const onScrollbarScroll = () => {
       if (scrollbar.value && container.value) {
-        stageSyncedScrollLeft.value = syncScrollLeft(scrollbar.value.$el as HTMLElement, container.value.$el as HTMLElement, scrollbarSyncedScrollLeft.value);
+        const scroller = container.value.$el as HTMLElement;
+        scrollerSyncedScrollLeft.value = syncScrollLeft(scrollbar.value.$el as HTMLElement, scroller, scrollbarSyncedScrollLeft.value);
         scrollbarSyncedScrollLeft.value = null;
+        syncHeader(scroller.scrollLeft);
       }
     };
 
     // Amène l'item `index` dans la zone visible, même s'il n'est pas rendu ; ne fait rien hors de la liste.
-    // L'ancre est dans la hauteur totale de la grille quand elle défile avec son parent, dans son contenu sinon.
+    // L'ancre est dans la hauteur totale de la grille, sous son en-tête, quand elle défile avec son parent ; parmi ses
+    // lignes, sous lesquelles l'en-tête n'est pas, sinon.
     const scrollToIndex = async (index: number, options: Partial<VirtualScrollOptions> = {}): Promise<void> => {
       if (index < 0 || index >= props.items.length) {
         return;
@@ -420,10 +425,10 @@ export default defineComponent({
       // Sous l'en-tête, à la position horizontale actuelle, qui ne change pas.
       await scrollToBox({
         x: followsParentScroll.value ? 0 : scrollLeft.value,
-        y: headerSize.value + layout.value.start(index),
+        y: (followsParentScroll.value ? headerSize.value : 0) + layout.value.start(index),
         width: 1,
         height: layout.value.size(index),
-        scrollMarginTop: headerSize.value + (followsParentScroll.value ? actualTopOffset.value : 0)
+        scrollMarginTop: followsParentScroll.value ? headerSize.value + actualTopOffset.value : 0
       }, options);
     };
 
@@ -443,16 +448,16 @@ export default defineComponent({
       }
     };
 
-    // Après le rendu : la barre est affichée ou masquée, et mesurable. Avant l'affichage quand même :
-    // Vue enchaîne le rendu du décalage dans le même passage.
-    watch([top, viewportTop, viewportBottom, totalHeight, horizontalOverflow, actualTopOffset], syncStage, { flush: "post" });
+    // Après le rendu : la barre est affichée ou masquée, et mesurable.
+    watch([width, totalHeight, horizontalOverflow], measureScrollbar, { flush: "post" });
 
     // Les deux bornes sont comparées : un défilement de quelques pixels, qui rend les mêmes lignes, ne lève rien.
-    watch([() => renderedRange.value.first, () => renderedRange.value.end], ([first, end]) => emit("update:range", { first, end }));
+    watch([renderedFirst, renderedEnd], ([first, end]) => emit("update:range", { first, end }));
 
     return {
       props,
       root,
+      headerViewport,
       container,
       scrollbar,
       anchor,
@@ -460,12 +465,10 @@ export default defineComponent({
       anchorStyle,
       classes,
       rootHeight,
-      scrollerHeight,
       followsParentScroll,
       scrollerScrollOutside,
       anchorInRoot,
-      anchorInStage,
-      stageVars,
+      anchorInScroller,
       horizontalOverflow,
       renderedItems,
       rowStyles,
@@ -477,7 +480,7 @@ export default defineComponent({
       containerStyle,
       refresh,
       onScroll,
-      onStageScroll,
+      onScrollerScroll,
       onScrollbarScroll,
       onClickRow,
       onAuxclickRow,

@@ -40,7 +40,7 @@
 import { computed, defineComponent, ref, type PropType, type StyleValue } from "vue";
 
 import { axisLayout, indexesInWindow, placeItems, sizeToVar, varToSize, type VirtualItemSize, type VirtualItemKey } from "@dative-gpi/foundation-shared-components/utils";
-import { useElementPosition, useVirtualAnchor, type VirtualScrollOptions } from "@dative-gpi/foundation-shared-components/composables";
+import { provideEagerImages, useElementPosition, useVirtualAnchor, type VirtualScrollOptions } from "@dative-gpi/foundation-shared-components/composables";
 
 import FSFadeOut from "@dative-gpi/foundation-shared-components/components/FSFadeOut.vue";
 import FSCol from "@dative-gpi/foundation-shared-components/components/FSCol.vue";
@@ -101,6 +101,8 @@ export default defineComponent({
     }
   },
   setup(props) {
+    // Les lignes rendues d'avance, hors de l'écran, chargent leurs images tout de suite.
+    provideEagerImages();
     const root = ref<InstanceType<typeof FSCol> | null>(null);
     const {
       top, scrollTop, refresh, onScroll,
@@ -117,17 +119,24 @@ export default defineComponent({
     const layout = computed(() => axisLayout(props.items, props.itemHeight, varToSize(props.gap), props.reactiveSize));
 
     // La fenêtre visible, ramenée au repère des items (y part du haut de la liste).
-    const renderedItems = computed(() => {
+    const renderedRange = computed(() => {
       const { absTop, absBottom } = visibleWindow.value;
       const offset = top.value - scrollTop.value;
-      const { first, end } = indexesInWindow(layout.value, absTop - offset, absBottom - offset);
-      return placeItems(props.items, props.itemKey, first, end, index => ({
-        x: 0,
-        y: layout.value.start(index),
-        width: "100%",
-        height: layout.value.size(index)
-      }));
+      return indexesInWindow(layout.value, absTop - offset, absBottom - offset);
     });
+
+    // Le premier et le dernier item rendus : des nombres, qui ne changent qu'en passant d'un item à l'autre. Les items
+    // rendus, et le rendu de la liste et de ses cellules, ne suivent qu'eux, et non chaque pixel de défilement.
+    const renderedFirst = computed((): number => renderedRange.value.first);
+
+    const renderedEnd = computed((): number => renderedRange.value.end);
+
+    const renderedItems = computed(() => placeItems(props.items, props.itemKey, renderedFirst.value, renderedEnd.value, index => ({
+      x: 0,
+      y: layout.value.start(index),
+      width: "100%",
+      height: layout.value.size(index)
+    })));
 
     const itemStyles = computed((): StyleValue[] => renderedItems.value.map(item => ({
       "--fs-virtual-col-item-top": sizeToVar(item.y),
