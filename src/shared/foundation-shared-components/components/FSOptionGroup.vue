@@ -175,6 +175,12 @@ export default defineComponent({
       required: false,
       default: "4px"
     },
+    // La couleur du cadre ; sans elle, le gris clair du thème.
+    borderColor: {
+      type: String as PropType<ColorBase | null>,
+      required: false,
+      default: null
+    },
     variant: {
       type: String as PropType<"wrap" | "slide" | "fullwidth">,
       required: false,
@@ -263,7 +269,7 @@ export default defineComponent({
       "--fs-option-group-background-color": backgrounds.base,
       "--fs-option-group-border-size"     : props.border ? "1px" : "0",
       "--fs-option-group-border-radius"   : sizeToVar(props.borderRadius),
-      "--fs-option-group-border-color"    : lights.base
+      "--fs-option-group-border-color"    : props.borderColor != null ? getColors(props.borderColor).base : lights.base
     }));
 
     const getVariant = (value: FSToggle): "standard" | "background" | "full" => {

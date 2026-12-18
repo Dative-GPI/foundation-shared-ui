@@ -67,6 +67,15 @@
       :values="values5"
       v-model="value5"
     />
+    <FSDivider />
+    <FSText>
+      {{ $tr("ui.examples.props-only-border-color", "Props only, border color") }}
+    </FSText>
+    <FSOptionGroup
+      :borderColor="ColorEnum.Dark"
+      :values="values6"
+      v-model="value6"
+    />
   </FSCol>
 </template>
 
@@ -101,6 +110,11 @@ const values5 = [
   { id: 2, icon: "mdi-alert-outline" },
   { id: 3, icon: "mdi-information-outline" }
 ];
+const values6 = [
+  { id: "day", label: "Day" },
+  { id: "week", label: "Week" },
+  { id: "month", label: "Month" }
+];
 
 export default defineComponent({
   name: "OptionGroupVariations",
@@ -110,6 +124,7 @@ export default defineComponent({
     const value3 = ref<string[]>(["0"]);
     const value4 = ref<string | null>("0");
     const value5 = ref<number | null>(null);
+    const value6 = ref<string | null>("week");
 
     const signalColor = (id: string): ColorEnum => {
       return value4.value === id ? ColorEnum.Success : ColorEnum.Error;
@@ -127,10 +142,12 @@ export default defineComponent({
       value3,
       value4,
       value5,
+      value6,
       values1,
       values2,
       values3,
       values5,
+      values6,
       signalColor,
       toggleSignal
     };
