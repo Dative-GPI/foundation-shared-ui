@@ -398,9 +398,9 @@ export const NotSelectable: Story = {
   }
 };
 
-// Le menu d'une colonne, ouvert par son entonnoir, et le bouton « Filtrer », qui ouvre les colonnes puis leurs valeurs.
-// Rien de coché, tout est affiché ; une valeur cochée est rappelée sous la recherche, où on peut la retirer (D38).
-// La story tient lieu de v-model : chaque changement revient à la table.
+// En tableau, une colonne se filtre par l'entonnoir de son en-tête, qui porte le nombre de valeurs cochées : ni bouton
+// « Filter » ni rappel sous la recherche (maquette « Filtres sur tableau »). Rien de coché, tout est affiché (D38). La
+// story tient lieu de v-model : chaque changement revient à la table.
 export const Filters: Story = {
   args: {
     headers: criteriaHeaders,
@@ -409,6 +409,7 @@ export const Filters: Story = {
   },
   play: async ({ canvas, args, userEvent }) => {
     await canvas.findByText("Device 1");
+    await expect(canvas.queryByRole("button", { name: /^Filter( \d+)?$/ })).toBeNull();
     await userEvent.click(canvas.getByRole("button", { name: "Filter Model" }));
     const menu = within(await screen.findByRole("dialog", { name: "Model" }));
     await userEvent.click(await untilClickable(menu.getByRole("button", { name: "Select all" })));
@@ -420,13 +421,28 @@ export const Filters: Story = {
     await userEvent.click(await untilClickable(menu.getByRole("menuitemcheckbox", { name: "Pump" })));
     await userEvent.keyboard("{Escape}");
 
-    // Le rappel sous la recherche, et le nombre de valeurs cochées sur l'entonnoir.
-    await expect(await canvas.findByRole("button", { name: "Remove Pump" })).toBeVisible();
     await expect(canvas.getByRole("button", { name: "Filter Model" })).toHaveTextContent("1");
+    await expect(canvas.queryByRole("button", { name: "Remove Pump" })).toBeNull();
+  }
+};
 
-    await userEvent.click(canvas.getByRole("button", { name: /^Filter\b(?! Model)/ }));
+// En tuiles, sans en-tête, le bouton « Filter » ouvre les colonnes, puis leurs valeurs ; les valeurs cochées sont
+// rappelées sous la recherche, où on peut les retirer.
+export const TileFilters: Story = {
+  args: {
+    headers: criteriaHeaders,
+    filters: modelFilters,
+    mode: "iterator",
+    "onUpdate:filters": fn()
+  },
+  play: async ({ canvas, args, userEvent }) => {
+    await canvas.findByText("Device 1");
+    await userEvent.click(canvas.getByRole("button", { name: /^Filter( \d+)?$/ }));
     // Une colonne est un FSCard, visible une image après le menu (sa transition) : on l'attend, comme les valeurs.
     await userEvent.click(await untilClickable(await within(await screen.findByRole("dialog", { name: "Filter the content" })).findByRole("button", { name: /^Model/ })));
+    await userEvent.click(await untilClickable(await screen.findByRole("menuitemcheckbox", { name: "Pump" })));
+    // Le rappel suit tout de suite : le bouton est au-dessus, rien ne se décale sous la souris.
+    await expect(await canvas.findByRole("button", { name: "Remove Pump" })).toBeVisible();
     await userEvent.click(await untilClickable(await screen.findByRole("menuitemcheckbox", { name: "Valve" })));
     await expect(args["onUpdate:filters"]).toHaveBeenLastCalledWith({
       model: [{ value: "Pump", text: "Pump", checked: true }, { value: "Valve", text: "Valve", checked: true }]
