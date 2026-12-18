@@ -418,6 +418,9 @@ export default defineComponent({
       }, options);
     };
 
+    // Le haut de la grille est visible, et elle n'a pas défilé : sa première ligne est à l'écran.
+    const isAtTop = (): boolean => top.value >= viewportTop.value - 1 && scrollTop.value <= 0;
+
     // Une ligne pas encore reçue n'a pas d'item à donner.
     const onClickRow = (item: unknown, event: MouseEvent): void => {
       if (item != null) {
@@ -469,7 +472,8 @@ export default defineComponent({
       onScrollbarScroll,
       onClickRow,
       onAuxclickRow,
-      scrollToIndex
+      scrollToIndex,
+      isAtTop
     };
   }
 });

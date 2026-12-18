@@ -158,6 +158,9 @@ export default defineComponent({
       await scrollToBox({ ...layout.value.place(index), scrollMarginTop: 0 }, options);
     };
 
+    // Le haut de la liste est visible, et elle n'a pas défilé : sa première rangée est à l'écran.
+    const isAtTop = (): boolean => top.value >= viewportTop.value - 1 && scrollTop.value <= 0;
+
     const onClickItem = (item: unknown, event: MouseEvent): void => {
       if (item != null) {
         emit("click:item", item, event);
@@ -178,6 +181,7 @@ export default defineComponent({
       anchorBox,
       anchorStyle,
       scrollToIndex,
+      isAtTop,
       root,
       renderedItems,
       itemStyles,

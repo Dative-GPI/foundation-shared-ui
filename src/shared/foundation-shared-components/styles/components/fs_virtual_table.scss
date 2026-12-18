@@ -218,14 +218,6 @@
     flex-shrink: 1;
 }
 
-// Le texte simple d'une cellule (sans composant, pour la frappe, T3).
-.fs-virtual-table .fs-virtual-grid__cell > .text-body {
-    min-width: 0;
-    overflow: hidden;
-    white-space: nowrap;
-    text-overflow: ellipsis;
-}
-
 .fs-virtual-table .fs-virtual-grid__cell .fs-card,
 .fs-virtual-table .fs-virtual-grid__cell .fs-row {
     min-width: 0;
@@ -253,4 +245,9 @@
 .fs-table-menu__checkbox,
 .fs-table-menu__checkbox * {
     pointer-events: none;
+}
+
+// La case garde sa taille à côté d'un libellé trop long, qui finit par « … » : les libellés restent alignés.
+.fs-table-menu__checkbox {
+    flex: none;
 }
