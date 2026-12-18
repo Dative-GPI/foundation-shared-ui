@@ -22,7 +22,7 @@
     min-width: 200px;
 }
 
-// Les valeurs cochées, rappelées sous la recherche : par colonne, puis un chip qui efface tout.
+// Les valeurs cochées, rappelées sous la recherche : par colonne, puis un chip qui efface tout (FSChip).
 .fs-virtual-table__recall {
     display: flex;
     align-items: center;
@@ -49,95 +49,7 @@
     border-left: 1px solid var(--fs-virtual-table-strong-border-color);
 }
 
-.fs-virtual-table__recall-chip {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    height: 24px;
-    padding: 0 8px 0 16px;
-    border: none;
-    border-radius: 50px;
-    cursor: pointer;
-    color: var(--fs-virtual-table-text-color);
-    background-color: var(--fs-virtual-table-border-color);
-}
-
-.fs-virtual-table__recall-more {
-    padding: 0 8px;
-    cursor: default;
-}
-
-.fs-virtual-table__recall-clear {
-    flex: none;
-    padding: 0 16px 0 8px;
-    color: var(--fs-virtual-table-secondary-text-color);
-    background-color: transparent;
-    border: 1px solid var(--fs-virtual-table-secondary-text-color);
-}
-
-// Le choix tableau ou tuiles : deux boutons dans un cadre, celui du mode actif sur fond gris.
-.fs-virtual-table__modes {
-    display: flex;
-    gap: 8px;
-    height: 40px;
-    padding: 4px;
-    border: 1px solid var(--fs-virtual-table-strong-border-color);
-    border-radius: 4px;
-    background-color: var(--fs-virtual-table-background-color);
-}
-
-.fs-virtual-table__mode {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 32px;
-    height: 32px;
-    border: none;
-    border-radius: 4px;
-    cursor: pointer;
-    color: var(--fs-virtual-table-text-color);
-    background-color: transparent;
-}
-
-.fs-virtual-table__mode--active {
-    background-color: var(--fs-virtual-table-strong-border-color);
-}
-
-// Un bouton de la barre d'outils (« Filtrer », « Trier »), ou l'entonnoir d'une colonne : ouvert sur fond gris, actif
-// en bleu, avec le nombre de valeurs cochées.
-.fs-virtual-table__button {
-    display: inline-flex;
-    flex: none;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    height: 40px;
-    padding: 0 16px;
-    border: 1px solid var(--fs-virtual-table-strong-border-color);
-    border-radius: 4px;
-    cursor: pointer;
-    color: var(--fs-virtual-table-text-color);
-    background-color: var(--fs-virtual-table-background-color);
-}
-
-.fs-virtual-table__button--icon {
-    gap: 6px;
-    height: 30px;
-    padding: 0 8px;
-    border-color: transparent;
-    background-color: transparent;
-}
-
-.fs-virtual-table__button--open {
-    background-color: var(--fs-virtual-table-strong-border-color);
-}
-
-.fs-virtual-table__button--active {
-    color: var(--fs-virtual-table-primary-color);
-    border-color: var(--fs-virtual-table-primary-color);
-    background-color: var(--fs-virtual-table-primary-light-color);
-}
-
+// Le nombre de valeurs cochées, sur le bouton « Filtrer » et sur l'entonnoir d'une colonne.
 .fs-virtual-table__count {
     display: inline-flex;
     align-items: center;
@@ -167,10 +79,6 @@
     border-left: 1px solid var(--fs-virtual-table-strong-border-color);
 }
 
-.fs-virtual-table .fs-virtual-grid__header-cell--center .fs-virtual-table__header {
-    justify-content: center;
-}
-
 .fs-virtual-table .fs-virtual-grid__header-cell:first-child {
     justify-content: flex-end;
 }
@@ -189,15 +97,7 @@
     align-items: center;
     gap: 8px;
     min-width: 0;
-    padding: 0;
-    border: none;
-    color: inherit;
-    background-color: transparent;
     white-space: nowrap;
-}
-
-button.fs-virtual-table__header-title {
-    cursor: pointer;
 }
 
 // Tout est sélectionné : le message déborde sur les colonnes suivantes, vides.
@@ -221,45 +121,6 @@ button.fs-virtual-table__header-title {
     overflow: hidden;
     white-space: nowrap;
     text-overflow: ellipsis;
-}
-
-// Le contenu d'un slot de cellule, sans boîte à lui : il se place comme s'il était directement dans la cellule.
-.fs-virtual-table__slot {
-    display: contents;
-}
-
-// Le contenu d'une cellule rétrécit avec sa colonne au lieu d'être coupé net.
-.fs-virtual-table .fs-virtual-grid__cell > *,
-.fs-virtual-table__slot > * {
-    min-width: 0;
-    max-width: 100%;
-    flex-shrink: 1;
-}
-
-// Le texte simple d'une cellule (sans composant, pour la frappe, T3). `FSText` et `FSSpan` coupent déjà le leur par
-// « … » (`ellipsis`, vrai par défaut) : il leur suffit de pouvoir rétrécir.
-.fs-virtual-table .fs-virtual-grid__cell > .text-body {
-    min-width: 0;
-    overflow: hidden;
-    white-space: nowrap;
-    text-overflow: ellipsis;
-}
-
-.fs-virtual-table .fs-virtual-grid__cell .fs-card,
-.fs-virtual-table .fs-virtual-grid__cell .fs-row {
-    min-width: 0;
-    max-width: 100%;
-}
-
-// Un chip rétrécit avant ceux qui le suivent (« +3 »), qui restent entiers.
-.fs-virtual-table .fs-virtual-grid__cell .fs-card-wrapper {
-    min-width: 0;
-    flex-shrink: 1;
-    overflow: hidden;
-}
-
-.fs-virtual-table .fs-virtual-grid__cell .fs-card-wrapper + .fs-card-wrapper {
-    flex-shrink: 0;
 }
 
 .fs-virtual-table .fs-virtual-grid__cell:first-child {
@@ -349,26 +210,6 @@ button.fs-virtual-table__header-title {
     min-height: 24px;
 }
 
-.fs-table-menu__back {
-    display: flex;
-    align-items: center;
-    gap: 4px;
-    padding: 0;
-    border: none;
-    cursor: pointer;
-    color: inherit;
-    background-color: transparent;
-}
-
-.fs-table-menu__link {
-    padding: 0;
-    border: none;
-    cursor: pointer;
-    white-space: nowrap;
-    color: var(--fs-virtual-table-primary-color);
-    background-color: transparent;
-}
-
 // Une longue liste de valeurs défile dans le menu, sous la recherche.
 .fs-table-menu__options {
     display: flex;
@@ -378,50 +219,8 @@ button.fs-virtual-table__header-title {
     overflow-y: auto;
 }
 
-.fs-table-menu__option {
-    width: 100%;
-    display: flex;
-    align-items: center;
-    gap: 16px;
-    padding: 6px 16px 6px 6px;
-    border: none;
-    border-radius: 4px;
-    cursor: pointer;
-    color: inherit;
-    background-color: transparent;
-    text-align: left;
-}
-
-// La case d'une valeur n'est qu'une image : le clic, où qu'il tombe, va à la ligne qui la coche.
-.fs-table-menu__checkbox,
-.fs-table-menu__checkbox * {
-    pointer-events: none;
-}
-
-.fs-table-menu__option:hover {
-    background-color: var(--fs-virtual-table-border-color);
-}
-
-// Une colonne du menu des filtres : son nom, le rappel de ses valeurs cochées, et une flèche.
-.fs-table-menu__column {
-    width: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 24px;
-    height: 24px;
-    padding: 0;
-    border: none;
-    cursor: pointer;
-    color: inherit;
-    background-color: transparent;
-    text-align: left;
-}
-
+// Le rappel des valeurs cochées d'une colonne, dans le menu des filtres : il rétrécit avant le nom de la colonne.
 .fs-table-menu__column-values {
-    display: flex;
-    align-items: center;
-    gap: 4px;
     min-width: 0;
     color: var(--fs-virtual-table-secondary-text-color);
     white-space: nowrap;
@@ -436,31 +235,12 @@ button.fs-virtual-table__header-title {
     color: var(--fs-virtual-table-secondary-text-color);
 }
 
-// Un choix du menu de tri : coché par une marque devant lui.
-.fs-table-menu__choice {
-    width: 100%;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    padding: 6px 8px;
-    border: none;
-    border-radius: 4px;
-    cursor: pointer;
-    color: inherit;
-    background-color: transparent;
-    text-align: left;
-}
-
-.fs-table-menu__choice:hover,
-.fs-table-menu__choice--active {
-    background-color: var(--fs-virtual-table-border-color);
-}
-
+// La marque d'un choix du menu de tri : cachée, elle garde sa place, pour aligner les choix.
 .fs-table-menu__mark {
     width: 20px;
     visibility: hidden;
 }
 
-.fs-table-menu__choice--active .fs-table-menu__mark {
+.fs-table-menu__mark--checked {
     visibility: visible;
 }

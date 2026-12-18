@@ -32,7 +32,6 @@
           v-if="hasFilters"
           :columns="columnFilters"
           @update:options="onUpdateFilter"
-          @update:expanded="onFilterMenu"
           @clear="onResetFilters"
         >
           <template
@@ -52,27 +51,24 @@
           name="append-toolbar"
         />
       </FSRow>
-      <FSRow
+      <!-- Le cadre gris foncé des autres contrôles de la barre (recherche, « Filtrer »). -->
+      <FSOptionGroup
         v-if="canChangeMode"
-        class="fs-virtual-table__modes"
-        width="hug"
         role="group"
+        :borderColor="lights.dark"
         :aria-label="$tr('data-table.display', 'Display')"
       >
-        <button
+        <FSOptionItem
           v-for="mode in modeButtons"
           :key="mode.id"
-          type="button"
-          :class="mode.classes"
+          :icon="mode.icon"
+          :variant="mode.variant"
+          :color="mode.color"
           :aria-label="mode.label"
           :aria-pressed="mode.isActive"
           @click="onUpdateMode(mode.id)"
-        >
-          <FSIcon>
-            {{ mode.icon }}
-          </FSIcon>
-        </button>
-      </FSRow>
+        />
+      </FSOptionGroup>
     </FSRow>
     <FSRow
       v-if="recallColumns.length > 0"
@@ -94,41 +90,33 @@
           >
             {{ column.label }}
           </span>
-          <button
+          <FSChip
             v-for="chip in column.chips"
             :key="chip.key"
-            type="button"
-            class="fs-virtual-table__recall-chip text-overline"
+            appendIcon="mdi-close"
+            padding="0 8px 0 16px"
+            :color="ColorEnum.Light"
+            :label="chip.text"
             :aria-label="chip.removeLabel"
             @click="onUncheck(column.key, chip.value)"
-          >
-            {{ chip.text }}
-            <FSIcon
-              size="s"
-            >
-              mdi-close
-            </FSIcon>
-          </button>
-          <span
+          />
+          <FSChip
             v-if="column.more"
-            class="fs-virtual-table__recall-chip fs-virtual-table__recall-more text-overline"
-          >
-            {{ column.more }}
-          </span>
+            padding="0 8px"
+            :color="ColorEnum.Light"
+            :label="column.more"
+            :clickable="false"
+          />
         </FSRow>
       </FSRow>
-      <button
-        type="button"
-        class="fs-virtual-table__recall-chip fs-virtual-table__recall-clear text-overline"
+      <FSChip
+        prependIcon="mdi-close"
+        padding="0 16px 0 8px"
+        variant="standard"
+        :color="ColorEnum.Dark"
+        :label="$tr('data-table.clear-filters', 'Clear filters')"
         @click="onResetFilters"
-      >
-        <FSIcon
-          size="s"
-        >
-          mdi-close
-        </FSIcon>
-        {{ $tr("data-table.clear-filters", "Clear filters") }}
-      </button>
+      />
     </FSRow>
     <FSVirtualGrid
       v-if="isTable"
@@ -201,37 +189,28 @@
                 :name="header.prependSlot"
                 v-bind="{ header }"
               />
-              <!-- Le titre, remplaçable par son slot, reste dans le bouton de tri : une icône en titre trie aussi. -->
-              <button
-                v-if="header.sortable"
-                type="button"
-                class="fs-virtual-table__header-title text-body"
-                :aria-label="header.text"
-                @click="onToggleSort(header.value)"
+              <slot
+                :name="header.titleSlot"
+                v-bind="{ header }"
               >
-                <slot
-                  :name="header.titleSlot"
-                  v-bind="{ header }"
+                <!-- Sans cadre : aux couleurs du fond de l'en-tête. -->
+                <FSButton
+                  v-if="header.sortable"
+                  variant="full"
+                  padding="0"
+                  iconSize="s"
+                  :color="ColorEnum.Background"
+                  :label="header.text"
+                  :appendIcon="header.sortIcon"
+                  @click="onToggleSort(header.value)"
+                />
+                <span
+                  v-else
+                  class="fs-virtual-table__header-title text-body"
                 >
                   {{ header.text }}
-                </slot>
-                <FSIcon
-                  size="s"
-                >
-                  {{ header.sortIcon }}
-                </FSIcon>
-              </button>
-              <span
-                v-else
-                class="fs-virtual-table__header-title text-body"
-              >
-                <slot
-                  :name="header.titleSlot"
-                  v-bind="{ header }"
-                >
-                  {{ header.text }}
-                </slot>
-              </span>
+                </span>
+              </slot>
               <slot
                 :name="header.appendSlot"
                 v-bind="{ header }"
@@ -242,7 +221,6 @@
               :title="header.filter.title"
               :options="header.filter.options"
               @update:options="onUpdateFilter(header.value, $event)"
-              @update:expanded="onFilterMenu"
             >
               <template
                 #option="optionProps"
@@ -296,30 +274,21 @@
           </div>
         </template>
       </template>
-      <!--
-        Du texte, sans composant : chaque nouvel écran de lignes (recherche, saut) en monte des centaines. Une colonne qui a
-        son slot n'affiche que lui, même vide : sa valeur brute (un objet) n'a rien à faire à l'écran.
-      -->
+      <!-- Du texte, sans composant : chaque nouvel écran de lignes (recherche, saut) en monte des centaines. -->
       <template
-        v-for="column in cellColumns"
+        v-for="column in columns"
         #[column.cellSlot]="{ item }"
       >
-        <!-- Un élément, même autour d'un slot vide : sinon la grille afficherait la valeur brute à sa place. -->
-        <span
-          v-if="column.hasSlot"
-          class="fs-virtual-table__slot"
+        <slot
+          :name="column.itemSlot"
+          v-bind="{ item }"
         >
-          <slot
-            :name="column.itemSlot"
-            v-bind="{ item }"
-          />
-        </span>
-        <span
-          v-else
-          class="text-body"
-        >
-          {{ item[column.value] }}
-        </span>
+          <span
+            class="text-body"
+          >
+            {{ item[column.value] }}
+          </span>
+        </slot>
       </template>
       <template
         #[selectionCellSlot]="{ item }"
@@ -355,18 +324,17 @@
       @auxclick:item="onAuxclickRow"
     >
       <template
-        #item="{ item, width }"
+        #item="{ item }"
       >
-        <!-- `width` : la largeur de la case de la tuile, qui s'étire pour remplir la ligne. -->
         <slot
           name="item.tile"
-          v-bind="{ item, width, toggleSelect: onToggleRow }"
+          v-bind="{ item, toggleSelect: onToggleRow }"
         >
           <FSDataIteratorItem
             :headers="tileHeaders"
             :item="item"
             :modelValue="selected[item.id]"
-            :width="width"
+            :width="props.tileWidth"
             @update:modelValue="onToggleRow(item)"
           >
             <template
@@ -430,12 +398,12 @@
 
 <script lang="ts">
 import _ from "lodash";
-import { computed, defineComponent, ref, watch, type StyleValue } from "vue";
+import { computed, defineComponent, ref, type StyleValue } from "vue";
 
 import { useTranslations as useTranslationsProvider } from "@dative-gpi/bones-ui/composables";
 
 import { ColorEnum, type FSDataTableColumn, type FSDataTableOrder } from "@dative-gpi/foundation-shared-components/models";
-import { isGroupRow, useTableColumns, useTableGroups, useTableStyles, type TableFilterOption, type TableGroupRow, type VirtualScrollOptions } from "@dative-gpi/foundation-shared-components/composables";
+import { isGroupRow, useColors, useTableColumns, useTableGroups, useTableStyles, type TableFilterOption, type TableGroupRow, type VirtualScrollOptions } from "@dative-gpi/foundation-shared-components/composables";
 import { SELECT_ALL_LIMIT, sizeToVar, type VirtualRange } from "@dative-gpi/foundation-shared-components/utils";
 import { useRouting } from "@dative-gpi/foundation-shared-services/composables";
 
@@ -446,10 +414,13 @@ import FSTableSortButton from "@dative-gpi/foundation-shared-components/componen
 import FSVirtualGrid from "@dative-gpi/foundation-shared-components/components/virtuals/FSVirtualGrid.vue";
 import FSVirtualWrap from "@dative-gpi/foundation-shared-components/components/virtuals/FSVirtualWrap.vue";
 import FSSearchField from "@dative-gpi/foundation-shared-components/components/fields/FSSearchField.vue";
+import FSOptionGroup from "@dative-gpi/foundation-shared-components/components/FSOptionGroup.vue";
+import FSOptionItem from "@dative-gpi/foundation-shared-components/components/FSOptionItem.vue";
 import FSCheckbox from "@dative-gpi/foundation-shared-components/components/FSCheckbox.vue";
 import FSTooltip from "@dative-gpi/foundation-shared-components/components/FSTooltip.vue";
+import FSButton from "@dative-gpi/foundation-shared-components/components/FSButton.vue";
 import FSLoader from "@dative-gpi/foundation-shared-components/components/FSLoader.vue";
-import FSIcon from "@dative-gpi/foundation-shared-components/components/FSIcon.vue";
+import FSChip from "@dative-gpi/foundation-shared-components/components/FSChip.vue";
 import FSText from "@dative-gpi/foundation-shared-components/components/FSText.vue";
 import FSCol from "@dative-gpi/foundation-shared-components/components/FSCol.vue";
 import FSRow from "@dative-gpi/foundation-shared-components/components/FSRow.vue";
@@ -499,10 +470,13 @@ export default defineComponent({
     FSVirtualGrid,
     FSVirtualWrap,
     FSSearchField,
+    FSOptionGroup,
+    FSOptionItem,
     FSCheckbox,
     FSTooltip,
+    FSButton,
     FSLoader,
-    FSIcon,
+    FSChip,
     FSText,
     FSCol,
     FSRow
@@ -515,13 +489,12 @@ export default defineComponent({
     const { tableStyles } = useTableStyles();
     const { handleRoutingEvent } = useRouting();
     const { $tr } = useTranslationsProvider();
+    const { getColors } = useColors();
+
+    const lights = getColors(ColorEnum.Light);
 
     const grid = ref<InstanceType<typeof FSVirtualGrid> | null>(null);
     const wrap = ref<InstanceType<typeof FSVirtualWrap> | null>(null);
-    // Les filtres rappelés sous la recherche. Ils ne changent pas tant qu'un menu de filtre est ouvert : la ligne du
-    // rappel apparaîtrait, et la table et le menu descendraient sous la souris.
-    const recalledFilters = ref(props.filters);
-    const isFilterMenuOpen = ref(false);
 
     // Le tableau ou les tuiles ; quand l'un est désactivé, l'autre.
     const actualMode = computed((): VirtualTableMode => props.disableTable ? "iterator" : props.disableIterator ? "table" : props.mode);
@@ -530,14 +503,19 @@ export default defineComponent({
 
     const canChangeMode = computed((): boolean => !props.disableTable && !props.disableIterator);
 
+    // Le mode actif sur fond gris, l'autre sur le fond de la barre d'outils (maquette « Switch view »).
     const modeButtons = computed(() => [
       { id: "iterator" as const, icon: "mdi-view-grid-outline", label: $tr("data-table.tiles-mode", "Tiles") },
       { id: "table" as const, icon: "mdi-format-list-bulleted", label: $tr("data-table.table-mode", "Table") }
-    ].map(mode => ({
-      ...mode,
-      isActive: mode.id === actualMode.value,
-      classes: mode.id === actualMode.value ? ["fs-virtual-table__mode", "fs-virtual-table__mode--active"] : ["fs-virtual-table__mode"]
-    })));
+    ].map((mode) => {
+      const isActive = mode.id === actualMode.value;
+      return {
+        ...mode,
+        isActive,
+        variant: isActive ? "full" as const : "background" as const,
+        color: isActive ? lights.dark : ColorEnum.Light
+      };
+    }));
 
     // Pour chaque colonne affichée qui a un filtre, son titre, ses valeurs et le slot de leur affichage.
     const columnFilters = computed(() => props.headers
@@ -567,9 +545,6 @@ export default defineComponent({
       return props.selectable ? [SELECTION_COLUMN, ...shown] : shown;
     });
 
-    // Les colonnes de la grille, et si la liste remplace leurs cellules par un slot.
-    const cellColumns = computed(() => columns.value.map(column => ({ ...column, hasSlot: slots[column.itemSlot] != null })));
-
     // Les colonnes qui trient les tuiles, qui n'ont pas d'en-tête.
     const sortColumns = computed(() => columns.value
       .filter(column => column.sortable)
@@ -589,7 +564,7 @@ export default defineComponent({
     // Les valeurs cochées, rappelées sous la recherche : les premières de chaque colonne, puis combien d'autres.
     const recallColumns = computed(() => columnFilters.value
       .map((column) => {
-        const checked = (recalledFilters.value[column.key] ?? []).filter(option => option.checked);
+        const checked = column.options.filter(option => option.checked);
         return {
           key: column.key,
           label: `${column.title} :`,
@@ -782,14 +757,6 @@ export default defineComponent({
       }
     };
 
-    // Un menu de filtre fermé, le rappel montre les valeurs cochées.
-    const onFilterMenu = (isOpen: boolean): void => {
-      isFilterMenuOpen.value = isOpen;
-      if (!isOpen) {
-        recalledFilters.value = props.filters;
-      }
-    };
-
     // Un clic sur une ligne ouvre sa page, dans un nouvel onglet avec Ctrl ou Cmd. Sans page, la table le signale. Un
     // séparateur de groupe n'ouvre rien.
     const onClickRow = (item: unknown, event: MouseEvent): void => {
@@ -811,20 +778,14 @@ export default defineComponent({
       }
     };
 
-    // Un filtre changé hors d'un menu (chip du rappel, liste), le rappel suit.
-    watch(() => props.filters, (value) => {
-      if (!isFilterMenuOpen.value) {
-        recalledFilters.value = value;
-      }
-    });
-
     return {
       props,
       ColorEnum,
+      lights,
       grid,
       wrap,
       rows,
-      cellColumns,
+      columns,
       gridColumns,
       columnFilters,
       sortColumns,
@@ -863,7 +824,6 @@ export default defineComponent({
       onUpdateSearch,
       onUpdateFilter,
       onUncheck,
-      onFilterMenu,
       onResetFilters,
       onToggleSort,
       onUpdateSortBy,
