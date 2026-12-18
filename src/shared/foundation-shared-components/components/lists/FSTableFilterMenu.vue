@@ -67,8 +67,9 @@
           :wrap="false"
         >
           <FSCheckbox
-            :color="ColorEnum.Dark"
+            class="fs-table-menu__checkbox"
             aria-hidden="true"
+            :color="ColorEnum.Dark"
             :modelValue="option.checked"
           />
           <slot

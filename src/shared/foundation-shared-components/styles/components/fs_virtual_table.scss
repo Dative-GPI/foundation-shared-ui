@@ -203,3 +203,54 @@
 .fs-table-menu__mark--checked {
     visibility: visible;
 }
+
+// Le contenu d'un slot de cellule, sans boîte à lui : il se place comme s'il était directement dans la cellule.
+.fs-virtual-table__slot {
+    display: contents;
+}
+
+// Le contenu d'une cellule rétrécit avec sa colonne au lieu d'être coupé net. `FSText` et `FSSpan` coupent alors leur
+// texte par « … » (`ellipsis`, vrai par défaut).
+.fs-virtual-table .fs-virtual-grid__cell > *,
+.fs-virtual-table__slot > * {
+    min-width: 0;
+    max-width: 100%;
+    flex-shrink: 1;
+}
+
+// Le texte simple d'une cellule (sans composant, pour la frappe, T3).
+.fs-virtual-table .fs-virtual-grid__cell > .text-body {
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.fs-virtual-table .fs-virtual-grid__cell .fs-card,
+.fs-virtual-table .fs-virtual-grid__cell .fs-row {
+    min-width: 0;
+    max-width: 100%;
+}
+
+// Un chip rétrécit avant ceux qui le suivent (« +3 »), qui restent entiers.
+.fs-virtual-table .fs-virtual-grid__cell .fs-card-wrapper {
+    min-width: 0;
+    flex-shrink: 1;
+    overflow: hidden;
+}
+
+.fs-virtual-table .fs-virtual-grid__cell .fs-card-wrapper + .fs-card-wrapper {
+    flex-shrink: 0;
+}
+
+// Une colonne centrée (image, icône) l'est aussi dans son en-tête.
+.fs-virtual-table .fs-virtual-grid__header-cell--center .fs-virtual-table__header {
+    justify-content: center;
+}
+
+// La case d'une valeur n'est qu'une image : le clic, où qu'il tombe, va à la ligne qui la coche. `FSCheckbox` arrête
+// sinon le clic (`@click.prevent.stop` de son champ Vuetify).
+.fs-table-menu__checkbox,
+.fs-table-menu__checkbox * {
+    pointer-events: none;
+}
