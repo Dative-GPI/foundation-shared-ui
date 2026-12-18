@@ -100,10 +100,10 @@ rows under a thin blue line below the header. A group separator is 48 px high, a
 (`FSButton`, `FSLink`, `FSChip`, `FSOptionGroup`, `FSCard`).
 
 A column can show an icon instead of its text in the header (`icon: "mdi-wifi"`, in the `headersOptions` of the list):
-the icon, the name of the column in a tooltip, then its funnel and its sort arrow stacked beside it, grey at rest and
-blue when they are active (story `…--icon-columns`). Its text stays its name: read by screen readers, and listed by the
-sort and filter menus of the tiles. `FSTableColumnFilter` takes a `variant`, `"button"` (default) or `"icon"` for these
-columns. In the other columns, the funnel and the sort arrows are grey at rest, and a sorted column has a blue arrow.
+the icon and a grey chevron, which open the menu of the column, with the order of its sort and the values of its filter.
+When the column is sorted or filtered, a blue dot shows above its icon (`FSBadge` with `dot`; story `…--icon-columns`).
+Its text stays its name: read by screen readers, and listed by the sort and filter menus of the tiles. In the other columns, the funnel and the sort
+arrows are grey at rest, and a sorted column has a blue arrow.
 
 Checking a filter value keeps its menu open, to check the next one: the table goes back to its first row only when it is
 not already in view, and its menus follow the page when it scrolls instead of closing (story
@@ -181,8 +181,8 @@ only when visible, the filters and the tiles of the new design, filters where no
   become `filter.connectivity` and `filter.subgroupings`, which show one value of the filter menu (`{ filter }`). The
   `item.tile` slot receives `{ item, width, toggleSelect }`, without `index`.
 - `DeviceOrganisationFilters` gains `skip`, `take`, `sortBy`, `sortDesc` and `seenOnly`.
-- The image, connectivity and alerts columns show their icon (`icon`), and the last two their funnel and sort arrow
-  stacked beside it, in 80 px.
+- The image, connectivity and alerts columns show their icon (`icon`), in 80 px for the last two, which open their menu
+  from their chevron and show a blue dot when they sort or filter the list.
 
 Stories `Core/Components/Lists/Base Lists/BaseDeviceOrganisationsList`, `…--default` (one request, no `skip` nor `take`)
 and `…--server-mode` (blocks and count).
@@ -295,6 +295,25 @@ The type of its `columns`, `VirtualGridColumn`, is exported from `@dative-gpi/fo
 
 `useElementPosition` and `useVirtualAnchor` (`@dative-gpi/foundation-shared-components/composables`) and the
 `utils/virtuals` functions are exported for these components. Nothing to do: no application uses them yet.
+
+### Virtual lists render less while scrolling, and load their images ahead
+
+`FSVirtualCol`, `FSVirtualRow`, `FSVirtualWrap` and `FSVirtualGrid` render again only when the items they show change,
+no longer at each scroll event: their content, and the components of their cells, rendered again at each pixel.
+
+An `FSVirtualGrid` that scrolls with the page or an `FSFadeOut` no longer moves its rows in JavaScript after each scroll
+event, one frame or more behind the page: they sit at their place in its whole height, and the browser scrolls them with
+the page. Its header is out of the area that scrolls sideways, and stays at the top in CSS (`position: sticky`); it
+follows the sideways scroll of the rows. In Storybook, on the device list, a scroll step of 4 px takes 1.7 ms of script
+instead of 4.1, and a new row 5.8 ms instead of 8.2; above all, this work no longer holds the rows back.
+
+An image in a virtual list (`FSImage`, `FSImageUI`) loads as soon as its row is rendered, ahead and out of the screen,
+instead of waiting to be on screen (`eager` of `v-img`): after a scroll of 10 rows, the 20 images on screen are shown,
+against 11 before. Elsewhere, an image still loads when it shows. `provideEagerImages` and `useEagerImages`
+(`@dative-gpi/foundation-shared-components/composables`) carry this to the images of a list.
+
+`FSBadge` takes a `dot`: a dot alone, without text, at the top right corner of its content (story
+`Shared/Components/Badge`, `…--dot`).
 
 ### The header of `FSVirtualGrid` sticks under the title of a view
 
