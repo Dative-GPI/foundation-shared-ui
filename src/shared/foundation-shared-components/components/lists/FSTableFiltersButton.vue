@@ -13,15 +13,18 @@
         :label="$tr('data-table.filter', 'Filter')"
         v-bind="activatorProps"
       >
+        <!-- Le nombre de valeurs cochées, dans une pastille qui n'est pas un bouton. -->
         <template
           v-if="checkedCount > 0"
           #append
         >
-          <span
-            class="fs-virtual-table__count text-overline"
-          >
-            {{ checkedCount }}
-          </span>
+          <FSChip
+            padding="0 4px"
+            :height="16"
+            :color="ColorEnum.Primary"
+            :label="checkedCountLabel"
+            :clickable="false"
+          />
         </template>
       </FSButton>
     </template>
@@ -36,18 +39,29 @@
       >
         <!-- Sans cadre : aux couleurs du fond du menu. -->
         <FSButton
-          prependIcon="mdi-chevron-left"
           variant="full"
           padding="0"
           :color="ColorEnum.Background"
           :aria-label="$tr('data-table.back-to-filters', 'Back to the filters')"
           @click="onBack"
         >
-          <FSSpan
+          <template
+            #prepend
+          >
+            <FSIcon
+              size="l"
+              variant="dark"
+              :color="ColorEnum.Dark"
+            >
+              mdi-chevron-left
+            </FSIcon>
+          </template>
+          <FSText
             font="text-button"
+            variant="dark"
           >
             {{ openedColumn.title }}
-          </FSSpan>
+          </FSText>
         </FSButton>
       </template>
       <template
@@ -71,13 +85,15 @@
         class="fs-table-menu__title"
         :wrap="false"
       >
-        <span
-          class="text-button"
+        <FSText
+          font="text-button"
+          variant="dark"
         >
           {{ $tr("data-table.filter-content", "Filter the content") }}
-        </span>
+        </FSText>
         <FSLink
           v-if="checkedCount > 0"
+          class="fs-table-menu__action"
           font="text-overline"
           variant="base"
           @click="$emit('clear')"
@@ -103,23 +119,27 @@
             gap="24px"
             :wrap="false"
           >
-            <span
-              class="text-body"
+            <FSText
+              variant="dark"
             >
               {{ column.title }}
-            </span>
+            </FSText>
             <FSRow
-              class="fs-table-menu__column-values text-overline"
+              class="fs-table-menu__column-values"
               align="center-right"
               gap="4px"
               :wrap="false"
             >
-              <span
-                class="fs-table-menu__ellipsis"
+              <FSText
+                font="text-overline"
+                variant="soft"
               >
                 {{ column.checkedTexts }}
-              </span>
-              <FSIcon>
+              </FSText>
+              <FSIcon
+                variant="soft"
+                :color="ColorEnum.Dark"
+              >
                 mdi-chevron-right
               </FSIcon>
             </FSRow>
@@ -140,10 +160,11 @@ import FSTableFilterMenu from "@dative-gpi/foundation-shared-components/componen
 import FSDivider from "@dative-gpi/foundation-shared-components/components/FSDivider.vue";
 import FSButton from "@dative-gpi/foundation-shared-components/components/FSButton.vue";
 import FSCard from "@dative-gpi/foundation-shared-components/components/FSCard.vue";
+import FSChip from "@dative-gpi/foundation-shared-components/components/FSChip.vue";
 import FSIcon from "@dative-gpi/foundation-shared-components/components/FSIcon.vue";
 import FSLink from "@dative-gpi/foundation-shared-components/components/FSLink.vue";
 import FSMenu from "@dative-gpi/foundation-shared-components/components/FSMenu.vue";
-import FSSpan from "@dative-gpi/foundation-shared-components/components/FSSpan.vue";
+import FSText from "@dative-gpi/foundation-shared-components/components/FSText.vue";
 import FSCol from "@dative-gpi/foundation-shared-components/components/FSCol.vue";
 import FSRow from "@dative-gpi/foundation-shared-components/components/FSRow.vue";
 
@@ -164,10 +185,11 @@ export default defineComponent({
     FSDivider,
     FSButton,
     FSCard,
+    FSChip,
     FSIcon,
     FSLink,
     FSMenu,
-    FSSpan,
+    FSText,
     FSCol,
     FSRow
   },
@@ -197,6 +219,8 @@ export default defineComponent({
 
     const checkedCount = computed((): number => props.columns
       .reduce((count, column) => count + column.options.filter(option => option.checked).length, 0));
+
+    const checkedCountLabel = computed((): string => checkedCount.value.toString());
 
     // Le rappel des valeurs cochées d'une colonne : les deux premières, puis combien d'autres.
     const columnRows = computed(() => props.columns.map((column) => {
@@ -242,6 +266,7 @@ export default defineComponent({
       expanded,
       openedColumn,
       checkedCount,
+      checkedCountLabel,
       columnRows,
       buttonVariant,
       buttonColor,

@@ -41,25 +41,11 @@
     display: flex;
     align-items: center;
     gap: 8px;
-    color: var(--fs-virtual-table-secondary-text-color);
 }
 
 .fs-virtual-table__recall-column + .fs-virtual-table__recall-column {
     padding-left: 12px;
     border-left: 1px solid var(--fs-virtual-table-strong-border-color);
-}
-
-// Le nombre de valeurs cochées, sur le bouton « Filtrer » et sur l'entonnoir d'une colonne.
-.fs-virtual-table__count {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-width: 16px;
-    height: 16px;
-    padding: 0 4px;
-    border-radius: 999px;
-    color: var(--fs-virtual-table-background-color);
-    background-color: var(--fs-virtual-table-primary-color);
 }
 
 // L'en-tête : une bordure dessous, un trait entre les colonnes.
@@ -90,14 +76,6 @@
     justify-content: space-between;
     gap: 8px;
     min-width: 0;
-}
-
-.fs-virtual-table__header-title {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    min-width: 0;
-    white-space: nowrap;
 }
 
 // Tout est sélectionné : le message déborde sur les colonnes suivantes, vides.
@@ -139,20 +117,6 @@
 
 .fs-virtual-table__group--selectable {
     padding-left: 16px;
-}
-
-.fs-virtual-table__group-label {
-    display: inline-flex;
-    align-items: center;
-    max-width: 100%;
-    height: 24px;
-    padding: 0 16px;
-    border: 1px solid var(--fs-virtual-table-strong-border-color);
-    border-radius: 999px;
-    overflow: hidden;
-    white-space: nowrap;
-    text-overflow: ellipsis;
-    background-color: var(--fs-virtual-table-background-color);
 }
 
 // Un rechargement (recherche, tri, filtre) : un liseré bleu sous l'en-tête, qui va de gauche à droite, pendant que la
@@ -219,20 +183,15 @@
     overflow-y: auto;
 }
 
-// Le rappel des valeurs cochées d'une colonne, dans le menu des filtres : il rétrécit avant le nom de la colonne.
-.fs-table-menu__column-values {
-    min-width: 0;
-    color: var(--fs-virtual-table-secondary-text-color);
+// Le lien du titre d'un menu (« Select all », « Clear filters ») garde sa largeur : c'est le titre qui rétrécit.
+.fs-table-menu__action {
+    flex: none;
     white-space: nowrap;
 }
 
-.fs-table-menu__ellipsis {
-    overflow: hidden;
-    text-overflow: ellipsis;
-}
-
-.fs-table-menu__heading {
-    color: var(--fs-virtual-table-secondary-text-color);
+// Le rappel des valeurs cochées d'une colonne, dans le menu des filtres : il rétrécit (« … ») avant le nom de la colonne.
+.fs-table-menu__column-values {
+    min-width: 0;
 }
 
 // La marque d'un choix du menu de tri : cachée, elle garde sa place, pour aligner les choix.

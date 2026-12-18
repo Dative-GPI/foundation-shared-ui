@@ -13,15 +13,17 @@
       <slot
         name="title"
       >
-        <span
-          class="text-button"
+        <FSText
+          font="text-button"
+          variant="dark"
         >
           {{ props.title }}
-        </span>
+        </FSText>
       </slot>
       <!-- Un lien de la maquette, qui agit sans naviguer : sans `to` ni `href`, FSLink rend un bouton. -->
       <FSLink
         v-if="hasChecked"
+        class="fs-table-menu__action"
         font="text-overline"
         variant="base"
         @click="onClear"
@@ -30,6 +32,7 @@
       </FSLink>
       <FSLink
         v-else
+        class="fs-table-menu__action"
         font="text-overline"
         variant="base"
         @click="onCheckAll"
@@ -72,11 +75,12 @@
             name="option"
             v-bind="{ filter: option.filter }"
           >
-            <span
-              class="text-overline"
+            <FSText
+              font="text-overline"
+              variant="dark"
             >
               {{ option.text }}
-            </span>
+            </FSText>
           </slot>
         </FSRow>
       </FSCard>
@@ -94,6 +98,7 @@ import FSSearchField from "@dative-gpi/foundation-shared-components/components/f
 import FSCheckbox from "@dative-gpi/foundation-shared-components/components/FSCheckbox.vue";
 import FSCard from "@dative-gpi/foundation-shared-components/components/FSCard.vue";
 import FSLink from "@dative-gpi/foundation-shared-components/components/FSLink.vue";
+import FSText from "@dative-gpi/foundation-shared-components/components/FSText.vue";
 import FSCol from "@dative-gpi/foundation-shared-components/components/FSCol.vue";
 import FSRow from "@dative-gpi/foundation-shared-components/components/FSRow.vue";
 
@@ -106,6 +111,7 @@ export default defineComponent({
     FSCheckbox,
     FSCard,
     FSLink,
+    FSText,
     FSCol,
     FSRow
   },

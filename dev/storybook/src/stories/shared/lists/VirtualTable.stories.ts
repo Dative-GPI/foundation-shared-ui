@@ -529,3 +529,28 @@ export const Tiles: Story = {
     await expect(args["onUpdate:sortBy"]).toHaveBeenLastCalledWith({ key: "label", order: "desc" });
   }
 };
+
+// Sans colonne choisie, le sens ne trie rien : désactivé, il n'émet rien, jusqu'au choix d'une colonne. La story tient
+// lieu de v-model : la colonne choisie revient à la table.
+export const SortWithoutColumn: Story = {
+  args: {
+    headers: criteriaHeaders,
+    mode: "iterator",
+    "onUpdate:sortBy": fn()
+  },
+  play: async ({ canvas, args, userEvent }) => {
+    await canvas.findByText("Device 1");
+    await userEvent.click(canvas.getByRole("button", { name: "Sort" }));
+    const ascending = await screen.findByRole("menuitemradio", { name: "From A to Z" });
+    await expect(ascending).toHaveAttribute("aria-disabled", "true");
+    await userEvent.click(await untilClickable(ascending));
+    await expect(args["onUpdate:sortBy"]).not.toHaveBeenCalled();
+
+    await userEvent.click(await untilClickable(screen.getByRole("menuitemradio", { name: "Label" })));
+    await expect(args["onUpdate:sortBy"]).toHaveBeenLastCalledWith({ key: "label", order: "asc" });
+    await waitFor(() => expect(screen.getByRole("menuitemradio", { name: "From Z to A" })).toHaveAttribute("aria-disabled", "false"));
+    await userEvent.click(screen.getByRole("menuitemradio", { name: "From Z to A" }));
+    await expect(args["onUpdate:sortBy"]).toHaveBeenLastCalledWith({ key: "label", order: "desc" });
+    await expect(args["onUpdate:sortBy"]).toHaveBeenCalledTimes(2);
+  }
+};

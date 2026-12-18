@@ -21,11 +21,12 @@
       :aria-label="$tr('data-table.sort', 'Sort')"
       :style="tableStyles"
     >
-      <span
-        class="fs-table-menu__heading text-overline"
+      <FSText
+        font="text-overline"
+        variant="soft"
       >
         {{ $tr("data-table.sort-by", "Sort by") }}
-      </span>
+      </FSText>
       <FSCard
         v-for="column in columnChoices"
         :key="column.key"
@@ -43,24 +44,30 @@
           :wrap="false"
         >
           <FSIcon
+            variant="dark"
             :class="column.markClasses"
+            :color="ColorEnum.Dark"
           >
             mdi-check
           </FSIcon>
-          <span
-            class="text-body"
+          <FSText
+            variant="dark"
           >
             {{ column.title }}
-          </span>
+          </FSText>
         </FSRow>
       </FSCard>
       <FSDivider />
-      <span
-        class="fs-table-menu__heading text-overline"
+      <FSText
+        font="text-overline"
+        variant="soft"
       >
         {{ $tr("data-table.sort-order", "Sort order") }}
-      </span>
-      <!-- Sans colonne choisie, le sens ne trie rien : désactivé, il est grisé et n'est plus un bouton. -->
+      </FSText>
+      <!--
+        Sans colonne choisie, le sens ne trie rien : désactivé, il n'est plus un bouton. `clickable` ne sert qu'à griser
+        son texte : FSCard grise celui d'une carte cliquable désactivée.
+      -->
       <FSCard
         v-for="order in orderChoices"
         :key="order.order"
@@ -81,15 +88,17 @@
           :wrap="false"
         >
           <FSIcon
+            variant="dark"
             :class="order.markClasses"
+            :color="ColorEnum.Dark"
           >
             mdi-check
           </FSIcon>
-          <span
-            class="text-body"
+          <FSText
+            variant="dark"
           >
             {{ order.title }}
-          </span>
+          </FSText>
         </FSRow>
       </FSCard>
     </FSCol>
@@ -109,6 +118,7 @@ import FSButton from "@dative-gpi/foundation-shared-components/components/FSButt
 import FSCard from "@dative-gpi/foundation-shared-components/components/FSCard.vue";
 import FSIcon from "@dative-gpi/foundation-shared-components/components/FSIcon.vue";
 import FSMenu from "@dative-gpi/foundation-shared-components/components/FSMenu.vue";
+import FSText from "@dative-gpi/foundation-shared-components/components/FSText.vue";
 import FSCol from "@dative-gpi/foundation-shared-components/components/FSCol.vue";
 import FSRow from "@dative-gpi/foundation-shared-components/components/FSRow.vue";
 
@@ -134,6 +144,7 @@ export default defineComponent({
     FSCard,
     FSIcon,
     FSMenu,
+    FSText,
     FSCol,
     FSRow
   },

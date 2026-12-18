@@ -85,11 +85,12 @@
           width="hug"
           :wrap="false"
         >
-          <span
-            class="text-overline"
+          <FSText
+            font="text-overline"
+            variant="soft"
           >
             {{ column.label }}
-          </span>
+          </FSText>
           <FSChip
             v-for="chip in column.chips"
             :key="chip.key"
@@ -109,14 +110,32 @@
           />
         </FSRow>
       </FSRow>
+      <!-- Contour et texte gris foncé (maquette), sur le fond de la table. -->
       <FSChip
-        prependIcon="mdi-close"
         padding="0 16px 0 8px"
-        variant="standard"
-        :color="ColorEnum.Dark"
-        :label="$tr('data-table.clear-filters', 'Clear filters')"
+        variant="background"
+        :color="ColorEnum.Light"
+        :borderColor="darks.soft"
         @click="onResetFilters"
-      />
+      >
+        <template
+          #prepend
+        >
+          <FSIcon
+            size="s"
+            variant="soft"
+            :color="ColorEnum.Dark"
+          >
+            mdi-close
+          </FSIcon>
+        </template>
+        <FSText
+          font="text-overline"
+          variant="soft"
+        >
+          {{ $tr("data-table.clear-filters", "Clear filters") }}
+        </FSText>
+      </FSChip>
     </FSRow>
     <FSVirtualGrid
       v-if="isTable"
@@ -164,12 +183,14 @@
         <template
           v-else-if="allSelected"
         >
-          <span
+          <FSText
             v-if="header.isFirst"
-            class="fs-virtual-table__all-selected text-body"
+            class="fs-virtual-table__all-selected"
+            variant="dark"
+            :ellipsis="false"
           >
             {{ $tr("data-table.all-selected-count", "Warning: all elements are selected ({0} elements)", selectionCount) }}
-          </span>
+          </FSText>
         </template>
         <slot
           v-else
@@ -193,23 +214,37 @@
                 :name="header.titleSlot"
                 v-bind="{ header }"
               >
-                <!-- Sans cadre : aux couleurs du fond de l'en-tête. -->
+                <!-- Sans cadre : aux couleurs du fond de l'en-tête. Son titre a la couleur des autres. -->
                 <FSButton
                   v-if="header.sortable"
                   variant="full"
                   padding="0"
-                  iconSize="s"
                   :color="ColorEnum.Background"
-                  :label="header.text"
-                  :appendIcon="header.sortIcon"
                   @click="onToggleSort(header.value)"
-                />
-                <span
+                >
+                  <FSText
+                    variant="dark"
+                  >
+                    {{ header.text }}
+                  </FSText>
+                  <template
+                    #append
+                  >
+                    <FSIcon
+                      size="s"
+                      variant="dark"
+                      :color="ColorEnum.Dark"
+                    >
+                      {{ header.sortIcon }}
+                    </FSIcon>
+                  </template>
+                </FSButton>
+                <FSText
                   v-else
-                  class="fs-virtual-table__header-title text-body"
+                  variant="dark"
                 >
                   {{ header.text }}
-                </span>
+                </FSText>
               </slot>
               <slot
                 :name="header.appendSlot"
@@ -260,16 +295,25 @@
               name="group-header"
               v-bind="{ item: row }"
             >
-              <span
-                class="fs-virtual-table__group-label text-overline"
+              <FSChip
+                padding="0 16px"
+                maxWidth="100%"
+                variant="background"
+                :color="ColorEnum.Light"
+                :clickable="false"
               >
                 <slot
                   name="group-header-title"
                   v-bind="{ item: row }"
                 >
-                  {{ row.value }}
+                  <FSText
+                    font="text-overline"
+                    variant="dark"
+                  >
+                    {{ row.value }}
+                  </FSText>
                 </slot>
-              </span>
+              </FSChip>
             </slot>
           </div>
         </template>
@@ -403,7 +447,7 @@ import { computed, defineComponent, ref, type StyleValue } from "vue";
 import { useTranslations as useTranslationsProvider } from "@dative-gpi/bones-ui/composables";
 
 import { ColorEnum, type FSDataTableColumn, type FSDataTableOrder } from "@dative-gpi/foundation-shared-components/models";
-import { isGroupRow, useColors, useTableColumns, useTableGroups, useTableStyles, type TableFilterOption, type TableGroupRow, type VirtualScrollOptions } from "@dative-gpi/foundation-shared-components/composables";
+import { isGroupRow, useBreakpoints, useColors, useTableColumns, useTableGroups, useTableStyles, type TableFilterOption, type TableGroupRow, type VirtualScrollOptions } from "@dative-gpi/foundation-shared-components/composables";
 import { SELECT_ALL_LIMIT, sizeToVar, type VirtualRange } from "@dative-gpi/foundation-shared-components/utils";
 import { useRouting } from "@dative-gpi/foundation-shared-services/composables";
 
@@ -421,6 +465,7 @@ import FSTooltip from "@dative-gpi/foundation-shared-components/components/FSToo
 import FSButton from "@dative-gpi/foundation-shared-components/components/FSButton.vue";
 import FSLoader from "@dative-gpi/foundation-shared-components/components/FSLoader.vue";
 import FSChip from "@dative-gpi/foundation-shared-components/components/FSChip.vue";
+import FSIcon from "@dative-gpi/foundation-shared-components/components/FSIcon.vue";
 import FSText from "@dative-gpi/foundation-shared-components/components/FSText.vue";
 import FSCol from "@dative-gpi/foundation-shared-components/components/FSCol.vue";
 import FSRow from "@dative-gpi/foundation-shared-components/components/FSRow.vue";
@@ -451,10 +496,12 @@ const TILE_GAP = 12;
 // Les valeurs cochées d'une colonne rappelées sous la recherche, avant « +N ».
 const RECALLED_VALUES = 2;
 
-// La hauteur de la barre d'outils et du rappel des filtres, et l'écart entre eux : le liseré d'un rechargement se place
-// en dessous.
+// La hauteur de la barre d'outils et du rappel des filtres, celle de leurs contrôles (FSSearchField, FSButton, FSChip),
+// plus petits sous 1264 px, et l'écart entre eux : le liseré d'un rechargement se place en dessous.
 const TOOLBAR_HEIGHT = 40;
+const MOBILE_TOOLBAR_HEIGHT = 36;
 const RECALL_HEIGHT = 24;
+const MOBILE_RECALL_HEIGHT = 20;
 const SECTIONS_GAP = 16;
 
 // La table affiche les lignes qu'elle reçoit et lève des événements. La liste qui l'utilise agit : elle charge les
@@ -477,6 +524,7 @@ export default defineComponent({
     FSButton,
     FSLoader,
     FSChip,
+    FSIcon,
     FSText,
     FSCol,
     FSRow
@@ -490,8 +538,10 @@ export default defineComponent({
     const { handleRoutingEvent } = useRouting();
     const { $tr } = useTranslationsProvider();
     const { getColors } = useColors();
+    const { isMobileSized } = useBreakpoints();
 
     const lights = getColors(ColorEnum.Light);
+    const darks = getColors(ColorEnum.Dark);
 
     const grid = ref<InstanceType<typeof FSVirtualGrid> | null>(null);
     const wrap = ref<InstanceType<typeof FSVirtualWrap> | null>(null);
@@ -639,10 +689,10 @@ export default defineComponent({
     const reloadingTop = computed((): number => {
       let top = 0;
       if (showToolbar.value) {
-        top += TOOLBAR_HEIGHT + SECTIONS_GAP;
+        top += (isMobileSized.value ? MOBILE_TOOLBAR_HEIGHT : TOOLBAR_HEIGHT) + SECTIONS_GAP;
       }
       if (recallColumns.value.length > 0) {
-        top += RECALL_HEIGHT + SECTIONS_GAP;
+        top += (isMobileSized.value ? MOBILE_RECALL_HEIGHT : RECALL_HEIGHT) + SECTIONS_GAP;
       }
       return isTable.value ? top + props.rowHeight : top;
     });
@@ -782,6 +832,7 @@ export default defineComponent({
       props,
       ColorEnum,
       lights,
+      darks,
       grid,
       wrap,
       rows,
