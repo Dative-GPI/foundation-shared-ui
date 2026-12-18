@@ -1,7 +1,9 @@
 <template>
   <FSFadeOut
+    ref="scroller"
     height="100%"
     maxHeight="100%"
+    :stickyOffset="stickyHeight"
     :scrollOutside="false"
     :disableTopMask="true"
   >
@@ -13,6 +15,7 @@
         name="header"
       >
         <FSRow
+          ref="title"
           style="position: sticky; top: 0px; z-index: 3;"
           :style="{ backgroundColor, marginTop: props.stickyTitleTopOffset }"
           :padding="`16px ${isTouchScreenEnabled ? '20px' : '12px'} 12px 12px`"
@@ -44,6 +47,7 @@
         </FSCol>
         <FSRow
           v-if="$slots.toolbar"
+          ref="toolbar"
           :style="props.stickyToolbar ? `position: sticky; top: ${props.toolbarTopOffset}; z-index: 3; background-color: ${backgroundColor}` : undefined"
           :padding="`0px ${isTouchScreenEnabled ? '20px' : '12px'} 12px 12px`"
         >
@@ -67,11 +71,11 @@
 </template>
 
 <script lang="ts">
-import { defineComponent, type PropType, computed } from "vue";
+import { defineComponent, type ComponentPublicInstance, type PropType, computed, ref } from "vue";
 
 import { type FSBreadcrumbItem, ColorEnum } from "@dative-gpi/foundation-shared-components/models";
 
-import { useBreakpoints, useColors } from "../../../composables"
+import { useBreakpoints, useColors, useStickyHeight } from "../../../composables"
  
 import FSCol from "../../FSCol.vue";
 import FSRow from "../../FSRow.vue"
@@ -117,8 +121,14 @@ export default defineComponent({
     }
   },
   setup(props) {
+    const scroller = ref<ComponentPublicInstance | null>(null);
+    const title = ref<ComponentPublicInstance | null>(null);
+    const toolbar = ref<ComponentPublicInstance | null>(null);
+
     const { isTouchScreenEnabled } = useBreakpoints();
     const { getColors } = useColors();
+    // Le titre, et la barre d'outils quand elle est collée : le contenu colle ses en-têtes dessous.
+    const { height: stickyHeight } = useStickyHeight(scroller, () => props.stickyToolbar ? [title, toolbar] : [title]);
 
     const backgroundColor = computed(() => {
       return getColors(ColorEnum.Background).base;
@@ -126,6 +136,10 @@ export default defineComponent({
 
     return {
       props,
+      scroller,
+      title,
+      toolbar,
+      stickyHeight,
       isTouchScreenEnabled,
       backgroundColor
     };

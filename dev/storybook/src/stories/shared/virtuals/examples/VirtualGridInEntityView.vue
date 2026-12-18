@@ -41,13 +41,12 @@
           {{ $tr("ui.examples.second-block", "Second block (Remove hides it)") }}
         </FSText>
       </FSCard>
-      <!-- L'en-tête se colle sous le titre de la vue, collé lui aussi : 152 px de haut, 140 sur mobile. -->
+      <!-- Sans topOffset : l'en-tête se colle seul sous le titre de la vue, collé lui aussi. -->
       <FSVirtualGrid
         :items="items"
         :columns="columns"
         :rowHeight="40"
         :gap="10"
-        :topOffset="[152, 140]"
       >
         <template
           #cell.label="{ item }"

@@ -12,7 +12,7 @@
 <script lang="ts">
 import { computed, defineComponent, onMounted, onUnmounted, type PropType, ref, watch } from "vue";
 
-import { useBreakpoints, useColors, useDebounce } from "@dative-gpi/foundation-shared-components/composables";
+import { provideStickyOffset, useBreakpoints, useColors, useDebounce } from "@dative-gpi/foundation-shared-components/composables";
 import { ColorEnum } from "@dative-gpi/foundation-shared-components/models";
 import { sizeToVar } from "@dative-gpi/foundation-shared-components/utils";
 import { uuidv4 } from "@dative-gpi/bones-ui/tools/uuid";
@@ -70,6 +70,13 @@ export default defineComponent({
       required: false,
       default: false
     },
+    // Hauteur de ce qui reste collé en haut de ce défilement (le titre d'une vue) : les en-têtes collés du contenu se
+    // placent dessous. Un FSFadeOut imbriqué, qui défile seul, la remet à 0.
+    stickyOffset: {
+      type: Number,
+      required: false,
+      default: 0
+    },
     alwaysShowScrollbar: {
       type: Boolean,
       required: false,
@@ -82,6 +89,7 @@ export default defineComponent({
   },
   emits: ["scroll"],
   setup(props) {
+    provideStickyOffset(computed(() => props.stickyOffset));
     const { windowHeight, windowWidth, isTouchScreenEnabled } = useBreakpoints();
     const { debounce } = useDebounce();
     const { getColors } = useColors();
