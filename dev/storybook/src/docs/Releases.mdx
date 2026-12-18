@@ -12,6 +12,16 @@ what it shows yet: check here since which version a prop, an event or a behaviou
 
 ## Next version (unreleased, after 1.1.40)
 
+### In progress: `FSVirtualTableUI`, the table that will replace `FSDataTableUI` ([#810](https://github.com/Dative-GPI/foundation-shared-ui/pull/810))
+
+Do not use it yet: it has no search, sort, filters or selection, and no design. Keep using `FSDataTable`,
+`FSDataTableUI` and the `FSBase…List` components, which do not change.
+
+It is published so that it can be tried, in the story `Tests/VirtualTable/Simulator`: buttons play scenarios on a list
+of 2,000 devices loaded at once, or of 50,000 loaded by blocks of 100 as the user scrolls. The table shows the rows it is
+given and emits events; the list that uses it loads the rows, with `useClientTable` (every entity at once) or
+`useServerTable` (by blocks), both in `@dative-gpi/foundation-shared-components/composables`.
+
 ### A device list replaces a device when its status changes ([#807](https://github.com/Dative-GPI/foundation-shared-ui/pull/807))
 
 `useDeviceOrganisations` and `useDeviceExplorerElements` used to write each status and connectivity they received into
@@ -103,6 +113,11 @@ When `itemHeight` or `itemWidth` is a function, it is read again when the list c
 replaced. A field changed in place (`device.alerts.push(alert)`) does not move the items. Pass `reactiveSize` to follow
 such changes, at the cost of a reactive proxy and a dependency per item (story `…-virtualcol--reactive-size`). Chromium
 caps a scrolling height at 33,554,432 px: past about 670,000 rows of 50 px, the end of a list cannot be reached.
+
+`FSVirtualGrid` emits `update:range` (`{ first, end }`, `end` excluded) when the rows it renders change, for a list that
+loads them as the user scrolls. A row that is `null` in `items` is not received yet: it keeps its place and shows the
+`placeholder` slot. Screen readers see a table with all its rows, rendered or not (`aria-rowcount`, `aria-rowindex`).
+The type of its `columns`, `VirtualGridColumn`, is exported from `@dative-gpi/foundation-shared-components/utils`.
 
 `useElementPosition` and `useVirtualAnchor` (`@dative-gpi/foundation-shared-components/composables`) and the
 `utils/virtuals` functions are exported for these components. Nothing to do: no application uses them yet.

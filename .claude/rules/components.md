@@ -74,6 +74,7 @@ paths:
 
 ## Données
 - Jamais `ServiceFactory.http` ni `axios` dans un composant : un appel HTTP passe par une ServiceFactory et un composable du paquet services.
+- Un composant ou un composable n'utilise jamais un service, seulement ses composables (`services.md`). Un composable qui charge des données reçoit ce que rendent ceux de la liste (`getMany`, `fetching`), jamais une ServiceFactory.
 - Une instance de composable Bones ne garde que son dernier `get`/`getMany` : pour charger deux entités en parallèle, deux instances (voir `services.md`).
 - Un `watch` sur des filtres compare l'ancienne et la nouvelle valeur (`_.isEqual`) avant de relancer un `getMany`.
 

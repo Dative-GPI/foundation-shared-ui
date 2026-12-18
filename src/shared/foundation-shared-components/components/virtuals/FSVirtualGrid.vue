@@ -1,6 +1,8 @@
 <template>
   <FSCol
     ref="root"
+    role="table"
+    :aria-rowcount="ariaRowCount"
     :class="classes"
     :height="rootHeight"
     gap="0"
@@ -30,11 +32,14 @@
       />
       <div
         v-if="props.showHeader"
+        role="row"
+        aria-rowindex="1"
         class="fs-virtual-grid__header"
       >
         <div
           v-for="(header, col) in props.columns"
           :key="col"
+          role="columnheader"
           class="fs-virtual-grid__header-cell"
         >
           <slot
@@ -55,16 +60,20 @@
           <div
             v-for="(item, index) in renderedItems"
             :key="item.key"
+            role="row"
             class="fs-virtual-grid__row"
             :style="rowStyles[index]"
+            v-bind="rowAria[index]"
           >
             <slot
+              v-if="item.item"
               name="row"
               v-bind="item"
             >
               <div
                 v-for="(column, col) in props.columns"
                 :key="col"
+                role="cell"
                 class="fs-virtual-grid__cell"
               >
                 <slot
@@ -75,6 +84,11 @@
                 </slot>
               </div>
             </slot>
+            <slot
+              v-else
+              name="placeholder"
+              v-bind="item"
+            />
           </div>
         </div>
       </div>
@@ -101,7 +115,7 @@
 import { ref, computed, defineComponent, watch, type PropType, type StyleValue } from "vue";
 import { useColors, useElementPosition, useVirtualAnchor, type VirtualScrollOptions } from "@dative-gpi/foundation-shared-components/composables";
 import { ColorEnum } from "@dative-gpi/foundation-shared-components/models";
-import { axisLayout, indexesInWindow, placeItems, sizeToVar, varToSize, type VirtualItemKey } from "@dative-gpi/foundation-shared-components/utils";
+import { axisLayout, indexesInWindow, placeItems, sizeToVar, varToSize, type VirtualGridColumn, type VirtualItemKey } from "@dative-gpi/foundation-shared-components/utils";
 
 import { vCssVars } from "@dative-gpi/foundation-shared-components/directives";
 
@@ -119,6 +133,8 @@ export default defineComponent({
   },
   props: {
     items: {
+      // Une ligne `null` n'est pas encore reçue (liste chargée par blocs) : elle garde sa place et affiche le slot
+      // `placeholder`.
       type: Array as PropType<any[]>,
       required: true
     },
@@ -138,7 +154,7 @@ export default defineComponent({
       default: 0
     },
     columns: {
-      type: Array as PropType<Column[]>,
+      type: Array as PropType<VirtualGridColumn[]>,
       required: true
     },
     rowHeight: {
@@ -171,7 +187,9 @@ export default defineComponent({
       default: null
     }
   },
-  setup(props) {
+  // `update:range` : les lignes rendues (`VirtualRange`), à chaque fois qu'elles changent.
+  emits: ["update:range"],
+  setup(props, { emit }) {
     const { getColors } = useColors();
 
     const backgrounds = getColors(ColorEnum.Background);
@@ -239,16 +257,28 @@ export default defineComponent({
 
     // Position de chaque ligne à l'écran comme si toutes étaient rendues : sous l'en-tête, en haut de la grille.
     // Quand la grille défile avec son parent, son propre défilement vertical reste à 0.
-    const renderedItems = computed(() => {
+    const renderedRange = computed(() => {
       const { absTop, absBottom } = visibleWindow.value;
       const offset = top.value + headerSize.value - scrollTop.value;
-      const { first, end } = indexesInWindow(layout.value, absTop - offset, absBottom - offset);
-      return placeItems(props.items, props.itemKey, first, end, index => ({ row: index }));
+      return indexesInWindow(layout.value, absTop - offset, absBottom - offset);
     });
+
+    const renderedItems = computed(() => placeItems(props.items, props.itemKey, renderedRange.value.first, renderedRange.value.end, index => ({ row: index })));
 
     // Les lignes de la grille CSS comptent à partir de 1.
     const rowStyles = computed((): StyleValue[] => renderedItems.value.map(item => ({
       "--fs-virtual-grid-row": (item.row + 1).toString()
+    })));
+
+    // Les lignes hors de la fenêtre ne sont pas dans le DOM : ARIA dit combien la table en a, en-tête compris, et
+    // laquelle est chaque ligne rendue.
+    const headerRowsCount = computed((): number => props.showHeader ? 1 : 0);
+
+    const ariaRowCount = computed((): number => props.items.length + headerRowsCount.value);
+
+    const rowAria = computed(() => renderedItems.value.map(item => ({
+      "aria-rowindex": headerRowsCount.value + item.row + 1,
+      "aria-busy": item.item == null
     })));
 
     const columnsWidth = computed(() => {
@@ -357,6 +387,9 @@ export default defineComponent({
     // Vue enchaîne le rendu du décalage dans le même passage.
     watch([top, viewportTop, viewportBottom, totalHeight, horizontalOverflow], syncStage, { flush: "post" });
 
+    // Les deux bornes sont comparées : un défilement de quelques pixels, qui rend les mêmes lignes, ne lève rien.
+    watch([() => renderedRange.value.first, () => renderedRange.value.end], ([first, end]) => emit("update:range", { first, end }));
+
     return {
       props,
       root,
@@ -376,6 +409,8 @@ export default defineComponent({
       horizontalOverflow,
       renderedItems,
       rowStyles,
+      rowAria,
+      ariaRowCount,
       containerStyle,
       refresh,
       onScroll,
@@ -385,14 +420,4 @@ export default defineComponent({
     };
   }
 });
-
-
-interface Column {
-  text?: string | null;
-  value: string;
-  index: number;
-  hidden: boolean;
-  width?: string | number | null;
-  grow?: boolean | null;
-}
 </script>

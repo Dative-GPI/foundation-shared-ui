@@ -26,9 +26,9 @@ export default defineComponent({
     const list = ref<{ scrollToIndex: (index: number) => Promise<void> } | null>(null);
 
     const columns = [
-      { text: "Label", value: "label", index: 0, hidden: false, width: 200, grow: true },
-      { text: "Code", value: "code", index: 1, hidden: false, width: 150, grow: true },
-      { text: "Status", value: "status", index: 2, hidden: false, width: 150 }
+      { text: "Label", value: "label", width: 200, grow: true },
+      { text: "Code", value: "code", width: 150, grow: true },
+      { text: "Status", value: "status", width: 150 }
     ];
     const items = Array.from({ length: 1000 }, (_, index) => ({
       id: index.toString(),
