@@ -1,7 +1,10 @@
 <template>
   <FSEntityView
-    :title="$tr('ui.examples.mizar-cdc', 'MIZAR CDC')"
-    subtitle="93000000000000128751"
+    :title="$tr('ui.examples.mizard', 'Mizard')"
+    :description="$tr('ui.examples.one-line-description', 'Description sur une ligne')"
+    subtitle="8214485222"
+    imageId="1"
+    :imageCover="true"
   >
     <template
       #toolbar
@@ -38,11 +41,13 @@
           {{ $tr("ui.examples.second-block", "Second block (Remove hides it)") }}
         </FSText>
       </FSCard>
+      <!-- L'en-tête se colle sous le titre de la vue, collé lui aussi : 152 px de haut, 140 sur mobile. -->
       <FSVirtualGrid
         :items="items"
         :columns="columns"
         :rowHeight="40"
         :gap="10"
+        :topOffset="[152, 140]"
       >
         <template
           #cell.label="{ item }"
