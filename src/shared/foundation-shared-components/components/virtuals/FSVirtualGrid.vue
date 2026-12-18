@@ -66,41 +66,25 @@
         <div
           class="fs-virtual-grid__container"
         >
-          <div
-            v-for="(item, index) in renderedItems"
+          <!--
+            Chaque ligne est un composant : quand une ligne entre ou sort, les autres, dont rien n'a changé, ne sont pas
+            rendues de nouveau. Elle lit les slots de la grille, avec les props de sa ligne.
+          -->
+          <FSVirtualGridRow
+            v-for="item in renderedItems"
             :key="item.key"
-            role="row"
-            class="fs-virtual-grid__row"
-            :style="rowStyles[index]"
-            v-bind="rowAria[index]"
-            @click="onClickRow(item.item, $event)"
-            @auxclick="onAuxclickRow(item.item, $event)"
-          >
-            <slot
-              v-if="item.item"
-              name="row"
-              v-bind="item"
-            >
-              <div
-                v-for="(column, col) in props.columns"
-                :key="col"
-                role="cell"
-                :class="cellClasses[col]"
-              >
-                <slot
-                  :name="`cell.${column.value}`"
-                  v-bind="item"
-                >
-                  {{ item.item[column.value] }}
-                </slot>
-              </div>
-            </slot>
-            <slot
-              v-else
-              name="placeholder"
-              v-bind="item"
-            />
-          </div>
+            :item="item.item"
+            :itemKey="item.key"
+            :index="item.index"
+            :y="item.y"
+            :height="item.height"
+            :columns="props.columns"
+            :cellClasses="cellClasses"
+            :headerRowsCount="headerRowsCount"
+            :gridSlots="slots"
+            @click:row="onClickRow"
+            @auxclick:row="onAuxclickRow"
+          />
         </div>
       </div>
     </FSFadeOut>
@@ -123,7 +107,7 @@
 </template>
 
 <script lang="ts">
-import { ref, computed, defineComponent, watch, type PropType, type StyleValue } from "vue";
+import { Comment, Fragment, computed, defineComponent, h, isVNode, ref, watch, type PropType, type Slots, type StyleValue, type VNode, type VNodeArrayChildren } from "vue";
 import { provideEagerImages, useColors, useElementPosition, useStickyOffset, useVirtualAnchor, type VirtualScrollOptions } from "@dative-gpi/foundation-shared-components/composables";
 import { ColorEnum } from "@dative-gpi/foundation-shared-components/models";
 import { axisLayout, indexesInWindow, placeItems, sizeToVar, varToSize, type VirtualGridColumn, type VirtualItemKey } from "@dative-gpi/foundation-shared-components/utils";
@@ -132,9 +116,113 @@ import { axisLayout, indexesInWindow, placeItems, sizeToVar, varToSize, type Vir
 import FSFadeOut from "@dative-gpi/foundation-shared-components/components/FSFadeOut.vue";
 import FSCol from "@dative-gpi/foundation-shared-components/components/FSCol.vue";
 
+// Un slot qui ne rend que des commentaires (un `v-if` faux) ne rend rien : la ligne affiche alors ses cellules, comme le
+// contenu par défaut d'un `<slot>`.
+const rendersSomething = (nodes: VNodeArrayChildren): boolean => nodes.some(node => !isVNode(node)
+  || (node.type !== Comment && !(node.type === Fragment && Array.isArray(node.children) && !rendersSomething(node.children))));
+
+// Une ligne de la grille, interne à elle. Un composant, pour que Vue compare ses props : quand les lignes rendues changent,
+// celles qui restent ne sont pas rendues de nouveau. Elle appelle les slots de la grille (`row`, `cell.<colonne>`,
+// `placeholder`) avec les props de la ligne, d'où une fonction de rendu : un gabarit ne rend que ses propres slots. Les
+// données que ces slots lisent sont suivies par son rendu : elle se met à jour quand elles changent.
+const FSVirtualGridRow = defineComponent({
+  name: "FSVirtualGridRow",
+  props: {
+    // La ligne de la liste ; `null` si elle n'est pas encore reçue.
+    item: {
+      type: Object as PropType<Record<string, any> | null>,
+      required: false,
+      default: null
+    },
+    itemKey: {
+      type: [String, Number],
+      required: true
+    },
+    index: {
+      type: Number,
+      required: true
+    },
+    y: {
+      type: Number,
+      required: true
+    },
+    height: {
+      type: Number,
+      required: true
+    },
+    columns: {
+      type: Array as PropType<VirtualGridColumn[]>,
+      required: true
+    },
+    cellClasses: {
+      type: Array as PropType<string[][]>,
+      required: true
+    },
+    headerRowsCount: {
+      type: Number,
+      required: true
+    },
+    gridSlots: {
+      type: Object as PropType<Slots>,
+      required: true
+    }
+  },
+  emits: {
+    "click:row": (item: unknown, event: MouseEvent) => item != null && event instanceof MouseEvent,
+    "auxclick:row": (item: unknown, event: MouseEvent) => item != null && event instanceof MouseEvent
+  },
+  setup(props, { emit }) {
+    const style = computed((): StyleValue => ({
+      "--fs-virtual-grid-row-top": sizeToVar(props.y),
+      "--fs-virtual-grid-row-size": sizeToVar(props.height)
+    }));
+
+    // Une ligne pas encore reçue n'a pas d'item à donner.
+    const onClick = (event: MouseEvent): void => {
+      if (props.item != null) {
+        emit("click:row", props.item, event);
+      }
+    };
+
+    const onAuxclick = (event: MouseEvent): void => {
+      if (props.item != null) {
+        emit("auxclick:row", props.item, event);
+      }
+    };
+
+    const cells = (scope: object): VNode[] => props.columns.map((column, col) => h("div", {
+      key: col,
+      role: "cell",
+      class: props.cellClasses[col]
+    }, props.gridSlots[`cell.${column.value}`]?.(scope) ?? String(props.item?.[column.value as string] ?? "")));
+
+    return () => {
+      const scope = { key: props.itemKey, index: props.index, row: props.index, y: props.y, height: props.height, item: props.item };
+      let content: VNodeArrayChildren;
+      if (props.item == null) {
+        content = props.gridSlots.placeholder?.(scope) ?? [];
+      }
+      else {
+        const custom = props.gridSlots.row?.(scope);
+        content = custom != null && rendersSomething(custom) ? custom : cells(scope);
+      }
+      return h("div", {
+        role: "row",
+        class: "fs-virtual-grid__row",
+        style: style.value,
+        "aria-rowindex": props.headerRowsCount + props.index + 1,
+        "aria-busy": props.item == null,
+        onClick,
+        onAuxclick
+      }, content);
+    };
+  }
+});
+
 export default defineComponent({
   name: "FSVirtualGrid",
   components: {
+    FSVirtualGridRow,
     FSFadeOut,
     FSCol
   },
@@ -207,7 +295,7 @@ export default defineComponent({
   // `click:row`, `auxclick:row` : un clic sur une ligne reçue (l'item, puis l'événement), du bouton principal ou d'un
   // autre (molette).
   emits: ["update:range", "click:row", "auxclick:row"],
-  setup(props, { emit }) {
+  setup(props, { emit, slots }) {
     // Les lignes rendues d'avance, hors de l'écran, chargent leurs images tout de suite.
     provideEagerImages();
     const { getColors } = useColors();
@@ -303,21 +391,12 @@ export default defineComponent({
       height: layout.value.size(index)
     })));
 
-    const rowStyles = computed((): StyleValue[] => renderedItems.value.map(item => ({
-      "--fs-virtual-grid-row-top": sizeToVar(item.y),
-      "--fs-virtual-grid-row-size": sizeToVar(item.height)
-    })));
-
     // Les lignes hors de la fenêtre ne sont pas dans le DOM : ARIA dit combien la table en a, en-tête compris, et
     // laquelle est chaque ligne rendue.
     const headerRowsCount = computed((): number => props.showHeader ? 1 : 0);
 
     const ariaRowCount = computed((): number => props.items.length + headerRowsCount.value);
 
-    const rowAria = computed(() => renderedItems.value.map(item => ({
-      "aria-rowindex": headerRowsCount.value + item.row + 1,
-      "aria-busy": item.item == null
-    })));
 
     // Une colonne centrée l'est dans son en-tête et dans ses cellules.
     const headerClasses = computed((): string[][] => props.columns.map(column => column.align === "center"
@@ -435,17 +514,12 @@ export default defineComponent({
     // Le haut de la grille est visible, et elle n'a pas défilé : sa première ligne est à l'écran.
     const isAtTop = (): boolean => top.value >= viewportTop.value - 1 && scrollTop.value <= 0;
 
-    // Une ligne pas encore reçue n'a pas d'item à donner.
     const onClickRow = (item: unknown, event: MouseEvent): void => {
-      if (item != null) {
-        emit("click:row", item, event);
-      }
+      emit("click:row", item, event);
     };
 
     const onAuxclickRow = (item: unknown, event: MouseEvent): void => {
-      if (item != null) {
-        emit("auxclick:row", item, event);
-      }
+      emit("auxclick:row", item, event);
     };
 
     // Après le rendu : la barre est affichée ou masquée, et mesurable.
@@ -470,9 +544,9 @@ export default defineComponent({
       anchorInRoot,
       anchorInScroller,
       horizontalOverflow,
+      slots,
       renderedItems,
-      rowStyles,
-      rowAria,
+      headerRowsCount,
       ariaRowCount,
       headerAria,
       headerClasses,
