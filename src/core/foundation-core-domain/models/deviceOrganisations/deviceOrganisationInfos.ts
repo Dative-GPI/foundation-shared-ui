@@ -150,4 +150,13 @@ export interface DeviceOrganisationFilters {
   search?: string | null;
   entityType?: EntityType | null;
   entitiesIds?: string[] | null;
+  // Pagination d'une liste chargée par blocs (spec des tables virtuelles, chapitre backend : D13, D14, D16, D36). Le
+  // backend ne les lit pas encore. Sans `skip` ni `take`, toute la liste.
+  skip?: number | null;
+  take?: number | null;
+  // Les colonnes du tri, le groupe d'abord, et le sens de chacune dans le même ordre.
+  sortBy?: string[] | null;
+  sortDesc?: boolean[] | null;
+  // Seulement les équipements déjà vus (« Connected only » en mode serveur).
+  seenOnly?: boolean | null;
 }
