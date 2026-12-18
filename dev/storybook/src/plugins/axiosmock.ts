@@ -21,6 +21,9 @@ export const onGetWithRegex = (endpoint: string, data: any) => {
 type SimulatedReply = (url: string, signal: AbortSignal | null) => Promise<{ status: number; data: unknown; headers: Record<string, string> }>;
 const simulatedReplies = new Map<string, SimulatedReply>();
 
+// Les URL demandées en GET depuis l'ouverture de Storybook, pour qu'une story vérifie ce qu'une liste envoie.
+export const requestedUrls = (pattern: RegExp): string[] => mock.history.get.map((request) => request.url ?? "").filter((url) => pattern.test(url));
+
 export const onSimulatedGet = (endpoint: string, reply: SimulatedReply) => {
     simulatedReplies.set(endpoint, reply);
 };
@@ -55,7 +58,46 @@ export function mockApp() {
     onGetWithRegex("/api/foundation/core/v1/organisations/dative/dashboard-organisation-types/1", DASHBOARDORGANISATIONTYPES[0]);
     onGetWithRegex("/api/foundation/core/v1/organisations/dative/dashboard-organisation-types/2", DASHBOARDORGANISATIONTYPES[1]);
     onGetWithRegex("/api/foundation/core/v1/organisations/dative/dashboard-organisation-types/3", DASHBOARDORGANISATIONTYPES[2]);
-    onGetWithRegex("/api/foundation/core/v1/organisations/dative/device-organisations", DEVICEORGANISATIONS);
+    // Les équipements, comme l'API prévue pour les listes chargées par blocs (spec des tables virtuelles, chapitre
+    // backend) : cherchés (`search`), filtrés (`modelsIds`), triés (`sortBy`, `sortDesc`, des listes) et paginés
+    // (`skip`, `take`), et leur nombre avec les mêmes filtres. Sans `skip` ni `take`, toute la liste, comme aujourd'hui.
+    const DEVICES_URL = /^\/api\/foundation\/core\/v1\/organisations\/dative\/device-organisations(\?.+)?$/;
+    const DEVICES_COUNT_URL = /^\/api\/foundation\/core\/v1\/organisations\/dative\/device-organisations\/count(\?.+)?$/;
+    const devicesOf = (url: string) => {
+        const params = new URLSearchParams(url.split("?")[1] ?? "");
+        const listOf = (name: string) => {
+            const values: string[] = [];
+            params.forEach((value, key) => {
+                if (key.startsWith(`${name}[`)) {
+                    values.push(value);
+                }
+            });
+            return values;
+        };
+        const search = params.get("search")?.toLowerCase() ?? null;
+        const modelsIds = listOf("modelsIds");
+        const sortBy = listOf("sortBy");
+        const sortDesc = listOf("sortDesc");
+        const devices = DEVICEORGANISATIONS.filter((device: any) =>
+            (search == null || device.label.toLowerCase().includes(search) || device.code.toLowerCase().includes(search))
+            && (modelsIds.length === 0 || modelsIds.includes(device.modelId)));
+        return { params, devices: sortBy.length === 0 ? devices : [...devices].sort((a: any, b: any) => {
+            for (let index = 0; index < sortBy.length; index++) {
+                const result = String(a[sortBy[index]] ?? "").localeCompare(String(b[sortBy[index]] ?? ""), "und", { numeric: true });
+                if (result !== 0) {
+                    return sortDesc[index] === "true" ? -result : result;
+                }
+            }
+            return 0;
+        }) };
+    };
+    mock.onGet(DEVICES_COUNT_URL).reply((config) => [200, devicesOf(config.url!).devices.length]);
+    mock.onGet(DEVICES_URL).reply((config) => {
+        const { params, devices } = devicesOf(config.url!);
+        const skip = Number(params.get("skip") ?? 0);
+        const take = params.has("take") ? Number(params.get("take")) : devices.length;
+        return [200, devices.slice(skip, skip + take)];
+    });
     onGetWithRegex("/api/foundation/core/v1/organisations/dative/device-organisations/1", DEVICEORGANISATIONS[0]);
     onGetWithRegex("/api/foundation/core/v1/organisations/dative/device-organisations/2", DEVICEORGANISATIONS[1]);
     onGetWithRegex("/api/foundation/core/v1/organisations/dative/device-organisations/3", DEVICEORGANISATIONS[2]);
