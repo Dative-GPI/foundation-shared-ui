@@ -29,7 +29,14 @@ export interface VirtualGridColumn {
   sort?: "ascending" | "descending" | null;
   // Le contenu de l'en-tête et des cellules, au début (par défaut), centré (une image, une icône) ou à la fin.
   align?: "start" | "center" | "end" | null;
+  // L'utilisateur peut changer sa largeur, par le bord droit de son en-tête, jusqu'à `minWidth` (`DEFAULT_COLUMN_WIDTH`
+  // sans elle).
+  resizable?: boolean | null;
+  minWidth?: number | null;
 }
+
+/** La largeur de chaque colonne d'une grille, en px, par colonne (`value`). */
+export type ColumnWidths = Record<string, number>;
 
 /** La classe et le style que `FSVirtualGrid` ajoute à une ligne, d'après son item. `any` : voir `VirtualItemSize`. */
 export type VirtualRowAttrs = (item: any) => { class: string | null, style: StyleValue } | null;
