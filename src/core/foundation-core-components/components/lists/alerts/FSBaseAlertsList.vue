@@ -1,5 +1,5 @@
 <template>
-  <!-- Les attributs d'abord : un écran qui passe une prop de la table (`search`) ne remplace pas l'état de la liste. -->
+  <!-- Les attributs d'abord : un parent qui passe une prop de la table (`search`) ne remplace pas l'état de la liste. -->
   <FSVirtualTable
     v-bind="$attrs"
     :tableCode="props.tableCode"
@@ -303,8 +303,8 @@ const STATUSES = [
 // Les statuts que demande la liste sans les alertes en attente (`hidePending`).
 const STATUSES_WITHOUT_PENDING = [AlertStatus.Unresolved, AlertStatus.Triggered, AlertStatus.Resolved, AlertStatus.Abandoned];
 
-// Une colonne que l'écran affiche autrement que sa valeur (une icône, une image, une date, des états) : elle ne se cherche
-// pas (« 8 » serait dans toutes les dates) et ne se filtre pas. Pour les dates, c'est la période de l'écran.
+// Une colonne affichée autrement que sa valeur (une icône, une image, une date, des états) : elle ne se cherche
+// pas (« 8 » serait dans toutes les dates) et ne se filtre pas. Pour les dates, c'est la période que choisit le parent.
 const RAW_COLUMN = { filterable: false, searchable: false };
 
 // La place du bouton d'acquittement (maquette « Liste des alertes »).
@@ -314,7 +314,7 @@ const ACKNOWLEDGED_COLUMN_WIDTH = 160;
 const TILE_WIDTH = 200;
 const TILE_HEIGHT = 130;
 
-// La liste des alertes d'une organisation (liste pilote de la table virtuelle, D20). L'écran choisit une période
+// La liste des alertes d'une organisation (liste pilote de la table virtuelle, D20). Le parent choisit une période
 // (`alertFilters`), et la liste charge toutes ses alertes en une requête ; elle les cherche, les filtre et les trie
 // ensuite en mémoire (`useClientTable`). Une alerte à acquitter est en gras, avec un trait à gauche ; les autres n'ont que
 // le fond de leur criticité.
@@ -370,7 +370,7 @@ export default defineComponent({
       default: null
     },
     selectable: {
-      // Aucune action ne porte sur plusieurs alertes : pas de cases, sauf si l'écran en demande.
+      // Aucune action ne porte sur plusieurs alertes : pas de cases, sauf si le parent en demande.
       type: Boolean,
       required: false,
       default: false
@@ -390,6 +390,13 @@ export default defineComponent({
 
     const alertToAcknowledge = ref<string | null>(null);
     const isAcknowledging = ref(false);
+
+    // Les filtres du parent, complétés par `notAcknowledged` et `hidePending`. Pour un même filtre, celui du parent gagne.
+    const requestFilters = computed((): AlertFilters => ({
+      ...props.alertFilters,
+      acknowledged: props.alertFilters?.acknowledged ?? (props.notAcknowledged ? false : null),
+      statuses: props.alertFilters?.statuses ?? (props.hidePending ? STATUSES_WITHOUT_PENDING : null)
+    }));
 
     // Les alertes à acquitter d'abord, puis de la plus récente à la plus ancienne, tant que l'utilisateur ne trie pas.
     const orderedAlerts = computed((): AlertInfos[] => {
@@ -484,13 +491,9 @@ export default defineComponent({
       isAcknowledging.value = true;
     };
 
-    watch([() => props.alertFilters, () => props.notAcknowledged, () => props.hidePending], async (next, previous) => {
+    watch(requestFilters, async (next, previous) => {
       if (!_.isEqual(next, previous)) {
-        await getMany({
-          ...props.alertFilters,
-          acknowledged: props.notAcknowledged ? false : null,
-          statuses: props.hidePending ? STATUSES_WITHOUT_PENDING : null
-        });
+        await getMany(next);
       }
     }, { immediate: true });
 

@@ -6,6 +6,8 @@ import router from "@/plugins/router";
 import { addComponentEmits, addSubcomponentsArgTypes } from "@/utils/properties";
 import { untilClickable } from "@/utils/visibility";
 
+import { AlertStatus } from "@dative-gpi/foundation-shared-domain/enums";
+
 import FSVirtualTable from "@dative-gpi/foundation-core-components/components/lists/FSVirtualTable.vue";
 import FSBaseAlertsList from "@dative-gpi/foundation-core-components/components/lists/alerts/FSBaseAlertsList.vue";
 
@@ -47,6 +49,9 @@ const LAST_DAY = {
   allowAcknowledge: true,
   alertFilters: { scenarioId: "storybook-400-alerts", startDate: "now - 1d", endDate: "now" }
 };
+
+// Celles de la dernière semaine, pour les stories qui n'en gardent que quelques-unes.
+const LAST_WEEK = { ...LAST_DAY, alertFilters: { ...LAST_DAY.alertFilters, startDate: "now - 1w" } };
 
 const ALERTS_REQUEST = /\/alerts(\?|$)/;
 
@@ -165,7 +170,7 @@ export const Acknowledge: Story = {
 };
 
 // La liste cherche, filtre et trie en mémoire ce qu'elle a reçu, sans nouvelle requête. Une date ne se filtre pas dans son
-// en-tête : c'est la période de l'écran. Un nombre se cherche dans ce qui est affiché, pas dans les dates ni les codes.
+// en-tête : c'est la période que choisit le parent. Un nombre se cherche dans ce qui est affiché, pas dans les dates ni les codes.
 export const SearchAndFilters: Story = {
   render,
   args: LAST_DAY,
@@ -191,5 +196,50 @@ export const SearchAndFilters: Story = {
       await expect(within(row).getByRole("img", { name: "Information" })).toBeVisible();
     }
     await expect(requestedUrls(ALERTS_REQUEST)).toHaveLength(requests);
+  }
+};
+
+// « Not acknowledged only » : que des alertes à acquitter.
+export const NotAcknowledged: Story = {
+  render,
+  args: { ...LAST_WEEK, notAcknowledged: true },
+  play: async ({ canvasElement }) => {
+    const rows = await waitForRows(canvasElement);
+    await expect(rows.every(isMarked)).toBe(true);
+  }
+};
+
+// Les filtres du parent vont au serveur même s'il n'utilise pas les deux cases. Ici ceux d'un widget, qui ne montre que des
+// alertes à acquitter.
+export const ParentFilters: Story = {
+  render,
+  args: {
+    ...LAST_WEEK,
+    hidePending: false,
+    alertFilters: { ...LAST_WEEK.alertFilters, acknowledged: false, statuses: [AlertStatus.Unresolved, AlertStatus.Triggered] }
+  },
+  play: async ({ canvasElement }) => {
+    for (const row of await waitForRows(canvasElement)) {
+      await expect(isMarked(row)).toBe(true);
+      await expect(within(row).getByText(/^(Unresolved|Triggered)$/)).toBeVisible();
+    }
+  }
+};
+
+// Pour un même filtre, celui du parent gagne : ici des alertes acquittées et en attente, malgré « Not acknowledged » et
+// « Hide pending ».
+export const ParentFiltersWin: Story = {
+  render,
+  args: {
+    ...LAST_WEEK,
+    notAcknowledged: true,
+    hidePending: true,
+    alertFilters: { ...LAST_WEEK.alertFilters, acknowledged: true, statuses: [AlertStatus.Pending] }
+  },
+  play: async ({ canvasElement }) => {
+    for (const row of await waitForRows(canvasElement)) {
+      await expect(isMarked(row)).toBe(false);
+      await expect(within(row).getByText("Pending")).toBeVisible();
+    }
   }
 };
