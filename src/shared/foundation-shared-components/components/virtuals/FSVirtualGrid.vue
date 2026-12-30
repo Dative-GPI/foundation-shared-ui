@@ -110,7 +110,7 @@
 import { Comment, Fragment, computed, defineComponent, h, isVNode, ref, watch, type PropType, type Slots, type StyleValue, type VNode, type VNodeArrayChildren } from "vue";
 import { provideEagerImages, useColors, useElementPosition, useStickyOffset, useVirtualAnchor, type VirtualScrollOptions } from "@dative-gpi/foundation-shared-components/composables";
 import { ColorEnum } from "@dative-gpi/foundation-shared-components/models";
-import { axisLayout, indexesInWindow, placeItems, sizeToVar, varToSize, type VirtualGridColumn, type VirtualItemKey } from "@dative-gpi/foundation-shared-components/utils";
+import { axisLayout, DEFAULT_COLUMN_WIDTH, indexesInWindow, placeItems, sizeToVar, varToSize, type VirtualGridColumn, type VirtualItemKey } from "@dative-gpi/foundation-shared-components/utils";
 
 
 import FSFadeOut from "@dative-gpi/foundation-shared-components/components/FSFadeOut.vue";
@@ -411,9 +411,9 @@ export default defineComponent({
     const headerAria = computed(() => props.columns.map(column => column.sort ? { "aria-sort": column.sort } : {}));
 
     const columnsWidth = computed(() => {
-      const columns = props.columns.map(col => varToSize(col.width || 100));
+      const columns = props.columns.map(col => varToSize(col.width || DEFAULT_COLUMN_WIDTH));
       const totalWidth = columns.reduce((acc, width) => acc + width, 0) + (props.columns.length - 1) * varToSize(props.gap);
-      const growableWidth = props.columns.filter(col => col.grow).reduce((acc, col) => acc + varToSize(col.width || 100), 0);
+      const growableWidth = props.columns.filter(col => col.grow).reduce((acc, col) => acc + varToSize(col.width || DEFAULT_COLUMN_WIDTH), 0);
       
       if (totalWidth > width.value) {
         return columns;

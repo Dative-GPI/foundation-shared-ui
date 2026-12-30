@@ -31,6 +31,9 @@ export interface VirtualGridColumn {
   align?: "start" | "center" | null;
 }
 
+/** La largeur d'une colonne de `FSVirtualGrid` qui n'en a pas, en px, avant qu'elle prenne sa part de la place restante. */
+export const DEFAULT_COLUMN_WIDTH = 100;
+
 const generatedKeys = new WeakMap<object, string>();
 
 /**
