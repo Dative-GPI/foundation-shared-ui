@@ -217,7 +217,7 @@ import _ from "lodash";
 import { useTranslations as useTranslationsProvider } from "@dative-gpi/bones-ui";
 
 import { ConnectivityStatus, Criticity, PropertyEntity } from "@dative-gpi/foundation-shared-domain/enums";
-import { alphanumericSort, connectivityLabel, connectivityIcon, connectivityColor, type VirtualRange } from "@dative-gpi/foundation-shared-components/utils";
+import { alphanumericSort, connectivityLabel, connectivityIcon, connectivityColor, TABLE_ICON_COLUMN_WIDTH, TABLE_IMAGE_COLUMN_WIDTH, type VirtualRange } from "@dative-gpi/foundation-shared-components/utils";
 import { ColorEnum, type FSDataTableColumn, type FSDataTableOrder } from "@dative-gpi/foundation-shared-components/models";
 import { useClientTable, useServerTable, useStatusesCarouselSize, type TableColumnFilters } from "@dative-gpi/foundation-shared-components/composables";
 import { AlertTools } from "@dative-gpi/foundation-shared-components/tools";
@@ -245,11 +245,6 @@ import FSSubgroupingsChipGroup from "../subgroupings/FSSubgroupingsChipGroup.vue
 // « Chapitre backend ») : les autres colonnes ne se trient ni ne se filtrent.
 const SERVER_SORTABLE_COLUMNS = ["label", "code", "modelLabel", "articleLabel", "manufacturerLabel"];
 const SERVER_FILTERABLE_COLUMNS = ["modelLabel"];
-
-// Les colonnes qui n'affichent qu'une image ou une icône : juste la place de leur icône, et du chevron de leur menu de tri
-// et de filtre (maquette « Étape 1 · Repos » : 80 px).
-const IMAGE_COLUMN_WIDTH = 56;
-const ICON_COLUMN_WIDTH = 80;
 
 // La colonne des statuts prend la place dont les équipements chargés ont besoin (`useStatusesCarouselSize`), jusqu'à ce
 // nombre de statuts côte à côte : au-delà, leur carrousel a plusieurs pages.
@@ -421,7 +416,7 @@ export default defineComponent({
 
     const headersOptions = computed((): Record<string, Partial<FSDataTableColumn>> => ({
       imageId: {
-        width: IMAGE_COLUMN_WIDTH,
+        width: TABLE_IMAGE_COLUMN_WIDTH,
         align: "center",
         icon: "mdi-panorama-variant-outline"
       },
@@ -438,7 +433,7 @@ export default defineComponent({
         sort: (a: DeviceStatusDetails, b: DeviceStatusDetails) => a.statuses.length - b.statuses.length
       },
       connectivity: {
-        width: ICON_COLUMN_WIDTH,
+        width: TABLE_ICON_COLUMN_WIDTH,
         align: "center",
         icon: "mdi-wifi",
         fixedFilters: [ConnectivityStatus.None, ConnectivityStatus.Offline, ConnectivityStatus.AlmostOffline, ConnectivityStatus.PartiallyConnected, ConnectivityStatus.Connected]
@@ -447,7 +442,7 @@ export default defineComponent({
         sort: (a: DeviceConnectivityDetails, b: DeviceConnectivityDetails) => alphanumericSort(a?.status, b?.status)
       },
       alerts: {
-        width: ICON_COLUMN_WIDTH,
+        width: TABLE_ICON_COLUMN_WIDTH,
         align: "center",
         icon: "mdi-bell-outline",
         fixedFilters: [{
