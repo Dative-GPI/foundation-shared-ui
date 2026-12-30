@@ -12,7 +12,7 @@ what it shows yet: check here since which version a prop, an event or a behaviou
 
 ## Next version (unreleased, after 1.1.40)
 
-### In progress: `FSVirtualTableUI`, the table that will replace `FSDataTableUI` ([#810](https://github.com/Dative-GPI/foundation-shared-ui/pull/810), [#811](https://github.com/Dative-GPI/foundation-shared-ui/pull/811), [#812](https://github.com/Dative-GPI/foundation-shared-ui/pull/812), [#816](https://github.com/Dative-GPI/foundation-shared-ui/pull/816), [#817](https://github.com/Dative-GPI/foundation-shared-ui/pull/817), [#818](https://github.com/Dative-GPI/foundation-shared-ui/pull/818), [#819](https://github.com/Dative-GPI/foundation-shared-ui/pull/819))
+### In progress: `FSVirtualTableUI`, the table that will replace `FSDataTableUI` ([#810](https://github.com/Dative-GPI/foundation-shared-ui/pull/810), [#811](https://github.com/Dative-GPI/foundation-shared-ui/pull/811), [#812](https://github.com/Dative-GPI/foundation-shared-ui/pull/812), [#816](https://github.com/Dative-GPI/foundation-shared-ui/pull/816), [#817](https://github.com/Dative-GPI/foundation-shared-ui/pull/817), [#818](https://github.com/Dative-GPI/foundation-shared-ui/pull/818), [#821](https://github.com/Dative-GPI/foundation-shared-ui/pull/821))
 
 `FSBaseDeviceOrganisationsList` uses it (see below); the other `FSBase…List` components keep `FSDataTable` and
 `FSDataTableUI` until they move to it, one at a time.
@@ -129,7 +129,7 @@ const table = useServerTable(useDevices, countMany, () => headers.value, {
 />
 ```
 
-### `FSChip` takes a `padding` and a `borderColor`, `FSOptionGroup` a `borderColor` ([#819](https://github.com/Dative-GPI/foundation-shared-ui/pull/819))
+### `FSChip` takes a `padding` and a `borderColor`, `FSOptionGroup` a `borderColor` ([#821](https://github.com/Dative-GPI/foundation-shared-ui/pull/821))
 
 `FSChip` takes the space between its edge and its content (`padding`, `"2px 20px"` by default, as before), for example
 less on the side of an icon, and the color of its outline (`borderColor`, the one of its variant by default, as
@@ -163,7 +163,7 @@ checked filters of `FSVirtualTableUI`, and its table or tiles switch, use them (
 />
 ```
 
-### `FSBaseDeviceOrganisationsList` uses the virtual table
+### `FSBaseDeviceOrganisationsList` uses the virtual table ([#821](https://github.com/Dative-GPI/foundation-shared-ui/pull/821))
 
 The device list is the first to move to `FSVirtualTable` (pilot list of the virtual tables). Its props stay, and the
 screens keep passing `tableCode`, `mode`, `disableTable`, `disableIterator`, `showSearch`, `selectable`, `singleSelect`,
@@ -296,7 +296,7 @@ The type of its `columns`, `VirtualGridColumn`, is exported from `@dative-gpi/fo
 `useElementPosition` and `useVirtualAnchor` (`@dative-gpi/foundation-shared-components/composables`) and the
 `utils/virtuals` functions are exported for these components. Nothing to do: no application uses them yet.
 
-### Virtual lists render less while scrolling, and load their images ahead
+### Virtual lists render less while scrolling, and load their images ahead ([#821](https://github.com/Dative-GPI/foundation-shared-ui/pull/821))
 
 `FSVirtualCol`, `FSVirtualRow`, `FSVirtualWrap` and `FSVirtualGrid` render again only when the items they show change,
 no longer at each scroll event: their content, and the components of their cells, rendered again at each pixel.
@@ -331,7 +331,7 @@ rendered. The menu of a column of 500 values opens in about 25 ms instead of 350
 now renders what fits in its own box, wherever it is on screen, even before its first measure or while a parent is
 scaled (a menu opening, story `…-virtualcol--in-scaled-parent`).
 
-### `FSMenu` takes `lazy`
+### `FSMenu` takes `lazy` ([#821](https://github.com/Dative-GPI/foundation-shared-ui/pull/821))
 
 With `lazy`, an `FSMenu` mounts its `v-menu` only when it first opens, from a click on the activator or from
 `v-model`: until then, it renders its activator alone, with `aria-haspopup` and `aria-expanded`. A closed menu on each
@@ -351,7 +351,7 @@ row of a list costs its activator only. `FSConnectivity`, `FSStatus`, `FSWorstAl
 </FSMenu>
 ```
 
-### `FSStatusesCarousel` takes `statusesPerPage`
+### `FSStatusesCarousel` takes `statusesPerPage` ([#821](https://github.com/Dative-GPI/foundation-shared-ui/pull/821))
 
 With `statusesPerPage`, no page of the carousel shows more statuses than that: the statuses without `groupBy` (one group
 each) share the first pages, then the groups of each grouped status spread over the next ones, never mixed with another
@@ -369,7 +369,7 @@ page, in a status column of 166 px (story `Shared/Components/DeviceOrganisations
 />
 ```
 
-### The header of `FSVirtualGrid` sticks under the title of a view
+### The header of `FSVirtualGrid` sticks under the title of a view ([#821](https://github.com/Dative-GPI/foundation-shared-ui/pull/821))
 
 In an `FSEntityView` or an `FSSimpleView`, the title and the toolbar stay at the top when the page scrolls. The header of
 an `FSVirtualGrid` that scrolls with the page now sticks below them, without a `topOffset`: the view measures what stays
