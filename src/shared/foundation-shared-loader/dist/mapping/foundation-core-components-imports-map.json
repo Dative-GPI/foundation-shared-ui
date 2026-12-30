@@ -66,6 +66,9 @@
         "FSButtonAcknowledgeAlert": {
             "from": "@dative-gpi/foundation-core-components/components/lists/alerts/FSButtonAcknowledgeAlert.vue"
         },
+        "FSDialogAcknowledgeAlert": {
+            "from": "@dative-gpi/foundation-core-components/components/lists/alerts/FSDialogAcknowledgeAlert.vue"
+        },
         "FSBaseAlertsList": {
             "from": "@dative-gpi/foundation-core-components/components/lists/alerts/FSBaseAlertsList.vue"
         },
