@@ -49,47 +49,58 @@
       :placeholder="$tr('ui.common.search', 'Search…')"
       v-model="search"
     />
-    <FSCol
+    <!--
+      Seules les valeurs visibles sont rendues (une colonne peut en proposer des centaines) : chacune a la même hauteur.
+      Toute la ligne coche la valeur : la case n'est qu'une image de son état, que la ligne annonce elle-même.
+    -->
+    <FSVirtualCol
       class="fs-table-menu__options"
-      gap="8px"
+      itemKey="key"
+      :items="foundOptions"
+      :itemHeight="OPTION_HEIGHT"
+      :gap="OPTION_GAP"
+      :height="optionsHeight"
+      :scrollOutside="false"
     >
-      <!-- Toute la ligne coche la valeur : la case n'est qu'une image de son état, que la ligne annonce elle-même. -->
-      <FSCard
-        v-for="option in foundOptions"
-        :key="option.key"
-        role="menuitemcheckbox"
-        padding="6px 16px 6px 6px"
-        width="100%"
-        :color="ColorEnum.Light"
-        :border="false"
-        :aria-checked="option.checked"
-        @click="onToggle(option.value)"
+      <template
+        #item="{ item: option }"
       >
-        <FSRow
-          align="center-left"
-          gap="16px"
-          :wrap="false"
+        <FSCard
+          role="menuitemcheckbox"
+          padding="6px 16px 6px 6px"
+          width="100%"
+          :height="OPTION_HEIGHT"
+          :color="ColorEnum.Light"
+          :border="false"
+          :aria-checked="option.checked"
+          @click="onToggle(option.value)"
         >
-          <FSCheckbox
-            class="fs-table-menu__checkbox"
-            aria-hidden="true"
-            :color="ColorEnum.Dark"
-            :modelValue="option.checked"
-          />
-          <slot
-            name="option"
-            v-bind="{ filter: option.filter }"
+          <FSRow
+            align="center-left"
+            gap="16px"
+            :wrap="false"
           >
-            <FSText
-              font="text-overline"
-              variant="dark"
+            <FSCheckbox
+              class="fs-table-menu__checkbox"
+              aria-hidden="true"
+              :color="ColorEnum.Dark"
+              :modelValue="option.checked"
+            />
+            <slot
+              name="option"
+              v-bind="{ filter: option.filter }"
             >
-              {{ option.text }}
-            </FSText>
-          </slot>
-        </FSRow>
-      </FSCard>
-    </FSCol>
+              <FSText
+                font="text-overline"
+                variant="dark"
+              >
+                {{ option.text }}
+              </FSText>
+            </slot>
+          </FSRow>
+        </FSCard>
+      </template>
+    </FSVirtualCol>
   </FSCol>
 </template>
 
@@ -99,6 +110,7 @@ import { computed, defineComponent, ref, type PropType } from "vue";
 import { ColorEnum } from "@dative-gpi/foundation-shared-components/models";
 import { useTableStyles, type TableFilterOption } from "@dative-gpi/foundation-shared-components/composables";
 
+import FSVirtualCol from "@dative-gpi/foundation-shared-components/components/virtuals/FSVirtualCol.vue";
 import FSSearchField from "@dative-gpi/foundation-shared-components/components/fields/FSSearchField.vue";
 import FSCheckbox from "@dative-gpi/foundation-shared-components/components/FSCheckbox.vue";
 import FSCard from "@dative-gpi/foundation-shared-components/components/FSCard.vue";
@@ -107,11 +119,17 @@ import FSText from "@dative-gpi/foundation-shared-components/components/FSText.v
 import FSCol from "@dative-gpi/foundation-shared-components/components/FSCol.vue";
 import FSRow from "@dative-gpi/foundation-shared-components/components/FSRow.vue";
 
+// Une valeur fait 36 px de haut, à 8 px de la suivante ; la liste en montre 320 px au plus, et défile au-delà.
+const OPTION_HEIGHT = 36;
+const OPTION_GAP = 8;
+const OPTIONS_MAX_HEIGHT = 320;
+
 // Le menu du filtre d'une colonne (maquette « Filter menu (table) ») : cocher une valeur n'affiche que les lignes des
 // valeurs cochées ; rien de coché, tout est affiché (D38). Le lien du titre coche tout, ou efface ce qui l'est.
 export default defineComponent({
   name: "FSTableFilterMenu",
   components: {
+    FSVirtualCol,
     FSSearchField,
     FSCheckbox,
     FSCard,
@@ -150,6 +168,9 @@ export default defineComponent({
         .filter(option => term == null || option.text.toLowerCase().includes(term));
     });
 
+    // La liste a la hauteur de ses valeurs, jusqu'à 320 px.
+    const optionsHeight = computed((): number => Math.min(OPTIONS_MAX_HEIGHT, Math.max(0, foundOptions.value.length * (OPTION_HEIGHT + OPTION_GAP) - OPTION_GAP)));
+
     const onToggle = (value: unknown): void => {
       emit("update:options", props.options.map(option => option.value === value ? { ...option, checked: !option.checked } : option));
     };
@@ -168,7 +189,10 @@ export default defineComponent({
       tableStyles,
       search,
       hasChecked,
+      OPTION_HEIGHT,
+      OPTION_GAP,
       foundOptions,
+      optionsHeight,
       onToggle,
       onCheckAll,
       onClear

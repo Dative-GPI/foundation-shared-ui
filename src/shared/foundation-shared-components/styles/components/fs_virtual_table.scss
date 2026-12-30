@@ -174,13 +174,9 @@
     min-height: 24px;
 }
 
-// Une longue liste de valeurs défile dans le menu, sous la recherche.
+// La liste des valeurs (FSVirtualCol, qui défile seule) garde sa hauteur dans la colonne du menu.
 .fs-table-menu__options {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    max-height: 320px;
-    overflow-y: auto;
+    flex: none;
 }
 
 // Le lien du titre d'un menu (« Select all », « Clear filters ») garde sa largeur : c'est le titre qui rétrécit.

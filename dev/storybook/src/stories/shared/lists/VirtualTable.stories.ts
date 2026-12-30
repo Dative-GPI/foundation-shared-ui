@@ -486,6 +486,37 @@ export const IconColumns: Story = {
   }
 };
 
+// Une colonne qui propose des centaines de valeurs : son menu n'en rend que ce qu'il montre, et les remplit dès qu'il
+// s'ouvre, jusqu'en bas de sa liste ; les autres apparaissent au défilement.
+const manyModels = Array.from({ length: 500 }, (_, index) => ({ value: `Model ${index + 1}`, text: `Model ${index + 1}`, checked: false }));
+
+export const LongFilterList: Story = {
+  args: {
+    headers: criteriaHeaders,
+    filters: { model: manyModels },
+    "onUpdate:filters": fn()
+  },
+  play: async ({ canvas, args, userEvent }) => {
+    await canvas.findByText("Device 1");
+    await userEvent.click(canvas.getByRole("button", { name: "Filter Model" }));
+    const menu = await screen.findByRole("dialog", { name: "Model" });
+    await within(menu).findByRole("menuitemcheckbox", { name: "Model 1" });
+    // Dès l'ouverture, sans attendre une mesure : la liste rend ce qui tient dans sa hauteur, même pendant l'animation
+    // du menu, où sa place à l'écran n'est pas encore la bonne.
+    const list = menu.querySelector(".fs-table-menu__options") as HTMLElement;
+    const shownOptions = () => within(menu).queryAllByRole("menuitemcheckbox");
+    // Une valeur occupe 44 px (36 de haut, 8 d'écart) : sans défilement, il en faut assez pour toute la hauteur.
+    await expect(shownOptions().length).toBeGreaterThanOrEqual(Math.ceil(list.clientHeight / 44));
+    await expect(shownOptions().length).toBeLessThan(30);
+
+    verticalScroller(shownOptions()[0]).scrollTop = 100000;
+    await userEvent.click(await untilClickable(await within(menu).findByRole("menuitemcheckbox", { name: "Model 500" })));
+    await expect(args["onUpdate:filters"]).toHaveBeenLastCalledWith({
+      model: manyModels.map(option => option.value === "Model 500" ? { ...option, checked: true } : option)
+    });
+  }
+};
+
 // En tuiles, sans en-tête, le bouton « Filter » ouvre les colonnes, puis leurs valeurs ; les valeurs cochées sont
 // rappelées sous la recherche, où on peut les retirer.
 export const TileFilters: Story = {
