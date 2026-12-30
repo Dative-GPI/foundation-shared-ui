@@ -27,11 +27,15 @@ const fitContent = (contentWidth: number): number => Math.max(DEFAULT_COLUMN_WID
 
 const columnWidth = ({ width, contentWidth }: FSDataTableColumn) => contentWidth == null ? width : fitContent(contentWidth);
 
-// Jusqu'où l'utilisateur peut la rétrécir : la place de l'en-tête (son titre, son tri et son filtre), ou moins si la liste
-// l'a voulue plus étroite (une image, une icône). Un contenu dont la largeur est connue reste entier.
-const minColumnWidth = ({ width, contentWidth }: FSDataTableColumn): number => contentWidth == null
-  ? Math.min(DEFAULT_COLUMN_WIDTH, varToSize(width ?? DEFAULT_COLUMN_WIDTH))
-  : fitContent(contentWidth);
+// Jusqu'où elle rétrécit, faute de place ou par l'utilisateur : la place de l'en-tête (son titre, son tri et son filtre), ou
+// moins si la liste l'a voulue plus étroite (une image, une icône). Un contenu dont la largeur est connue reste entier, et
+// celui dont la liste donne la plus petite largeur reste lisible.
+const minColumnWidth = ({ width, contentWidth, minContentWidth }: FSDataTableColumn): number => {
+  const smallestContent = contentWidth ?? minContentWidth;
+  return smallestContent == null
+    ? Math.min(DEFAULT_COLUMN_WIDTH, varToSize(width ?? DEFAULT_COLUMN_WIDTH))
+    : fitContent(smallestContent);
+};
 
 /**
  * Les colonnes qu'une table (`FSVirtualTableUI`) donne à sa grille : sans celles qui sont masquées par la configuration

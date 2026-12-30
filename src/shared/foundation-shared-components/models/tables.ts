@@ -10,6 +10,10 @@ export interface FSDataTableColumn {
   // leurs marges. Elle remplace `width` : la colonne a cette largeur, et au moins celle d'une colonne sans largeur.
   contentWidth?: number | null;
 
+  // La plus petite largeur où le contenu de ses cellules se lit dans `FSVirtualTableUI`, en px, quand 100 px ne suffisent pas :
+  // la table y ajoute leurs marges. Ni la place qui manque ni l'utilisateur ne rendent la colonne plus étroite.
+  minContentWidth?: number | null;
+
   sortable?: boolean | null;
   sort?: ((a: any, b: any) => number) | null;
   sortRaw?: ((a: any, b: any) => number) | null;

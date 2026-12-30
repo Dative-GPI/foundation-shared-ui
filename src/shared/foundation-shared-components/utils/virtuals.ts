@@ -1,3 +1,4 @@
+import _ from "lodash";
 import { toRaw, type StyleValue } from "vue";
 
 import { uuidv4 } from "@dative-gpi/bones-ui/tools";
@@ -29,9 +30,10 @@ export interface VirtualGridColumn {
   sort?: "ascending" | "descending" | null;
   // Le contenu de l'en-tête et des cellules, au début (par défaut), centré (une image, une icône) ou à la fin.
   align?: "start" | "center" | "end" | null;
-  // L'utilisateur peut changer sa largeur, par le bord droit de son en-tête, jusqu'à `minWidth` (`DEFAULT_COLUMN_WIDTH`
-  // sans elle).
+  // L'utilisateur peut changer sa largeur, par le bord droit de son en-tête.
   resizable?: boolean | null;
+  // La plus petite largeur que l'utilisateur peut lui donner (`DEFAULT_COLUMN_WIDTH` sans elle), et que la grille lui laisse
+  // quand elle a `grow`.
   minWidth?: number | null;
 }
 
@@ -43,6 +45,26 @@ export type VirtualRowAttrs = (item: any) => { class: string | null, style: Styl
 
 /** La largeur d'une colonne de `FSVirtualGrid` qui n'en a pas, en px, avant qu'elle prenne sa part de la place restante. */
 export const DEFAULT_COLUMN_WIDTH = 100;
+
+/**
+ * La largeur de chaque colonne de `FSVirtualGrid`, en px. Celles qui ont `grow` se partagent la place restante, en proportion
+ * de leur largeur. Une colonne qui y aurait moins que son `minWidth` le garde, et les autres se partagent le reste. Quand la
+ * place manque pour toutes, chacune garde sa largeur ou son minimum, et la grille défile.
+ */
+export const growColumns = (columns: { width: number, minWidth: number, grow: boolean }[], availableWidth: number): number[] => {
+  const smallest = columns.map(({ width, minWidth, grow }) => grow ? Math.max(width, minWidth) : width);
+  // Celles qui prennent leur part, les autres gardant `smallest` : à chaque tour, sans celles qui y auraient trop peu.
+  let growing = columns.flatMap(({ grow }, index) => grow ? [index] : []);
+  let tooNarrow: number[] = [];
+  let factor = 0;
+  do {
+    const kept = _.sum(smallest) - _.sumBy(growing, index => smallest[index]);
+    factor = (availableWidth - kept) / _.sumBy(growing, index => columns[index].width);
+    tooNarrow = growing.filter(index => columns[index].width * factor < smallest[index]);
+    growing = _.difference(growing, tooNarrow);
+  } while (tooNarrow.length > 0);
+  return smallest.map((width, index) => growing.includes(index) ? columns[index].width * factor : width);
+};
 
 const generatedKeys = new WeakMap<object, string>();
 

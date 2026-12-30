@@ -138,7 +138,7 @@ import { useTranslations as useTranslationsProvider } from "@dative-gpi/bones-ui
 import { provideEagerImages, useColors, useColumnsResize, useElementPosition, useStickyOffset, useVirtualAnchor, type VirtualScrollOptions } from "@dative-gpi/foundation-shared-components/composables";
 import { vCssVars } from "@dative-gpi/foundation-shared-components/directives";
 import { ColorEnum } from "@dative-gpi/foundation-shared-components/models";
-import { axisLayout, DEFAULT_COLUMN_WIDTH, indexesInWindow, placeItems, sizeToVar, varToSize, type ColumnWidths, type VirtualGridColumn, type VirtualItemKey, type VirtualRowAttrs } from "@dative-gpi/foundation-shared-components/utils";
+import { axisLayout, DEFAULT_COLUMN_WIDTH, growColumns, indexesInWindow, placeItems, sizeToVar, varToSize, type ColumnWidths, type VirtualGridColumn, type VirtualItemKey, type VirtualRowAttrs } from "@dative-gpi/foundation-shared-components/utils";
 
 import FSFadeOut from "@dative-gpi/foundation-shared-components/components/FSFadeOut.vue";
 import FSCol from "@dative-gpi/foundation-shared-components/components/FSCol.vue";
@@ -466,27 +466,11 @@ export default defineComponent({
     // Le sens du tri, sur l'en-tête de la seule colonne qui trie la liste.
     const headerAria = computed(() => props.columns.map(column => column.sort ? { "aria-sort": column.sort } : {}));
 
-    const columnsWidth = computed(() => {
-      const columns = props.columns.map(col => varToSize(col.width || DEFAULT_COLUMN_WIDTH));
-      const totalWidth = columns.reduce((acc, width) => acc + width, 0) + (props.columns.length - 1) * varToSize(props.gap);
-      const growableWidth = props.columns.filter(col => col.grow).reduce((acc, col) => acc + varToSize(col.width || DEFAULT_COLUMN_WIDTH), 0);
-      
-      if (totalWidth > width.value) {
-        return columns;
-      }
-
-      const remainingWidth = width.value - totalWidth;
-      const growableColumns = props.columns.filter(col => col.grow);
-
-      const multiplyFactor = growableColumns.length > 0 ? remainingWidth / growableWidth : 1;
-
-      return columns.map((width, index) => {
-        if (props.columns[index].grow) {
-          return varToSize(width) * (1 + multiplyFactor);
-        }
-        return varToSize(width);
-      });
-    });
+    const columnsWidth = computed((): number[] => growColumns(props.columns.map(column => ({
+      width: varToSize(column.width || DEFAULT_COLUMN_WIDTH),
+      minWidth: column.minWidth ?? 0,
+      grow: !!column.grow
+    })), width.value - (props.columns.length - 1) * varToSize(props.gap)));
 
     // Les largeurs à l'écran : celles des colonnes, ou celles du redimensionnement en cours.
     const actualColumnsWidth = computed((): number[] => props.columns.map(column => actualWidths.value[column.value]));

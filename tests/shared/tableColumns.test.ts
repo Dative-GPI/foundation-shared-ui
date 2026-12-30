@@ -89,6 +89,13 @@ describe("useTableColumns", () => {
     expect(columns.value.map(({ minWidth }) => minWidth)).toEqual([200 + 2 * TABLE_CELL_PADDING, DEFAULT_COLUMN_WIDTH]);
   });
 
+  it("keeps the room its content needs to be read, whether the table lacks width or the user narrows the column", () => {
+    const { columns, widths } = setup([label, { ...model, minContentWidth: 216 }]);
+    expect(columns.value[0]).toMatchObject({ grow: true, minWidth: 216 + 2 * TABLE_CELL_PADDING });
+    widths.value = { model: 120 };
+    expect(columns.value[0]).toMatchObject({ grow: false, width: 216 + 2 * TABLE_CELL_PADDING });
+  });
+
   it("names the slot of their cells, in the grid and in the table", () => {
     const { columns } = setup([code]);
     expect(columns.value[0]).toMatchObject({ text: "Code", cellSlot: "cell.code", itemSlot: "item.code" });

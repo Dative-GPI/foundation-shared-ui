@@ -1,7 +1,7 @@
 import { describe, expect, test } from "vitest";
 import { computed, isReactive, reactive, ref } from "vue";
 
-import { axisLayout, indexesInWindow, placeItems, virtualItemKey, wrapLayout, type VirtualItemKey, type VirtualItemSize } from "../../src/shared/foundation-shared-components/utils/virtuals";
+import { axisLayout, growColumns, indexesInWindow, placeItems, virtualItemKey, wrapLayout, type VirtualItemKey, type VirtualItemSize } from "../../src/shared/foundation-shared-components/utils/virtuals";
 
 // Tous les items placés, comme les rend un composant dont la fenêtre visible couvre toute la liste.
 const columnLayout = (items: any[], itemHeight: VirtualItemSize, gap: number, itemKey: VirtualItemKey, reactiveSize = false) => {
@@ -148,6 +148,36 @@ describe("wrapLayout", () => {
 
   test("nothing while the width is unknown", () => {
     expect(wrapTiles(items, 0, 100, 50, 10, "id")).toEqual([]);
+  });
+});
+
+describe("growColumns", () => {
+  const fixed = (width: number) => ({ width, minWidth: 0, grow: false });
+  const growing = (width: number, minWidth = 0) => ({ width, minWidth, grow: true });
+
+  test("shares the remaining width between the columns that grow, in proportion to their width", () => {
+    expect(growColumns([fixed(200), growing(100), growing(300)], 1000)).toEqual([200, 200, 600]);
+  });
+
+  test("leaves the columns as they are when none grows", () => {
+    expect(growColumns([fixed(200), fixed(100)], 1000)).toEqual([200, 100]);
+  });
+
+  test("gives its minimum to a column whose share is narrower, and shares the rest between the others", () => {
+    expect(growColumns([growing(100), growing(100), growing(100, 240)], 600)).toEqual([180, 180, 240]);
+  });
+
+  test("does not widen a column whose share is already wider than its minimum", () => {
+    expect(growColumns([growing(100), growing(100), growing(100, 240)], 900)).toEqual([300, 300, 300]);
+  });
+
+  test("gives their minimum to the columns that the wider ones leave with too little", () => {
+    // 200 px chacune : la deuxième en prend 300, il en reste 150 aux deux autres, et la troisième en veut 180.
+    expect(growColumns([growing(100), growing(100, 300), growing(100, 180)], 600)).toEqual([120, 300, 180]);
+  });
+
+  test("gives every column its own width, or its minimum, when they do not fit", () => {
+    expect(growColumns([fixed(200), growing(100), growing(100, 240)], 400)).toEqual([200, 100, 240]);
   });
 });
 
