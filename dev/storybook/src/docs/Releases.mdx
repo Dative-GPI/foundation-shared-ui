@@ -316,8 +316,58 @@ a scroll of half a screen, no image on screen is white, in a table or in tiles. 
 shows, and fades in. `provideEagerImages` and `useEagerImages` (`@dative-gpi/foundation-shared-components/composables`)
 carry this to the images of a list.
 
+`v-img` wraps the image and its placeholder in a `<Transition>`, even with `transition: false`. In a virtual list,
+`FSImageUI` now renders them without one, and gives `v-img` its `placeholder` slot only while `loading`: an empty
+placeholder showed while each image loaded, then left with a transition that forced a layout of the whole page, once per
+row. On the device list, in a production build, a row takes about 10 % less script (2.4 ms instead of 2.6 to 2.8), and
+no layout is forced any more (story `Shared/Components/ImageUI`, `…--in-virtual-list`).
+
 `FSBadge` takes a `dot`: a dot alone, without text, at the top right corner of its content (story
 `Shared/Components/Badge`, `…--dot`).
+
+The values of a column filter (`FSTableFilterMenu`) are a virtual list (`FSVirtualCol`): only those in view are
+rendered. The menu of a column of 500 values opens in about 25 ms instead of 350 (story
+`Shared/Components/Lists/VirtualTable`, `…--long-filter-list`). An `FSVirtualCol` with a `height` scrolls by itself: it
+now renders what fits in its own box, wherever it is on screen, even before its first measure or while a parent is
+scaled (a menu opening, story `…-virtualcol--in-scaled-parent`).
+
+### `FSMenu` takes `lazy`
+
+With `lazy`, an `FSMenu` mounts its `v-menu` only when it first opens, from a click on the activator or from
+`v-model`: until then, it renders its activator alone, with `aria-haspopup` and `aria-expanded`. A closed menu on each
+row of a list costs its activator only. `FSConnectivity`, `FSStatus`, `FSWorstAlert` and the `+N` chip of
+`FSChipGroup` use it. Its attributes (`location`, `closeOnContentClick`…) now go to the menu only (story
+`Shared/Components/Menu`, `…--lazy`).
+
+```vue
+<FSMenu
+  :lazy="true"
+  v-model="menu"
+>
+  <template #activator="{ props: activatorProps }">
+    <FSButton label="Details" v-bind="activatorProps" />
+  </template>
+  <FSCard>…</FSCard>
+</FSMenu>
+```
+
+### `FSStatusesCarousel` takes `statusesPerPage`
+
+With `statusesPerPage`, no page of the carousel shows more statuses than that: the statuses without `groupBy` (one group
+each) share the first pages, then the groups of each grouped status spread over the next ones, never mixed with another
+status. In a carousel of fixed width, no page overflows, and the arrows stay in place from one page to the next. The
+arrows show only when there is more than one page, and a single page shows without `v-window`. `null` (default) keeps
+one page per status with all its groups, as in the tiles. The table of `FSBaseDeviceOrganisationsList` shows 3 per
+page, in a status column of 166 px (story `Shared/Components/DeviceOrganisations/StatusesCarousel`,
+`…--statuses-per-page`).
+
+```vue
+<FSStatusesCarousel
+  :modelStatuses="modelStatuses"
+  :deviceStatuses="deviceStatuses"
+  :statusesPerPage="3"
+/>
+```
 
 ### The header of `FSVirtualGrid` sticks under the title of a view
 
