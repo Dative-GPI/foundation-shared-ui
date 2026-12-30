@@ -73,6 +73,16 @@ composable, then the saved sort (`update:sortBy`), then `load:configuration`: in
 that moment, so its first request already carries the saved sort; before `load`, `useServerTable` sends nothing. The
 table does not offer to hide or move a column for now: the saved configuration is read as it is.
 
+The user changes the width of a column from the right edge of its header: by dragging it, or with the arrow keys once it
+has the focus. From then on, every column keeps the width it has on screen: only the one the user holds changes, the
+next ones move along without shrinking nor stretching, and the table scrolls sideways when they no longer fit. A column
+stops at 100 px, or at its own `width` when the list gave it less, and never cuts its `contentWidth`. When the user lets
+go, the table emits `update:columnWidths`, with the width of every shown column, by `value`, and shows the widths it
+receives in `columnWidths`: a list that uses `FSVirtualTableUI` binds `v-model:columnWidths`. `FSVirtualTable` has
+nothing to bind: it keeps the widths itself, until the page is reloaded, since the server does not save them yet
+(stories `Shared/Components/Lists/VirtualTable`, `…--resizable-columns`, and `Tests/VirtualTable/Simulator`,
+`…--column-widths`).
+
 A grouped table (`groupBy`) shows a separator, with its label (slots `group-header`, `group-header-title`), where the
 group changes from one row to the next: both composables take `groupBy` (`onUpdateGroupBy`) and sort by the group
 first, then by the user's sort. In server mode, `sortBy` and `sortDesc` become lists, the group first. The checkbox of
@@ -364,6 +374,11 @@ loads them as the user scrolls. A row that is `null` in `items` is not received 
 The type of its `columns`, `VirtualGridColumn`, is exported from `@dative-gpi/foundation-shared-components/utils`. A
 column aligns its content (`align`: `"start"` by default, `"center"` or `"end"`), and `rowAttrs`, a function of the
 item, gives a received row a class and a style of its own.
+
+A column with `resizable` can be resized from the right edge of its header, down to its `minWidth` (100 px by default).
+The grid then emits `resize:columns`, with the width of every column, by `value` (`ColumnWidths`, in
+`@dative-gpi/foundation-shared-components/utils`): the parent gives them back as the `width` of its `columns`, without
+`grow` (story `…-virtualgrid--resizable-columns`).
 
 `useElementPosition` and `useVirtualAnchor` (`@dative-gpi/foundation-shared-components/composables`) and the
 `utils/virtuals` functions are exported for these components. Nothing to do: no application uses them yet.
