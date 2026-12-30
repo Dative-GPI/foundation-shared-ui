@@ -8,9 +8,11 @@
     :headers="headers"
     :items="props.items"
     :mode="actualMode"
+    :columnWidths="columnWidths"
     v-bind="virtualTableUIProps"
     v-on="virtualTableUIListeners"
     @update:mode="onUpdateMode"
+    @update:columnWidths="onUpdateColumnWidths"
   >
     <template
       v-for="(_, name) in $slots"
@@ -32,23 +34,26 @@ import { useUpdateUserOrganisationTable, useUserOrganisationTable } from "@dativ
 import { useDataTables } from "@dative-gpi/foundation-core-components/composables";
 import { useDebounce, useTables, type VirtualScrollOptions } from "@dative-gpi/foundation-shared-components/composables";
 import type { FSDataTableColumn, FSDataTableOrder } from "@dative-gpi/foundation-shared-components/models";
-import { omitEmits, omitProps, pickProps, relayEmits } from "@dative-gpi/foundation-shared-components/utils";
+import { omitEmits, omitProps, pickProps, relayEmits, type ColumnWidths } from "@dative-gpi/foundation-shared-components/utils";
 import { virtualTableUIEmitsDefinition, virtualTableUIPropsDefinition, type VirtualTableMode } from "@dative-gpi/foundation-shared-components/components/lists/virtualTableUIDefinition";
 
 import FSLoadDataTable from "@dative-gpi/foundation-shared-components/components/lists/FSLoadDataTable.vue";
 import FSVirtualTableUI from "@dative-gpi/foundation-shared-components/components/lists/FSVirtualTableUI.vue";
 
-// Les colonnes et le mode viennent de la configuration de l'utilisateur : la table les tient.
-const virtualTableUIForwardedProps = omitProps(virtualTableUIPropsDefinition, ["headers", "mode"]);
-const virtualTableUIForwardedEmits = omitEmits(virtualTableUIEmitsDefinition, ["update:mode"]);
+// Les colonnes, leur largeur et le mode viennent de la configuration de l'utilisateur : la table les tient.
+const virtualTableUIForwardedProps = omitProps(virtualTableUIPropsDefinition, ["headers", "columnWidths", "mode"]);
+const virtualTableUIForwardedEmits = omitEmits(virtualTableUIEmitsDefinition, ["update:columnWidths", "update:mode"]);
 
 // Un tri sans colonne n'en est pas un : la configuration enregistrée l'écrit `{ key: null, order: null }`.
 const savedOrder = (order: FSDataTableOrder | null): FSDataTableOrder | null => order?.key != null && order.order != null ? order : null;
 
 // La table d'une liste (D21) : `FSVirtualTableUI`, avec la configuration de l'utilisateur (`tableCode`), qu'elle charge
 // et enregistre comme `FSDataTable` : colonnes masquées et leur ordre, tri, tableau ou tuiles. La table ne propose pas,
-// pour le moment, de masquer ni de déplacer une colonne (D38) : la configuration enregistrée est lue telle quelle. La liste charge les lignes,
-// les cherche, les filtre, les trie et les groupe ; la table lui donne ses colonnes et son tri enregistré.
+// pour le moment, de masquer ni de déplacer une colonne (D38) : la configuration enregistrée est lue telle quelle. Les
+// largeurs que l'utilisateur donne aux colonnes sont gardées en mémoire (`useTables`), donc jusqu'au rechargement de la
+// page : le serveur n'a pas encore de champ pour elles (https://www.wrike.com/open.htm?id=4634188495).
+// La liste charge les lignes, les cherche, les filtre, les trie et les groupe ; la table lui donne ses colonnes et son tri
+// enregistré.
 export default defineComponent({
   name: "FSVirtualTable",
   components: {
@@ -123,6 +128,8 @@ export default defineComponent({
 
     const actualMode = computed((): VirtualTableMode => table.value?.mode ?? props.defaultMode);
 
+    const columnWidths = computed((): ColumnWidths => table.value?.columnWidths ?? {});
+
     const save = (): void => {
       if (props.tableCode) {
         updateTable(updateUserOrganisationTable, setTable, props.tableCode, props.defaultMode);
@@ -132,6 +139,12 @@ export default defineComponent({
     const onUpdateMode = (value: VirtualTableMode): void => {
       if (table.value) {
         table.value.mode = value;
+      }
+    };
+
+    const onUpdateColumnWidths = (value: ColumnWidths): void => {
+      if (table.value) {
+        table.value.columnWidths = value;
       }
     };
 
@@ -171,7 +184,8 @@ export default defineComponent({
       }
     });
 
-    watch(() => (table.value ? { ...table.value } : null), (_value, former) => {
+    // Seulement ce que le serveur enregistre : changer la largeur d'une colonne ne lui envoie rien.
+    watch(() => (table.value ? _.pick(table.value, ["headers", "sortBy", "mode", "rowsPerPage"]) : null), (_value, former) => {
       if (table.value && former && initialized.value) {
         debounce(save, props.debounceTime);
       }
@@ -182,11 +196,13 @@ export default defineComponent({
       tableUI,
       headers,
       actualMode,
+      columnWidths,
       isConfiguring,
       virtualTableUIProps,
       virtualTableUIListeners,
       scrollToIndex,
-      onUpdateMode
+      onUpdateMode,
+      onUpdateColumnWidths
     };
   }
 });

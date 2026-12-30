@@ -1,8 +1,11 @@
 import type { Meta, StoryObj } from "@storybook/vue3-vite";
-import { expect, screen, waitFor, within } from "storybook/test";
+import { expect, screen, spyOn, waitFor, within } from "storybook/test";
+
+import { ServiceFactory } from "@dative-gpi/bones-ui/core";
 
 import { untilClickable, verticalScroller } from "@/utils/visibility";
 
+import { dragColumn, dropColumn, shownColumnWidths } from "../../../utils/columns";
 import { checkboxOf, checkboxState } from "../../../utils/selection";
 
 import VirtualTableSimulator from "./examples/VirtualTableSimulator.vue";
@@ -487,6 +490,28 @@ export const SavedConfiguration: Story = {
     await waitFor(() => expect(log).toHaveTextContent("GET ?sortBy[0]=label&sortDesc[0]=true&skip=0&take=200: 200 rows"), { timeout: 5000 });
     await expect(log).not.toHaveTextContent("GET ?skip=0&take=200");
     await expect(await canvas.findByText("Device 300")).toBeVisible();
+  }
+};
+
+// L'utilisateur change la largeur d'une colonne. Il la retrouve en revenant sur la liste, jusqu'au rechargement de la
+// page : le serveur n'a pas de champ pour elle, la table ne lui envoie donc rien.
+export const ColumnWidths: Story = {
+  play: async ({ canvas, userEvent }) => {
+    await canvas.findByText("Device 1");
+    const post = spyOn(ServiceFactory.http, "post");
+    const initialWidths = shownColumnWidths(canvas);
+    await dragColumn(userEvent, canvas.getByRole("separator", { name: "Resize Label" }), 120);
+    await dropColumn(userEvent);
+    const widths = shownColumnWidths(canvas);
+    await expect(widths).not.toEqual(initialWidths);
+
+    // La table enregistre un changement de sa configuration après une pause d'une seconde.
+    await new Promise(resolve => setTimeout(resolve, 1200));
+    await expect(post).not.toHaveBeenCalled();
+
+    await clickOn(canvas, userEvent, "Leave the list and come back");
+    await expect(await canvas.findByText("Device 1")).toBeVisible();
+    await expect(shownColumnWidths(canvas)).toEqual(widths);
   }
 };
 

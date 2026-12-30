@@ -54,6 +54,8 @@ export interface FSDataTableOrder {
 
 export interface FSDataTable {
   headers: FSDataTableColumn[];
+  // Les largeurs que l'utilisateur a choisies dans `FSVirtualTableUI`, en px, par colonne (`value`).
+  columnWidths?: { [key: string]: number } | null;
   sortBy: FSDataTableOrder | null;
   mode: "table" | "iterator" | null;
   rowsPerPage: -1 | 10 | 30;
