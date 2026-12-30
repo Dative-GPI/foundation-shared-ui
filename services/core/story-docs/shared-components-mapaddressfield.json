@@ -14,6 +14,39 @@
           "id": "shared-components-mapaddressfield--emptied-part",
           "name": "Emptied Part",
           "snippet": "<template>\n  <FSCol>\n    <FSMapAddressField\n      :label=\"$tr('ui.examples.address', 'Address')\"\n      icon=\"mdi-map-marker\"\n      v-model=\"address\"\n    />\n    <FSText>\n      {{ $tr(\"ui.examples.value\", \"Value: {0}\", valueLabel) }}\n    </FSText>\n    <FSButton\n      :label=\"$tr('ui.examples.reset', 'Reset')\"\n      @click=\"onReset\"\n    />\n  </FSCol>\n</template>\n\n<script lang=\"ts\">\nimport { computed, defineComponent, ref } from \"vue\";\n\nimport { Address } from \"@dative-gpi/foundation-shared-domain/models\";\n\n// Champ composé : vider une partie émet `null` et garde les autres affichées ; « Reset » (`null` venu du parent) vide\n// tout le champ.\nexport default defineComponent({\n  name: \"MapAddressFieldEmptiedPart\",\n  setup() {\n    const address = ref<Address | null>(new Address({\n      placeId: \"1\",\n      placeLabel: \"Lyon\",\n      formattedAddress: \"Lyon, France\",\n      locality: \"Lyon\",\n      country: \"France\",\n      latitude: 45.75,\n      longitude: 4.85\n    }));\n\n    const valueLabel = computed((): string => address.value == null ? \"null\" : `${address.value.latitude}, ${address.value.longitude}`);\n\n    const onReset = (): void => {\n      address.value = null;\n    };\n\n    return {\n      address,\n      valueLabel,\n      onReset\n    };\n  }\n});\n</script>\n"
+        },
+        "shared-components-mapaddressfield--dragged-map": {
+          "id": "shared-components-mapaddressfield--dragged-map",
+          "name": "Dragged Map",
+          "snippet": "<script lang=\"ts\" setup>\nimport FSMapAddressField from '@dative-gpi/foundation-shared-components/components/fields/FSMapAddressField.vue';\n</script>\n\n<template>\n  <FSMapAddressField icon=\"mdi-map-marker\" label=\"Address\" />\n</template>",
+          "template": [
+            "<script lang=\"ts\" setup>\nimport FSMapAddressField from '@dative-gpi/foundation-shared-components/components/fields/FSMapAddressField.vue';\n</script>\n\n<template>\n  <FSMapAddressField",
+            {
+              "kind": "attr",
+              "arg": "icon",
+              "text": " icon=\"mdi-map-marker\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": " label=\"Address\"",
+              "space": " "
+            },
+            {
+              "kind": "props",
+              "except": [
+                "icon",
+                "label"
+              ],
+              "separator": " ",
+              "spread": true,
+              "text": "",
+              "space": " "
+            },
+            " />\n</template>"
+          ],
+          "warning": "Incomplete snippet: `modelValue: new Address({\n  placeId: \"1\",\n  placeLabel: \"Lyon\",\n  formattedAddress: \"Lyon, France\",\n  locality: \"Lyon\",\n  country: \"France\",\n  latitude: 45.75,\n  longitude: 4.85\n})`, `onUpdate:modelValue: fn()` could not be resolved statically."
         }
       }
     }

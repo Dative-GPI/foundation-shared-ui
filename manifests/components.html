@@ -620,7 +620,7 @@
 <header>
   <div class="wrap">
     <h1>Manifest Debugger</h1>
-    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">5/214 API errors</a><a class="filter-pill info" data-k="infos" href="#filter-infos">214/214 infos</a><a class="filter-pill" data-k="no-api" href="#filter-no-api">3/214 without API description</a><span class="filter-pill ok" aria-disabled="true">536 stories ok</span><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">250/536 incomplete snippets</a><a class="filter-pill ok" data-k="docs" href="#filter-docs">1 doc ok</a></div>
+    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">5/214 API errors</a><a class="filter-pill info" data-k="infos" href="#filter-infos">214/214 infos</a><a class="filter-pill" data-k="no-api" href="#filter-no-api">3/214 without API description</a><span class="filter-pill ok" aria-disabled="true">537 stories ok</span><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">251/537 incomplete snippets</a><a class="filter-pill ok" data-k="docs" href="#filter-docs">1 doc ok</a></div>
   </div>
 </header>
 <main>
@@ -12892,7 +12892,7 @@ Available on the component instance through a template ref.
 
 ```
 export type FSChatBotExposed = {
-  props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ title: { type: StringConstructor; required: true; }; subtitle: { type: StringConstructor; required: true; }; placeholder: { type: StringConstructor; required: true; }; modelValue: { type: StringConstructor; required: false; }; }&gt;&gt; &amp; Readonly&lt;{ &quot;onUpdate:modelValue&quot;?: ((...args: any[]) =&gt; any) | undefined; onSubmit?: ((...args: any[]) =&gt; any) | undefined; &quot;onClick:askForAuthorization&quot;?: ((...args: any[]) =&gt; any) | undefined; }&gt; &amp; {}&gt;;
+  props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ title: { type: StringConstructor; required: true; }; subtitle: { type: StringConstructor; required: true; }; placeholder: { type: StringConstructor; required: true; }; modelValue: { type: StringConstructor; required: false; }; }&gt;&gt; &amp; Readonly&lt;{ &quot;onUpdate:modelValue&quot;?: ((...args: any[]) =&gt; any) | undefined; &quot;onClick:askForAuthorization&quot;?: ((...args: any[]) =&gt; any) | undefined; onSubmit?: ((...args: any[]) =&gt; any) | undefined; }&gt; &amp; {}&gt;;
   ColorEnum: typeof ColorEnum;
   chatBudget: ChatBudgetInfos | null;
   budgetDialog: boolean;
@@ -19881,8 +19881,8 @@ export default defineComponent({
 
 ```
 export type FSDialogChatBotUsageLimitBodyEvents = {
-  &quot;click:askForAuthorization&quot;: any[];
   &quot;click:cancel&quot;: any[];
+  &quot;click:askForAuthorization&quot;: any[];
 }
 ```
 
@@ -26115,7 +26115,7 @@ export default defineComponent({
       <div class="badges">
         <label for="c-113-shared-components-mapaddressfield-props" class="badge ok as-toggle">API description</label>
         <label for="c-113-shared-components-mapaddressfield-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-113-shared-components-mapaddressfield-stories" class="badge ok as-toggle">2 stories · 1 incomplete</label>
+        <label for="c-113-shared-components-mapaddressfield-stories" class="badge ok as-toggle">3 stories · 2 incomplete</label>
         
         
       </div>
@@ -26279,6 +26279,30 @@ export default defineComponent({
 &lt;/script&gt;
 </code></pre>
               
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Dragged Map</span>
+                <span class="badge info">incomplete example</span>
+              </div>
+              
+              
+              <pre><code>&lt;script lang=&quot;ts&quot; setup&gt;
+import FSMapAddressField from &#39;@dative-gpi/foundation-shared-components/components/fields/FSMapAddressField.vue&#39;;
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;FSMapAddressField icon=&quot;mdi-map-marker&quot; label=&quot;Address&quot; /&gt;
+&lt;/template&gt;</code></pre>
+              <div class="snippet-warning">Incomplete snippet: `modelValue: new Address({
+  placeId: &quot;1&quot;,
+  placeLabel: &quot;Lyon&quot;,
+  formattedAddress: &quot;Lyon, France&quot;,
+  locality: &quot;Lyon&quot;,
+  country: &quot;France&quot;,
+  latitude: 45.75,
+  longitude: 4.85
+})`, `onUpdate:modelValue: fn()` could not be resolved statically.</div>
             </div>
         </div>
     
@@ -49916,6 +49940,9 @@ after a refused submission until the form is valid; an `FSBaseField` with `:rule
 - 25 components carried a wrong or no `name`: Vue warnings and devtools now show the right one.
 - `FSMapAddressField` compiles in an application whose `tsconfig` loads the Node types (`@types/node`), where `setTimeout`
   returns a `NodeJS.Timeout` and not a `number`. Nothing to do.
+- `FSMapAddressField`: moving or zooming the map no longer raises a Vue warning in the console
+  (`Write operation failed: computed value is readonly`). The map still stays where the user leaves it, and choosing an
+  address still centers it (story `shared-components-mapaddressfield--dragged-map`). Nothing to do.
 - `useElementVisibility` (and `useCountUp` with `startOnVisible`) no longer logs its target to the console, which
   also raised a Vue warning (story `shared-animations-usecountup--start-on-visible`).
 - The sources type-check with an application&#39;s own tsconfig: the `DashboardShallowDatePreset*` models imported an enum
