@@ -105,12 +105,20 @@ export default defineComponent({
     provideEagerImages();
     const root = ref<InstanceType<typeof FSCol> | null>(null);
     const {
-      top, scrollTop, refresh, onScroll,
+      top, clientHeight, scrollTop, refresh, onScroll,
       viewportTop, viewportBottom
     } = useElementPosition(root, [".fs-fade-out", ...props.scrollableParentSelectors]);
     const { anchor, anchorBox, anchorStyle, scrollToBox } = useVirtualAnchor("vertical");
 
+    // Avec une hauteur, la liste défile seule : elle rend ce qui est dans sa propre boîte, où qu'elle soit à l'écran, avant
+    // même sa première mesure. Dans un menu qui s'ouvre, animé et pas encore à sa place, elle s'affiche ainsi tout de
+    // suite. Sa hauteur de mise en page, que le zoom de l'animation ne réduit pas. Sans hauteur, elle rend ce que la page
+    // et ses parents laissent voir.
     const visibleWindow = computed(() => {
+      if (props.height != null) {
+        const boxHeight = clientHeight.value > 0 ? clientHeight.value : varToSize(props.height);
+        return { absTop: top.value - props.bufferHeight, absBottom: top.value + boxHeight + props.bufferHeight };
+      }
       const absTop = viewportTop.value - props.bufferHeight;
       const absBottom = viewportBottom.value + props.bufferHeight;
       return { absTop, absBottom };
