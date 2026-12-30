@@ -1,0 +1,15 @@
+// Un regroupement, puis un sous-regroupement : chacun son icône et son libellé. Quand la place manque, les icônes restent
+// entières et ne se chevauchent pas ; le libellé le plus long se coupe d'abord (« … »), l'autre quand ils ont la même largeur.
+.fs-subgrouping-chip__content {
+    display: grid;
+    flex: 1 1 auto;
+    grid-template-columns: repeat(2, auto minmax(0, auto));
+    justify-content: start;
+    align-items: center;
+    column-gap: 6px;
+}
+
+// Un peu plus d'espace avant le sous-regroupement qu'entre une icône et son libellé.
+.fs-subgrouping-chip__icon {
+    margin-left: 2px;
+}

@@ -1,5 +1,6 @@
 <template>
   <FSChip
+    padding="2px 16px 2px 8px"
     :color="chipColor"
     :width="props.width"
     :height="props.height"
@@ -7,47 +8,32 @@
     :disableHoverStyle="props.disableHoverStyle"
     :title="`${props.groupingLabel} - ${props.label}`"
   >
-    <FSRow
-      align="center-left"
-      width="fill"
-      :wrap="false"
+    <div
+      class="fs-subgrouping-chip__content"
     >
-      <FSRow
-        align="center-center"
-        width="hug"
-        gap="6px"
-        :wrap="false"
+      <FSIcon
+        :color="props.groupingColor"
+        :size="props.iconSize"
       >
-        <FSIcon
-          :color="props.groupingColor"
-          :size="props.iconSize"
-        >
-          {{ props.groupingIcon }}
-        </FSIcon>
-        <FSSpan
-          font="text-overline"
-        >
-          {{ props.groupingLabel }}
-        </FSSpan>
-      </FSRow>
-      <FSRow
-        align="center-center"
-        width="hug"
-        gap="6px"
-        :wrap="false"
+        {{ props.groupingIcon }}
+      </FSIcon>
+      <FSSpan
+        font="text-overline"
       >
-        <FSIcon
-          :size="props.iconSize"
-        >
-          {{ props.icon }}
-        </FSIcon>
-        <FSSpan
-          font="text-overline"
-        >
-          {{ props.label }}
-        </FSSpan>
-      </FSRow>
-    </FSRow>
+        {{ props.groupingLabel }}
+      </FSSpan>
+      <FSIcon
+        class="fs-subgrouping-chip__icon"
+        :size="props.iconSize"
+      >
+        {{ props.icon }}
+      </FSIcon>
+      <FSSpan
+        font="text-overline"
+      >
+        {{ props.label }}
+      </FSSpan>
+    </div>
   </FSChip>
 </template>
 
@@ -59,7 +45,6 @@ import { type CardVariant, CardVariants, type ColorBase, ColorEnum } from "@dati
 import FSIcon from "./FSIcon.vue";
 import FSSpan from "./FSSpan.vue";
 import FSChip from "./FSChip.vue";
-import FSRow from "./FSRow.vue";
 
 import { useColors } from "../composables";
 
@@ -68,8 +53,7 @@ export default defineComponent({
   components: {
     FSChip,
     FSIcon,
-    FSSpan,
-    FSRow
+    FSSpan
   },
   props: {
     groupingLabel: {
