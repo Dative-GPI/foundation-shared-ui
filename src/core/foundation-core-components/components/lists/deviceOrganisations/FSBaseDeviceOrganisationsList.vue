@@ -98,7 +98,7 @@
       <FSStatusesCarousel
         :modelStatuses="item.modelStatuses"
         :deviceStatuses="item.status.statuses"
-        :statusesPerPage="STATUSES_PER_PAGE"
+        :statusesPerPage="statusesPerPage"
       />
     </template>
     <template
@@ -219,7 +219,7 @@ import { useTranslations as useTranslationsProvider } from "@dative-gpi/bones-ui
 import { ConnectivityStatus, Criticity, PropertyEntity } from "@dative-gpi/foundation-shared-domain/enums";
 import { alphanumericSort, connectivityLabel, connectivityIcon, connectivityColor, type VirtualRange } from "@dative-gpi/foundation-shared-components/utils";
 import { ColorEnum, type FSDataTableColumn, type FSDataTableOrder } from "@dative-gpi/foundation-shared-components/models";
-import { useClientTable, useServerTable, type TableColumnFilters } from "@dative-gpi/foundation-shared-components/composables";
+import { useClientTable, useServerTable, useStatusesCarouselSize, type TableColumnFilters } from "@dative-gpi/foundation-shared-components/composables";
 import { AlertTools } from "@dative-gpi/foundation-shared-components/tools";
 
 import type { DeviceConnectivityDetails, DeviceOrganisationAlert, DeviceOrganisationFilters, DeviceOrganisationInfos, DeviceStatusDetails, SubgroupingInfos } from "@dative-gpi/foundation-core-domain/models";
@@ -251,11 +251,9 @@ const SERVER_FILTERABLE_COLUMNS = ["modelLabel"];
 const IMAGE_COLUMN_WIDTH = 56;
 const ICON_COLUMN_WIDTH = 80;
 
-// La colonne des statuts : 3 statuts par page du carrousel, entre ses deux flèches, sur toutes ses pages. Aucune page ne
-// la dépasse, et les flèches restent à leur place d'une page à l'autre. 166 px : 8 px de marge, une flèche de 24 px,
-// 8 px d'écart, 3 icônes de 26 px espacées de 4 px, 8 px d'écart, l'autre flèche, 8 px de marge.
-const STATUS_COLUMN_WIDTH = 166;
-const STATUSES_PER_PAGE = 3;
+// La colonne des statuts prend la place dont les équipements chargés ont besoin (`useStatusesCarouselSize`), jusqu'à ce
+// nombre de statuts côte à côte : au-delà, leur carrousel a plusieurs pages.
+const MAX_STATUSES_PER_PAGE = 6;
 
 // En mode serveur, des blocs de 200 équipements : moins de requêtes pendant la lecture d'une longue liste (D26 laisse
 // la taille à chaque liste).
@@ -388,6 +386,7 @@ export default defineComponent({
       });
       return {
         ...useClientTable(deviceOrganisations, fetching, () => tableHeaders.value),
+        loadedDevices: entities,
         subgroupings,
         load: async () => {
           await getMany(props.deviceOrganisationFilters);
@@ -396,15 +395,22 @@ export default defineComponent({
     };
 
     // En mode serveur, la table crée une instance par bloc ; les sous-groupes ne se filtrent pas.
-    const useBlocksTable = () => ({
-      ...useServerTable(useDeviceOrganisations, countMany, () => tableHeaders.value, { toFilters, blockSize: SERVER_BLOCK_SIZE }),
-      subgroupings: computed((): SubgroupingInfos[] => [])
-    });
+    const useBlocksTable = () => {
+      const serverTable = useServerTable(useDeviceOrganisations, countMany, () => tableHeaders.value, { toFilters, blockSize: SERVER_BLOCK_SIZE });
+      return {
+        ...serverTable,
+        loadedDevices: computed((): DeviceOrganisationInfos[] => _.compact(serverTable.items.value)),
+        subgroupings: computed((): SubgroupingInfos[] => [])
+      };
+    };
 
     const {
-      items, loading, search, filters, sortBy, subgroupings, load,
+      items, loading, search, filters, sortBy, loadedDevices, subgroupings, load,
       onUpdateSearch, onUpdateFilters, onUpdateSortBy, onUpdateGroupBy, onUpdateRange, selectAll
     } = isClientMode ? useFrontTable() : useBlocksTable();
+
+    const { statusesPerPage, carouselWidth } = useStatusesCarouselSize(() => loadedDevices.value
+      .map(({ modelStatuses, status }) => ({ modelStatuses, deviceStatuses: status.statuses })), MAX_STATUSES_PER_PAGE);
 
     const subgroupingFilters = computed(() => [
       { value: null, text: "—" },
@@ -420,7 +426,7 @@ export default defineComponent({
         icon: "mdi-panorama-variant-outline"
       },
       status: {
-        width: STATUS_COLUMN_WIDTH,
+        contentWidth: carouselWidth.value,
         fixedFilters: [{
           value: true,
           text: $tr("ui.device-organisation.has-statuses", "Has statuses")
@@ -567,7 +573,7 @@ export default defineComponent({
       headersOptions,
       tileWidth,
       tileHeight,
-      STATUSES_PER_PAGE,
+      statusesPerPage,
       ConnectivityStatus,
       ColorEnum,
       connectivityColor,

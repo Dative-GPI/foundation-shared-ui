@@ -63,6 +63,43 @@ export const Default: Story = {
   }
 };
 
+// En tableau, la colonne des statuts a juste la place qu'il faut à l'équipement qui en affiche le plus sur une page (quatre
+// zones, dans les mocks) : aucune cellule ne déborde, et les flèches restent en place d'une page à l'autre.
+export const StatusColumn: Story = {
+  args: {
+    modelValue: [],
+    tableCode: "devices1",
+    deviceOrganisationFilters: MANY_DEVICES
+  },
+  render,
+  play: async ({ canvas, canvasElement, userEvent }) => {
+    await canvas.findByText(DEVICEORGANISATIONS[0].label, {}, { timeout: 5000 });
+    // La configuration enregistrée affiche des tuiles.
+    await userEvent.click(canvas.getByRole("button", { name: "Table" }));
+    const next = await waitFor(() => {
+      const icon = canvasElement.querySelector(".fs-virtual-grid__cell .mdi-chevron-right");
+      expect(icon).not.toBeNull();
+      return icon!.closest("button")!;
+    });
+    const cell = next.closest(".fs-virtual-grid__cell")!;
+    const slider = cell.querySelector(".fs-window")!;
+    const statuses = () => [...cell.querySelectorAll(".fs-color-icon")].map(status => status.getBoundingClientRect()).filter(box => box.width > 0);
+
+    const position = next.getBoundingClientRect().x;
+    await userEvent.click(next);
+    await waitFor(() => expect(statuses()).toHaveLength(4));
+    await waitFor(() => expect(getComputedStyle(slider).overflow).toBe("visible"));
+    await expect(statuses().at(-1)!.right - statuses()[0].left).toBe(slider.clientWidth);
+    await expect(next.getBoundingClientRect().x).toBe(position);
+
+    const column = [...cell.parentElement!.children].indexOf(cell);
+    for (const row of canvasElement.querySelectorAll(".fs-virtual-grid__row")) {
+      const rowCell = row.children[column];
+      await expect(rowCell.scrollWidth).toBe(rowCell.clientWidth);
+    }
+  }
+};
+
 // Avec `loadMode="server"`, la liste demande ses équipements par blocs de 200 (`skip`, `take`) et leur nombre à part,
 // une fois la configuration de la table chargée (CA-14, D37). Les deux premiers blocs partent ensemble.
 export const ServerMode: Story = {

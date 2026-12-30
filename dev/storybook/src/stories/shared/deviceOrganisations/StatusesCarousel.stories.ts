@@ -1,11 +1,15 @@
 import type { Meta, StoryObj } from "@storybook/vue3-vite";
 import { expect, waitFor } from "storybook/test";
+import { h, nextTick } from "vue";
 
 import type { FSDeviceStatus, FSModelStatus } from "@dative-gpi/foundation-shared-components/models";
 import FSStatusesCarousel from "@dative-gpi/foundation-shared-components/components/deviceOrganisations/FSStatusesCarousel.vue";
 
+import StatusesCarouselSize from "./examples/StatusesCarouselSize.vue";
+import StatusesCarouselSizeSource from "./examples/StatusesCarouselSize.vue?raw";
+
 // Quatre statuts sans `groupBy` (un seul groupe chacun, leur valeur par défaut) et un statut groupé par zone, dont
-// l'équipement a cinq groupes : plus qu'une page n'en tient, en taille mobile (icônes de 20 px) comme en taille normale.
+// l'équipement a cinq groupes.
 const SINGLE_STATUSES: FSModelStatus[] = [
   { id: "power", label: "Power", index: 0, groupById: null, showDefault: true, iconDefault: "mdi-power-standby", colorDefault: "#33FF33", visible: true },
   { id: "door", label: "Door", index: 1, groupById: null, showDefault: true, iconDefault: "mdi-door-closed", colorDefault: "#3366FF", visible: true },
@@ -42,40 +46,90 @@ type Story = StoryObj<typeof meta>;
 // Un statut par page, avec tous ses groupes.
 export const Default: Story = {};
 
-// Trois statuts par page, dans la place d'une cellule de la colonne Statut de la liste des équipements (166 px, moins
-// ses marges) : les statuts sans `groupBy`, puis les cinq zones du statut groupé, sur deux pages. Aucune page ne
-// déborde, et les flèches restent à leur place d'une page à l'autre.
+// Trois statuts par page : les statuts sans `groupBy`, puis les cinq zones du statut groupé, sur deux pages.
 export const StatusesPerPage: Story = {
   args: {
     statusesPerPage: 3
   },
-  decorators: [() => ({ template: `<div data-status-cell style="width: 150px; overflow: hidden"><story /></div>` })],
   play: async ({ canvasElement, userEvent }) => {
     const icon = (name: string) => canvasElement.querySelector(`.${name}`);
-    const cell = canvasElement.querySelector<HTMLElement>("[data-status-cell]")!;
-    // Les statuts sont aussi des boutons (ils ouvrent leur menu) : les flèches se trouvent par leur chevron.
-    const arrows = () => ["mdi-chevron-left", "mdi-chevron-right"].map(name => Math.round(icon(name)!.closest("button")!.getBoundingClientRect().x));
     const pages = [
       ["mdi-power-standby", "mdi-door-closed", "mdi-battery-high"],
       ["mdi-lightbulb-on"],
       ["mdi-thermometer", "mdi-thermometer-alert", "mdi-thermometer-low"],
       ["mdi-thermometer-high", "mdi-thermometer-off"]
     ];
-
-    for (const name of pages[0]) {
-      await waitFor(() => expect(icon(name)).toBeVisible());
-    }
-    const firstArrows = arrows();
-    for (const names of pages.slice(1)) {
-      await userEvent.click(icon("mdi-chevron-right")!.closest("button")!);
+    for (const [index, names] of pages.entries()) {
       for (const name of names) {
         await waitFor(() => expect(icon(name)).toBeVisible());
       }
-      // `FSWindow` cache ce qui dépasse le temps de changer de page : une page trop large ne déborde qu'ensuite.
-      await waitFor(() => expect(getComputedStyle(canvasElement.querySelector(".fs-window")!).overflow).toBe("visible"));
-      await expect(cell.scrollWidth).toBe(cell.clientWidth);
-      await expect(arrows()).toEqual(firstArrows);
+      // Une page n'est rendue qu'une fois affichée : la suivante n'existe pas encore.
+      for (const name of pages[index + 1] ?? []) {
+        await expect(icon(name)).toBeNull();
+      }
+      // Les statuts sont aussi des boutons (ils ouvrent leur menu) : la flèche se trouve par son chevron.
+      await userEvent.click(icon("mdi-chevron-right")!.closest("button")!);
     }
+  }
+};
+
+// Des carrousels de la même taille, celle qu'il faut au plus large (`useStatusesCarouselSize`). La largeur calculée est
+// exactement celle que prend une page pleine, sur un écran normal comme sur un petit : rien ne déborde, et les flèches
+// restent à leur place d'une page à l'autre.
+export const CommonSize: Story = {
+  render: () => h(StatusesCarouselSize),
+  parameters: { controls: { disable: true }, docs: { source: { code: StatusesCarouselSizeSource } } },
+  play: async ({ canvasElement, userEvent }) => {
+    const carousels = [...canvasElement.querySelectorAll<HTMLElement>("[data-carousel]")];
+    // Le nombre de statuts de chaque page de chaque équipement, six au plus.
+    const pages = [[2], [4, 5], [1, 6, 2]];
+
+    const boxes = (elements: Iterable<Element>) => [...elements].map(element => element.getBoundingClientRect()).filter(box => box.width > 0);
+    const arrows = (carousel: Element) => ["mdi-chevron-left", "mdi-chevron-right"].map(name => carousel.querySelector(`.${name}`)!.closest("button")!);
+
+    // La taille des icônes suit la largeur extérieure de la fenêtre (`useBreakpoints`), que l'on simule.
+    const outerWidth = Object.getOwnPropertyDescriptor(window, "outerWidth")!;
+    const resizeScreen = (descriptor: PropertyDescriptor) => {
+      Object.defineProperty(window, "outerWidth", descriptor);
+      window.dispatchEvent(new Event("resize"));
+    };
+
+    const widths: number[] = [];
+    try {
+      for (const screenWidth of [1400, 414]) {
+        resizeScreen({ configurable: true, value: screenWidth });
+        await nextTick();
+        widths.push(carousels[0].clientWidth);
+        await expect(new Set(carousels.map(carousel => carousel.clientWidth)).size).toBe(1);
+        await expect(carousels[0].querySelector(".mdi-chevron-right")).toBeNull();
+
+        for (const [index, counts] of pages.entries()) {
+          const carousel = carousels[index];
+          const positions = () => arrows(carousel).map(arrow => arrow.getBoundingClientRect().x);
+          const firstPositions = counts.length > 1 ? positions() : null;
+          for (const count of counts) {
+            const statuses = () => boxes(carousel.querySelectorAll(".fs-color-icon"));
+            await waitFor(() => expect(statuses()).toHaveLength(count));
+            if (firstPositions != null) {
+              const slider = carousel.querySelector(".fs-window")!;
+              // `FSWindow` cache ce qui dépasse le temps de changer de page : une page trop large ne déborde qu'ensuite.
+              await waitFor(() => expect(getComputedStyle(slider).overflow).toBe("visible"));
+              await expect(positions()).toEqual(firstPositions);
+              if (count === 6) {
+                await expect(statuses().at(-1)!.right - statuses()[0].left).toBe(slider.clientWidth);
+              }
+              await userEvent.click(arrows(carousel)[1]);
+            }
+            await expect(carousel.scrollWidth).toBe(carousel.clientWidth);
+          }
+        }
+      }
+    }
+    finally {
+      resizeScreen(outerWidth);
+    }
+    // Les icônes ont bien changé de taille avec l'écran.
+    await expect(widths[0]).toBeGreaterThan(widths[1]);
   }
 };
 
