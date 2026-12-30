@@ -4,7 +4,7 @@
   >
     <FSMap
       :lockZoomOnFlyTo="true"
-      v-model:center="center"
+      :center="center"
       :enableScrollWheelZoom="true"
       :showMyLocation="true"
       :zoom="5"
