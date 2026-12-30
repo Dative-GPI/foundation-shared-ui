@@ -12,11 +12,12 @@
     @error="$emit('error')"
     v-bind="$attrs"
   >
+    <!-- Fourni vide, ce slot serait quand même affiché pendant le chargement, puis retiré avec une transition. -->
     <template
+      v-if="props.loading"
       #placeholder
     >
       <FSLoader
-        v-if="props.loading"
         class="fs-image-load"
         height="100%"
         width="100%"
@@ -41,7 +42,7 @@
 </template>
 
 <script lang="ts">
-import { computed, defineComponent, type PropType, ref, type StyleValue, watch } from "vue";
+import { computed, defineComponent, type FunctionalComponent, type PropType, ref, type StyleValue, watch } from "vue";
 import { decode, isBlurhashValid } from "blurhash";
 
 import { sizeToVar, varToSize } from "@dative-gpi/foundation-shared-components/utils";
@@ -49,6 +50,10 @@ import { useEagerImages } from "@dative-gpi/foundation-shared-components/composa
 import { type ImageDetails } from "@dative-gpi/foundation-shared-domain/models";
 
 import FSLoader from "./FSLoader.vue";
+
+// Rend l'image telle quelle. Avec `transition: false`, `v-img` garde une `<Transition>` autour de l'image et de son
+// placeholder : dans une liste virtuelle, chaque ligne montée en paierait les classes et une mise en page forcée.
+const WithoutTransition: FunctionalComponent = (_props, { slots }) => slots.default?.();
 
 export default defineComponent({
   name: "FSImageUI",
@@ -120,7 +125,7 @@ export default defineComponent({
     });
 
     // Le fondu de `v-img` (son défaut), sauf dans une liste virtuelle.
-    const transition = computed((): string | false => inVirtualList ? false : "fade-transition");
+    const transition = computed(() => inVirtualList ? { component: WithoutTransition } : "fade-transition");
 
     const style = computed((): StyleValue => ({
       "--fs-image-border-radius"   : sizeToVar(props.borderRadius),
