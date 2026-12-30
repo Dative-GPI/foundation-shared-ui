@@ -81,11 +81,15 @@
     min-width: 0;
 }
 
-// Tout est sélectionné : le message déborde sur les colonnes suivantes, vides.
+// Tout est sélectionné : le message remplace l'en-tête des colonnes et déborde sur les suivantes, vides, sans leurs traits.
 .fs-virtual-table__all-selected {
     position: relative;
     z-index: 1;
     white-space: nowrap;
+}
+
+.fs-virtual-table .fs-virtual-grid__header-cell:has(.fs-virtual-table__all-selected) ~ .fs-virtual-grid__header-cell {
+    border-left-color: transparent;
 }
 
 // Les lignes : une bordure dessous, le texte centré verticalement.
@@ -115,9 +119,16 @@
     text-overflow: ellipsis;
 }
 
-// Le séparateur d'un groupe : une bande grise sur toute la largeur, le libellé dans un chip.
+// Ce qui remplace les cellules d'une ligne, le séparateur d'un groupe ou l'attente d'une ligne pas encore reçue : sur toute
+// sa largeur, même quand ses colonnes ne la remplissent pas.
+.fs-virtual-table .fs-virtual-table__group,
+.fs-virtual-table .fs-virtual-table__waiting-row {
+    position: absolute;
+    inset: 0;
+}
+
+// Le séparateur d'un groupe : une bande grise, le libellé dans un chip.
 .fs-virtual-table__group {
-    grid-column: 1 / -1;
     display: flex;
     align-items: center;
     gap: 16px;

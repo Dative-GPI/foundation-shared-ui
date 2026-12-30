@@ -195,6 +195,10 @@
           >
             {{ $tr("data-table.all-selected-count", "Warning: all elements are selected ({0} elements)", selectionCount) }}
           </FSText>
+          <!-- Un élément vide : sans lui, la grille afficherait le titre de la colonne. -->
+          <span
+            v-else
+          />
         </template>
         <!--
           Une colonne en icône seule (`icon`) : l'icône et un chevron, qui ouvrent le menu de la colonne (son tri, son
@@ -432,6 +436,7 @@
         #placeholder
       >
         <FSLoader
+          class="fs-virtual-table__waiting-row"
           aria-hidden="true"
           width="100%"
           :height="props.rowHeight"

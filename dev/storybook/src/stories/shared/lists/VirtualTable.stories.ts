@@ -104,7 +104,10 @@ export const RowsNotReceived: Story = {
   play: async ({ canvas, args, userEvent }) => {
     const row = (await canvas.findByText("Device 7")).closest("[role=row]");
     await expect(row).toHaveAttribute("aria-rowindex", "8");
-    await expect(canvas.getAllByRole("row", { busy: true })).toHaveLength(4);
+    const waitingRows = canvas.getAllByRole("row", { busy: true });
+    await expect(waitingRows).toHaveLength(4);
+    // L'attente se voit sur toute la ligne, pas seulement sous la case à cocher.
+    await expect(waitingRows[0].firstElementChild?.getBoundingClientRect().width).toBe(waitingRows[0].getBoundingClientRect().width);
     // Un lecteur d'écran n'annonce pas une alerte de chargement par ligne.
     await expect(canvas.queryAllByRole("alert")).toEqual([]);
     // Une ligne pas encore reçue n'a rien à signaler.
@@ -326,7 +329,10 @@ export const AllSelected: Story = {
     await canvas.findByText("Device 1");
     await expect(checkboxState(checkboxOf(canvas.getAllByRole("columnheader")[0]))).toBe("checked");
     await expect(canvas.getByText("Warning: all elements are selected (3 elements)")).toBeVisible();
-    await expect(canvas.queryByRole("button", { name: "Label" })).toBeNull();
+    await expect(canvas.getAllByRole("columnheader").map(header => header.textContent?.trim())).toEqual(["", "Warning: all elements are selected (3 elements)", "", ""]);
+    // Comme sur la maquette, les traits des colonnes suivantes disparaissent avec leurs titres.
+    const nextColumns = canvas.getAllByRole("columnheader").slice(2);
+    await expect(nextColumns.map(header => getComputedStyle(header).borderLeftColor)).toEqual(nextColumns.map(() => "rgba(0, 0, 0, 0)"));
 
     await userEvent.click(checkboxOf(canvas.getAllByRole("columnheader")[0]));
     await expect(args["onUpdate:modelValue"]).toHaveBeenCalledWith([]);
