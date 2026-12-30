@@ -2,7 +2,7 @@ import MockAdapter from "axios-mock-adapter";
 
 import { ServiceFactory } from "@dative-gpi/bones-ui";
 
-import { AUTHTOKENS, CUSTOMPROPERTIES, CONNECTIVITYSCENARIOS, PLAYLISTS, SCENARIOORGANISATIONS, SCENARIOORGANISATIONTYPES, CUSTOMPROPERTYVALUES, DASHBOARDEXPLORERELEMENTS, DASHBOARDORGANISATIONS, DASHBOARDORGANISATIONTYPES, DASHBOARDSHALLOWS, DEVICEEXPLORERELEMENTS, DEVICEORGANISATIONS, FOLDERS, GROUPINGS, GROUPS, IMAGES, LANGUAGES, USERORGANISATIONTABLES, TIMEZONES, TRANSLATIONS, ORGANISATIONS, ROLEORGANISATIONS, ROLEORGANISATIONTYPES, LOCATIONS, MANUFACTURERS, USERORGANISATIONS, ORGANISATIONTYPES, MODELS, DATACATEGORIES, DATADEFINITIONS, ALERTS, COMMENTS, CHARTORGANISATIONS, CHARTORGANISATIONTYPES, SERVICEACCOUNTORGANISATIONS, CURRENT_USERORGANISATION, LEGAL_INFORMATIONS, SUBGROUPINGS, CURRENT_CHATBUDGET, CURRENT_USER, ORGANISATION_DATIVE } from "@/mocks";
+import { AUTHTOKENS, CUSTOMPROPERTIES, CONNECTIVITYSCENARIOS, PLAYLISTS, SCENARIOORGANISATIONS, SCENARIOORGANISATIONTYPES, CUSTOMPROPERTYVALUES, DASHBOARDEXPLORERELEMENTS, DASHBOARDORGANISATIONS, DASHBOARDORGANISATIONTYPES, DASHBOARDSHALLOWS, DEVICEEXPLORERELEMENTS, DEVICEORGANISATIONS, FOLDERS, GROUPINGS, GROUPS, IMAGES, LANGUAGES, USERORGANISATIONTABLES, TIMEZONES, TRANSLATIONS, ORGANISATIONS, ROLEORGANISATIONS, ROLEORGANISATIONTYPES, LOCATIONS, MANUFACTURERS, USERORGANISATIONS, ORGANISATIONTYPES, MODELS, DATACATEGORIES, DATADEFINITIONS, ALERTS, COMMENTS, CHARTORGANISATIONS, CHARTORGANISATIONTYPES, SERVICEACCOUNTORGANISATIONS, CURRENT_USERORGANISATION, LEGAL_INFORMATIONS, SUBGROUPINGS, CURRENT_CHATBUDGET, CURRENT_USER, ORGANISATION_DATIVE, MODELSTATUSES, SINGLE_MODELSTATUSES } from "@/mocks";
 
 const mock = new MockAdapter((ServiceFactory.http as any), { delayResponse: 200 });
 
@@ -64,11 +64,18 @@ export function mockApp() {
     const DEVICES_URL = /^\/api\/foundation\/core\/v1\/organisations\/dative\/device-organisations(\?.+)?$/;
     const DEVICES_COUNT_URL = /^\/api\/foundation\/core\/v1\/organisations\/dative\/device-organisations\/count(\?.+)?$/;
     // Les stories de la liste des équipements en demandent 500 par ce lieu : de quoi voir défiler, filtrer et trier une
-    // vraie liste. Les autres stories gardent les quatre équipements des mocks.
+    // vraie liste. Les autres stories gardent les quatre équipements des mocks. Un équipement sur trois a deux statuts
+    // sans `groupBy` de plus (une page de trois statuts, puis ses statuts groupés), un sur trois n'a que trois statuts
+    // sans `groupBy` (une seule page, sans flèches).
     const MANY_DEVICES_LOCATION = "storybook-500-devices";
     const MANY_DEVICES = Array.from({ length: 500 }, (_, index) => {
         const device: any = DEVICEORGANISATIONS[index % DEVICEORGANISATIONS.length];
-        return { ...device, id: `generated-${index + 1}`, label: `Device ${index + 1}`, code: `98${String(index + 1).padStart(4, "0")}` };
+        const modelStatuses = [
+            device.modelStatuses,
+            [...device.modelStatuses, ...SINGLE_MODELSTATUSES],
+            [MODELSTATUSES[0], ...SINGLE_MODELSTATUSES]
+        ][index % 3];
+        return { ...device, id: `generated-${index + 1}`, label: `Device ${index + 1}`, code: `98${String(index + 1).padStart(4, "0")}`, modelStatuses };
     });
     const devicesOf = (url: string) => {
         const params = new URLSearchParams(url.split("?")[1] ?? "");

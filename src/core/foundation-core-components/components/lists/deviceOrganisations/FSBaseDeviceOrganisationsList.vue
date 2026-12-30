@@ -98,6 +98,7 @@
       <FSStatusesCarousel
         :modelStatuses="item.modelStatuses"
         :deviceStatuses="item.status.statuses"
+        :statusesPerPage="STATUSES_PER_PAGE"
       />
     </template>
     <template
@@ -245,10 +246,16 @@ import FSSubgroupingsChipGroup from "../subgroupings/FSSubgroupingsChipGroup.vue
 const SERVER_SORTABLE_COLUMNS = ["label", "code", "modelLabel", "articleLabel", "manufacturerLabel"];
 const SERVER_FILTERABLE_COLUMNS = ["modelLabel"];
 
-// Les colonnes qui n'affichent qu'une image ou une icône : juste la place de leur icône, et de l'entonnoir et de la flèche
-// du tri empilés à côté (maquette « Étape 1 · Repos » : 80 px).
+// Les colonnes qui n'affichent qu'une image ou une icône : juste la place de leur icône, et du chevron de leur menu de tri
+// et de filtre (maquette « Étape 1 · Repos » : 80 px).
 const IMAGE_COLUMN_WIDTH = 56;
 const ICON_COLUMN_WIDTH = 80;
+
+// La colonne des statuts : 3 statuts par page du carrousel, entre ses deux flèches, sur toutes ses pages. Aucune page ne
+// la dépasse, et les flèches restent à leur place d'une page à l'autre. 166 px : 8 px de marge, une flèche de 24 px,
+// 8 px d'écart, 3 icônes de 26 px espacées de 4 px, 8 px d'écart, l'autre flèche, 8 px de marge.
+const STATUS_COLUMN_WIDTH = 166;
+const STATUSES_PER_PAGE = 3;
 
 // En mode serveur, des blocs de 200 équipements : moins de requêtes pendant la lecture d'une longue liste (D26 laisse
 // la taille à chaque liste).
@@ -413,6 +420,7 @@ export default defineComponent({
         icon: "mdi-panorama-variant-outline"
       },
       status: {
+        width: STATUS_COLUMN_WIDTH,
         fixedFilters: [{
           value: true,
           text: $tr("ui.device-organisation.has-statuses", "Has statuses")
@@ -559,6 +567,7 @@ export default defineComponent({
       headersOptions,
       tileWidth,
       tileHeight,
+      STATUSES_PER_PAGE,
       ConnectivityStatus,
       ColorEnum,
       connectivityColor,
