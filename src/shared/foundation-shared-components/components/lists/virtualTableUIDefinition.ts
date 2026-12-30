@@ -3,7 +3,7 @@ import type { RouteLocationRaw } from "vue-router";
 
 import type { ColorBase, FSDataTableColumn, FSDataTableOrder } from "@dative-gpi/foundation-shared-components/models";
 import type { TableFilters } from "@dative-gpi/foundation-shared-components/composables";
-import type { VirtualRange } from "@dative-gpi/foundation-shared-components/utils";
+import type { ColumnWidths, VirtualRange } from "@dative-gpi/foundation-shared-components/utils";
 
 /** L'affichage d'une table : un tableau, ou des tuiles. */
 export type VirtualTableMode = "table" | "iterator";
@@ -14,6 +14,13 @@ export const virtualTableUIPropsDefinition = {
   headers: {
     type: Array as PropType<FSDataTableColumn[]>,
     required: true as const
+  },
+  columnWidths: {
+    // Les largeurs que l'utilisateur a choisies, en px, par colonne (`value`). Elles remplacent celles des `headers`, sans
+    // y être : une liste cherche, filtre et trie d'après ses `headers`, et n'a pas à le refaire pour une largeur.
+    type: Object as PropType<ColumnWidths>,
+    required: false,
+    default: () => ({})
   },
   items: {
     // Une entrée par ligne de la liste, `null` pour une ligne pas encore reçue.
@@ -147,6 +154,8 @@ export const virtualTableUIPropsDefinition = {
 // - `update:range` : les lignes de la liste affichées, à chaque fois qu'elles changent ;
 // - `update:search`, `update:filters`, `update:sortBy` : l'utilisateur a changé la recherche, un filtre ou le tri ;
 // - `update:mode` : il a choisi le tableau ou les tuiles ;
+// - `update:columnWidths` : il a changé la largeur d'une colonne. Toutes celles qui sont affichées y sont, à la largeur
+//   qu'elles avaient à l'écran : aucune ne s'étire ni ne rétrécit à cause d'une autre ;
 // - `update:modelValue` : il a coché ou décoché une ligne ou un groupe, ou vidé la sélection ;
 // - `select:all` : il a coché « Tout sélectionner ». La liste sélectionne ses lignes : en mode serveur, elle seule les
 //   connaît toutes ;
@@ -157,6 +166,7 @@ export const virtualTableUIEmitsDefinition = {
   "update:filters": (filters: TableFilters) => filters != null,
   "update:sortBy": (order: FSDataTableOrder | null) => order === null || typeof order === "object",
   "update:mode": (mode: VirtualTableMode) => mode === "table" || mode === "iterator",
+  "update:columnWidths": (widths: ColumnWidths) => widths != null,
   "update:modelValue": (ids: string[]) => Array.isArray(ids),
   "select:all": () => true,
   // `unknown` : la ligne est celle du consommateur.

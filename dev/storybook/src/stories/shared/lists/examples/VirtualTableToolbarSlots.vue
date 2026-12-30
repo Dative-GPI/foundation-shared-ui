@@ -3,6 +3,7 @@
     :headers="headers"
     :items="items"
     :height="400"
+    v-model:columnWidths="columnWidths"
   >
     <template
       #toolbar
@@ -27,11 +28,14 @@
 import { computed, defineComponent, ref } from "vue";
 
 import type { FSDataTableColumn } from "@dative-gpi/foundation-shared-components/models";
+import type { ColumnWidths } from "@dative-gpi/foundation-shared-components/utils";
 
 export default defineComponent({
   name: "VirtualTableToolbarSlots",
   setup() {
     const offlineOnly = ref(false);
+    // Les largeurs que l'utilisateur a choisies.
+    const columnWidths = ref<ColumnWidths>({});
 
     const headers: FSDataTableColumn[] = [
       { text: "Label", value: "label", index: 0, hidden: false },
@@ -47,6 +51,7 @@ export default defineComponent({
 
     return {
       offlineOnly,
+      columnWidths,
       headers,
       items
     };

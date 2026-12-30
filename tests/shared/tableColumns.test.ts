@@ -1,20 +1,26 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { ref } from "vue";
 
 import { useTableColumns } from "../../src/shared/foundation-shared-components/composables/useTableColumns";
 import type { FSDataTableColumn } from "../../src/shared/foundation-shared-components/models/tables";
 import { TABLE_CELL_PADDING } from "../../src/shared/foundation-shared-components/utils/tables";
-import { DEFAULT_COLUMN_WIDTH } from "../../src/shared/foundation-shared-components/utils/virtuals";
+import { DEFAULT_COLUMN_WIDTH, type ColumnWidths } from "../../src/shared/foundation-shared-components/utils/virtuals";
+
+// Lire une largeur (`"80px"`) demande la taille de la fenêtre, que Node n'a pas.
+vi.mock("../../src/shared/foundation-shared-components/composables/useBreakpoints", () => ({
+  useBreakpoints: () => ({ isMobileSized: { value: false }, isExtraSmall: { value: false } })
+}));
 
 const label: FSDataTableColumn = { text: "Label", value: "label", index: 1, hidden: false };
 const code: FSDataTableColumn = { text: "Code", value: "code", index: 2, hidden: false, width: 160 };
 const model: FSDataTableColumn = { text: "Model", value: "model", index: 0, hidden: false };
 
-// Les colonnes que la liste donne à sa table, et qu'elle peut changer ensuite.
+// Les colonnes que la liste donne à sa table, et qu'elle peut changer ensuite ; les largeurs que l'utilisateur choisit.
 const setup = (initial: FSDataTableColumn[]) => {
   const headers = ref(initial);
-  const table = useTableColumns(() => headers.value);
-  return { headers, ...table, shown: () => table.columns.value.map(column => column.value) };
+  const widths = ref<ColumnWidths>({});
+  const table = useTableColumns(() => headers.value, () => widths.value);
+  return { headers, widths, ...table, shown: () => table.columns.value.map(column => column.value) };
 };
 
 describe("useTableColumns", () => {
@@ -42,6 +48,45 @@ describe("useTableColumns", () => {
   it("keeps room for the header when the content is narrow", () => {
     const { columns } = setup([{ ...label, contentWidth: 26 }]);
     expect(columns.value[0]).toMatchObject({ width: DEFAULT_COLUMN_WIDTH, grow: false });
+  });
+
+  it("gives a column the width the user has chosen, in place of its own, and no longer stretches it", () => {
+    const { columns, widths } = setup([label, code, { ...model, index: 3, contentWidth: 200 }]);
+    widths.value = { label: 320, code: 120, model: 260 };
+    expect(columns.value.map(({ width, grow }) => ({ width, grow }))).toEqual([
+      { width: 320, grow: false },
+      { width: 120, grow: false },
+      { width: 260, grow: false }
+    ]);
+  });
+
+  it("keeps the own width of a column the user has not resized", () => {
+    const { columns, widths } = setup([label, code]);
+    widths.value = { label: 320 };
+    expect(columns.value[1]).toMatchObject({ width: 160, grow: false });
+  });
+
+  it("widens a column again when its content outgrows the width the user has chosen", () => {
+    const { headers, columns, widths } = setup([{ ...label, contentWidth: 150 }]);
+    widths.value = { label: 180 };
+    expect(columns.value[0].width).toBe(180);
+    headers.value = [{ ...label, contentWidth: 240 }];
+    expect(columns.value[0].width).toBe(240 + 2 * TABLE_CELL_PADDING);
+  });
+
+  it("lets the user narrow a column down to the room of its header, or to its own width when it is narrower", () => {
+    const { columns } = setup([label, code, { ...model, index: 3, width: 56 }, { ...model, value: "status", index: 4, width: "80px" }]);
+    expect(columns.value.map(({ resizable, minWidth }) => ({ resizable, minWidth }))).toEqual([
+      { resizable: true, minWidth: DEFAULT_COLUMN_WIDTH },
+      { resizable: true, minWidth: DEFAULT_COLUMN_WIDTH },
+      { resizable: true, minWidth: 56 },
+      { resizable: true, minWidth: 80 }
+    ]);
+  });
+
+  it("does not let the user cut a content whose width is known", () => {
+    const { columns } = setup([{ ...label, contentWidth: 200 }, { ...code, contentWidth: 26 }]);
+    expect(columns.value.map(({ minWidth }) => minWidth)).toEqual([200 + 2 * TABLE_CELL_PADDING, DEFAULT_COLUMN_WIDTH]);
   });
 
   it("names the slot of their cells, in the grid and in the table", () => {
