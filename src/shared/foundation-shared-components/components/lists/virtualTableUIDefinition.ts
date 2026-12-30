@@ -1,7 +1,7 @@
 import type { PropType } from "vue";
 import type { RouteLocationRaw } from "vue-router";
 
-import type { FSDataTableColumn, FSDataTableOrder } from "@dative-gpi/foundation-shared-components/models";
+import type { ColorBase, FSDataTableColumn, FSDataTableOrder } from "@dative-gpi/foundation-shared-components/models";
 import type { TableFilters } from "@dative-gpi/foundation-shared-components/composables";
 import type { VirtualRange } from "@dative-gpi/foundation-shared-components/utils";
 
@@ -75,6 +75,7 @@ export const virtualTableUIPropsDefinition = {
     default: null
   },
   showSearch: {
+    // Sans la recherche, les tuiles n'ont pas non plus leurs boutons « Sort » et « Filter ».
     type: Boolean,
     required: false,
     default: true
@@ -109,6 +110,18 @@ export const virtualTableUIPropsDefinition = {
     type: Number,
     required: false,
     default: 40
+  },
+  rowColor: {
+    // La couleur d'une ligne, en tableau : sa teinte claire est le fond de la ligne. `null` : le fond de la table.
+    type: [Function, null] as PropType<((item: any) => ColorBase | null) | null>,
+    required: false,
+    default: null
+  },
+  rowMarked: {
+    // Une ligne marquée a un trait épais à son bord gauche, de la couleur de la ligne (`rowColor`) : sans couleur, pas de trait.
+    type: [Function, null] as PropType<((item: any) => boolean) | null>,
+    required: false,
+    default: null
   },
   tileWidth: {
     type: Number,

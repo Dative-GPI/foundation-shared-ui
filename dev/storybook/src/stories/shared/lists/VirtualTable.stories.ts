@@ -7,12 +7,16 @@ import { untilClickable, verticalScroller } from "@/utils/visibility";
 
 import { checkboxOf, checkboxState } from "../../utils/selection";
 
+import { ColorEnum } from "@dative-gpi/foundation-shared-components/models";
+
 import FSVirtualTableUI from "@dative-gpi/foundation-shared-components/components/lists/FSVirtualTableUI.vue";
 
 import VirtualTableCellSlot from "./examples/VirtualTableCellSlot.vue";
 import VirtualTableCellSlotSource from "./examples/VirtualTableCellSlot.vue?raw";
 import VirtualTableFilterSlot from "./examples/VirtualTableFilterSlot.vue";
 import VirtualTableFilterSlotSource from "./examples/VirtualTableFilterSlot.vue?raw";
+import VirtualTableToolbarSlots from "./examples/VirtualTableToolbarSlots.vue";
+import VirtualTableToolbarSlotsSource from "./examples/VirtualTableToolbarSlots.vue?raw";
 
 const headers = [
   { text: "Label", value: "label", index: 0, hidden: false },
@@ -38,8 +42,8 @@ const modelFilters = {
   model: [{ value: "Pump", text: "Pump", checked: false }, { value: "Valve", text: "Valve", checked: false }]
 };
 
-// En construction : aucune liste ne l'utilise encore. `!manifest` la garde hors de la doc servie aux agents, qui la
-// proposeraient à la place de FSDataTableUI.
+// En construction : seules les listes pilotes l'utilisent (équipements, alertes). `!manifest` la garde hors de la doc servie
+// aux agents, qui la proposeraient à la place de FSDataTableUI.
 const meta = {
   title: "Shared/Components/Lists/VirtualTable",
   component: FSVirtualTableUI,
@@ -132,6 +136,61 @@ export const CellSlot: Story = {
   parameters: { controls: { disable: true }, docs: { source: { code: VirtualTableCellSlotSource } } },
   play: async ({ canvas }) => {
     await expect((await canvas.findAllByText("Offline"))[0]).toBeVisible();
+  }
+};
+
+// L'écran ajoute ses contrôles à côté de la recherche (`toolbar`), ou au bout de la barre (`append-toolbar`). La recherche
+// cède de la place pour que la barre tienne sur une ligne : 800 px, plus que l'écran des tests.
+export const ToolbarSlots: Story = {
+  render: () => defineComponent({
+    inheritAttrs: false,
+    render: () => h("div", { style: { width: "800px" } }, h(VirtualTableToolbarSlots))
+  }),
+  parameters: { controls: { disable: true }, docs: { source: { code: VirtualTableToolbarSlotsSource } } },
+  play: async ({ canvas, userEvent }) => {
+    await canvas.findByText("Device 2");
+    const boxOf = (element: HTMLElement) => element.getBoundingClientRect();
+    const offlineOnly = canvas.getByRole("button", { name: "Offline only" });
+    const exportButton = canvas.getByRole("button", { name: "Export" });
+    const tiles = canvas.getByRole("button", { name: "Tiles" });
+
+    await expect(boxOf(offlineOnly).left).toBeGreaterThan(boxOf(canvas.getByRole("textbox")).right);
+    await expect(boxOf(exportButton).left).toBeGreaterThan(boxOf(offlineOnly).right);
+    await expect(boxOf(tiles).left - boxOf(exportButton).right).toBeLessThan(20);
+    await expect(boxOf(canvas.getByRole("table")).right - boxOf(canvas.getByRole("button", { name: "Table" })).right).toBeLessThan(10);
+    // Une seule ligne : chaque contrôle est à la hauteur des autres.
+    await expect(boxOf(exportButton).top).toBeLessThan(boxOf(offlineOnly).bottom);
+
+    await userEvent.click(offlineOnly);
+    await waitFor(() => expect(canvas.queryByText("Device 2")).toBeNull());
+  }
+};
+
+// Une ligne a pour fond la teinte claire de sa couleur, et une ligne marquée un trait épais à gauche. Sans couleur, une ligne
+// garde le fond de la table. Un séparateur de groupe n'est pas une ligne : la liste n'a pas à le reconnaître.
+export const RowColors: Story = {
+  args: {
+    items: [0, 2, 4, 1, 3, 5].map(index => devices[index]),
+    groupBy: { key: "model", order: "asc" },
+    rowColor: fn((device: { model: string }) => device.model === "Pump" ? ColorEnum.Error : null),
+    rowMarked: fn((device: { id: string }) => device.id === "0")
+  },
+  play: async ({ canvas, args }) => {
+    await canvas.findByText("Device 1");
+    const rowOf = (label: string) => canvas.getByText(label).closest<HTMLElement>("[role=row]")!;
+    const colorOf = (label: string) => getComputedStyle(rowOf(label)).backgroundColor;
+    const markerOf = (label: string) => getComputedStyle(rowOf(label), "::before");
+
+    await expect(colorOf("Device 1")).not.toBe(colorOf("Device 2"));
+    await expect(colorOf("Device 3")).toBe(colorOf("Device 1"));
+    await expect(markerOf("Device 1").width).toBe("4px");
+    await expect(markerOf("Device 1").backgroundColor).not.toBe(colorOf("Device 1"));
+    await expect(markerOf("Device 3").content).toBe("none");
+
+    for (const rowFunction of [args.rowColor, args.rowMarked]) {
+      const ids = (rowFunction as ReturnType<typeof fn>).mock.calls.map(([device]) => device.id);
+      await expect(ids.every(id => devices.some(device => device.id === id))).toBe(true);
+    }
   }
 };
 
@@ -395,6 +454,9 @@ export const NotSelectable: Story = {
     await canvas.findByText("Device 1");
     await expect(canvas.getAllByRole("columnheader").map(header => header.textContent?.trim())).toEqual(["Label", "Code", "Model"]);
     await expect(canvasElement.querySelector(".fs-checkbox")).toBeNull();
+    // Sans cases, la première colonne est celle d'un champ : son texte commence à gauche, comme dans les autres.
+    const cell = canvasElement.querySelector(".fs-virtual-grid__row")!.children[0];
+    await expect(cell.firstElementChild!.getBoundingClientRect().left - cell.getBoundingClientRect().left).toBeLessThan(10);
   }
 };
 
@@ -634,6 +696,22 @@ export const Tiles: Story = {
     await expect(await screen.findByRole("menuitemradio", { name: "Label" })).toHaveAttribute("aria-checked", "true");
     await userEvent.click(await untilClickable(screen.getByRole("menuitemradio", { name: "From Z to A" })));
     await expect(args["onUpdate:sortBy"]).toHaveBeenLastCalledWith({ key: "label", order: "desc" });
+  }
+};
+
+// Un écran sans recherche (un widget de tableau de bord, un tiroir) n'a pas de barre d'outils : ni tri, ni filtre.
+export const TilesWithoutSearch: Story = {
+  args: {
+    headers: criteriaHeaders,
+    filters: modelFilters,
+    mode: "iterator",
+    showSearch: false,
+    disableTable: true
+  },
+  play: async ({ canvas }) => {
+    await expect(await canvas.findByText("Device 1")).toBeVisible();
+    await expect(canvas.queryByRole("textbox")).toBeNull();
+    await expect(canvas.queryByRole("button")).toBeNull();
   }
 };
 

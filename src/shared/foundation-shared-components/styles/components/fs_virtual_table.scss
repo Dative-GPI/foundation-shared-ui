@@ -12,13 +12,20 @@
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    justify-content: space-between;
     gap: 8px;
 }
 
+// La recherche et ce qui la suit prennent la place libre : le reste de la barre est au bout.
+.fs-virtual-table__toolbar-start {
+    flex: 1 1 auto;
+}
+
+// De 360 px (maquette « Liste des alertes ») à 600 px (maquette « Data display ») selon la place, pour que la barre ne passe à
+// la ligne que si elle ne tient pas avec la plus petite.
 .fs-virtual-table__search {
-    width: 600px !important;
-    max-width: 100%;
+    flex: 1 1 auto;
+    width: 360px !important;
+    max-width: 600px;
     min-width: 200px;
 }
 
@@ -65,10 +72,6 @@
     border-left: 1px solid var(--fs-virtual-table-strong-border-color);
 }
 
-.fs-virtual-table .fs-virtual-grid__header-cell:first-child {
-    justify-content: flex-end;
-}
-
 .fs-virtual-table__header {
     display: flex;
     flex: 1 1 auto;
@@ -88,7 +91,18 @@
 // Les lignes : une bordure dessous, le texte centré verticalement.
 .fs-virtual-table .fs-virtual-grid__row {
     border-bottom: 1px solid var(--fs-virtual-table-border-color);
-    background-color: var(--fs-virtual-table-background-color);
+    background-color: var(--fs-virtual-table-row-color, var(--fs-virtual-table-background-color));
+}
+
+// Une ligne marquée : un trait épais à gauche, continu d'une ligne à la suivante.
+.fs-virtual-table__row--marked::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: -1px;
+    left: 0;
+    width: 4px;
+    background-color: var(--fs-virtual-table-row-marker-color);
 }
 
 .fs-virtual-table .fs-virtual-grid__cell {
@@ -99,10 +113,6 @@
     overflow: hidden;
     white-space: nowrap;
     text-overflow: ellipsis;
-}
-
-.fs-virtual-table .fs-virtual-grid__cell:first-child {
-    justify-content: flex-end;
 }
 
 // Le séparateur d'un groupe : une bande grise sur toute la largeur, le libellé dans un chip.
