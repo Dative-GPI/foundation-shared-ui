@@ -225,6 +225,8 @@ import { AlertTools } from "@dative-gpi/foundation-shared-components/tools";
 import type { DeviceConnectivityDetails, DeviceOrganisationAlert, DeviceOrganisationFilters, DeviceOrganisationInfos, DeviceStatusDetails, SubgroupingInfos } from "@dative-gpi/foundation-core-domain/models";
 import { useCustomProperties, useDeviceOrganisations, useDeviceOrganisationsCount, useModels } from "@dative-gpi/foundation-core-services/composables";
 
+import { SUBGROUPINGS_CHIP_GROUP_MIN_WIDTH } from "../subgroupings/subgroupingsChipGroupSize";
+
 import FSMetaValue from "../../customProperties/FSMetaValue.vue";
 import FSVirtualTable from "../FSVirtualTable.vue";
 
@@ -477,6 +479,7 @@ export default defineComponent({
         sort: (a: DeviceOrganisationAlert, b: DeviceOrganisationAlert) => alphanumericSort(a?.criticity, b?.criticity)
       },
       subgroupings: {
+        minContentWidth: SUBGROUPINGS_CHIP_GROUP_MIN_WIDTH,
         fixedFilters: subgroupingFilters.value,
         methodFilterRaw: (value: string | null, item: DeviceOrganisationInfos) => value ? item.subgroupings.some(subgrouping => subgrouping.id === value) : item.subgroupings.length === 0,
         sort: (a: unknown[], b: unknown[]) => a.length - b.length
