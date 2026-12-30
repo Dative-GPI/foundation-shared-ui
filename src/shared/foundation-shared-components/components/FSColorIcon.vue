@@ -24,9 +24,9 @@
 import { computed, defineComponent, type PropType } from "vue";
 
 import { type ColorBase, ColorEnum } from "@dative-gpi/foundation-shared-components/models";
-import { useBreakpoints } from "@dative-gpi/foundation-shared-components/composables";
 
 import { sizeToVar } from "../utils";
+import { colorIconSizes } from "./colorIconSizes";
 
 import FSColor from "./FSColor.vue";
 import FSIcon from "./FSIcon.vue";
@@ -57,13 +57,12 @@ export default defineComponent({
     }
   },
   setup(props) {
-    const { isMobileSized } = useBreakpoints();
-
     const actualSize = computed((): string[] | number[] | string | number | null => {
       switch(props.size) {
-        case "s": return isMobileSized.value ? "18px" : "20px";
-        case "m": return isMobileSized.value ? "20px" : "26px";
-        case "l": return isMobileSized.value ? "36px" : "40px";
+        case "s":
+        case "m":
+        case "l":
+          return colorIconSizes[props.size];
         default: return props.size;
       }
     });
