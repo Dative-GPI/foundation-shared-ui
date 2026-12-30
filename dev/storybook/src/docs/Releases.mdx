@@ -250,6 +250,21 @@ Stories `Core/Components/Lists/Base Lists/BaseAlertsList`, `…--to-acknowledge`
 </FSBaseAlertsList>
 ```
 
+### A list no longer erases the filters of its parent ([#823](https://github.com/Dative-GPI/foundation-shared-ui/pull/823))
+
+The filters that a parent passes to a list (`alertFilters`, `dataCategoryFilters`…) always reach the server, merged with
+those of the list. When both set the same filter, the parent wins; what the user chooses, such as the search, wins over
+both. Two lists erased the filters of their parent:
+
+- `FSBaseAlertsList` erased `acknowledged` and `statuses` of `alertFilters`. **A parent that passes them, such as a widget,
+  now gets the alerts it asks for.** `notAcknowledged` and `hidePending` only apply when `alertFilters` does not set them.
+- `FSBaseDataCategoriesList` erased `search` and `correlated` of `dataCategoryFilters`.
+
+Nothing to change in the consumers.
+
+Stories `Core/Components/Lists/Base Lists/BaseAlertsList`, `…--parent-filters` and `…--parent-filters-win`, and
+`Core/Components/Lists/Base Lists/BaseDataCategoriesList`, `…--parent-filters`.
+
 ### A device list replaces a device when its status changes ([#807](https://github.com/Dative-GPI/foundation-shared-ui/pull/807))
 
 `useDeviceOrganisations` and `useDeviceExplorerElements` used to write each status and connectivity they received into

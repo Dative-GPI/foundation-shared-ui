@@ -49,7 +49,7 @@
           name="toolbar"
         />
       </FSRow>
-      <!-- Au bout de la barre : ce que l'écran y ajoute (une période), puis le tableau ou les tuiles. -->
+      <!-- Au bout de la barre : ce que le parent y ajoute (une période), puis le tableau ou les tuiles. -->
       <slot
         name="append-toolbar"
       />
@@ -713,7 +713,7 @@ export default defineComponent({
 
     // En tableau, chaque colonne a son entonnoir, qui montre ses valeurs cochées : ni bouton « Filter » ni rappel sous
     // la recherche (maquette « Filtres sur tableau »). En tuiles, sans en-tête, les boutons et le rappel les remplacent,
-    // sauf si l'écran masque la recherche : un widget ou un tiroir n'a pas de barre d'outils.
+    // sauf si le parent masque la recherche : un widget ou un tiroir n'a pas de barre d'outils.
     const showSortButton = computed((): boolean => !isTable.value && props.showSearch && sortColumns.value.length > 0);
 
     const showFiltersButton = computed((): boolean => !isTable.value && props.showSearch && hasFilters.value);

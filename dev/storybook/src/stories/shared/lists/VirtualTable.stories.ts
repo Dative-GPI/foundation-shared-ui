@@ -139,7 +139,7 @@ export const CellSlot: Story = {
   }
 };
 
-// L'écran ajoute ses contrôles à côté de la recherche (`toolbar`), ou au bout de la barre (`append-toolbar`). La recherche
+// Le parent ajoute ses contrôles à côté de la recherche (`toolbar`), ou au bout de la barre (`append-toolbar`). La recherche
 // cède de la place pour que la barre tienne sur une ligne : 800 px, plus que l'écran des tests.
 export const ToolbarSlots: Story = {
   render: () => defineComponent({
@@ -699,7 +699,7 @@ export const Tiles: Story = {
   }
 };
 
-// Un écran sans recherche (un widget de tableau de bord, un tiroir) n'a pas de barre d'outils : ni tri, ni filtre.
+// Sans recherche (un widget de tableau de bord, un tiroir), la table n'a pas de barre d'outils : ni tri, ni filtre.
 export const TilesWithoutSearch: Story = {
   args: {
     headers: criteriaHeaders,

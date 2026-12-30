@@ -78,6 +78,7 @@ paths:
 - Un composant ou un composable n'utilise jamais un service, seulement ses composables (`services.md`). Un composable qui charge des données reçoit ce que rendent ceux de la liste (`getMany`, `fetching`), jamais une ServiceFactory.
 - Une instance de composable Bones ne garde que son dernier `get`/`getMany` : pour charger deux entités en parallèle, deux instances (voir `services.md`).
 - Un `watch` sur des filtres compare l'ancienne et la nouvelle valeur (`_.isEqual`) avant de relancer un `getMany`.
+- Une liste n'écrase jamais un filtre que lui passe son parent (`alertFilters`…) : le serveur reçoit ceux des deux, fusionnés. Pour un même filtre, celui du dessus gagne : l'utilisateur (sa recherche, ses filtres de colonne), puis le parent, puis la liste (`acknowledged: props.alertFilters?.acknowledged ?? (props.notAcknowledged ? false : null)`).
 
 ## Code à ne pas prendre en exemple
 - `FSDataTableUI.vue` (et `FSDataTable.vue` qui l'enveloppe) : voué à être remplacé. On le corrige si nécessaire, on ne copie jamais ses patterns ailleurs et on n'y ajoute pas de fonctionnalité sans en parler d'abord.
