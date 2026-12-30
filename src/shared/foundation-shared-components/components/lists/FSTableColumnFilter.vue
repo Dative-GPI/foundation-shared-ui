@@ -9,6 +9,7 @@
     >
       <FSButton
         padding="2px 3px"
+        :class="buttonClasses"
         :variant="buttonVariant"
         :color="buttonColor"
         :aria-label="$tr('data-table.filter-column', 'Filter {0}', props.title)"
@@ -18,6 +19,7 @@
           #prepend
         >
           <FSIcon
+            class="fs-table-header-button__mark"
             :size="iconSize"
             :color="iconColor"
           >
@@ -117,6 +119,8 @@ export default defineComponent({
       return expanded.value ? lights.dark : ColorEnum.Background;
     });
 
+    const buttonClasses = computed((): string[] => checkedCount.value > 0 || expanded.value ? [] : ["fs-table-header-button"]);
+
     // Gris clair au repos (« White/Dark » de la maquette), bleu quand des valeurs sont cochées. Menu ouvert, sur le fond
     // gris du bouton, il fonce (« Black/Light »).
     const iconColor = computed((): ColorBase => {
@@ -134,6 +138,7 @@ export default defineComponent({
       expanded,
       checkedCount,
       checkedCountLabel,
+      buttonClasses,
       buttonVariant,
       buttonColor
     };

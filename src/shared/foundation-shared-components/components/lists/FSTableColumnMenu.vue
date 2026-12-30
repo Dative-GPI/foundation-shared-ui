@@ -7,9 +7,33 @@
     <template
       #activator="{ props: menuProps }"
     >
+      <!-- Une colonne qui a son titre : trois points, au bout de l'en-tête, après l'entonnoir. -->
       <FSButton
+        v-if="props.icon == null"
+        padding="2px 0"
+        variant="full"
+        :class="buttonClasses"
+        :color="buttonColor"
+        :aria-label="$tr('data-table.column-options-of', 'Options of {0}', props.title)"
+        v-bind="menuProps"
+      >
+        <template
+          #prepend
+        >
+          <FSIcon
+            class="fs-table-header-button__mark"
+            :size="20"
+            :color="markColor"
+          >
+            mdi-dots-vertical
+          </FSIcon>
+        </template>
+      </FSButton>
+      <FSButton
+        v-else
         padding="2px 3px"
         variant="full"
+        :class="buttonClasses"
         :color="buttonColor"
         :aria-label="props.title"
         v-bind="menuProps"
@@ -31,14 +55,15 @@
           </FSBadge>
         </template>
         <FSIcon
+          class="fs-table-header-button__mark"
           :size="20"
-          :color="chevronColor"
+          :color="markColor"
         >
           mdi-chevron-down
         </FSIcon>
       </FSButton>
     </template>
-    <!-- Le sens du tri, puis les valeurs du filtre. -->
+    <!-- Le sens du tri, puis les valeurs du filtre, puis masquer la colonne. -->
     <FSTableFilterMenu
       v-if="props.options"
       :title="props.title"
@@ -64,19 +89,40 @@
           v-bind="optionProps"
         />
       </template>
+      <template
+        v-if="props.hideable"
+        #after
+      >
+        <FSDivider />
+        <FSTableMenuItem
+          icon="mdi-eye-off-outline"
+          :label="$tr('data-table.hide-column', 'Hide column')"
+          @click="onHide"
+        />
+      </template>
     </FSTableFilterMenu>
     <FSCol
       v-else
-      class="fs-table-menu"
+      class="fs-table-menu fs-table-menu--narrow"
       gap="8px"
       role="dialog"
       :aria-label="props.title"
       :style="tableStyles"
     >
       <FSTableMenuChoices
+        v-if="props.sortable"
         :title="$tr('data-table.sort-order', 'Sort order')"
         :choices="orderChoices"
         @select="onOrder"
+      />
+      <FSDivider
+        v-if="props.sortable && props.hideable"
+      />
+      <FSTableMenuItem
+        v-if="props.hideable"
+        icon="mdi-eye-off-outline"
+        :label="$tr('data-table.hide-column', 'Hide column')"
+        @click="onHide"
       />
     </FSCol>
   </FSMenu>
@@ -92,6 +138,7 @@ import { useColors, useTableStyles, type TableFilterOption } from "@dative-gpi/f
 
 import FSTableMenuChoices, { type TableMenuChoice } from "@dative-gpi/foundation-shared-components/components/lists/FSTableMenuChoices.vue";
 import FSTableFilterMenu from "@dative-gpi/foundation-shared-components/components/lists/FSTableFilterMenu.vue";
+import FSTableMenuItem from "@dative-gpi/foundation-shared-components/components/lists/FSTableMenuItem.vue";
 import FSDivider from "@dative-gpi/foundation-shared-components/components/FSDivider.vue";
 import FSBadge from "@dative-gpi/foundation-shared-components/components/FSBadge.vue";
 import FSButton from "@dative-gpi/foundation-shared-components/components/FSButton.vue";
@@ -99,14 +146,15 @@ import FSIcon from "@dative-gpi/foundation-shared-components/components/FSIcon.v
 import FSMenu from "@dative-gpi/foundation-shared-components/components/FSMenu.vue";
 import FSCol from "@dative-gpi/foundation-shared-components/components/FSCol.vue";
 
-// L'en-tête d'une colonne en icône seule : l'icône et un chevron gris, dans un bouton qui ouvre le menu de la colonne,
-// avec le sens de son tri et les valeurs de son filtre. Menu ouvert, le bouton est sur fond gris. Quand la colonne est
-// triée ou filtrée, un point bleu s'affiche au-dessus de l'icône (validé avec le designer le 18/12/2026).
+// Le menu d'une colonne de table : le sens de son tri, les valeurs de son filtre, et la masquer. Trois points l'ouvrent, au
+// bout de l'en-tête, toujours visibles, gris comme l'entonnoir ; pour une colonne en icône seule, l'icône et un chevron, avec
+// un point bleu au-dessus de l'icône quand la colonne est triée ou filtrée. Menu ouvert, le bouton est sur fond gris.
 export default defineComponent({
   name: "FSTableColumnMenu",
   components: {
     FSTableMenuChoices,
     FSTableFilterMenu,
+    FSTableMenuItem,
     FSDivider,
     FSBadge,
     FSButton,
@@ -120,9 +168,11 @@ export default defineComponent({
       type: String,
       required: true
     },
+    // L'icône d'une colonne qui n'affiche qu'elle dans son en-tête.
     icon: {
-      type: String,
-      required: true
+      type: String as PropType<string | null>,
+      required: false,
+      default: null
     },
     sortable: {
       type: Boolean,
@@ -139,11 +189,17 @@ export default defineComponent({
       type: Array as PropType<TableFilterOption[] | null>,
       required: false,
       default: null
+    },
+    hideable: {
+      type: Boolean,
+      required: false,
+      default: false
     }
   },
   emits: {
     "update:sortOrder": (order: "asc" | "desc" | null) => order === null || order === "asc" || order === "desc",
-    "update:options": (options: TableFilterOption[]) => Array.isArray(options)
+    "update:options": (options: TableFilterOption[]) => Array.isArray(options),
+    "hide": () => true
   },
   setup(props, { emit }) {
     const { tableStyles } = useTableStyles();
@@ -162,9 +218,11 @@ export default defineComponent({
     // Sur fond gris quand le menu est ouvert, aux couleurs du fond sinon.
     const buttonColor = computed((): ColorBase => expanded.value ? lights.dark : ColorEnum.Background);
 
-    // Le chevron, gris clair (« White/Dark » de la maquette). Menu ouvert, sur le fond gris du bouton, il fonce
-    // (« Black/Light »).
-    const chevronColor = computed((): ColorBase => expanded.value ? darks.soft : lights.dark);
+    const buttonClasses = computed((): string[] => expanded.value ? [] : ["fs-table-header-button"]);
+
+    // Les points ou le chevron, gris clair (« White/Dark » de la maquette). Menu ouvert, sur le fond gris du bouton, ils
+    // foncent (« Black/Light »).
+    const markColor = computed((): ColorBase => expanded.value ? darks.soft : lights.dark);
 
     const orderChoices = computed((): TableMenuChoice[] => [
       { key: "asc", title: $tr("data-table.sort-asc", "From A to Z") },
@@ -177,16 +235,23 @@ export default defineComponent({
       emit("update:sortOrder", order === props.sortOrder ? null : order);
     };
 
+    const onHide = (): void => {
+      expanded.value = false;
+      emit("hide");
+    };
+
     return {
       props,
       ColorEnum,
       tableStyles,
       expanded,
       isActive,
+      buttonClasses,
       buttonColor,
-      chevronColor,
+      markColor,
       orderChoices,
-      onOrder
+      onOrder,
+      onHide
     };
   }
 });

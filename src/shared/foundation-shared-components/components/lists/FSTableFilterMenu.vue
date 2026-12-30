@@ -101,6 +101,10 @@
         </FSCard>
       </template>
     </FSVirtualCol>
+    <!-- Ce qui le suit : masquer la colonne. -->
+    <slot
+      name="after"
+    />
   </FSCol>
 </template>
 

@@ -4,11 +4,14 @@
  */
 export const SELECT_ALL_LIMIT = 500;
 
-/** La largeur d'une colonne qui n'affiche qu'une icône, en px : sa place, et celle du chevron de son menu de tri et de filtre. */
-export const TABLE_ICON_COLUMN_WIDTH = 80;
+/**
+ * La plus petite largeur d'une colonne qui a son titre, en px : la place de son en-tête, le début du titre, son tri, son
+ * filtre et ses options.
+ */
+export const TABLE_COLUMN_MIN_WIDTH = 140;
 
-/** La largeur d'une colonne qui n'affiche qu'une image, en px. */
-export const TABLE_IMAGE_COLUMN_WIDTH = 56;
+/** La largeur d'une colonne qui n'affiche qu'une icône ou une image, en px : la place de l'icône de son en-tête et du chevron de son menu. */
+export const TABLE_ICON_COLUMN_WIDTH = 80;
 
 /** La marge à gauche et à droite du contenu d'une cellule de `FSVirtualTableUI`, en px. */
 export const TABLE_CELL_PADDING = 8;

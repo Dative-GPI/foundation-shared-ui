@@ -465,6 +465,9 @@
         "FSSimpleList": {
             "from": "@dative-gpi/foundation-shared-components/components/lists/FSSimpleList.vue"
         },
+        "FSTableMenuItem": {
+            "from": "@dative-gpi/foundation-shared-components/components/lists/FSTableMenuItem.vue"
+        },
         "FSDataTableUI": {
             "from": "@dative-gpi/foundation-shared-components/components/lists/FSDataTableUI.vue"
         },
@@ -488,6 +491,9 @@
         },
         "FSHiddenButton": {
             "from": "@dative-gpi/foundation-shared-components/components/lists/FSHiddenButton.vue"
+        },
+        "FSTableHiddenColumns": {
+            "from": "@dative-gpi/foundation-shared-components/components/lists/FSTableHiddenColumns.vue"
         },
         "FSTableMenuChoices": {
             "from": "@dative-gpi/foundation-shared-components/components/lists/FSTableMenuChoices.vue"

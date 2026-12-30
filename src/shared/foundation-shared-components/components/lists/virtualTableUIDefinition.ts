@@ -154,6 +154,8 @@ export const virtualTableUIPropsDefinition = {
 // - `update:range` : les lignes de la liste affichées, à chaque fois qu'elles changent ;
 // - `update:search`, `update:filters`, `update:sortBy` : l'utilisateur a changé la recherche, un filtre ou le tri ;
 // - `update:mode` : il a choisi le tableau ou les tuiles ;
+// - `update:headers` : il a déplacé, masqué ou réaffiché une colonne. Toutes les colonnes de la table, leurs `index`
+//   renumérotés ;
 // - `update:columnWidths` : il a changé la largeur d'une colonne. Toutes celles qui sont affichées y sont, à la largeur
 //   qu'elles avaient à l'écran : aucune ne s'étire ni ne rétrécit à cause d'une autre ;
 // - `update:modelValue` : il a coché ou décoché une ligne ou un groupe, ou vidé la sélection ;
@@ -166,6 +168,7 @@ export const virtualTableUIEmitsDefinition = {
   "update:filters": (filters: TableFilters) => filters != null,
   "update:sortBy": (order: FSDataTableOrder | null) => order === null || typeof order === "object",
   "update:mode": (mode: VirtualTableMode) => mode === "table" || mode === "iterator",
+  "update:headers": (headers: FSDataTableColumn[]) => Array.isArray(headers),
   "update:columnWidths": (widths: ColumnWidths) => widths != null,
   "update:modelValue": (ids: string[]) => Array.isArray(ids),
   "select:all": () => true,
