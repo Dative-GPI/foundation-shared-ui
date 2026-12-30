@@ -109,15 +109,24 @@
       >
         <FSChip
           v-if="props.allowAcknowledge"
-          prependIcon="mdi-checkbox-blank-outline"
           class="fs-stopclick"
           variant="background"
-          padding="0 16px"
+          padding="0 16px 0 8px"
           :color="ColorEnum.Light"
           :borderColor="chipBorderColor"
           :label="$tr('ui.alert.acknowledge', 'Acknowledge')"
           @click.prevent.stop="onAcknowledge(item)"
-        />
+        >
+          <template
+            #prepend
+          >
+            <FSIcon
+              :size="CHECKBOX_SIZE"
+            >
+              mdi-checkbox-blank-outline
+            </FSIcon>
+          </template>
+        </FSChip>
         <FSText
           v-else
           font="text-overline"
@@ -307,8 +316,10 @@ const STATUSES_WITHOUT_PENDING = [AlertStatus.Unresolved, AlertStatus.Triggered,
 // pas (« 8 » serait dans toutes les dates) et ne se filtre pas. Pour les dates, c'est la période que choisit le parent.
 const RAW_COLUMN = { filterable: false, searchable: false };
 
-// La place du bouton d'acquittement (maquette « Liste des alertes »).
+// La place du bouton d'acquittement (maquette « Liste des alertes »), et sa case, à la taille de son texte : sur un grand
+// écran, puis sur un petit.
 const ACKNOWLEDGED_COLUMN_WIDTH = 160;
+const CHECKBOX_SIZE = ["12px", "10px"];
 
 // La taille d'une tuile d'alerte (`FSAlertTileUI`).
 const TILE_WIDTH = 200;
@@ -512,6 +523,7 @@ export default defineComponent({
       items,
       AlertTools,
       TILE_HEIGHT,
+      CHECKBOX_SIZE,
       TILE_WIDTH,
       ColorEnum,
       epochToShortTimeFormat,

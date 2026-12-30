@@ -121,6 +121,12 @@ export const ToAcknowledge: Story = {
       await expect(getComputedStyle(labelOf(row)).fontWeight).toBe(marks[index] ? "700" : "500");
       await expect(within(row).getByRole("img", { name: /^(Error|Warning|Information)$/ })).toBeVisible();
     }
+    // La case du bouton a la taille de son texte, et moins de marge avant elle qu'après lui.
+    const button = within(rows[0]).getByRole("button", { name: "Acknowledge" });
+    const [checkbox, text] = [button.querySelector(".v-icon")!, within(button).getByText("Acknowledge")];
+    await expect(getComputedStyle(checkbox).fontSize).toBe(getComputedStyle(text).fontSize);
+    const { left, right } = button.getBoundingClientRect();
+    await expect([checkbox.getBoundingClientRect().left - left, right - text.getBoundingClientRect().right].map(Math.round)).toEqual([9, 17]);
     // Une alerte résolue peut rester à acquitter.
     await expect(rows.slice(0, count).some(row => within(row).queryByText("Resolved") != null)).toBe(true);
     await expect(canvasElement.querySelector(".fs-checkbox")).toBeNull();
