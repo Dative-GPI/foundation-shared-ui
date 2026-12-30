@@ -212,8 +212,9 @@ the screens keep passing `tableCode`, `alertFilters`, `notAcknowledged`, `hidePe
 `mode`, `disableTable`, `disableIterator` and `showSearch`. The period of the screen (`alertFilters`) still decides which
 alerts the server sends, in one request; the list then searches, filters and sorts them in memory.
 
-- An alert to acknowledge is in bold, with a thick line on its left and an `Acknowledge` button, whatever its status. An
-  acknowledged one only keeps the background of its criticity, and its « Acknowledged » cell is empty.
+- An alert to acknowledge is in bold, on the background of its criticity, with a thick line on its left and an
+  `Acknowledge` button, whatever its status. An acknowledged one has no background of its own, and its « Acknowledged »
+  cell is empty.
 - The criticity is an icon, whose name is read by screen readers; the status is an icon and its name. The criticity and
   the acknowledgement sort and filter from the menu of their header icon.
 - **`selectable` is now `false` by default**: no action applies to several alerts. A screen that uses the selection

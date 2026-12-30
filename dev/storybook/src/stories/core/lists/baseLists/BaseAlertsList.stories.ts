@@ -59,6 +59,12 @@ const rowsOf = (canvasElement: HTMLElement): HTMLElement[] => [...canvasElement.
 
 const isMarked = (row: HTMLElement): boolean => getComputedStyle(row, "::before").width === "4px";
 
+// Une ligne sans fond à elle a celui de la table, comme l'en-tête.
+const isColored = (row: HTMLElement): boolean => {
+  const header = row.closest(".fs-virtual-table")!.querySelector(".fs-virtual-grid__header")!;
+  return getComputedStyle(row).backgroundColor !== getComputedStyle(header).backgroundColor;
+};
+
 // Le libellé de l'alerte, dans la colonne qui suit sa criticité.
 const labelOf = (row: HTMLElement): HTMLElement => row.children[1].querySelector<HTMLElement>(".fs-text")!;
 
@@ -94,26 +100,25 @@ export const Default: Story = {
   }
 };
 
-// Une alerte à acquitter est en gras, avec un trait épais à gauche et le bouton « Acknowledge », quel que soit son statut ;
-// une alerte acquittée n'a plus que le fond de sa criticité. Celles à acquitter viennent d'abord. Pas de cases à cocher.
+// Une alerte à acquitter est en gras, sur le fond de sa criticité, avec un trait épais à gauche et le bouton « Acknowledge »,
+// quel que soit son statut ; une alerte acquittée garde le fond de la table. Celles à acquitter viennent d'abord. Pas de
+// cases à cocher.
 export const ToAcknowledge: Story = {
   render,
   args: LAST_DAY,
   play: async ({ canvasElement }) => {
     const rows = await waitForRows(canvasElement);
-    const table = canvasElement.querySelector<HTMLElement>(".fs-virtual-table")!;
-    const tableColor = getComputedStyle(table.querySelector(".fs-virtual-grid__header")!).backgroundColor;
 
     const marks = rows.map(isMarked);
     const count = marks.filter(Boolean).length;
     await expect(count).toBeGreaterThan(1);
     await expect(count).toBeLessThan(rows.length);
     await expect(marks).toEqual(rows.map((_, index) => index < count));
+    await expect(rows.map(isColored)).toEqual(marks);
 
     for (const [index, row] of rows.entries()) {
       await expect(within(row).queryAllByRole("button", { name: "Acknowledge" })).toHaveLength(marks[index] ? 1 : 0);
       await expect(getComputedStyle(labelOf(row)).fontWeight).toBe(marks[index] ? "700" : "500");
-      await expect(getComputedStyle(row).backgroundColor).not.toBe(tableColor);
       await expect(within(row).getByRole("img", { name: /^(Error|Warning|Information)$/ })).toBeVisible();
     }
     // Une alerte résolue peut rester à acquitter.
@@ -134,7 +139,7 @@ export const NotAllowed: Story = {
 };
 
 // « Acknowledge » demande une confirmation, sans ouvrir la page de l'alerte, qu'ouvre un clic ailleurs sur la ligne. L'alerte
-// acquittée rejoint les autres.
+// acquittée perd aussitôt son trait et son fond, et rejoint les autres.
 export const Acknowledge: Story = {
   render,
   args: { ...LAST_DAY, itemTo: (alert) => ({ name: "Home", query: { alert: alert.id } }) },
@@ -156,7 +161,9 @@ export const Acknowledge: Story = {
       const confirmation = within(await screen.findByRole("dialog"));
       await userEvent.click(await untilClickable(await confirmation.findByRole("button", { name: "Validate" })));
       await waitFor(() => expect(buttons()).toHaveLength(count - 1), { timeout: 5000 });
-      await expect(rowsOf(canvasElement).map(isMarked).filter(Boolean)).toHaveLength(count - 1);
+      const marks = rowsOf(canvasElement).map(isMarked);
+      await expect(marks.filter(Boolean)).toHaveLength(count - 1);
+      await expect(rowsOf(canvasElement).map(isColored)).toEqual(marks);
       await expect(push).not.toHaveBeenCalled();
 
       await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());

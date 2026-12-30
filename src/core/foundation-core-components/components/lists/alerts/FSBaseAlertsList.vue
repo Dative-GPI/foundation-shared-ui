@@ -9,7 +9,7 @@
     :search="search"
     :filters="filters"
     :sortBy="sortBy"
-    :rowColor="criticityColor"
+    :rowColor="rowColor"
     :rowMarked="isToAcknowledge"
     :selectable="props.selectable"
     :itemTo="props.itemTo"
@@ -316,8 +316,8 @@ const TILE_HEIGHT = 130;
 
 // La liste des alertes d'une organisation (liste pilote de la table virtuelle, D20). Le parent choisit une période
 // (`alertFilters`), et la liste charge toutes ses alertes en une requête ; elle les cherche, les filtre et les trie
-// ensuite en mémoire (`useClientTable`). Une alerte à acquitter est en gras, avec un trait à gauche ; les autres n'ont que
-// le fond de leur criticité.
+// ensuite en mémoire (`useClientTable`). Une alerte à acquitter est en gras, sur le fond de sa criticité, avec un trait à
+// gauche ; les autres gardent le fond de la table.
 export default defineComponent({
   name: "FSBaseAlertsList",
   components: {
@@ -459,6 +459,8 @@ export default defineComponent({
 
     const criticityColor = (alert: AlertInfos): ColorEnum => AlertTools.criticityColor(alert.criticity);
 
+    const rowColor = (alert: AlertInfos): ColorEnum | null => isToAcknowledge(alert) ? criticityColor(alert) : null;
+
     const labelFont = (alert: AlertInfos) => isToAcknowledge(alert) ? "text-button" : "text-body";
 
     // Les icônes de la maquette « Liste des alertes ». Ce qu'elle ne dessine pas garde la sienne.
@@ -520,6 +522,7 @@ export default defineComponent({
       historyTags,
       isSelected,
       labelFont,
+      rowColor,
       statusIcon,
       tileTo,
       onUpdateHeaders,
