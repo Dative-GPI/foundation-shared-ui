@@ -35,6 +35,18 @@ export interface VirtualGridColumn {
   // La plus petite largeur que l'utilisateur peut lui donner (`DEFAULT_COLUMN_WIDTH` sans elle), et que la grille lui laisse
   // quand elle a `grow`.
   minWidth?: number | null;
+  // L'utilisateur peut la déplacer, en tirant son en-tête ou au clavier. Une colonne fixe garde sa place, et aucune ne passe de
+  // l'autre côté.
+  movable?: boolean | null;
+  // La dernière colonne : elle a toute la place que les autres laissent, pendant un redimensionnement aussi, et au moins sa
+  // largeur.
+  fill?: boolean | null;
+}
+
+/** Un déplacement de colonne de `FSVirtualGrid` : `column` se place devant `before`, ou après toutes les autres (`null`). */
+export interface ColumnMove {
+  column: string;
+  before: string | null;
 }
 
 /** La largeur de chaque colonne d'une grille, en px, par colonne (`value`). */
@@ -64,6 +76,38 @@ export const growColumns = (columns: { width: number, minWidth: number, grow: bo
     growing = _.difference(growing, tooNarrow);
   } while (tooNarrow.length > 0);
   return smallest.map((width, index) => growing.includes(index) ? columns[index].width * factor : width);
+};
+
+/**
+ * Une colonne de `FSVirtualGrid` que l'utilisateur tient à `delta` px de sa place. Elle reste entre les colonnes fixes qui
+ * l'entourent. Dès qu'elle couvre la moitié d'une autre, celle-ci glisse de sa largeur pour lui laisser la place.
+ *
+ * - `offsets` : de combien chaque colonne s'écarte de sa place, en px ;
+ * - `target` : la place où la colonne tenue se poserait.
+ */
+export const holdColumn = (columns: { width: number, movable: boolean }[], gap: number, held: number, delta: number): { offsets: number[], target: number } => {
+  const starts = columns.map((_column, index) => _.sumBy(columns.slice(0, index), "width") + index * gap);
+  const end = (index: number): number => starts[index] + columns[index].width;
+  const middle = (index: number): number => starts[index] + columns[index].width / 2;
+
+  // Les colonnes parmi lesquelles elle se déplace.
+  const first = _.findLastIndex(columns, column => !column.movable, held) + 1;
+  const nextFixed = _.findIndex(columns, column => !column.movable, held);
+  const last = (nextFixed < 0 ? columns.length : nextFixed) - 1;
+
+  const offset = _.clamp(delta, starts[first] - starts[held], end(last) - end(held));
+  const shift = columns[held].width + gap;
+  const offsets = columns.map((_column, index) => {
+    if (index > held && index <= last && end(held) + offset > middle(index)) {
+      return -shift;
+    }
+    if (index < held && index >= first && starts[held] + offset < middle(index)) {
+      return shift;
+    }
+    return index === held ? offset : 0;
+  });
+  const passed = (index: number): number => index === held ? 0 : -Math.sign(offsets[index]);
+  return { offsets, target: held + _.sumBy(_.range(columns.length), passed) };
 };
 
 const generatedKeys = new WeakMap<object, string>();

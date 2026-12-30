@@ -18,6 +18,8 @@ import VirtualGridInEntityView from "./examples/VirtualGridInEntityView.vue";
 import VirtualGridInEntityViewSource from "./examples/VirtualGridInEntityView.vue?raw";
 import VirtualGridInFadeOut from "./examples/VirtualGridInFadeOut.vue";
 import VirtualGridInFadeOutSource from "./examples/VirtualGridInFadeOut.vue?raw";
+import VirtualGridMovableColumns from "./examples/VirtualGridMovableColumns.vue";
+import VirtualGridMovableColumnsSource from "./examples/VirtualGridMovableColumns.vue?raw";
 import VirtualGridResizableColumns from "./examples/VirtualGridResizableColumns.vue";
 import VirtualGridResizableColumnsSource from "./examples/VirtualGridResizableColumns.vue?raw";
 import VirtualGridScrollToIndex from "./examples/VirtualGridScrollToIndex.vue";
@@ -266,6 +268,71 @@ export const ResizableColumns: Story = {
     canvas.getByRole("separator", { name: "Resize Status" }).focus();
     await waitFor(() => expect(scroller.scrollLeft).toBeGreaterThan(0));
     await expect(lefts(row)).toEqual(lefts(header));
+  }
+};
+
+// L'utilisateur tire une colonne par son en-tête : ses cellules la suivent, et les autres colonnes s'écartent dès qu'elle en
+// couvre la moitié. Lâchée, elle prend la place libre. Une colonne qui n'est pas `movable` garde la sienne, et aucune ne passe
+// devant. Échap abandonne le geste ; au clavier, les flèches déplacent la colonne qui a le focus.
+export const MovableColumns: Story = {
+  render: renderExample(VirtualGridMovableColumns),
+  parameters: { controls: { disable: true }, docs: { source: { code: VirtualGridMovableColumnsSource } } },
+  play: async ({ canvas, canvasElement, userEvent }) => {
+    await canvas.findByText("Item 1");
+    const titles = () => canvas.getAllByRole("columnheader").map(header => header.textContent?.trim());
+    const header = (name: string) => canvas.getByRole("columnheader", { name: new RegExp(name) });
+    const left = (element: Element) => Math.round(element.getBoundingClientRect().left);
+    // Une cellule de chaque colonne, dans la première ligne.
+    const cell = (text: string) => within(canvas.getAllByRole("row")[1]).getByText(text);
+    await expect(titles()).toEqual(["Label", "Code", "Type", "Status"]);
+    await expect(canvas.queryByRole("button", { name: "Move Label" })).toBeNull();
+
+    const typeLeft = left(header("Type"));
+    await dragColumn(userEvent, header("Status"), -150);
+    await expect(left(header("Status"))).toBe(typeLeft + 120 - 150);
+    await expect(left(cell("Active"))).toBe(left(header("Status")));
+    await waitFor(() => expect(left(header("Type"))).toBe(typeLeft + 200));
+    await expect(left(cell("Type A"))).toBe(typeLeft + 200);
+    await expect(titles()).toEqual(["Label", "Code", "Type", "Status"]);
+    await dropColumn(userEvent);
+    await waitFor(() => expect(titles()).toEqual(["Label", "Code", "Status", "Type"]));
+    await expect([left(header("Status")), left(cell("Active"))]).toEqual([typeLeft, typeLeft]);
+    await expect([left(header("Type")), left(cell("Type A"))]).toEqual([typeLeft + 200, typeLeft + 200]);
+
+    // Tirée au-delà de la colonne fixe, elle s'arrête juste après.
+    const codeLeft = left(header("Code"));
+    await dragColumn(userEvent, header("Type"), -2000);
+    await expect(left(header("Type"))).toBe(codeLeft);
+    await userEvent.keyboard("{Escape}");
+    await waitFor(() => expect(left(header("Type"))).toBe(typeLeft + 200));
+    await dropColumn(userEvent);
+    await expect(titles()).toEqual(["Label", "Code", "Status", "Type"]);
+
+    // Un appui relâché hors de l'en-tête, sans avoir bougé : la colonne ne suit pas le pointeur qui repasse ensuite.
+    await userEvent.pointer([
+      { keys: "[MouseLeft>]", target: header("Type") },
+      { keys: "[/MouseLeft]", target: cell("Active") }
+    ]);
+    await userEvent.pointer([
+      { target: header("Type"), coords: { clientX: 40, clientY: 0 } },
+      { target: header("Type"), coords: { clientX: 200, clientY: 0 } }
+    ]);
+    await expect(left(header("Type"))).toBe(typeLeft + 200);
+
+    canvas.getByRole("button", { name: "Move Type" }).focus();
+    await userEvent.keyboard("{ArrowLeft}{ArrowLeft}{ArrowLeft}");
+    await waitFor(() => expect(titles()).toEqual(["Label", "Type", "Code", "Status"]));
+    await expect(canvas.getByRole("button", { name: "Move Type" })).toHaveFocus();
+
+    // Dans une grille plus étroite que ses colonnes, celle qu'on tient au bord la fait défiler, jusqu'aux colonnes cachées.
+    canvasElement.style.width = "420px";
+    const scroller = canvasElement.querySelector(".fs-virtual-grid .fs-fade-out") as HTMLElement;
+    await waitFor(() => expect(shownColumnWidths(canvas)).toEqual([200, 120, 150, 200]));
+    const type = header("Type").getBoundingClientRect();
+    await dragColumn(userEvent, header("Type"), scroller.getBoundingClientRect().right - 5 - (type.left + type.width / 2));
+    await waitFor(() => expect(scroller.scrollLeft + scroller.clientWidth).toBeGreaterThanOrEqual(scroller.scrollWidth - 1));
+    await dropColumn(userEvent);
+    await waitFor(() => expect(titles()).toEqual(["Label", "Code", "Status", "Type"]));
   }
 };
 

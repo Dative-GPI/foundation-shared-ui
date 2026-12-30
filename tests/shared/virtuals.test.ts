@@ -1,7 +1,7 @@
 import { describe, expect, test } from "vitest";
 import { computed, isReactive, reactive, ref } from "vue";
 
-import { axisLayout, growColumns, indexesInWindow, placeItems, virtualItemKey, wrapLayout, type VirtualItemKey, type VirtualItemSize } from "../../src/shared/foundation-shared-components/utils/virtuals";
+import { axisLayout, growColumns, holdColumn, indexesInWindow, placeItems, virtualItemKey, wrapLayout, type VirtualItemKey, type VirtualItemSize } from "../../src/shared/foundation-shared-components/utils/virtuals";
 
 // Tous les items placés, comme les rend un composant dont la fenêtre visible couvre toute la liste.
 const columnLayout = (items: any[], itemHeight: VirtualItemSize, gap: number, itemKey: VirtualItemKey, reactiveSize = false) => {
@@ -178,6 +178,32 @@ describe("growColumns", () => {
 
   test("gives every column its own width, or its minimum, when they do not fit", () => {
     expect(growColumns([fixed(200), growing(100), growing(100, 240)], 400)).toEqual([200, 100, 240]);
+  });
+});
+
+describe("holdColumn", () => {
+  const columns = (...widths: number[]) => widths.map(width => ({ width, movable: true }));
+  const fixed = (width: number) => ({ width, movable: false });
+
+  test("shifts another column as soon as the held one covers half of it, and back when it leaves", () => {
+    expect(holdColumn(columns(100, 200), 0, 0, 100)).toEqual({ offsets: [100, 0], target: 0 });
+    expect(holdColumn(columns(100, 200), 0, 0, 101)).toEqual({ offsets: [101, -100], target: 1 });
+  });
+
+  test("counts the gap between the columns", () => {
+    expect(holdColumn(columns(100, 100, 100), 10, 2, -170)).toEqual({ offsets: [0, 110, -170], target: 1 });
+    expect(holdColumn(columns(100, 100, 100), 10, 2, -171)).toEqual({ offsets: [110, 110, -171], target: 0 });
+  });
+
+  test("lets a wide column take either end, past narrower ones", () => {
+    expect(holdColumn(columns(80, 400, 60), 0, 1, -1000)).toEqual({ offsets: [400, -80, 0], target: 0 });
+    expect(holdColumn(columns(80, 400, 60), 0, 1, 1000)).toEqual({ offsets: [0, 60, -400], target: 2 });
+  });
+
+  test("keeps the held column between the fixed ones around it", () => {
+    const grid = [fixed(56), ...columns(100, 100), fixed(40)];
+    expect(holdColumn(grid, 0, 2, -1000)).toEqual({ offsets: [0, 100, -100, 0], target: 1 });
+    expect(holdColumn(grid, 0, 1, 1000)).toEqual({ offsets: [0, 100, -100, 0], target: 2 });
   });
 });
 

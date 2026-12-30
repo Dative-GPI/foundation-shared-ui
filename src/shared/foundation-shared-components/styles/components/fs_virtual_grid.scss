@@ -9,8 +9,11 @@
     inherits: false;
 }
 
+// Sa largeur est celle que son parent lui donne, jamais celle de ses colonnes (`contain`) : à côté d'un autre élément, elle
+// défile au lieu de le pousser.
 .fs-virtual-grid {
     position: relative;
+    contain: inline-size;
 }
 
 // Toute sa hauteur reste dans le parent qui défile, même dans un parent en flex qui la ferait rétrécir :
@@ -85,9 +88,50 @@
     grid-template-rows: var(--fs-virtual-grid-row-height);
 }
 
-// Le repère de la poignée de sa colonne.
+// Le repère des poignées de sa colonne.
 .fs-virtual-grid__header-cell {
     position: relative;
+}
+
+// Une colonne déplaçable se tire par son en-tête. Safari ne connaît que `-webkit-`.
+.fs-virtual-grid__header-cell--movable {
+    cursor: grab;
+    -webkit-user-select: none;
+    user-select: none;
+}
+
+.fs-virtual-grid:not(.fs-virtual-grid--moving) .fs-virtual-grid__header-cell--movable:hover {
+    background-color: var(--fs-virtual-grid-hovered-color);
+}
+
+// Ce qui prend le focus pour déplacer la colonne au clavier : il couvre l'en-tête sans se voir ni gêner la souris.
+.fs-virtual-grid__mover {
+    position: absolute;
+    inset: 0;
+    outline: none;
+    pointer-events: none;
+}
+
+// La colonne que l'utilisateur déplace, au-dessus des autres, qui glissent pour lui laisser la place. Au clavier, la même
+// couleur montre celle que les flèches déplacent.
+.fs-virtual-grid .fs-virtual-grid__header-cell--held,
+.fs-virtual-grid .fs-virtual-grid__header-cell:has(> .fs-virtual-grid__mover:focus-visible) {
+    background-color: var(--fs-virtual-grid-held-color);
+}
+
+.fs-virtual-grid__header-cell--held {
+    z-index: 2;
+    cursor: grabbing;
+}
+
+.fs-virtual-grid__cell--held {
+    z-index: 1;
+    background-color: var(--fs-virtual-grid-header-background-color);
+}
+
+.fs-virtual-grid--moving .fs-virtual-grid__header-cell:not(.fs-virtual-grid__header-cell--held),
+.fs-virtual-grid--moving .fs-virtual-grid__cell:not(.fs-virtual-grid__cell--held) {
+    transition: transform 150ms ease;
 }
 
 // La poignée d'une colonne redimensionnable, à cheval sur son bord droit. Son trait ne se voit qu'au survol, au clavier et
@@ -136,8 +180,10 @@
 
 // Les lignes sont placées à leur position, qui se calcule : elles peuvent avoir chacune sa hauteur. Le conteneur a la
 // largeur des colonnes, que ses lignes, placées, ne lui donnent pas. Il tient aussi leur grille, qu'elles prennent toutes.
+// `isolation` : une cellule au-dessus des autres ne passe pas devant l'en-tête, sous lequel les lignes défilent.
 .fs-virtual-grid__container {
     position: relative;
+    isolation: isolate;
 
     width: var(--fs-virtual-grid-width);
     min-width: 100%;

@@ -4,6 +4,7 @@ export * from "./useAutocomplete";
 export * from "./useBreakpoints";
 export * from "./useClientTable";
 export * from "./useColors";
+export * from "./useColumnsMove";
 export * from "./useColumnsResize";
 export * from "./useCountUp";
 export * from "./useDebounce";
