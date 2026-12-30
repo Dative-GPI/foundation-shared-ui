@@ -1,4 +1,5 @@
-import type { AlertInfosDTO } from "@dative-gpi/foundation-core-domain/models";
+import type { AlertInfosDTO, AlertStateDTO } from "@dative-gpi/foundation-core-domain/models";
+import { AlertStatus, ApplicationScope, Criticity } from "@dative-gpi/foundation-shared-domain/enums";
 
 export const ALERTS: AlertInfosDTO[] = [
   {
@@ -911,4 +912,85 @@ export const ALERTS: AlertInfosDTO[] = [
       "currentActualTimestamp": "2024-09-07T02:03:20.94841Z",
       "currentStatus": 3
   }
-]
+];
+
+// Les alertes de la maquette « Liste des alertes », avec leur criticité et leur équipement.
+const TYPES = [
+  { label: "Subscribed power exceeded", device: "Main electricity meter", criticity: Criticity.Error },
+  { label: "Cold room temperature > 8 °C", device: "Cold unit GF-02", criticity: Criticity.Error },
+  { label: "Consumption outside opening hours", device: "Air compressor C3", criticity: Criticity.Warning },
+  { label: "Cos φ < 0.93", device: "Workshop 2 switchboard", criticity: Criticity.Warning },
+  { label: "Night consumption baseline > 40 kW", device: "Main electricity meter", criticity: Criticity.Warning },
+  { label: "Compressed air pressure < 6.5 bar", device: "Air compressor C3", criticity: Criticity.Warning },
+  { label: "Phase L2 lost", device: "Workshop 2 switchboard", criticity: Criticity.Error },
+  { label: "Air filter to replace", device: "Air handling unit 1", criticity: Criticity.Information }
+];
+
+// Le statut et l'acquittement sont indépendants : une alerte résolue peut rester à acquitter, et une alerte acquittée ne pas
+// être résolue. Les sept statuts existent.
+const STATES = [
+  { status: AlertStatus.Unresolved, acknowledged: false },
+  { status: AlertStatus.Resolved, acknowledged: true },
+  { status: AlertStatus.Resolved, acknowledged: true },
+  { status: AlertStatus.Unresolved, acknowledged: true },
+  { status: AlertStatus.Resolved, acknowledged: false },
+  { status: AlertStatus.Triggered, acknowledged: true },
+  { status: AlertStatus.Pending, acknowledged: true },
+  { status: AlertStatus.Expired, acknowledged: true },
+  { status: AlertStatus.Untriggered, acknowledged: true },
+  { status: AlertStatus.Triggered, acknowledged: false },
+  { status: AlertStatus.Abandoned, acknowledged: true }
+];
+
+// 400 alertes, une toutes les 90 minutes depuis 25 jours : de quoi choisir une période, et faire défiler la liste.
+const NOW = new Date().getTime();
+
+export const MANY_ALERTS: AlertInfosDTO[] = Array.from({ length: 400 }, (_, index) => {
+  const { label, device, criticity } = TYPES[index % TYPES.length];
+  const { status, acknowledged } = STATES[index % STATES.length];
+  const timestamp = new Date(NOW - (index + 1) * 90 * 60 * 1000).toISOString();
+  const state: AlertStateDTO = {
+    id: `alert-${index + 1}-state`,
+    status,
+    sourceTimestamp: timestamp,
+    enqueuedTimestamp: timestamp,
+    processedTimestamp: timestamp,
+    actualTimestamp: timestamp
+  };
+  return {
+    id: `alert-${index + 1}`,
+    scenarioId: "storybook-400-alerts",
+    scenarioScope: ApplicationScope.Organisation,
+    scenarioLabel: label,
+    organisationId: "dative",
+    deviceOrganisationId: `${index % TYPES.length + 1}`,
+    deviceOrganisationImageId: null,
+    deviceOrganisationCode: `9800${index % TYPES.length + 1}`,
+    deviceOrganisationLabel: device,
+    deviceOrganisationLocationLabel: null,
+    deviceOrganisationOwnerLabel: null,
+    icon: "mdi-alert-circle",
+    code: "",
+    label,
+    criticity,
+    acknowledged,
+    acknowledgingUserId: null,
+    acknowledgingUserName: null,
+    acknowledgingUserImageId: null,
+    acknowledgingTimestamp: acknowledged ? timestamp : null,
+    initialState: state,
+    triggerSourceTimestamp: timestamp,
+    triggerEnqueuedTimestamp: timestamp,
+    triggerProcessedTimestamp: timestamp,
+    triggerActualTimestamp: timestamp,
+    lastState: state,
+    currentSourceTimestamp: timestamp,
+    currentEnqueuedTimestamp: timestamp,
+    currentProcessedTimestamp: timestamp,
+    currentActualTimestamp: timestamp,
+    currentStatus: status,
+    tags: [],
+    history: [state],
+    groupByValues: []
+  };
+});

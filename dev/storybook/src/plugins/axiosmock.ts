@@ -1,8 +1,10 @@
 import MockAdapter from "axios-mock-adapter";
 
 import { ServiceFactory } from "@dative-gpi/bones-ui";
+import { useDateExpression } from "@dative-gpi/foundation-shared-services/composables";
+import type { AlertInfosDTO } from "@dative-gpi/foundation-core-domain/models";
 
-import { AUTHTOKENS, CUSTOMPROPERTIES, CONNECTIVITYSCENARIOS, PLAYLISTS, SCENARIOORGANISATIONS, SCENARIOORGANISATIONTYPES, CUSTOMPROPERTYVALUES, DASHBOARDEXPLORERELEMENTS, DASHBOARDORGANISATIONS, DASHBOARDORGANISATIONTYPES, DASHBOARDSHALLOWS, DEVICEEXPLORERELEMENTS, DEVICEORGANISATIONS, FOLDERS, GROUPINGS, GROUPS, IMAGES, LANGUAGES, USERORGANISATIONTABLES, TIMEZONES, TRANSLATIONS, ORGANISATIONS, ROLEORGANISATIONS, ROLEORGANISATIONTYPES, LOCATIONS, MANUFACTURERS, USERORGANISATIONS, ORGANISATIONTYPES, MODELS, DATACATEGORIES, DATADEFINITIONS, ALERTS, COMMENTS, CHARTORGANISATIONS, CHARTORGANISATIONTYPES, SERVICEACCOUNTORGANISATIONS, CURRENT_USERORGANISATION, LEGAL_INFORMATIONS, SUBGROUPINGS, CURRENT_CHATBUDGET, CURRENT_USER, ORGANISATION_DATIVE, MODELSTATUSES, SINGLE_MODELSTATUSES } from "@/mocks";
+import { AUTHTOKENS, CUSTOMPROPERTIES, CONNECTIVITYSCENARIOS, PLAYLISTS, SCENARIOORGANISATIONS, SCENARIOORGANISATIONTYPES, CUSTOMPROPERTYVALUES, DASHBOARDEXPLORERELEMENTS, DASHBOARDORGANISATIONS, DASHBOARDORGANISATIONTYPES, DASHBOARDSHALLOWS, DEVICEEXPLORERELEMENTS, DEVICEORGANISATIONS, FOLDERS, GROUPINGS, GROUPS, IMAGES, LANGUAGES, USERORGANISATIONTABLES, TIMEZONES, TRANSLATIONS, ORGANISATIONS, ROLEORGANISATIONS, ROLEORGANISATIONTYPES, LOCATIONS, MANUFACTURERS, USERORGANISATIONS, ORGANISATIONTYPES, MODELS, DATACATEGORIES, DATADEFINITIONS, ALERTS, COMMENTS, CHARTORGANISATIONS, CHARTORGANISATIONTYPES, SERVICEACCOUNTORGANISATIONS, CURRENT_USERORGANISATION, LEGAL_INFORMATIONS, SUBGROUPINGS, CURRENT_CHATBUDGET, CURRENT_USER, ORGANISATION_DATIVE, MODELSTATUSES, SINGLE_MODELSTATUSES, MANY_ALERTS } from "@/mocks";
 
 const mock = new MockAdapter((ServiceFactory.http as any), { delayResponse: 200 });
 
@@ -185,7 +187,39 @@ export function mockApp() {
     onGetWithRegex("/api/foundation/core/v1/organisations/dative/locations", LOCATIONS);
     onGetWithRegex("/api/foundation/core/v1/organisations/dative/languages", LANGUAGES);
     onGetWithRegex("/api/foundation/core/v1/organisations/dative/comments", COMMENTS);
-    onGetWithRegex("/api/foundation/core/v1/organisations/dative/alerts", ALERTS);
+    // Les alertes, comme l'API : celles d'une période (`startDate`, `endDate` : une date, ou une expression comme
+    // « now - 1w »), acquittées ou non, et dans certains statuts. La page des alertes en demande 400 par ce scénario ; les
+    // autres stories gardent les sept alertes des mocks, sans période. En acquitter une la change pour les demandes d'après.
+    const ALERTS_URL = /^\/api\/foundation\/core\/v1\/organisations\/dative\/alerts(\?.+)?$/;
+    const ALERT_URL = /^\/api\/foundation\/core\/v1\/organisations\/dative\/alerts\/([^/?]+)$/;
+    const { convert } = useDateExpression();
+    const alerts = new Map([...ALERTS, ...MANY_ALERTS].map(alert => [alert.id, alert]));
+    mock.onGet(ALERTS_URL).reply((config) => {
+        const params = new URLSearchParams(config.url!.split("?")[1] ?? "");
+        const source = params.get("scenarioId") === MANY_ALERTS[0].scenarioId ? MANY_ALERTS : ALERTS;
+        const statuses: number[] = [];
+        params.forEach((value, key) => key.startsWith("statuses[") && statuses.push(Number(value)));
+        const start = params.has("startDate") ? convert(params.get("startDate")!) : -Infinity;
+        const end = params.has("endDate") ? convert(params.get("endDate")!) : Infinity;
+        return [200, source.map(({ id }) => alerts.get(id)!).filter((alert) => {
+            const timestamp = new Date(alert.triggerActualTimestamp!).getTime();
+            return timestamp >= start && timestamp <= end
+                && (!params.has("acknowledged") || String(alert.acknowledged) === params.get("acknowledged"))
+                && (statuses.length === 0 || statuses.includes(alert.currentStatus));
+        })];
+    });
+    const alertOf = (url: string) => alerts.get(decodeURIComponent(url.match(ALERT_URL)![1])) ?? null;
+    const detailsOf = (alert: AlertInfosDTO | null) => alert != null
+        ? [200, { ...alert, comments: "", description: "" }]
+        : [404, "errors.entitynotfound"];
+    mock.onGet(ALERT_URL).reply((config) => detailsOf(alertOf(config.url!)));
+    mock.onPatch(ALERT_URL).reply((config) => {
+        const alert = alertOf(config.url!);
+        if (alert != null) {
+            alerts.set(alert.id, { ...alert, acknowledged: true, acknowledgingTimestamp: new Date().toISOString() });
+        }
+        return detailsOf(alertOf(config.url!));
+    });
     onGetWithRegex("/api/foundation/core/v1/organisations/dative/groups", GROUPS);
     onGetWithRegex("/api/foundation/core/v1/organisations/dative/service-account-organisations", SERVICEACCOUNTORGANISATIONS);
     onGetWithRegex("/api/foundation/core/v1/organisations/dative/scenario-organisations", SCENARIOORGANISATIONS);

@@ -1076,5 +1076,63 @@ export const USERORGANISATIONTABLES: UserOrganisationTableInfosDTO[] = [
         }],
         sortByKey: null,
         sortByOrder: null
+    },
+    {
+        // Les colonnes de la maquette « Liste des alertes ».
+        id: "23",
+        code: "alerts2",
+        mode: "table",
+        rowsPerPage: 10,
+        columns: [{
+            columnId: "alerts-page-1",
+            text: "Criticity",
+            value: "criticity",
+            index: 0,
+            hidden: false,
+            sortable: true,
+            filterable: true
+        }, {
+            columnId: "alerts-page-2",
+            text: "Type",
+            value: "label",
+            index: 1,
+            hidden: false,
+            sortable: true,
+            filterable: true
+        }, {
+            columnId: "alerts-page-3",
+            text: "Date",
+            value: "triggerActualTimestamp",
+            index: 2,
+            hidden: false,
+            sortable: true,
+            filterable: true
+        }, {
+            columnId: "alerts-page-4",
+            text: "Device",
+            value: "deviceOrganisationLabel",
+            index: 3,
+            hidden: false,
+            sortable: true,
+            filterable: true
+        }, {
+            columnId: "alerts-page-5",
+            text: "Status",
+            value: "currentStatus",
+            index: 4,
+            hidden: false,
+            sortable: true,
+            filterable: true
+        }, {
+            columnId: "alerts-page-6",
+            text: "Acknowledged",
+            value: "acknowledged",
+            index: 5,
+            hidden: false,
+            sortable: true,
+            filterable: true
+        }],
+        sortByKey: null,
+        sortByOrder: null
     }
 ];
