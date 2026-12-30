@@ -469,12 +469,29 @@ export const ServerNotifications: Story = {
 
 const columnHeader = (canvas: Canvas, name: string) => canvas.getAllByRole("columnheader").find(header => header.textContent?.trim() === name)!;
 
-// L'utilisateur trie la liste et passe aux tuiles. En revenant, il retrouve sa table telle qu'il l'a laissée, et la
-// liste du mode serveur demande ses premières lignes avec le tri enregistré (CA-12, D37). Masquer et déplacer des
-// colonnes ne se propose pas pour le moment (D38) : la configuration enregistrée est lue telle quelle.
+// L'utilisateur déplace une colonne, en masque une autre et trie la liste. En revenant, il retrouve sa table telle qu'il l'a
+// laissée, et la liste du mode serveur demande ses premières lignes avec le tri enregistré (CA-12, D37). Le serveur reçoit la
+// place de chaque colonne, et si elle est masquée.
 export const SavedConfiguration: Story = {
   play: async ({ canvas, userEvent }) => {
     await canvas.findByText("Device 1");
+    const post = spyOn(ServiceFactory.http, "post");
+    const titles = () => canvas.getAllByRole("columnheader").map(header => header.getAttribute("aria-label")).filter(title => title != null);
+    const [first, second, third] = titles();
+    canvas.getByRole("button", { name: `Move ${second}` }).focus();
+    await userEvent.keyboard("{ArrowLeft}");
+    await waitFor(() => expect(titles().slice(0, 3)).toEqual([second, first, third]));
+    await userEvent.click(canvas.getByRole("button", { name: `Options of ${third}` }));
+    const menu = within(await screen.findByRole("dialog", { name: `${third}` }));
+    await userEvent.click(await untilClickable(await menu.findByRole("button", { name: "Hide column" })));
+    await waitFor(() => expect(titles()).not.toContain(third));
+    const configured = titles();
+    // La table enregistre après une pause d'une seconde, les deux changements d'un coup.
+    await waitFor(() => expect(post).toHaveBeenCalledTimes(1), { timeout: 3000 });
+    await expect((post.mock.lastCall?.[1] as { columns: object[] }).columns.slice(0, 3)).toMatchObject([
+      { index: 1, hidden: false }, { index: 0, hidden: false }, { index: 2, hidden: true }
+    ]);
+
     const sortByLabel = canvas.getByRole("button", { name: "Label" });
     await userEvent.click(sortByLabel);
     await userEvent.click(sortByLabel);
@@ -483,6 +500,8 @@ export const SavedConfiguration: Story = {
     await clickOn(canvas, userEvent, "Leave the list and come back");
     await expect(await canvas.findByText("Device 2000")).toBeVisible();
     await expect(columnHeader(canvas, "Label")).toHaveAttribute("aria-sort", "descending");
+    await expect(titles()).toEqual(configured);
+    await expect(canvas.getByRole("button", { name: "1 hidden column(s)" })).toBeVisible();
 
     // Le mode serveur attend les réglages : sa première demande porte déjà le tri.
     const log = canvas.getByRole("log");
@@ -494,16 +513,20 @@ export const SavedConfiguration: Story = {
 };
 
 // L'utilisateur change la largeur d'une colonne. Il la retrouve en revenant sur la liste, jusqu'au rechargement de la
-// page : le serveur n'a pas de champ pour elle, la table ne lui envoie donc rien.
+// page : le serveur n'a pas de champ pour elle, la table ne lui envoie donc rien. La table défile, sans s'élargir : elle ne
+// pousse pas le journal, à côté d'elle.
 export const ColumnWidths: Story = {
   play: async ({ canvas, userEvent }) => {
     await canvas.findByText("Device 1");
     const post = spyOn(ServiceFactory.http, "post");
     const initialWidths = shownColumnWidths(canvas);
-    await dragColumn(userEvent, canvas.getByRole("separator", { name: "Resize Label" }), 120);
+    const tableWidth = () => canvas.getByRole("table").getBoundingClientRect().width;
+    const initialTableWidth = tableWidth();
+    await dragColumn(userEvent, canvas.getByRole("separator", { name: "Resize Label" }), 400);
     await dropColumn(userEvent);
     const widths = shownColumnWidths(canvas);
     await expect(widths).not.toEqual(initialWidths);
+    await expect(tableWidth()).toBe(initialTableWidth);
 
     // La table enregistre un changement de sa configuration après une pause d'une seconde.
     await new Promise(resolve => setTimeout(resolve, 1200));
