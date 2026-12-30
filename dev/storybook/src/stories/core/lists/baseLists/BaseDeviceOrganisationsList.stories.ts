@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/vue3-vite";
-import { expect, waitFor } from "storybook/test";
+import { expect, screen, waitFor, within } from "storybook/test";
 
-import { DEVICEORGANISATIONS } from "@/mocks";
+import { DEVICEORGANISATIONS, MODELS } from "@/mocks";
 import { requestedUrls } from "@/plugins/axiosmock";
 import { addComponentEmits, addSubcomponentsArgTypes } from "@/utils/properties";
 
@@ -115,5 +115,34 @@ export const ServerMode: Story = {
     await canvas.findByText(DEVICEORGANISATIONS[0].label, {}, { timeout: 5000 });
     await waitFor(() => expect(requestedUrls(DEVICES_REQUEST).some(url => /skip=0&take=400/.test(url))).toBe(true), { timeout: 5000 });
     await waitFor(() => expect(requestedUrls(COUNT_REQUEST).length).toBeGreaterThan(0), { timeout: 5000 });
+  }
+};
+
+// En mode serveur aussi, les filtres du parent vont au serveur : sa recherche, ses modèles, les équipements déjà vus
+// (`seenOnly`). Le filtre des modèles ne propose que les siens.
+export const ParentFilters: Story = {
+  args: {
+    modelValue: [],
+    tableCode: "devices2",
+    loadMode: "server",
+    deviceOrganisationFilters: { ...MANY_DEVICES, modelsIds: [MODELS[0].id], search: "Device 1", seenOnly: true }
+  },
+  render,
+  play: async ({ canvas, userEvent }) => {
+    await canvas.findByText(DEVICEORGANISATIONS[0].label, {}, { timeout: 5000 });
+    await waitFor(() => expect(requestedUrls(COUNT_REQUEST).length).toBeGreaterThan(0), { timeout: 5000 });
+    for (const request of [DEVICES_REQUEST, COUNT_REQUEST]) {
+      const url = requestedUrls(request).at(-1);
+      await expect(url).toMatch(/[?&]search=Device\+1(&|$)/);
+      await expect(url).toMatch(/[?&]seenOnly=true(&|$)/);
+      await expect(url).toMatch(new RegExp(`[?&]modelsIds\\[\\d*\\]=${MODELS[0].id}(&|$)`));
+    }
+
+    // La configuration enregistrée affiche des tuiles.
+    await userEvent.click(canvas.getByRole("button", { name: "Table" }));
+    await userEvent.click(await canvas.findByRole("button", { name: "Filter Model" }));
+    const menu = within(await screen.findByRole("dialog", { name: "Model" }));
+    const options = await menu.findAllByRole("menuitemcheckbox");
+    await expect(options.map(option => option.textContent)).toEqual([MODELS[0].label]);
   }
 };
