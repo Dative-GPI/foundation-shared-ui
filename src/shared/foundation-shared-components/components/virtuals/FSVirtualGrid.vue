@@ -81,6 +81,7 @@
             :columns="props.columns"
             :cellClasses="cellClasses"
             :headerRowsCount="headerRowsCount"
+            :rowAttrs="props.rowAttrs"
             :gridSlots="slots"
             @click:row="onClickRow"
             @auxclick:row="onAuxclickRow"
@@ -110,7 +111,7 @@
 import { Comment, Fragment, computed, defineComponent, h, isVNode, ref, watch, type PropType, type Slots, type StyleValue, type VNode, type VNodeArrayChildren } from "vue";
 import { provideEagerImages, useColors, useElementPosition, useStickyOffset, useVirtualAnchor, type VirtualScrollOptions } from "@dative-gpi/foundation-shared-components/composables";
 import { ColorEnum } from "@dative-gpi/foundation-shared-components/models";
-import { axisLayout, DEFAULT_COLUMN_WIDTH, indexesInWindow, placeItems, sizeToVar, varToSize, type VirtualGridColumn, type VirtualItemKey } from "@dative-gpi/foundation-shared-components/utils";
+import { axisLayout, DEFAULT_COLUMN_WIDTH, indexesInWindow, placeItems, sizeToVar, varToSize, type VirtualGridColumn, type VirtualItemKey, type VirtualRowAttrs } from "@dative-gpi/foundation-shared-components/utils";
 
 
 import FSFadeOut from "@dative-gpi/foundation-shared-components/components/FSFadeOut.vue";
@@ -162,6 +163,11 @@ const FSVirtualGridRow = defineComponent({
       type: Number,
       required: true
     },
+    rowAttrs: {
+      type: [Function, null] as PropType<VirtualRowAttrs | null>,
+      required: false,
+      default: null
+    },
     gridSlots: {
       type: Object as PropType<Slots>,
       required: true
@@ -206,10 +212,11 @@ const FSVirtualGridRow = defineComponent({
         const custom = props.gridSlots.row?.(scope);
         content = custom != null && rendersSomething(custom) ? custom : cells(scope);
       }
+      const attrs = props.item != null && props.rowAttrs != null ? props.rowAttrs(props.item) : null;
       return h("div", {
         role: "row",
-        class: "fs-virtual-grid__row",
-        style: style.value,
+        class: ["fs-virtual-grid__row", attrs?.class],
+        style: [style.value, attrs?.style],
         "aria-rowindex": props.headerRowsCount + props.index + 1,
         "aria-busy": props.item == null,
         onClick,
@@ -262,6 +269,12 @@ export default defineComponent({
       // ligne, sur l'objet brut. Une ligne pas encore reçue a la hauteur `rowHeight`.
       // `any` : la ligne est celle du consommateur (voir `items`).
       type: [Function, null] as PropType<((item: any) => number) | null>,
+      required: false,
+      default: null
+    },
+    rowAttrs: {
+      // Une classe et un style de plus pour une ligne reçue, selon son item : son fond, par exemple.
+      type: [Function, null] as PropType<VirtualRowAttrs | null>,
       required: false,
       default: null
     },
@@ -399,13 +412,13 @@ export default defineComponent({
 
 
     // Une colonne centrée l'est dans son en-tête et dans ses cellules.
-    const headerClasses = computed((): string[][] => props.columns.map(column => column.align === "center"
-      ? ["fs-virtual-grid__header-cell", "fs-virtual-grid__header-cell--center"]
-      : ["fs-virtual-grid__header-cell"]));
+    const alignedClasses = (element: string): string[][] => props.columns.map(({ align }) => align === "center" || align === "end"
+      ? [element, `${element}--${align}`]
+      : [element]);
 
-    const cellClasses = computed((): string[][] => props.columns.map(column => column.align === "center"
-      ? ["fs-virtual-grid__cell", "fs-virtual-grid__cell--center"]
-      : ["fs-virtual-grid__cell"]));
+    const headerClasses = computed((): string[][] => alignedClasses("fs-virtual-grid__header-cell"));
+
+    const cellClasses = computed((): string[][] => alignedClasses("fs-virtual-grid__cell"));
 
     // Le sens du tri, sur l'en-tête de la seule colonne qui trie la liste.
     const headerAria = computed(() => props.columns.map(column => column.sort ? { "aria-sort": column.sort } : {}));

@@ -1,4 +1,4 @@
-import { toRaw } from "vue";
+import { toRaw, type StyleValue } from "vue";
 
 import { uuidv4 } from "@dative-gpi/bones-ui/tools";
 
@@ -27,9 +27,12 @@ export interface VirtualGridColumn {
   grow?: boolean | null;
   // Le sens du tri de la liste par cette colonne, annoncé aux lecteurs d'écran (`aria-sort` de son en-tête).
   sort?: "ascending" | "descending" | null;
-  // Le contenu de l'en-tête et des cellules, au début (par défaut) ou centré : une image, une icône.
-  align?: "start" | "center" | null;
+  // Le contenu de l'en-tête et des cellules, au début (par défaut), centré (une image, une icône) ou à la fin.
+  align?: "start" | "center" | "end" | null;
 }
+
+/** La classe et le style que `FSVirtualGrid` ajoute à une ligne, d'après son item. `any` : voir `VirtualItemSize`. */
+export type VirtualRowAttrs = (item: any) => { class: string | null, style: StyleValue } | null;
 
 /** La largeur d'une colonne de `FSVirtualGrid` qui n'en a pas, en px, avant qu'elle prenne sa part de la place restante. */
 export const DEFAULT_COLUMN_WIDTH = 100;
