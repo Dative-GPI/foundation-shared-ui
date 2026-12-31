@@ -1,0 +1,11 @@
+import{s as n}from"./iframe-Bg2LHfbk.js";import{F as r}from"./FSSearchField-CizmVuxP.js";import{a as c}from"./properties-BMq2UD_t.js";import"./preload-helper-Dp1pzeXC.js";import"./FSTextField-BzW_7zut.js";import"./FSBaseField-Dmhu1o2Y.js";import"./FSSpan-CHn65PXH.js";import"./useSlots-BY5ciB7c.js";import"./useTextFonts-s_LcCzLB.js";import"./useBreakpoints-BxP3qh29.js";import"./FSCol-B-fQlsqm.js";import"./css-FmQSOGkq.js";import"./FSRow-BXcZH9Yg.js";import"./useRules-CuMqfMco.js";import"./useColors-D9zcCcLj.js";import"./VInput-Aamkoi3v.js";import"./VIcon-Cyg6lLFJ.js";import"./color-DBZ401Qc.js";import"./size-BcjBLUuf.js";import"./index-BL6Fe43C.js";import"./transition-C5t6RN5C.js";import"./density-DbeSM5FU.js";import"./FSButton-IOjgFtgv.js";import"./FSRouterLink-K3jD-Apa.js";import"./FSText-BrIEZV9y.js";import"./FSIcon-DgVXcX6T.js";import"./FSCard-BnBuM8J3.js";import"./VProgressCircular-CX-ksFPS.js";import"./intersectionObserver-CfzksODW.js";import"./attrs-MHE5gvkP.js";import"./VTextField-DG1HdYMr.js";import"./VField-BRM9DguZ.js";import"./VLabel-Bf3QwykE.js";import"./loader-DlUsJnP1.js";import"./VProgressLinear-C0UuMv6j.js";import"./anchor-DE1dbtGr.js";import"./rounded-uxzZ7CDI.js";import"./easing-DY7PVvcf.js";import"./VDefaultsProvider-CdMpZFiy.js";import"./forwardRefs-C-GTDzx5.js";import"./index-CeMmhNdC.js";import"./props-CkbQL5BV.js";n();const{expect:i,fn:l}=__STORYBOOK_MODULE_TEST__,tt={title:"Shared/Components/Input fields/SearchField",component:r,tags:["autodocs"],argTypes:{...c(r)}},t={args:{label:"Search",onClick:l()},play:async({canvas:o,userEvent:m,args:s})=>{await i(await o.findByText("Search")).toBeVisible(),await m.click(o.getByRole("textbox")),await i(s.onClick).toHaveBeenCalledTimes(1)}},ot=["Default"];var e,a,p;t.parameters={...t.parameters,docs:{...(e=t.parameters)==null?void 0:e.docs,source:{originalSource:`{
+  args: {
+    label: "Search",
+    onClick: fn()
+  },
+  play: async ({ canvas, userEvent, args }) => {
+    await expect(await canvas.findByText("Search")).toBeVisible();
+    await userEvent.click(canvas.getByRole("textbox"));
+    await expect(args.onClick).toHaveBeenCalledTimes(1);
+  }
+}`,...(p=(a=t.parameters)==null?void 0:a.docs)==null?void 0:p.source}}};export{t as Default,ot as __namedExportsOrder,tt as default};

@@ -1,0 +1,20 @@
+import m from"./FSBaseFoldersList-C5I_1QcU.js";import{F as e}from"./FSDataTable-DP92SiUA.js";import"./iframe-Bg2LHfbk.js";import"./preload-helper-Dp1pzeXC.js";import"./FSIcon-DgVXcX6T.js";import"./useBreakpoints-BxP3qh29.js";import"./useColors-D9zcCcLj.js";import"./css-FmQSOGkq.js";import"./VIcon-Cyg6lLFJ.js";import"./color-DBZ401Qc.js";import"./size-BcjBLUuf.js";import"./FSTagGroup-BEHZGXMb.js";import"./FSSlideGroup-mYGFmBNc.js";import"./FSButtonNextIcon-DHWZaopS.js";import"./FSButton-IOjgFtgv.js";import"./FSRouterLink-K3jD-Apa.js";import"./FSText-BrIEZV9y.js";import"./useSlots-BY5ciB7c.js";import"./useTextFonts-s_LcCzLB.js";import"./FSSpan-CHn65PXH.js";import"./FSCard-BnBuM8J3.js";import"./FSRow-BXcZH9Yg.js";import"./VProgressCircular-CX-ksFPS.js";import"./intersectionObserver-CfzksODW.js";import"./FSCol-B-fQlsqm.js";import"./attrs-MHE5gvkP.js";import"./VSlideGroup-BVFpSSpR.js";import"./index-BL6Fe43C.js";import"./group-CsIgG3wi.js";import"./VSlideGroupItem-Cyd3XMu6.js";import"./FSWrapGroup-Dwja3nYn.js";import"./FSTag-CHL-FMMb.js";import"./VBtn-BJCouO8G.js";import"./border-CHyTgpqB.js";import"./density-DbeSM5FU.js";import"./elevation-xB319f6L.js";import"./rounded-uxzZ7CDI.js";import"./variant-D_dPUd-D.js";import"./loader-DlUsJnP1.js";import"./VProgressLinear-C0UuMv6j.js";import"./anchor-DE1dbtGr.js";import"./position-Dk_ryqf2.js";import"./router-D1oVUHuh.js";import"./index-CDQf8tef.js";import"./VDefaultsProvider-CdMpZFiy.js";import"./FSFolderTileUI-CYOfB9Y3.js";import"./FSEntityCountBadge-8HOsRcIl.js";import"./FSColor-BqaC5ANw.js";import"./badge-D9p4Oj7n.js";import"./FSSimpleTileUI-C69xKIId.js";import"./FSIconCard-D5YwFRKK.js";import"./FSImage-9zukxFkU.js";import"./FSImageUI-PZV8llbU.js";import"./FSLoader-BsUUol5X.js";import"./VImg-B8O2Rfkt.js";import"./transition-C5t6RN5C.js";import"./index-CeMmhNdC.js";import"./useImages-BocUr17x.js";import"./composableFactory-CO8lbYrC.js";import"./base-CmdGny12.js";import"./useAppAuthToken-BMTakxF3.js";import"./FSTile-ho6pHa8E.js";import"./FSCheckbox-CuBZTVlv.js";import"./useRules-CuMqfMco.js";import"./VCheckboxBtn-Dr6xaTJw.js";import"./VSelectionControl-D-0TZaGQ.js";import"./VLabel-Bf3QwykE.js";import"./VInput-Aamkoi3v.js";import"./useFolders-08467kuv.js";import"./pathCrumb-Db-cq5HI.js";import"./base-C5IwzoqL.js";import"./FSDataTableUI-B4v2zQmc.js";import"./FSSearchField-CizmVuxP.js";import"./FSTextField-BzW_7zut.js";import"./FSBaseField-Dmhu1o2Y.js";import"./VTextField-DG1HdYMr.js";import"./VField-BRM9DguZ.js";import"./easing-DY7PVvcf.js";import"./forwardRefs-C-GTDzx5.js";import"./props-CkbQL5BV.js";import"./FSSelectField-ntV3IPNK.js";import"./FSDialogMenu-BfHY41PK.js";import"./VDialog-s5PH2yIz.js";import"./VOverlay-DA8SJlpx.js";import"./lazy-BkR7gRkd.js";import"./scopeId-DrXc3xPE.js";import"./dialog-transition-CyPpdojl.js";import"./FSToggleSet-DB14Vr_5.js";import"./FSFadeOut-D4dDLL3V.js";import"./FSRadio-CFaiaPrZ.js";import"./VSelect-g9gcISAN.js";import"./VList-DwVBH2Es.js";import"./VMenu-BDO7gyAa.js";import"./FSDivider-CepBM9S_.js";import"./FSChip-Bsqu5MF8.js";import"./FSMenu-COrbBVIu.js";import"./FSOptionGroup-BwvvpCEo.js";import"./searchTools-BJkFNaqN.js";import"./filter-BkIcJp1X.js";const Zt={title:"Core/Components/Lists/Base Lists/BaseFoldersList",component:m,subcomponents:{FSDataTable:e},tags:["autodocs"],argTypes:{}},t={render:i=>({components:{FSBaseFoldersList:m},setup(){return{args:i}},template:`
+      <FSBaseFoldersList
+        :tableCode="args.tableCode"
+      />
+    `}),args:{tableCode:"folders1"}},$t=["Default"];var r,o,p;t.parameters={...t.parameters,docs:{...(r=t.parameters)==null?void 0:r.docs,source:{originalSource:`{
+  render: (args) => ({
+    components: { FSBaseFoldersList },
+    setup() {
+      return { args };
+    },
+    template: \`
+      <FSBaseFoldersList
+        :tableCode="args.tableCode"
+      />
+    \`,
+  }),
+  args: {
+    tableCode: "folders1"
+  },
+}`,...(p=(o=t.parameters)==null?void 0:o.docs)==null?void 0:p.source}}};export{t as Default,$t as __namedExportsOrder,Zt as default};

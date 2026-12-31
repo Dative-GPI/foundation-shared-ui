@@ -333,8 +333,8 @@
               "type": "BenchmarkKind",
               "schema": [
                 "\"wrap\"",
-                "\"grid\"",
-                "\"list\""
+                "\"list\"",
+                "\"grid\""
               ]
             },
             "declarations": []
@@ -529,8 +529,8 @@
             "name": "enum",
             "value": [
               "wrap",
-              "grid",
-              "list"
+              "list",
+              "grid"
             ],
             "required": true
           },

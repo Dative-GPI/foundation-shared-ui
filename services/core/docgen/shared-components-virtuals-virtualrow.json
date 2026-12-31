@@ -77,25 +77,6 @@
             "declarations": []
           },
           {
-            "name": "reactiveSize",
-            "global": false,
-            "default": "false",
-            "description": "",
-            "tags": [],
-            "required": false,
-            "type": "boolean | undefined",
-            "schema": {
-              "kind": "enum",
-              "type": "boolean | undefined",
-              "schema": [
-                "undefined",
-                "false",
-                "true"
-              ]
-            },
-            "declarations": []
-          },
-          {
             "name": "itemKey",
             "global": false,
             "default": "\"id\"",
@@ -134,6 +115,25 @@
                   "kind": "array",
                   "type": "string[]"
                 }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "reactiveSize",
+            "global": false,
+            "default": "false",
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "boolean | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "boolean | undefined",
+              "schema": [
+                "undefined",
+                "false",
+                "true"
               ]
             },
             "declarations": []
@@ -694,23 +694,6 @@
             "category": "props"
           }
         },
-        "reactiveSize": {
-          "name": "reactiveSize",
-          "description": "",
-          "type": {
-            "name": "boolean",
-            "required": false
-          },
-          "table": {
-            "type": {
-              "summary": "boolean"
-            },
-            "defaultValue": {
-              "summary": "false"
-            },
-            "category": "props"
-          }
-        },
         "itemKey": {
           "name": "itemKey",
           "description": "",
@@ -753,6 +736,23 @@
             },
             "defaultValue": {
               "summary": "[]"
+            },
+            "category": "props"
+          }
+        },
+        "reactiveSize": {
+          "name": "reactiveSize",
+          "description": "",
+          "type": {
+            "name": "boolean",
+            "required": false
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
             },
             "category": "props"
           }
@@ -1033,7 +1033,7 @@
           }
         }
       },
-      "apiDescription": "## Props\n\n```\nexport type FSVirtualRowProps = {\n  /** @default null */\n  width?: string | number | string[] | number[] | null;\n  /** @default 0 */\n  gap?: number;\n  /** @default true */\n  scrollOutside?: boolean;\n  /** @default false */\n  reactiveSize?: boolean;\n  /** @default \"id\" */\n  itemKey?: VirtualItemKey;\n  /** @default [] */\n  scrollableParentSelectors?: string[];\n  /** @default 50 */\n  bufferWidth?: number;\n  items: any[];\n  itemWidth: VirtualItemSize;\n}\n```\n\n## Slots\n\nEach slot is typed with the props it passes to its content.\n\n```\nexport type FSVirtualRowSlots = {\n  item: {};\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSVirtualRowExposed = {\n  props: LooseRequired<Readonly<ExtractPropTypes<{ items: { type: PropType<any[]>; required: true; }; itemWidth: { type: PropType<VirtualItemSize>; required: true; }; reactiveSize: { type: BooleanConstructor; required: false; default: boolean; }; itemKey: { type: PropType<VirtualItemKey>; required: false; default: string; }; gap: { type: NumberConstructor; required: false; default: number; }; width: { type: PropType<string | number | string[] | number[] | null>; required: false; default: null; }; bufferWidth: { type: NumberConstructor; required: false; default: number; }; scrollOutside: { type: BooleanConstructor; required: false; default: boolean; }; scrollableParentSelectors: { type: PropType<string[]>; required: false; default: () => never[]; }; }>> & Readonly<{}> & {}>;\n  anchor: HTMLElement | null;\n  anchorBox: { x: number; y: number; width: string | number; height: string | number; scrollMarginTop: number; } | null;\n  anchorStyle: { [key: string]: string; };\n  scrollToIndex: (index: number, options?: Partial<VirtualScrollOptions>) => Promise<void>;\n  root: CreateComponentPublicInstanceWithMixins<ToResolvedProps<ExtractPropTypes<{ height: { type: PropType<string | number | string[] | number[] | null>; required: false; default: string; }; width: { type: PropType<string | number | string[] | number[] | null>; required: false; default: string; }; padding: { type: PropType<string | number | string[] | number[] | null>; required: false; default: string; }; gap: { type: PropType<string | number | string[] | number[] | null>; required: false; default: string; }; align: { type: PropType<\"top-left\" | \"top-center\" | \"top-right\" | \"center-left\" | \"center-center\" | \"center-right\" | \"bottom-left\" | \"bottom-center\" | \"bottom-right\">; required: false; default: string; }; overflow: { type: PropType<\"visible\" | \"hidden\" | \"scroll\" | \"auto\" | \"inherit\" | \"initial\" | \"unset\">; required: false; default: string; }; wrap: { type: BooleanConstructor; required: false; default: boolean; }; }>, {}>, { style: ComputedRef<StyleValue>; classes: ComputedRef<string[]>; }, {}, {}, {}, ComponentOptionsMixin, ComponentOptionsMixin, {}, PublicProps, { align: \"top-left\" | \"top-center\" | \"top-right\" | \"center-left\" | \"center-center\" | \"center-right\" | \"bottom-left\" | \"bottom-center\" | \"bottom-right\"; height: string | number | string[] | number[] | null; width: string | number | string[] | number[] | null; padding: string | number | string[] | number[] | null; gap: string | number | string[] | number[] | null; overflow: \"visible\" | \"hidden\" | \"scroll\" | \"auto\" | \"inherit\" | \"initial\" | \"unset\"; wrap: boolean; }, true, {}, {}, GlobalComponents, GlobalDirectives, string, {}, any, ComponentProvideOptions, OptionTypesType<{}, {}, {}, {}, {}, {}>, Readonly<ExtractPropTypes<{ height: { type: PropType<string | number | string[] | number[] | null>; required: false; default: string; }; width: { type: PropType<string | number | string[] | number[] | null>; required: false; default: string; }; padding: { type: PropType<string | number | string[] | number[] | null>; required: false; default: string; }; gap: { type: PropType<string | number | string[] | number[] | null>; required: false; default: string; }; align: { type: PropType<\"top-left\" | \"top-center\" | \"top-right\" | \"center-left\" | \"center-center\" | \"center-right\" | \"bottom-left\" | \"bottom-center\" | \"bottom-right\">; required: false; default: string; }; overflow: { type: PropType<\"visible\" | \"hidden\" | \"scroll\" | \"auto\" | \"inherit\" | \"initial\" | \"unset\">; required: false; default: string; }; wrap: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{}>, { style: ComputedRef<StyleValue>; classes: ComputedRef<string[]>; }, {}, {}, {}, { align: \"top-left\" | \"top-center\" | \"top-right\" | \"center-left\" | \"center-center\" | \"center-right\" | \"bottom-left\" | \"bottom-center\" | \"bottom-right\"; height: string | number | string[] | number[] | null; width: string | number | string[] | number[] | null; padding: string | number | string[] | number[] | null; gap: string | number | string[] | number[] | null; overflow: \"visible\" | \"hidden\" | \"scroll\" | \"auto\" | \"inherit\" | \"initial\" | \"unset\"; wrap: boolean; }> | null;\n  rootWidth: string | number | string[] | number[];\n  renderedItems: ({ x: number; y: number; width: number; height: string; } & { key: string | number; index: number; item: any; })[];\n  itemStyles: StyleValue[];\n  containerStyle: StyleValue;\n  onScroll: (event: Event) => void;\n  refresh: () => void;\n}\n```",
+      "apiDescription": "## Props\n\n```\nexport type FSVirtualRowProps = {\n  /** @default null */\n  width?: string | number | string[] | number[] | null;\n  /** @default 0 */\n  gap?: number;\n  /** @default true */\n  scrollOutside?: boolean;\n  /** @default \"id\" */\n  itemKey?: VirtualItemKey;\n  /** @default [] */\n  scrollableParentSelectors?: string[];\n  /** @default false */\n  reactiveSize?: boolean;\n  /** @default 50 */\n  bufferWidth?: number;\n  items: any[];\n  itemWidth: VirtualItemSize;\n}\n```\n\n## Slots\n\nEach slot is typed with the props it passes to its content.\n\n```\nexport type FSVirtualRowSlots = {\n  item: {};\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSVirtualRowExposed = {\n  props: LooseRequired<Readonly<ExtractPropTypes<{ items: { type: PropType<any[]>; required: true; }; itemWidth: { type: PropType<VirtualItemSize>; required: true; }; reactiveSize: { type: BooleanConstructor; required: false; default: boolean; }; itemKey: { type: PropType<VirtualItemKey>; required: false; default: string; }; gap: { type: NumberConstructor; required: false; default: number; }; width: { type: PropType<string | number | string[] | number[] | null>; required: false; default: null; }; bufferWidth: { type: NumberConstructor; required: false; default: number; }; scrollOutside: { type: BooleanConstructor; required: false; default: boolean; }; scrollableParentSelectors: { type: PropType<string[]>; required: false; default: () => never[]; }; }>> & Readonly<{}> & {}>;\n  anchor: HTMLElement | null;\n  anchorBox: { x: number; y: number; width: string | number; height: string | number; scrollMarginTop: number; } | null;\n  anchorStyle: { [key: string]: string; };\n  scrollToIndex: (index: number, options?: Partial<VirtualScrollOptions>) => Promise<void>;\n  root: CreateComponentPublicInstanceWithMixins<ToResolvedProps<ExtractPropTypes<{ height: { type: PropType<string | number | string[] | number[] | null>; required: false; default: string; }; width: { type: PropType<string | number | string[] | number[] | null>; required: false; default: string; }; padding: { type: PropType<string | number | string[] | number[] | null>; required: false; default: string; }; gap: { type: PropType<string | number | string[] | number[] | null>; required: false; default: string; }; align: { type: PropType<\"top-left\" | \"top-center\" | \"top-right\" | \"center-left\" | \"center-center\" | \"center-right\" | \"bottom-left\" | \"bottom-center\" | \"bottom-right\">; required: false; default: string; }; overflow: { type: PropType<\"visible\" | \"hidden\" | \"scroll\" | \"auto\" | \"inherit\" | \"initial\" | \"unset\">; required: false; default: string; }; wrap: { type: BooleanConstructor; required: false; default: boolean; }; }>, {}>, { style: ComputedRef<StyleValue>; classes: ComputedRef<string[]>; }, {}, {}, {}, ComponentOptionsMixin, ComponentOptionsMixin, {}, PublicProps, { align: \"top-left\" | \"top-center\" | \"top-right\" | \"center-left\" | \"center-center\" | \"center-right\" | \"bottom-left\" | \"bottom-center\" | \"bottom-right\"; height: string | number | string[] | number[] | null; width: string | number | string[] | number[] | null; padding: string | number | string[] | number[] | null; gap: string | number | string[] | number[] | null; overflow: \"visible\" | \"hidden\" | \"scroll\" | \"auto\" | \"inherit\" | \"initial\" | \"unset\"; wrap: boolean; }, true, {}, {}, GlobalComponents, GlobalDirectives, string, {}, any, ComponentProvideOptions, OptionTypesType<{}, {}, {}, {}, {}, {}>, Readonly<ExtractPropTypes<{ height: { type: PropType<string | number | string[] | number[] | null>; required: false; default: string; }; width: { type: PropType<string | number | string[] | number[] | null>; required: false; default: string; }; padding: { type: PropType<string | number | string[] | number[] | null>; required: false; default: string; }; gap: { type: PropType<string | number | string[] | number[] | null>; required: false; default: string; }; align: { type: PropType<\"top-left\" | \"top-center\" | \"top-right\" | \"center-left\" | \"center-center\" | \"center-right\" | \"bottom-left\" | \"bottom-center\" | \"bottom-right\">; required: false; default: string; }; overflow: { type: PropType<\"visible\" | \"hidden\" | \"scroll\" | \"auto\" | \"inherit\" | \"initial\" | \"unset\">; required: false; default: string; }; wrap: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{}>, { style: ComputedRef<StyleValue>; classes: ComputedRef<string[]>; }, {}, {}, {}, { align: \"top-left\" | \"top-center\" | \"top-right\" | \"center-left\" | \"center-center\" | \"center-right\" | \"bottom-left\" | \"bottom-center\" | \"bottom-right\"; height: string | number | string[] | number[] | null; width: string | number | string[] | number[] | null; padding: string | number | string[] | number[] | null; gap: string | number | string[] | number[] | null; overflow: \"visible\" | \"hidden\" | \"scroll\" | \"auto\" | \"inherit\" | \"initial\" | \"unset\"; wrap: boolean; }> | null;\n  rootWidth: string | number | string[] | number[];\n  renderedItems: ({ x: number; y: number; width: number; height: string; } & { key: string | number; index: number; item: any; })[];\n  itemStyles: StyleValue[];\n  containerStyle: StyleValue;\n  onScroll: (event: Event) => void;\n  refresh: () => void;\n}\n```",
       "renderer": "vue3"
     }
   }

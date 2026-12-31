@@ -77,34 +77,6 @@
             "declarations": []
           },
           {
-            "name": "topOffset",
-            "global": false,
-            "default": "null",
-            "description": "",
-            "tags": [],
-            "required": false,
-            "type": "string | number | string[] | number[] | null | undefined",
-            "schema": {
-              "kind": "enum",
-              "type": "string | number | string[] | number[] | null | undefined",
-              "schema": [
-                "undefined",
-                "null",
-                "string",
-                "number",
-                {
-                  "kind": "array",
-                  "type": "string[]"
-                },
-                {
-                  "kind": "array",
-                  "type": "number[]"
-                }
-              ]
-            },
-            "declarations": []
-          },
-          {
             "name": "itemKey",
             "global": false,
             "default": "\"id\"",
@@ -180,6 +152,34 @@
                 "undefined",
                 "false",
                 "true"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "topOffset",
+            "global": false,
+            "default": "null",
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "string | number | string[] | number[] | null | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "string | number | string[] | number[] | null | undefined",
+              "schema": [
+                "undefined",
+                "null",
+                "string",
+                "number",
+                {
+                  "kind": "array",
+                  "type": "string[]"
+                },
+                {
+                  "kind": "array",
+                  "type": "number[]"
+                }
               ]
             },
             "declarations": []
@@ -443,10 +443,10 @@
             "description": "",
             "tags": [],
             "required": true,
-            "type": "Column[]",
+            "type": "VirtualGridColumn[]",
             "schema": {
               "kind": "array",
-              "type": "Column[]"
+              "type": "VirtualGridColumn[]"
             },
             "declarations": []
           },
@@ -461,7 +461,19 @@
             "declarations": []
           }
         ],
-        "events": [],
+        "events": [
+          {
+            "name": "update:range",
+            "description": "",
+            "tags": [],
+            "type": "any[]",
+            "signature": "(event: \"update:range\", ...args: any[]): void",
+            "schema": [
+              "any"
+            ],
+            "declarations": []
+          }
+        ],
         "slots": [
           {
             "name": "header",
@@ -476,15 +488,22 @@
             "type": "{}",
             "schema": "{}",
             "tags": []
+          },
+          {
+            "name": "placeholder",
+            "description": "",
+            "type": "{}",
+            "schema": "{}",
+            "tags": []
           }
         ],
         "exposed": [
           {
             "name": "props",
-            "type": "LooseRequired<Readonly<ExtractPropTypes<{ items: { type: PropType<any[]>; required: true; }; itemKey: { type: PropType<VirtualItemKey>; required: false; default: string; }; height: { type: PropType<string | number | string[] | number[] | null>; required: false; default: null; }; gap: { type: NumberConstructor; required: false; default: number; }; columns: { type: PropType<Column[]>; required: true; }; rowHeight: { type: NumberConstructor; required: true; }; bufferHeight: { type: NumberConstructor; required: false; default: number; }; scrollOutside: { type: BooleanConstructor; required: false; default: boolean; }; scrollableParentSelectors: { type: PropType<string[]>; required: false; default: () => never[]; }; showHeader: { type: BooleanConstructor; required: false; default: boolean; }; topOffset: { type: PropType<string | number | string[] | number[] | null>; required: false; default: null; }; }>> & Readonly<{}> & {}>",
+            "type": "LooseRequired<Readonly<ExtractPropTypes<{ items: { type: PropType<any[]>; required: true; }; itemKey: { type: PropType<VirtualItemKey>; required: false; default: string; }; height: { type: PropType<string | number | string[] | number[] | null>; required: false; default: null; }; gap: { type: NumberConstructor; required: false; default: number; }; columns: { type: PropType<VirtualGridColumn[]>; required: true; }; rowHeight: { type: NumberConstructor; required: true; }; bufferHeight: { type: NumberConstructor; required: false; default: number; }; scrollOutside: { type: BooleanConstructor; required: false; default: boolean; }; scrollableParentSelectors: { type: PropType<string[]>; required: false; default: () => never[]; }; showHeader: { type: BooleanConstructor; required: false; default: boolean; }; topOffset: { type: PropType<string | number | string[] | number[] | null>; required: false; default: null; }; }>> & Readonly<{ \"onUpdate:range\"?: ((...args: any[]) => any) | undefined; }> & {}>",
             "description": "",
             "tags": [],
-            "schema": "LooseRequired<Readonly<ExtractPropTypes<{ items: { type: PropType<any[]>; required: true; }; itemKey: { type: PropType<VirtualItemKey>; required: false; default: string; }; height: { type: PropType<string | number | string[] | number[] | null>; required: false; default: null; }; gap: { type: NumberConstructor; required: false; default: number; }; columns: { type: PropType<Column[]>; required: true; }; rowHeight: { type: NumberConstructor; required: true; }; bufferHeight: { type: NumberConstructor; required: false; default: number; }; scrollOutside: { type: BooleanConstructor; required: false; default: boolean; }; scrollableParentSelectors: { type: PropType<string[]>; required: false; default: () => never[]; }; showHeader: { type: BooleanConstructor; required: false; default: boolean; }; topOffset: { type: PropType<string | number | string[] | number[] | null>; required: false; default: null; }; }>> & Readonly<{}> & {}>",
+            "schema": "LooseRequired<Readonly<ExtractPropTypes<{ items: { type: PropType<any[]>; required: true; }; itemKey: { type: PropType<VirtualItemKey>; required: false; default: string; }; height: { type: PropType<string | number | string[] | number[] | null>; required: false; default: null; }; gap: { type: NumberConstructor; required: false; default: number; }; columns: { type: PropType<VirtualGridColumn[]>; required: true; }; rowHeight: { type: NumberConstructor; required: true; }; bufferHeight: { type: NumberConstructor; required: false; default: number; }; scrollOutside: { type: BooleanConstructor; required: false; default: boolean; }; scrollableParentSelectors: { type: PropType<string[]>; required: false; default: () => never[]; }; showHeader: { type: BooleanConstructor; required: false; default: boolean; }; topOffset: { type: PropType<string | number | string[] | number[] | null>; required: false; default: null; }; }>> & Readonly<{ \"onUpdate:range\"?: ((...args: any[]) => any) | undefined; }> & {}>",
             "declarations": []
           },
           {
@@ -744,6 +763,25 @@
             "declarations": []
           },
           {
+            "name": "rowAria",
+            "type": "{ \"aria-rowindex\": number; \"aria-busy\": boolean; }[]",
+            "description": "",
+            "tags": [],
+            "schema": {
+              "kind": "array",
+              "type": "{ \"aria-rowindex\": number; \"aria-busy\": boolean; }[]"
+            },
+            "declarations": []
+          },
+          {
+            "name": "ariaRowCount",
+            "type": "number",
+            "description": "",
+            "tags": [],
+            "schema": "number",
+            "declarations": []
+          },
+          {
             "name": "containerStyle",
             "type": "StyleValue",
             "description": "",
@@ -903,48 +941,6 @@
             "category": "props"
           }
         },
-        "topOffset": {
-          "name": "topOffset",
-          "description": "",
-          "type": {
-            "name": "union",
-            "value": [
-              {
-                "name": "other",
-                "value": "null",
-                "required": false
-              },
-              {
-                "name": "string",
-                "required": false
-              },
-              {
-                "name": "number",
-                "required": false
-              },
-              {
-                "name": "other",
-                "value": "string[]",
-                "required": false
-              },
-              {
-                "name": "other",
-                "value": "number[]",
-                "required": false
-              }
-            ],
-            "required": false
-          },
-          "table": {
-            "type": {
-              "summary": "string | number | string[] | number[] | null"
-            },
-            "defaultValue": {
-              "summary": "null"
-            },
-            "category": "props"
-          }
-        },
         "itemKey": {
           "name": "itemKey",
           "description": "",
@@ -1025,6 +1021,48 @@
             "category": "props"
           }
         },
+        "topOffset": {
+          "name": "topOffset",
+          "description": "",
+          "type": {
+            "name": "union",
+            "value": [
+              {
+                "name": "other",
+                "value": "null",
+                "required": false
+              },
+              {
+                "name": "string",
+                "required": false
+              },
+              {
+                "name": "number",
+                "required": false
+              },
+              {
+                "name": "other",
+                "value": "string[]",
+                "required": false
+              },
+              {
+                "name": "other",
+                "value": "number[]",
+                "required": false
+              }
+            ],
+            "required": false
+          },
+          "table": {
+            "type": {
+              "summary": "string | number | string[] | number[] | null"
+            },
+            "defaultValue": {
+              "summary": "null"
+            },
+            "category": "props"
+          }
+        },
         "items": {
           "name": "items",
           "description": "",
@@ -1045,12 +1083,12 @@
           "description": "",
           "type": {
             "name": "other",
-            "value": "Column[]",
+            "value": "VirtualGridColumn[]",
             "required": true
           },
           "table": {
             "type": {
-              "summary": "Column[]"
+              "summary": "VirtualGridColumn[]"
             },
             "category": "props"
           }
@@ -1067,6 +1105,23 @@
               "summary": "number"
             },
             "category": "props"
+          }
+        },
+        "update:range": {
+          "name": "update:range",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "any[]"
+          },
+          "table": {
+            "type": {
+              "summary": "any[]"
+            },
+            "category": "events"
+          },
+          "control": {
+            "disable": true
           }
         },
         "header": {
@@ -1097,16 +1152,30 @@
             "category": "slots"
           }
         },
+        "placeholder": {
+          "name": "placeholder",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "{}"
+          },
+          "table": {
+            "type": {
+              "summary": "{}"
+            },
+            "category": "slots"
+          }
+        },
         "props": {
           "name": "props",
           "description": "",
           "type": {
             "name": "other",
-            "value": "LooseRequired<Readonly<ExtractPropTypes<{ items: { type: PropType<any[]>; required: true; }; itemKey: { type: PropType<VirtualItemKey>; required: false; default: string; }; height: { type: PropType<string | number | string[] | number[] | null>; required: false; default: null; }; gap: { type: NumberConstructor; required: false; default: number; }; columns: { type: PropType<Column[]>; required: true; }; rowHeight: { type: NumberConstructor; required: true; }; bufferHeight: { type: NumberConstructor; required: false; default: number; }; scrollOutside: { type: BooleanConstructor; required: false; default: boolean; }; scrollableParentSelectors: { type: PropType<string[]>; required: false; default: () => never[]; }; showHeader: { type: BooleanConstructor; required: false; default: boolean; }; topOffset: { type: PropType<string | number | string[] | number[] | null>; required: false; default: null; }; }>> & Readonly<{}> & {}>"
+            "value": "LooseRequired<Readonly<ExtractPropTypes<{ items: { type: PropType<any[]>; required: true; }; itemKey: { type: PropType<VirtualItemKey>; required: false; default: string; }; height: { type: PropType<string | number | string[] | number[] | null>; required: false; default: null; }; gap: { type: NumberConstructor; required: false; default: number; }; columns: { type: PropType<VirtualGridColumn[]>; required: true; }; rowHeight: { type: NumberConstructor; required: true; }; bufferHeight: { type: NumberConstructor; required: false; default: number; }; scrollOutside: { type: BooleanConstructor; required: false; default: boolean; }; scrollableParentSelectors: { type: PropType<string[]>; required: false; default: () => never[]; }; showHeader: { type: BooleanConstructor; required: false; default: boolean; }; topOffset: { type: PropType<string | number | string[] | number[] | null>; required: false; default: null; }; }>> & Readonly<{ \"onUpdate:range\"?: ((...args: any[]) => any) | undefined; }> & {}>"
           },
           "table": {
             "type": {
-              "summary": "LooseRequired<Readonly<ExtractPropTypes<{ items: { type: PropType<any[]>; required: true; }; itemKey: { type: PropType<VirtualItemKey>; required: false; default: string; }; height: { type: PropType<string | number | string[] | number[] | null>; required: false; default: null; }; gap: { type: NumberConstructor; required: false; default: number; }; columns: { type: PropType<Column[]>; required: true; }; rowHeight: { type: NumberConstructor; required: true; }; bufferHeight: { type: NumberConstructor; required: false; default: number; }; scrollOutside: { type: BooleanConstructor; required: false; default: boolean; }; scrollableParentSelectors: { type: PropType<string[]>; required: false; default: () => never[]; }; showHeader: { type: BooleanConstructor; required: false; default: boolean; }; topOffset: { type: PropType<string | number | string[] | number[] | null>; required: false; default: null; }; }>> & Readonly<{}> & {}>"
+              "summary": "LooseRequired<Readonly<ExtractPropTypes<{ items: { type: PropType<any[]>; required: true; }; itemKey: { type: PropType<VirtualItemKey>; required: false; default: string; }; height: { type: PropType<string | number | string[] | number[] | null>; required: false; default: null; }; gap: { type: NumberConstructor; required: false; default: number; }; columns: { type: PropType<VirtualGridColumn[]>; required: true; }; rowHeight: { type: NumberConstructor; required: true; }; bufferHeight: { type: NumberConstructor; required: false; default: number; }; scrollOutside: { type: BooleanConstructor; required: false; default: boolean; }; scrollableParentSelectors: { type: PropType<string[]>; required: false; default: () => never[]; }; showHeader: { type: BooleanConstructor; required: false; default: boolean; }; topOffset: { type: PropType<string | number | string[] | number[] | null>; required: false; default: null; }; }>> & Readonly<{ \"onUpdate:range\"?: ((...args: any[]) => any); }> & {}>"
             },
             "category": "exposed"
           },
@@ -1403,6 +1472,40 @@
             "disable": true
           }
         },
+        "rowAria": {
+          "name": "rowAria",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "{ \"aria-rowindex\": number; \"aria-busy\": boolean; }[]"
+          },
+          "table": {
+            "type": {
+              "summary": "{ \"aria-rowindex\": number; \"aria-busy\": boolean; }[]"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "ariaRowCount": {
+          "name": "ariaRowCount",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
         "containerStyle": {
           "name": "containerStyle",
           "description": "",
@@ -1506,7 +1609,7 @@
           }
         }
       },
-      "apiDescription": "## Props\n\n```\nexport type FSVirtualGridProps = {\n  /** @default null */\n  height?: string | number | string[] | number[] | null;\n  /** @default 0 */\n  gap?: number;\n  /** @default true */\n  scrollOutside?: boolean;\n  /** @default null */\n  topOffset?: string | number | string[] | number[] | null;\n  /** @default \"id\" */\n  itemKey?: VirtualItemKey;\n  /** @default 150 */\n  bufferHeight?: number;\n  /** @default [] */\n  scrollableParentSelectors?: string[];\n  /** @default true */\n  showHeader?: boolean;\n  items: any[];\n  columns: Column[];\n  rowHeight: number;\n}\n```\n\n## Slots\n\nEach slot is typed with the props it passes to its content.\n\n```\nexport type FSVirtualGridSlots = {\n  header: { header: unknown };\n  row: {};\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSVirtualGridExposed = {\n  props: LooseRequired<Readonly<ExtractPropTypes<{ items: { type: PropType<any[]>; required: true; }; itemKey: { type: PropType<VirtualItemKey>; required: false; default: string; }; height: { type: PropType<string | number | string[] | number[] | null>; required: false; default: null; }; gap: { type: NumberConstructor; required: false; default: number; }; columns: { type: PropType<Column[]>; required: true; }; rowHeight: { type: NumberConstructor; required: true; }; bufferHeight: { type: NumberConstructor; required: false; default: number; }; scrollOutside: { type: BooleanConstructor; required: false; default: boolean; }; scrollableParentSelectors: { type: PropType<string[]>; required: false; default: () => never[]; }; showHeader: { type: BooleanConstructor; required: false; default: boolean; }; topOffset: { type: PropType<string | number | string[] | number[] | null>; required: false; default: null; }; }>> & Readonly<{}> & {}>;\n  root: CreateComponentPublicInstanceWithMixins<ToResolvedProps<ExtractPropTypes<{ height: { type: PropType<string | number | string[] | number[] | null>; required: false; default: string; }; width: { type: PropType<string | number | string[] | number[] | null>; required: false; default: string; }; maxWidth: { type: PropType<string | number | string[] | number[] | null>; required: false; default: null; }; padding: { type: PropType<string | number | string[] | number[] | null>; required: false; default: string; }; gap: { type: PropType<string | number | string[] | number[] | null>; required: false; default: string; }; align: { type: PropType<\"top-left\" | \"top-center\" | \"top-right\" | \"center-left\" | \"center-center\" | \"center-right\" | \"bottom-left\" | \"bottom-center\" | \"bottom-right\">; required: false; default: string; }; overflow: { type: PropType<\"visible\" | \"hidden\" | \"scroll\" | \"auto\" | \"inherit\" | \"initial\" | \"unset\">; required: false; default: string; }; }>, {}>, { classes: ComputedRef<string[]>; style: ComputedRef<StyleValue>; }, {}, {}, {}, ComponentOptionsMixin, ComponentOptionsMixin, {}, PublicProps, { align: \"top-left\" | \"top-center\" | \"top-right\" | \"center-left\" | \"center-center\" | \"center-right\" | \"bottom-left\" | \"bottom-center\" | \"bottom-right\"; height: string | number | string[] | number[] | null; width: string | number | string[] | number[] | null; maxWidth: string | number | string[] | number[] | null; padding: string | number | string[] | number[] | null; gap: string | number | string[] | number[] | null; overflow: \"visible\" | \"hidden\" | \"scroll\" | \"auto\" | \"inherit\" | \"initial\" | \"unset\"; }, true, {}, {}, GlobalComponents, GlobalDirectives, string, {}, any, ComponentProvideOptions, OptionTypesType<{}, {}, {}, {}, {}, {}>, Readonly<ExtractPropTypes<{ height: { type: PropType<string | number | string[] | number[] | null>; required: false; default: string; }; width: { type: PropType<string | number | string[] | number[] | null>; required: false; default: string; }; maxWidth: { type: PropType<string | number | string[] | number[] | null>; required: false; default: null; }; padding: { type: PropType<string | number | string[] | number[] | null>; required: false; default: string; }; gap: { type: PropType<string | number | string[] | number[] | null>; required: false; default: string; }; align: { type: PropType<\"top-left\" | \"top-center\" | \"top-right\" | \"center-left\" | \"center-center\" | \"center-right\" | \"bottom-left\" | \"bottom-center\" | \"bottom-right\">; required: false; default: string; }; overflow: { type: PropType<\"visible\" | \"hidden\" | \"scroll\" | \"auto\" | \"inherit\" | \"initial\" | \"unset\">; required: false; default: string; }; }>> & Readonly<{}>, { classes: ComputedRef<string[]>; style: ComputedRef<StyleValue>; }, {}, {}, {}, { align: \"top-left\" | \"top-center\" | \"top-right\" | \"center-left\" | \"center-center\" | \"center-right\" | \"bottom-left\" | \"bottom-center\" | \"bottom-right\"; height: string | number | string[] | number[] | null; width: string | number | string[] | number[] | null; maxWidth: string | number | string[] | number[] | null; padding: string | number | string[] | number[] | null; gap: string | number | string[] | number[] | null; overflow: \"visible\" | \"hidden\" | \"scroll\" | \"auto\" | \"inherit\" | \"initial\" | \"unset\"; }> | null;\n  container: CreateComponentPublicInstanceWithMixins<ToResolvedProps<ExtractPropTypes<{ height: { type: PropType<string | number | string[] | number[] | null>; required: false; default: null; }; maxHeight: { type: PropType<string | number | string[] | number[] | null>; required: false; default: null; }; width: { type: PropType<string | number | string[] | number[] | null>; required: false; default: string; }; padding: { type: PropType<string | number | string[] | number[] | null>; required: false; default: string; }; maskHeight: { type: PropType<string | number | string[] | number[] | null>; required: false; default: string; }; scrollOutside: { type: BooleanConstructor; required: false; default: boolean; }; hideVerticalOverflow: { type: BooleanConstructor; required: false; default: boolean; }; hideHorizontalOverflow: { type: BooleanConstructor; required: false; default: boolean; }; disableTopMask: { type: BooleanConstructor; required: false; default: boolean; }; disableBottomMask: { type: BooleanConstructor; required: false; default: boolean; }; alwaysShowScrollbar: { type: BooleanConstructor; required: false; default: boolean; }; style: { type: ObjectConstructor; required: false; }; }>, \"scroll\"[]>, { fadeOutRef: Ref<HTMLElement | null, HTMLElement | null>; elementId: string; style: ComputedRef<{ [index: string]: string; }>; debounceMasks: () => void; }, {}, {}, {}, ComponentOptionsMixin, ComponentOptionsMixin, \"scroll\"[], PublicProps, { height: string | number | string[] | number[] | null; width: string | number | string[] | number[] | null; padding: string | number | string[] | number[] | null; maxHeight: string | number | string[] | number[] | null; maskHeight: string | number | string[] | number[] | null; scrollOutside: boolean; hideVerticalOverflow: boolean; hideHorizontalOverflow: boolean; disableTopMask: boolean; disableBottomMask: boolean; alwaysShowScrollbar: boolean; }, true, {}, {}, GlobalComponents, GlobalDirectives, string, {}, any, ComponentProvideOptions, OptionTypesType<{}, {}, {}, {}, {}, {}>, Readonly<ExtractPropTypes<{ height: { type: PropType<string | number | string[] | number[] | null>; required: false; default: null; }; maxHeight: { type: PropType<string | number | string[] | number[] | null>; required: false; default: null; }; width: { type: PropType<string | number | string[] | number[] | null>; required: false; default: string; }; padding: { type: PropType<string | number | string[] | number[] | null>; required: false; default: string; }; maskHeight: { type: PropType<string | number | string[] | number[] | null>; required: false; default: string; }; scrollOutside: { type: BooleanConstructor; required: false; default: boolean; }; hideVerticalOverflow: { type: BooleanConstructor; required: false; default: boolean; }; hideHorizontalOverflow: { type: BooleanConstructor; required: false; default: boolean; }; disableTopMask: { type: BooleanConstructor; required: false; default: boolean; }; disableBottomMask: { type: BooleanConstructor; required: false; default: boolean; }; alwaysShowScrollbar: { type: BooleanConstructor; required: false; default: boolean; }; style: { type: ObjectConstructor; required: false; }; }>> & Readonly<{ onScroll?: ((...args: any[]) => any) | undefined; }>, { fadeOutRef: Ref<HTMLElement | null, HTMLElement | null>; elementId: string; style: ComputedRef<{ [index: string]: string; }>; debounceMasks: () => void; }, {}, {}, {}, { height: string | number | string[] | number[] | null; width: string | number | string[] | number[] | null; padding: string | number | string[] | number[] | null; maxHeight: string | number | string[] | number[] | null; maskHeight: string | number | string[] | number[] | null; scrollOutside: boolean; hideVerticalOverflow: boolean; hideHorizontalOverflow: boolean; disableTopMask: boolean; disableBottomMask: boolean; alwaysShowScrollbar: boolean; }> | null;\n  scrollbar: CreateComponentPublicInstanceWithMixins<ToResolvedProps<ExtractPropTypes<{ height: { type: PropType<string | number | string[] | number[] | null>; required: false; default: null; }; maxHeight: { type: PropType<string | number | string[] | number[] | null>; required: false; default: null; }; width: { type: PropType<string | number | string[] | number[] | null>; required: false; default: string; }; padding: { type: PropType<string | number | string[] | number[] | null>; required: false; default: string; }; maskHeight: { type: PropType<string | number | string[] | number[] | null>; required: false; default: string; }; scrollOutside: { type: BooleanConstructor; required: false; default: boolean; }; hideVerticalOverflow: { type: BooleanConstructor; required: false; default: boolean; }; hideHorizontalOverflow: { type: BooleanConstructor; required: false; default: boolean; }; disableTopMask: { type: BooleanConstructor; required: false; default: boolean; }; disableBottomMask: { type: BooleanConstructor; required: false; default: boolean; }; alwaysShowScrollbar: { type: BooleanConstructor; required: false; default: boolean; }; style: { type: ObjectConstructor; required: false; }; }>, \"scroll\"[]>, { fadeOutRef: Ref<HTMLElement | null, HTMLElement | null>; elementId: string; style: ComputedRef<{ [index: string]: string; }>; debounceMasks: () => void; }, {}, {}, {}, ComponentOptionsMixin, ComponentOptionsMixin, \"scroll\"[], PublicProps, { height: string | number | string[] | number[] | null; width: string | number | string[] | number[] | null; padding: string | number | string[] | number[] | null; maxHeight: string | number | string[] | number[] | null; maskHeight: string | number | string[] | number[] | null; scrollOutside: boolean; hideVerticalOverflow: boolean; hideHorizontalOverflow: boolean; disableTopMask: boolean; disableBottomMask: boolean; alwaysShowScrollbar: boolean; }, true, {}, {}, GlobalComponents, GlobalDirectives, string, {}, any, ComponentProvideOptions, OptionTypesType<{}, {}, {}, {}, {}, {}>, Readonly<ExtractPropTypes<{ height: { type: PropType<string | number | string[] | number[] | null>; required: false; default: null; }; maxHeight: { type: PropType<string | number | string[] | number[] | null>; required: false; default: null; }; width: { type: PropType<string | number | string[] | number[] | null>; required: false; default: string; }; padding: { type: PropType<string | number | string[] | number[] | null>; required: false; default: string; }; maskHeight: { type: PropType<string | number | string[] | number[] | null>; required: false; default: string; }; scrollOutside: { type: BooleanConstructor; required: false; default: boolean; }; hideVerticalOverflow: { type: BooleanConstructor; required: false; default: boolean; }; hideHorizontalOverflow: { type: BooleanConstructor; required: false; default: boolean; }; disableTopMask: { type: BooleanConstructor; required: false; default: boolean; }; disableBottomMask: { type: BooleanConstructor; required: false; default: boolean; }; alwaysShowScrollbar: { type: BooleanConstructor; required: false; default: boolean; }; style: { type: ObjectConstructor; required: false; }; }>> & Readonly<{ onScroll?: ((...args: any[]) => any) | undefined; }>, { fadeOutRef: Ref<HTMLElement | null, HTMLElement | null>; elementId: string; style: ComputedRef<{ [index: string]: string; }>; debounceMasks: () => void; }, {}, {}, {}, { height: string | number | string[] | number[] | null; width: string | number | string[] | number[] | null; padding: string | number | string[] | number[] | null; maxHeight: string | number | string[] | number[] | null; maskHeight: string | number | string[] | number[] | null; scrollOutside: boolean; hideVerticalOverflow: boolean; hideHorizontalOverflow: boolean; disableTopMask: boolean; disableBottomMask: boolean; alwaysShowScrollbar: boolean; }> | null;\n  anchor: HTMLElement | null;\n  anchorBox: { x: number; y: number; width: string | number; height: string | number; scrollMarginTop: number; } | null;\n  anchorStyle: { [key: string]: string; };\n  classes: string[];\n  rootHeight: string | number | string[] | number[] | null;\n  scrollerHeight: string | number;\n  followsParentScroll: boolean;\n  scrollerScrollOutside: boolean;\n  anchorInRoot: boolean;\n  anchorInStage: boolean;\n  stageVars: () => { \"--fs-virtual-grid-offset\": string; };\n  horizontalOverflow: boolean;\n  renderedItems: ({ row: number; } & { key: string | number; index: number; item: any; })[];\n  rowStyles: StyleValue[];\n  containerStyle: StyleValue;\n  refresh: () => void;\n  onScroll: (event: Event) => void;\n  onStageScroll: (event: Event) => void;\n  onScrollbarScroll: () => void;\n  scrollToIndex: (index: number, options?: Partial<VirtualScrollOptions>) => Promise<void>;\n}\n```",
+      "apiDescription": "## Props\n\n```\nexport type FSVirtualGridProps = {\n  /** @default null */\n  height?: string | number | string[] | number[] | null;\n  /** @default 0 */\n  gap?: number;\n  /** @default true */\n  scrollOutside?: boolean;\n  /** @default \"id\" */\n  itemKey?: VirtualItemKey;\n  /** @default 150 */\n  bufferHeight?: number;\n  /** @default [] */\n  scrollableParentSelectors?: string[];\n  /** @default true */\n  showHeader?: boolean;\n  /** @default null */\n  topOffset?: string | number | string[] | number[] | null;\n  items: any[];\n  columns: VirtualGridColumn[];\n  rowHeight: number;\n}\n```\n\n## Events\n\n```\nexport type FSVirtualGridEvents = {\n  \"update:range\": any[];\n}\n```\n\n## Slots\n\nEach slot is typed with the props it passes to its content.\n\n```\nexport type FSVirtualGridSlots = {\n  header: { header: unknown };\n  row: {};\n  placeholder: {};\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSVirtualGridExposed = {\n  props: LooseRequired<Readonly<ExtractPropTypes<{ items: { type: PropType<any[]>; required: true; }; itemKey: { type: PropType<VirtualItemKey>; required: false; default: string; }; height: { type: PropType<string | number | string[] | number[] | null>; required: false; default: null; }; gap: { type: NumberConstructor; required: false; default: number; }; columns: { type: PropType<VirtualGridColumn[]>; required: true; }; rowHeight: { type: NumberConstructor; required: true; }; bufferHeight: { type: NumberConstructor; required: false; default: number; }; scrollOutside: { type: BooleanConstructor; required: false; default: boolean; }; scrollableParentSelectors: { type: PropType<string[]>; required: false; default: () => never[]; }; showHeader: { type: BooleanConstructor; required: false; default: boolean; }; topOffset: { type: PropType<string | number | string[] | number[] | null>; required: false; default: null; }; }>> & Readonly<{ \"onUpdate:range\"?: ((...args: any[]) => any) | undefined; }> & {}>;\n  root: CreateComponentPublicInstanceWithMixins<ToResolvedProps<ExtractPropTypes<{ height: { type: PropType<string | number | string[] | number[] | null>; required: false; default: string; }; width: { type: PropType<string | number | string[] | number[] | null>; required: false; default: string; }; maxWidth: { type: PropType<string | number | string[] | number[] | null>; required: false; default: null; }; padding: { type: PropType<string | number | string[] | number[] | null>; required: false; default: string; }; gap: { type: PropType<string | number | string[] | number[] | null>; required: false; default: string; }; align: { type: PropType<\"top-left\" | \"top-center\" | \"top-right\" | \"center-left\" | \"center-center\" | \"center-right\" | \"bottom-left\" | \"bottom-center\" | \"bottom-right\">; required: false; default: string; }; overflow: { type: PropType<\"visible\" | \"hidden\" | \"scroll\" | \"auto\" | \"inherit\" | \"initial\" | \"unset\">; required: false; default: string; }; }>, {}>, { classes: ComputedRef<string[]>; style: ComputedRef<StyleValue>; }, {}, {}, {}, ComponentOptionsMixin, ComponentOptionsMixin, {}, PublicProps, { align: \"top-left\" | \"top-center\" | \"top-right\" | \"center-left\" | \"center-center\" | \"center-right\" | \"bottom-left\" | \"bottom-center\" | \"bottom-right\"; height: string | number | string[] | number[] | null; width: string | number | string[] | number[] | null; maxWidth: string | number | string[] | number[] | null; padding: string | number | string[] | number[] | null; gap: string | number | string[] | number[] | null; overflow: \"visible\" | \"hidden\" | \"scroll\" | \"auto\" | \"inherit\" | \"initial\" | \"unset\"; }, true, {}, {}, GlobalComponents, GlobalDirectives, string, {}, any, ComponentProvideOptions, OptionTypesType<{}, {}, {}, {}, {}, {}>, Readonly<ExtractPropTypes<{ height: { type: PropType<string | number | string[] | number[] | null>; required: false; default: string; }; width: { type: PropType<string | number | string[] | number[] | null>; required: false; default: string; }; maxWidth: { type: PropType<string | number | string[] | number[] | null>; required: false; default: null; }; padding: { type: PropType<string | number | string[] | number[] | null>; required: false; default: string; }; gap: { type: PropType<string | number | string[] | number[] | null>; required: false; default: string; }; align: { type: PropType<\"top-left\" | \"top-center\" | \"top-right\" | \"center-left\" | \"center-center\" | \"center-right\" | \"bottom-left\" | \"bottom-center\" | \"bottom-right\">; required: false; default: string; }; overflow: { type: PropType<\"visible\" | \"hidden\" | \"scroll\" | \"auto\" | \"inherit\" | \"initial\" | \"unset\">; required: false; default: string; }; }>> & Readonly<{}>, { classes: ComputedRef<string[]>; style: ComputedRef<StyleValue>; }, {}, {}, {}, { align: \"top-left\" | \"top-center\" | \"top-right\" | \"center-left\" | \"center-center\" | \"center-right\" | \"bottom-left\" | \"bottom-center\" | \"bottom-right\"; height: string | number | string[] | number[] | null; width: string | number | string[] | number[] | null; maxWidth: string | number | string[] | number[] | null; padding: string | number | string[] | number[] | null; gap: string | number | string[] | number[] | null; overflow: \"visible\" | \"hidden\" | \"scroll\" | \"auto\" | \"inherit\" | \"initial\" | \"unset\"; }> | null;\n  container: CreateComponentPublicInstanceWithMixins<ToResolvedProps<ExtractPropTypes<{ height: { type: PropType<string | number | string[] | number[] | null>; required: false; default: null; }; maxHeight: { type: PropType<string | number | string[] | number[] | null>; required: false; default: null; }; width: { type: PropType<string | number | string[] | number[] | null>; required: false; default: string; }; padding: { type: PropType<string | number | string[] | number[] | null>; required: false; default: string; }; maskHeight: { type: PropType<string | number | string[] | number[] | null>; required: false; default: string; }; scrollOutside: { type: BooleanConstructor; required: false; default: boolean; }; hideVerticalOverflow: { type: BooleanConstructor; required: false; default: boolean; }; hideHorizontalOverflow: { type: BooleanConstructor; required: false; default: boolean; }; disableTopMask: { type: BooleanConstructor; required: false; default: boolean; }; disableBottomMask: { type: BooleanConstructor; required: false; default: boolean; }; alwaysShowScrollbar: { type: BooleanConstructor; required: false; default: boolean; }; style: { type: ObjectConstructor; required: false; }; }>, \"scroll\"[]>, { fadeOutRef: Ref<HTMLElement | null, HTMLElement | null>; elementId: string; style: ComputedRef<{ [index: string]: string; }>; debounceMasks: () => void; }, {}, {}, {}, ComponentOptionsMixin, ComponentOptionsMixin, \"scroll\"[], PublicProps, { height: string | number | string[] | number[] | null; width: string | number | string[] | number[] | null; padding: string | number | string[] | number[] | null; maxHeight: string | number | string[] | number[] | null; maskHeight: string | number | string[] | number[] | null; scrollOutside: boolean; hideVerticalOverflow: boolean; hideHorizontalOverflow: boolean; disableTopMask: boolean; disableBottomMask: boolean; alwaysShowScrollbar: boolean; }, true, {}, {}, GlobalComponents, GlobalDirectives, string, {}, any, ComponentProvideOptions, OptionTypesType<{}, {}, {}, {}, {}, {}>, Readonly<ExtractPropTypes<{ height: { type: PropType<string | number | string[] | number[] | null>; required: false; default: null; }; maxHeight: { type: PropType<string | number | string[] | number[] | null>; required: false; default: null; }; width: { type: PropType<string | number | string[] | number[] | null>; required: false; default: string; }; padding: { type: PropType<string | number | string[] | number[] | null>; required: false; default: string; }; maskHeight: { type: PropType<string | number | string[] | number[] | null>; required: false; default: string; }; scrollOutside: { type: BooleanConstructor; required: false; default: boolean; }; hideVerticalOverflow: { type: BooleanConstructor; required: false; default: boolean; }; hideHorizontalOverflow: { type: BooleanConstructor; required: false; default: boolean; }; disableTopMask: { type: BooleanConstructor; required: false; default: boolean; }; disableBottomMask: { type: BooleanConstructor; required: false; default: boolean; }; alwaysShowScrollbar: { type: BooleanConstructor; required: false; default: boolean; }; style: { type: ObjectConstructor; required: false; }; }>> & Readonly<{ onScroll?: ((...args: any[]) => any) | undefined; }>, { fadeOutRef: Ref<HTMLElement | null, HTMLElement | null>; elementId: string; style: ComputedRef<{ [index: string]: string; }>; debounceMasks: () => void; }, {}, {}, {}, { height: string | number | string[] | number[] | null; width: string | number | string[] | number[] | null; padding: string | number | string[] | number[] | null; maxHeight: string | number | string[] | number[] | null; maskHeight: string | number | string[] | number[] | null; scrollOutside: boolean; hideVerticalOverflow: boolean; hideHorizontalOverflow: boolean; disableTopMask: boolean; disableBottomMask: boolean; alwaysShowScrollbar: boolean; }> | null;\n  scrollbar: CreateComponentPublicInstanceWithMixins<ToResolvedProps<ExtractPropTypes<{ height: { type: PropType<string | number | string[] | number[] | null>; required: false; default: null; }; maxHeight: { type: PropType<string | number | string[] | number[] | null>; required: false; default: null; }; width: { type: PropType<string | number | string[] | number[] | null>; required: false; default: string; }; padding: { type: PropType<string | number | string[] | number[] | null>; required: false; default: string; }; maskHeight: { type: PropType<string | number | string[] | number[] | null>; required: false; default: string; }; scrollOutside: { type: BooleanConstructor; required: false; default: boolean; }; hideVerticalOverflow: { type: BooleanConstructor; required: false; default: boolean; }; hideHorizontalOverflow: { type: BooleanConstructor; required: false; default: boolean; }; disableTopMask: { type: BooleanConstructor; required: false; default: boolean; }; disableBottomMask: { type: BooleanConstructor; required: false; default: boolean; }; alwaysShowScrollbar: { type: BooleanConstructor; required: false; default: boolean; }; style: { type: ObjectConstructor; required: false; }; }>, \"scroll\"[]>, { fadeOutRef: Ref<HTMLElement | null, HTMLElement | null>; elementId: string; style: ComputedRef<{ [index: string]: string; }>; debounceMasks: () => void; }, {}, {}, {}, ComponentOptionsMixin, ComponentOptionsMixin, \"scroll\"[], PublicProps, { height: string | number | string[] | number[] | null; width: string | number | string[] | number[] | null; padding: string | number | string[] | number[] | null; maxHeight: string | number | string[] | number[] | null; maskHeight: string | number | string[] | number[] | null; scrollOutside: boolean; hideVerticalOverflow: boolean; hideHorizontalOverflow: boolean; disableTopMask: boolean; disableBottomMask: boolean; alwaysShowScrollbar: boolean; }, true, {}, {}, GlobalComponents, GlobalDirectives, string, {}, any, ComponentProvideOptions, OptionTypesType<{}, {}, {}, {}, {}, {}>, Readonly<ExtractPropTypes<{ height: { type: PropType<string | number | string[] | number[] | null>; required: false; default: null; }; maxHeight: { type: PropType<string | number | string[] | number[] | null>; required: false; default: null; }; width: { type: PropType<string | number | string[] | number[] | null>; required: false; default: string; }; padding: { type: PropType<string | number | string[] | number[] | null>; required: false; default: string; }; maskHeight: { type: PropType<string | number | string[] | number[] | null>; required: false; default: string; }; scrollOutside: { type: BooleanConstructor; required: false; default: boolean; }; hideVerticalOverflow: { type: BooleanConstructor; required: false; default: boolean; }; hideHorizontalOverflow: { type: BooleanConstructor; required: false; default: boolean; }; disableTopMask: { type: BooleanConstructor; required: false; default: boolean; }; disableBottomMask: { type: BooleanConstructor; required: false; default: boolean; }; alwaysShowScrollbar: { type: BooleanConstructor; required: false; default: boolean; }; style: { type: ObjectConstructor; required: false; }; }>> & Readonly<{ onScroll?: ((...args: any[]) => any) | undefined; }>, { fadeOutRef: Ref<HTMLElement | null, HTMLElement | null>; elementId: string; style: ComputedRef<{ [index: string]: string; }>; debounceMasks: () => void; }, {}, {}, {}, { height: string | number | string[] | number[] | null; width: string | number | string[] | number[] | null; padding: string | number | string[] | number[] | null; maxHeight: string | number | string[] | number[] | null; maskHeight: string | number | string[] | number[] | null; scrollOutside: boolean; hideVerticalOverflow: boolean; hideHorizontalOverflow: boolean; disableTopMask: boolean; disableBottomMask: boolean; alwaysShowScrollbar: boolean; }> | null;\n  anchor: HTMLElement | null;\n  anchorBox: { x: number; y: number; width: string | number; height: string | number; scrollMarginTop: number; } | null;\n  anchorStyle: { [key: string]: string; };\n  classes: string[];\n  rootHeight: string | number | string[] | number[] | null;\n  scrollerHeight: string | number;\n  followsParentScroll: boolean;\n  scrollerScrollOutside: boolean;\n  anchorInRoot: boolean;\n  anchorInStage: boolean;\n  stageVars: () => { \"--fs-virtual-grid-offset\": string; };\n  horizontalOverflow: boolean;\n  renderedItems: ({ row: number; } & { key: string | number; index: number; item: any; })[];\n  rowStyles: StyleValue[];\n  rowAria: { \"aria-rowindex\": number; \"aria-busy\": boolean; }[];\n  ariaRowCount: number;\n  containerStyle: StyleValue;\n  refresh: () => void;\n  onScroll: (event: Event) => void;\n  onStageScroll: (event: Event) => void;\n  onScrollbarScroll: () => void;\n  scrollToIndex: (index: number, options?: Partial<VirtualScrollOptions>) => Promise<void>;\n}\n```",
       "renderer": "vue3"
     }
   }
