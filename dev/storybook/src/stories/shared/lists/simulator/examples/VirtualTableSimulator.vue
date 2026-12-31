@@ -78,6 +78,22 @@
         @click="create"
       />
     </FSRow>
+    <FSRow>
+      <FSButton
+        v-if="isGrouped"
+        :label="$tr('ui.simulator.ungroup', 'Do not group')"
+        @click="toggleGroup"
+      />
+      <FSButton
+        v-else
+        :label="$tr('ui.simulator.group-by-model', 'Group by model')"
+        @click="toggleGroup"
+      />
+      <FSButton
+        :label="$tr('ui.simulator.leave-and-come-back', 'Leave the list and come back')"
+        @click="comeBack"
+      />
+    </FSRow>
     <FSRow
       gap="24px"
       :wrap="false"
@@ -86,7 +102,9 @@
         ref="list"
         :key="run"
         v-model="selected"
+        :tableCode="tableCode"
         :loadMode="loadMode"
+        :groupBy="groupBy"
         @update:range="onRange"
         @update:rowsCount="onRowsCount"
         @update:loading="onLoading"
@@ -139,9 +157,10 @@
 import { computed, defineComponent, ref } from "vue";
 
 import type { DeviceOrganisationInfos } from "@dative-gpi/foundation-core-domain/models";
+import type { FSDataTableOrder } from "@dative-gpi/foundation-shared-components/models";
 import type { VirtualRange } from "@dative-gpi/foundation-shared-components/utils";
 
-import { notifySimulatedDeviceAdd, notifySimulatedDeviceRemoval, notifySimulatedDeviceUpdate } from "../simulatedDevices";
+import { createSimulatedTable, notifySimulatedDeviceAdd, notifySimulatedDeviceRemoval, notifySimulatedDeviceUpdate } from "../simulatedDevices";
 import { useSimulatedScroll } from "../simulatedScroll";
 import { useSimulatedServer, type SimulatedNetwork, type SimulatedRequest } from "../simulatedServer";
 import SimulatedDevicesList from "./SimulatedDevicesList.vue";
@@ -178,6 +197,10 @@ export default defineComponent({
     const isTableLoading = ref(false);
     // Chaque scénario repart d'une liste neuve.
     const run = ref(0);
+    // Les réglages de la table, gardés d'un mode à l'autre et quand on revient sur la liste.
+    const tableCode = createSimulatedTable();
+    // Les équipements sont groupés par modèle.
+    const groupBy = ref<FSDataTableOrder | null>(null);
     const renderedRange = ref<VirtualRange | null>(null);
     // Les ids sélectionnés, que la liste tient à jour.
     const selected = ref<string[]>([]);
@@ -240,6 +263,17 @@ export default defineComponent({
     };
 
     // Un équipement créé en tête de la liste : la liste l'affiche, rangé selon le tri, sans rien redemander.
+    const isGrouped = computed((): boolean => groupBy.value != null);
+
+    const toggleGroup = () => {
+      groupBy.value = groupBy.value ? null : { key: "modelLabel", order: "asc" };
+    };
+
+    // La liste est démontée, puis remontée : elle relit les réglages de sa table, comme en revenant sur la page.
+    const comeBack = () => {
+      run.value++;
+    };
+
     const create = () => {
       const device = createDevice();
       notifySimulatedDeviceAdd(device);
@@ -288,6 +322,11 @@ export default defineComponent({
       list,
       loadMode,
       run,
+      tableCode,
+      groupBy,
+      isGrouped,
+      toggleGroup,
+      comeBack,
       lastIndex,
       middleIndex,
       nextToMiddleIndex,

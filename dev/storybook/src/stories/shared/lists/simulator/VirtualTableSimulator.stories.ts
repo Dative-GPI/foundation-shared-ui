@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/vue3-vite";
-import { expect, screen, waitFor } from "storybook/test";
+import { expect, screen, waitFor, within } from "storybook/test";
 
 import { untilClickable, verticalScroller } from "@/utils/visibility";
 
@@ -39,6 +39,9 @@ const openServerMode = async (canvas: Canvas, userEvent: UserEvent) => {
   await waitFor(() => expect(log).toHaveTextContent("GET /count: 50000"), { timeout: 5000 });
 };
 
+// La ligne des filtres est masquée à l'ouverture : son bouton, à côté de la recherche, l'affiche.
+const showFilters = (canvas: Canvas, userEvent: UserEvent) => clickOn(canvas, userEvent, "Filters");
+
 // Les équipements affichés : le numéro de chaque ligne (la première de la liste est la 1) et son libellé.
 const shownDevices = (canvas: Canvas) => canvas.getAllByText(/^Device \d+$/).map(cell => ({
   row: Number(cell.closest("[role=row]")?.getAttribute("aria-rowindex")) - 1,
@@ -49,7 +52,8 @@ export const Simulator: Story = {};
 
 export const FrontMode: Story = {
   play: async ({ canvas, userEvent }) => {
-    const table = canvas.getByRole("table");
+    // La table attend d'abord ses réglages.
+    const table = await canvas.findByRole("table");
     // La réponse n'est pas arrivée : la table se charge, elle n'annonce pas une liste vide.
     await expect(table).toHaveAttribute("aria-busy", "true");
     await expect(canvas.queryByText("No data")).toBeNull();
@@ -211,7 +215,7 @@ export const ServerListChanges: Story = {
 export const ServerEmpty: Story = {
   play: async ({ canvas, userEvent }) => {
     await clickOn(canvas, userEvent, "Server mode: empty list");
-    await expect(canvas.getByRole("table")).toHaveAttribute("aria-busy", "true");
+    await expect(await canvas.findByRole("table")).toHaveAttribute("aria-busy", "true");
     await expect(canvas.queryByText("No data")).toBeNull();
     await expect(await canvas.findByText("No data")).toBeVisible();
     await expect(canvas.getByText("Requests: 3")).toBeVisible();
@@ -224,7 +228,7 @@ export const ServerEmpty: Story = {
 // de la table, et ramène en haut. Les valeurs d'un filtre sans `fixedFilters` sont lues dans les équipements.
 export const FrontSearchSortAndFilters: Story = {
   play: async ({ canvas, userEvent }) => {
-    const table = canvas.getByRole("table");
+    const table = await canvas.findByRole("table");
     await canvas.findByText("Device 1");
     await userEvent.click(canvas.getByRole("button", { name: "Go to the last row" }));
     await canvas.findByText("Device 2000");
@@ -240,6 +244,7 @@ export const FrontSearchSortAndFilters: Story = {
     await userEvent.click(sortByLabel);
     await waitFor(() => expect(shownDevices(canvas).slice(0, 3).map(({ label }) => label)).toEqual(["Device 1299", "Device 1298", "Device 1297"]));
 
+    await showFilters(canvas, userEvent);
     await userEvent.click(canvas.getByRole("button", { name: "Manufacturer: All visible" }));
     await userEvent.click(await untilClickable(await screen.findByRole("button", { name: "DCorp" })));
     await userEvent.keyboard("{Escape}");
@@ -317,15 +322,16 @@ export const ServerSortAndFilters: Story = {
     const sortByLabel = canvas.getByRole("button", { name: "Label" });
     await userEvent.click(sortByLabel);
     await userEvent.click(sortByLabel);
-    await waitFor(() => expect(log).toHaveTextContent("GET ?sortBy=label&sortDesc=true&skip=0&take=200: 200 rows"), { timeout: 5000 });
+    await waitFor(() => expect(log).toHaveTextContent("GET ?sortBy[0]=label&sortDesc[0]=true&skip=0&take=200: 200 rows"), { timeout: 5000 });
     await expect(await canvas.findByText("Device 50000")).toBeVisible();
     await expect(canvas.getAllByRole("columnheader")[1]).toHaveAttribute("aria-sort", "descending");
     await expect(log.textContent?.match(/GET \/count/g)).toHaveLength(1);
 
+    await showFilters(canvas, userEvent);
     await userEvent.click(canvas.getByRole("button", { name: "Model: All visible" }));
     await userEvent.click(await untilClickable(await screen.findByRole("button", { name: "Model 1" })));
     await userEvent.keyboard("{Escape}");
-    await waitFor(() => expect(log).toHaveTextContent("GET ?modelsIds[0]=1&sortBy=label&sortDesc=true&skip=0&take=200: 200 rows"), { timeout: 5000 });
+    await waitFor(() => expect(log).toHaveTextContent("GET ?modelsIds[0]=1&sortBy[0]=label&sortDesc[0]=true&skip=0&take=200: 200 rows"), { timeout: 5000 });
     await waitFor(() => expect(log).toHaveTextContent("GET /count?modelsIds[0]=1: 25000"), { timeout: 5000 });
     await waitFor(() => expect(table).toHaveAttribute("aria-rowcount", "25001"));
     await expect(await canvas.findByText("Device 49999")).toBeVisible();
@@ -339,7 +345,8 @@ export const ServerIgnoresFormerResponses: Story = {
     const log = canvas.getByRole("log");
     await userEvent.click(canvas.getByRole("button", { name: "Slow server (3 s)" }));
     await userEvent.click(canvas.getByRole("button", { name: "Server mode: 50,000 devices by blocks" }));
-    await canvas.findByText("Device 1", {}, { timeout: 5000 });
+    // La recherche part pendant que les premières lignes et le total de l'ouverture sont en route.
+    await waitFor(() => expect(log).toHaveTextContent("GET ?skip=0&take=200: waiting"), { timeout: 5000 });
     const table = canvas.getByRole("table");
 
     await userEvent.type(canvas.getByRole("textbox"), "Device 12");
@@ -455,3 +462,148 @@ export const ServerNotifications: Story = {
     await expect(canvas.getByText(/^Requests: /)).toHaveTextContent(requests!);
   }
 };
+
+// Les colonnes de la table, dans l'ordre affiché.
+const columnNames = (canvas: Canvas) => canvas.getAllByRole("columnheader").slice(1).map(header => header.textContent?.trim());
+
+const columnHeader = (canvas: Canvas, name: string) => canvas.getAllByRole("columnheader").find(header => header.textContent?.trim() === name)!;
+
+// Le menu d'une colonne, dans son en-tête : la masquer, ou la déplacer d'un cran.
+const onColumn = async (canvas: Canvas, userEvent: UserEvent, name: string, action: string) => {
+  await userEvent.click(within(columnHeader(canvas, name)).getByRole("button", { name: "Options for this column" }));
+  await userEvent.click(await untilClickable(await screen.findByRole("button", { name: action })));
+};
+
+// L'utilisateur masque une colonne, en déplace une autre et trie la liste. En revenant, il retrouve sa table telle qu'il
+// l'a laissée, et la liste du mode serveur demande ses premières lignes avec le tri enregistré (CA-12, D37).
+export const SavedColumns: Story = {
+  play: async ({ canvas, userEvent }) => {
+    await canvas.findByText("Device 1");
+    await expect(columnNames(canvas)).toEqual(["Label", "Code", "Model", "Manufacturer"]);
+
+    await onColumn(canvas, userEvent, "Code", "Hide column");
+    await waitFor(() => expect(columnNames(canvas)).toEqual(["Label", "Model", "Manufacturer"]));
+    await onColumn(canvas, userEvent, "Manufacturer", "Move to the left");
+    await waitFor(() => expect(columnNames(canvas)).toEqual(["Label", "Manufacturer", "Model"]));
+    const sortByLabel = canvas.getByRole("button", { name: "Label" });
+    await userEvent.click(sortByLabel);
+    await userEvent.click(sortByLabel);
+    await expect(await canvas.findByText("Device 2000")).toBeVisible();
+
+    await clickOn(canvas, userEvent, "Leave the list and come back");
+    await expect(await canvas.findByText("Device 2000")).toBeVisible();
+    await expect(columnNames(canvas)).toEqual(["Label", "Manufacturer", "Model"]);
+    await expect(columnHeader(canvas, "Label")).toHaveAttribute("aria-sort", "descending");
+
+    // La colonne masquée se réaffiche depuis son bouton.
+    await clickOn(canvas, userEvent, "1 hidden column(s)");
+    await userEvent.click(await untilClickable(await screen.findByRole("button", { name: "Code" })));
+    await waitFor(() => expect(columnNames(canvas)).toContain("Code"));
+
+    // Le mode serveur attend les réglages : sa première demande porte déjà le tri.
+    const log = canvas.getByRole("log");
+    await clickOn(canvas, userEvent, "Server mode: 300 devices by blocks");
+    await waitFor(() => expect(log).toHaveTextContent("GET ?sortBy[0]=label&sortDesc[0]=true&skip=0&take=200: 200 rows"), { timeout: 5000 });
+    await expect(log).not.toHaveTextContent("GET ?skip=0&take=200");
+    await expect(await canvas.findByText("Device 300")).toBeVisible();
+  }
+};
+
+// Masquer une colonne remet son filtre à zéro : on ne filtre pas sur ce qu'on ne voit pas.
+export const HiddenColumnFilter: Story = {
+  play: async ({ canvas, userEvent }) => {
+    const table = await canvas.findByRole("table");
+    await canvas.findByText("Device 1");
+    await showFilters(canvas, userEvent);
+    await userEvent.click(canvas.getByRole("button", { name: "Manufacturer: All visible" }));
+    await userEvent.click(await untilClickable(await screen.findByRole("button", { name: "DCorp" })));
+    await userEvent.keyboard("{Escape}");
+    await waitFor(() => expect(table).not.toHaveAttribute("aria-rowcount", "2001"));
+
+    await onColumn(canvas, userEvent, "Manufacturer", "Hide column");
+    await waitFor(() => expect(table).toHaveAttribute("aria-rowcount", "2001"));
+    await expect(canvas.queryByRole("button", { name: /^Manufacturer:/ })).toBeNull();
+
+    // Les filtres se masquent avec leur bouton.
+    await expect(canvas.getByRole("button", { name: /^Model:/ })).toBeVisible();
+    await showFilters(canvas, userEvent);
+    await expect(canvas.queryByRole("button", { name: /^Model:/ })).toBeNull();
+  }
+};
+
+// Les lignes de la grille, en-tête exclu, lues par leur première colonne de données : le libellé d'un équipement, ou
+// celui du groupe pour un séparateur.
+const firstCells = (canvas: Canvas) => canvas.getAllByRole("row").slice(1).map(row => row.querySelectorAll("[role=cell]")[1]?.textContent?.trim());
+
+// Groupée par modèle, la liste trie d'abord par groupe ; la table sépare les groupes, et la case d'un séparateur
+// sélectionne tout le groupe (CA-17, Q21).
+export const FrontGroups: Story = {
+  play: async ({ canvas, userEvent }) => {
+    const table = await canvas.findByRole("table");
+    await canvas.findByText("Device 1");
+    await clickOn(canvas, userEvent, "Group by model");
+    await waitFor(() => expect(firstCells(canvas).slice(0, 3)).toEqual(["Model 1", "Device 1", "Device 3"]));
+    // Deux séparateurs de plus, et l'en-tête.
+    await expect(table).toHaveAttribute("aria-rowcount", "2003");
+
+    // Le tri de l'utilisateur s'applique dans chaque groupe.
+    const sortByLabel = canvas.getByRole("button", { name: "Label" });
+    await userEvent.click(sortByLabel);
+    await userEvent.click(sortByLabel);
+    await waitFor(() => expect(firstCells(canvas).slice(0, 3)).toEqual(["Model 1", "Device 1999", "Device 1997"]));
+
+    await userEvent.click(checkboxOf(canvas.getAllByRole("row")[1]));
+    await expect(await canvas.findByText("Selected: 1000")).toBeVisible();
+
+    await clickOn(canvas, userEvent, "Go to the last row");
+    await expect(await canvas.findByText("Device 2")).toBeVisible();
+    await expect(firstCells(canvas)).toContain("Device 2");
+    await expect(canvas.getByText("Requests: 1")).toBeVisible();
+  }
+};
+
+// En mode serveur, le serveur trie par groupe, puis par la colonne choisie (D36). La table découvre les groupes avec
+// les blocs, et les séparateurs n'ont pas de case : la liste n'a pas toutes leurs lignes (CA-17, Q21).
+export const ServerGroups: Story = {
+  play: async ({ canvas, userEvent }) => {
+    const log = canvas.getByRole("log");
+    await clickOn(canvas, userEvent, "Server mode: 300 devices by blocks");
+    await waitFor(() => expect(log).toHaveTextContent("GET /count: 300"), { timeout: 5000 });
+
+    await clickOn(canvas, userEvent, "Group by model");
+    await waitFor(() => expect(log).toHaveTextContent("GET ?sortBy[0]=modelLabel&sortDesc[0]=false&skip=0&take=200: 200 rows"), { timeout: 5000 });
+    await waitFor(() => expect(firstCells(canvas).slice(0, 3)).toEqual(["Model 1", "Device 1", "Device 3"]));
+    await expect(canvas.getAllByRole("row")[1].querySelector(".fs-checkbox")).toBeNull();
+
+    const sortByLabel = canvas.getByRole("button", { name: "Label" });
+    await userEvent.click(sortByLabel);
+    await waitFor(() => expect(log).toHaveTextContent("GET ?sortBy[0]=modelLabel&sortBy[1]=label&sortDesc[0]=false&sortDesc[1]=false&skip=0&take=200: 200 rows"), { timeout: 5000 });
+
+    await clickOn(canvas, userEvent, "Go to the last row");
+    await expect(await canvas.findByText("Device 300", {}, { timeout: 5000 })).toBeVisible();
+    await waitFor(() => expect(canvas.getByRole("table")).toHaveAttribute("aria-rowcount", "303"));
+  }
+};
+
+// Les tuiles, dans les deux modes : seules les tuiles visibles sont rendues, et le mode serveur les charge au défilement.
+export const Tiles: Story = {
+  play: async ({ canvas, userEvent }) => {
+    await canvas.findByText("Device 1");
+    await clickOn(canvas, userEvent, "Tiles");
+    await expect(canvas.queryByRole("table")).toBeNull();
+    await expect(await canvas.findByText("Device 1")).toBeVisible();
+    await clickOn(canvas, userEvent, "Go to the last row");
+    await expect(await canvas.findByText("Device 2000")).toBeVisible();
+    await expect(canvas.queryByText("Device 1")).toBeNull();
+
+    // Le mode est enregistré : la liste du mode serveur s'ouvre en tuiles.
+    const log = canvas.getByRole("log");
+    await openServerMode(canvas, userEvent);
+    await expect(await canvas.findByText("Device 1", {}, { timeout: 5000 })).toBeVisible();
+    await expect(canvas.queryByRole("table")).toBeNull();
+    await clickOn(canvas, userEvent, "Go to the middle");
+    await expect(await canvas.findByText("Device 25001", {}, { timeout: 5000 })).toBeVisible();
+    await expect(log).toHaveTextContent(/GET \?skip=24\d+&take=\d+: \d+ rows/);
+  }
+};
+

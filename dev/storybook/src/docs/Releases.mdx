@@ -12,10 +12,10 @@ what it shows yet: check here since which version a prop, an event or a behaviou
 
 ## Next version (unreleased, after 1.1.40)
 
-### In progress: `FSVirtualTableUI`, the table that will replace `FSDataTableUI` ([#810](https://github.com/Dative-GPI/foundation-shared-ui/pull/810), [#811](https://github.com/Dative-GPI/foundation-shared-ui/pull/811), [#812](https://github.com/Dative-GPI/foundation-shared-ui/pull/812), [#816](https://github.com/Dative-GPI/foundation-shared-ui/pull/816))
+### In progress: `FSVirtualTableUI`, the table that will replace `FSDataTableUI` ([#810](https://github.com/Dative-GPI/foundation-shared-ui/pull/810), [#811](https://github.com/Dative-GPI/foundation-shared-ui/pull/811), [#812](https://github.com/Dative-GPI/foundation-shared-ui/pull/812), [#816](https://github.com/Dative-GPI/foundation-shared-ui/pull/816), [#817](https://github.com/Dative-GPI/foundation-shared-ui/pull/817))
 
-Do not use it yet: it has no configuration saved per user, no tiles, and no design. Keep using `FSDataTable`,
-`FSDataTableUI` and the `FSBase…List` components, which do not change.
+Do not use it yet: it has no design. Keep using `FSDataTable`, `FSDataTableUI` and the `FSBase…List` components, which
+do not change.
 
 It is published so that it can be tried, in the story `Tests/VirtualTable/Simulator`: buttons play scenarios on a list
 of 2,000 devices loaded at once, or of 50,000 loaded by blocks of 100 as the user scrolls. The table shows the rows it is
@@ -64,6 +64,40 @@ const { items, selectAll } = useClientTable(entities, fetching, () => headers.va
 const onSelectAll = async (): Promise<void> => {
   emit("update:modelValue", await selectAll());
 };
+```
+
+`FSVirtualTable`, in `@dative-gpi/foundation-core-components`, wraps `FSVirtualTableUI` with the configuration saved for
+the user (`tableCode`), like `FSDataTable`: hidden and moved columns, sort, table or tiles. It takes `extraHeaders` and
+`headersOptions` like `FSDataTable`, and emits the resulting columns (`update:headers`), which the list gives to its
+composable, then the saved sort (`update:sortBy`), then `load:configuration`: in server mode, the list calls `load` at
+that moment, so its first request already carries the saved sort; before `load`, `useServerTable` sends nothing. The
+menu of a column header hides it or moves it next to its shown neighbour, a button shows the hidden columns again, and
+hiding a column resets its filter (`update:headers`, `update:filters`). The filters row is hidden until its button next
+to the search shows it (`showFilters`, `update:showFilters`).
+
+A grouped table (`groupBy`) shows a separator, with its label (slots `group-header`, `group-header-title`), where the
+group changes from one row to the next: both composables take `groupBy` (`onUpdateGroupBy`) and sort by the group
+first, then by the user's sort. In server mode, `sortBy` and `sortDesc` become lists, the group first. The checkbox of
+a separator selects the rows of its group; the list removes it in server mode, where it does not have them all
+(`selectableGroups`). Tiles (`mode: "iterator"`, `disableTable`, `disableIterator`, `update:mode`) use `FSVirtualWrap`,
+with `FSDataIteratorItem` by default, without the `sneakyHeaders` columns, and the slots `item.tile`, `item.top`,
+`item.bottom`; their size is `tileWidth` × `tileHeight`. `FSVirtualWrap` now accepts a `null` item (slot
+`placeholder`), emits `update:range`, and `click:item` and `auxclick:item` for received items (stories
+`Shared/Components/Lists/VirtualTable`, `…--columns-and-display`, `…--groups`, `…--tiles`, and
+`Tests/VirtualTable/Simulator`, `…--saved-columns`, `…--hidden-column-filter`, `…--front-groups`, `…--server-groups`,
+`…--tiles`).
+
+```vue
+<FSVirtualTable
+  tableCode="devices"
+  :headersOptions="headersOptions"
+  :items="items"
+  :sortBy="sortBy"
+  :groupBy="groupBy"
+  @update:headers="onUpdateHeaders"
+  @update:sortBy="onUpdateSortBy"
+  @load:configuration="load"
+/>
 ```
 
 ### A device list replaces a device when its status changes ([#807](https://github.com/Dative-GPI/foundation-shared-ui/pull/807))

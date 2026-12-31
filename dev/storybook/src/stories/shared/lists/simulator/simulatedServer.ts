@@ -84,29 +84,37 @@ const simulatedDevice = ({ id, index, label, code }: SimulatedFields): DeviceOrg
   };
 };
 
-// Ce que le serveur lit dans une demande : la recherche, le filtre des modèles et le tri, comme l'API prévue.
+// Ce que le serveur lit dans une demande : la recherche, le filtre des modèles et le tri, comme l'API prévue. Le tri est
+// une liste de colonnes, le groupe d'abord, chacune avec son sens (D36).
 interface SimulatedQuery {
   search: string | null;
   modelsIds: string[];
-  sortBy: keyof SimulatedFields | null;
-  sortDesc: boolean;
+  sorts: { field: keyof SimulatedFields, isDesc: boolean }[];
 }
 
 const SORTABLE_FIELDS: (keyof SimulatedFields)[] = ["label", "code", "modelLabel", "manufacturerLabel"];
 
-const queryOf = (params: URLSearchParams): SimulatedQuery => {
-  // Bones envoie un tableau élément par élément, avec son index : `modelsIds[0]=1&modelsIds[1]=2`.
-  const modelsIds: string[] = [];
+// Bones envoie un tableau élément par élément, avec son index : `modelsIds[0]=1&modelsIds[1]=2`.
+const listOf = (params: URLSearchParams, name: string): string[] => {
+  const values: string[] = [];
   params.forEach((value, key) => {
-    if (/^modelsIds\[\d+\]$/.test(key)) {
-      modelsIds.push(value);
+    const match = key.match(/^(\w+)\[(\d+)\]$/);
+    if (match != null && match[1] === name) {
+      values[Number(match[2])] = value;
     }
   });
+  return values;
+};
+
+const queryOf = (params: URLSearchParams): SimulatedQuery => {
+  const sortDesc = listOf(params, "sortDesc");
   return {
     search: params.get("search")?.toLowerCase() || null,
-    modelsIds,
-    sortBy: SORTABLE_FIELDS.find(field => field === params.get("sortBy")) ?? null,
-    sortDesc: params.get("sortDesc") === "true"
+    modelsIds: listOf(params, "modelsIds"),
+    sorts: listOf(params, "sortBy").flatMap((sortBy, index) => {
+      const field = SORTABLE_FIELDS.find(candidate => candidate === sortBy);
+      return field != null ? [{ field, isDesc: sortDesc[index] === "true" }] : [];
+    })
   };
 };
 
@@ -117,7 +125,7 @@ const isFound = (fields: SimulatedFields, { search, modelsIds }: SimulatedQuery)
 /**
  * Le serveur du simulateur : une liste d'équipements, qui répond selon l'état du réseau (`network`) et tient le journal
  * des requêtes. Il suit l'API prévue pour le mode serveur : les équipements d'un bloc (`skip`, `take`), cherchés
- * (`search`, dans le libellé et le code), filtrés (`modelsIds`) et triés (`sortBy`, `sortDesc`), et leur nombre à une
+ * (`search`, dans le libellé et le code), filtrés (`modelsIds`) et triés (`sortBy`, `sortDesc`, des listes), et leur nombre à une
  * adresse à part, avec la même recherche et les mêmes filtres. Sans `take`, il envoie toute la liste, comme l'API
  * actuelle.
  */
@@ -193,11 +201,16 @@ export const useSimulatedServer = () => {
     if (lastFound?.key !== key) {
       const devices = Array.from({ length: count + added }, (_, position) => ({ position, fields: currentFieldsAt(position, added) }))
         .filter(({ fields }) => !removed.has(fields.id) && isFound(fields, query));
-      const { sortBy, sortDesc } = query;
-      if (sortBy != null) {
-        const direction = sortDesc ? -1 : 1;
-        devices.sort((a, b) => direction * collatedSort(a.fields[sortBy], b.fields[sortBy]) || a.position - b.position);
-      }
+      const compare = (a: SimulatedFields, b: SimulatedFields): number => {
+        for (const { field, isDesc } of query.sorts) {
+          const result = collatedSort(a[field], b[field]);
+          if (result !== 0) {
+            return isDesc ? -result : result;
+          }
+        }
+        return 0;
+      };
+      devices.sort((a, b) => compare(a.fields, b.fields) || a.position - b.position);
       lastFound = { key, positions: devices.map(({ position }) => position) };
     }
     return lastFound.positions;
