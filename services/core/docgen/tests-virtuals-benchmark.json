@@ -80,6 +80,25 @@
             "declarations": []
           },
           {
+            "name": "key",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "PropertyKey | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "PropertyKey | undefined",
+              "schema": [
+                "undefined",
+                "string",
+                "number",
+                "symbol"
+              ]
+            },
+            "declarations": []
+          },
+          {
             "name": "implementation",
             "global": false,
             "description": "",
@@ -97,25 +116,6 @@
                 "\"vuetify\"",
                 "\"fs-data-table\"",
                 "\"v-for\""
-              ]
-            },
-            "declarations": []
-          },
-          {
-            "name": "key",
-            "global": true,
-            "description": "",
-            "tags": [],
-            "required": false,
-            "type": "PropertyKey | undefined",
-            "schema": {
-              "kind": "enum",
-              "type": "PropertyKey | undefined",
-              "schema": [
-                "undefined",
-                "string",
-                "number",
-                "symbol"
               ]
             },
             "declarations": []
@@ -333,6 +333,7 @@
               "type": "BenchmarkKind",
               "schema": [
                 "\"wrap\"",
+                "\"table\"",
                 "\"list\"",
                 "\"grid\""
               ]
@@ -529,6 +530,7 @@
             "name": "enum",
             "value": [
               "wrap",
+              "table",
               "list",
               "grid"
             ],

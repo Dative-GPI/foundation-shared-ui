@@ -326,6 +326,59 @@
           },
           "\n  />\n</template>"
         ]
+      },
+      "tests-virtuals-benchmark--table-search": {
+        "id": "tests-virtuals-benchmark--table-search",
+        "name": "Table Search",
+        "snippet": "<script lang=\"ts\" setup>\nimport VirtualsBenchmark from './VirtualsBenchmark.vue';\n</script>\n\n<template>\n  <VirtualsBenchmark\n    :count=\"2000\"\n    implementation=\"fs-virtual\"\n    kind=\"table\"\n    :pageMode=\"false\"\n    :variable=\"false\"\n  />\n</template>",
+        "template": [
+          "<script lang=\"ts\" setup>\nimport VirtualsBenchmark from './VirtualsBenchmark.vue';\n</script>\n\n<template>\n  <VirtualsBenchmark",
+          {
+            "kind": "attr",
+            "arg": "count",
+            "text": "\n    :count=\"2000\"",
+            "space": "\n    "
+          },
+          {
+            "kind": "attr",
+            "arg": "implementation",
+            "text": "\n    implementation=\"fs-virtual\"",
+            "space": "\n    "
+          },
+          {
+            "kind": "attr",
+            "arg": "kind",
+            "text": "\n    kind=\"table\"",
+            "space": "\n    "
+          },
+          {
+            "kind": "attr",
+            "arg": "pageMode",
+            "text": "\n    :pageMode=\"false\"",
+            "space": "\n    "
+          },
+          {
+            "kind": "attr",
+            "arg": "variable",
+            "text": "\n    :variable=\"false\"",
+            "space": "\n    "
+          },
+          {
+            "kind": "props",
+            "except": [
+              "kind",
+              "implementation",
+              "count",
+              "pageMode",
+              "variable"
+            ],
+            "separator": "\n    ",
+            "spread": true,
+            "text": "",
+            "space": "\n    "
+          },
+          "\n  />\n</template>"
+        ]
       }
     }
   }
