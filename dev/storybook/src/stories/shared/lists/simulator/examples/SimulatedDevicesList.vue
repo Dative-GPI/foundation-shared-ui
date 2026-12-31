@@ -16,7 +16,8 @@ import { useClientTable, useServerTable } from "@dative-gpi/foundation-shared-co
 import type { FSDataTableColumn } from "@dative-gpi/foundation-shared-components/models";
 import type { VirtualRange } from "@dative-gpi/foundation-shared-components/utils";
 
-import { getSimulatedDevicesBlock, useSimulatedDevices } from "../simulatedDevices";
+import { useSimulatedDevices, useSimulatedDevicesCount } from "../simulatedDevices";
+import { isSimulatedFailure } from "../simulatedServer";
 
 // Une liste d'équipements dans les deux modes : elle charge les lignes, la table les affiche. Le template est le même.
 export default defineComponent({
@@ -31,8 +32,9 @@ export default defineComponent({
   emits: ["update:range"],
   setup(props, { emit }) {
     const { entities, fetching, getMany } = useSimulatedDevices();
+    const { fetch: countMany } = useSimulatedDevicesCount();
     const clientTable = useClientTable(entities, fetching);
-    const serverTable = useServerTable(getSimulatedDevicesBlock);
+    const serverTable = useServerTable(getMany, fetching, countMany);
 
     const table = ref<{ scrollToIndex: (index: number) => Promise<void> } | null>(null);
 
@@ -47,21 +49,27 @@ export default defineComponent({
       { text: "Manufacturer", value: "manufacturerLabel", index: 3, hidden: false }
     ];
 
+    // Une panne voulue se lit dans le journal du simulateur. Toute autre erreur reste une erreur.
+    const ignoreSimulatedFailure = (error: unknown) => {
+      if (!isSimulatedFailure(error)) {
+        throw error;
+      }
+    };
+
     const onRange = async (range: VirtualRange): Promise<void> => {
       emit("update:range", range);
-      await onUpdateRange(range);
+      await onUpdateRange(range).catch(ignoreSimulatedFailure);
     };
 
     const scrollToIndex = async (index: number): Promise<void> => {
       await table.value?.scrollToIndex(index);
     };
 
-    if (isServerMode) {
-      serverTable.load();
-    }
-    else {
-      getMany();
-    }
+    const load = async (): Promise<void> => {
+      await (isServerMode ? serverTable.load() : getMany());
+    };
+
+    load().catch(ignoreSimulatedFailure);
 
     return {
       table,

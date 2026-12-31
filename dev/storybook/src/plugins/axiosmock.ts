@@ -17,7 +17,8 @@ export const onGetWithRegex = (endpoint: string, data: any) => {
 };
 
 // Les serveurs simulés en place, par URL (`/api/simulator/...`). Un simulateur calcule chaque réponse et choisit son délai.
-type SimulatedReply = (url: string) => Promise<{ status: number; data: unknown; headers: Record<string, string> }>;
+// `signal` lui dit qu'une requête est annulée : axios-mock-adapter n'en tient pas compte.
+type SimulatedReply = (url: string, signal: AbortSignal | null) => Promise<{ status: number; data: unknown; headers: Record<string, string> }>;
 const simulatedReplies = new Map<string, SimulatedReply>();
 
 export const onSimulatedGet = (endpoint: string, reply: SimulatedReply) => {
@@ -162,7 +163,7 @@ export function mockApp() {
     mock.onGet(/^\/api\/simulator\//).reply(async (config): Promise<any> => {
         const url = config.url!;
         const reply = simulatedReplies.get(url.split("?")[0]);
-        return reply ? { ...await reply(url), config } : [404];
+        return reply ? { ...await reply(url, (config.signal as AbortSignal | null) ?? null), config } : [404];
     });
 
     // Dernier recours : une requête sans mock répond 404, et on la nomme pour savoir quoi ajouter ici.
