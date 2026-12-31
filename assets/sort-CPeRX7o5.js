@@ -1,1 +1,0 @@
-const t=r=>{if(r==null)return"";switch(typeof r){case"string":return r;case"boolean":return r?"1":"0";case"number":case"bigint":case"symbol":case"function":return r.toString();default:return JSON.stringify(r)}},e=(r,n)=>r==null&&n==null?0:r==null?-1:n==null?1:(r=t(r).trim(),n=t(n).trim(),r.localeCompare(n,void 0,{numeric:!0}));export{e as a};

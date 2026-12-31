@@ -166,7 +166,7 @@
           },
           " />\n</template>"
         ],
-        "warning": "Incomplete snippet: `items: devices.map((device, index) => index > 1 && index < 6 ? null : device)`, `devices` could not be resolved statically."
+        "warning": "Incomplete snippet: `items: devices.map((device, index) => index > 1 && index < 6 ? null : device)`, `onClick:row: fn()`, `devices` could not be resolved statically."
       },
       "shared-components-lists-virtualtable--hidden-and-moved-columns": {
         "id": "shared-components-lists-virtualtable--hidden-and-moved-columns",
@@ -247,7 +247,7 @@
           },
           "\n  />\n</template>"
         ],
-        "warning": "Incomplete snippet: `items: devices.slice(0, 100)`, `onUpdate:search: fn()`, `onUpdate:filters: fn()`, `onUpdate:sortBy: fn()`, `onUpdate:range: fn()`, `devices` could not be resolved statically."
+        "warning": "Incomplete snippet: `items: devices.slice(0, 100)`, `onUpdate:search: fn()`, `onUpdate:filters: fn()`, `onUpdate:sortBy: fn()`, `onUpdate:range: fn()`, `onUpdate:modelValue: fn()`, `onSelect:all: fn()`, `devices` could not be resolved statically."
       },
       "shared-components-lists-virtualtable--filter-values": {
         "id": "shared-components-lists-virtualtable--filter-values",
@@ -295,6 +295,369 @@
         "id": "shared-components-lists-virtualtable--filter-slot",
         "name": "Filter Slot",
         "warning": "No static snippet: the `render` function could not be resolved statically."
+      },
+      "shared-components-lists-virtualtable--selection": {
+        "id": "shared-components-lists-virtualtable--selection",
+        "name": "Selection",
+        "snippet": "<script lang=\"ts\" setup>\nimport { ref } from \"vue\";\nimport FSVirtualTableUI from '@dative-gpi/foundation-shared-components/components/lists/FSVirtualTableUI.vue';\n\nconst headers = [\n  { text: \"Label\", value: \"label\", index: 0, hidden: false },\n  { text: \"Code\", value: \"code\", index: 1, hidden: false, width: 160 },\n  { text: \"Model\", value: \"model\", index: 2, hidden: false }\n];\n\nconst modelValue = ref([]);\n</script>\n\n<template>\n  <FSVirtualTableUI :headers=\"headers\" :height=\"400\" v-model=\"modelValue\" />\n</template>",
+        "template": [
+          "<script lang=\"ts\" setup>\nimport { ref } from \"vue\";\nimport FSVirtualTableUI from '@dative-gpi/foundation-shared-components/components/lists/FSVirtualTableUI.vue';\n\nconst headers = ",
+          {
+            "kind": "value",
+            "in": "script",
+            "arg": "headers",
+            "text": "[\n  { text: \"Label\", value: \"label\", index: 0, hidden: false },\n  { text: \"Code\", value: \"code\", index: 1, hidden: false, width: 160 },\n  { text: \"Model\", value: \"model\", index: 2, hidden: false }\n]"
+          },
+          ";\n\nconst modelValue = ref(",
+          {
+            "kind": "value",
+            "in": "script",
+            "arg": "modelValue",
+            "text": "[]"
+          },
+          ");\n</script>\n\n<template>\n  <FSVirtualTableUI :headers=\"headers\"",
+          {
+            "kind": "attr",
+            "arg": "height",
+            "text": " :height=\"400\"",
+            "space": " "
+          },
+          " v-model=\"modelValue\"",
+          {
+            "kind": "props",
+            "except": [
+              "headers",
+              "height",
+              "modelValue"
+            ],
+            "separator": " ",
+            "spread": true,
+            "text": "",
+            "space": " "
+          },
+          " />\n</template>"
+        ],
+        "warning": "Incomplete snippet: `items: devices.slice(0, 100)`, `onUpdate:modelValue: fn()`, `devices` could not be resolved statically."
+      },
+      "shared-components-lists-virtualtable--all-selected": {
+        "id": "shared-components-lists-virtualtable--all-selected",
+        "name": "All Selected",
+        "snippet": "<script lang=\"ts\" setup>\nimport { ref } from \"vue\";\nimport FSVirtualTableUI from '@dative-gpi/foundation-shared-components/components/lists/FSVirtualTableUI.vue';\n\nconst headers = [\n  { text: \"Label\", value: \"label\", index: 0, hidden: false },\n  { text: \"Code\", value: \"code\", index: 1, hidden: false, width: 160 },\n  { text: \"Model\", value: \"model\", index: 2, hidden: false }\n];\n\nconst modelValue = ref([\"0\", \"1\", \"2\"]);\n</script>\n\n<template>\n  <FSVirtualTableUI :headers=\"headers\" :height=\"400\" v-model=\"modelValue\" />\n</template>",
+        "template": [
+          "<script lang=\"ts\" setup>\nimport { ref } from \"vue\";\nimport FSVirtualTableUI from '@dative-gpi/foundation-shared-components/components/lists/FSVirtualTableUI.vue';\n\nconst headers = ",
+          {
+            "kind": "value",
+            "in": "script",
+            "arg": "headers",
+            "text": "[\n  { text: \"Label\", value: \"label\", index: 0, hidden: false },\n  { text: \"Code\", value: \"code\", index: 1, hidden: false, width: 160 },\n  { text: \"Model\", value: \"model\", index: 2, hidden: false }\n]"
+          },
+          ";\n\nconst modelValue = ref(",
+          {
+            "kind": "value",
+            "in": "script",
+            "arg": "modelValue",
+            "text": "[\"0\", \"1\", \"2\"]"
+          },
+          ");\n</script>\n\n<template>\n  <FSVirtualTableUI :headers=\"headers\"",
+          {
+            "kind": "attr",
+            "arg": "height",
+            "text": " :height=\"400\"",
+            "space": " "
+          },
+          " v-model=\"modelValue\"",
+          {
+            "kind": "props",
+            "except": [
+              "headers",
+              "height",
+              "modelValue"
+            ],
+            "separator": " ",
+            "spread": true,
+            "text": "",
+            "space": " "
+          },
+          " />\n</template>"
+        ],
+        "warning": "Incomplete snippet: `items: devices.slice(0, 3)`, `onUpdate:modelValue: fn()`, `onSelect:all: fn()`, `devices` could not be resolved statically."
+      },
+      "shared-components-lists-virtualtable--single-select": {
+        "id": "shared-components-lists-virtualtable--single-select",
+        "name": "Single Select",
+        "snippet": "<script lang=\"ts\" setup>\nimport { ref } from \"vue\";\nimport FSVirtualTableUI from '@dative-gpi/foundation-shared-components/components/lists/FSVirtualTableUI.vue';\n\nconst headers = [\n  { text: \"Label\", value: \"label\", index: 0, hidden: false },\n  { text: \"Code\", value: \"code\", index: 1, hidden: false, width: 160 },\n  { text: \"Model\", value: \"model\", index: 2, hidden: false }\n];\n\nconst modelValue = ref([]);\n</script>\n\n<template>\n  <FSVirtualTableUI\n    :headers=\"headers\"\n    :height=\"400\"\n    v-model=\"modelValue\"\n    singleSelect\n  />\n</template>",
+        "template": [
+          "<script lang=\"ts\" setup>\nimport { ref } from \"vue\";\nimport FSVirtualTableUI from '@dative-gpi/foundation-shared-components/components/lists/FSVirtualTableUI.vue';\n\nconst headers = ",
+          {
+            "kind": "value",
+            "in": "script",
+            "arg": "headers",
+            "text": "[\n  { text: \"Label\", value: \"label\", index: 0, hidden: false },\n  { text: \"Code\", value: \"code\", index: 1, hidden: false, width: 160 },\n  { text: \"Model\", value: \"model\", index: 2, hidden: false }\n]"
+          },
+          ";\n\nconst modelValue = ref(",
+          {
+            "kind": "value",
+            "in": "script",
+            "arg": "modelValue",
+            "text": "[]"
+          },
+          ");\n</script>\n\n<template>\n  <FSVirtualTableUI\n    :headers=\"headers\"",
+          {
+            "kind": "attr",
+            "arg": "height",
+            "text": "\n    :height=\"400\"",
+            "space": "\n    "
+          },
+          "\n    v-model=\"modelValue\"",
+          {
+            "kind": "attr",
+            "arg": "singleSelect",
+            "text": "\n    singleSelect",
+            "space": "\n    "
+          },
+          {
+            "kind": "props",
+            "except": [
+              "headers",
+              "height",
+              "singleSelect",
+              "modelValue"
+            ],
+            "separator": "\n    ",
+            "spread": true,
+            "text": "",
+            "space": "\n    "
+          },
+          "\n  />\n</template>"
+        ],
+        "warning": "Incomplete snippet: `items: devices.slice(0, 100)`, `onUpdate:modelValue: fn()`, `devices` could not be resolved statically."
+      },
+      "shared-components-lists-virtualtable--select-all-limit": {
+        "id": "shared-components-lists-virtualtable--select-all-limit",
+        "name": "Select All Limit",
+        "snippet": "<script lang=\"ts\" setup>\nimport FSVirtualTableUI from '@dative-gpi/foundation-shared-components/components/lists/FSVirtualTableUI.vue';\n\nconst headers = [\n  { text: \"Label\", value: \"label\", index: 0, hidden: false },\n  { text: \"Code\", value: \"code\", index: 1, hidden: false, width: 160 },\n  { text: \"Model\", value: \"model\", index: 2, hidden: false }\n];\n</script>\n\n<template>\n  <FSVirtualTableUI :headers=\"headers\" :height=\"400\" />\n</template>",
+        "template": [
+          "<script lang=\"ts\" setup>\nimport FSVirtualTableUI from '@dative-gpi/foundation-shared-components/components/lists/FSVirtualTableUI.vue';\n\nconst headers = ",
+          {
+            "kind": "value",
+            "in": "script",
+            "arg": "headers",
+            "text": "[\n  { text: \"Label\", value: \"label\", index: 0, hidden: false },\n  { text: \"Code\", value: \"code\", index: 1, hidden: false, width: 160 },\n  { text: \"Model\", value: \"model\", index: 2, hidden: false }\n]"
+          },
+          ";\n</script>\n\n<template>\n  <FSVirtualTableUI :headers=\"headers\"",
+          {
+            "kind": "attr",
+            "arg": "height",
+            "text": " :height=\"400\"",
+            "space": " "
+          },
+          {
+            "kind": "props",
+            "except": [
+              "headers",
+              "height"
+            ],
+            "separator": " ",
+            "spread": true,
+            "text": "",
+            "space": " "
+          },
+          " />\n</template>"
+        ],
+        "warning": "Incomplete snippet: `items: devices.slice(0, 501)`, `onSelect:all: fn()`, `devices` could not be resolved statically."
+      },
+      "shared-components-lists-virtualtable--select-all-allowed": {
+        "id": "shared-components-lists-virtualtable--select-all-allowed",
+        "name": "Select All Allowed",
+        "snippet": "<script lang=\"ts\" setup>\nimport FSVirtualTableUI from '@dative-gpi/foundation-shared-components/components/lists/FSVirtualTableUI.vue';\n\nconst headers = [\n  { text: \"Label\", value: \"label\", index: 0, hidden: false },\n  { text: \"Code\", value: \"code\", index: 1, hidden: false, width: 160 },\n  { text: \"Model\", value: \"model\", index: 2, hidden: false }\n];\n</script>\n\n<template>\n  <FSVirtualTableUI :headers=\"headers\" :height=\"400\" />\n</template>",
+        "template": [
+          "<script lang=\"ts\" setup>\nimport FSVirtualTableUI from '@dative-gpi/foundation-shared-components/components/lists/FSVirtualTableUI.vue';\n\nconst headers = ",
+          {
+            "kind": "value",
+            "in": "script",
+            "arg": "headers",
+            "text": "[\n  { text: \"Label\", value: \"label\", index: 0, hidden: false },\n  { text: \"Code\", value: \"code\", index: 1, hidden: false, width: 160 },\n  { text: \"Model\", value: \"model\", index: 2, hidden: false }\n]"
+          },
+          ";\n</script>\n\n<template>\n  <FSVirtualTableUI :headers=\"headers\"",
+          {
+            "kind": "attr",
+            "arg": "height",
+            "text": " :height=\"400\"",
+            "space": " "
+          },
+          {
+            "kind": "props",
+            "except": [
+              "headers",
+              "height"
+            ],
+            "separator": " ",
+            "spread": true,
+            "text": "",
+            "space": " "
+          },
+          " />\n</template>"
+        ],
+        "warning": "Incomplete snippet: `items: devices.slice(0, 500)`, `onSelect:all: fn()`, `devices` could not be resolved statically."
+      },
+      "shared-components-lists-virtualtable--select-all-while-loading": {
+        "id": "shared-components-lists-virtualtable--select-all-while-loading",
+        "name": "Select All While Loading",
+        "snippet": "<script lang=\"ts\" setup>\nimport FSVirtualTableUI from '@dative-gpi/foundation-shared-components/components/lists/FSVirtualTableUI.vue';\n\nconst headers = [\n  { text: \"Label\", value: \"label\", index: 0, hidden: false },\n  { text: \"Code\", value: \"code\", index: 1, hidden: false, width: 160 },\n  { text: \"Model\", value: \"model\", index: 2, hidden: false }\n];\n</script>\n\n<template>\n  <FSVirtualTableUI :headers=\"headers\" :height=\"400\" loading />\n</template>",
+        "template": [
+          "<script lang=\"ts\" setup>\nimport FSVirtualTableUI from '@dative-gpi/foundation-shared-components/components/lists/FSVirtualTableUI.vue';\n\nconst headers = ",
+          {
+            "kind": "value",
+            "in": "script",
+            "arg": "headers",
+            "text": "[\n  { text: \"Label\", value: \"label\", index: 0, hidden: false },\n  { text: \"Code\", value: \"code\", index: 1, hidden: false, width: 160 },\n  { text: \"Model\", value: \"model\", index: 2, hidden: false }\n]"
+          },
+          ";\n</script>\n\n<template>\n  <FSVirtualTableUI :headers=\"headers\"",
+          {
+            "kind": "attr",
+            "arg": "height",
+            "text": " :height=\"400\"",
+            "space": " "
+          },
+          {
+            "kind": "attr",
+            "arg": "loading",
+            "text": " loading",
+            "space": " "
+          },
+          {
+            "kind": "props",
+            "except": [
+              "headers",
+              "height",
+              "loading"
+            ],
+            "separator": " ",
+            "spread": true,
+            "text": "",
+            "space": " "
+          },
+          " />\n</template>"
+        ],
+        "warning": "Incomplete snippet: `items: devices.slice(0, 100)`, `onSelect:all: fn()`, `devices` could not be resolved statically."
+      },
+      "shared-components-lists-virtualtable--row-click": {
+        "id": "shared-components-lists-virtualtable--row-click",
+        "name": "Row Click",
+        "snippet": "<script lang=\"ts\" setup>\nimport FSVirtualTableUI from '@dative-gpi/foundation-shared-components/components/lists/FSVirtualTableUI.vue';\n\nconst headers = [\n  { text: \"Label\", value: \"label\", index: 0, hidden: false },\n  { text: \"Code\", value: \"code\", index: 1, hidden: false, width: 160 },\n  { text: \"Model\", value: \"model\", index: 2, hidden: false }\n];\n</script>\n\n<template>\n  <FSVirtualTableUI :headers=\"headers\" :height=\"400\" />\n</template>",
+        "template": [
+          "<script lang=\"ts\" setup>\nimport FSVirtualTableUI from '@dative-gpi/foundation-shared-components/components/lists/FSVirtualTableUI.vue';\n\nconst headers = ",
+          {
+            "kind": "value",
+            "in": "script",
+            "arg": "headers",
+            "text": "[\n  { text: \"Label\", value: \"label\", index: 0, hidden: false },\n  { text: \"Code\", value: \"code\", index: 1, hidden: false, width: 160 },\n  { text: \"Model\", value: \"model\", index: 2, hidden: false }\n]"
+          },
+          ";\n</script>\n\n<template>\n  <FSVirtualTableUI :headers=\"headers\"",
+          {
+            "kind": "attr",
+            "arg": "height",
+            "text": " :height=\"400\"",
+            "space": " "
+          },
+          {
+            "kind": "props",
+            "except": [
+              "headers",
+              "height"
+            ],
+            "separator": " ",
+            "spread": true,
+            "text": "",
+            "space": " "
+          },
+          " />\n</template>"
+        ],
+        "warning": "Incomplete snippet: `items: devices.slice(0, 100)`, `onClick:row: fn()`, `onUpdate:modelValue: fn()`, `devices` could not be resolved statically."
+      },
+      "shared-components-lists-virtualtable--item-to": {
+        "id": "shared-components-lists-virtualtable--item-to",
+        "name": "Item To",
+        "snippet": "<script lang=\"ts\" setup>\nimport FSVirtualTableUI from '@dative-gpi/foundation-shared-components/components/lists/FSVirtualTableUI.vue';\n\nconst headers = [\n  { text: \"Label\", value: \"label\", index: 0, hidden: false },\n  { text: \"Code\", value: \"code\", index: 1, hidden: false, width: 160 },\n  { text: \"Model\", value: \"model\", index: 2, hidden: false }\n];\n\nconst itemTo = (device: { id: string }) => ({ name: \"Home\", query: { device: device.id } });\n</script>\n\n<template>\n  <FSVirtualTableUI :headers=\"headers\" :height=\"400\" :itemTo=\"itemTo\" />\n</template>",
+        "template": [
+          "<script lang=\"ts\" setup>\nimport FSVirtualTableUI from '@dative-gpi/foundation-shared-components/components/lists/FSVirtualTableUI.vue';\n\nconst headers = ",
+          {
+            "kind": "value",
+            "in": "script",
+            "arg": "headers",
+            "text": "[\n  { text: \"Label\", value: \"label\", index: 0, hidden: false },\n  { text: \"Code\", value: \"code\", index: 1, hidden: false, width: 160 },\n  { text: \"Model\", value: \"model\", index: 2, hidden: false }\n]"
+          },
+          ";\n\nconst itemTo = ",
+          {
+            "kind": "value",
+            "in": "script",
+            "arg": "itemTo",
+            "text": "(device: { id: string }) => ({ name: \"Home\", query: { device: device.id } })"
+          },
+          ";\n</script>\n\n<template>\n  <FSVirtualTableUI :headers=\"headers\"",
+          {
+            "kind": "attr",
+            "arg": "height",
+            "text": " :height=\"400\"",
+            "space": " "
+          },
+          " :itemTo=\"itemTo\"",
+          {
+            "kind": "props",
+            "except": [
+              "headers",
+              "height",
+              "itemTo"
+            ],
+            "separator": " ",
+            "spread": true,
+            "text": "",
+            "space": " "
+          },
+          " />\n</template>"
+        ],
+        "warning": "Incomplete snippet: `items: devices.slice(0, 100)`, `onClick:row: fn()`, `devices` could not be resolved statically."
+      },
+      "shared-components-lists-virtualtable--not-selectable": {
+        "id": "shared-components-lists-virtualtable--not-selectable",
+        "name": "Not Selectable",
+        "snippet": "<script lang=\"ts\" setup>\nimport FSVirtualTableUI from '@dative-gpi/foundation-shared-components/components/lists/FSVirtualTableUI.vue';\n\nconst headers = [\n  { text: \"Label\", value: \"label\", index: 0, hidden: false },\n  { text: \"Code\", value: \"code\", index: 1, hidden: false, width: 160 },\n  { text: \"Model\", value: \"model\", index: 2, hidden: false }\n];\n</script>\n\n<template>\n  <FSVirtualTableUI :headers=\"headers\" :height=\"400\" :selectable=\"false\" />\n</template>",
+        "template": [
+          "<script lang=\"ts\" setup>\nimport FSVirtualTableUI from '@dative-gpi/foundation-shared-components/components/lists/FSVirtualTableUI.vue';\n\nconst headers = ",
+          {
+            "kind": "value",
+            "in": "script",
+            "arg": "headers",
+            "text": "[\n  { text: \"Label\", value: \"label\", index: 0, hidden: false },\n  { text: \"Code\", value: \"code\", index: 1, hidden: false, width: 160 },\n  { text: \"Model\", value: \"model\", index: 2, hidden: false }\n]"
+          },
+          ";\n</script>\n\n<template>\n  <FSVirtualTableUI :headers=\"headers\"",
+          {
+            "kind": "attr",
+            "arg": "height",
+            "text": " :height=\"400\"",
+            "space": " "
+          },
+          {
+            "kind": "attr",
+            "arg": "selectable",
+            "text": " :selectable=\"false\"",
+            "space": " "
+          },
+          {
+            "kind": "props",
+            "except": [
+              "headers",
+              "height",
+              "selectable"
+            ],
+            "separator": " ",
+            "spread": true,
+            "text": "",
+            "space": " "
+          },
+          " />\n</template>"
+        ],
+        "warning": "Incomplete snippet: `items: Array.from({ length: 1000 }, (_, index) => ({\n  id: index.toString(),\n  label: `Device ${index + 1}`,\n  code: `D-${index + 1}`,\n  model: index % 2 === 0 ? \"Pump\" : \"Valve\"\n}))` could not be resolved statically."
       }
     }
   }

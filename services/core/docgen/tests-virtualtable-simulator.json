@@ -274,17 +274,17 @@
           },
           {
             "name": "list",
-            "type": "CreateComponentPublicInstanceWithMixins<ToResolvedProps<ExtractPropTypes<{ loadMode: { type: PropType<\"client\" | \"server\">; required: false; default: string; }; }>, (\"update:range\" | \"update:rowsCount\" | \"update:loading\")[]>, { table: Ref<{ scrollToIndex: (index: number) => Promise<void>; } | null, { scrollToIndex: (index: number) => Promise<void>; } | { scrollToIndex: (index: number) => Promise<void>; } | null>; headers: ComputedRef<FSDataTableColumn[]>; items: ComputedRef<(DeviceOrganisationInfos | null)[]>; loading: ComputedRef<boolean>; search: Ref<string | null, string | null>; filters: ComputedRef<TableFilters>; sortBy: Ref<{ key: string | null; order: \"asc\" | \"desc\" | null; } | null, FSDataTableOrder | { key: string | null; order: \"asc\" | \"desc\" | null; } | null>; onSearch: (value: string | null) => Promise<void>; onFilters: (value: TableFilters) => Promise<void>; onSortBy: (value: FSDataTableOrder | null) => Promise<void>; onRange: (range: VirtualRange) => Promise<void>; scrollToIndex: (index: number) => Promise<void>; }, {}, {}, {}, ComponentOptionsMixin, ComponentOptionsMixin, (\"update:range\" | \"update:rowsCount\" | \"update:loading\")[], PublicProps, { loadMode: \"client\" | \"server\"; }, true, {}, {}, GlobalComponents, GlobalDirectives, string, {}, any, ComponentProvideOptions, OptionTypesType<{}, {}, {}, {}, {}, {}>, Readonly<ExtractPropTypes<{ loadMode: { type: PropType<\"client\" | \"server\">; required: false; default: string; }; }>> & Readonly<{ \"onUpdate:range\"?: ((...args: any[]) => any) | undefined; \"onUpdate:rowsCount\"?: ((...args: any[]) => any) | undefined; \"onUpdate:loading\"?: ((...args: any[]) => any) | undefined; }>, { table: Ref<{ scrollToIndex: (index: number) => Promise<void>; } | null, { scrollToIndex: (index: number) => Promise<void>; } | { scrollToIndex: (index: number) => Promise<void>; } | null>; headers: ComputedRef<FSDataTableColumn[]>; items: ComputedRef<(DeviceOrganisationInfos | null)[]>; loading: ComputedRef<boolean>; search: Ref<string | null, string | null>; filters: ComputedRef<TableFilters>; sortBy: Ref<{ key: string | null; order: \"asc\" | \"desc\" | null; } | null, FSDataTableOrder | { key: string | null; order: \"asc\" | \"desc\" | null; } | null>; onSearch: (value: string | null) => Promise<void>; onFilters: (value: TableFilters) => Promise<void>; onSortBy: (value: FSDataTableOrder | null) => Promise<void>; onRange: (range: VirtualRange) => Promise<void>; scrollToIndex: (index: number) => Promise<void>; }, {}, {}, {}, { loadMode: \"client\" | \"server\"; }> | null",
+            "type": "CreateComponentPublicInstanceWithMixins<ToResolvedProps<ExtractPropTypes<{ loadMode: { type: PropType<\"client\" | \"server\">; required: false; default: string; }; modelValue: { type: PropType<string[]>; required: false; default: () => never[]; }; }>, (\"update:modelValue\" | \"update:range\" | \"update:rowsCount\" | \"update:loading\" | \"click:row\")[]>, { props: LooseRequired<Readonly<ExtractPropTypes<{ loadMode: { type: PropType<\"client\" | \"server\">; required: false; default: string; }; modelValue: { type: PropType<string[]>; required: false; default: () => never[]; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; \"onUpdate:range\"?: ((...args: any[]) => any) | undefined; \"onUpdate:rowsCount\"?: ((...args: any[]) => any) | undefined; \"onUpdate:loading\"?: ((...args: any[]) => any) | undefined; \"onClick:row\"?: ((...args: any[]) => any) | undefined; }> & {}>; table: Ref<{ scrollToIndex: (index: number) => Promise<void>; } | null, { scrollToIndex: (index: number) => Promise<void>; } | { scrollToIndex: (index: number) => Promise<void>; } | null>; headers: ComputedRef<FSDataTableColumn[]>; items: ComputedRef<(DeviceOrganisationInfos | null)[]>; loading: ComputedRef<boolean>; search: Ref<string | null, string | null>; filters: ComputedRef<TableFilters>; sortBy: Ref<{ key: string | null; order: \"asc\" | \"desc\" | null; } | null, FSDataTableOrder | { key: string | null; order: \"asc\" | \"desc\" | null; } | null>; onSearch: (value: string | null) => Promise<void>; onFilters: (value: TableFilters) => Promise<void>; onSortBy: (value: FSDataTableOrder | null) => Promise<void>; onRange: (range: VirtualRange) => Promise<void>; onSelectAll: (value: unknown) => Promise<void>; deviceAt: (index: number) => DeviceOrganisationInfos | null; scrollToIndex: (index: number) => Promise<void>; }, {}, {}, {}, ComponentOptionsMixin, ComponentOptionsMixin, (\"update:modelValue\" | \"update:range\" | \"update:rowsCount\" | \"update:loading\" | \"click:row\")[], PublicProps, { modelValue: string[]; loadMode: \"client\" | \"server\"; }, true, {}, {}, GlobalComponents, GlobalDirectives, string, {}, any, ComponentProvideOptions, OptionTypesType<{}, {}, {}, {}, {}, {}>, Readonly<ExtractPropTypes<{ loadMode: { type: PropType<\"client\" | \"server\">; required: false; default: string; }; modelValue: { type: PropType<string[]>; required: false; default: () => never[]; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; \"onUpdate:range\"?: ((...args: any[]) => any) | undefined; \"onUpdate:rowsCount\"?: ((...args: any[]) => any) | undefined; \"onUpdate:loading\"?: ((...args: any[]) => any) | undefined; \"onClick:row\"?: ((...args: any[]) => any) | undefined; }>, { props: LooseRequired<Readonly<ExtractPropTypes<{ loadMode: { type: PropType<\"client\" | \"server\">; required: false; default: string; }; modelValue: { type: PropType<string[]>; required: false; default: () => never[]; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; \"onUpdate:range\"?: ((...args: any[]) => any) | undefined; \"onUpdate:rowsCount\"?: ((...args: any[]) => any) | undefined; \"onUpdate:loading\"?: ((...args: any[]) => any) | undefined; \"onClick:row\"?: ((...args: any[]) => any) | undefined; }> & {}>; table: Ref<{ scrollToIndex: (index: number) => Promise<void>; } | null, { scrollToIndex: (index: number) => Promise<void>; } | { scrollToIndex: (index: number) => Promise<void>; } | null>; headers: ComputedRef<FSDataTableColumn[]>; items: ComputedRef<(DeviceOrganisationInfos | null)[]>; loading: ComputedRef<boolean>; search: Ref<string | null, string | null>; filters: ComputedRef<TableFilters>; sortBy: Ref<{ key: string | null; order: \"asc\" | \"desc\" | null; } | null, FSDataTableOrder | { key: string | null; order: \"asc\" | \"desc\" | null; } | null>; onSearch: (value: string | null) => Promise<void>; onFilters: (value: TableFilters) => Promise<void>; onSortBy: (value: FSDataTableOrder | null) => Promise<void>; onRange: (range: VirtualRange) => Promise<void>; onSelectAll: (value: unknown) => Promise<void>; deviceAt: (index: number) => DeviceOrganisationInfos | null; scrollToIndex: (index: number) => Promise<void>; }, {}, {}, {}, { modelValue: string[]; loadMode: \"client\" | \"server\"; }> | null",
             "description": "",
             "tags": [],
             "schema": {
               "kind": "enum",
-              "type": "CreateComponentPublicInstanceWithMixins<ToResolvedProps<ExtractPropTypes<{ loadMode: { type: PropType<\"client\" | \"server\">; required: false; default: string; }; }>, (\"update:range\" | \"update:rowsCount\" | \"update:loading\")[]>, { table: Ref<{ scrollToIndex: (index: number) => Promise<void>; } | null, { scrollToIndex: (index: number) => Promise<void>; } | { scrollToIndex: (index: number) => Promise<void>; } | null>; headers: ComputedRef<FSDataTableColumn[]>; items: ComputedRef<(DeviceOrganisationInfos | null)[]>; loading: ComputedRef<boolean>; search: Ref<string | null, string | null>; filters: ComputedRef<TableFilters>; sortBy: Ref<{ key: string | null; order: \"asc\" | \"desc\" | null; } | null, FSDataTableOrder | { key: string | null; order: \"asc\" | \"desc\" | null; } | null>; onSearch: (value: string | null) => Promise<void>; onFilters: (value: TableFilters) => Promise<void>; onSortBy: (value: FSDataTableOrder | null) => Promise<void>; onRange: (range: VirtualRange) => Promise<void>; scrollToIndex: (index: number) => Promise<void>; }, {}, {}, {}, ComponentOptionsMixin, ComponentOptionsMixin, (\"update:range\" | \"update:rowsCount\" | \"update:loading\")[], PublicProps, { loadMode: \"client\" | \"server\"; }, true, {}, {}, GlobalComponents, GlobalDirectives, string, {}, any, ComponentProvideOptions, OptionTypesType<{}, {}, {}, {}, {}, {}>, Readonly<ExtractPropTypes<{ loadMode: { type: PropType<\"client\" | \"server\">; required: false; default: string; }; }>> & Readonly<{ \"onUpdate:range\"?: ((...args: any[]) => any) | undefined; \"onUpdate:rowsCount\"?: ((...args: any[]) => any) | undefined; \"onUpdate:loading\"?: ((...args: any[]) => any) | undefined; }>, { table: Ref<{ scrollToIndex: (index: number) => Promise<void>; } | null, { scrollToIndex: (index: number) => Promise<void>; } | { scrollToIndex: (index: number) => Promise<void>; } | null>; headers: ComputedRef<FSDataTableColumn[]>; items: ComputedRef<(DeviceOrganisationInfos | null)[]>; loading: ComputedRef<boolean>; search: Ref<string | null, string | null>; filters: ComputedRef<TableFilters>; sortBy: Ref<{ key: string | null; order: \"asc\" | \"desc\" | null; } | null, FSDataTableOrder | { key: string | null; order: \"asc\" | \"desc\" | null; } | null>; onSearch: (value: string | null) => Promise<void>; onFilters: (value: TableFilters) => Promise<void>; onSortBy: (value: FSDataTableOrder | null) => Promise<void>; onRange: (range: VirtualRange) => Promise<void>; scrollToIndex: (index: number) => Promise<void>; }, {}, {}, {}, { loadMode: \"client\" | \"server\"; }> | null",
+              "type": "CreateComponentPublicInstanceWithMixins<ToResolvedProps<ExtractPropTypes<{ loadMode: { type: PropType<\"client\" | \"server\">; required: false; default: string; }; modelValue: { type: PropType<string[]>; required: false; default: () => never[]; }; }>, (\"update:modelValue\" | \"update:range\" | \"update:rowsCount\" | \"update:loading\" | \"click:row\")[]>, { props: LooseRequired<Readonly<ExtractPropTypes<{ loadMode: { type: PropType<\"client\" | \"server\">; required: false; default: string; }; modelValue: { type: PropType<string[]>; required: false; default: () => never[]; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; \"onUpdate:range\"?: ((...args: any[]) => any) | undefined; \"onUpdate:rowsCount\"?: ((...args: any[]) => any) | undefined; \"onUpdate:loading\"?: ((...args: any[]) => any) | undefined; \"onClick:row\"?: ((...args: any[]) => any) | undefined; }> & {}>; table: Ref<{ scrollToIndex: (index: number) => Promise<void>; } | null, { scrollToIndex: (index: number) => Promise<void>; } | { scrollToIndex: (index: number) => Promise<void>; } | null>; headers: ComputedRef<FSDataTableColumn[]>; items: ComputedRef<(DeviceOrganisationInfos | null)[]>; loading: ComputedRef<boolean>; search: Ref<string | null, string | null>; filters: ComputedRef<TableFilters>; sortBy: Ref<{ key: string | null; order: \"asc\" | \"desc\" | null; } | null, FSDataTableOrder | { key: string | null; order: \"asc\" | \"desc\" | null; } | null>; onSearch: (value: string | null) => Promise<void>; onFilters: (value: TableFilters) => Promise<void>; onSortBy: (value: FSDataTableOrder | null) => Promise<void>; onRange: (range: VirtualRange) => Promise<void>; onSelectAll: (value: unknown) => Promise<void>; deviceAt: (index: number) => DeviceOrganisationInfos | null; scrollToIndex: (index: number) => Promise<void>; }, {}, {}, {}, ComponentOptionsMixin, ComponentOptionsMixin, (\"update:modelValue\" | \"update:range\" | \"update:rowsCount\" | \"update:loading\" | \"click:row\")[], PublicProps, { modelValue: string[]; loadMode: \"client\" | \"server\"; }, true, {}, {}, GlobalComponents, GlobalDirectives, string, {}, any, ComponentProvideOptions, OptionTypesType<{}, {}, {}, {}, {}, {}>, Readonly<ExtractPropTypes<{ loadMode: { type: PropType<\"client\" | \"server\">; required: false; default: string; }; modelValue: { type: PropType<string[]>; required: false; default: () => never[]; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; \"onUpdate:range\"?: ((...args: any[]) => any) | undefined; \"onUpdate:rowsCount\"?: ((...args: any[]) => any) | undefined; \"onUpdate:loading\"?: ((...args: any[]) => any) | undefined; \"onClick:row\"?: ((...args: any[]) => any) | undefined; }>, { props: LooseRequired<Readonly<ExtractPropTypes<{ loadMode: { type: PropType<\"client\" | \"server\">; required: false; default: string; }; modelValue: { type: PropType<string[]>; required: false; default: () => never[]; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; \"onUpdate:range\"?: ((...args: any[]) => any) | undefined; \"onUpdate:rowsCount\"?: ((...args: any[]) => any) | undefined; \"onUpdate:loading\"?: ((...args: any[]) => any) | undefined; \"onClick:row\"?: ((...args: any[]) => any) | undefined; }> & {}>; table: Ref<{ scrollToIndex: (index: number) => Promise<void>; } | null, { scrollToIndex: (index: number) => Promise<void>; } | { scrollToIndex: (index: number) => Promise<void>; } | null>; headers: ComputedRef<FSDataTableColumn[]>; items: ComputedRef<(DeviceOrganisationInfos | null)[]>; loading: ComputedRef<boolean>; search: Ref<string | null, string | null>; filters: ComputedRef<TableFilters>; sortBy: Ref<{ key: string | null; order: \"asc\" | \"desc\" | null; } | null, FSDataTableOrder | { key: string | null; order: \"asc\" | \"desc\" | null; } | null>; onSearch: (value: string | null) => Promise<void>; onFilters: (value: TableFilters) => Promise<void>; onSortBy: (value: FSDataTableOrder | null) => Promise<void>; onRange: (range: VirtualRange) => Promise<void>; onSelectAll: (value: unknown) => Promise<void>; deviceAt: (index: number) => DeviceOrganisationInfos | null; scrollToIndex: (index: number) => Promise<void>; }, {}, {}, {}, { modelValue: string[]; loadMode: \"client\" | \"server\"; }> | null",
               "schema": [
                 "null",
                 {
                   "kind": "object",
-                  "type": "CreateComponentPublicInstanceWithMixins<ToResolvedProps<ExtractPropTypes<{ loadMode: { type: PropType<\"client\" | \"server\">; required: false; default: string; }; }>, (\"update:range\" | \"update:rowsCount\" | \"update:loading\")[]>, { table: Ref<{ scrollToIndex: (index: number) => Promise<void>; } | null, { scrollToIndex: (index: number) => Promise<void>; } | { scrollToIndex: (index: number) => Promise<void>; } | null>; headers: ComputedRef<FSDataTableColumn[]>; items: ComputedRef<(DeviceOrganisationInfos | null)[]>; loading: ComputedRef<boolean>; search: Ref<string | null, string | null>; filters: ComputedRef<TableFilters>; sortBy: Ref<{ key: string | null; order: \"asc\" | \"desc\" | null; } | null, FSDataTableOrder | { key: string | null; order: \"asc\" | \"desc\" | null; } | null>; onSearch: (value: string | null) => Promise<void>; onFilters: (value: TableFilters) => Promise<void>; onSortBy: (value: FSDataTableOrder | null) => Promise<void>; onRange: (range: VirtualRange) => Promise<void>; scrollToIndex: (index: number) => Promise<void>; }, {}, {}, {}, ComponentOptionsMixin, ComponentOptionsMixin, (\"update:range\" | \"update:rowsCount\" | \"update:loading\")[], PublicProps, { loadMode: \"client\" | \"server\"; }, true, {}, {}, GlobalComponents, GlobalDirectives, string, {}, any, ComponentProvideOptions, OptionTypesType<{}, {}, {}, {}, {}, {}>, Readonly<ExtractPropTypes<{ loadMode: { type: PropType<\"client\" | \"server\">; required: false; default: string; }; }>> & Readonly<{ \"onUpdate:range\"?: ((...args: any[]) => any) | undefined; \"onUpdate:rowsCount\"?: ((...args: any[]) => any) | undefined; \"onUpdate:loading\"?: ((...args: any[]) => any) | undefined; }>, { table: Ref<{ scrollToIndex: (index: number) => Promise<void>; } | null, { scrollToIndex: (index: number) => Promise<void>; } | { scrollToIndex: (index: number) => Promise<void>; } | null>; headers: ComputedRef<FSDataTableColumn[]>; items: ComputedRef<(DeviceOrganisationInfos | null)[]>; loading: ComputedRef<boolean>; search: Ref<string | null, string | null>; filters: ComputedRef<TableFilters>; sortBy: Ref<{ key: string | null; order: \"asc\" | \"desc\" | null; } | null, FSDataTableOrder | { key: string | null; order: \"asc\" | \"desc\" | null; } | null>; onSearch: (value: string | null) => Promise<void>; onFilters: (value: TableFilters) => Promise<void>; onSortBy: (value: FSDataTableOrder | null) => Promise<void>; onRange: (range: VirtualRange) => Promise<void>; scrollToIndex: (index: number) => Promise<void>; }, {}, {}, {}, { loadMode: \"client\" | \"server\"; }>"
+                  "type": "CreateComponentPublicInstanceWithMixins<ToResolvedProps<ExtractPropTypes<{ loadMode: { type: PropType<\"client\" | \"server\">; required: false; default: string; }; modelValue: { type: PropType<string[]>; required: false; default: () => never[]; }; }>, (\"update:modelValue\" | \"update:range\" | \"update:rowsCount\" | \"update:loading\" | \"click:row\")[]>, { props: LooseRequired<Readonly<ExtractPropTypes<{ loadMode: { type: PropType<\"client\" | \"server\">; required: false; default: string; }; modelValue: { type: PropType<string[]>; required: false; default: () => never[]; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; \"onUpdate:range\"?: ((...args: any[]) => any) | undefined; \"onUpdate:rowsCount\"?: ((...args: any[]) => any) | undefined; \"onUpdate:loading\"?: ((...args: any[]) => any) | undefined; \"onClick:row\"?: ((...args: any[]) => any) | undefined; }> & {}>; table: Ref<{ scrollToIndex: (index: number) => Promise<void>; } | null, { scrollToIndex: (index: number) => Promise<void>; } | { scrollToIndex: (index: number) => Promise<void>; } | null>; headers: ComputedRef<FSDataTableColumn[]>; items: ComputedRef<(DeviceOrganisationInfos | null)[]>; loading: ComputedRef<boolean>; search: Ref<string | null, string | null>; filters: ComputedRef<TableFilters>; sortBy: Ref<{ key: string | null; order: \"asc\" | \"desc\" | null; } | null, FSDataTableOrder | { key: string | null; order: \"asc\" | \"desc\" | null; } | null>; onSearch: (value: string | null) => Promise<void>; onFilters: (value: TableFilters) => Promise<void>; onSortBy: (value: FSDataTableOrder | null) => Promise<void>; onRange: (range: VirtualRange) => Promise<void>; onSelectAll: (value: unknown) => Promise<void>; deviceAt: (index: number) => DeviceOrganisationInfos | null; scrollToIndex: (index: number) => Promise<void>; }, {}, {}, {}, ComponentOptionsMixin, ComponentOptionsMixin, (\"update:modelValue\" | \"update:range\" | \"update:rowsCount\" | \"update:loading\" | \"click:row\")[], PublicProps, { modelValue: string[]; loadMode: \"client\" | \"server\"; }, true, {}, {}, GlobalComponents, GlobalDirectives, string, {}, any, ComponentProvideOptions, OptionTypesType<{}, {}, {}, {}, {}, {}>, Readonly<ExtractPropTypes<{ loadMode: { type: PropType<\"client\" | \"server\">; required: false; default: string; }; modelValue: { type: PropType<string[]>; required: false; default: () => never[]; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; \"onUpdate:range\"?: ((...args: any[]) => any) | undefined; \"onUpdate:rowsCount\"?: ((...args: any[]) => any) | undefined; \"onUpdate:loading\"?: ((...args: any[]) => any) | undefined; \"onClick:row\"?: ((...args: any[]) => any) | undefined; }>, { props: LooseRequired<Readonly<ExtractPropTypes<{ loadMode: { type: PropType<\"client\" | \"server\">; required: false; default: string; }; modelValue: { type: PropType<string[]>; required: false; default: () => never[]; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; \"onUpdate:range\"?: ((...args: any[]) => any) | undefined; \"onUpdate:rowsCount\"?: ((...args: any[]) => any) | undefined; \"onUpdate:loading\"?: ((...args: any[]) => any) | undefined; \"onClick:row\"?: ((...args: any[]) => any) | undefined; }> & {}>; table: Ref<{ scrollToIndex: (index: number) => Promise<void>; } | null, { scrollToIndex: (index: number) => Promise<void>; } | { scrollToIndex: (index: number) => Promise<void>; } | null>; headers: ComputedRef<FSDataTableColumn[]>; items: ComputedRef<(DeviceOrganisationInfos | null)[]>; loading: ComputedRef<boolean>; search: Ref<string | null, string | null>; filters: ComputedRef<TableFilters>; sortBy: Ref<{ key: string | null; order: \"asc\" | \"desc\" | null; } | null, FSDataTableOrder | { key: string | null; order: \"asc\" | \"desc\" | null; } | null>; onSearch: (value: string | null) => Promise<void>; onFilters: (value: TableFilters) => Promise<void>; onSortBy: (value: FSDataTableOrder | null) => Promise<void>; onRange: (range: VirtualRange) => Promise<void>; onSelectAll: (value: unknown) => Promise<void>; deviceAt: (index: number) => DeviceOrganisationInfos | null; scrollToIndex: (index: number) => Promise<void>; }, {}, {}, {}, { modelValue: string[]; loadMode: \"client\" | \"server\"; }>"
                 }
               ]
             },
@@ -327,6 +327,49 @@
             "description": "",
             "tags": [],
             "schema": "number",
+            "declarations": []
+          },
+          {
+            "name": "nextToMiddleIndex",
+            "type": "number",
+            "description": "",
+            "tags": [],
+            "schema": "number",
+            "declarations": []
+          },
+          {
+            "name": "selected",
+            "type": "string[]",
+            "description": "",
+            "tags": [],
+            "schema": {
+              "kind": "array",
+              "type": "string[]"
+            },
+            "declarations": []
+          },
+          {
+            "name": "selectedCount",
+            "type": "string",
+            "description": "",
+            "tags": [],
+            "schema": "string",
+            "declarations": []
+          },
+          {
+            "name": "clickedRow",
+            "type": "string",
+            "description": "",
+            "tags": [],
+            "schema": "string",
+            "declarations": []
+          },
+          {
+            "name": "notification",
+            "type": "string",
+            "description": "",
+            "tags": [],
+            "schema": "string",
             "declarations": []
           },
           {
@@ -470,6 +513,50 @@
               "type": "(isLoading: boolean): void"
             },
             "declarations": []
+          },
+          {
+            "name": "onClickRow",
+            "type": "(device: DeviceOrganisationInfos) => void",
+            "description": "",
+            "tags": [],
+            "schema": {
+              "kind": "event",
+              "type": "(device: DeviceOrganisationInfos): void"
+            },
+            "declarations": []
+          },
+          {
+            "name": "renameAt",
+            "type": "(index: number) => void",
+            "description": "",
+            "tags": [],
+            "schema": {
+              "kind": "event",
+              "type": "(index: number): void"
+            },
+            "declarations": []
+          },
+          {
+            "name": "create",
+            "type": "() => void",
+            "description": "",
+            "tags": [],
+            "schema": {
+              "kind": "event",
+              "type": "(): void"
+            },
+            "declarations": []
+          },
+          {
+            "name": "removeAt",
+            "type": "(index: number) => void",
+            "description": "",
+            "tags": [],
+            "schema": {
+              "kind": "event",
+              "type": "(index: number): void"
+            },
+            "declarations": []
           }
         ],
         "sourceFiles": "src/stories/shared/lists/simulator/examples/VirtualTableSimulator.vue"
@@ -497,11 +584,11 @@
           "description": "",
           "type": {
             "name": "other",
-            "value": "CreateComponentPublicInstanceWithMixins<ToResolvedProps<ExtractPropTypes<{ loadMode: { type: PropType<\"client\" | \"server\">; required: false; default: string; }; }>, (\"update:range\" | \"update:rowsCount\" | \"update:loading\")[]>, { table: Ref<{ scrollToIndex: (index: number) => Promise<void>; } | null, { scrollToIndex: (index: number) => Promise<void>; } | { scrollToIndex: (index: number) => Promise<void>; } | null>; headers: ComputedRef<FSDataTableColumn[]>; items: ComputedRef<(DeviceOrganisationInfos | null)[]>; loading: ComputedRef<boolean>; search: Ref<string | null, string | null>; filters: ComputedRef<TableFilters>; sortBy: Ref<{ key: string | null; order: \"asc\" | \"desc\" | null; } | null, FSDataTableOrder | { key: string | null; order: \"asc\" | \"desc\" | null; } | null>; onSearch: (value: string | null) => Promise<void>; onFilters: (value: TableFilters) => Promise<void>; onSortBy: (value: FSDataTableOrder | null) => Promise<void>; onRange: (range: VirtualRange) => Promise<void>; scrollToIndex: (index: number) => Promise<void>; }, {}, {}, {}, ComponentOptionsMixin, ComponentOptionsMixin, (\"update:range\" | \"update:rowsCount\" | \"update:loading\")[], PublicProps, { loadMode: \"client\" | \"server\"; }, true, {}, {}, GlobalComponents, GlobalDirectives, string, {}, any, ComponentProvideOptions, OptionTypesType<{}, {}, {}, {}, {}, {}>, Readonly<ExtractPropTypes<{ loadMode: { type: PropType<\"client\" | \"server\">; required: false; default: string; }; }>> & Readonly<{ \"onUpdate:range\"?: ((...args: any[]) => any) | undefined; \"onUpdate:rowsCount\"?: ((...args: any[]) => any) | undefined; \"onUpdate:loading\"?: ((...args: any[]) => any) | undefined; }>, { table: Ref<{ scrollToIndex: (index: number) => Promise<void>; } | null, { scrollToIndex: (index: number) => Promise<void>; } | { scrollToIndex: (index: number) => Promise<void>; } | null>; headers: ComputedRef<FSDataTableColumn[]>; items: ComputedRef<(DeviceOrganisationInfos | null)[]>; loading: ComputedRef<boolean>; search: Ref<string | null, string | null>; filters: ComputedRef<TableFilters>; sortBy: Ref<{ key: string | null; order: \"asc\" | \"desc\" | null; } | null, FSDataTableOrder | { key: string | null; order: \"asc\" | \"desc\" | null; } | null>; onSearch: (value: string | null) => Promise<void>; onFilters: (value: TableFilters) => Promise<void>; onSortBy: (value: FSDataTableOrder | null) => Promise<void>; onRange: (range: VirtualRange) => Promise<void>; scrollToIndex: (index: number) => Promise<void>; }, {}, {}, {}, { loadMode: \"client\" | \"server\"; }> | null"
+            "value": "CreateComponentPublicInstanceWithMixins<ToResolvedProps<ExtractPropTypes<{ loadMode: { type: PropType<\"client\" | \"server\">; required: false; default: string; }; modelValue: { type: PropType<string[]>; required: false; default: () => never[]; }; }>, (\"update:modelValue\" | \"update:range\" | \"update:rowsCount\" | \"update:loading\" | \"click:row\")[]>, { props: LooseRequired<Readonly<ExtractPropTypes<{ loadMode: { type: PropType<\"client\" | \"server\">; required: false; default: string; }; modelValue: { type: PropType<string[]>; required: false; default: () => never[]; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; \"onUpdate:range\"?: ((...args: any[]) => any) | undefined; \"onUpdate:rowsCount\"?: ((...args: any[]) => any) | undefined; \"onUpdate:loading\"?: ((...args: any[]) => any) | undefined; \"onClick:row\"?: ((...args: any[]) => any) | undefined; }> & {}>; table: Ref<{ scrollToIndex: (index: number) => Promise<void>; } | null, { scrollToIndex: (index: number) => Promise<void>; } | { scrollToIndex: (index: number) => Promise<void>; } | null>; headers: ComputedRef<FSDataTableColumn[]>; items: ComputedRef<(DeviceOrganisationInfos | null)[]>; loading: ComputedRef<boolean>; search: Ref<string | null, string | null>; filters: ComputedRef<TableFilters>; sortBy: Ref<{ key: string | null; order: \"asc\" | \"desc\" | null; } | null, FSDataTableOrder | { key: string | null; order: \"asc\" | \"desc\" | null; } | null>; onSearch: (value: string | null) => Promise<void>; onFilters: (value: TableFilters) => Promise<void>; onSortBy: (value: FSDataTableOrder | null) => Promise<void>; onRange: (range: VirtualRange) => Promise<void>; onSelectAll: (value: unknown) => Promise<void>; deviceAt: (index: number) => DeviceOrganisationInfos | null; scrollToIndex: (index: number) => Promise<void>; }, {}, {}, {}, ComponentOptionsMixin, ComponentOptionsMixin, (\"update:modelValue\" | \"update:range\" | \"update:rowsCount\" | \"update:loading\" | \"click:row\")[], PublicProps, { modelValue: string[]; loadMode: \"client\" | \"server\"; }, true, {}, {}, GlobalComponents, GlobalDirectives, string, {}, any, ComponentProvideOptions, OptionTypesType<{}, {}, {}, {}, {}, {}>, Readonly<ExtractPropTypes<{ loadMode: { type: PropType<\"client\" | \"server\">; required: false; default: string; }; modelValue: { type: PropType<string[]>; required: false; default: () => never[]; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; \"onUpdate:range\"?: ((...args: any[]) => any) | undefined; \"onUpdate:rowsCount\"?: ((...args: any[]) => any) | undefined; \"onUpdate:loading\"?: ((...args: any[]) => any) | undefined; \"onClick:row\"?: ((...args: any[]) => any) | undefined; }>, { props: LooseRequired<Readonly<ExtractPropTypes<{ loadMode: { type: PropType<\"client\" | \"server\">; required: false; default: string; }; modelValue: { type: PropType<string[]>; required: false; default: () => never[]; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; \"onUpdate:range\"?: ((...args: any[]) => any) | undefined; \"onUpdate:rowsCount\"?: ((...args: any[]) => any) | undefined; \"onUpdate:loading\"?: ((...args: any[]) => any) | undefined; \"onClick:row\"?: ((...args: any[]) => any) | undefined; }> & {}>; table: Ref<{ scrollToIndex: (index: number) => Promise<void>; } | null, { scrollToIndex: (index: number) => Promise<void>; } | { scrollToIndex: (index: number) => Promise<void>; } | null>; headers: ComputedRef<FSDataTableColumn[]>; items: ComputedRef<(DeviceOrganisationInfos | null)[]>; loading: ComputedRef<boolean>; search: Ref<string | null, string | null>; filters: ComputedRef<TableFilters>; sortBy: Ref<{ key: string | null; order: \"asc\" | \"desc\" | null; } | null, FSDataTableOrder | { key: string | null; order: \"asc\" | \"desc\" | null; } | null>; onSearch: (value: string | null) => Promise<void>; onFilters: (value: TableFilters) => Promise<void>; onSortBy: (value: FSDataTableOrder | null) => Promise<void>; onRange: (range: VirtualRange) => Promise<void>; onSelectAll: (value: unknown) => Promise<void>; deviceAt: (index: number) => DeviceOrganisationInfos | null; scrollToIndex: (index: number) => Promise<void>; }, {}, {}, {}, { modelValue: string[]; loadMode: \"client\" | \"server\"; }> | null"
           },
           "table": {
             "type": {
-              "summary": "CreateComponentPublicInstanceWithMixins<ToResolvedProps<ExtractPropTypes<{ loadMode: { type: PropType<\"client\" | \"server\">; required: false; default: string; }; }>, (\"update:range\" | \"update:rowsCount\" | \"update:loading\")[]>, { table: Ref<{ scrollToIndex: (index: number) => Promise<void>; } | null, { scrollToIndex: (index: number) => Promise<void>; } | { scrollToIndex: (index: number) => Promise<void>; } | null>; headers: ComputedRef<FSDataTableColumn[]>; items: ComputedRef<(DeviceOrganisationInfos | null)[]>; loading: ComputedRef<boolean>; search: Ref<string | null, string | null>; filters: ComputedRef<TableFilters>; sortBy: Ref<{ key: string | null; order: \"asc\" | \"desc\" | null; } | null, FSDataTableOrder | { key: string | null; order: \"asc\" | \"desc\" | null; } | null>; onSearch: (value: string | null) => Promise<void>; onFilters: (value: TableFilters) => Promise<void>; onSortBy: (value: FSDataTableOrder | null) => Promise<void>; onRange: (range: VirtualRange) => Promise<void>; scrollToIndex: (index: number) => Promise<void>; }, {}, {}, {}, ComponentOptionsMixin, ComponentOptionsMixin, (\"update:range\" | \"update:rowsCount\" | \"update:loading\")[], PublicProps, { loadMode: \"client\" | \"server\"; }, true, {}, {}, GlobalComponents, GlobalDirectives, string, {}, any, ComponentProvideOptions, OptionTypesType<{}, {}, {}, {}, {}, {}>, Readonly<ExtractPropTypes<{ loadMode: { type: PropType<\"client\" | \"server\">; required: false; default: string; }; }>> & Readonly<{ \"onUpdate:range\"?: ((...args: any[]) => any); \"onUpdate:rowsCount\"?: ((...args: any[]) => any) | undefined; \"onUpdate:loading\"?: ((...args: any[]) => any) | undefined; }>, { table: Ref<{ scrollToIndex: (index: number) => Promise<void>; } | null, { scrollToIndex: (index: number) => Promise<void>; } | { scrollToIndex: (index: number) => Promise<void>; } | null>; headers: ComputedRef<FSDataTableColumn[]>; items: ComputedRef<(DeviceOrganisationInfos | null)[]>; loading: ComputedRef<boolean>; search: Ref<string | null, string | null>; filters: ComputedRef<TableFilters>; sortBy: Ref<{ key: string | null; order: \"asc\" | \"desc\" | null; } | null, FSDataTableOrder | { key: string | null; order: \"asc\" | \"desc\" | null; } | null>; onSearch: (value: string | null) => Promise<void>; onFilters: (value: TableFilters) => Promise<void>; onSortBy: (value: FSDataTableOrder | null) => Promise<void>; onRange: (range: VirtualRange) => Promise<void>; scrollToIndex: (index: number) => Promise<void>; }, {}, {}, {}, { loadMode: \"client\" | \"server\"; }> | null"
+              "summary": "CreateComponentPublicInstanceWithMixins<ToResolvedProps<ExtractPropTypes<{ loadMode: { type: PropType<\"client\" | \"server\">; required: false; default: string; }; modelValue: { type: PropType<string[]>; required: false; default: () => never[]; }; }>, (\"update:modelValue\" | \"update:range\" | \"update:rowsCount\" | \"update:loading\" | \"click:row\")[]>, { props: LooseRequired<Readonly<ExtractPropTypes<{ loadMode: { type: PropType<\"client\" | \"server\">; required: false; default: string; }; modelValue: { type: PropType<string[]>; required: false; default: () => never[]; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any); \"onUpdate:range\"?: ((...args: any[]) => any) | undefined; \"onUpdate:rowsCount\"?: ((...args: any[]) => any) | undefined; \"onUpdate:loading\"?: ((...args: any[]) => any) | undefined; \"onClick:row\"?: ((...args: any[]) => any) | undefined; }> & {}>; table: Ref<{ scrollToIndex: (index: number) => Promise<void>; } | null, { scrollToIndex: (index: number) => Promise<void>; } | { scrollToIndex: (index: number) => Promise<void>; } | null>; headers: ComputedRef<FSDataTableColumn[]>; items: ComputedRef<(DeviceOrganisationInfos | null)[]>; loading: ComputedRef<boolean>; search: Ref<string | null, string | null>; filters: ComputedRef<TableFilters>; sortBy: Ref<{ key: string | null; order: \"asc\" | \"desc\" | null; } | null, FSDataTableOrder | { key: string | null; order: \"asc\" | \"desc\" | null; } | null>; onSearch: (value: string | null) => Promise<void>; onFilters: (value: TableFilters) => Promise<void>; onSortBy: (value: FSDataTableOrder | null) => Promise<void>; onRange: (range: VirtualRange) => Promise<void>; onSelectAll: (value: unknown) => Promise<void>; deviceAt: (index: number) => DeviceOrganisationInfos | null; scrollToIndex: (index: number) => Promise<void>; }, {}, {}, {}, ComponentOptionsMixin, ComponentOptionsMixin, (\"update:modelValue\" | \"update:range\" | \"update:rowsCount\" | \"update:loading\" | \"click:row\")[], PublicProps, { modelValue: string[]; loadMode: \"client\" | \"server\"; }, true, {}, {}, GlobalComponents, GlobalDirectives, string, {}, any, ComponentProvideOptions, OptionTypesType<{}, {}, {}, {}, {}, {}>, Readonly<ExtractPropTypes<{ loadMode: { type: PropType<\"client\" | \"server\">; required: false; default: string; }; modelValue: { type: PropType<string[]>; required: false; default: () => never[]; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; \"onUpdate:range\"?: ((...args: any[]) => any) | undefined; \"onUpdate:rowsCount\"?: ((...args: any[]) => any) | undefined; \"onUpdate:loading\"?: ((...args: any[]) => any) | undefined; \"onClick:row\"?: ((...args: any[]) => any) | undefined; }>, { props: LooseRequired<Readonly<ExtractPropTypes<{ loadMode: { type: PropType<\"client\" | \"server\">; required: false; default: string; }; modelValue: { type: PropType<string[]>; required: false; default: () => never[]; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; \"onUpdate:range\"?: ((...args: any[]) => any) | undefined; \"onUpdate:rowsCount\"?: ((...args: any[]) => any) | undefined; \"onUpdate:loading\"?: ((...args: any[]) => any) | undefined; \"onClick:row\"?: ((...args: any[]) => any) | undefined; }> & {}>; table: Ref<{ scrollToIndex: (index: number) => Promise<void>; } | null, { scrollToIndex: (index: number) => Promise<void>; } | { scrollToIndex: (index: number) => Promise<void>; } | null>; headers: ComputedRef<FSDataTableColumn[]>; items: ComputedRef<(DeviceOrganisationInfos | null)[]>; loading: ComputedRef<boolean>; search: Ref<string | null, string | null>; filters: ComputedRef<TableFilters>; sortBy: Ref<{ key: string | null; order: \"asc\" | \"desc\" | null; } | null, FSDataTableOrder | { key: string | null; order: \"asc\" | \"desc\" | null; } | null>; onSearch: (value: string | null) => Promise<void>; onFilters: (value: TableFilters) => Promise<void>; onSortBy: (value: FSDataTableOrder | null) => Promise<void>; onRange: (range: VirtualRange) => Promise<void>; onSelectAll: (value: unknown) => Promise<void>; deviceAt: (index: number) => DeviceOrganisationInfos | null; scrollToIndex: (index: number) => Promise<void>; }, {}, {}, {}, { modelValue: string[]; loadMode: \"client\" | \"server\"; }> | null"
             },
             "category": "exposed"
           },
@@ -570,6 +657,91 @@
           "table": {
             "type": {
               "summary": "number"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "nextToMiddleIndex": {
+          "name": "nextToMiddleIndex",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "selected": {
+          "name": "selected",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "string[]"
+          },
+          "table": {
+            "type": {
+              "summary": "string[]"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "selectedCount": {
+          "name": "selectedCount",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "clickedRow": {
+          "name": "clickedRow",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "notification": {
+          "name": "notification",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
             },
             "category": "exposed"
           },
@@ -814,9 +986,77 @@
           "control": {
             "disable": true
           }
+        },
+        "onClickRow": {
+          "name": "onClickRow",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "(device: DeviceOrganisationInfos) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(device: DeviceOrganisationInfos) => void"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "renameAt": {
+          "name": "renameAt",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "(index: number) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(index: number) => void"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "create": {
+          "name": "create",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "() => void"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "removeAt": {
+          "name": "removeAt",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "(index: number) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(index: number) => void"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
         }
       },
-      "apiDescription": "## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type VirtualTableSimulatorExposed = {\n  network: SimulatedNetwork;\n  list: CreateComponentPublicInstanceWithMixins<ToResolvedProps<ExtractPropTypes<{ loadMode: { type: PropType<\"client\" | \"server\">; required: false; default: string; }; }>, (\"update:range\" | \"update:rowsCount\" | \"update:loading\")[]>, { table: Ref<{ scrollToIndex: (index: number) => Promise<void>; } | null, { scrollToIndex: (index: number) => Promise<void>; } | { scrollToIndex: (index: number) => Promise<void>; } | null>; headers: ComputedRef<FSDataTableColumn[]>; items: ComputedRef<(DeviceOrganisationInfos | null)[]>; loading: ComputedRef<boolean>; search: Ref<string | null, string | null>; filters: ComputedRef<TableFilters>; sortBy: Ref<{ key: string | null; order: \"asc\" | \"desc\" | null; } | null, FSDataTableOrder | { key: string | null; order: \"asc\" | \"desc\" | null; } | null>; onSearch: (value: string | null) => Promise<void>; onFilters: (value: TableFilters) => Promise<void>; onSortBy: (value: FSDataTableOrder | null) => Promise<void>; onRange: (range: VirtualRange) => Promise<void>; scrollToIndex: (index: number) => Promise<void>; }, {}, {}, {}, ComponentOptionsMixin, ComponentOptionsMixin, (\"update:range\" | \"update:rowsCount\" | \"update:loading\")[], PublicProps, { loadMode: \"client\" | \"server\"; }, true, {}, {}, GlobalComponents, GlobalDirectives, string, {}, any, ComponentProvideOptions, OptionTypesType<{}, {}, {}, {}, {}, {}>, Readonly<ExtractPropTypes<{ loadMode: { type: PropType<\"client\" | \"server\">; required: false; default: string; }; }>> & Readonly<{ \"onUpdate:range\"?: ((...args: any[]) => any) | undefined; \"onUpdate:rowsCount\"?: ((...args: any[]) => any) | undefined; \"onUpdate:loading\"?: ((...args: any[]) => any) | undefined; }>, { table: Ref<{ scrollToIndex: (index: number) => Promise<void>; } | null, { scrollToIndex: (index: number) => Promise<void>; } | { scrollToIndex: (index: number) => Promise<void>; } | null>; headers: ComputedRef<FSDataTableColumn[]>; items: ComputedRef<(DeviceOrganisationInfos | null)[]>; loading: ComputedRef<boolean>; search: Ref<string | null, string | null>; filters: ComputedRef<TableFilters>; sortBy: Ref<{ key: string | null; order: \"asc\" | \"desc\" | null; } | null, FSDataTableOrder | { key: string | null; order: \"asc\" | \"desc\" | null; } | null>; onSearch: (value: string | null) => Promise<void>; onFilters: (value: TableFilters) => Promise<void>; onSortBy: (value: FSDataTableOrder | null) => Promise<void>; onRange: (range: VirtualRange) => Promise<void>; scrollToIndex: (index: number) => Promise<void>; }, {}, {}, {}, { loadMode: \"client\" | \"server\"; }> | null;\n  loadMode: \"client\" | \"server\";\n  run: number;\n  lastIndex: number;\n  middleIndex: number;\n  tableState: string;\n  renderedRows: string;\n  requestsCount: string;\n  cancelledCount: string;\n  log: { id: number; text: string; }[];\n  start: (mode: \"client\" | \"server\", count: number) => void;\n  setNetwork: (value: SimulatedNetwork) => void;\n  addDevices: (count: number) => void;\n  goTo: (index: number) => Promise<void>;\n  scrollDown: () => void;\n  dragToEnd: () => void;\n  onRange: (range: VirtualRange) => void;\n  onRowsCount: (count: number) => void;\n  onLoading: (isLoading: boolean) => void;\n}\n```",
+      "apiDescription": "## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type VirtualTableSimulatorExposed = {\n  network: SimulatedNetwork;\n  list: CreateComponentPublicInstanceWithMixins<ToResolvedProps<ExtractPropTypes<{ loadMode: { type: PropType<\"client\" | \"server\">; required: false; default: string; }; modelValue: { type: PropType<string[]>; required: false; default: () => never[]; }; }>, (\"update:modelValue\" | \"update:range\" | \"update:rowsCount\" | \"update:loading\" | \"click:row\")[]>, { props: LooseRequired<Readonly<ExtractPropTypes<{ loadMode: { type: PropType<\"client\" | \"server\">; required: false; default: string; }; modelValue: { type: PropType<string[]>; required: false; default: () => never[]; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; \"onUpdate:range\"?: ((...args: any[]) => any) | undefined; \"onUpdate:rowsCount\"?: ((...args: any[]) => any) | undefined; \"onUpdate:loading\"?: ((...args: any[]) => any) | undefined; \"onClick:row\"?: ((...args: any[]) => any) | undefined; }> & {}>; table: Ref<{ scrollToIndex: (index: number) => Promise<void>; } | null, { scrollToIndex: (index: number) => Promise<void>; } | { scrollToIndex: (index: number) => Promise<void>; } | null>; headers: ComputedRef<FSDataTableColumn[]>; items: ComputedRef<(DeviceOrganisationInfos | null)[]>; loading: ComputedRef<boolean>; search: Ref<string | null, string | null>; filters: ComputedRef<TableFilters>; sortBy: Ref<{ key: string | null; order: \"asc\" | \"desc\" | null; } | null, FSDataTableOrder | { key: string | null; order: \"asc\" | \"desc\" | null; } | null>; onSearch: (value: string | null) => Promise<void>; onFilters: (value: TableFilters) => Promise<void>; onSortBy: (value: FSDataTableOrder | null) => Promise<void>; onRange: (range: VirtualRange) => Promise<void>; onSelectAll: (value: unknown) => Promise<void>; deviceAt: (index: number) => DeviceOrganisationInfos | null; scrollToIndex: (index: number) => Promise<void>; }, {}, {}, {}, ComponentOptionsMixin, ComponentOptionsMixin, (\"update:modelValue\" | \"update:range\" | \"update:rowsCount\" | \"update:loading\" | \"click:row\")[], PublicProps, { modelValue: string[]; loadMode: \"client\" | \"server\"; }, true, {}, {}, GlobalComponents, GlobalDirectives, string, {}, any, ComponentProvideOptions, OptionTypesType<{}, {}, {}, {}, {}, {}>, Readonly<ExtractPropTypes<{ loadMode: { type: PropType<\"client\" | \"server\">; required: false; default: string; }; modelValue: { type: PropType<string[]>; required: false; default: () => never[]; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; \"onUpdate:range\"?: ((...args: any[]) => any) | undefined; \"onUpdate:rowsCount\"?: ((...args: any[]) => any) | undefined; \"onUpdate:loading\"?: ((...args: any[]) => any) | undefined; \"onClick:row\"?: ((...args: any[]) => any) | undefined; }>, { props: LooseRequired<Readonly<ExtractPropTypes<{ loadMode: { type: PropType<\"client\" | \"server\">; required: false; default: string; }; modelValue: { type: PropType<string[]>; required: false; default: () => never[]; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; \"onUpdate:range\"?: ((...args: any[]) => any) | undefined; \"onUpdate:rowsCount\"?: ((...args: any[]) => any) | undefined; \"onUpdate:loading\"?: ((...args: any[]) => any) | undefined; \"onClick:row\"?: ((...args: any[]) => any) | undefined; }> & {}>; table: Ref<{ scrollToIndex: (index: number) => Promise<void>; } | null, { scrollToIndex: (index: number) => Promise<void>; } | { scrollToIndex: (index: number) => Promise<void>; } | null>; headers: ComputedRef<FSDataTableColumn[]>; items: ComputedRef<(DeviceOrganisationInfos | null)[]>; loading: ComputedRef<boolean>; search: Ref<string | null, string | null>; filters: ComputedRef<TableFilters>; sortBy: Ref<{ key: string | null; order: \"asc\" | \"desc\" | null; } | null, FSDataTableOrder | { key: string | null; order: \"asc\" | \"desc\" | null; } | null>; onSearch: (value: string | null) => Promise<void>; onFilters: (value: TableFilters) => Promise<void>; onSortBy: (value: FSDataTableOrder | null) => Promise<void>; onRange: (range: VirtualRange) => Promise<void>; onSelectAll: (value: unknown) => Promise<void>; deviceAt: (index: number) => DeviceOrganisationInfos | null; scrollToIndex: (index: number) => Promise<void>; }, {}, {}, {}, { modelValue: string[]; loadMode: \"client\" | \"server\"; }> | null;\n  loadMode: \"client\" | \"server\";\n  run: number;\n  lastIndex: number;\n  middleIndex: number;\n  nextToMiddleIndex: number;\n  selected: string[];\n  selectedCount: string;\n  clickedRow: string;\n  notification: string;\n  tableState: string;\n  renderedRows: string;\n  requestsCount: string;\n  cancelledCount: string;\n  log: { id: number; text: string; }[];\n  start: (mode: \"client\" | \"server\", count: number) => void;\n  setNetwork: (value: SimulatedNetwork) => void;\n  addDevices: (count: number) => void;\n  goTo: (index: number) => Promise<void>;\n  scrollDown: () => void;\n  dragToEnd: () => void;\n  onRange: (range: VirtualRange) => void;\n  onRowsCount: (count: number) => void;\n  onLoading: (isLoading: boolean) => void;\n  onClickRow: (device: DeviceOrganisationInfos) => void;\n  renameAt: (index: number) => void;\n  create: () => void;\n  removeAt: (index: number) => void;\n}\n```",
       "renderer": "vue3"
     }
   }
