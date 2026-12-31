@@ -42,6 +42,11 @@
           :items="items"
           :pageMode="props.pageMode"
         />
+        <BenchmarkTable
+          v-else-if="props.kind === 'table'"
+          :implementation="props.implementation"
+          :items="items"
+        />
         <BenchmarkWrap
           v-else
           :implementation="props.implementation"
@@ -53,7 +58,7 @@
 </template>
 
 <script lang="ts">
-import { defineComponent, nextTick, onMounted, onUnmounted, ref, type PropType } from "vue";
+import { computed, defineComponent, nextTick, onMounted, onUnmounted, ref, type PropType } from "vue";
 
 import "vue-virtual-scroller/index.css";
 
@@ -66,6 +71,7 @@ import { benchmarkItems, type BenchmarkImplementation, type BenchmarkItem, type 
 import BenchmarkList from "./BenchmarkList.vue";
 import BenchmarkGrid from "./BenchmarkGrid.vue";
 import BenchmarkWrap from "./BenchmarkWrap.vue";
+import BenchmarkTable from "./BenchmarkTable.vue";
 
 // Une cellule rendue : le contenu de nos variantes, une cellule de FSVirtualGrid ou d'un tableau Vuetify.
 const CELL_SELECTOR = "[data-benchmark-cell], .fs-virtual-grid__cell, td";
@@ -84,6 +90,7 @@ export default defineComponent({
     BenchmarkList,
     BenchmarkGrid,
     BenchmarkWrap,
+    BenchmarkTable,
     FSButton,
     FSText,
     FSCol,
@@ -119,6 +126,9 @@ export default defineComponent({
     const items = ref<BenchmarkItem[]>([]);
     const generation = ref(0);
     const result = ref("");
+
+    // Une grille et une table ont des colonnes : chaque item a un champ par colonne.
+    const withColumns = computed((): boolean => props.kind === "grid" || props.kind === "table");
 
     // Toute la largeur : le FSCol parent aligne ses enfants à gauche, et une liste en positions absolues n'a pas de largeur propre.
     const rootStyle = { width: "100%" };
@@ -194,7 +204,7 @@ export default defineComponent({
     };
 
     const mount = async () => {
-      const data = benchmarkItems(props.count, 0, props.kind === "grid");
+      const data = benchmarkItems(props.count, 0, withColumns.value);
       return show("Mount", await measure(() => {
         items.value = data;
         mounted.value = true;
@@ -202,7 +212,7 @@ export default defineComponent({
     };
 
     const insertFirst = async () => {
-      const item = { ...benchmarkItems(1, 0, props.kind === "grid")[0], id: `new-${performance.now()}`, label: "New item" };
+      const item = { ...benchmarkItems(1, 0, withColumns.value)[0], id: `new-${performance.now()}`, label: "New item" };
       return show("Insert first", await measure(() => {
         items.value = [item, ...items.value];
       }));
@@ -210,7 +220,7 @@ export default defineComponent({
 
     const reload = async () => {
       generation.value++;
-      const data = benchmarkItems(props.count, generation.value, props.kind === "grid");
+      const data = benchmarkItems(props.count, generation.value, withColumns.value);
       return show("Reload", await measure(() => {
         items.value = data;
       }));

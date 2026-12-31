@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/vue3-vite";
-import { expect, waitFor } from "storybook/test";
+import { expect, screen, waitFor } from "storybook/test";
 
-import { verticalScroller } from "@/utils/visibility";
+import { untilClickable, verticalScroller } from "@/utils/visibility";
 
 import VirtualTableSimulator from "./examples/VirtualTableSimulator.vue";
 
@@ -63,9 +63,11 @@ export const FrontMode: Story = {
     await expect(await canvas.findByText("Device 2000")).toBeVisible();
     await expect(canvas.queryByText("Device 1")).toBeNull();
 
-    // Une seule requête, sans bloc, quel que soit le défilement.
-    await expect(canvas.getByText("Requests: 1")).toBeVisible();
+    // Une seule requête pour les équipements, sans bloc, quel que soit le défilement. L'autre charge les modèles, pour leur
+    // filtre.
+    await expect(canvas.getByText("Requests: 2")).toBeVisible();
     await expect(canvas.getByRole("log")).toHaveTextContent("GET everything: 2000 rows");
+    await expect(canvas.getByRole("log")).toHaveTextContent("GET /models: 2 models");
   }
 };
 
@@ -89,12 +91,12 @@ export const ServerMode: Story = {
     await waitFor(() => expect(log).toHaveTextContent("GET ?skip=49800&take=200: waiting"));
     await expect(await canvas.findByText("Device 50000")).toBeVisible();
     await expect(canvas.queryAllByRole("row", { busy: true })).toEqual([]);
-    await expect(canvas.getByText("Requests: 3")).toBeVisible();
+    await expect(canvas.getByText("Requests: 4")).toBeVisible();
 
     // De retour en haut, les premières lignes sont toujours là : rien n'est redemandé.
     await userEvent.click(canvas.getByRole("button", { name: "Go to the first row" }));
     await expect(await canvas.findByText("Device 1")).toBeVisible();
-    await expect(canvas.getByText("Requests: 3")).toBeVisible();
+    await expect(canvas.getByText("Requests: 4")).toBeVisible();
   }
 };
 
@@ -111,8 +113,8 @@ export const ServerReading: Story = {
       await nextFrame();
     }
     await expect(emptyRows).toBe(0);
-    // Les deux de l'ouverture, puis une tous les cent lignes, en avance.
-    await waitFor(() => expect(canvas.getByText("Requests: 5")).toBeVisible());
+    // Les deux de l'ouverture et celle des modèles, puis une tous les cent lignes, en avance.
+    await waitFor(() => expect(canvas.getByText("Requests: 6")).toBeVisible());
     await expect(canvas.getByRole("log")).toHaveTextContent("GET ?skip=400&take=100");
   }
 };
@@ -142,7 +144,7 @@ export const ServerSlow: Story = {
     await waitFor(() => expect(log).toHaveTextContent("GET ?skip=24800&take=400: cancelled"));
     await expect(await canvas.findByText("Device 50000", {}, { timeout: 8000 })).toBeVisible();
     await expect(canvas.getByText("Cancelled: 1")).toBeVisible();
-    await expect(canvas.getByText("Requests: 4")).toBeVisible();
+    await expect(canvas.getByText("Requests: 5")).toBeVisible();
   }
 };
 
@@ -170,7 +172,7 @@ export const ServerDown: Story = {
     await clickOn(canvas, userEvent, "Go to the middle");
     await waitFor(() => expect(log).toHaveTextContent("GET ?skip=24800&take=400: failed"), { timeout: 5000 });
     await expect(canvas.getAllByRole("row", { busy: true }).length).toBeGreaterThan(0);
-    await expect(canvas.getByText("Requests: 3")).toBeVisible();
+    await expect(canvas.getByText("Requests: 4")).toBeVisible();
 
     // Celles déjà reçues s'affichent toujours.
     await clickOn(canvas, userEvent, "Go to the first row");
@@ -210,6 +212,133 @@ export const ServerEmpty: Story = {
     await expect(canvas.getByRole("table")).toHaveAttribute("aria-busy", "true");
     await expect(canvas.queryByText("No data")).toBeNull();
     await expect(await canvas.findByText("No data")).toBeVisible();
+    await expect(canvas.getByText("Requests: 3")).toBeVisible();
+  }
+};
+
+// La recherche, le tri et les filtres se jouent avec les commandes de la table elle-même, comme le ferait l'utilisateur.
+
+// En mode front, la liste cherche, trie et filtre en mémoire : aucune requête de plus. La recherche porte sur les colonnes
+// de la table, et ramène en haut. Les valeurs d'un filtre sans `fixedFilters` sont lues dans les équipements.
+export const FrontSearchSortAndFilters: Story = {
+  play: async ({ canvas, userEvent }) => {
+    const table = canvas.getByRole("table");
+    await canvas.findByText("Device 1");
+    await userEvent.click(canvas.getByRole("button", { name: "Go to the last row" }));
+    await canvas.findByText("Device 2000");
+
+    // « Device 12 », de 120 à 129 et de 1200 à 1299.
+    await userEvent.type(canvas.getByRole("textbox"), "Device 12");
+    await waitFor(() => expect(table).toHaveAttribute("aria-rowcount", "112"));
+    await expect(await canvas.findByText("Device 12")).toBeVisible();
+
+    // Décroissant, dans l'ordre naturel : 1299 avant 129.
+    const sortByLabel = canvas.getByRole("button", { name: "Label" });
+    await userEvent.click(sortByLabel);
+    await userEvent.click(sortByLabel);
+    await waitFor(() => expect(shownDevices(canvas).slice(0, 3).map(({ label }) => label)).toEqual(["Device 1299", "Device 1298", "Device 1297"]));
+
+    await userEvent.click(canvas.getByRole("button", { name: "Manufacturer: All visible" }));
+    await userEvent.click(await untilClickable(await screen.findByRole("button", { name: "DCorp" })));
+    await userEvent.keyboard("{Escape}");
+    await waitFor(() => expect(table).toHaveAttribute("aria-rowcount", "40"));
+    await expect(shownDevices(canvas).slice(0, 3).map(({ label }) => label)).toEqual(["Device 1299", "Device 1296", "Device 1293"]);
+
+    // Les équipements et les modèles, chargés à l'ouverture : rien d'autre.
     await expect(canvas.getByText("Requests: 2")).toBeVisible();
+  }
+};
+
+// En mode serveur, une recherche part quand la frappe marque une pause. La liste demande les premières lignes et leur
+// nombre, avec la recherche, et garde l'ancienne liste jusqu'à leur arrivée ; la table revient en haut et annonce le
+// nombre de lignes trouvées (CA-7, CA-8).
+export const ServerSearch: Story = {
+  play: async ({ canvas, userEvent }) => {
+    const log = canvas.getByRole("log");
+    await openServerMode(canvas, userEvent);
+    const table = canvas.getByRole("table");
+    await userEvent.click(canvas.getByRole("button", { name: "Go to the middle" }));
+    await canvas.findByText("Device 25001");
+
+    // Pendant la frappe, rien ne part : la table revient en haut de la liste d'avant, qui ne charge rien.
+    await userEvent.type(canvas.getByRole("textbox"), "Device 12");
+    await expect(await canvas.findByText("Device 1")).toBeVisible();
+    await expect(table).toHaveAttribute("aria-busy", "false");
+    await expect(log).not.toHaveTextContent("search=");
+
+    // La recherche part : la liste d'avant reste affichée, et la table est en chargement jusqu'aux premières lignes trouvées.
+    await waitFor(() => expect(log).toHaveTextContent("GET ?search=Device+12&skip=0&take=200: waiting"), { timeout: 5000 });
+    await expect(table).toHaveAttribute("aria-busy", "true");
+    await expect(canvas.getByText("Device 1")).toBeVisible();
+    await waitFor(() => expect(log).toHaveTextContent("GET ?search=Device+12&skip=0&take=200: 200 rows"), { timeout: 5000 });
+    await waitFor(() => expect(log).toHaveTextContent("GET /count?search=Device+12: 1111"), { timeout: 5000 });
+    await waitFor(() => expect(table).toHaveAttribute("aria-rowcount", "1112"));
+    await expect(table).toHaveAttribute("aria-busy", "false");
+    const firstRow = await canvas.findByText("Device 12");
+    await expect(firstRow).toBeVisible();
+    await expect(scrollableRows(firstRow)).toBe(1112);
+    // Une seule recherche pour toute la frappe : ses lignes et leur nombre.
+    await expect(log.textContent?.match(/search=/g)).toHaveLength(2);
+  }
+};
+
+// Une recherche sans résultat : « No data », mais seulement quand la réponse est arrivée.
+export const ServerSearchWithoutResult: Story = {
+  play: async ({ canvas, userEvent }) => {
+    const log = canvas.getByRole("log");
+    await openServerMode(canvas, userEvent);
+
+    await userEvent.type(canvas.getByRole("textbox"), "Pump");
+    await expect(canvas.queryByText("No data")).toBeNull();
+    await waitFor(() => expect(log).toHaveTextContent("GET ?search=Pump&skip=0&take=200: 0 rows"), { timeout: 5000 });
+    await expect(await canvas.findByText("No data")).toBeVisible();
+  }
+};
+
+// Un tri ou un filtre part tout de suite. Le tri ne change pas le nombre de lignes : seul le filtre le redemande. Les
+// valeurs du filtre des modèles viennent de la liste, qui les a chargées à part, et l'API reçoit les modèles gardés
+// (CA-7).
+export const ServerSortAndFilters: Story = {
+  play: async ({ canvas, userEvent }) => {
+    const log = canvas.getByRole("log");
+    await openServerMode(canvas, userEvent);
+    const table = canvas.getByRole("table");
+    await userEvent.click(canvas.getByRole("button", { name: "Go to the middle" }));
+    await canvas.findByText("Device 25001");
+
+    const sortByLabel = canvas.getByRole("button", { name: "Label" });
+    await userEvent.click(sortByLabel);
+    await userEvent.click(sortByLabel);
+    await waitFor(() => expect(log).toHaveTextContent("GET ?sortBy=label&sortDesc=true&skip=0&take=200: 200 rows"), { timeout: 5000 });
+    await expect(await canvas.findByText("Device 50000")).toBeVisible();
+    await expect(canvas.getAllByRole("columnheader")[0]).toHaveAttribute("aria-sort", "descending");
+    await expect(log.textContent?.match(/GET \/count/g)).toHaveLength(1);
+
+    await userEvent.click(canvas.getByRole("button", { name: "Model: All visible" }));
+    await userEvent.click(await untilClickable(await screen.findByRole("button", { name: "Model 1" })));
+    await userEvent.keyboard("{Escape}");
+    await waitFor(() => expect(log).toHaveTextContent("GET ?modelsIds[0]=1&sortBy=label&sortDesc=true&skip=0&take=200: 200 rows"), { timeout: 5000 });
+    await waitFor(() => expect(log).toHaveTextContent("GET /count?modelsIds[0]=1: 25000"), { timeout: 5000 });
+    await waitFor(() => expect(table).toHaveAttribute("aria-rowcount", "25001"));
+    await expect(await canvas.findByText("Device 49999")).toBeVisible();
+  }
+};
+
+// Sur un serveur lent, le nombre de lignes de la liste précédente arrive après le début de la recherche : il est ignoré
+// (CA-7).
+export const ServerIgnoresFormerResponses: Story = {
+  play: async ({ canvas, userEvent }) => {
+    const log = canvas.getByRole("log");
+    await userEvent.click(canvas.getByRole("button", { name: "Slow server (3 s)" }));
+    await userEvent.click(canvas.getByRole("button", { name: "Server mode: 50,000 devices by blocks" }));
+    await canvas.findByText("Device 1", {}, { timeout: 5000 });
+    const table = canvas.getByRole("table");
+
+    await userEvent.type(canvas.getByRole("textbox"), "Device 12");
+    await waitFor(() => expect(log).toHaveTextContent("GET /count: 50000"), { timeout: 8000 });
+    await expect(table).not.toHaveAttribute("aria-rowcount", "50001");
+
+    await waitFor(() => expect(log).toHaveTextContent("GET /count?search=Device+12: 1111"), { timeout: 12000 });
+    await waitFor(() => expect(table).toHaveAttribute("aria-rowcount", "1112"));
   }
 };

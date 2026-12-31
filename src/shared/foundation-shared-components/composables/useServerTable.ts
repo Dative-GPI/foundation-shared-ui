@@ -1,28 +1,55 @@
-import { computed, onScopeDispose, type Ref } from "vue";
+import _ from "lodash";
+import { computed, onScopeDispose, ref, shallowRef, watch, type Ref } from "vue";
 
+import type { FSDataTableColumn, FSDataTableOrder } from "@dative-gpi/foundation-shared-components/models";
 import type { VirtualRange } from "@dative-gpi/foundation-shared-components/utils";
 
 import { useDebounce } from "./useDebounce";
-import { useTableBlocks, type TableBlocksOptions } from "./useTableBlocks";
-import { useTableLoader, type TableGetMany } from "./useTableLoader";
+import { useTableBlocks, type TableBlocksOptions, type TableSlice } from "./useTableBlocks";
+import { useTableFilters, type TableColumnFilters, type TableFilters } from "./useTableFilters";
+import { useTableLoader } from "./useTableLoader";
+
+/** Ce que le serveur reçoit pour compter les lignes : la recherche, et les filtres de la liste (`toFilters`). */
+export interface TableCriteria {
+  search?: string | null;
+}
+
+/** Ce qu'il reçoit pour un bloc : en plus, le tri et les lignes voulues. Les noms sont ceux de l'API prévue. */
+export interface TableQuery extends TableCriteria, TableSlice {
+  sortBy?: string | null;
+  sortDesc?: boolean | null;
+}
+
+/** Le `getMany` du composable de la liste (`useDeviceOrganisations`…). */
+export type ServerTableGetMany<T> = (query: TableQuery) => Promise<Ref<T[]>>;
 
 /** Le `fetch` du composable qui compte les lignes de la liste (`countMany`). */
-export type TableCountMany = () => Promise<Ref<number | null>>;
+export type TableCountMany = (criteria: TableCriteria) => Promise<Ref<number | null>>;
 
 export interface ServerTableOptions extends TableBlocksOptions {
   /** Pause du défilement, en ms, avant de demander des lignes qu'il a dépassées. */
   scrollDebounce: number;
+  /** Pause de la frappe, en ms, avant d'envoyer une recherche. */
+  searchDebounce: number;
+  /** Les filtres de l'API, d'après les valeurs que gardent les filtres des colonnes : `({ modelLabel }) => ({ modelsIds: modelLabel })`. */
+  toFilters: (filters: TableColumnFilters) => object;
 }
 
-const DEFAULT_OPTIONS: ServerTableOptions = { blockSize: 100, maxBlocks: 20, scrollDebounce: 150 };
+const DEFAULT_OPTIONS: ServerTableOptions = { blockSize: 100, maxBlocks: 20, scrollDebounce: 150, searchDebounce: 1000, toFilters: () => ({}) };
 
 /**
- * Ce qu'une liste donne à sa table (`FSVirtualTableUI`) quand le serveur lui envoie ses lignes au fil du défilement. Rend
- * les mêmes valeurs que `useClientTable` : une liste a le même template dans les deux modes.
+ * Ce qu'une liste donne à sa table (`FSVirtualTableUI`) quand le serveur lui envoie ses lignes au fil du défilement : le
+ * serveur cherche, filtre, trie et compte. Rend les mêmes valeurs que `useClientTable` : une liste a le même template
+ * dans les deux modes.
  *
- * - `load` : demande les premières lignes et leur nombre, et oublie les lignes déjà reçues ;
- * - `items` : une entrée par ligne de la liste, `null` tant qu'elle n'est pas reçue ;
- * - `loading` : aucune réponse n'est encore arrivée ;
+ * - `load` : demande les premières lignes et leur nombre ;
+ * - `items` : une entrée par ligne de la liste, `null` tant qu'elle n'est pas reçue. Pendant un chargement, l'ancienne
+ *   liste reste affichée, figée, jusqu'aux premières lignes de la nouvelle ;
+ * - `loading` : la liste attend les premières lignes d'un chargement ;
+ * - `search`, `filters`, `sortBy` : ce que la table affiche ;
+ * - `onUpdateSearch`, `onUpdateFilters`, `onUpdateSortBy` : l'utilisateur a changé la recherche, les filtres ou le tri.
+ *   La liste demande les premières lignes, et leur nombre si la recherche ou les filtres ont changé : le tri ne le change
+ *   pas. Une recherche part quand la frappe marque une pause ;
  * - `onUpdateRange` : demande les lignes visibles qui manquent, et celles d'avant et d'après, pour qu'elles soient là avant
  *   qu'on les atteigne. Tant que les lignes visibles sont reçues, la demande part tout de suite. Quand le défilement les a
  *   dépassées (barre tirée, saut), elle attend qu'il marque une pause : ce qu'il ne fait que traverser n'est pas demandé.
@@ -30,56 +57,137 @@ const DEFAULT_OPTIONS: ServerTableOptions = { blockSize: 100, maxBlocks: 20, scr
  * @param getMany charge des lignes : celui du composable de la liste (`useDeviceOrganisations`…)
  * @param fetching ce composable attend une réponse
  * @param countMany compte les lignes : le `fetch` d'un autre composable (`useDeviceOrganisationsCount`…)
- * @param options par défaut, des blocs de 100 lignes, 20 blocs en mémoire et une pause de 150 ms
+ * @param headers les colonnes de la table : les valeurs d'un filtre viennent de leurs `fixedFilters`
+ * @param options par défaut, des blocs de 100 lignes, 20 blocs en mémoire, une pause de 150 ms pour le défilement et de
+ * 1 000 ms pour la frappe, et aucun filtre de colonne envoyé
  */
 export const useServerTable = <T extends { id: string }>(
-  getMany: TableGetMany<T>,
+  getMany: ServerTableGetMany<T>,
   fetching: Ref<boolean>,
   countMany: TableCountMany,
+  headers: () => FSDataTableColumn[],
   options: Partial<ServerTableOptions> = {}
 ) => {
-  const { blockSize, maxBlocks, scrollDebounce } = { ...DEFAULT_OPTIONS, ...options };
+  const { blockSize, maxBlocks, scrollDebounce, searchDebounce, toFilters } = { ...DEFAULT_OPTIONS, ...options };
+
+  const search = ref<string | null>(null);
+  const sortBy = ref<FSDataTableOrder | null>(null);
+
+  const { filters, shown, setFilters } = useTableFilters(headers);
+
+  const criteriaOf = (): TableCriteria => ({ ...toFilters(shown.value), search: search.value || null });
+  const orderOf = (): Pick<TableQuery, "sortBy" | "sortDesc"> => ({
+    sortBy: sortBy.value?.key ?? null,
+    sortDesc: sortBy.value ? sortBy.value.order === "desc" : null
+  });
+
+  // La recherche, les filtres et le tri du dernier chargement : chaque bloc les envoie, le nombre de lignes la recherche
+  // et les filtres.
+  let criteria = criteriaOf();
+  let order = orderOf();
 
   const blocks = useTableBlocks<T>({ blockSize, maxBlocks });
-  const { show, loadNext, reset } = useTableLoader(getMany, fetching, blocks, blockSize);
-  const { debounce, cancel } = useDebounce();
+  const { show, loadNext, reset } = useTableLoader(slice => getMany({ ...criteria, ...order, ...slice }), fetching, blocks, blockSize);
+  const scrollPause = useDebounce();
+  const searchPause = useDebounce();
 
   // Le numéro du dernier défilement et celui du dernier chargement : eux seuls vont au bout.
   let lastScroll = 0;
   let lastLoad = 0;
 
-  const loading = computed((): boolean => blocks.total.value == null && blocks.items.value.length === 0);
+  // Pendant un chargement, l'ancienne liste, figée, jusqu'aux premières lignes de la nouvelle.
+  const previous = shallowRef<(T | null)[] | null>(null);
+
+  const items = computed((): (T | null)[] => previous.value ?? blocks.items.value);
+
+  // Aucune réponse n'est encore arrivée : il n'y a rien à demander au défilement.
+  const isWaiting = computed((): boolean => blocks.total.value == null && blocks.items.value.length === 0);
+
+  const loading = computed((): boolean => previous.value != null || isWaiting.value);
+
+  // Les premières lignes de la nouvelle liste sont là, ou elle est vide : elle remplace l'ancienne.
+  const isFirstBlockReceived = computed((): boolean => blocks.has(0) || blocks.total.value === 0);
 
   const loadTotal = async (): Promise<void> => {
     const load = ++lastLoad;
-    const count = await countMany();
+    const count = await countMany(criteria);
     if (load === lastLoad && count.value != null) {
       blocks.setTotal(count.value);
     }
   };
 
-  const load = async (): Promise<void> => {
-    blocks.clear();
-    reset();
-    await Promise.all([loadNext(), loadTotal()]);
-  };
-
   // Arrête le défilement précédent : sa pause, et ce qu'il continuait à charger.
   const stop = () => {
-    cancel();
+    scrollPause.cancel();
     lastScroll++;
+  };
+
+  // Oublie les lignes reçues et ce qui était en route : défilement et requêtes.
+  const forget = () => {
+    stop();
+    blocks.clear();
+    reset();
+  };
+
+  // Charge la liste avec la recherche, les filtres et le tri actuels. Le nombre de lignes ne change qu'avec la recherche
+  // et les filtres : un tri garde celui de l'ancienne liste. Une liste qui échoue n'affiche plus l'ancienne.
+  const reload = async (isCounted: boolean): Promise<void> => {
+    const total = blocks.total.value;
+    previous.value = items.value.length > 0 ? items.value : null;
+    forget();
+    criteria = criteriaOf();
+    order = orderOf();
+    if (!isCounted && total != null) {
+      blocks.setTotal(total);
+    }
+    try {
+      await Promise.all([loadNext(), isCounted || total == null ? loadTotal() : null]);
+    }
+    catch (error) {
+      previous.value = null;
+      throw error;
+    }
+  };
+
+  const load = async (): Promise<void> => {
+    await reload(true);
+  };
+
+  // Une recherche, un filtre ou un tri qui ne change pas la demande ne recharge rien.
+  const loadIfChanged = async (): Promise<void> => {
+    const isCounted = !_.isEqual(criteriaOf(), criteria);
+    if (isCounted || !_.isEqual(orderOf(), order)) {
+      await reload(isCounted);
+    }
+  };
+
+  // Une recherche part quand la frappe marque une pause. En attendant, la liste reste celle d'avant.
+  const onUpdateSearch = async (value: string | null): Promise<void> => {
+    search.value = value;
+    await new Promise<void>(resolve => searchPause.debounce(resolve, searchDebounce));
+    await loadIfChanged();
+  };
+
+  const onUpdateFilters = async (value: TableFilters): Promise<void> => {
+    setFilters(value);
+    await loadIfChanged();
+  };
+
+  const onUpdateSortBy = async (value: FSDataTableOrder | null): Promise<void> => {
+    sortBy.value = value;
+    await loadIfChanged();
   };
 
   const onUpdateRange = async ({ first, end }: VirtualRange): Promise<void> => {
     stop();
     // Avant la première réponse, ou sans ligne visible (une table hors de l'écran), il n'y a rien à demander.
-    if (loading.value || first >= end) {
+    if (isWaiting.value || first >= end) {
       return;
     }
     const scroll = lastScroll;
     const areVisibleReceived = show(blocks.blockOf(first), blocks.blockOf(end - 1));
     if (!areVisibleReceived) {
-      await new Promise<void>(resolve => debounce(resolve, scrollDebounce));
+      await new Promise<void>(resolve => scrollPause.debounce(resolve, scrollDebounce));
     }
     let isLoading = true;
     while (isLoading && scroll === lastScroll) {
@@ -87,12 +195,27 @@ export const useServerTable = <T extends { id: string }>(
     }
   };
 
-  onScopeDispose(stop);
+  watch(isFirstBlockReceived, (isReceived) => {
+    if (isReceived) {
+      previous.value = null;
+    }
+  });
+
+  onScopeDispose(() => {
+    stop();
+    searchPause.cancel();
+  });
 
   return {
-    items: blocks.items,
+    items,
     loading,
+    search,
+    filters,
+    sortBy,
     load,
+    onUpdateSearch,
+    onUpdateFilters,
+    onUpdateSortBy,
     onUpdateRange
   };
 };

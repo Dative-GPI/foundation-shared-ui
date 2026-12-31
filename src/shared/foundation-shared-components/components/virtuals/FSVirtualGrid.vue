@@ -41,6 +41,7 @@
           :key="col"
           role="columnheader"
           class="fs-virtual-grid__header-cell"
+          v-bind="headerAria[col]"
         >
           <slot
             name="header"
@@ -281,6 +282,9 @@ export default defineComponent({
       "aria-busy": item.item == null
     })));
 
+    // Le sens du tri, sur l'en-tête de la seule colonne qui trie la liste.
+    const headerAria = computed(() => props.columns.map(column => column.sort ? { "aria-sort": column.sort } : {}));
+
     const columnsWidth = computed(() => {
       const columns = props.columns.map(col => varToSize(col.width || 100));
       const totalWidth = columns.reduce((acc, width) => acc + width, 0) + (props.columns.length - 1) * varToSize(props.gap);
@@ -411,6 +415,7 @@ export default defineComponent({
       rowStyles,
       rowAria,
       ariaRowCount,
+      headerAria,
       containerStyle,
       refresh,
       onScroll,

@@ -4,22 +4,30 @@
     :headers="headers"
     :items="items"
     :loading="loading"
+    :search="search"
+    :filters="filters"
+    :sortBy="sortBy"
     :height="600"
+    @update:search="onSearch"
+    @update:filters="onFilters"
+    @update:sortBy="onSortBy"
     @update:range="onRange"
   />
 </template>
 
 <script lang="ts">
-import { defineComponent, ref, type PropType } from "vue";
+import { computed, defineComponent, ref, watch, type PropType } from "vue";
 
+import type { DeviceOrganisationInfos } from "@dative-gpi/foundation-core-domain/models";
 import { useClientTable, useServerTable } from "@dative-gpi/foundation-shared-components/composables";
 import type { FSDataTableColumn } from "@dative-gpi/foundation-shared-components/models";
 import type { VirtualRange } from "@dative-gpi/foundation-shared-components/utils";
 
-import { useSimulatedDevices, useSimulatedDevicesCount } from "../simulatedDevices";
+import { useSimulatedDevices, useSimulatedDevicesCount, useSimulatedModels } from "../simulatedDevices";
 import { isSimulatedFailure } from "../simulatedServer";
 
-// Une liste d'équipements dans les deux modes : elle charge les lignes, la table les affiche. Le template est le même.
+// Une liste d'équipements dans les deux modes : elle charge, cherche, filtre et trie les lignes, la table les affiche. Le
+// template est le même.
 export default defineComponent({
   name: "SimulatedDevicesList",
   props: {
@@ -29,25 +37,38 @@ export default defineComponent({
       default: "client"
     }
   },
-  emits: ["update:range"],
+  // `update:rowsCount` : le nombre de lignes de la liste, après recherche et filtres.
+  // `update:loading` : la liste attend les premières lignes d'un chargement.
+  emits: ["update:range", "update:rowsCount", "update:loading"],
   setup(props, { emit }) {
+    // Le mode d'une liste ne change pas pendant qu'elle est affichée.
+    const isServerMode = props.loadMode === "server";
+
     const { entities, fetching, getMany } = useSimulatedDevices();
     const { fetch: countMany } = useSimulatedDevicesCount();
-    const clientTable = useClientTable(entities, fetching);
-    const serverTable = useServerTable(getMany, fetching, countMany);
+    const { entities: models, getMany: getModels } = useSimulatedModels();
+
+    // La liste charge les modèles, pour les valeurs du filtre de leur colonne. Les fabricants n'ont de filtre qu'en mode
+    // front, où la table les lit dans les équipements : l'API ne sait pas filtrer par fabricant.
+    const headers = computed((): FSDataTableColumn[] => [
+      { text: "Label", value: "label", index: 0, hidden: false, sortable: true },
+      { text: "Code", value: "code", index: 1, hidden: false, width: 160, sortable: true },
+      {
+        text: "Model", value: "modelLabel", index: 2, hidden: false, sortable: true, filterable: true,
+        fixedFilters: models.value.map(model => ({ value: model.id, text: model.label })),
+        methodFilterRaw: (modelId: string, device: DeviceOrganisationInfos) => device.modelId === modelId
+      },
+      { text: "Manufacturer", value: "manufacturerLabel", index: 3, hidden: false, sortable: true, filterable: !isServerMode }
+    ]);
+
+    const clientTable = useClientTable(entities, fetching, () => headers.value);
+    const serverTable = useServerTable(getMany, fetching, countMany, () => headers.value, {
+      toFilters: ({ modelLabel }) => ({ modelsIds: modelLabel ?? null })
+    });
 
     const table = ref<{ scrollToIndex: (index: number) => Promise<void> } | null>(null);
 
-    // Le mode d'une liste ne change pas pendant qu'elle est affichée.
-    const isServerMode = props.loadMode === "server";
-    const { items, loading, onUpdateRange } = isServerMode ? serverTable : clientTable;
-
-    const headers: FSDataTableColumn[] = [
-      { text: "Label", value: "label", index: 0, hidden: false },
-      { text: "Code", value: "code", index: 1, hidden: false, width: 160 },
-      { text: "Model", value: "modelLabel", index: 2, hidden: false },
-      { text: "Manufacturer", value: "manufacturerLabel", index: 3, hidden: false }
-    ];
+    const { items, loading, search, filters, sortBy, onUpdateSearch, onUpdateFilters, onUpdateSortBy, onUpdateRange } = isServerMode ? serverTable : clientTable;
 
     // Une panne voulue se lit dans le journal du simulateur. Toute autre erreur reste une erreur.
     const ignoreSimulatedFailure = (error: unknown) => {
@@ -55,6 +76,16 @@ export default defineComponent({
         throw error;
       }
     };
+
+    const safely = <T>(handler: (value: T) => Promise<void>) => async (value: T): Promise<void> => {
+      await handler(value).catch(ignoreSimulatedFailure);
+    };
+
+    const onSearch = safely(onUpdateSearch);
+
+    const onFilters = safely(onUpdateFilters);
+
+    const onSortBy = safely(onUpdateSortBy);
 
     const onRange = async (range: VirtualRange): Promise<void> => {
       emit("update:range", range);
@@ -70,12 +101,27 @@ export default defineComponent({
     };
 
     load().catch(ignoreSimulatedFailure);
+    getModels().catch(ignoreSimulatedFailure);
+
+    watch(() => items.value.length, (count) => {
+      emit("update:rowsCount", count);
+    }, { immediate: true });
+
+    watch(loading, (isLoading) => {
+      emit("update:loading", isLoading);
+    }, { immediate: true });
 
     return {
       table,
       headers,
       items,
       loading,
+      search,
+      filters,
+      sortBy,
+      onSearch,
+      onFilters,
+      onSortBy,
       onRange,
       scrollToIndex
     };

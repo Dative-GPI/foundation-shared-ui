@@ -69,12 +69,17 @@
         :key="run"
         :loadMode="loadMode"
         @update:range="onRange"
+        @update:rowsCount="onRowsCount"
+        @update:loading="onLoading"
       />
       <FSCol
         width="220px"
       >
         <FSText>
           {{ $tr("ui.simulator.network", "Server: {0}", network) }}
+        </FSText>
+        <FSText>
+          {{ $tr("ui.simulator.table-state", "Table: {0}", tableState) }}
         </FSText>
         <FSText>
           {{ $tr("ui.simulator.rendered-rows", "Rendered rows: {0}", renderedRows) }}
@@ -135,16 +140,22 @@ export default defineComponent({
 
     const list = ref<InstanceType<typeof SimulatedDevicesList> | null>(null);
     const loadMode = ref<"client" | "server">("client");
-    const devicesCount = ref(0);
+    // Les lignes de la liste, après recherche et filtres : les boutons de navigation s'y déplacent.
+    const rowsCount = ref(0);
+    // La liste attend les premières lignes d'un chargement : la table l'annonce (`aria-busy`), sans rien afficher avant le
+    // design.
+    const isTableLoading = ref(false);
     // Chaque scénario repart d'une liste neuve.
     const run = ref(0);
     const renderedRange = ref<VirtualRange | null>(null);
 
     const firstRendered = computed((): number => renderedRange.value?.first ?? 0);
 
-    const lastIndex = computed((): number => devicesCount.value - 1);
+    const lastIndex = computed((): number => rowsCount.value - 1);
 
-    const middleIndex = computed((): number => Math.floor(devicesCount.value / 2));
+    const middleIndex = computed((): number => Math.floor(rowsCount.value / 2));
+
+    const tableState = computed((): string => isTableLoading.value ? "loading" : "ready");
 
     const renderedRows = computed((): string => renderedRange.value ? `${renderedRange.value.first + 1} to ${renderedRange.value.end}` : "-");
 
@@ -160,7 +171,6 @@ export default defineComponent({
     const start = (mode: "client" | "server", count: number) => {
       stop();
       restart(count);
-      devicesCount.value = count;
       loadMode.value = mode;
       renderedRange.value = null;
       run.value++;
@@ -175,8 +185,10 @@ export default defineComponent({
       await list.value?.scrollToIndex(index);
     };
 
+    // Sans s'arrêter au bout de la liste connue : la table ignore les lignes au-delà de la fin, et une liste dont le total
+    // n'est pas encore arrivé s'allonge pendant le défilement.
     const scrollDown = () => {
-      scroll(firstRendered.value, Math.min(firstRendered.value + READING.rows, lastIndex.value), READING.duration);
+      scroll(firstRendered.value, firstRendered.value + READING.rows, READING.duration);
     };
 
     const dragToEnd = () => {
@@ -185,6 +197,14 @@ export default defineComponent({
 
     const onRange = (range: VirtualRange) => {
       renderedRange.value = range;
+    };
+
+    const onRowsCount = (count: number) => {
+      rowsCount.value = count;
+    };
+
+    const onLoading = (isLoading: boolean) => {
+      isTableLoading.value = isLoading;
     };
 
     start("client", 2000);
@@ -196,6 +216,7 @@ export default defineComponent({
       run,
       lastIndex,
       middleIndex,
+      tableState,
       renderedRows,
       requestsCount,
       cancelledCount,
@@ -206,7 +227,9 @@ export default defineComponent({
       goTo,
       scrollDown,
       dragToEnd,
-      onRange
+      onRange,
+      onRowsCount,
+      onLoading
     };
   }
 });

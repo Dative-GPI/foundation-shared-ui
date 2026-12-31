@@ -3,8 +3,9 @@ import { createRenderer, isReactive } from "vue";
 
 import { ComposableFactory } from "@dative-gpi/bones-ui/core";
 
-import { useServerTable, type ServerTableOptions } from "../../src/shared/foundation-shared-components/composables/useServerTable";
+import { useServerTable, type ServerTableOptions, type TableCriteria, type TableQuery } from "../../src/shared/foundation-shared-components/composables/useServerTable";
 import type { TableSlice } from "../../src/shared/foundation-shared-components/composables/useTableBlocks";
+import type { FSDataTableColumn } from "../../src/shared/foundation-shared-components/models/tables";
 
 interface Device { id: string }
 
@@ -24,19 +25,21 @@ const wait = (duration: number) => vi.advanceTimersByTimeAsync(duration);
 
 // Une liste de `total` équipements, branchée sur de vrais composables de Bones. Le test choisit quand le serveur répond.
 // Il lit sa liste à ce moment-là : elle a pu changer depuis la demande (`added` équipements de plus en tête, autre `total`).
-// Avec `cancellable: false`, le composable est fait par `customGetMany` : il ne peut pas annuler ses requêtes.
-const setup = (total: number, options: Partial<ServerTableOptions> = {}, { cancellable } = { cancellable: true }) => {
-  const server = { total, added: 0 };
+// Avec `cancellable: false`, le composable est fait par `customGetMany` : il ne peut pas annuler ses requêtes. Une
+// recherche trouve `found` lignes. `headers` : les colonnes de la table.
+const setup = (total: number, options: Partial<ServerTableOptions> = {}, { cancellable = true, headers = [] as FSDataTableColumn[] } = {}) => {
+  const server = { total, added: 0, found: 42 };
 
   interface Request { respond: () => void; fail: () => void }
-  const requests: (Request & { slice: TableSlice })[] = [];
+  const requests: (Request & { slice: TableSlice, query: TableQuery })[] = [];
   const cancelled: TableSlice[] = [];
-  const countRequests: Request[] = [];
+  const countRequests: (Request & { criteria: TableCriteria })[] = [];
   const resets = new Set<() => void>();
 
   const service = {
-    getMany: (slice: TableSlice | null | undefined, controller?: AbortController) => new Promise<Device[]>((resolve, reject) => {
-      const { skip, take } = slice!;
+    getMany: (query: TableQuery | null | undefined, controller?: AbortController) => new Promise<Device[]>((resolve, reject) => {
+      const { skip, take } = query!;
+      const length = () => query!.search ? server.found : server.total;
       let isPending = true;
       const settle = (action: () => void) => {
         isPending = false;
@@ -44,7 +47,8 @@ const setup = (total: number, options: Partial<ServerTableOptions> = {}, { cance
       };
       requests.push({
         slice: { skip, take },
-        respond: () => settle(() => resolve(Array.from({ length: Math.max(0, Math.min(take, server.total - skip)) }, (_, index) => deviceAt(skip + index - server.added)))),
+        query: query!,
+        respond: () => settle(() => resolve(Array.from({ length: Math.max(0, Math.min(take, length() - skip)) }, (_, index) => deviceAt(skip + index - server.added)))),
         fail: () => settle(() => reject(new Error("Network error")))
       });
       // Bones annule la demande précédente à chaque appel, même terminée : celle-là n'a plus rien à annuler.
@@ -55,8 +59,9 @@ const setup = (total: number, options: Partial<ServerTableOptions> = {}, { cance
         }
       });
     }),
-    countMany: () => new Promise<number>((resolve, reject) => countRequests.push({
-      respond: () => resolve(server.total),
+    countMany: (criteria: TableCriteria) => new Promise<number>((resolve, reject) => countRequests.push({
+      criteria,
+      respond: () => resolve(criteria.search ? server.found : server.total),
       fail: () => reject(new Error("Network error"))
     })),
     subscribe: (event: string, callback: unknown) => {
@@ -68,21 +73,22 @@ const setup = (total: number, options: Partial<ServerTableOptions> = {}, { cance
     unsubscribe: () => {}
   };
   const useDevices = cancellable
-    ? ComposableFactory.getMany<Device, Device, TableSlice>(service)
-    : ComposableFactory.customGetMany(service, (slice: TableSlice) => service.getMany(slice));
+    ? ComposableFactory.getMany<Device, Device, TableQuery>(service)
+    : ComposableFactory.customGetMany(service, (query: TableQuery) => service.getMany(query));
   const useDevicesCount = ComposableFactory.custom(service.countMany);
 
   const useDevicesTable = () => {
     const { fetching, getMany } = useDevices();
     const { fetch: countMany } = useDevicesCount();
-    return useServerTable(getMany, fetching, countMany, options);
+    return useServerTable(getMany, fetching, countMany, () => headers, options);
   };
   let table: ReturnType<typeof useDevicesTable> | null = null;
   const list = createApp({ setup: () => { table = useDevicesTable(); return () => null; } });
   list.mount({});
-  const { items, loading, load, onUpdateRange } = table!;
+  const { items, loading, search, filters, sortBy, load, onUpdateRange, onUpdateSearch, onUpdateFilters, onUpdateSortBy } = table!;
 
   const slices = () => requests.map(({ slice }) => slice);
+  const queries = () => requests.map(({ query }) => query);
 
   // Le serveur répond à toutes les demandes en cours.
   const respondToAll = async () => {
@@ -109,7 +115,11 @@ const setup = (total: number, options: Partial<ServerTableOptions> = {}, { cance
 
   const shownIds = (first: number, end: number) => items.value.slice(first, end).map(item => item?.id ?? null);
 
-  return { server, requests, countRequests, slices, cancelled, respondToAll, open, scrollTo, stopAt, shownIds, items, loading, load, onUpdateRange, reset: () => resets.forEach(callback => callback()), close: () => list.unmount() };
+  return {
+    server, requests, countRequests, slices, queries, cancelled, respondToAll, open, scrollTo, stopAt, shownIds,
+    items, loading, search, filters, sortBy, load, onUpdateRange, onUpdateSearch, onUpdateFilters, onUpdateSortBy,
+    reset: () => resets.forEach(callback => callback()), close: () => list.unmount()
+  };
 };
 
 beforeEach(() => {
@@ -446,7 +456,7 @@ describe("useServerTable", () => {
     expect(slices()).toEqual([{ skip: 0, take: 200 }, { skip: 0, take: 200 }]);
   });
 
-  it("starts again from the first blocks when it is loaded again, and ignores the former responses", async () => {
+  it("starts again from the first blocks when it is loaded again, keeps the former list meanwhile, and ignores the former responses", async () => {
     const { server, items, loading, open, load, countRequests, respondToAll, slices, cancelled } = setup(50_000);
     await open();
     load();
@@ -455,10 +465,11 @@ describe("useServerTable", () => {
     expect(slices()).toHaveLength(3);
     expect(loading.value).toBe(true);
 
-    // Le total de l'avant-dernière demande arrive après coup.
+    // Le total de l'avant-dernière demande arrive après coup. L'ancienne liste reste affichée, telle quelle.
     countRequests[1].respond();
     await wait(0);
-    expect(items.value).toEqual([]);
+    expect(items.value).toHaveLength(50_000);
+    expect(items.value[0]).toEqual(deviceAt(0));
 
     server.total = 300;
     await respondToAll();
@@ -596,5 +607,198 @@ describe("useServerTable", () => {
     const { items, open } = setup(10);
     await open();
     expect(isReactive(items.value[0])).toBe(false);
+  });
+});
+
+describe("useServerTable: search, filters and sort", () => {
+  const model: FSDataTableColumn = {
+    text: "Model", value: "modelLabel", index: 0, hidden: false, filterable: true,
+    fixedFilters: [{ value: "m1", text: "Model 1" }, { value: "m2", text: "Model 2" }]
+  };
+  // La liste traduit le filtre de la colonne en filtre de l'API.
+  const toFilters = ({ modelLabel }: Record<string, unknown[]>) => ({ modelsIds: modelLabel ?? null });
+  const hiding = (value: string) => ({ modelLabel: model.fixedFilters!.map(option => ({ ...option, hidden: option.value === value })) });
+
+  const last = <T>(list: T[]): T => list[list.length - 1];
+
+  it("gives the table the values of the filters that the list provides, and the ones the user hid", async () => {
+    const { filters, open, onUpdateFilters } = setup(50_000, { toFilters }, { headers: [model] });
+    expect(filters.value).toEqual({ modelLabel: [{ value: "m1", text: "Model 1", hidden: false }, { value: "m2", text: "Model 2", hidden: false }] });
+
+    await open();
+    onUpdateFilters(hiding("m2"));
+    expect(filters.value.modelLabel.map(({ hidden }) => hidden)).toEqual([false, true]);
+  });
+
+  it("asks for the first rows of the new sort, keeps the former list until they arrive, and does not count again", async () => {
+    const { items, loading, sortBy, open, stopAt, respondToAll, onUpdateSortBy, queries, countRequests, shownIds } = setup(50_000);
+    await open();
+    await stopAt(25_000);
+    const counted = countRequests.length;
+
+    const sorted = onUpdateSortBy({ key: "label", order: "desc" });
+    expect(sortBy.value).toEqual({ key: "label", order: "desc" });
+    expect(last(queries())).toEqual({ search: null, sortBy: "label", sortDesc: true, skip: 0, take: 200 });
+    expect(countRequests).toHaveLength(counted);
+    expect(loading.value).toBe(true);
+    expect(shownIds(25_000, 25_002)).toEqual(idsOf(25_000, 25_002));
+
+    await respondToAll();
+    await sorted;
+    expect(loading.value).toBe(false);
+    expect(items.value).toHaveLength(50_000);
+    expect(shownIds(0, 2)).toEqual(idsOf(0, 2));
+    expect(shownIds(25_000, 25_002)).toEqual([null, null]);
+  });
+
+  it("sends a search once typing pauses for a second, and keeps the former list, not loading, while it waits", async () => {
+    const { items, loading, search, open, respondToAll, onUpdateSearch, queries, countRequests } = setup(50_000);
+    await open();
+    const before = queries().length;
+
+    onUpdateSearch("Dev");
+    expect(search.value).toBe("Dev");
+    expect(items.value).toHaveLength(50_000);
+    expect(loading.value).toBe(false);
+    await wait(500);
+    const searched = onUpdateSearch("Device 12");
+    await wait(999);
+    expect(queries()).toHaveLength(before);
+
+    await wait(1);
+    expect(queries().slice(before)).toEqual([{ search: "Device 12", sortBy: null, sortDesc: null, skip: 0, take: 200 }]);
+    expect(last(countRequests).criteria).toEqual({ search: "Device 12" });
+    expect(loading.value).toBe(true);
+    expect(items.value).toHaveLength(50_000);
+
+    await respondToAll();
+    await searched;
+    expect(loading.value).toBe(false);
+    expect(items.value).toHaveLength(42);
+  });
+
+  it("sends nothing when the search comes back to the one loaded before the pause", async () => {
+    const { open, onUpdateSearch, queries } = setup(50_000);
+    await open();
+    const before = queries().length;
+
+    onUpdateSearch("Dev");
+    onUpdateSearch(null);
+    await wait(2000);
+    expect(queries()).toHaveLength(before);
+  });
+
+  it("shows the new list, without the former one, when its first rows fail", async () => {
+    const { items, loading, open, requests, onUpdateSortBy, onUpdateSearch } = setup(50_000);
+    await open();
+
+    const sorted = onUpdateSortBy({ key: "label", order: "asc" });
+    last(requests).fail();
+    await expect(sorted).rejects.toThrow("Network error");
+    // Le tri garde le nombre de lignes : leurs places restent, vides, et seront redemandées au défilement.
+    expect(loading.value).toBe(false);
+    expect(items.value).toHaveLength(50_000);
+    expect(items.value[0]).toBeNull();
+
+    const searched = onUpdateSearch("Device 12");
+    await wait(1000);
+    last(requests).fail();
+    await expect(searched).rejects.toThrow("Network error");
+    // Le nombre de lignes de la recherche n'est pas encore arrivé : la liste attend toujours sa première réponse.
+    expect(items.value).toEqual([]);
+    expect(loading.value).toBe(true);
+  });
+
+  it("ignores the number of rows of the former list when it arrives after the search is sent", async () => {
+    const { items, load, requests, countRequests, onUpdateSearch } = setup(50_000);
+    load();
+    requests[0].respond();
+    await wait(0);
+    expect(items.value).toHaveLength(200);
+
+    const searched = onUpdateSearch("Device 12");
+    await wait(1000);
+    countRequests[0].respond();
+    await wait(0);
+    expect(items.value).toHaveLength(200);
+
+    requests[1].respond();
+    countRequests[1].respond();
+    await searched;
+    expect(items.value).toHaveLength(42);
+  });
+
+  it("sends no search once the list is closed, even one that waited for its pause", async () => {
+    const { open, close, onUpdateSearch, queries } = setup(50_000);
+    await open();
+    const before = queries().length;
+
+    onUpdateSearch("Device 12");
+    close();
+    await wait(2000);
+    expect(queries()).toHaveLength(before);
+  });
+
+  it("ignores the rows and the number of rows that arrive for the former search", async () => {
+    const { items, load, requests, countRequests, onUpdateSearch } = setup(50_000, {}, { cancellable: false });
+    load();
+    const searched = onUpdateSearch("Device 12");
+    await wait(1000);
+    expect(requests).toHaveLength(2);
+
+    requests[0].respond();
+    countRequests[0].respond();
+    await wait(0);
+    expect(items.value).toEqual([]);
+
+    requests[1].respond();
+    countRequests[1].respond();
+    await searched;
+    expect(items.value).toHaveLength(42);
+  });
+
+  it("sends at once a sort chosen while a search waits for its pause, with the search", async () => {
+    const { open, onUpdateSearch, onUpdateSortBy, queries } = setup(50_000);
+    await open();
+    const before = queries().length;
+
+    onUpdateSearch("Device 12");
+    onUpdateSortBy({ key: "label", order: "asc" });
+    await wait(2000);
+    expect(queries().slice(before)).toEqual([{ search: "Device 12", sortBy: "label", sortDesc: false, skip: 0, take: 200 }]);
+  });
+
+  it("sends the filters of the API that the list builds from the column filters, with the rows and with their number", async () => {
+    const { open, onUpdateFilters, queries, countRequests } = setup(50_000, { toFilters }, { headers: [model] });
+    await open();
+    expect(last(queries())).toEqual({ modelsIds: null, search: null, sortBy: null, sortDesc: null, skip: 0, take: 200 });
+
+    onUpdateFilters(hiding("m2"));
+    expect(last(queries())).toEqual({ modelsIds: ["m1"], search: null, sortBy: null, sortDesc: null, skip: 0, take: 200 });
+    expect(last(countRequests).criteria).toEqual({ modelsIds: ["m1"], search: null });
+  });
+
+  it("asks for nothing when the filters or the sort come back unchanged", async () => {
+    const { open, filters, onUpdateFilters, onUpdateSortBy, queries } = setup(50_000, { toFilters }, { headers: [model] });
+    await open();
+    const before = queries().length;
+
+    await onUpdateFilters(filters.value);
+    await onUpdateSortBy(null);
+    expect(queries()).toHaveLength(before);
+  });
+
+  it("keeps the search, the filters and the sort for the next blocks", async () => {
+    const { open, stopAt, respondToAll, onUpdateFilters, onUpdateSortBy, queries } = setup(50_000, { toFilters }, { headers: [model] });
+    await open();
+    const filtered = onUpdateFilters(hiding("m1"));
+    await respondToAll();
+    await filtered;
+    const sorted = onUpdateSortBy({ key: "modelLabel", order: "desc" });
+    await respondToAll();
+    await sorted;
+
+    await stopAt(1_000);
+    expect(last(queries())).toEqual({ modelsIds: ["m2"], search: null, sortBy: "modelLabel", sortDesc: true, skip: 900, take: 300 });
   });
 });
