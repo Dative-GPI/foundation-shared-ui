@@ -256,6 +256,23 @@
         "slots": [],
         "exposed": [
           {
+            "name": "network",
+            "type": "SimulatedNetwork",
+            "description": "",
+            "tags": [],
+            "schema": {
+              "kind": "enum",
+              "type": "SimulatedNetwork",
+              "schema": [
+                "\"normal\"",
+                "\"slow\"",
+                "\"irregular\"",
+                "\"down\""
+              ]
+            },
+            "declarations": []
+          },
+          {
             "name": "list",
             "type": "CreateComponentPublicInstanceWithMixins<ToResolvedProps<ExtractPropTypes<{ loadMode: { type: PropType<\"client\" | \"server\">; required: false; default: string; }; }>, \"update:range\"[]>, { table: Ref<{ scrollToIndex: (index: number) => Promise<void>; } | null, { scrollToIndex: (index: number) => Promise<void>; } | { scrollToIndex: (index: number) => Promise<void>; } | null>; headers: FSDataTableColumn[]; items: ComputedRef<(DeviceOrganisationInfos | null)[]>; loading: ComputedRef<boolean>; onRange: (range: VirtualRange) => Promise<void>; scrollToIndex: (index: number) => Promise<void>; }, {}, {}, {}, ComponentOptionsMixin, ComponentOptionsMixin, \"update:range\"[], PublicProps, { loadMode: \"client\" | \"server\"; }, true, {}, {}, GlobalComponents, GlobalDirectives, string, {}, any, ComponentProvideOptions, OptionTypesType<{}, {}, {}, {}, {}, {}>, Readonly<ExtractPropTypes<{ loadMode: { type: PropType<\"client\" | \"server\">; required: false; default: string; }; }>> & Readonly<{ \"onUpdate:range\"?: ((...args: any[]) => any) | undefined; }>, { table: Ref<{ scrollToIndex: (index: number) => Promise<void>; } | null, { scrollToIndex: (index: number) => Promise<void>; } | { scrollToIndex: (index: number) => Promise<void>; } | null>; headers: FSDataTableColumn[]; items: ComputedRef<(DeviceOrganisationInfos | null)[]>; loading: ComputedRef<boolean>; onRange: (range: VirtualRange) => Promise<void>; scrollToIndex: (index: number) => Promise<void>; }, {}, {}, {}, { loadMode: \"client\" | \"server\"; }> | null",
             "description": "",
@@ -329,6 +346,14 @@
             "declarations": []
           },
           {
+            "name": "cancelledCount",
+            "type": "string",
+            "description": "",
+            "tags": [],
+            "schema": "string",
+            "declarations": []
+          },
+          {
             "name": "log",
             "type": "{ id: number; text: string; }[]",
             "description": "",
@@ -341,12 +366,34 @@
           },
           {
             "name": "start",
-            "type": "(mode: \"client\" | \"server\") => void",
+            "type": "(mode: \"client\" | \"server\", count: number) => void",
             "description": "",
             "tags": [],
             "schema": {
               "kind": "event",
-              "type": "(mode: \"client\" | \"server\"): void"
+              "type": "(mode: \"client\" | \"server\", count: number): void"
+            },
+            "declarations": []
+          },
+          {
+            "name": "setNetwork",
+            "type": "(value: SimulatedNetwork) => void",
+            "description": "",
+            "tags": [],
+            "schema": {
+              "kind": "event",
+              "type": "(value: SimulatedNetwork): void"
+            },
+            "declarations": []
+          },
+          {
+            "name": "addDevices",
+            "type": "(count: number) => void",
+            "description": "",
+            "tags": [],
+            "schema": {
+              "kind": "event",
+              "type": "(count: number): void"
             },
             "declarations": []
           },
@@ -398,6 +445,23 @@
         "sourceFiles": "src/stories/shared/lists/simulator/examples/VirtualTableSimulator.vue"
       },
       "argTypes": {
+        "network": {
+          "name": "network",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "SimulatedNetwork"
+          },
+          "table": {
+            "type": {
+              "summary": "SimulatedNetwork"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
         "list": {
           "name": "list",
           "description": "",
@@ -517,6 +581,23 @@
             "disable": true
           }
         },
+        "cancelledCount": {
+          "name": "cancelledCount",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
         "log": {
           "name": "log",
           "description": "",
@@ -539,11 +620,45 @@
           "description": "",
           "type": {
             "name": "other",
-            "value": "(mode: \"client\" | \"server\") => void"
+            "value": "(mode: \"client\" | \"server\", count: number) => void"
           },
           "table": {
             "type": {
-              "summary": "(mode: \"client\" | \"server\") => void"
+              "summary": "(mode: \"client\" | \"server\", count: number) => void"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "setNetwork": {
+          "name": "setNetwork",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "(value: SimulatedNetwork) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(value: SimulatedNetwork) => void"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "addDevices": {
+          "name": "addDevices",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "(count: number) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(count: number) => void"
             },
             "category": "exposed"
           },
@@ -620,7 +735,7 @@
           }
         }
       },
-      "apiDescription": "## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type VirtualTableSimulatorExposed = {\n  list: CreateComponentPublicInstanceWithMixins<ToResolvedProps<ExtractPropTypes<{ loadMode: { type: PropType<\"client\" | \"server\">; required: false; default: string; }; }>, \"update:range\"[]>, { table: Ref<{ scrollToIndex: (index: number) => Promise<void>; } | null, { scrollToIndex: (index: number) => Promise<void>; } | { scrollToIndex: (index: number) => Promise<void>; } | null>; headers: FSDataTableColumn[]; items: ComputedRef<(DeviceOrganisationInfos | null)[]>; loading: ComputedRef<boolean>; onRange: (range: VirtualRange) => Promise<void>; scrollToIndex: (index: number) => Promise<void>; }, {}, {}, {}, ComponentOptionsMixin, ComponentOptionsMixin, \"update:range\"[], PublicProps, { loadMode: \"client\" | \"server\"; }, true, {}, {}, GlobalComponents, GlobalDirectives, string, {}, any, ComponentProvideOptions, OptionTypesType<{}, {}, {}, {}, {}, {}>, Readonly<ExtractPropTypes<{ loadMode: { type: PropType<\"client\" | \"server\">; required: false; default: string; }; }>> & Readonly<{ \"onUpdate:range\"?: ((...args: any[]) => any) | undefined; }>, { table: Ref<{ scrollToIndex: (index: number) => Promise<void>; } | null, { scrollToIndex: (index: number) => Promise<void>; } | { scrollToIndex: (index: number) => Promise<void>; } | null>; headers: FSDataTableColumn[]; items: ComputedRef<(DeviceOrganisationInfos | null)[]>; loading: ComputedRef<boolean>; onRange: (range: VirtualRange) => Promise<void>; scrollToIndex: (index: number) => Promise<void>; }, {}, {}, {}, { loadMode: \"client\" | \"server\"; }> | null;\n  loadMode: \"client\" | \"server\";\n  run: number;\n  lastIndex: number;\n  middleIndex: number;\n  renderedRows: string;\n  requestsCount: string;\n  log: { id: number; text: string; }[];\n  start: (mode: \"client\" | \"server\") => void;\n  goTo: (index: number) => Promise<void>;\n  scrollDown: () => void;\n  dragToEnd: () => void;\n  onRange: (range: VirtualRange) => void;\n}\n```",
+      "apiDescription": "## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type VirtualTableSimulatorExposed = {\n  network: SimulatedNetwork;\n  list: CreateComponentPublicInstanceWithMixins<ToResolvedProps<ExtractPropTypes<{ loadMode: { type: PropType<\"client\" | \"server\">; required: false; default: string; }; }>, \"update:range\"[]>, { table: Ref<{ scrollToIndex: (index: number) => Promise<void>; } | null, { scrollToIndex: (index: number) => Promise<void>; } | { scrollToIndex: (index: number) => Promise<void>; } | null>; headers: FSDataTableColumn[]; items: ComputedRef<(DeviceOrganisationInfos | null)[]>; loading: ComputedRef<boolean>; onRange: (range: VirtualRange) => Promise<void>; scrollToIndex: (index: number) => Promise<void>; }, {}, {}, {}, ComponentOptionsMixin, ComponentOptionsMixin, \"update:range\"[], PublicProps, { loadMode: \"client\" | \"server\"; }, true, {}, {}, GlobalComponents, GlobalDirectives, string, {}, any, ComponentProvideOptions, OptionTypesType<{}, {}, {}, {}, {}, {}>, Readonly<ExtractPropTypes<{ loadMode: { type: PropType<\"client\" | \"server\">; required: false; default: string; }; }>> & Readonly<{ \"onUpdate:range\"?: ((...args: any[]) => any) | undefined; }>, { table: Ref<{ scrollToIndex: (index: number) => Promise<void>; } | null, { scrollToIndex: (index: number) => Promise<void>; } | { scrollToIndex: (index: number) => Promise<void>; } | null>; headers: FSDataTableColumn[]; items: ComputedRef<(DeviceOrganisationInfos | null)[]>; loading: ComputedRef<boolean>; onRange: (range: VirtualRange) => Promise<void>; scrollToIndex: (index: number) => Promise<void>; }, {}, {}, {}, { loadMode: \"client\" | \"server\"; }> | null;\n  loadMode: \"client\" | \"server\";\n  run: number;\n  lastIndex: number;\n  middleIndex: number;\n  renderedRows: string;\n  requestsCount: string;\n  cancelledCount: string;\n  log: { id: number; text: string; }[];\n  start: (mode: \"client\" | \"server\", count: number) => void;\n  setNetwork: (value: SimulatedNetwork) => void;\n  addDevices: (count: number) => void;\n  goTo: (index: number) => Promise<void>;\n  scrollDown: () => void;\n  dragToEnd: () => void;\n  onRange: (range: VirtualRange) => void;\n}\n```",
       "renderer": "vue3"
     }
   }
