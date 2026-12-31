@@ -303,6 +303,9 @@
         "FSDataTableUI": {
             "from": "@dative-gpi/foundation-shared-components/components/lists/FSDataTableUI.vue"
         },
+        "FSVirtualTableUI": {
+            "from": "@dative-gpi/foundation-shared-components/components/lists/FSVirtualTableUI.vue"
+        },
         "FSLoadDataTable": {
             "from": "@dative-gpi/foundation-shared-components/components/lists/FSLoadDataTable.vue"
         },

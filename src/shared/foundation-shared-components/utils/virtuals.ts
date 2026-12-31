@@ -10,6 +10,23 @@ export type VirtualItemSize = number | ((item: any) => number);
 /** Le champ qui identifie un item, ou une fonction qui calcule son identifiant (une clé composée de plusieurs champs). */
 export type VirtualItemKey = string | ((item: any) => string | number);
 
+/** Les items rendus d'une liste virtuelle, marge comprise : de l'index `first` à l'index `end`, exclu. */
+export interface VirtualRange {
+  first: number;
+  end: number;
+}
+
+/**
+ * Une colonne de `FSVirtualGrid` : `value` est le champ de l'item qu'elle affiche. Avec `grow`, elle prend sa part de
+ * la largeur restante.
+ */
+export interface VirtualGridColumn {
+  text?: string | null;
+  value: string;
+  width?: string | number | null;
+  grow?: boolean | null;
+}
+
 const generatedKeys = new WeakMap<object, string>();
 
 /**
@@ -115,7 +132,7 @@ export const wrapLayout = (items: any[], containerWidth: number, itemWidth: numb
  * `windowEnd`, marge comprise), un item qui la touche seulement n'y étant pas. Les positions croissent avec l'index :
  * deux recherches dichotomiques les trouvent sans parcourir la liste à chaque défilement.
  */
-export const indexesInWindow = (layout: AxisLayout, windowStart: number, windowEnd: number): { first: number, end: number } => {
+export const indexesInWindow = (layout: AxisLayout, windowStart: number, windowEnd: number): VirtualRange => {
   const firstIndexWhere = (predicate: (index: number) => boolean): number => {
     let low = 0;
     let high = layout.count;
@@ -135,17 +152,24 @@ export const indexesInWindow = (layout: AxisLayout, windowStart: number, windowE
   return { first, end: Math.max(first, end) };
 };
 
+const placedItemKey = (item: any, index: number, itemKey: VirtualItemKey): string | number => {
+  if (item == null) {
+    return `not-received-${index}`;
+  }
+  return typeof itemKey === "function" ? itemKey(item) : virtualItemKey(toRaw(item), itemKey);
+};
+
 /**
  * Les items rendus, de `first` à `end` exclu, avec leur clé et leur position : seuls ceux-là ont un objet. L'item est
  * celui de la liste, réactif si elle l'est. Une clé lue par son champ se lit sur l'objet brut, pour qu'un item garde
- * sa clé générée qu'il soit réactif ou non (`[item, ...items.value]`).
+ * sa clé générée qu'il soit réactif ou non (`[item, ...items.value]`). Un item pas encore reçu (`null`, dans une liste
+ * chargée par blocs) n'a pas d'identifiant : sa clé vient de sa position.
  */
 export const placeItems = <P extends object>(items: any[], itemKey: VirtualItemKey, first: number, end: number, place: (index: number) => P) => {
   const placed: (P & { key: string | number, index: number, item: any })[] = [];
   for (let index = first; index < end; index++) {
     const item = items[index];
-    const key = typeof itemKey === "function" ? itemKey(item) : virtualItemKey(toRaw(item), itemKey);
-    placed.push({ key, index, ...place(index), item });
+    placed.push({ key: placedItemKey(item, index, itemKey), index, ...place(index), item });
   }
   return placed;
 };

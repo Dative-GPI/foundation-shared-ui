@@ -46,6 +46,26 @@ describe("virtualItemKey", () => {
   });
 });
 
+// Une table chargée par blocs a des lignes pas encore reçues (`null`) : la clé de chacune vient de sa position.
+describe("items not received yet", () => {
+  test("each one has its own key, which stays the same", () => {
+    const items = [{ id: "a" }, null, null, { id: "b" }];
+    const keys = columnLayout(items, 50, 0, "id").map(i => i.key);
+    expect(new Set(keys).size).toBe(4);
+    expect([keys[0], keys[3]]).toEqual(["a", "b"]);
+    expect(columnLayout([...items], 50, 0, "id").map(i => i.key)).toEqual(keys);
+  });
+
+  test("their key is not the one of an item, even when ids are positions", () => {
+    expect(columnLayout([null, { id: "0" }, { id: 0 }], 50, 0, "id").map(i => i.key)[0]).not.toBe("0");
+  });
+
+  test("the itemKey function only receives items", () => {
+    const keys = columnLayout([{ code: "a" }, null], 50, 0, item => `device-${item.code}`).map(i => i.key);
+    expect(keys[0]).toBe("device-a");
+  });
+});
+
 // Sans identifiant, un item inséré au milieu ne doit pas changer la clé des suivants :
 // sinon Vue réutilise leurs éléments pour d'autres items (rendu faux, état interne mélangé).
 describe("keys of items without identifier", () => {
