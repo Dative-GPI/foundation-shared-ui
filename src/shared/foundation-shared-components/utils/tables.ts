@@ -1,4 +1,10 @@
 /**
+ * « Tout sélectionner » n'est proposé que jusqu'à ce nombre de lignes, comptées après recherche et filtres. En mode
+ * serveur, c'est aussi le plus de lignes que l'API rend en une requête : la liste les charge toutes d'un coup.
+ */
+export const SELECT_ALL_LIMIT = 500;
+
+/**
  * La valeur d'une colonne de table dans une ligne, `null` si elle n'en a pas. `key` est un champ de la ligne, ou un
  * chemin (`model.label`) quand la ligne n'a pas de champ de ce nom, comme pour les colonnes de Vuetify.
  */

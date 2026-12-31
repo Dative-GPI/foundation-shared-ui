@@ -4,18 +4,22 @@ import _ from "lodash";
 import type { BlockRange, TableSlice } from "./useTableBlocks";
 import type { useTableBlocks } from "./useTableBlocks";
 
-/** Le `getMany` du composable de la liste. S'il rend moins de lignes que `take`, la liste s'arrête là. */
-export type TableGetMany<T> = (slice: TableSlice) => Promise<Ref<T[]>>;
+/** Ce que rend une demande de lignes : la liste de l'instance de `getMany` qui l'a reçue, et si cette instance charge. */
+export interface TableResponse<T> {
+  entities: Ref<T[]>;
+  fetching: Ref<boolean>;
+}
+
+/** Demande des lignes à une instance du composable de la liste. Moins de lignes que `take` : la liste s'arrête là. */
+export type TableGetMany<T> = (slice: TableSlice) => Promise<TableResponse<T>>;
 
 /**
- * Charge les lignes d'une liste (`useServerTable`) avec le `getMany` de son composable. Une instance de composable de
- * Bones ne garde que sa dernière demande, et annule la précédente : il n'y a donc qu'une requête à la fois. Elle demande
- * tous les blocs qui manquent autour des lignes visibles.
+ * Charge les lignes d'une liste (`useServerTable`) avec le `getMany` de son composable, une requête à la fois. Elle
+ * demande tous les blocs qui manquent autour des lignes visibles.
  * @param blocks où ranger les lignes reçues
  */
 export const useTableLoader = <T extends { id: string }>(
   getMany: TableGetMany<T>,
-  fetching: Ref<boolean>,
   blocks: ReturnType<typeof useTableBlocks<T>>,
   blockSize: number
 ) => {
@@ -56,7 +60,7 @@ export const useTableLoader = <T extends { id: string }>(
     return next;
   };
 
-  const untilIdle = () => new Promise<void>((resolve) => {
+  const untilIdle = (fetching: Ref<boolean>) => new Promise<void>((resolve) => {
     const stop = watch(fetching, (isFetching) => {
       if (!isFetching) {
         stop();
@@ -69,7 +73,7 @@ export const useTableLoader = <T extends { id: string }>(
     const slice = { skip: requested.first * blockSize, take: (requested.last - requested.first + 1) * blockSize };
     const isCurrent = () => current?.blocks === requested;
     try {
-      const entities = await getMany(slice);
+      const { entities, fetching } = await getMany(slice);
       // Remplacée par une demande plus récente : ses lignes ne sont pas celles-ci.
       if (!isCurrent()) {
         return;
@@ -77,11 +81,11 @@ export const useTableLoader = <T extends { id: string }>(
       // Le composable charge encore : il a relancé une demande lui-même (« reset »), ou une plus ancienne n'est pas finie.
       // On ne sait pas de laquelle sont ses lignes : on attend qu'il ait fini, et la boucle redemande celles-ci.
       if (fetching.value) {
-        await untilIdle();
+        await untilIdle(fetching);
         return;
       }
       isFailing = false;
-      blocks.store(slice, entities.value, useful());
+      blocks.store(slice, entities, useful());
     }
     catch (error) {
       if (isCurrent()) {

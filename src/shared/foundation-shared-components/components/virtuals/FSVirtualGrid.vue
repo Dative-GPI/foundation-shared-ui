@@ -65,6 +65,8 @@
             class="fs-virtual-grid__row"
             :style="rowStyles[index]"
             v-bind="rowAria[index]"
+            @click="onClickRow(item.item, $event)"
+            @auxclick="onAuxclickRow(item.item, $event)"
           >
             <slot
               v-if="item.item"
@@ -189,7 +191,9 @@ export default defineComponent({
     }
   },
   // `update:range` : les lignes rendues (`VirtualRange`), à chaque fois qu'elles changent.
-  emits: ["update:range"],
+  // `click:row`, `auxclick:row` : un clic sur une ligne reçue (l'item, puis l'événement), du bouton principal ou d'un
+  // autre (molette).
+  emits: ["update:range", "click:row", "auxclick:row"],
   setup(props, { emit }) {
     const { getColors } = useColors();
 
@@ -387,6 +391,19 @@ export default defineComponent({
       }, options);
     };
 
+    // Une ligne pas encore reçue n'a pas d'item à donner.
+    const onClickRow = (item: unknown, event: MouseEvent): void => {
+      if (item != null) {
+        emit("click:row", item, event);
+      }
+    };
+
+    const onAuxclickRow = (item: unknown, event: MouseEvent): void => {
+      if (item != null) {
+        emit("auxclick:row", item, event);
+      }
+    };
+
     // Après le rendu : la barre est affichée ou masquée, et mesurable. Avant l'affichage quand même :
     // Vue enchaîne le rendu du décalage dans le même passage.
     watch([top, viewportTop, viewportBottom, totalHeight, horizontalOverflow], syncStage, { flush: "post" });
@@ -421,6 +438,8 @@ export default defineComponent({
       onScroll,
       onStageScroll,
       onScrollbarScroll,
+      onClickRow,
+      onAuxclickRow,
       scrollToIndex
     };
   }

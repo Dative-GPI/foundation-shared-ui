@@ -3,6 +3,8 @@ import { computed, onScopeDispose, ref, shallowRef, watch, type Ref } from "vue"
 
 import type { FSDataTableColumn, FSDataTableOrder } from "@dative-gpi/foundation-shared-components/models";
 import type { VirtualRange } from "@dative-gpi/foundation-shared-components/utils";
+import { collatedSort } from "@dative-gpi/foundation-shared-components/utils/sort";
+import { columnValue, SELECT_ALL_LIMIT } from "@dative-gpi/foundation-shared-components/utils/tables";
 
 import { useDebounce } from "./useDebounce";
 import { useTableBlocks, type TableBlocksOptions, type TableSlice } from "./useTableBlocks";
@@ -22,6 +24,9 @@ export interface TableQuery extends TableCriteria, TableSlice {
 
 /** Le `getMany` du composable de la liste (`useDeviceOrganisations`…). */
 export type ServerTableGetMany<T> = (query: TableQuery) => Promise<Ref<T[]>>;
+
+/** Le composable de la liste (`useDeviceOrganisations`…) : chaque appel donne une instance de `getMany`, avec sa liste. */
+export type ServerTableComposable<T> = () => { getMany: ServerTableGetMany<T>, fetching: Ref<boolean>, entities: Ref<T[]> };
 
 /** Le `fetch` du composable qui compte les lignes de la liste (`countMany`). */
 export type TableCountMany = (criteria: TableCriteria) => Promise<Ref<number | null>>;
@@ -53,17 +58,25 @@ const DEFAULT_OPTIONS: ServerTableOptions = { blockSize: 100, maxBlocks: 20, scr
  * - `onUpdateRange` : demande les lignes visibles qui manquent, et celles d'avant et d'après, pour qu'elles soient là avant
  *   qu'on les atteigne. Tant que les lignes visibles sont reçues, la demande part tout de suite. Quand le défilement les a
  *   dépassées (barre tirée, saut), elle attend qu'il marque une pause : ce qu'il ne fait que traverser n'est pas demandé.
- *   Des lignes dont la requête échoue seront redemandées quand elles seront visibles.
- * @param getMany charge des lignes : celui du composable de la liste (`useDeviceOrganisations`…)
- * @param fetching ce composable attend une réponse
+ *   Des lignes dont la requête échoue seront redemandées quand elles seront visibles ;
+ * - `selectAll` : les `id` des lignes que sélectionne « Tout sélectionner » (`select:all` de la table), toutes celles de
+ *   la liste. Il demande d'abord celles qui manquent : la table ne le propose que jusqu'à 500 lignes (`SELECT_ALL_LIMIT`),
+ *   que le serveur rend en une requête. Une recherche, un filtre ou un tri changés entre-temps attendent qu'il ait fini :
+ *   il sélectionne la liste affichée quand on l'a coché.
+ *
+ * Chaque bloc gardé a sa propre instance du composable de la liste, que les notifications de Bones tiennent à jour : une
+ * entité modifiée change, une entité retirée disparaît, une entité ajoutée apparaît. Les lignes reçues sont retriées
+ * entre elles dans l'ordre du serveur (`collatedSort`) : une entité modifiée ou ajoutée y prend son rang. Bones ne
+ * vérifie pas la recherche ni les filtres : une entité ajoutée qui n'y correspond pas reste jusqu'au prochain
+ * chargement. Les instances sont créées au départ, une de plus que de blocs gardés, et servent tour à tour.
+ * @param useGetMany le composable qui charge les lignes de la liste (`useDeviceOrganisations`…)
  * @param countMany compte les lignes : le `fetch` d'un autre composable (`useDeviceOrganisationsCount`…)
  * @param headers les colonnes de la table : les valeurs d'un filtre viennent de leurs `fixedFilters`
  * @param options par défaut, des blocs de 100 lignes, 20 blocs en mémoire, une pause de 150 ms pour le défilement et de
  * 1 000 ms pour la frappe, et aucun filtre de colonne envoyé
  */
 export const useServerTable = <T extends { id: string }>(
-  getMany: ServerTableGetMany<T>,
-  fetching: Ref<boolean>,
+  useGetMany: ServerTableComposable<T>,
   countMany: TableCountMany,
   headers: () => FSDataTableColumn[],
   options: Partial<ServerTableOptions> = {}
@@ -86,14 +99,53 @@ export const useServerTable = <T extends { id: string }>(
   let criteria = criteriaOf();
   let order = orderOf();
 
-  const blocks = useTableBlocks<T>({ blockSize, maxBlocks });
-  const { show, loadNext, reset } = useTableLoader(slice => getMany({ ...criteria, ...order, ...slice }), fetching, blocks, blockSize);
+  // Une instance par bloc gardé, et une pour la demande en cours.
+  const instances = _.times(maxBlocks + 1, () => useGetMany());
+  // L'instance de la dernière demande : si ses blocs ne sont pas rangés, la reprendre annule sa requête.
+  let lastInstance = instances[0];
+
+  // L'ordre du dernier chargement, tel que le serveur l'applique : il range aussi les entités que les notifications
+  // modifient ou ajoutent.
+  const compare = (): ((a: T, b: T) => number) | null => {
+    const { sortBy: key, sortDesc } = order;
+    if (key == null) {
+      return null;
+    }
+    const direction = sortDesc ? -1 : 1;
+    return (a, b) => direction * collatedSort(columnValue(a, key), columnValue(b, key));
+  };
+
+  const blocks = useTableBlocks<T>({ blockSize, maxBlocks }, compare);
+
+  // Une instance qu'aucun bloc gardé ne lit, de préférence celle de la dernière demande. Sinon, celle d'un bloc gardé,
+  // qui est oublié : il y a plus de blocs visibles que de blocs gardés.
+  const freeInstance = () => {
+    const free = [lastInstance, ...instances].find(instance => !blocks.isUsed(instance.entities));
+    if (free != null) {
+      return free;
+    }
+    const instance = instances.find(candidate => candidate !== lastInstance) ?? lastInstance;
+    blocks.release(instance.entities);
+    return instance;
+  };
+
+  const fetchSlice = async (slice: TableSlice) => {
+    const instance = freeInstance();
+    lastInstance = instance;
+    const entities = await instance.getMany({ ...criteria, ...order, ...slice });
+    return { entities, fetching: instance.fetching };
+  };
+
+  const { show, loadNext, reset } = useTableLoader(fetchSlice, blocks, blockSize);
   const scrollPause = useDebounce();
   const searchPause = useDebounce();
 
   // Le numéro du dernier défilement et celui du dernier chargement : eux seuls vont au bout.
   let lastScroll = 0;
   let lastLoad = 0;
+
+  // « Tout sélectionner » en cours, que les rechargements attendent.
+  let selecting: Promise<string[]> | null = null;
 
   // Pendant un chargement, l'ancienne liste, figée, jusqu'aux premières lignes de la nouvelle.
   const previous = shallowRef<(T | null)[] | null>(null);
@@ -132,6 +184,10 @@ export const useServerTable = <T extends { id: string }>(
   // Charge la liste avec la recherche, les filtres et le tri actuels. Le nombre de lignes ne change qu'avec la recherche
   // et les filtres : un tri garde celui de l'ancienne liste. Une liste qui échoue n'affiche plus l'ancienne.
   const reload = async (isCounted: boolean): Promise<void> => {
+    // Sans « Tout sélectionner » en cours, rien à attendre : la demande part tout de suite.
+    if (selecting != null) {
+      await selecting.catch(_.noop);
+    }
     const total = blocks.total.value;
     previous.value = items.value.length > 0 ? items.value : null;
     forget();
@@ -195,6 +251,33 @@ export const useServerTable = <T extends { id: string }>(
     }
   };
 
+  // Demande les lignes qui manquent comme si toute la liste était visible, puis rend leurs ids. Un défilement pendant ce
+  // temps change les lignes visibles : chaque tour les rétablit.
+  const loadAll = async (): Promise<string[]> => {
+    let isLoading = true;
+    while (isLoading && items.value.includes(null)) {
+      show(0, blocks.blockOf(items.value.length - 1));
+      isLoading = await loadNext();
+    }
+    return _.compact(items.value).map(item => item.id);
+  };
+
+  const selectAll = async (): Promise<string[]> => {
+    if (items.value.length > SELECT_ALL_LIMIT) {
+      throw new Error(`Select all is limited to ${SELECT_ALL_LIMIT} rows`);
+    }
+    const loading = loadAll();
+    selecting = loading;
+    try {
+      return await loading;
+    }
+    finally {
+      if (selecting === loading) {
+        selecting = null;
+      }
+    }
+  };
+
   watch(isFirstBlockReceived, (isReceived) => {
     if (isReceived) {
       previous.value = null;
@@ -216,6 +299,7 @@ export const useServerTable = <T extends { id: string }>(
     onUpdateSearch,
     onUpdateFilters,
     onUpdateSortBy,
-    onUpdateRange
+    onUpdateRange,
+    selectAll
   };
 };
