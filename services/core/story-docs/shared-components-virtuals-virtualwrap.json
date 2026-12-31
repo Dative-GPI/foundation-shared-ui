@@ -10,6 +10,11 @@
           "name": "Default",
           "warning": "No static snippet: the `render` function could not be resolved statically."
         },
+        "shared-components-virtuals-virtualwrap--items-not-received": {
+          "id": "shared-components-virtuals-virtualwrap--items-not-received",
+          "name": "Items Not Received",
+          "warning": "No static snippet: the `render` function could not be resolved statically."
+        },
         "shared-components-virtuals-virtualwrap--few-items": {
           "id": "shared-components-virtuals-virtualwrap--few-items",
           "name": "Few Items",

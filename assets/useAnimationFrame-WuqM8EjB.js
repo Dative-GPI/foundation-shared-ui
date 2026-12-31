@@ -1,0 +1,1 @@
+import{r as o,a0 as s,ag as u}from"./iframe-Bla3ysyI.js";const m=r=>{let e=null;const a=o(!1),i=()=>{if(a.value)return;a.value=!0;const t=()=>{a.value&&(r(),e=requestAnimationFrame(t))};e=requestAnimationFrame(t)},n=()=>{a.value=!1,e!==null&&(cancelAnimationFrame(e),e=null)};return s(()=>{n()}),{start:i,stop:n,isActive:u(a)}};export{m as u};

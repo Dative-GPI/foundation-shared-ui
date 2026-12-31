@@ -620,7 +620,7 @@
 <header>
   <div class="wrap">
     <h1>Manifest Debugger</h1>
-    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">5/214 API errors</a><a class="filter-pill info" data-k="infos" href="#filter-infos">214/214 infos</a><a class="filter-pill" data-k="no-api" href="#filter-no-api">3/214 without API description</a><span class="filter-pill ok" aria-disabled="true">537 stories ok</span><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">251/537 incomplete snippets</a><a class="filter-pill ok" data-k="docs" href="#filter-docs">1 doc ok</a></div>
+    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">5/214 API errors</a><a class="filter-pill info" data-k="infos" href="#filter-infos">214/214 infos</a><a class="filter-pill" data-k="no-api" href="#filter-no-api">3/214 without API description</a><span class="filter-pill ok" aria-disabled="true">538 stories ok</span><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">252/538 incomplete snippets</a><a class="filter-pill ok" data-k="docs" href="#filter-docs">1 doc ok</a></div>
   </div>
 </header>
 <main>
@@ -46351,7 +46351,7 @@ export type FSVirtualRowExposed = {
       <div class="badges">
         <label for="c-208-shared-components-virtuals-virtualwrap-props" class="badge ok as-toggle">API description</label>
         <label for="c-208-shared-components-virtuals-virtualwrap-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-208-shared-components-virtuals-virtualwrap-stories" class="badge ok as-toggle">8 stories · 8 incomplete</label>
+        <label for="c-208-shared-components-virtuals-virtualwrap-stories" class="badge ok as-toggle">9 stories · 9 incomplete</label>
         
         
       </div>
@@ -46407,11 +46407,21 @@ export type FSVirtualWrapProps = {
   bufferHeight?: number;
   /** @default [] */
   scrollableParentSelectors?: string[];
-  /** @default 50 */
-  itemHeight?: number;
   /** @default 150 */
   itemWidth?: number;
+  /** @default 50 */
+  itemHeight?: number;
   items: any[];
+}
+```
+
+## Events
+
+```
+export type FSVirtualWrapEvents = {
+  &quot;update:range&quot;: any[];
+  &quot;click:item&quot;: any[];
+  &quot;auxclick:item&quot;: any[];
 }
 ```
 
@@ -46422,6 +46432,7 @@ Each slot is typed with the props it passes to its content.
 ```
 export type FSVirtualWrapSlots = {
   item: {};
+  placeholder: {};
 }
 ```
 
@@ -46431,7 +46442,7 @@ Available on the component instance through a template ref.
 
 ```
 export type FSVirtualWrapExposed = {
-  props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ items: { type: PropType&lt;any[]&gt;; required: true; }; itemKey: { type: PropType&lt;VirtualItemKey&gt;; required: false; default: string; }; itemWidth: { type: NumberConstructor; required: false; default: number; }; itemHeight: { type: NumberConstructor; required: false; default: number; }; gap: { type: NumberConstructor; required: false; default: number; }; height: { type: PropType&lt;string | number | string[] | number[] | null&gt;; required: false; default: null; }; bufferHeight: { type: NumberConstructor; required: false; default: number; }; scrollOutside: { type: BooleanConstructor; required: false; default: boolean; }; scrollableParentSelectors: { type: PropType&lt;string[]&gt;; required: false; default: () =&gt; never[]; }; }&gt;&gt; &amp; Readonly&lt;{}&gt; &amp; {}&gt;;
+  props: LooseRequired&lt;Readonly&lt;ExtractPropTypes&lt;{ items: { type: PropType&lt;any[]&gt;; required: true; }; itemKey: { type: PropType&lt;VirtualItemKey&gt;; required: false; default: string; }; itemWidth: { type: NumberConstructor; required: false; default: number; }; itemHeight: { type: NumberConstructor; required: false; default: number; }; gap: { type: NumberConstructor; required: false; default: number; }; height: { type: PropType&lt;string | number | string[] | number[] | null&gt;; required: false; default: null; }; bufferHeight: { type: NumberConstructor; required: false; default: number; }; scrollOutside: { type: BooleanConstructor; required: false; default: boolean; }; scrollableParentSelectors: { type: PropType&lt;string[]&gt;; required: false; default: () =&gt; never[]; }; }&gt;&gt; &amp; Readonly&lt;{ &quot;onUpdate:range&quot;?: ((...args: any[]) =&gt; any) | undefined; &quot;onClick:item&quot;?: ((...args: any[]) =&gt; any) | undefined; &quot;onAuxclick:item&quot;?: ((...args: any[]) =&gt; any) | undefined; }&gt; &amp; {}&gt;;
   anchor: HTMLElement | null;
   anchorBox: { x: number; y: number; width: string | number; height: string | number; scrollMarginTop: number; } | null;
   anchorStyle: { [key: string]: string; };
@@ -46440,6 +46451,8 @@ export type FSVirtualWrapExposed = {
   renderedItems: ({ x: number; y: number; width: number; height: number; } &amp; { key: string | number; index: number; item: any; })[];
   itemStyles: StyleValue[];
   containerStyle: StyleValue;
+  onClickItem: (item: unknown, event: MouseEvent) =&gt; void;
+  onAuxclickItem: (item: unknown, event: MouseEvent) =&gt; void;
   onScroll: (event: Event) =&gt; void;
   refresh: () =&gt; void;
 }
@@ -46457,6 +46470,16 @@ export type FSVirtualWrapExposed = {
             <div class="note ok">
               <div class="row">
                 <span class="ex-name">Default</span>
+                <span class="badge info">incomplete example</span>
+              </div>
+              
+              
+              
+              <div class="snippet-warning">No static snippet: the `render` function could not be resolved statically.</div>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Items Not Received</span>
                 <span class="badge info">incomplete example</span>
               </div>
               
@@ -49484,10 +49507,10 @@ what it shows yet: check here since which version a prop, an event or a behaviou
 
 ## Next version (unreleased, after 1.1.40)
 
-### In progress: `FSVirtualTableUI`, the table that will replace `FSDataTableUI` ([#810](https://github.com/Dative-GPI/foundation-shared-ui/pull/810), [#811](https://github.com/Dative-GPI/foundation-shared-ui/pull/811), [#812](https://github.com/Dative-GPI/foundation-shared-ui/pull/812), [#816](https://github.com/Dative-GPI/foundation-shared-ui/pull/816))
+### In progress: `FSVirtualTableUI`, the table that will replace `FSDataTableUI` ([#810](https://github.com/Dative-GPI/foundation-shared-ui/pull/810), [#811](https://github.com/Dative-GPI/foundation-shared-ui/pull/811), [#812](https://github.com/Dative-GPI/foundation-shared-ui/pull/812), [#816](https://github.com/Dative-GPI/foundation-shared-ui/pull/816), [#817](https://github.com/Dative-GPI/foundation-shared-ui/pull/817))
 
-Do not use it yet: it has no configuration saved per user, no tiles, and no design. Keep using `FSDataTable`,
-`FSDataTableUI` and the `FSBase…List` components, which do not change.
+Do not use it yet: it has no design. Keep using `FSDataTable`, `FSDataTableUI` and the `FSBase…List` components, which
+do not change.
 
 It is published so that it can be tried, in the story `Tests/VirtualTable/Simulator`: buttons play scenarios on a list
 of 2,000 devices loaded at once, or of 50,000 loaded by blocks of 100 as the user scrolls. The table shows the rows it is
@@ -49536,6 +49559,40 @@ const { items, selectAll } = useClientTable(entities, fetching, () =&gt; headers
 const onSelectAll = async (): Promise&lt;void&gt; =&gt; {
   emit(&quot;update:modelValue&quot;, await selectAll());
 };
+```
+
+`FSVirtualTable`, in `@dative-gpi/foundation-core-components`, wraps `FSVirtualTableUI` with the configuration saved for
+the user (`tableCode`), like `FSDataTable`: hidden and moved columns, sort, table or tiles. It takes `extraHeaders` and
+`headersOptions` like `FSDataTable`, and emits the resulting columns (`update:headers`), which the list gives to its
+composable, then the saved sort (`update:sortBy`), then `load:configuration`: in server mode, the list calls `load` at
+that moment, so its first request already carries the saved sort; before `load`, `useServerTable` sends nothing. The
+menu of a column header hides it or moves it next to its shown neighbour, a button shows the hidden columns again, and
+hiding a column resets its filter (`update:headers`, `update:filters`). The filters row is hidden until its button next
+to the search shows it (`showFilters`, `update:showFilters`).
+
+A grouped table (`groupBy`) shows a separator, with its label (slots `group-header`, `group-header-title`), where the
+group changes from one row to the next: both composables take `groupBy` (`onUpdateGroupBy`) and sort by the group
+first, then by the user&#39;s sort. In server mode, `sortBy` and `sortDesc` become lists, the group first. The checkbox of
+a separator selects the rows of its group; the list removes it in server mode, where it does not have them all
+(`selectableGroups`). Tiles (`mode: &quot;iterator&quot;`, `disableTable`, `disableIterator`, `update:mode`) use `FSVirtualWrap`,
+with `FSDataIteratorItem` by default, without the `sneakyHeaders` columns, and the slots `item.tile`, `item.top`,
+`item.bottom`; their size is `tileWidth` × `tileHeight`. `FSVirtualWrap` now accepts a `null` item (slot
+`placeholder`), emits `update:range`, and `click:item` and `auxclick:item` for received items (stories
+`Shared/Components/Lists/VirtualTable`, `…--columns-and-display`, `…--groups`, `…--tiles`, and
+`Tests/VirtualTable/Simulator`, `…--saved-columns`, `…--hidden-column-filter`, `…--front-groups`, `…--server-groups`,
+`…--tiles`).
+
+```vue
+&lt;FSVirtualTable
+  tableCode=&quot;devices&quot;
+  :headersOptions=&quot;headersOptions&quot;
+  :items=&quot;items&quot;
+  :sortBy=&quot;sortBy&quot;
+  :groupBy=&quot;groupBy&quot;
+  @update:headers=&quot;onUpdateHeaders&quot;
+  @update:sortBy=&quot;onUpdateSortBy&quot;
+  @load:configuration=&quot;load&quot;
+/&gt;
 ```
 
 ### A device list replaces a device when its status changes ([#807](https://github.com/Dative-GPI/foundation-shared-ui/pull/807))
