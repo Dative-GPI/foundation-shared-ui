@@ -66,9 +66,13 @@
         <FSCol
           :value="1"
         >
-          <FSVirtualTableUI
-            :headers="headers"
-            :items="alerts"
+          <FSBaseAlertsList
+            tableCode="alerts2"
+            :disableIterator="true"
+            :allowAcknowledge="true"
+            :notAcknowledged="true"
+            :hidePending="true"
+            :alertFilters="alertFilters"
           />
         </FSCol>
         <FSCol
@@ -93,7 +97,8 @@
 <script lang="ts">
 import { defineComponent, ref } from "vue";
 
-import { ColorEnum, type FSDataTableColumn } from "@dative-gpi/foundation-shared-components/models";
+import { ColorEnum } from "@dative-gpi/foundation-shared-components/models";
+import type { AlertFilters } from "@dative-gpi/foundation-core-domain/models";
 
 export default defineComponent({
   name: "DevicePage",
@@ -101,24 +106,12 @@ export default defineComponent({
     // Comme la page d'un équipement de DAT'Foundation : l'onglet des alertes de données est ouvert.
     const tab = ref(1);
 
-    const headers: FSDataTableColumn[] = [
-      { text: "Alert", value: "label", index: 0, hidden: false, sortable: true },
-      { text: "Criticity", value: "criticity", index: 1, hidden: false, width: 160, filterable: true },
-      { text: "Status", value: "status", index: 2, hidden: false, width: 160, filterable: true },
-      { text: "Triggered", value: "triggered", index: 3, hidden: false, width: 200, sortable: true }
-    ];
-    const alerts = Array.from({ length: 300 }, (_, index) => ({
-      id: index.toString(),
-      label: `Pressure above threshold ${index + 1}`,
-      criticity: ["Information", "Warning", "Error"][index % 3],
-      status: index % 4 === 0 ? "Acknowledged" : "Pending",
-      triggered: new Date(Date.UTC(2026, 11, 18, 12) - index * 3600000).toISOString().slice(0, 16).replace("T", " ")
-    }));
+    // Les alertes à acquitter, que les mocks donnent pour ce scénario.
+    const alertFilters: AlertFilters = { scenarioId: "storybook-400-alerts" };
 
     return {
+      alertFilters,
       ColorEnum,
-      headers,
-      alerts,
       tab
     };
   }

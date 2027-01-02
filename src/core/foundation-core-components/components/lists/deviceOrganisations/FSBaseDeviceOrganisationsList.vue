@@ -1,5 +1,5 @@
 <template>
-  <!-- Les attributs d'abord : un écran qui passe une prop de la table (`search`) ne remplace pas l'état de la liste. -->
+  <!-- Les attributs d'abord : un parent qui passe une prop de la table (`search`) ne remplace pas l'état de la liste. -->
   <FSVirtualTable
     ref="table"
     v-bind="$attrs"
@@ -217,7 +217,7 @@ import _ from "lodash";
 import { useTranslations as useTranslationsProvider } from "@dative-gpi/bones-ui";
 
 import { ConnectivityStatus, Criticity, PropertyEntity } from "@dative-gpi/foundation-shared-domain/enums";
-import { alphanumericSort, connectivityLabel, connectivityIcon, connectivityColor, type VirtualRange } from "@dative-gpi/foundation-shared-components/utils";
+import { alphanumericSort, connectivityLabel, connectivityIcon, connectivityColor, TABLE_ICON_COLUMN_WIDTH, TABLE_IMAGE_COLUMN_WIDTH, type VirtualRange } from "@dative-gpi/foundation-shared-components/utils";
 import { ColorEnum, type FSDataTableColumn, type FSDataTableOrder } from "@dative-gpi/foundation-shared-components/models";
 import { useClientTable, useServerTable, useStatusesCarouselSize, type TableColumnFilters } from "@dative-gpi/foundation-shared-components/composables";
 import { AlertTools } from "@dative-gpi/foundation-shared-components/tools";
@@ -245,11 +245,6 @@ import FSSubgroupingsChipGroup from "../subgroupings/FSSubgroupingsChipGroup.vue
 // « Chapitre backend ») : les autres colonnes ne se trient ni ne se filtrent.
 const SERVER_SORTABLE_COLUMNS = ["label", "code", "modelLabel", "articleLabel", "manufacturerLabel"];
 const SERVER_FILTERABLE_COLUMNS = ["modelLabel"];
-
-// Les colonnes qui n'affichent qu'une image ou une icône : juste la place de leur icône, et du chevron de leur menu de tri
-// et de filtre (maquette « Étape 1 · Repos » : 80 px).
-const IMAGE_COLUMN_WIDTH = 56;
-const ICON_COLUMN_WIDTH = 80;
 
 // La colonne des statuts prend la place dont les équipements chargés ont besoin (`useStatusesCarouselSize`), jusqu'à ce
 // nombre de statuts côte à côte : au-delà, leur carrousel a plusieurs pages.
@@ -358,18 +353,31 @@ export default defineComponent({
     // Les colonnes de la configuration, avec les options de la liste : la table les lève une fois chargées.
     const headers = ref<FSDataTableColumn[]>([]);
 
-    // En mode serveur, seules les colonnes que le serveur sait trier ou filtrer le restent.
+    // En mode serveur, les valeurs du filtre des modèles viennent de la liste des modèles (D23) : seulement ceux que garde
+    // le parent, s'il en choisit.
+    const modelFilters = computed(() => {
+      const parentModels = props.deviceOrganisationFilters?.modelsIds;
+      return models.value
+        .filter(model => !parentModels?.length || parentModels.includes(model.id))
+        .map(model => ({ value: model.id, text: model.label }));
+    });
+
+    // En mode serveur, seules les colonnes que le serveur sait trier ou filtrer le restent. Les modèles à proposer s'ajoutent
+    // ici, et non dans `headersOptions`, que la table ne rend qu'au rendu suivant : quand le parent change ses modèles, la
+    // demande partirait encore avec un modèle coché qu'il ne garde plus.
     const tableHeaders = computed((): FSDataTableColumn[] => isClientMode ? headers.value : headers.value.map(header => ({
       ...header,
       sortable: !!header.sortable && SERVER_SORTABLE_COLUMNS.includes(header.value ?? ""),
-      filterable: !!header.filterable && SERVER_FILTERABLE_COLUMNS.includes(header.value ?? "")
+      filterable: !!header.filterable && SERVER_FILTERABLE_COLUMNS.includes(header.value ?? ""),
+      ...(header.value === "modelLabel" ? { fixedFilters: modelFilters.value } : {})
     })));
 
-    // Les filtres de l'écran, et en mode serveur les modèles cochés et « Connected only » (`seenOnly`, D16).
+    // En mode serveur, les filtres du parent, complétés par `connectedOnly` (`seenOnly`, D16). Pour un même filtre, celui du
+    // parent gagne ; les modèles que coche l'utilisateur, toujours parmi ceux du parent, gagnent sur les siens.
     const toFilters = ({ modelLabel }: TableColumnFilters): DeviceOrganisationFilters => ({
       ...props.deviceOrganisationFilters,
-      modelsIds: (modelLabel as string[] | undefined) ?? props.deviceOrganisationFilters?.modelsIds ?? null,
-      seenOnly: props.connectedOnly || null
+      ...(modelLabel ? { modelsIds: modelLabel as string[] } : {}),
+      seenOnly: props.deviceOrganisationFilters?.seenOnly ?? (props.connectedOnly || null)
     });
 
     // En mode front, une instance charge toute la liste ; « Connected only » se lit dans la connectivité reçue.
@@ -421,7 +429,7 @@ export default defineComponent({
 
     const headersOptions = computed((): Record<string, Partial<FSDataTableColumn>> => ({
       imageId: {
-        width: IMAGE_COLUMN_WIDTH,
+        width: TABLE_IMAGE_COLUMN_WIDTH,
         align: "center",
         icon: "mdi-panorama-variant-outline"
       },
@@ -438,7 +446,7 @@ export default defineComponent({
         sort: (a: DeviceStatusDetails, b: DeviceStatusDetails) => a.statuses.length - b.statuses.length
       },
       connectivity: {
-        width: ICON_COLUMN_WIDTH,
+        width: TABLE_ICON_COLUMN_WIDTH,
         align: "center",
         icon: "mdi-wifi",
         fixedFilters: [ConnectivityStatus.None, ConnectivityStatus.Offline, ConnectivityStatus.AlmostOffline, ConnectivityStatus.PartiallyConnected, ConnectivityStatus.Connected]
@@ -447,7 +455,7 @@ export default defineComponent({
         sort: (a: DeviceConnectivityDetails, b: DeviceConnectivityDetails) => alphanumericSort(a?.status, b?.status)
       },
       alerts: {
-        width: ICON_COLUMN_WIDTH,
+        width: TABLE_ICON_COLUMN_WIDTH,
         align: "center",
         icon: "mdi-bell-outline",
         fixedFilters: [{
@@ -473,10 +481,6 @@ export default defineComponent({
         methodFilterRaw: (value: string | null, item: DeviceOrganisationInfos) => value ? item.subgroupings.some(subgrouping => subgrouping.id === value) : item.subgroupings.length === 0,
         sort: (a: unknown[], b: unknown[]) => a.length - b.length
       },
-      // En mode serveur, les valeurs du filtre des modèles viennent de la liste des modèles (D23).
-      ...(isClientMode ? {} : {
-        modelLabel: { fixedFilters: models.value.map(model => ({ value: model.id, text: model.label })) }
-      }),
       ...Object.fromEntries(customProperties.value.map(property => [`meta.${property.code}`, {
         fixedFilters: property.useOnlyAllowedValues
           ? [{ value: null as string | null, text: "—" }, ...Object.keys(property.allowedValues).map(value => ({ value, text: value }))]
@@ -543,7 +547,7 @@ export default defineComponent({
       await onUpdateGroupBy(value);
     }, { immediate: true });
 
-    // De nouveaux filtres d'écran rechargent la liste. En mode front, la première fois aussi : elle n'attend pas la
+    // De nouveaux filtres du parent rechargent la liste. En mode front, la première fois aussi : elle n'attend pas la
     // configuration ; en mode serveur, si : c'est `load:configuration` qui lance le premier chargement.
     watch(() => props.deviceOrganisationFilters, async (next, previous) => {
       const isFirst = previous === undefined;

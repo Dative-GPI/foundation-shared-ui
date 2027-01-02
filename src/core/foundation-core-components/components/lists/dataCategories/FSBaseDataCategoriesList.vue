@@ -81,7 +81,7 @@
 </template>
 
 <script lang="ts">
-import { defineComponent, type PropType, ref, watch } from "vue";
+import { computed, defineComponent, type PropType, ref, watch } from "vue";
 import _ from "lodash";
 
 import {CardVariants, ColorEnum} from "@dative-gpi/foundation-shared-components/models";
@@ -138,13 +138,20 @@ export default defineComponent({
     const search = ref<string | null | undefined >();
     const correlated = ref<boolean>(false);
 
+    // Les filtres du parent. Ce que choisit l'utilisateur (la recherche, « Correlated only ») gagne sur les siens.
+    const requestFilters = computed((): DataCategoryFilters => ({
+      ...props.dataCategoryFilters,
+      ...(search.value ? { search: search.value } : {}),
+      ...(correlated.value ? { correlated: true } : {})
+    }));
+
     const isSelected = (id: string): boolean => {
       return props.modelValue.includes(id);
     };
 
-    watch(() => [props.dataCategoryFilters, search.value, correlated.value] , (next, previous) => {
-      if ((!next && !previous) || !_.isEqual(next, previous)) {
-        fetchDataCategories({...props.dataCategoryFilters, search: search.value, correlated: correlated.value ? true : undefined});
+    watch(requestFilters, (next, previous) => {
+      if (!_.isEqual(next, previous)) {
+        fetchDataCategories(next);
       }
     }, { immediate: true });
 

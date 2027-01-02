@@ -4,6 +4,12 @@
  */
 export const SELECT_ALL_LIMIT = 500;
 
+/** La largeur d'une colonne qui n'affiche qu'une icône, en px : sa place, et celle du chevron de son menu de tri et de filtre. */
+export const TABLE_ICON_COLUMN_WIDTH = 80;
+
+/** La largeur d'une colonne qui n'affiche qu'une image, en px. */
+export const TABLE_IMAGE_COLUMN_WIDTH = 56;
+
 /** La marge à gauche et à droite du contenu d'une cellule de `FSVirtualTableUI`, en px. */
 export const TABLE_CELL_PADDING = 8;
 

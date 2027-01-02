@@ -9,6 +9,7 @@
       class="fs-virtual-table__toolbar"
     >
       <FSRow
+        class="fs-virtual-table__toolbar-start"
         width="hug"
         gap="8px"
       >
@@ -47,10 +48,11 @@
         <slot
           name="toolbar"
         />
-        <slot
-          name="append-toolbar"
-        />
       </FSRow>
+      <!-- Au bout de la barre : ce que le parent y ajoute (une période), puis le tableau ou les tuiles. -->
+      <slot
+        name="append-toolbar"
+      />
       <!-- Le cadre gris foncé des autres contrôles de la barre (recherche, « Filtrer »). -->
       <FSOptionGroup
         v-if="canChangeMode"
@@ -144,6 +146,7 @@
       :columns="gridColumns"
       :rowHeight="props.rowHeight"
       :itemHeight="rowHeightOf"
+      :rowAttrs="rowAttrs"
       :bufferHeight="bufferHeight"
       :height="props.height"
       :aria-busy="props.loading"
@@ -560,7 +563,7 @@ type ShownColumn = FSDataTableColumn & { value: string };
 
 // La colonne des cases à cocher, avant les autres quand les lignes se sélectionnent. Elle ne se trie pas.
 const SELECTION_COLUMN = {
-  value: "data-table-select", text: null, width: 56, grow: false, sortable: false, sort: null, sortIcon: null,
+  value: "data-table-select", text: null, width: 56, grow: false, align: "end" as const, sortable: false, sort: null, sortIcon: null,
   order: null, sortColor: null, icon: null, name: "", hasMenu: false, filterOptions: null, filterSlot: "", headerClasses: [],
   isSelection: true, isFirst: false, filter: null
 };
@@ -708,11 +711,12 @@ export default defineComponent({
     // Les colonnes de la grille, et si la liste remplace leurs cellules par un slot.
     const cellColumns = computed(() => columns.value.map(column => ({ ...column, hasSlot: slots[column.itemSlot] != null })));
 
-    const showSortButton = computed((): boolean => !isTable.value && sortColumns.value.length > 0);
-
     // En tableau, chaque colonne a son entonnoir, qui montre ses valeurs cochées : ni bouton « Filter » ni rappel sous
-    // la recherche (maquette « Filtres sur tableau »). En tuiles, sans en-tête, le bouton et le rappel les remplacent.
-    const showFiltersButton = computed((): boolean => !isTable.value && hasFilters.value);
+    // la recherche (maquette « Filtres sur tableau »). En tuiles, sans en-tête, les boutons et le rappel les remplacent,
+    // sauf si le parent masque la recherche : un widget ou un tiroir n'a pas de barre d'outils.
+    const showSortButton = computed((): boolean => !isTable.value && props.showSearch && sortColumns.value.length > 0);
+
+    const showFiltersButton = computed((): boolean => !isTable.value && props.showSearch && hasFilters.value);
 
     // Les colonnes d'une tuile, sans celles que la liste leur retire.
     const tileColumns = computed(() => columns.value.filter(column => !props.sneakyHeaders.includes(column.value)));
@@ -828,6 +832,22 @@ export default defineComponent({
 
     // Un séparateur de groupe est plus haut qu'une ligne.
     const rowHeightOf = (row: unknown): number => isGroupRow(row) ? GROUP_HEIGHT : props.rowHeight;
+
+    // Le fond d'une ligne (`rowColor`) et le trait à son bord gauche (`rowMarked`). Un séparateur de groupe n'en a pas.
+    const rowAttrs = (row: unknown) => {
+      const color = props.rowColor == null || isGroupRow(row) ? null : props.rowColor(row);
+      if (color == null) {
+        return null;
+      }
+      const colors = getColors(color);
+      return {
+        class: props.rowMarked != null && props.rowMarked(row) ? "fs-virtual-table__row--marked" : null,
+        style: {
+          "--fs-virtual-table-row-color": colors.light,
+          "--fs-virtual-table-row-marker-color": colors.base
+        }
+      };
+    };
 
     // Les ids des lignes reçues d'un groupe.
     const groupIds = (group: TableGroupRow): string[] => _.compact(props.items.slice(group.first, group.end)).map(item => item.id);
@@ -1002,6 +1022,7 @@ export default defineComponent({
       showNoData,
       isGroupRow,
       rowHeightOf,
+      rowAttrs,
       bufferHeight,
       tileBufferHeight,
       scrollToIndex,

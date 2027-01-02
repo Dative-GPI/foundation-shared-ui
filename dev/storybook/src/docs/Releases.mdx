@@ -12,10 +12,10 @@ what it shows yet: check here since which version a prop, an event or a behaviou
 
 ## Next version (unreleased, after 1.1.40)
 
-### In progress: `FSVirtualTableUI`, the table that will replace `FSDataTableUI` ([#810](https://github.com/Dative-GPI/foundation-shared-ui/pull/810), [#811](https://github.com/Dative-GPI/foundation-shared-ui/pull/811), [#812](https://github.com/Dative-GPI/foundation-shared-ui/pull/812), [#816](https://github.com/Dative-GPI/foundation-shared-ui/pull/816), [#817](https://github.com/Dative-GPI/foundation-shared-ui/pull/817), [#818](https://github.com/Dative-GPI/foundation-shared-ui/pull/818), [#821](https://github.com/Dative-GPI/foundation-shared-ui/pull/821))
+### In progress: `FSVirtualTableUI`, the table that will replace `FSDataTableUI` ([#810](https://github.com/Dative-GPI/foundation-shared-ui/pull/810), [#811](https://github.com/Dative-GPI/foundation-shared-ui/pull/811), [#812](https://github.com/Dative-GPI/foundation-shared-ui/pull/812), [#816](https://github.com/Dative-GPI/foundation-shared-ui/pull/816), [#817](https://github.com/Dative-GPI/foundation-shared-ui/pull/817), [#818](https://github.com/Dative-GPI/foundation-shared-ui/pull/818), [#821](https://github.com/Dative-GPI/foundation-shared-ui/pull/821), [#823](https://github.com/Dative-GPI/foundation-shared-ui/pull/823))
 
-`FSBaseDeviceOrganisationsList` uses it (see below); the other `FSBase…List` components keep `FSDataTable` and
-`FSDataTableUI` until they move to it, one at a time.
+`FSBaseDeviceOrganisationsList` and `FSBaseAlertsList` use it (see below); the other `FSBase…List` components keep
+`FSDataTable` and `FSDataTableUI` until they move to it, one at a time.
 
 It is published so that it can be tried, in the story `Tests/VirtualTable/Simulator`: buttons play scenarios on a list
 of 2,000 devices loaded at once, or of 50,000 loaded by blocks of 100 as the user scrolls. The table shows the rows it is
@@ -104,6 +104,15 @@ the icon and a grey chevron, which open the menu of the column, with the order o
 When the column is sorted or filtered, a blue dot shows above its icon (`FSBadge` with `dot`; story `…--icon-columns`).
 Its text stays its name: read by screen readers, and listed by the sort and filter menus of the tiles. In the other columns, the funnel and the sort
 arrows are grey at rest, and a sorted column has a blue arrow.
+
+A row can have a color (`rowColor`, a function of the item): its background is the light shade of it. A marked row
+(`rowMarked`) also has a thick line on its left, in the same color. They apply to the table, not to its tiles (story
+`…--row-colors`).
+
+The screen adds its own controls next to the search (slot `toolbar`), or at the end of the toolbar, before the table or
+tiles switch (slot `append-toolbar`, which `FSDataTableUI` shows right after `toolbar`). The search takes 600 px, and
+down to 360 px to keep the toolbar on one line (story `…--toolbar-slots`). Without the search (`showSearch`), the tiles
+have no `Sort` nor `Filter` button either: a widget or a drawer has no toolbar (story `…--tiles-without-search`).
 
 Checking a filter value keeps its menu open, to check the next one: the table goes back to its first row only when it is
 not already in view, and its menus follow the page when it scrolls instead of closing (story
@@ -195,6 +204,67 @@ and `…--server-mode` (blocks and count).
   v-model="selected"
 />
 ```
+
+### `FSBaseAlertsList` uses the virtual table ([#823](https://github.com/Dative-GPI/foundation-shared-ui/pull/823))
+
+The second pilot list of the virtual tables, with the design of the « Liste des alertes » mockup. Its props stay, and
+the screens keep passing `tableCode`, `alertFilters`, `notAcknowledged`, `hidePending`, `allowAcknowledge`, `itemTo`,
+`mode`, `disableTable`, `disableIterator` and `showSearch`. The period of the screen (`alertFilters`) still decides which
+alerts the server sends, in one request; the list then searches, filters and sorts them in memory.
+
+- An alert to acknowledge is in bold, on the background of its criticity, with a thick line on its left and an
+  `Acknowledge` button, whatever its status. An acknowledged one has no background of its own, and its « Acknowledged »
+  cell is empty.
+- The criticity is an icon, whose name is read by screen readers; the status is an icon and its name. The criticity and
+  the acknowledgement sort and filter from the menu of their header icon.
+- **`selectable` is now `false` by default**: no action applies to several alerts. A screen that uses the selection
+  passes `:selectable="true"`.
+- A date has no filter in its header: the period of the screen does it. The search no longer finds what the user does not
+  see, such as the name of an icon.
+- What the screen adds in `append-toolbar`, such as the period, is at the end of the toolbar, on the right.
+- `itemTo` accepts `null` (no navigation), `rowsPerPage` is gone with the pagination, and the `item.tile` slot receives
+  `{ item, width, toggleSelect }`, without `index`.
+- New component `FSDialogAcknowledgeAlert`, the confirmation of `FSButtonAcknowledgeAlert` alone: a list opens it for the
+  alert of a row (`alertId`, `v-model`). The button does not change.
+
+Stories `Core/Components/Lists/Base Lists/BaseAlertsList`, `…--to-acknowledge`, `…--acknowledge` and
+`…--search-and-filters`, `Core/Components/Lists/Alerts/DialogAcknowledgeAlert`, and the whole screen in
+`Tests/VirtualTable/Pages`, `…--alerts-page-view`.
+
+```vue
+<FSBaseAlertsList
+  :tableCode="tableCode"
+  :disableIterator="true"
+  :allowAcknowledge="canAcknowledge"
+  :hidePending="hidePending"
+  :alertFilters="alertFilters"
+  :itemTo="alertTo"
+>
+  <template #append-toolbar>
+    <FSTermField
+      width="hug"
+      :hideHeader="true"
+      v-model:startDate="startDate"
+      v-model:endDate="endDate"
+    />
+  </template>
+</FSBaseAlertsList>
+```
+
+### A list no longer erases the filters of its parent ([#823](https://github.com/Dative-GPI/foundation-shared-ui/pull/823))
+
+The filters that a parent passes to a list (`alertFilters`, `dataCategoryFilters`…) always reach the server, merged with
+those of the list. When both set the same filter, the parent wins; what the user chooses, such as the search, wins over
+both. Two lists erased the filters of their parent:
+
+- `FSBaseAlertsList` erased `acknowledged` and `statuses` of `alertFilters`. **A parent that passes them, such as a widget,
+  now gets the alerts it asks for.** `notAcknowledged` and `hidePending` only apply when `alertFilters` does not set them.
+- `FSBaseDataCategoriesList` erased `search` and `correlated` of `dataCategoryFilters`.
+
+Nothing to change in the consumers.
+
+Stories `Core/Components/Lists/Base Lists/BaseAlertsList`, `…--parent-filters` and `…--parent-filters-win`, and
+`Core/Components/Lists/Base Lists/BaseDataCategoriesList`, `…--parent-filters`.
 
 ### A device list replaces a device when its status changes ([#807](https://github.com/Dative-GPI/foundation-shared-ui/pull/807))
 
@@ -291,7 +361,9 @@ caps a scrolling height at 33,554,432 px: past about 670,000 rows of 50 px, the 
 `FSVirtualGrid` emits `update:range` (`{ first, end }`, `end` excluded) when the rows it renders change, for a list that
 loads them as the user scrolls. A row that is `null` in `items` is not received yet: it keeps its place and shows the
 `placeholder` slot. Screen readers see a table with all its rows, rendered or not (`aria-rowcount`, `aria-rowindex`).
-The type of its `columns`, `VirtualGridColumn`, is exported from `@dative-gpi/foundation-shared-components/utils`.
+The type of its `columns`, `VirtualGridColumn`, is exported from `@dative-gpi/foundation-shared-components/utils`. A
+column aligns its content (`align`: `"start"` by default, `"center"` or `"end"`), and `rowAttrs`, a function of the
+item, gives a received row a class and a style of its own.
 
 `useElementPosition` and `useVirtualAnchor` (`@dative-gpi/foundation-shared-components/composables`) and the
 `utils/virtuals` functions are exported for these components. Nothing to do: no application uses them yet.

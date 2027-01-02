@@ -2,8 +2,11 @@ import { h } from "vue";
 import type { Meta, StoryObj } from "@storybook/vue3-vite";
 import { expect, waitFor } from "storybook/test";
 
+import { requestedUrls } from "@/plugins/axiosmock";
 import { isHeaderShown } from "@/utils/visibility";
 
+import AlertsPage from "./examples/AlertsPage.vue";
+import AlertsPageSource from "./examples/AlertsPage.vue?raw";
 import DevicePage from "./examples/DevicePage.vue";
 import DevicePageSource from "./examples/DevicePage.vue?raw";
 import DevicesListPage from "./examples/DevicesListPage.vue";
@@ -34,7 +37,7 @@ export const DevicePageView: Story = {
   render: () => h(DevicePage),
   parameters: { layout: "fullscreen", docs: { source: { code: DevicePageSource } } },
   play: async ({ canvas, canvasElement }) => {
-    await expect(await canvas.findByText("Pressure above threshold 1")).toBeVisible();
+    await expect((await canvas.findAllByText("Subscribed power exceeded", {}, { timeout: 5000 }))[0]).toBeVisible();
     await scrollIntoTable(canvasElement);
   }
 };
@@ -49,5 +52,27 @@ export const DevicesListPageView: Story = {
     await userEvent.click(canvas.getByRole("button", { name: "Table" }));
     await canvas.findByRole("table");
     await scrollIntoTable(canvasElement);
+  }
+};
+
+// La page des alertes (maquette « Liste des alertes ») : titre, onglets, puis la liste des alertes d'une période.
+export const AlertsPageView: Story = {
+  name: "Alerts page",
+  render: () => h(AlertsPage),
+  parameters: { layout: "fullscreen", docs: { source: { code: AlertsPageSource } } },
+  play: async ({ canvas, canvasElement, userEvent }) => {
+    await expect((await canvas.findAllByText("Subscribed power exceeded", {}, { timeout: 5000 }))[0]).toBeVisible();
+    await scrollIntoTable(canvasElement);
+
+    // La période et les deux cases demandent d'autres alertes au serveur.
+    const lastRequest = () => new URLSearchParams(requestedUrls(/\/alerts\?/).at(-1)!.split("?")[1]);
+    await expect(lastRequest().get("startDate")).toBe("now - 1w");
+    await expect(lastRequest().has("acknowledged")).toBe(false);
+    await userEvent.click(canvas.getByRole("button", { name: "Not acknowledged only" }));
+    await waitFor(() => expect(lastRequest().get("acknowledged")).toBe("false"));
+    const weeks = canvas.getByDisplayValue("1");
+    await userEvent.clear(weeks);
+    await userEvent.type(weeks, "2");
+    await waitFor(() => expect(lastRequest().get("startDate")).toBe("now - 2w"), { timeout: 5000 });
   }
 };

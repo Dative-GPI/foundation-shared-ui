@@ -162,10 +162,26 @@ export const USERORGANISATIONTABLES: UserOrganisationTableInfosDTO[] = [
         mode: "iterator",
         rowsPerPage: 10,
         columns: [{
+            columnId: "7",
+            text: "Label",
+            value: "label",
+            index: 0,
+            hidden: false,
+            sortable: true,
+            filterable: true
+        }, {
+            columnId: "8",
+            text: "Model",
+            value: "modelLabel",
+            index: 1,
+            hidden: false,
+            sortable: true,
+            filterable: true
+        }, {
             columnId: "1",
             text: "Code 1",
             value: "meta.code1",
-            index: 0,
+            index: 2,
             hidden: false,
             sortable: true,
             filterable: true
@@ -173,7 +189,7 @@ export const USERORGANISATIONTABLES: UserOrganisationTableInfosDTO[] = [
             columnId: "2",
             text: "Code 2",
             value: "meta.code2",
-            index: 1,
+            index: 3,
             hidden: false,
             sortable: true,
             filterable: true
@@ -181,7 +197,7 @@ export const USERORGANISATIONTABLES: UserOrganisationTableInfosDTO[] = [
             columnId: "3",
             text: "Code 3",
             value: "meta.code3",
-            index: 2,
+            index: 4,
             hidden: false,
             sortable: true,
             filterable: true
@@ -189,7 +205,7 @@ export const USERORGANISATIONTABLES: UserOrganisationTableInfosDTO[] = [
             columnId: "4",
             text: "Code 4",
             value: "meta.code4",
-            index: 3,
+            index: 5,
             hidden: false,
             sortable: true,
             filterable: true
@@ -197,7 +213,7 @@ export const USERORGANISATIONTABLES: UserOrganisationTableInfosDTO[] = [
             columnId: "5",
             text: "Code 5",
             value: "meta.code5",
-            index: 4,
+            index: 6,
             hidden: false,
             sortable: true,
             filterable: true
@@ -205,7 +221,7 @@ export const USERORGANISATIONTABLES: UserOrganisationTableInfosDTO[] = [
             columnId: "6",
             text: "Code 6",
             value: "meta.code6",
-            index: 5,
+            index: 7,
             hidden: false,
             sortable: true,
             filterable: true
@@ -1070,6 +1086,64 @@ export const USERORGANISATIONTABLES: UserOrganisationTableInfosDTO[] = [
             text: "Locked",
             value: "locked",
             index: 6,
+            hidden: false,
+            sortable: true,
+            filterable: true
+        }],
+        sortByKey: null,
+        sortByOrder: null
+    },
+    {
+        // Les colonnes de la maquette « Liste des alertes ».
+        id: "23",
+        code: "alerts2",
+        mode: "table",
+        rowsPerPage: 10,
+        columns: [{
+            columnId: "alerts-page-1",
+            text: "Criticity",
+            value: "criticity",
+            index: 0,
+            hidden: false,
+            sortable: true,
+            filterable: true
+        }, {
+            columnId: "alerts-page-2",
+            text: "Type",
+            value: "label",
+            index: 1,
+            hidden: false,
+            sortable: true,
+            filterable: true
+        }, {
+            columnId: "alerts-page-3",
+            text: "Date",
+            value: "triggerActualTimestamp",
+            index: 2,
+            hidden: false,
+            sortable: true,
+            filterable: true
+        }, {
+            columnId: "alerts-page-4",
+            text: "Device",
+            value: "deviceOrganisationLabel",
+            index: 3,
+            hidden: false,
+            sortable: true,
+            filterable: true
+        }, {
+            columnId: "alerts-page-5",
+            text: "Status",
+            value: "currentStatus",
+            index: 4,
+            hidden: false,
+            sortable: true,
+            filterable: true
+        }, {
+            columnId: "alerts-page-6",
+            text: "Acknowledged",
+            value: "acknowledged",
+            index: 5,
             hidden: false,
             sortable: true,
             filterable: true

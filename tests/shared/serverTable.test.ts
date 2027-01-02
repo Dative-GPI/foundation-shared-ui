@@ -794,6 +794,20 @@ describe("useServerTable: search, filters and sort", () => {
     expect(queries()).toHaveLength(before);
   });
 
+  it("sends the search of the parent until the user types one", async () => {
+    const { open, respondToAll, onUpdateSearch, queries, countRequests } = setup(50_000, { toFilters: () => ({ search: "Room" }) });
+    await open();
+    expect(last(queries()).search).toBe("Room");
+    expect(last(countRequests).criteria).toEqual({ search: "Room" });
+
+    const searched = onUpdateSearch("Device 12");
+    await wait(1000);
+    await respondToAll();
+    await searched;
+    expect(last(queries()).search).toBe("Device 12");
+    expect(last(countRequests).criteria).toEqual({ search: "Device 12" });
+  });
+
   it("keeps the search, the filters and the sort for the next blocks", async () => {
     const { open, stopAt, respondToAll, onUpdateFilters, onUpdateSortBy, queries } = setup(50_000, { toFilters }, { headers: [model] });
     await open();

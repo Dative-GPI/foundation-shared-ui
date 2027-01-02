@@ -39,7 +39,10 @@ export interface ServerTableOptions extends TableBlocksOptions {
   scrollDebounce: number;
   /** Pause de la frappe, en ms, avant d'envoyer une recherche. */
   searchDebounce: number;
-  /** Les filtres de l'API, d'après les valeurs que gardent les filtres des colonnes : `({ modelLabel }) => ({ modelsIds: modelLabel })`. */
+  /**
+   * Les filtres de l'API : ceux que le parent passe à la liste, et les valeurs que gardent les filtres des colonnes
+   * (`({ modelLabel }) => ({ modelsIds: modelLabel })`). Ce que tape l'utilisateur gagne sur leur recherche (`search`).
+   */
   toFilters: (filters: TableColumnFilters) => object;
 }
 
@@ -95,7 +98,10 @@ export const useServerTable = <T extends { id: string }>(
 
   const { filters, shown, setFilters } = useTableFilters(headers);
 
-  const criteriaOf = (): TableCriteria => ({ ...toFilters(shown.value), search: search.value || null });
+  const criteriaOf = (): TableCriteria => {
+    const criteria: TableCriteria = toFilters(shown.value);
+    return { ...criteria, search: search.value || criteria.search || null };
+  };
 
   // Le groupe d'abord, croissant sans sens donné, puis le tri de l'utilisateur ; sans l'un ni l'autre, `null`.
   const orderOf = (): Pick<TableQuery, "sortBy" | "sortDesc"> => {

@@ -97,6 +97,13 @@
     text-align: center;
 }
 
+// Une colonne alignée à la fin (la case de sélection d'une table, contre la première colonne).
+.fs-virtual-grid__header-cell--end,
+.fs-virtual-grid__cell--end {
+    justify-content: flex-end;
+    text-align: end;
+}
+
 .fs-virtual-grid__row {
     position: absolute;
     left: 0;
