@@ -1,0 +1,83 @@
+{
+  "components": {
+    "shared-components-badge": {
+      "id": "shared-components-badge",
+      "name": "FSBadge",
+      "path": "./src/stories/shared/Badge.stories.ts",
+      "stories": {
+        "shared-components-badge--default": {
+          "id": "shared-components-badge--default",
+          "name": "Default",
+          "snippet": "<script lang=\"ts\" setup>\nimport FSBadge from '@dative-gpi/foundation-shared-components/components/FSBadge.vue';\nimport FSIcon from '@dative-gpi/foundation-shared-components/components/FSIcon.vue';\n</script>\n\n<template>\n  <FSBadge content=\"3\">\n    <FSIcon size=\"l\">mdi-wifi</FSIcon>\n  </FSBadge>\n</template>",
+          "template": [
+            "<script lang=\"ts\" setup>\nimport FSBadge from '@dative-gpi/foundation-shared-components/components/FSBadge.vue';\nimport FSIcon from '@dative-gpi/foundation-shared-components/components/FSIcon.vue';\n</script>\n\n<template>\n  <FSBadge",
+            {
+              "kind": "attr",
+              "arg": "content",
+              "text": " content=\"3\"",
+              "space": " "
+            },
+            {
+              "kind": "props",
+              "except": [
+                "content",
+                "default"
+              ],
+              "separator": " ",
+              "spread": true,
+              "text": "",
+              "space": " "
+            },
+            ">\n    <FSIcon size=\"l\">mdi-wifi</FSIcon>\n  </FSBadge>\n</template>"
+          ]
+        },
+        "shared-components-badge--dot": {
+          "id": "shared-components-badge--dot",
+          "name": "Dot",
+          "snippet": "<script lang=\"ts\" setup>\nimport FSBadge from '@dative-gpi/foundation-shared-components/components/FSBadge.vue';\nimport FSIcon from '@dative-gpi/foundation-shared-components/components/FSIcon.vue';\n</script>\n\n<template>\n  <FSBadge dot>\n    <FSIcon size=\"l\">mdi-wifi</FSIcon>\n  </FSBadge>\n</template>",
+          "template": [
+            "<script lang=\"ts\" setup>\nimport FSBadge from '@dative-gpi/foundation-shared-components/components/FSBadge.vue';\nimport FSIcon from '@dative-gpi/foundation-shared-components/components/FSIcon.vue';\n</script>\n\n<template>\n  <FSBadge",
+            {
+              "kind": "attr",
+              "arg": "dot",
+              "text": " dot",
+              "space": " "
+            },
+            {
+              "kind": "props",
+              "except": [
+                "dot",
+                "default"
+              ],
+              "separator": " ",
+              "spread": true,
+              "text": "",
+              "space": " "
+            },
+            ">\n    <FSIcon size=\"l\">mdi-wifi</FSIcon>\n  </FSBadge>\n</template>"
+          ]
+        },
+        "shared-components-badge--hidden": {
+          "id": "shared-components-badge--hidden",
+          "name": "Hidden",
+          "snippet": "<script lang=\"ts\" setup>\nimport FSBadge from '@dative-gpi/foundation-shared-components/components/FSBadge.vue';\nimport FSIcon from '@dative-gpi/foundation-shared-components/components/FSIcon.vue';\n</script>\n\n<template>\n  <FSBadge>\n    <FSIcon size=\"l\">mdi-wifi</FSIcon>\n  </FSBadge>\n</template>",
+          "template": [
+            "<script lang=\"ts\" setup>\nimport FSBadge from '@dative-gpi/foundation-shared-components/components/FSBadge.vue';\nimport FSIcon from '@dative-gpi/foundation-shared-components/components/FSIcon.vue';\n</script>\n\n<template>\n  <FSBadge",
+            {
+              "kind": "props",
+              "except": [
+                "default"
+              ],
+              "separator": " ",
+              "spread": true,
+              "text": "",
+              "space": " "
+            },
+            ">\n    <FSIcon size=\"l\">mdi-wifi</FSIcon>\n  </FSBadge>\n</template>"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

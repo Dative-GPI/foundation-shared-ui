@@ -385,7 +385,7 @@
             "declarations": []
           },
           {
-            "name": "start",
+            "name": "end",
             "global": false,
             "description": "",
             "tags": [],
@@ -403,7 +403,7 @@
             "declarations": []
           },
           {
-            "name": "end",
+            "name": "start",
             "global": false,
             "description": "",
             "tags": [],
@@ -691,8 +691,8 @@
             "category": "props"
           }
         },
-        "start": {
-          "name": "start",
+        "end": {
+          "name": "end",
           "description": "",
           "type": {
             "name": "union",
@@ -716,8 +716,8 @@
             "category": "props"
           }
         },
-        "end": {
-          "name": "end",
+        "start": {
+          "name": "start",
           "description": "",
           "type": {
             "name": "union",
@@ -912,7 +912,7 @@
           }
         }
       },
-      "apiDescription": "## Models\n\nTwo-way bindings. Bind each one with the `v-model` syntax shown next to it — do not pass the prop and listen to its `update:` event separately.\n\n```\nexport type FSAgendaModels = {\n  /** @default AgendaMode.Week */\n  mode?: AgendaMode; // v-model:mode=\"...\"\n  start?: number | null; // v-model:start=\"...\"\n  end?: number | null; // v-model:end=\"...\"\n}\n```\n\n## Props\n\n```\nexport type FSAgendaProps = {\n  /** @default \"100%\" */\n  height?: string | number | string[] | number[] | null;\n  /** @default \"100%\" */\n  width?: string | number | string[] | number[] | null;\n  /** @default false */\n  loading?: boolean;\n  /** @default [] */\n  events?: FSAgendaEvent[];\n}\n```\n\n## Events\n\n```\nexport type FSAgendaEvents = {\n  update: any[];\n  \"update:mode\": any[];\n  \"update:start\": any[];\n  \"update:end\": any[];\n  \"click:eventId\": any[];\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSAgendaExposed = {\n  props: LooseRequired<Readonly<ExtractPropTypes<{ mode: { type: PropType<AgendaMode>; default: AgendaMode; }; height: { type: PropType<string | number | string[] | number[] | null>; required: false; default: string; }; width: { type: PropType<string | number | string[] | number[] | null>; required: false; default: string; }; loading: { type: BooleanConstructor; default: boolean; }; events: { type: PropType<FSAgendaEvent[]>; default: () => never[]; }; start: { type: PropType<number | null>; required: false; }; end: { type: PropType<number | null>; required: false; }; }>> & Readonly<{ onUpdate?: ((...args: any[]) => any) | undefined; \"onUpdate:mode\"?: ((...args: any[]) => any) | undefined; \"onUpdate:start\"?: ((...args: any[]) => any) | undefined; \"onUpdate:end\"?: ((...args: any[]) => any) | undefined; \"onClick:eventId\"?: ((...args: any[]) => any) | undefined; }> & {}>;\n  AgendaMode: typeof AgendaMode;\n  dayColumnWidth: string;\n  now: number;\n  nowIsInSelectedRange: boolean;\n}\n```",
+      "apiDescription": "## Models\n\nTwo-way bindings. Bind each one with the `v-model` syntax shown next to it — do not pass the prop and listen to its `update:` event separately.\n\n```\nexport type FSAgendaModels = {\n  /** @default AgendaMode.Week */\n  mode?: AgendaMode; // v-model:mode=\"...\"\n  end?: number | null; // v-model:end=\"...\"\n  start?: number | null; // v-model:start=\"...\"\n}\n```\n\n## Props\n\n```\nexport type FSAgendaProps = {\n  /** @default \"100%\" */\n  height?: string | number | string[] | number[] | null;\n  /** @default \"100%\" */\n  width?: string | number | string[] | number[] | null;\n  /** @default false */\n  loading?: boolean;\n  /** @default [] */\n  events?: FSAgendaEvent[];\n}\n```\n\n## Events\n\n```\nexport type FSAgendaEvents = {\n  update: any[];\n  \"update:mode\": any[];\n  \"update:start\": any[];\n  \"update:end\": any[];\n  \"click:eventId\": any[];\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSAgendaExposed = {\n  props: LooseRequired<Readonly<ExtractPropTypes<{ mode: { type: PropType<AgendaMode>; default: AgendaMode; }; height: { type: PropType<string | number | string[] | number[] | null>; required: false; default: string; }; width: { type: PropType<string | number | string[] | number[] | null>; required: false; default: string; }; loading: { type: BooleanConstructor; default: boolean; }; events: { type: PropType<FSAgendaEvent[]>; default: () => never[]; }; start: { type: PropType<number | null>; required: false; }; end: { type: PropType<number | null>; required: false; }; }>> & Readonly<{ onUpdate?: ((...args: any[]) => any) | undefined; \"onUpdate:mode\"?: ((...args: any[]) => any) | undefined; \"onUpdate:start\"?: ((...args: any[]) => any) | undefined; \"onUpdate:end\"?: ((...args: any[]) => any) | undefined; \"onClick:eventId\"?: ((...args: any[]) => any) | undefined; }> & {}>;\n  AgendaMode: typeof AgendaMode;\n  dayColumnWidth: string;\n  now: number;\n  nowIsInSelectedRange: boolean;\n}\n```",
       "renderer": "vue3",
       "subcomponents": {
         "FSAgendaDialogCalendar": {
@@ -1120,8 +1120,8 @@
                 "category": "props"
               }
             },
-            "now": {
-              "name": "now",
+            "end": {
+              "name": "end",
               "description": "",
               "type": {
                 "name": "number",
@@ -1148,8 +1148,8 @@
                 "category": "props"
               }
             },
-            "end": {
-              "name": "end",
+            "now": {
+              "name": "now",
               "description": "",
               "type": {
                 "name": "number",
@@ -1290,7 +1290,7 @@
               }
             }
           },
-          "apiDescription": "## Props\n\n```\nexport type FSAgendaHorizontalEventProps = {\n  /** @default \"future\" */\n  variant?: \"past\" | \"future\" | \"current\";\n  label: string;\n  color: string;\n  icon?: string;\n  id: string;\n  now: number;\n  start: number;\n  end: number;\n  iconBis?: string;\n  dayStart: number;\n}\n```\n\n## Events\n\n```\nexport type FSAgendaHorizontalEventEvents = {\n  click: any[];\n}\n```\n\n## Slots\n\nEach slot is typed with the props it passes to its content.\n\n```\nexport type FSAgendaHorizontalEventSlots = {\n  default: { label: unknown; icon: unknown; iconBis: unknown; timeStart: unknown; timeEnd: unknown; variant: unknown; width: unknown };\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSAgendaHorizontalEventExposed = {\n  props: LooseRequired<Readonly<ExtractPropTypes<{ variant: { type: PropType<\"past\" | \"future\" | \"current\">; default: string; }; label: { type: StringConstructor; required: true; }; start: { type: NumberConstructor; required: true; }; end: { type: NumberConstructor; required: true; }; icon: { type: StringConstructor; required: false; }; iconBis: { type: StringConstructor; required: false; }; id: { type: StringConstructor; required: true; }; color: { type: StringConstructor; required: true; }; dayStart: { type: NumberConstructor; required: true; }; now: { type: NumberConstructor; required: true; }; }>> & Readonly<{ onClick?: ((...args: any[]) => any) | undefined; }> & {}>;\n  width: number;\n  endToday: boolean;\n  epochToShortTimeOnlyFormat: (value: number | null) => string;\n}\n```",
+          "apiDescription": "## Props\n\n```\nexport type FSAgendaHorizontalEventProps = {\n  /** @default \"future\" */\n  variant?: \"past\" | \"future\" | \"current\";\n  label: string;\n  color: string;\n  icon?: string;\n  id: string;\n  end: number;\n  start: number;\n  now: number;\n  iconBis?: string;\n  dayStart: number;\n}\n```\n\n## Events\n\n```\nexport type FSAgendaHorizontalEventEvents = {\n  click: any[];\n}\n```\n\n## Slots\n\nEach slot is typed with the props it passes to its content.\n\n```\nexport type FSAgendaHorizontalEventSlots = {\n  default: { label: unknown; icon: unknown; iconBis: unknown; timeStart: unknown; timeEnd: unknown; variant: unknown; width: unknown };\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSAgendaHorizontalEventExposed = {\n  props: LooseRequired<Readonly<ExtractPropTypes<{ variant: { type: PropType<\"past\" | \"future\" | \"current\">; default: string; }; label: { type: StringConstructor; required: true; }; start: { type: NumberConstructor; required: true; }; end: { type: NumberConstructor; required: true; }; icon: { type: StringConstructor; required: false; }; iconBis: { type: StringConstructor; required: false; }; id: { type: StringConstructor; required: true; }; color: { type: StringConstructor; required: true; }; dayStart: { type: NumberConstructor; required: true; }; now: { type: NumberConstructor; required: true; }; }>> & Readonly<{ onClick?: ((...args: any[]) => any) | undefined; }> & {}>;\n  width: number;\n  endToday: boolean;\n  epochToShortTimeOnlyFormat: (value: number | null) => string;\n}\n```",
           "renderer": "vue3"
         },
         "FSAgendaVerticalEvent": {
@@ -1376,8 +1376,8 @@
                 "category": "props"
               }
             },
-            "now": {
-              "name": "now",
+            "end": {
+              "name": "end",
               "description": "",
               "type": {
                 "name": "number",
@@ -1404,8 +1404,8 @@
                 "category": "props"
               }
             },
-            "end": {
-              "name": "end",
+            "now": {
+              "name": "now",
               "description": "",
               "type": {
                 "name": "number",
@@ -1529,7 +1529,7 @@
               }
             }
           },
-          "apiDescription": "## Props\n\n```\nexport type FSAgendaVerticalEventProps = {\n  /** @default \"future\" */\n  variant?: \"past\" | \"future\" | \"current\";\n  label: string;\n  color: string;\n  icon?: string;\n  id: string;\n  now: number;\n  start: number;\n  end: number;\n  iconBis?: string;\n  dayStart: number;\n}\n```\n\n## Events\n\n```\nexport type FSAgendaVerticalEventEvents = {\n  click: any[];\n}\n```\n\n## Slots\n\nEach slot is typed with the props it passes to its content.\n\n```\nexport type FSAgendaVerticalEventSlots = {\n  default: { label: unknown; icon: unknown; iconBis: unknown; timeStart: unknown; timeEnd: unknown; variant: unknown };\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSAgendaVerticalEventExposed = {\n  props: LooseRequired<Readonly<ExtractPropTypes<{ variant: { type: PropType<\"past\" | \"future\" | \"current\">; default: string; }; label: { type: StringConstructor; required: true; }; start: { type: NumberConstructor; required: true; }; end: { type: NumberConstructor; required: true; }; icon: { type: StringConstructor; required: false; }; iconBis: { type: StringConstructor; required: false; }; id: { type: StringConstructor; required: true; }; color: { type: StringConstructor; required: true; }; dayStart: { type: NumberConstructor; required: true; }; now: { type: NumberConstructor; required: true; }; }>> & Readonly<{ onClick?: ((...args: any[]) => any) | undefined; }> & {}>;\n  height: number;\n  epochToShortTimeOnlyFormat: (value: number | null) => string;\n}\n```",
+          "apiDescription": "## Props\n\n```\nexport type FSAgendaVerticalEventProps = {\n  /** @default \"future\" */\n  variant?: \"past\" | \"future\" | \"current\";\n  label: string;\n  color: string;\n  icon?: string;\n  id: string;\n  end: number;\n  start: number;\n  now: number;\n  iconBis?: string;\n  dayStart: number;\n}\n```\n\n## Events\n\n```\nexport type FSAgendaVerticalEventEvents = {\n  click: any[];\n}\n```\n\n## Slots\n\nEach slot is typed with the props it passes to its content.\n\n```\nexport type FSAgendaVerticalEventSlots = {\n  default: { label: unknown; icon: unknown; iconBis: unknown; timeStart: unknown; timeEnd: unknown; variant: unknown };\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSAgendaVerticalEventExposed = {\n  props: LooseRequired<Readonly<ExtractPropTypes<{ variant: { type: PropType<\"past\" | \"future\" | \"current\">; default: string; }; label: { type: StringConstructor; required: true; }; start: { type: NumberConstructor; required: true; }; end: { type: NumberConstructor; required: true; }; icon: { type: StringConstructor; required: false; }; iconBis: { type: StringConstructor; required: false; }; id: { type: StringConstructor; required: true; }; color: { type: StringConstructor; required: true; }; dayStart: { type: NumberConstructor; required: true; }; now: { type: NumberConstructor; required: true; }; }>> & Readonly<{ onClick?: ((...args: any[]) => any) | undefined; }> & {}>;\n  height: number;\n  epochToShortTimeOnlyFormat: (value: number | null) => string;\n}\n```",
           "renderer": "vue3"
         },
         "FSAgendaHoursCol": {

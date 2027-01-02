@@ -460,6 +460,39 @@
         "slots": [],
         "exposed": [
           {
+            "name": "inVirtualList",
+            "type": "boolean",
+            "description": "",
+            "tags": [],
+            "schema": {
+              "kind": "enum",
+              "type": "boolean",
+              "schema": [
+                "false",
+                "true"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "transition",
+            "type": "\"fade-transition\" | { component: FunctionalComponent<{}, {}, any, {}>; }",
+            "description": "",
+            "tags": [],
+            "schema": {
+              "kind": "enum",
+              "type": "\"fade-transition\" | { component: FunctionalComponent<{}, {}, any, {}>; }",
+              "schema": [
+                "\"fade-transition\"",
+                {
+                  "kind": "object",
+                  "type": "{ component: FunctionalComponent<{}, {}, any, {}>; }"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
             "name": "props",
             "type": "LooseRequired<Readonly<ExtractPropTypes<{ height: { type: PropType<string | number | string[] | number[] | null>; required: false; default: null; }; width: { type: PropType<string | number | string[] | number[] | null>; required: false; default: null; }; aspectRatio: { type: PropType<number | null>; required: false; default: number; }; imageB64: { type: PropType<string | null>; required: false; default: null; }; source: { type: PropType<string | null>; required: false; default: null; }; blurHash: { type: PropType<ImageDetails | null>; required: false; default: null; }; borderRadius: { type: (StringConstructor | NumberConstructor)[]; required: false; default: string; }; cover: { type: BooleanConstructor; required: false; default: boolean; }; loading: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ onError?: ((...args: any[]) => any) | undefined; }> & {}>",
             "description": "",
@@ -827,6 +860,40 @@
             "disable": true
           }
         },
+        "inVirtualList": {
+          "name": "inVirtualList",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "transition": {
+          "name": "transition",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "\"fade-transition\" | { component: FunctionalComponent<{}, {}, any, {}>; }"
+          },
+          "table": {
+            "type": {
+              "summary": "\"fade-transition\" | { component: FunctionalComponent<{}, {}, any, {}>; }"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
         "props": {
           "name": "props",
           "description": "",
@@ -930,7 +997,7 @@
           }
         }
       },
-      "apiDescription": "## Props\n\n```\nexport type FSImageUIProps = {\n  /** @default null */\n  height?: string | number | string[] | number[] | null;\n  /** @default null */\n  width?: string | number | string[] | number[] | null;\n  /** @default \"4px\" */\n  borderRadius?: string | number;\n  /** @default false */\n  loading?: boolean;\n  /** @default 1 */\n  aspectRatio?: number | null;\n  /** @default null */\n  imageB64?: string | null;\n  /** @default null */\n  source?: string | null;\n  /** @default null */\n  blurHash?: ImageDetails | null;\n  /** @default true */\n  cover?: boolean;\n}\n```\n\n## Events\n\n```\nexport type FSImageUIEvents = {\n  error: any[];\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSImageUIExposed = {\n  props: LooseRequired<Readonly<ExtractPropTypes<{ height: { type: PropType<string | number | string[] | number[] | null>; required: false; default: null; }; width: { type: PropType<string | number | string[] | number[] | null>; required: false; default: null; }; aspectRatio: { type: PropType<number | null>; required: false; default: number; }; imageB64: { type: PropType<string | null>; required: false; default: null; }; source: { type: PropType<string | null>; required: false; default: null; }; blurHash: { type: PropType<ImageDetails | null>; required: false; default: null; }; borderRadius: { type: (StringConstructor | NumberConstructor)[]; required: false; default: string; }; cover: { type: BooleanConstructor; required: false; default: boolean; }; loading: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ onError?: ((...args: any[]) => any) | undefined; }> & {}>;\n  computedHeight: string | undefined;\n  computedWidth: string | undefined;\n  realSource: string | undefined;\n  canvasRef: HTMLCanvasElement | null;\n  imageRef: HTMLFormElement | null;\n}\n```",
+      "apiDescription": "## Props\n\n```\nexport type FSImageUIProps = {\n  /** @default null */\n  height?: string | number | string[] | number[] | null;\n  /** @default null */\n  width?: string | number | string[] | number[] | null;\n  /** @default \"4px\" */\n  borderRadius?: string | number;\n  /** @default false */\n  loading?: boolean;\n  /** @default 1 */\n  aspectRatio?: number | null;\n  /** @default null */\n  imageB64?: string | null;\n  /** @default null */\n  source?: string | null;\n  /** @default null */\n  blurHash?: ImageDetails | null;\n  /** @default true */\n  cover?: boolean;\n}\n```\n\n## Events\n\n```\nexport type FSImageUIEvents = {\n  error: any[];\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSImageUIExposed = {\n  inVirtualList: boolean;\n  transition: \"fade-transition\" | { component: FunctionalComponent<{}, {}, any, {}>; };\n  props: LooseRequired<Readonly<ExtractPropTypes<{ height: { type: PropType<string | number | string[] | number[] | null>; required: false; default: null; }; width: { type: PropType<string | number | string[] | number[] | null>; required: false; default: null; }; aspectRatio: { type: PropType<number | null>; required: false; default: number; }; imageB64: { type: PropType<string | null>; required: false; default: null; }; source: { type: PropType<string | null>; required: false; default: null; }; blurHash: { type: PropType<ImageDetails | null>; required: false; default: null; }; borderRadius: { type: (StringConstructor | NumberConstructor)[]; required: false; default: string; }; cover: { type: BooleanConstructor; required: false; default: boolean; }; loading: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ onError?: ((...args: any[]) => any) | undefined; }> & {}>;\n  computedHeight: string | undefined;\n  computedWidth: string | undefined;\n  realSource: string | undefined;\n  canvasRef: HTMLCanvasElement | null;\n  imageRef: HTMLFormElement | null;\n}\n```",
       "renderer": "vue3"
     }
   }

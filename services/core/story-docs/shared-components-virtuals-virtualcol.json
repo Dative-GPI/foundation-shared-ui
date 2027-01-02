@@ -44,6 +44,11 @@
           "id": "shared-components-virtuals-virtualcol--reactive-size",
           "name": "Reactive Size",
           "warning": "No static snippet: the `render` function could not be resolved statically."
+        },
+        "shared-components-virtuals-virtualcol--in-scaled-parent": {
+          "id": "shared-components-virtuals-virtualcol--in-scaled-parent",
+          "name": "In Scaled Parent",
+          "warning": "No static snippet: the `render` function could not be resolved statically."
         }
       }
     }

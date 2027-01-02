@@ -1,0 +1,542 @@
+{
+  "components": {
+    "shared-components-deviceorganisations-statusescarousel": {
+      "id": "shared-components-deviceorganisations-statusescarousel",
+      "name": "FSStatusesCarousel",
+      "path": "./src/stories/shared/deviceOrganisations/StatusesCarousel.stories.ts",
+      "jsDocTags": {},
+      "vueComponentMeta": {
+        "exportName": "default",
+        "displayName": "FSStatusesCarousel",
+        "name": "FSStatusesCarousel",
+        "type": 1,
+        "props": [
+          {
+            "name": "statusesPerPage",
+            "global": false,
+            "default": "null",
+            "description": "Au plus ce nombre de statuts par page (au moins 1), pour un carrousel de largeur fixe : les statuts sans `groupBy`\nse partagent les premières pages, puis les groupes de chaque statut groupé se répartissent sur les suivantes, sans\nse mêler à un autre statut. `null` : une page par statut, avec tous ses groupes.",
+            "tags": [],
+            "required": false,
+            "type": "number | null | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "number | null | undefined",
+              "schema": [
+                "undefined",
+                "null",
+                "number"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "style",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "unknown",
+            "schema": "unknown",
+            "declarations": []
+          },
+          {
+            "name": "class",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "unknown",
+            "schema": "unknown",
+            "declarations": []
+          },
+          {
+            "name": "key",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "PropertyKey | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "PropertyKey | undefined",
+              "schema": [
+                "undefined",
+                "string",
+                "number",
+                "symbol"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "ref",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "VNodeRef | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "VNodeRef | undefined",
+              "schema": [
+                "undefined",
+                "string",
+                "Ref<any, any>",
+                {
+                  "kind": "event",
+                  "type": "(ref: Element | ComponentPublicInstance<{}, {}, {}, {}, {}, {}, {}, {}, false, ComponentOptionsBase<any, any, any, any, any, any, any, any, any, {}, {}, string, {}, {}, {}, string, ComponentProvideOptions>, ... 4 more ..., any> | null, refs: Record<...>): void"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "ref_for",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "boolean | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "boolean | undefined",
+              "schema": [
+                "undefined",
+                "false",
+                "true"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "ref_key",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "string | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "string | undefined",
+              "schema": [
+                "undefined",
+                "string"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "onVue:beforeMount",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "VNodeMountHook | VNodeMountHook[] | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "VNodeMountHook | VNodeMountHook[] | undefined",
+              "schema": [
+                "undefined",
+                {
+                  "kind": "event",
+                  "type": "(vnode: VNode<RendererNode, RendererElement, { [key: string]: any; }>): void"
+                },
+                {
+                  "kind": "array",
+                  "type": "VNodeMountHook[]"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "onVue:mounted",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "VNodeMountHook | VNodeMountHook[] | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "VNodeMountHook | VNodeMountHook[] | undefined",
+              "schema": [
+                "undefined",
+                {
+                  "kind": "event",
+                  "type": "(vnode: VNode<RendererNode, RendererElement, { [key: string]: any; }>): void"
+                },
+                {
+                  "kind": "array",
+                  "type": "VNodeMountHook[]"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "onVue:beforeUpdate",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "VNodeUpdateHook | VNodeUpdateHook[] | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "VNodeUpdateHook | VNodeUpdateHook[] | undefined",
+              "schema": [
+                "undefined",
+                {
+                  "kind": "event",
+                  "type": "(vnode: VNode<RendererNode, RendererElement, { [key: string]: any; }>, oldVNode: VNode<RendererNode, RendererElement, { ...; }>): void"
+                },
+                {
+                  "kind": "array",
+                  "type": "VNodeUpdateHook[]"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "onVue:updated",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "VNodeUpdateHook | VNodeUpdateHook[] | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "VNodeUpdateHook | VNodeUpdateHook[] | undefined",
+              "schema": [
+                "undefined",
+                {
+                  "kind": "event",
+                  "type": "(vnode: VNode<RendererNode, RendererElement, { [key: string]: any; }>, oldVNode: VNode<RendererNode, RendererElement, { ...; }>): void"
+                },
+                {
+                  "kind": "array",
+                  "type": "VNodeUpdateHook[]"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "onVue:beforeUnmount",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "VNodeMountHook | VNodeMountHook[] | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "VNodeMountHook | VNodeMountHook[] | undefined",
+              "schema": [
+                "undefined",
+                {
+                  "kind": "event",
+                  "type": "(vnode: VNode<RendererNode, RendererElement, { [key: string]: any; }>): void"
+                },
+                {
+                  "kind": "array",
+                  "type": "VNodeMountHook[]"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "onVue:unmounted",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "VNodeMountHook | VNodeMountHook[] | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "VNodeMountHook | VNodeMountHook[] | undefined",
+              "schema": [
+                "undefined",
+                {
+                  "kind": "event",
+                  "type": "(vnode: VNode<RendererNode, RendererElement, { [key: string]: any; }>): void"
+                },
+                {
+                  "kind": "array",
+                  "type": "VNodeMountHook[]"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "modelStatuses",
+            "global": false,
+            "description": "",
+            "tags": [],
+            "required": true,
+            "type": "FSModelStatus[]",
+            "schema": {
+              "kind": "array",
+              "type": "FSModelStatus[]"
+            },
+            "declarations": []
+          },
+          {
+            "name": "deviceStatuses",
+            "global": false,
+            "description": "",
+            "tags": [],
+            "required": true,
+            "type": "FSDeviceStatus[]",
+            "schema": {
+              "kind": "array",
+              "type": "FSDeviceStatus[]"
+            },
+            "declarations": []
+          }
+        ],
+        "events": [],
+        "slots": [],
+        "exposed": [
+          {
+            "name": "singlePage",
+            "type": "DisplayedStatus[] | null",
+            "description": "",
+            "tags": [],
+            "schema": {
+              "kind": "enum",
+              "type": "DisplayedStatus[] | null",
+              "schema": [
+                "null",
+                {
+                  "kind": "array",
+                  "type": "DisplayedStatus[]"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "ColorEnum",
+            "type": "typeof ColorEnum",
+            "description": "",
+            "tags": [],
+            "schema": {
+              "kind": "object",
+              "type": "typeof ColorEnum"
+            },
+            "declarations": []
+          },
+          {
+            "name": "pages",
+            "type": "DisplayedStatus[][]",
+            "description": "",
+            "tags": [],
+            "schema": {
+              "kind": "array",
+              "type": "DisplayedStatus[][]"
+            },
+            "declarations": []
+          },
+          {
+            "name": "tab",
+            "type": "number",
+            "description": "",
+            "tags": [],
+            "schema": "number",
+            "declarations": []
+          },
+          {
+            "name": "previous",
+            "type": "() => void",
+            "description": "",
+            "tags": [],
+            "schema": {
+              "kind": "event",
+              "type": "(): void"
+            },
+            "declarations": []
+          },
+          {
+            "name": "next",
+            "type": "() => void",
+            "description": "",
+            "tags": [],
+            "schema": {
+              "kind": "event",
+              "type": "(): void"
+            },
+            "declarations": []
+          }
+        ],
+        "sourceFiles": "../../src/shared/foundation-shared-components/components/deviceOrganisations/FSStatusesCarousel.vue"
+      },
+      "argTypes": {
+        "statusesPerPage": {
+          "name": "statusesPerPage",
+          "description": "Au plus ce nombre de statuts par page (au moins 1), pour un carrousel de largeur fixe : les statuts sans `groupBy`\nse partagent les premières pages, puis les groupes de chaque statut groupé se répartissent sur les suivantes, sans\nse mêler à un autre statut. `null` : une page par statut, avec tous ses groupes.",
+          "type": {
+            "name": "union",
+            "value": [
+              {
+                "name": "other",
+                "value": "null",
+                "required": false
+              },
+              {
+                "name": "number",
+                "required": false
+              }
+            ],
+            "required": false
+          },
+          "table": {
+            "type": {
+              "summary": "number | null"
+            },
+            "defaultValue": {
+              "summary": "null"
+            },
+            "category": "props"
+          }
+        },
+        "modelStatuses": {
+          "name": "modelStatuses",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "FSModelStatus[]",
+            "required": true
+          },
+          "table": {
+            "type": {
+              "summary": "FSModelStatus[]"
+            },
+            "category": "props"
+          }
+        },
+        "deviceStatuses": {
+          "name": "deviceStatuses",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "FSDeviceStatus[]",
+            "required": true
+          },
+          "table": {
+            "type": {
+              "summary": "FSDeviceStatus[]"
+            },
+            "category": "props"
+          }
+        },
+        "singlePage": {
+          "name": "singlePage",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "DisplayedStatus[] | null"
+          },
+          "table": {
+            "type": {
+              "summary": "DisplayedStatus[] | null"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "ColorEnum": {
+          "name": "ColorEnum",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "typeof ColorEnum"
+          },
+          "table": {
+            "type": {
+              "summary": "typeof ColorEnum"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "pages": {
+          "name": "pages",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "DisplayedStatus[][]"
+          },
+          "table": {
+            "type": {
+              "summary": "DisplayedStatus[][]"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "tab": {
+          "name": "tab",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "previous": {
+          "name": "previous",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "() => void"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "next": {
+          "name": "next",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "() => void"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        }
+      },
+      "apiDescription": "## Props\n\n```\nexport type FSStatusesCarouselProps = {\n  /**\n   * Au plus ce nombre de statuts par page (au moins 1), pour un carrousel de largeur fixe : les statuts sans `groupBy`\n   * se partagent les premières pages, puis les groupes de chaque statut groupé se répartissent sur les suivantes, sans\n   * se mêler à un autre statut. `null` : une page par statut, avec tous ses groupes.\n   *\n   * @default null\n   */\n  statusesPerPage?: number | null;\n  modelStatuses: FSModelStatus[];\n  deviceStatuses: FSDeviceStatus[];\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSStatusesCarouselExposed = {\n  singlePage: DisplayedStatus[] | null;\n  ColorEnum: typeof ColorEnum;\n  pages: DisplayedStatus[][];\n  tab: number;\n  previous: () => void;\n  next: () => void;\n}\n```",
+      "renderer": "vue3"
+    }
+  }
+}

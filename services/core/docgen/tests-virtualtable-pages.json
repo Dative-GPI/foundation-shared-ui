@@ -1,0 +1,14 @@
+{
+  "components": {
+    "tests-virtualtable-pages": {
+      "id": "tests-virtualtable-pages",
+      "name": "Pages",
+      "path": "./src/stories/shared/lists/pages/FoundationPages.stories.ts",
+      "jsDocTags": {},
+      "error": {
+        "name": "No component found",
+        "message": "We could not detect the component from your story file. Specify meta.component.\nsrc/stories/shared/lists/pages/FoundationPages.stories.ts: (14:0)\n> 14 | const meta = {\n     | ^\n\n./src/stories/shared/lists/pages/FoundationPages.stories.ts:\nimport { h } from \"vue\";\nimport type { Meta, StoryObj } from \"@storybook/vue3-vite\";\nimport { expect, waitFor } from \"storybook/test\";\n\nimport { isHeaderShown } from \"@/utils/visibility\";\n\nimport DevicePage from \"./examples/DevicePage.vue\";\nimport DevicePageSource from \"./examples/DevicePage.vue?raw\";\nimport DevicesListPage from \"./examples/DevicesListPage.vue\";\nimport DevicesListPageSource from \"./examples/DevicesListPage.vue?raw\";\n\n// Les pages standard de DAT'Foundation, reproduites pour voir la table virtuelle dans son vrai contexte : sous le titre\n// collé d'une vue, dans des onglets, plus bas que le haut de la page.\nconst meta = {\n  title: \"Tests/VirtualTable/Pages\",\n  tags: [\"!autodocs\", \"!manifest\"]\n} satisfies Meta;\n\nexport default meta;\n\ntype Story = StoryObj<typeof meta>;\n\n// La vue défile loin dans la table : son en-tête reste visible, collé sous le titre de la vue, que personne n'a mesuré.\nconst scrollIntoTable = async (canvasElement: HTMLElement): Promise<void> => {\n  const view = canvasElement.querySelector(\".fs-fade-out\") as HTMLElement;\n  const grid = canvasElement.querySelector(\".fs-virtual-grid\") as HTMLElement;\n  view.scrollTop = grid.offsetTop + 2000;\n  await waitFor(() => expect(isHeaderShown(grid)).toBe(true));\n};\n\n// La page d'un équipement : titre, état, onglets, puis la table des alertes, qui défile avec la page.\nexport const DevicePageView: Story = {\n  name: \"Device page\",\n  render: () => h(DevicePage),\n  parameters: { layout: \"fullscreen\", docs: { source: { code: DevicePageSource } } },\n  play: async ({ canvas, canvasElement }) => {\n    await expect(await canvas.findByText(\"Pressure above threshold 1\")).toBeVisible();\n    await scrollIntoTable(canvasElement);\n  }\n};\n\n// La page des équipements : titre, onglets, puis la liste des équipements.\nexport const DevicesListPageView: Story = {\n  name: \"Devices list page\",\n  render: () => h(DevicesListPage),\n  parameters: { layout: \"fullscreen\", docs: { source: { code: DevicesListPageSource } } },\n  play: async ({ canvas, canvasElement, userEvent }) => {\n    await expect(await canvas.findByText(\"Device 1\", {}, { timeout: 5000 })).toBeVisible();\n    await userEvent.click(canvas.getByRole(\"button\", { name: \"Table\" }));\n    await canvas.findByRole(\"table\");\n    await scrollIntoTable(canvasElement);\n  }\n};\n"
+      }
+    }
+  }
+}

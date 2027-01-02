@@ -5,6 +5,45 @@
       "name": "FSImageUI",
       "path": "./src/stories/shared/ImageUI.stories.ts",
       "stories": {
+        "shared-components-imageui--default": {
+          "id": "shared-components-imageui--default",
+          "name": "Default",
+          "snippet": "<script lang=\"ts\" setup>\nimport FSImageUI from '@dative-gpi/foundation-shared-components/components/FSImageUI.vue';\n</script>\n\n<template>\n  <FSImageUI\n    :height=\"160\"\n    source=\"/api/foundation/shared/v1/images/1/raw\"\n    :width=\"240\"\n  />\n</template>",
+          "template": [
+            "<script lang=\"ts\" setup>\nimport FSImageUI from '@dative-gpi/foundation-shared-components/components/FSImageUI.vue';\n</script>\n\n<template>\n  <FSImageUI",
+            {
+              "kind": "attr",
+              "arg": "height",
+              "text": "\n    :height=\"160\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "source",
+              "text": "\n    source=\"/api/foundation/shared/v1/images/1/raw\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "width",
+              "text": "\n    :width=\"240\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "props",
+              "except": [
+                "source",
+                "width",
+                "height"
+              ],
+              "separator": "\n    ",
+              "spread": true,
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n</template>"
+          ]
+        },
         "shared-components-imageui--load-error-emits-once": {
           "id": "shared-components-imageui--load-error-emits-once",
           "name": "Load Error Emits Once",
@@ -44,6 +83,11 @@
             " />\n</template>"
           ],
           "warning": "Incomplete snippet: `onError: fn()` could not be resolved statically."
+        },
+        "shared-components-imageui--in-virtual-list": {
+          "id": "shared-components-imageui--in-virtual-list",
+          "name": "In Virtual List",
+          "snippet": "<template>\n  <FSCol\n    gap=\"16px\"\n  >\n    <FSButton\n      :label=\"$tr('ui.examples.show-images', 'Show images')\"\n      @click=\"shown = true\"\n    />\n    <FSVirtualCol\n      v-if=\"shown\"\n      :items=\"images\"\n      :itemHeight=\"80\"\n      :gap=\"8\"\n      :height=\"400\"\n    >\n      <template\n        #item=\"{ item }\"\n      >\n        <FSImageUI\n          :source=\"item.source\"\n          :width=\"120\"\n          :height=\"80\"\n        />\n      </template>\n    </FSVirtualCol>\n  </FSCol>\n</template>\n\n<script lang=\"ts\">\nimport { defineComponent, ref } from \"vue\";\n\nexport default defineComponent({\n  name: \"ImageUIInVirtualList\",\n  setup() {\n    const shown = ref(false);\n    const images = ref(Array.from({ length: 50 }, (_, index) => ({\n      id: `${index + 1}`,\n      source: `/api/foundation/shared/v1/images/${index + 1}/thumbnail`\n    })));\n\n    return {\n      shown,\n      images\n    };\n  }\n});\n</script>\n"
         }
       }
     }

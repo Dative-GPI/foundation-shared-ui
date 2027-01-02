@@ -1,0 +1,107 @@
+{
+  "components": {
+    "shared-components-deviceorganisations-statusescarousel": {
+      "id": "shared-components-deviceorganisations-statusescarousel",
+      "name": "FSStatusesCarousel",
+      "path": "./src/stories/shared/deviceOrganisations/StatusesCarousel.stories.ts",
+      "stories": {
+        "shared-components-deviceorganisations-statusescarousel--default": {
+          "id": "shared-components-deviceorganisations-statusescarousel--default",
+          "name": "Default",
+          "snippet": "<script lang=\"ts\" setup>\nimport FSStatusesCarousel from '@dative-gpi/foundation-shared-components/components/deviceOrganisations/FSStatusesCarousel.vue';\n\nconst deviceStatuses = [{\n  modelStatusId: \"temperature\",\n  statusGroups: [\n    { label: \"Zone A\", groupByValue: \"A\", value: \"21\", unit: \"°C\", icon: \"mdi-thermometer\", color: \"#33CC66\" },\n    { label: \"Zone B\", groupByValue: \"B\", value: \"35\", unit: \"°C\", icon: \"mdi-thermometer-alert\", color: \"#FF3333\" },\n    { label: \"Zone C\", groupByValue: \"C\", value: \"4\", unit: \"°C\", icon: \"mdi-thermometer-low\", color: \"#3366FF\" },\n    { label: \"Zone D\", groupByValue: \"D\", value: \"28\", unit: \"°C\", icon: \"mdi-thermometer-high\", color: \"#FFCC33\" },\n    { label: \"Zone E\", groupByValue: \"E\", value: null, unit: \"°C\", icon: \"mdi-thermometer-off\", color: \"#999999\" }\n  ]\n}];\n</script>\n\n<template>\n  <FSStatusesCarousel :deviceStatuses=\"deviceStatuses\" />\n</template>",
+          "template": [
+            "<script lang=\"ts\" setup>\nimport FSStatusesCarousel from '@dative-gpi/foundation-shared-components/components/deviceOrganisations/FSStatusesCarousel.vue';\n\nconst deviceStatuses = ",
+            {
+              "kind": "value",
+              "in": "script",
+              "arg": "deviceStatuses",
+              "text": "[{\n  modelStatusId: \"temperature\",\n  statusGroups: [\n    { label: \"Zone A\", groupByValue: \"A\", value: \"21\", unit: \"°C\", icon: \"mdi-thermometer\", color: \"#33CC66\" },\n    { label: \"Zone B\", groupByValue: \"B\", value: \"35\", unit: \"°C\", icon: \"mdi-thermometer-alert\", color: \"#FF3333\" },\n    { label: \"Zone C\", groupByValue: \"C\", value: \"4\", unit: \"°C\", icon: \"mdi-thermometer-low\", color: \"#3366FF\" },\n    { label: \"Zone D\", groupByValue: \"D\", value: \"28\", unit: \"°C\", icon: \"mdi-thermometer-high\", color: \"#FFCC33\" },\n    { label: \"Zone E\", groupByValue: \"E\", value: null, unit: \"°C\", icon: \"mdi-thermometer-off\", color: \"#999999\" }\n  ]\n}]"
+            },
+            ";\n</script>\n\n<template>\n  <FSStatusesCarousel :deviceStatuses=\"deviceStatuses\"",
+            {
+              "kind": "props",
+              "except": [
+                "deviceStatuses"
+              ],
+              "separator": " ",
+              "spread": true,
+              "text": "",
+              "space": " "
+            },
+            " />\n</template>"
+          ],
+          "warning": "Incomplete snippet: `modelStatuses: [...SINGLE_STATUSES, GROUPED_STATUS]`, `SINGLE_STATUSES`, `GROUPED_STATUS` could not be resolved statically."
+        },
+        "shared-components-deviceorganisations-statusescarousel--statuses-per-page": {
+          "id": "shared-components-deviceorganisations-statusescarousel--statuses-per-page",
+          "name": "Statuses Per Page",
+          "snippet": "<script lang=\"ts\" setup>\nimport FSStatusesCarousel from '@dative-gpi/foundation-shared-components/components/deviceOrganisations/FSStatusesCarousel.vue';\n\nconst deviceStatuses = [{\n  modelStatusId: \"temperature\",\n  statusGroups: [\n    { label: \"Zone A\", groupByValue: \"A\", value: \"21\", unit: \"°C\", icon: \"mdi-thermometer\", color: \"#33CC66\" },\n    { label: \"Zone B\", groupByValue: \"B\", value: \"35\", unit: \"°C\", icon: \"mdi-thermometer-alert\", color: \"#FF3333\" },\n    { label: \"Zone C\", groupByValue: \"C\", value: \"4\", unit: \"°C\", icon: \"mdi-thermometer-low\", color: \"#3366FF\" },\n    { label: \"Zone D\", groupByValue: \"D\", value: \"28\", unit: \"°C\", icon: \"mdi-thermometer-high\", color: \"#FFCC33\" },\n    { label: \"Zone E\", groupByValue: \"E\", value: null, unit: \"°C\", icon: \"mdi-thermometer-off\", color: \"#999999\" }\n  ]\n}];\n</script>\n\n<template>\n  <FSStatusesCarousel :deviceStatuses=\"deviceStatuses\" :statusesPerPage=\"3\" />\n</template>",
+          "template": [
+            "<script lang=\"ts\" setup>\nimport FSStatusesCarousel from '@dative-gpi/foundation-shared-components/components/deviceOrganisations/FSStatusesCarousel.vue';\n\nconst deviceStatuses = ",
+            {
+              "kind": "value",
+              "in": "script",
+              "arg": "deviceStatuses",
+              "text": "[{\n  modelStatusId: \"temperature\",\n  statusGroups: [\n    { label: \"Zone A\", groupByValue: \"A\", value: \"21\", unit: \"°C\", icon: \"mdi-thermometer\", color: \"#33CC66\" },\n    { label: \"Zone B\", groupByValue: \"B\", value: \"35\", unit: \"°C\", icon: \"mdi-thermometer-alert\", color: \"#FF3333\" },\n    { label: \"Zone C\", groupByValue: \"C\", value: \"4\", unit: \"°C\", icon: \"mdi-thermometer-low\", color: \"#3366FF\" },\n    { label: \"Zone D\", groupByValue: \"D\", value: \"28\", unit: \"°C\", icon: \"mdi-thermometer-high\", color: \"#FFCC33\" },\n    { label: \"Zone E\", groupByValue: \"E\", value: null, unit: \"°C\", icon: \"mdi-thermometer-off\", color: \"#999999\" }\n  ]\n}]"
+            },
+            ";\n</script>\n\n<template>\n  <FSStatusesCarousel :deviceStatuses=\"deviceStatuses\"",
+            {
+              "kind": "attr",
+              "arg": "statusesPerPage",
+              "text": " :statusesPerPage=\"3\"",
+              "space": " "
+            },
+            {
+              "kind": "props",
+              "except": [
+                "deviceStatuses",
+                "statusesPerPage"
+              ],
+              "separator": " ",
+              "spread": true,
+              "text": "",
+              "space": " "
+            },
+            " />\n</template>"
+          ],
+          "warning": "Incomplete snippet: `modelStatuses: [...SINGLE_STATUSES, GROUPED_STATUS]`, `SINGLE_STATUSES`, `GROUPED_STATUS` could not be resolved statically."
+        },
+        "shared-components-deviceorganisations-statusescarousel--statuses-on-one-page": {
+          "id": "shared-components-deviceorganisations-statusescarousel--statuses-on-one-page",
+          "name": "Statuses On One Page",
+          "snippet": "<script lang=\"ts\" setup>\nimport FSStatusesCarousel from '@dative-gpi/foundation-shared-components/components/deviceOrganisations/FSStatusesCarousel.vue';\n\nconst deviceStatuses = [];\n</script>\n\n<template>\n  <FSStatusesCarousel :deviceStatuses=\"deviceStatuses\" :statusesPerPage=\"3\" />\n</template>",
+          "template": [
+            "<script lang=\"ts\" setup>\nimport FSStatusesCarousel from '@dative-gpi/foundation-shared-components/components/deviceOrganisations/FSStatusesCarousel.vue';\n\nconst deviceStatuses = ",
+            {
+              "kind": "value",
+              "in": "script",
+              "arg": "deviceStatuses",
+              "text": "[]"
+            },
+            ";\n</script>\n\n<template>\n  <FSStatusesCarousel :deviceStatuses=\"deviceStatuses\"",
+            {
+              "kind": "attr",
+              "arg": "statusesPerPage",
+              "text": " :statusesPerPage=\"3\"",
+              "space": " "
+            },
+            {
+              "kind": "props",
+              "except": [
+                "deviceStatuses",
+                "statusesPerPage"
+              ],
+              "separator": " ",
+              "spread": true,
+              "text": "",
+              "space": " "
+            },
+            " />\n</template>"
+          ],
+          "warning": "Incomplete snippet: `modelStatuses: SINGLE_STATUSES.slice(0, 3)`, `SINGLE_STATUSES` could not be resolved statically."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

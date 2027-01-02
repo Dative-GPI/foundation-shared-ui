@@ -931,6 +931,16 @@
         "$ref": "../services/core/story-docs/shared-components-agenda.json#/components/shared-components-agenda"
       }
     },
+    "shared-components-badge": {
+      "id": "shared-components-badge",
+      "name": "FSBadge",
+      "docgen": {
+        "$ref": "../services/core/docgen/shared-components-badge.json#/components/shared-components-badge"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/shared-components-badge.json#/components/shared-components-badge"
+      }
+    },
     "shared-components-breadcrumbs": {
       "id": "shared-components-breadcrumbs",
       "name": "FSBreadcrumbs",
@@ -1169,6 +1179,16 @@
       },
       "stories": {
         "$ref": "../services/core/story-docs/shared-components-markdown.json#/components/shared-components-markdown"
+      }
+    },
+    "shared-components-menu": {
+      "id": "shared-components-menu",
+      "name": "FSMenu",
+      "docgen": {
+        "$ref": "../services/core/docgen/shared-components-menu.json#/components/shared-components-menu"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/shared-components-menu.json#/components/shared-components-menu"
       }
     },
     "shared-components-optiongroup": {
@@ -1439,6 +1459,16 @@
       },
       "stories": {
         "$ref": "../services/core/story-docs/shared-components-autocompletes-autocompletetimezone.json#/components/shared-components-autocompletes-autocompletetimezone"
+      }
+    },
+    "shared-components-deviceorganisations-statusescarousel": {
+      "id": "shared-components-deviceorganisations-statusescarousel",
+      "name": "FSStatusesCarousel",
+      "docgen": {
+        "$ref": "../services/core/docgen/shared-components-deviceorganisations-statusescarousel.json#/components/shared-components-deviceorganisations-statusescarousel"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/shared-components-deviceorganisations-statusescarousel.json#/components/shared-components-deviceorganisations-statusescarousel"
       }
     },
     "shared-components-dialog": {

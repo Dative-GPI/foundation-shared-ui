@@ -1,0 +1,137 @@
+{
+  "components": {
+    "shared-components-menu": {
+      "id": "shared-components-menu",
+      "name": "FSMenu",
+      "path": "./src/stories/shared/Menu.stories.ts",
+      "stories": {
+        "shared-components-menu--default": {
+          "id": "shared-components-menu--default",
+          "name": "Default",
+          "snippet": "<script lang=\"ts\" setup>\nimport { ref } from \"vue\";\nimport FSButton from '@dative-gpi/foundation-shared-components/components/FSButton.vue';\nimport FSCard from '@dative-gpi/foundation-shared-components/components/FSCard.vue';\nimport FSMenu from '@dative-gpi/foundation-shared-components/components/FSMenu.vue';\nimport FSText from '@dative-gpi/foundation-shared-components/components/FSText.vue';\n\nconst modelValue = ref(false);\n</script>\n\n<template>\n  <FSMenu\n    :closeOnContentClick=\"false\"\n    v-model=\"modelValue\"\n  >\n    <template #activator=\"{ props: activatorProps }\">\n      <FSButton\n        label=\"Open\"\n        v-bind=\"activatorProps\"\n      />\n    </template>\n    <FSCard padding=\"16px\">\n      <FSText>Menu content</FSText>\n    </FSCard>\n  </FSMenu>\n</template>",
+          "template": [
+            "<script lang=\"ts\" setup>\nimport { ref } from \"vue\";\nimport FSButton from '@dative-gpi/foundation-shared-components/components/FSButton.vue';\nimport FSCard from '@dative-gpi/foundation-shared-components/components/FSCard.vue';\nimport FSMenu from '@dative-gpi/foundation-shared-components/components/FSMenu.vue';\nimport FSText from '@dative-gpi/foundation-shared-components/components/FSText.vue';\n\nconst modelValue = ref(",
+            {
+              "kind": "value",
+              "in": "script",
+              "arg": "modelValue",
+              "text": "false"
+            },
+            ");\n</script>\n\n<template>\n  <FSMenu",
+            {
+              "kind": "attr",
+              "arg": "closeOnContentClick",
+              "text": "\n    :closeOnContentClick=\"false\"",
+              "space": "\n    "
+            },
+            "\n    v-model=\"modelValue\"",
+            {
+              "kind": "props",
+              "except": [
+                "closeOnContentClick",
+                "close-on-content-click",
+                "modelValue",
+                "default",
+                "activator"
+              ],
+              "separator": " ",
+              "spread": true,
+              "text": "",
+              "space": " "
+            },
+            "\n  >\n    <template #activator=\"{ props: activatorProps }\">\n      <FSButton\n        label=\"Open\"\n        v-bind=\"activatorProps\"\n      />\n    </template>\n    <FSCard padding=\"16px\">\n      <FSText>Menu content</FSText>\n    </FSCard>\n  </FSMenu>\n</template>"
+          ]
+        },
+        "shared-components-menu--lazy": {
+          "id": "shared-components-menu--lazy",
+          "name": "Lazy",
+          "snippet": "<script lang=\"ts\" setup>\nimport { ref } from \"vue\";\nimport FSButton from '@dative-gpi/foundation-shared-components/components/FSButton.vue';\nimport FSCard from '@dative-gpi/foundation-shared-components/components/FSCard.vue';\nimport FSMenu from '@dative-gpi/foundation-shared-components/components/FSMenu.vue';\nimport FSText from '@dative-gpi/foundation-shared-components/components/FSText.vue';\n\nconst modelValue = ref(false);\n</script>\n\n<template>\n  <FSMenu\n    :closeOnContentClick=\"false\"\n    lazy v-model=\"modelValue\"\n  >\n    <template #activator=\"{ props: activatorProps }\">\n      <FSButton\n        label=\"Open\"\n        v-bind=\"activatorProps\"\n      />\n    </template>\n    <FSCard padding=\"16px\">\n      <FSText>Menu content</FSText>\n    </FSCard>\n  </FSMenu>\n</template>",
+          "template": [
+            "<script lang=\"ts\" setup>\nimport { ref } from \"vue\";\nimport FSButton from '@dative-gpi/foundation-shared-components/components/FSButton.vue';\nimport FSCard from '@dative-gpi/foundation-shared-components/components/FSCard.vue';\nimport FSMenu from '@dative-gpi/foundation-shared-components/components/FSMenu.vue';\nimport FSText from '@dative-gpi/foundation-shared-components/components/FSText.vue';\n\nconst modelValue = ref(",
+            {
+              "kind": "value",
+              "in": "script",
+              "arg": "modelValue",
+              "text": "false"
+            },
+            ");\n</script>\n\n<template>\n  <FSMenu",
+            {
+              "kind": "attr",
+              "arg": "closeOnContentClick",
+              "text": "\n    :closeOnContentClick=\"false\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "lazy",
+              "text": "\n    lazy",
+              "space": "\n    "
+            },
+            " v-model=\"modelValue\"",
+            {
+              "kind": "props",
+              "except": [
+                "closeOnContentClick",
+                "close-on-content-click",
+                "modelValue",
+                "lazy",
+                "default",
+                "activator"
+              ],
+              "separator": " ",
+              "spread": true,
+              "text": "",
+              "space": " "
+            },
+            "\n  >\n    <template #activator=\"{ props: activatorProps }\">\n      <FSButton\n        label=\"Open\"\n        v-bind=\"activatorProps\"\n      />\n    </template>\n    <FSCard padding=\"16px\">\n      <FSText>Menu content</FSText>\n    </FSCard>\n  </FSMenu>\n</template>"
+          ]
+        },
+        "shared-components-menu--lazy-opened-by-model": {
+          "id": "shared-components-menu--lazy-opened-by-model",
+          "name": "Lazy Opened By Model",
+          "snippet": "<script lang=\"ts\" setup>\nimport { ref } from \"vue\";\nimport FSButton from '@dative-gpi/foundation-shared-components/components/FSButton.vue';\nimport FSCard from '@dative-gpi/foundation-shared-components/components/FSCard.vue';\nimport FSMenu from '@dative-gpi/foundation-shared-components/components/FSMenu.vue';\nimport FSText from '@dative-gpi/foundation-shared-components/components/FSText.vue';\n\nconst modelValue = ref(true);\n</script>\n\n<template>\n  <FSMenu\n    :closeOnContentClick=\"false\"\n    lazy v-model=\"modelValue\"\n  >\n    <template #activator=\"{ props: activatorProps }\">\n      <FSButton\n        label=\"Open\"\n        v-bind=\"activatorProps\"\n      />\n    </template>\n    <FSCard padding=\"16px\">\n      <FSText>Menu content</FSText>\n    </FSCard>\n  </FSMenu>\n</template>",
+          "template": [
+            "<script lang=\"ts\" setup>\nimport { ref } from \"vue\";\nimport FSButton from '@dative-gpi/foundation-shared-components/components/FSButton.vue';\nimport FSCard from '@dative-gpi/foundation-shared-components/components/FSCard.vue';\nimport FSMenu from '@dative-gpi/foundation-shared-components/components/FSMenu.vue';\nimport FSText from '@dative-gpi/foundation-shared-components/components/FSText.vue';\n\nconst modelValue = ref(",
+            {
+              "kind": "value",
+              "in": "script",
+              "arg": "modelValue",
+              "text": "true"
+            },
+            ");\n</script>\n\n<template>\n  <FSMenu",
+            {
+              "kind": "attr",
+              "arg": "closeOnContentClick",
+              "text": "\n    :closeOnContentClick=\"false\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "lazy",
+              "text": "\n    lazy",
+              "space": "\n    "
+            },
+            " v-model=\"modelValue\"",
+            {
+              "kind": "props",
+              "except": [
+                "closeOnContentClick",
+                "close-on-content-click",
+                "modelValue",
+                "lazy",
+                "default",
+                "activator"
+              ],
+              "separator": " ",
+              "spread": true,
+              "text": "",
+              "space": " "
+            },
+            "\n  >\n    <template #activator=\"{ props: activatorProps }\">\n      <FSButton\n        label=\"Open\"\n        v-bind=\"activatorProps\"\n      />\n    </template>\n    <FSCard padding=\"16px\">\n      <FSText>Menu content</FSText>\n    </FSCard>\n  </FSMenu>\n</template>"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

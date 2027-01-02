@@ -423,7 +423,7 @@
           "table": {
             "type": {
               "summary": "DeviceOrganisationFilters",
-              "detail": "DeviceOrganisationFilters {\n  locationId?: string | null\n  otherLocationId?: string | null\n  groupId?: string | null\n  otherGroupId?: string | null\n  root?: boolean | null\n  unrestricted?: boolean | null\n  modelsIds?: string[] | null\n  deviceOrganisationsIds?: string[] | null\n  otherDeviceOrganisationsIds?: string[] | null\n  search?: string | null\n  entityType?: EntityType | null\n  entitiesIds?: string[] | null\n}"
+              "detail": "DeviceOrganisationFilters {\n  locationId?: string | null\n  otherLocationId?: string | null\n  groupId?: string | null\n  otherGroupId?: string | null\n  root?: boolean | null\n  unrestricted?: boolean | null\n  modelsIds?: string[] | null\n  deviceOrganisationsIds?: string[] | null\n  otherDeviceOrganisationsIds?: string[] | null\n  search?: string | null\n  entityType?: EntityType | null\n  entitiesIds?: string[] | null\n  skip?: number | null\n  take?: number | null\n  sortBy?: string[] | null\n  sortDesc?: boolean[] | null\n  seenOnly?: boolean | null\n}"
             },
             "defaultValue": {
               "summary": "{}"

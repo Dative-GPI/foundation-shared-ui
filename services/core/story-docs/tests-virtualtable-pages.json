@@ -1,0 +1,22 @@
+{
+  "components": {
+    "tests-virtualtable-pages": {
+      "id": "tests-virtualtable-pages",
+      "name": "Pages",
+      "path": "./src/stories/shared/lists/pages/FoundationPages.stories.ts",
+      "stories": {}
+    }
+  },
+  "nonManifestStories": {
+    "tests-virtualtable-pages": {
+      "tests-virtualtable-pages--device-page-view": {
+        "id": "tests-virtualtable-pages--device-page-view",
+        "name": "Device page"
+      },
+      "tests-virtualtable-pages--devices-list-page-view": {
+        "id": "tests-virtualtable-pages--devices-list-page-view",
+        "name": "Devices list page"
+      }
+    }
+  }
+}
