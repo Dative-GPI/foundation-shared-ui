@@ -4,6 +4,9 @@
  */
 export const SELECT_ALL_LIMIT = 500;
 
+/** La marge à gauche et à droite du contenu d'une cellule de `FSVirtualTableUI`, en px. */
+export const TABLE_CELL_PADDING = 8;
+
 /**
  * La valeur d'une colonne de table dans une ligne, `null` si elle n'en a pas. `key` est un champ de la ligne, ou un
  * chemin (`model.label`) quand la ligne n'a pas de champ de ce nom, comme pour les colonnes de Vuetify.

@@ -531,7 +531,7 @@ import { useTranslations as useTranslationsProvider } from "@dative-gpi/bones-ui
 
 import { ColorEnum, type FSDataTableColumn, type FSDataTableOrder } from "@dative-gpi/foundation-shared-components/models";
 import { isGroupRow, useBreakpoints, useColors, useTableColumns, useTableGroups, useTableStyles, type TableFilterOption, type TableGroupRow, type VirtualScrollOptions } from "@dative-gpi/foundation-shared-components/composables";
-import { SELECT_ALL_LIMIT, sizeToVar, type VirtualRange } from "@dative-gpi/foundation-shared-components/utils";
+import { SELECT_ALL_LIMIT, sizeToVar, TABLE_CELL_PADDING, type VirtualRange } from "@dative-gpi/foundation-shared-components/utils";
 import { useRouting } from "@dative-gpi/foundation-shared-services/composables";
 
 import FSDataIteratorItem from "@dative-gpi/foundation-shared-components/components/lists/FSDataIteratorItem.vue";
@@ -810,7 +810,8 @@ export default defineComponent({
     });
 
     const rootStyles = computed((): StyleValue => [tableStyles.value, {
-      "--fs-virtual-table-reloading-top": sizeToVar(reloadingTop.value)
+      "--fs-virtual-table-reloading-top": sizeToVar(reloadingTop.value),
+      "--fs-virtual-table-cell-padding": sizeToVar(TABLE_CELL_PADDING)
     }]);
 
     // Jamais avant la réponse : une liste qui se charge n'est pas encore une liste vide.

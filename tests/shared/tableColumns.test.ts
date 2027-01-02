@@ -3,6 +3,8 @@ import { ref } from "vue";
 
 import { useTableColumns } from "../../src/shared/foundation-shared-components/composables/useTableColumns";
 import type { FSDataTableColumn } from "../../src/shared/foundation-shared-components/models/tables";
+import { TABLE_CELL_PADDING } from "../../src/shared/foundation-shared-components/utils/tables";
+import { DEFAULT_COLUMN_WIDTH } from "../../src/shared/foundation-shared-components/utils/virtuals";
 
 const label: FSDataTableColumn = { text: "Label", value: "label", index: 1, hidden: false };
 const code: FSDataTableColumn = { text: "Code", value: "code", index: 2, hidden: false, width: 160 };
@@ -30,6 +32,16 @@ describe("useTableColumns", () => {
   it("shares the remaining width between the columns that have none", () => {
     const { columns } = setup([label, code]);
     expect(columns.value.map(({ width, grow }) => ({ width, grow }))).toEqual([{ grow: true }, { width: 160, grow: false }]);
+  });
+
+  it("adds the margins of a cell to the width of its content, without stretching the column", () => {
+    const { columns } = setup([label, { ...code, contentWidth: 200 }]);
+    expect(columns.value[1]).toMatchObject({ width: 200 + 2 * TABLE_CELL_PADDING, grow: false });
+  });
+
+  it("keeps room for the header when the content is narrow", () => {
+    const { columns } = setup([{ ...label, contentWidth: 26 }]);
+    expect(columns.value[0]).toMatchObject({ width: DEFAULT_COLUMN_WIDTH, grow: false });
   });
 
   it("names the slot of their cells, in the grid and in the table", () => {

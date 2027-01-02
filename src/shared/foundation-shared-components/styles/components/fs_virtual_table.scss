@@ -58,7 +58,7 @@
     display: flex;
     align-items: center;
     min-width: 0;
-    padding: 0 8px;
+    padding: 0 var(--fs-virtual-table-cell-padding);
 }
 
 .fs-virtual-table .fs-virtual-grid__header-cell + .fs-virtual-grid__header-cell {
@@ -95,7 +95,7 @@
     display: flex;
     align-items: center;
     min-width: 0;
-    padding: 0 8px;
+    padding: 0 var(--fs-virtual-table-cell-padding);
     overflow: hidden;
     white-space: nowrap;
     text-overflow: ellipsis;

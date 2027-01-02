@@ -6,6 +6,10 @@ export interface FSDataTableColumn {
   hidden: boolean;
   width?: string | number | null;
 
+  // La largeur du contenu de ses cellules dans `FSVirtualTableUI`, en px, quand la liste la connaît : la table y ajoute
+  // leurs marges. Elle remplace `width` : la colonne a cette largeur, et au moins celle d'une colonne sans largeur.
+  contentWidth?: number | null;
+
   sortable?: boolean | null;
   sort?: ((a: any, b: any) => number) | null;
   sortRaw?: ((a: any, b: any) => number) | null;
@@ -24,8 +28,8 @@ export interface FSDataTableColumn {
   // Le contenu de l'en-tête et des cellules dans `FSVirtualTableUI` : au début (par défaut), ou centré (image, icône).
   align?: "start" | "center" | null;
 
-  // L'icône qui remplace le texte dans l'en-tête de `FSVirtualTableUI` (`mdi-wifi`), avec l'entonnoir et la flèche du
-  // tri empilés à côté. Le texte reste le nom de la colonne : au survol de l'icône, pour les lecteurs d'écran, et dans
+  // L'icône qui remplace le texte dans l'en-tête de `FSVirtualTableUI` (`mdi-wifi`), avec le chevron de son menu de tri et
+  // de filtre. Le texte reste le nom de la colonne : au survol de l'icône, pour les lecteurs d'écran, et dans
   // les menus de tri et de filtre des tuiles.
   icon?: string | null;
 

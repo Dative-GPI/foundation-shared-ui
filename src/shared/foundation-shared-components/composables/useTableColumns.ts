@@ -1,7 +1,8 @@
 import { computed } from "vue";
 
 import type { FSDataTableColumn } from "@dative-gpi/foundation-shared-components/models";
-import type { VirtualGridColumn } from "@dative-gpi/foundation-shared-components/utils";
+import { TABLE_CELL_PADDING } from "@dative-gpi/foundation-shared-components/utils/tables";
+import { DEFAULT_COLUMN_WIDTH, type VirtualGridColumn } from "@dative-gpi/foundation-shared-components/utils/virtuals";
 
 type ShownColumn = FSDataTableColumn & { value: string };
 
@@ -20,10 +21,15 @@ export interface TableColumn extends VirtualGridColumn {
   isLast: boolean;
 }
 
+// Avec `contentWidth`, la place du contenu et des marges d'une cellule, et assez pour l'en-tête quand le contenu est étroit.
+const columnWidth = ({ width, contentWidth }: FSDataTableColumn) => contentWidth == null
+  ? width
+  : Math.max(DEFAULT_COLUMN_WIDTH, contentWidth + 2 * TABLE_CELL_PADDING);
+
 /**
  * Les colonnes qu'une table (`FSVirtualTableUI`) donne à sa grille : sans celles qui sont masquées par la configuration
- * de l'utilisateur, dans l'ordre de leur `index`. Celles qui n'ont pas de largeur se partagent la place restante. La
- * table ne propose pas, pour le moment, de les masquer ni de les déplacer (D38).
+ * de l'utilisateur, dans l'ordre de leur `index`. Celles qui n'ont ni `width` ni `contentWidth` se partagent la place
+ * restante. La table ne propose pas, pour le moment, de les masquer ni de les déplacer (D38).
  * @param headers les colonnes de la table, et leur configuration
  */
 export const useTableColumns = (headers: () => FSDataTableColumn[]) => {
@@ -34,8 +40,8 @@ export const useTableColumns = (headers: () => FSDataTableColumn[]) => {
   const columns = computed((): TableColumn[] => shownHeaders.value.map((header, position) => ({
     text: header.text,
     value: header.value,
-    width: header.width,
-    grow: header.width == null,
+    width: columnWidth(header),
+    grow: header.width == null && header.contentWidth == null,
     align: header.align ?? "start",
     icon: header.icon ?? null,
     cellSlot: `cell.${header.value}`,
