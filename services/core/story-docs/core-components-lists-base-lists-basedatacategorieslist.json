@@ -9,6 +9,11 @@
           "id": "core-components-lists-base-lists-basedatacategorieslist--default",
           "name": "Default",
           "warning": "No static snippet: the story template could not be resolved statically."
+        },
+        "core-components-lists-base-lists-basedatacategorieslist--parent-filters": {
+          "id": "core-components-lists-base-lists-basedatacategorieslist--parent-filters",
+          "name": "Parent Filters",
+          "warning": "No static snippet: the story template could not be resolved statically."
         }
       }
     }

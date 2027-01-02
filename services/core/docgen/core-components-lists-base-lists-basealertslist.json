@@ -35,7 +35,7 @@
           {
             "name": "selectable",
             "global": false,
-            "default": "true",
+            "default": "false",
             "description": "",
             "tags": [],
             "required": false,
@@ -47,6 +47,28 @@
                 "undefined",
                 "false",
                 "true"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "itemTo",
+            "global": false,
+            "default": "null",
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "((item: AlertInfos) => RouteLocationRaw) | null | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "((item: AlertInfos) => RouteLocationRaw) | null | undefined",
+              "schema": [
+                "undefined",
+                "null",
+                {
+                  "kind": "event",
+                  "type": "(item: AlertInfos): RouteLocationRaw"
+                }
               ]
             },
             "declarations": []
@@ -95,6 +117,7 @@
           {
             "name": "notAcknowledged",
             "global": false,
+            "default": "false",
             "description": "",
             "tags": [],
             "required": false,
@@ -113,6 +136,7 @@
           {
             "name": "hidePending",
             "global": false,
+            "default": "false",
             "description": "",
             "tags": [],
             "required": false,
@@ -386,26 +410,6 @@
               ]
             },
             "declarations": []
-          },
-          {
-            "name": "itemTo",
-            "global": false,
-            "description": "",
-            "tags": [],
-            "required": false,
-            "type": "((item: AlertInfos) => RouteLocationRaw) | undefined",
-            "schema": {
-              "kind": "enum",
-              "type": "((item: AlertInfos) => RouteLocationRaw) | undefined",
-              "schema": [
-                "undefined",
-                {
-                  "kind": "event",
-                  "type": "(item: AlertInfos): RouteLocationRaw"
-                }
-              ]
-            },
-            "declarations": []
           }
         ],
         "events": [
@@ -425,14 +429,29 @@
         "exposed": [
           {
             "name": "props",
-            "type": "LooseRequired<Readonly<ExtractPropTypes<{ tableCode: { type: PropType<string | null>; required: false; default: null; }; alertFilters: { type: PropType<AlertFilters | null>; required: false; default: null; }; notAcknowledged: { type: BooleanConstructor; required: false; }; hidePending: { type: BooleanConstructor; required: false; }; modelValue: { type: PropType<string[]>; required: false; default: () => never[]; }; allowAcknowledge: { type: BooleanConstructor; required: false; default: boolean; }; itemTo: { type: PropType<(item: AlertInfos) => RouteLocationRaw>; required: false; }; selectable: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>",
+            "type": "LooseRequired<Readonly<ExtractPropTypes<{ tableCode: { type: PropType<string | null>; required: false; default: null; }; alertFilters: { type: PropType<AlertFilters | null>; required: false; default: null; }; notAcknowledged: { type: BooleanConstructor; required: false; default: boolean; }; hidePending: { type: BooleanConstructor; required: false; default: boolean; }; modelValue: { type: PropType<string[]>; required: false; default: () => never[]; }; allowAcknowledge: { type: BooleanConstructor; required: false; default: boolean; }; itemTo: { type: PropType<((item: AlertInfos) => RouteLocationRaw) | null>; required: false; default: null; }; selectable: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>",
             "description": "",
             "tags": [],
-            "schema": "LooseRequired<Readonly<ExtractPropTypes<{ tableCode: { type: PropType<string | null>; required: false; default: null; }; alertFilters: { type: PropType<AlertFilters | null>; required: false; default: null; }; notAcknowledged: { type: BooleanConstructor; required: false; }; hidePending: { type: BooleanConstructor; required: false; }; modelValue: { type: PropType<string[]>; required: false; default: () => never[]; }; allowAcknowledge: { type: BooleanConstructor; required: false; default: boolean; }; itemTo: { type: PropType<(item: AlertInfos) => RouteLocationRaw>; required: false; }; selectable: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>",
+            "schema": "LooseRequired<Readonly<ExtractPropTypes<{ tableCode: { type: PropType<string | null>; required: false; default: null; }; alertFilters: { type: PropType<AlertFilters | null>; required: false; default: null; }; notAcknowledged: { type: BooleanConstructor; required: false; default: boolean; }; hidePending: { type: BooleanConstructor; required: false; default: boolean; }; modelValue: { type: PropType<string[]>; required: false; default: () => never[]; }; allowAcknowledge: { type: BooleanConstructor; required: false; default: boolean; }; itemTo: { type: PropType<((item: AlertInfos) => RouteLocationRaw) | null>; required: false; default: null; }; selectable: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>",
             "declarations": []
           },
           {
-            "name": "fetchingAlerts",
+            "name": "alertToAcknowledge",
+            "type": "string | null",
+            "description": "",
+            "tags": [],
+            "schema": {
+              "kind": "enum",
+              "type": "string | null",
+              "schema": [
+                "null",
+                "string"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "isAcknowledging",
             "type": "boolean",
             "description": "",
             "tags": [],
@@ -448,23 +467,81 @@
           },
           {
             "name": "headersOptions",
-            "type": "{ currentStatus: { fixedFilters: { value: any; text: string; }[]; methodFilter: (value: AlertStatus, item: AlertStatus) => boolean; }; criticity: { fixedFilters: { value: any; text: string; }[]; methodFilter: (value: Criticity, item: Criticity) => boolean; }; acknowledged: { fixedFilters: { value: boolean; text: string; }[]; methodFilter: (value: boolean, item: boolean) => boolean; }; }",
+            "type": "Record<string, Partial<FSDataTableColumn>>",
+            "description": "",
+            "tags": [],
+            "schema": "Record<string, Partial<FSDataTableColumn>>",
+            "declarations": []
+          },
+          {
+            "name": "chipBorderColor",
+            "type": "string",
+            "description": "",
+            "tags": [],
+            "schema": "string",
+            "declarations": []
+          },
+          {
+            "name": "loading",
+            "type": "boolean",
             "description": "",
             "tags": [],
             "schema": {
-              "kind": "object",
-              "type": "{ currentStatus: { fixedFilters: { value: any; text: string; }[]; methodFilter: (value: AlertStatus, item: AlertStatus) => boolean; }; criticity: { fixedFilters: { value: any; text: string; }[]; methodFilter: (value: Criticity, item: Criticity) => boolean; }; acknowledged: { fixedFilters: { value: boolean; text: string; }[]; methodFilter: (value: boolean, item: boolean) => boolean; }; }"
+              "kind": "enum",
+              "type": "boolean",
+              "schema": [
+                "false",
+                "true"
+              ]
             },
             "declarations": []
           },
           {
-            "name": "alertsOrdered",
-            "type": "AlertInfos[]",
+            "name": "filters",
+            "type": "TableFilters",
+            "description": "",
+            "tags": [],
+            "schema": "TableFilters",
+            "declarations": []
+          },
+          {
+            "name": "search",
+            "type": "string | null",
+            "description": "",
+            "tags": [],
+            "schema": {
+              "kind": "enum",
+              "type": "string | null",
+              "schema": [
+                "null",
+                "string"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "sortBy",
+            "type": "{ key: string | null; order: \"asc\" | \"desc\" | null; } | null",
+            "description": "",
+            "tags": [],
+            "schema": {
+              "kind": "enum",
+              "type": "{ key: string | null; order: \"asc\" | \"desc\" | null; } | null",
+              "schema": [
+                "null",
+                "{ key: string | null; order: \"asc\" | \"desc\" | null; }"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "items",
+            "type": "(AlertInfos | null)[]",
             "description": "",
             "tags": [],
             "schema": {
               "kind": "array",
-              "type": "AlertInfos[]"
+              "type": "(AlertInfos | null)[]"
             },
             "declarations": []
           },
@@ -477,6 +554,33 @@
               "kind": "object",
               "type": "{ statusIcon(value: AlertStatus): string; statusLabel(value: AlertStatus): string; statusAlternativeColor(value: AlertStatus): string; statusAlternativeIcon(value: AlertStatus): string; criticityColor(value: Criticity): ColorEnum; criticityIcon(value: Criticity): string; criticityLabel(value: Criticity): string; statusColor(status: AlertStatus): ColorEnum; formatValue(value: string): string | number; }"
             },
+            "declarations": []
+          },
+          {
+            "name": "TILE_HEIGHT",
+            "type": "number",
+            "description": "",
+            "tags": [],
+            "schema": "number",
+            "declarations": []
+          },
+          {
+            "name": "CHECKBOX_SIZE",
+            "type": "string[]",
+            "description": "",
+            "tags": [],
+            "schema": {
+              "kind": "array",
+              "type": "string[]"
+            },
+            "declarations": []
+          },
+          {
+            "name": "TILE_WIDTH",
+            "type": "number",
+            "description": "",
+            "tags": [],
+            "schema": "number",
             "declarations": []
           },
           {
@@ -502,24 +606,57 @@
             "declarations": []
           },
           {
-            "name": "alertColorByCriticity",
-            "type": "(criticity: number) => ColorEnum",
+            "name": "isToAcknowledge",
+            "type": "(alert: AlertInfos) => boolean",
             "description": "",
             "tags": [],
             "schema": {
               "kind": "event",
-              "type": "(criticity: number): ColorEnum"
+              "type": "(alert: AlertInfos): boolean"
             },
             "declarations": []
           },
           {
             "name": "criticityColor",
-            "type": "(row: any) => ColorEnum",
+            "type": "(alert: AlertInfos) => ColorEnum",
             "description": "",
             "tags": [],
             "schema": {
               "kind": "event",
-              "type": "(row: any): ColorEnum"
+              "type": "(alert: AlertInfos): ColorEnum"
+            },
+            "declarations": []
+          },
+          {
+            "name": "criticityIcon",
+            "type": "(criticity: Criticity) => string",
+            "description": "",
+            "tags": [],
+            "schema": {
+              "kind": "event",
+              "type": "(criticity: Criticity): string"
+            },
+            "declarations": []
+          },
+          {
+            "name": "groupByTags",
+            "type": "(alert: AlertInfos) => string[]",
+            "description": "",
+            "tags": [],
+            "schema": {
+              "kind": "event",
+              "type": "(alert: AlertInfos): string[]"
+            },
+            "declarations": []
+          },
+          {
+            "name": "historyTags",
+            "type": "(alert: AlertInfos) => string[]",
+            "description": "",
+            "tags": [],
+            "schema": {
+              "kind": "event",
+              "type": "(alert: AlertInfos): string[]"
             },
             "declarations": []
           },
@@ -531,6 +668,116 @@
             "schema": {
               "kind": "event",
               "type": "(id: string): boolean"
+            },
+            "declarations": []
+          },
+          {
+            "name": "labelFont",
+            "type": "(alert: AlertInfos) => \"text-body\" | \"text-button\"",
+            "description": "",
+            "tags": [],
+            "schema": {
+              "kind": "event",
+              "type": "(alert: AlertInfos): \"text-body\" | \"text-button\""
+            },
+            "declarations": []
+          },
+          {
+            "name": "rowColor",
+            "type": "(alert: AlertInfos) => ColorEnum | null",
+            "description": "",
+            "tags": [],
+            "schema": {
+              "kind": "event",
+              "type": "(alert: AlertInfos): ColorEnum | null"
+            },
+            "declarations": []
+          },
+          {
+            "name": "statusIcon",
+            "type": "(status: AlertStatus) => string",
+            "description": "",
+            "tags": [],
+            "schema": {
+              "kind": "event",
+              "type": "(status: AlertStatus): string"
+            },
+            "declarations": []
+          },
+          {
+            "name": "tileTo",
+            "type": "(alert: AlertInfos) => RouteLocationRaw | null",
+            "description": "",
+            "tags": [],
+            "schema": {
+              "kind": "event",
+              "type": "(alert: AlertInfos): RouteLocationRaw | null"
+            },
+            "declarations": []
+          },
+          {
+            "name": "onUpdateHeaders",
+            "type": "(value: FSDataTableColumn[]) => void",
+            "description": "",
+            "tags": [],
+            "schema": {
+              "kind": "event",
+              "type": "(value: FSDataTableColumn[]): void"
+            },
+            "declarations": []
+          },
+          {
+            "name": "onUpdateFilters",
+            "type": "(value: TableFilters) => Promise<void>",
+            "description": "",
+            "tags": [],
+            "schema": {
+              "kind": "event",
+              "type": "(value: TableFilters): Promise<void>"
+            },
+            "declarations": []
+          },
+          {
+            "name": "onUpdateSearch",
+            "type": "(value: string | null) => Promise<void>",
+            "description": "",
+            "tags": [],
+            "schema": {
+              "kind": "event",
+              "type": "(value: string | null): Promise<void>"
+            },
+            "declarations": []
+          },
+          {
+            "name": "onUpdateSortBy",
+            "type": "(value: FSDataTableOrder | null) => Promise<void>",
+            "description": "",
+            "tags": [],
+            "schema": {
+              "kind": "event",
+              "type": "(value: FSDataTableOrder | null): Promise<void>"
+            },
+            "declarations": []
+          },
+          {
+            "name": "onAcknowledge",
+            "type": "(alert: AlertInfos) => void",
+            "description": "",
+            "tags": [],
+            "schema": {
+              "kind": "event",
+              "type": "(alert: AlertInfos): void"
+            },
+            "declarations": []
+          },
+          {
+            "name": "onSelectAll",
+            "type": "() => Promise<void>",
+            "description": "",
+            "tags": [],
+            "schema": {
+              "kind": "event",
+              "type": "(): Promise<void>"
             },
             "declarations": []
           }
@@ -568,7 +815,36 @@
               "summary": "boolean"
             },
             "defaultValue": {
-              "summary": "true"
+              "summary": "false"
+            },
+            "category": "props"
+          }
+        },
+        "itemTo": {
+          "name": "itemTo",
+          "description": "",
+          "type": {
+            "name": "union",
+            "value": [
+              {
+                "name": "other",
+                "value": "null",
+                "required": false
+              },
+              {
+                "name": "other",
+                "value": "(item: AlertInfos): RouteLocationRaw",
+                "required": false
+              }
+            ],
+            "required": false
+          },
+          "table": {
+            "type": {
+              "summary": "((item: AlertInfos) => RouteLocationRaw) | null"
+            },
+            "defaultValue": {
+              "summary": "null"
             },
             "category": "props"
           }
@@ -641,6 +917,9 @@
             "type": {
               "summary": "boolean"
             },
+            "defaultValue": {
+              "summary": "false"
+            },
             "category": "props"
           }
         },
@@ -654,6 +933,9 @@
           "table": {
             "type": {
               "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
             },
             "category": "props"
           }
@@ -671,21 +953,6 @@
             },
             "defaultValue": {
               "summary": "false"
-            },
-            "category": "props"
-          }
-        },
-        "itemTo": {
-          "name": "itemTo",
-          "description": "",
-          "type": {
-            "name": "other",
-            "value": "((item: AlertInfos) => RouteLocationRaw) | undefined",
-            "required": false
-          },
-          "table": {
-            "type": {
-              "summary": "((item: AlertInfos) => RouteLocationRaw)"
             },
             "category": "props"
           }
@@ -712,11 +979,11 @@
           "description": "",
           "type": {
             "name": "other",
-            "value": "LooseRequired<Readonly<ExtractPropTypes<{ tableCode: { type: PropType<string | null>; required: false; default: null; }; alertFilters: { type: PropType<AlertFilters | null>; required: false; default: null; }; notAcknowledged: { type: BooleanConstructor; required: false; }; hidePending: { type: BooleanConstructor; required: false; }; modelValue: { type: PropType<string[]>; required: false; default: () => never[]; }; allowAcknowledge: { type: BooleanConstructor; required: false; default: boolean; }; itemTo: { type: PropType<(item: AlertInfos) => RouteLocationRaw>; required: false; }; selectable: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>"
+            "value": "LooseRequired<Readonly<ExtractPropTypes<{ tableCode: { type: PropType<string | null>; required: false; default: null; }; alertFilters: { type: PropType<AlertFilters | null>; required: false; default: null; }; notAcknowledged: { type: BooleanConstructor; required: false; default: boolean; }; hidePending: { type: BooleanConstructor; required: false; default: boolean; }; modelValue: { type: PropType<string[]>; required: false; default: () => never[]; }; allowAcknowledge: { type: BooleanConstructor; required: false; default: boolean; }; itemTo: { type: PropType<((item: AlertInfos) => RouteLocationRaw) | null>; required: false; default: null; }; selectable: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>"
           },
           "table": {
             "type": {
-              "summary": "LooseRequired<Readonly<ExtractPropTypes<{ tableCode: { type: PropType<string | null>; required: false; default: null; }; alertFilters: { type: PropType<AlertFilters | null>; required: false; default: null; }; notAcknowledged: { type: BooleanConstructor; required: false; }; hidePending: { type: BooleanConstructor; required: false; }; modelValue: { type: PropType<string[]>; required: false; default: () => never[]; }; allowAcknowledge: { type: BooleanConstructor; required: false; default: boolean; }; itemTo: { type: PropType<(item: AlertInfos) => RouteLocationRaw>; required: false; }; selectable: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any); }> & {}>"
+              "summary": "LooseRequired<Readonly<ExtractPropTypes<{ tableCode: { type: PropType<string | null>; required: false; default: null; }; alertFilters: { type: PropType<AlertFilters | null>; required: false; default: null; }; notAcknowledged: { type: BooleanConstructor; required: false; default: boolean; }; hidePending: { type: BooleanConstructor; required: false; default: boolean; }; modelValue: { type: PropType<string[]>; required: false; default: () => never[]; }; allowAcknowledge: { type: BooleanConstructor; required: false; default: boolean; }; itemTo: { type: PropType<((item: AlertInfos) => RouteLocationRaw) | null>; required: false; default: null; }; selectable: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any); }> & {}>"
             },
             "category": "exposed"
           },
@@ -724,8 +991,25 @@
             "disable": true
           }
         },
-        "fetchingAlerts": {
-          "name": "fetchingAlerts",
+        "alertToAcknowledge": {
+          "name": "alertToAcknowledge",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "string | null"
+          },
+          "table": {
+            "type": {
+              "summary": "string | null"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "isAcknowledging": {
+          "name": "isAcknowledging",
           "description": "",
           "type": {
             "name": "other",
@@ -746,11 +1030,11 @@
           "description": "",
           "type": {
             "name": "other",
-            "value": "{ currentStatus: { fixedFilters: { value: any; text: string; }[]; methodFilter: (value: AlertStatus, item: AlertStatus) => boolean; }; criticity: { fixedFilters: { value: any; text: string; }[]; methodFilter: (value: Criticity, item: Criticity) => boolean; }; acknowledged: { fixedFilters: { value: boolean; text: string; }[]; methodFilter: (value: boolean, item: boolean) => boolean; }; }"
+            "value": "Record<string, Partial<FSDataTableColumn>>"
           },
           "table": {
             "type": {
-              "summary": "{ currentStatus: { fixedFilters: { value: any; text: string; }[]; methodFilter: (value: AlertStatus, item: AlertStatus) => boolean; }; criticity: { fixedFilters: { value: any; text: string; }[]; methodFilter: (value: Criticity, item: Criticity) => boolean; }; acknowledged: { fixedFilters: { value: boolean; text: string; }[]; methodFilter: (value: boolean, item: boolean) => boolean; }; }"
+              "summary": "Record<string, Partial<FSDataTableColumn>>"
             },
             "category": "exposed"
           },
@@ -758,16 +1042,101 @@
             "disable": true
           }
         },
-        "alertsOrdered": {
-          "name": "alertsOrdered",
+        "chipBorderColor": {
+          "name": "chipBorderColor",
           "description": "",
           "type": {
             "name": "other",
-            "value": "AlertInfos[]"
+            "value": "string"
           },
           "table": {
             "type": {
-              "summary": "AlertInfos[]"
+              "summary": "string"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "loading": {
+          "name": "loading",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "filters": {
+          "name": "filters",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "TableFilters"
+          },
+          "table": {
+            "type": {
+              "summary": "TableFilters"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "search": {
+          "name": "search",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "string | null"
+          },
+          "table": {
+            "type": {
+              "summary": "string | null"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "sortBy": {
+          "name": "sortBy",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "{ key: string | null; order: \"asc\" | \"desc\" | null; } | null"
+          },
+          "table": {
+            "type": {
+              "summary": "{ key: string | null; order: \"asc\" | \"desc\" | null; } | null"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "items": {
+          "name": "items",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "(AlertInfos | null)[]"
+          },
+          "table": {
+            "type": {
+              "summary": "(AlertInfos | null)[]"
             },
             "category": "exposed"
           },
@@ -785,6 +1154,57 @@
           "table": {
             "type": {
               "summary": "{ statusIcon(value: AlertStatus): string; statusLabel(value: AlertStatus): string; statusAlternativeColor(value: AlertStatus): string; statusAlternativeIcon(value: AlertStatus): string; criticityColor(value: Criticity): ColorEnum; criticityIcon(value: Criticity): string; criticityLabel(value: Criticity): string; statusColor(status: AlertStatus): ColorEnum; formatValue(value: string): string | number; }"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "TILE_HEIGHT": {
+          "name": "TILE_HEIGHT",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "CHECKBOX_SIZE": {
+          "name": "CHECKBOX_SIZE",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "string[]"
+          },
+          "table": {
+            "type": {
+              "summary": "string[]"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "TILE_WIDTH": {
+          "name": "TILE_WIDTH",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
             },
             "category": "exposed"
           },
@@ -826,16 +1246,16 @@
             "disable": true
           }
         },
-        "alertColorByCriticity": {
-          "name": "alertColorByCriticity",
+        "isToAcknowledge": {
+          "name": "isToAcknowledge",
           "description": "",
           "type": {
             "name": "other",
-            "value": "(criticity: number) => ColorEnum"
+            "value": "(alert: AlertInfos) => boolean"
           },
           "table": {
             "type": {
-              "summary": "(criticity: number) => ColorEnum"
+              "summary": "(alert: AlertInfos) => boolean"
             },
             "category": "exposed"
           },
@@ -848,11 +1268,62 @@
           "description": "",
           "type": {
             "name": "other",
-            "value": "(row: any) => ColorEnum"
+            "value": "(alert: AlertInfos) => ColorEnum"
           },
           "table": {
             "type": {
-              "summary": "(row: any) => ColorEnum"
+              "summary": "(alert: AlertInfos) => ColorEnum"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "criticityIcon": {
+          "name": "criticityIcon",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "(criticity: Criticity) => string"
+          },
+          "table": {
+            "type": {
+              "summary": "(criticity: Criticity) => string"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "groupByTags": {
+          "name": "groupByTags",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "(alert: AlertInfos) => string[]"
+          },
+          "table": {
+            "type": {
+              "summary": "(alert: AlertInfos) => string[]"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "historyTags": {
+          "name": "historyTags",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "(alert: AlertInfos) => string[]"
+          },
+          "table": {
+            "type": {
+              "summary": "(alert: AlertInfos) => string[]"
             },
             "category": "exposed"
           },
@@ -876,9 +1347,179 @@
           "control": {
             "disable": true
           }
+        },
+        "labelFont": {
+          "name": "labelFont",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "(alert: AlertInfos) => \"text-body\" | \"text-button\""
+          },
+          "table": {
+            "type": {
+              "summary": "(alert: AlertInfos) => \"text-body\" | \"text-button\""
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "rowColor": {
+          "name": "rowColor",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "(alert: AlertInfos) => ColorEnum | null"
+          },
+          "table": {
+            "type": {
+              "summary": "(alert: AlertInfos) => ColorEnum | null"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "statusIcon": {
+          "name": "statusIcon",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "(status: AlertStatus) => string"
+          },
+          "table": {
+            "type": {
+              "summary": "(status: AlertStatus) => string"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "tileTo": {
+          "name": "tileTo",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "(alert: AlertInfos) => RouteLocationRaw | null"
+          },
+          "table": {
+            "type": {
+              "summary": "(alert: AlertInfos) => RouteLocationRaw | null"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "onUpdateHeaders": {
+          "name": "onUpdateHeaders",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "(value: FSDataTableColumn[]) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(value: FSDataTableColumn[]) => void"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "onUpdateFilters": {
+          "name": "onUpdateFilters",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "(value: TableFilters) => Promise<void>"
+          },
+          "table": {
+            "type": {
+              "summary": "(value: TableFilters) => Promise<void>"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "onUpdateSearch": {
+          "name": "onUpdateSearch",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "(value: string | null) => Promise<void>"
+          },
+          "table": {
+            "type": {
+              "summary": "(value: string | null) => Promise<void>"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "onUpdateSortBy": {
+          "name": "onUpdateSortBy",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "(value: FSDataTableOrder | null) => Promise<void>"
+          },
+          "table": {
+            "type": {
+              "summary": "(value: FSDataTableOrder | null) => Promise<void>"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "onAcknowledge": {
+          "name": "onAcknowledge",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "(alert: AlertInfos) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(alert: AlertInfos) => void"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
+        "onSelectAll": {
+          "name": "onSelectAll",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "() => Promise<void>"
+          },
+          "table": {
+            "type": {
+              "summary": "() => Promise<void>"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
         }
       },
-      "apiDescription": "## Models\n\nTwo-way bindings. Bind each one with the `v-model` syntax shown next to it — do not pass the prop and listen to its `update:` event separately.\n\n```\nexport type FSBaseAlertsListModels = {\n  /** @default [] */\n  modelValue?: string[]; // v-model=\"...\"\n}\n```\n\n## Props\n\n```\nexport type FSBaseAlertsListProps = {\n  /** @default true */\n  selectable?: boolean;\n  /** @default null */\n  tableCode?: string | null;\n  /** @default null */\n  alertFilters?: AlertFilters | null;\n  notAcknowledged?: boolean;\n  hidePending?: boolean;\n  /** @default false */\n  allowAcknowledge?: boolean;\n  itemTo?: ((item: AlertInfos) => RouteLocationRaw);\n}\n```\n\n## Events\n\n```\nexport type FSBaseAlertsListEvents = {\n  \"update:modelValue\": any[];\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSBaseAlertsListExposed = {\n  props: LooseRequired<Readonly<ExtractPropTypes<{ tableCode: { type: PropType<string | null>; required: false; default: null; }; alertFilters: { type: PropType<AlertFilters | null>; required: false; default: null; }; notAcknowledged: { type: BooleanConstructor; required: false; }; hidePending: { type: BooleanConstructor; required: false; }; modelValue: { type: PropType<string[]>; required: false; default: () => never[]; }; allowAcknowledge: { type: BooleanConstructor; required: false; default: boolean; }; itemTo: { type: PropType<(item: AlertInfos) => RouteLocationRaw>; required: false; }; selectable: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>;\n  fetchingAlerts: boolean;\n  headersOptions: { currentStatus: { fixedFilters: { value: any; text: string; }[]; methodFilter: (value: AlertStatus, item: AlertStatus) => boolean; }; criticity: { fixedFilters: { value: any; text: string; }[]; methodFilter: (value: Criticity, item: Criticity) => boolean; }; acknowledged: { fixedFilters: { value: boolean; text: string; }[]; methodFilter: (value: boolean, item: boolean) => boolean; }; };\n  alertsOrdered: AlertInfos[];\n  AlertTools: { statusIcon(value: AlertStatus): string; statusLabel(value: AlertStatus): string; statusAlternativeColor(value: AlertStatus): string; statusAlternativeIcon(value: AlertStatus): string; criticityColor(value: Criticity): ColorEnum; criticityIcon(value: Criticity): string; criticityLabel(value: Criticity): string; statusColor(status: AlertStatus): ColorEnum; formatValue(value: string): string | number; };\n  ColorEnum: typeof ColorEnum;\n  epochToShortTimeFormat: (value: number | null) => string;\n  alertColorByCriticity: (criticity: number) => ColorEnum;\n  criticityColor: (row: any) => ColorEnum;\n  isSelected: (id: string) => boolean;\n}\n```",
+      "apiDescription": "## Models\n\nTwo-way bindings. Bind each one with the `v-model` syntax shown next to it — do not pass the prop and listen to its `update:` event separately.\n\n```\nexport type FSBaseAlertsListModels = {\n  /** @default [] */\n  modelValue?: string[]; // v-model=\"...\"\n}\n```\n\n## Props\n\n```\nexport type FSBaseAlertsListProps = {\n  /** @default false */\n  selectable?: boolean;\n  /** @default null */\n  itemTo?: ((item: AlertInfos) => RouteLocationRaw) | null;\n  /** @default null */\n  tableCode?: string | null;\n  /** @default null */\n  alertFilters?: AlertFilters | null;\n  /** @default false */\n  notAcknowledged?: boolean;\n  /** @default false */\n  hidePending?: boolean;\n  /** @default false */\n  allowAcknowledge?: boolean;\n}\n```\n\n## Events\n\n```\nexport type FSBaseAlertsListEvents = {\n  \"update:modelValue\": any[];\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSBaseAlertsListExposed = {\n  props: LooseRequired<Readonly<ExtractPropTypes<{ tableCode: { type: PropType<string | null>; required: false; default: null; }; alertFilters: { type: PropType<AlertFilters | null>; required: false; default: null; }; notAcknowledged: { type: BooleanConstructor; required: false; default: boolean; }; hidePending: { type: BooleanConstructor; required: false; default: boolean; }; modelValue: { type: PropType<string[]>; required: false; default: () => never[]; }; allowAcknowledge: { type: BooleanConstructor; required: false; default: boolean; }; itemTo: { type: PropType<((item: AlertInfos) => RouteLocationRaw) | null>; required: false; default: null; }; selectable: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{ \"onUpdate:modelValue\"?: ((...args: any[]) => any) | undefined; }> & {}>;\n  alertToAcknowledge: string | null;\n  isAcknowledging: boolean;\n  headersOptions: Record<string, Partial<FSDataTableColumn>>;\n  chipBorderColor: string;\n  loading: boolean;\n  filters: TableFilters;\n  search: string | null;\n  sortBy: { key: string | null; order: \"asc\" | \"desc\" | null; } | null;\n  items: (AlertInfos | null)[];\n  AlertTools: { statusIcon(value: AlertStatus): string; statusLabel(value: AlertStatus): string; statusAlternativeColor(value: AlertStatus): string; statusAlternativeIcon(value: AlertStatus): string; criticityColor(value: Criticity): ColorEnum; criticityIcon(value: Criticity): string; criticityLabel(value: Criticity): string; statusColor(status: AlertStatus): ColorEnum; formatValue(value: string): string | number; };\n  TILE_HEIGHT: number;\n  CHECKBOX_SIZE: string[];\n  TILE_WIDTH: number;\n  ColorEnum: typeof ColorEnum;\n  epochToShortTimeFormat: (value: number | null) => string;\n  isToAcknowledge: (alert: AlertInfos) => boolean;\n  criticityColor: (alert: AlertInfos) => ColorEnum;\n  criticityIcon: (criticity: Criticity) => string;\n  groupByTags: (alert: AlertInfos) => string[];\n  historyTags: (alert: AlertInfos) => string[];\n  isSelected: (id: string) => boolean;\n  labelFont: (alert: AlertInfos) => \"text-body\" | \"text-button\";\n  rowColor: (alert: AlertInfos) => ColorEnum | null;\n  statusIcon: (status: AlertStatus) => string;\n  tileTo: (alert: AlertInfos) => RouteLocationRaw | null;\n  onUpdateHeaders: (value: FSDataTableColumn[]) => void;\n  onUpdateFilters: (value: TableFilters) => Promise<void>;\n  onUpdateSearch: (value: string | null) => Promise<void>;\n  onUpdateSortBy: (value: FSDataTableOrder | null) => Promise<void>;\n  onAcknowledge: (alert: AlertInfos) => void;\n  onSelectAll: () => Promise<void>;\n}\n```",
       "renderer": "vue3"
     }
   }

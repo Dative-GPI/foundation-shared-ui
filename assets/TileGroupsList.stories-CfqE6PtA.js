@@ -1,0 +1,23 @@
+import{a as f,b as V}from"./properties-BMq2UD_t.js";import{F as p}from"./FSTileList-ER1XjQVs.js";import{ap as b,L as v,aw as F,ax as L,az as G,m as T,aD as I,b as S}from"./iframe-DE0PSNpF.js";import{F as u}from"./FSGroupTileUI-CdoJk-0B.js";import{L as D}from"./lists-Dmp0D7yf.js";import{u as h}from"./useGroups-DJHI1F2g.js";import"./FSCol-SFln5q6S.js";import"./css-Vx_gdQ6_.js";import"./useBreakpoints-C6_F8sBy.js";import"./FSLoader-oD3FVGdl.js";import"./useColors-Fl1lmcuN.js";import"./color-CSCN9iko.js";import"./elevation-DGIbz1Az.js";import"./FSFadeOut-DWZAwtgT.js";import"./FSSlideGroup-BJBIZ8Qy.js";import"./FSButtonNextIcon-RW3dzcGt.js";import"./FSButton-C8y4Fd45.js";import"./FSRouterLink-peYKLZ9L.js";import"./FSText-BHJjQfdE.js";import"./useSlots-8z78zF_U.js";import"./useTextFonts-UiDDq2-4.js";import"./FSSpan-Dc3tA2yx.js";import"./FSIcon-D691SAmY.js";import"./VIcon-BtfoQ3Lm.js";import"./size-_Zvqg3hZ.js";import"./FSCard-DTGX-Qok.js";import"./FSRow-4-fufKzE.js";import"./VProgressCircular-CfHOzanm.js";import"./intersectionObserver-DXovxQU9.js";import"./attrs-MHE5gvkP.js";import"./VSlideGroup-steRAFu2.js";import"./index-MUeCrDeF.js";import"./group-MUhr319V.js";import"./VSlideGroupItem-CNNGemtt.js";import"./FSSearchField-I55_4ZuF.js";import"./FSTextField-CCN-qLav.js";import"./FSBaseField-C0jsUpQy.js";import"./useRules-BZhNjTTp.js";import"./VInput-BsWhr38M.js";import"./transition-CCN_XYGc.js";import"./density-D8tUBPLx.js";import"./VTextField-B2EGZlaI.js";import"./VField-B7J62Tqd.js";import"./VLabel-B2mtnjlP.js";import"./loader-aoK7dGbT.js";import"./VProgressLinear-Bu19yu2l.js";import"./location-BbSjO5nV.js";import"./anchor-BSGtnJlr.js";import"./rounded-DdyJDo-i.js";import"./easing-DY7PVvcf.js";import"./VDefaultsProvider-CU2E4UAU.js";import"./forwardRefs-C-GTDzx5.js";import"./index-BgljU0R7.js";import"./props-CkbQL5BV.js";import"./FSSimpleTileUI-5ChtUdJO.js";import"./FSIconCard-DgfnLEnJ.js";import"./FSImage-BDLr84Hw.js";import"./FSImageUI-Cg1VHJX8.js";import"./useEagerImages-CInM4t1o.js";import"./VImg-D_d_1EC7.js";import"./useImages-qBmENObf.js";import"./composableFactory-C5I9e1F_.js";import"./base-CmdGny12.js";import"./useAppAuthToken-CG3T0r92.js";import"./FSTile-DN2Kw3Ip.js";import"./FSCheckbox-D7zG8xv_.js";import"./VCheckboxBtn-BIgCmpN8.js";import"./VSelectionControl-B7e4C8Ih.js";import"./index-DQCVmCfB.js";import"./filter-Cb9QXRIV.js";import"./searchTools-BJkFNaqN.js";import"./preload-helper-Dp1pzeXC.js";import"./FSEntityCountBadge-DvggsNJZ.js";import"./FSColor-C4Zz93R7.js";import"./badge-D9p4Oj7n.js";import"./pathCrumb-Db-cq5HI.js";import"./base-DETXzOHY.js";const y=b({name:"FSTileGroupsList",components:{FSTileList:p,FSGroupTileUI:u},props:{groupFilters:{type:Object,required:!1,default:()=>({})},modelValue:{type:Array,required:!1,default:()=>[]},selectable:{type:Boolean,required:!1,default:!1}},emits:["update:modelValue"],setup(e){const{entities:r,getMany:s,fetching:m}=h();return v(()=>e.groupFilters,()=>{s(e.groupFilters)},{immediate:!0}),{props:e,groups:r,fetching:m,ListDirections:D}}});function $(e,r,s,m,d,C){return I(),L(p,T({items:e.groups,loading:e.fetching,selectable:e.props.selectable,modelValue:e.props.modelValue,"onUpdate:modelValue":r[0]||(r[0]=o=>e.$emit("update:modelValue",o))},e.$attrs),{"item.tile":G(({item:o,toggleSelect:c,direction:g})=>[S(u,{imageId:o.imageId,label:o.label,code:o.code,recursiveGroupsIds:o.recursiveGroupsIds,recursiveDeviceOrganisationsIds:o.recursiveDeviceOrganisationsIds,width:g===e.ListDirections.Column?"fill":void 0,selectable:e.props.selectable,modelValue:(e.props.modelValue??[]).includes(o.id),"onUpdate:modelValue":w=>c(o)},null,8,["imageId","label","code","recursiveGroupsIds","recursiveDeviceOrganisationsIds","width","selectable","modelValue","onUpdate:modelValue"])]),_:1},16,["items","loading","selectable","modelValue"])}const i=F(y,[["render",$]]),eo={title:"Core/Components/Lists/Tile Lists/TileGroupsList",component:i,tags:["autodocs"],argTypes:{...V([p],i),...f(i)}},t={args:{modelValue:[],groupFilters:{}},render:e=>({components:{FSTileGroupsList:i},setup(){return{args:e}},template:`
+      <FSTileGroupsList
+      v-model:modelValue="args.modelValue"
+        v-bind="args"
+      />
+    `})},oo=["Default"];var a,l,n;t.parameters={...t.parameters,docs:{...(a=t.parameters)==null?void 0:a.docs,source:{originalSource:`{
+  args: {
+    modelValue: [],
+    groupFilters: {}
+  },
+  render: (args) => ({
+    components: { FSTileGroupsList },
+    setup() {
+      return { args };
+    },
+    template: \`
+      <FSTileGroupsList
+      v-model:modelValue="args.modelValue"
+        v-bind="args"
+      />
+    \`,
+  })
+}`,...(n=(l=t.parameters)==null?void 0:l.docs)==null?void 0:n.source}}};export{t as Default,oo as __namedExportsOrder,eo as default};

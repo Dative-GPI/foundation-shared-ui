@@ -67,24 +67,6 @@
             "declarations": []
           },
           {
-            "name": "itemParent",
-            "global": false,
-            "default": "\"parentId\"",
-            "description": "",
-            "tags": [],
-            "required": false,
-            "type": "string | undefined",
-            "schema": {
-              "kind": "enum",
-              "type": "string | undefined",
-              "schema": [
-                "undefined",
-                "string"
-              ]
-            },
-            "declarations": []
-          },
-          {
             "name": "exclude",
             "global": false,
             "default": "[]",
@@ -101,6 +83,24 @@
                   "kind": "array",
                   "type": "string[]"
                 }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "itemParent",
+            "global": false,
+            "default": "\"parentId\"",
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "string | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "string | undefined",
+              "schema": [
+                "undefined",
+                "string"
               ]
             },
             "declarations": []
@@ -436,23 +436,6 @@
             "category": "props"
           }
         },
-        "itemParent": {
-          "name": "itemParent",
-          "description": "",
-          "type": {
-            "name": "string",
-            "required": false
-          },
-          "table": {
-            "type": {
-              "summary": "string"
-            },
-            "defaultValue": {
-              "summary": "\"parentId\""
-            },
-            "category": "props"
-          }
-        },
         "exclude": {
           "name": "exclude",
           "description": "",
@@ -467,6 +450,23 @@
             },
             "defaultValue": {
               "summary": "[]"
+            },
+            "category": "props"
+          }
+        },
+        "itemParent": {
+          "name": "itemParent",
+          "description": "",
+          "type": {
+            "name": "string",
+            "required": false
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"parentId\""
             },
             "category": "props"
           }
@@ -521,7 +521,7 @@
           }
         }
       },
-      "apiDescription": "## Props\n\n```\nexport type FSTreeViewProps = {\n  /** @default \"id\" */\n  itemValue?: string;\n  /** @default \"label\" */\n  itemTitle?: string;\n  /** @default false */\n  loading?: boolean;\n  /** @default \"parentId\" */\n  itemParent?: string;\n  /** @default [] */\n  exclude?: string[];\n  items: any[];\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSTreeViewExposed = {\n  props: LooseRequired<Readonly<ExtractPropTypes<{ items: { type: PropType<any[]>; required: true; }; itemValue: { type: StringConstructor; required: false; default: string; }; itemTitle: { type: StringConstructor; required: false; default: string; }; itemParent: { type: StringConstructor; required: false; default: string; }; exclude: { type: PropType<string[]>; required: false; default: () => never[]; }; loading: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{}> & {}>;\n  treeItems: any[];\n}\n```",
+      "apiDescription": "## Props\n\n```\nexport type FSTreeViewProps = {\n  /** @default \"id\" */\n  itemValue?: string;\n  /** @default \"label\" */\n  itemTitle?: string;\n  /** @default false */\n  loading?: boolean;\n  /** @default [] */\n  exclude?: string[];\n  /** @default \"parentId\" */\n  itemParent?: string;\n  items: any[];\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSTreeViewExposed = {\n  props: LooseRequired<Readonly<ExtractPropTypes<{ items: { type: PropType<any[]>; required: true; }; itemValue: { type: StringConstructor; required: false; default: string; }; itemTitle: { type: StringConstructor; required: false; default: string; }; itemParent: { type: StringConstructor; required: false; default: string; }; exclude: { type: PropType<string[]>; required: false; default: () => never[]; }; loading: { type: BooleanConstructor; required: false; default: boolean; }; }>> & Readonly<{}> & {}>;\n  treeItems: any[];\n}\n```",
       "renderer": "vue3"
     }
   }

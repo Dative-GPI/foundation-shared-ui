@@ -341,6 +341,26 @@
         "$ref": "../services/core/story-docs/core-components-lists-fsuserorganisationschipgroup.json#/components/core-components-lists-fsuserorganisationschipgroup"
       }
     },
+    "core-components-lists-alerts-buttonacknowledgealert": {
+      "id": "core-components-lists-alerts-buttonacknowledgealert",
+      "name": "FSButtonAcknowledgeAlert",
+      "docgen": {
+        "$ref": "../services/core/docgen/core-components-lists-alerts-buttonacknowledgealert.json#/components/core-components-lists-alerts-buttonacknowledgealert"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/core-components-lists-alerts-buttonacknowledgealert.json#/components/core-components-lists-alerts-buttonacknowledgealert"
+      }
+    },
+    "core-components-lists-alerts-dialogacknowledgealert": {
+      "id": "core-components-lists-alerts-dialogacknowledgealert",
+      "name": "FSDialogAcknowledgeAlert",
+      "docgen": {
+        "$ref": "../services/core/docgen/core-components-lists-alerts-dialogacknowledgealert.json#/components/core-components-lists-alerts-dialogacknowledgealert"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/core-components-lists-alerts-dialogacknowledgealert.json#/components/core-components-lists-alerts-dialogacknowledgealert"
+      }
+    },
     "core-components-lists-base-lists-basealertslist": {
       "id": "core-components-lists-base-lists-basealertslist",
       "name": "FSBaseAlertsList",

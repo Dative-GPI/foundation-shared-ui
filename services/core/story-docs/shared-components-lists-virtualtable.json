@@ -337,6 +337,79 @@
         "name": "Cell Slot",
         "warning": "No static snippet: the `render` function could not be resolved statically."
       },
+      "shared-components-lists-virtualtable--toolbar-slots": {
+        "id": "shared-components-lists-virtualtable--toolbar-slots",
+        "name": "Toolbar Slots",
+        "warning": "No static snippet: the `render` function could not be resolved statically."
+      },
+      "shared-components-lists-virtualtable--row-colors": {
+        "id": "shared-components-lists-virtualtable--row-colors",
+        "name": "Row Colors",
+        "snippet": "<script lang=\"ts\" setup>\nimport FSVirtualTableUI from '@dative-gpi/foundation-shared-components/components/lists/FSVirtualTableUI.vue';\n\nconst groupBy = { key: \"model\", order: \"asc\" };\n\nconst headers = [\n  { text: \"Label\", value: \"label\", index: 0, hidden: false },\n  { text: \"Code\", value: \"code\", index: 1, hidden: false, width: 160 },\n  { text: \"Model\", value: \"model\", index: 2, hidden: false }\n];\n</script>\n\n<template>\n  <FSVirtualTableUI :groupBy=\"groupBy\" :headers=\"headers\" :height=\"400\" />\n</template>",
+        "template": [
+          "<script lang=\"ts\" setup>\nimport FSVirtualTableUI from '@dative-gpi/foundation-shared-components/components/lists/FSVirtualTableUI.vue';\n\nconst groupBy = ",
+          {
+            "kind": "value",
+            "in": "script",
+            "arg": "groupBy",
+            "text": "{ key: \"model\", order: \"asc\" }"
+          },
+          ";\n\nconst headers = ",
+          {
+            "kind": "value",
+            "in": "script",
+            "arg": "headers",
+            "text": "[\n  { text: \"Label\", value: \"label\", index: 0, hidden: false },\n  { text: \"Code\", value: \"code\", index: 1, hidden: false, width: 160 },\n  { text: \"Model\", value: \"model\", index: 2, hidden: false }\n]"
+          },
+          ";\n</script>\n\n<template>\n  <FSVirtualTableUI :groupBy=\"groupBy\" :headers=\"headers\"",
+          {
+            "kind": "attr",
+            "arg": "height",
+            "text": " :height=\"400\"",
+            "space": " "
+          },
+          {
+            "kind": "props",
+            "except": [
+              "headers",
+              "height",
+              "groupBy",
+              "prepend-toolbar",
+              "toolbar",
+              "append-toolbar",
+              "group-header",
+              "group-header-title",
+              "item.tile",
+              "item.top",
+              "item.bottom"
+            ],
+            "separator": " ",
+            "spread": true,
+            "text": "",
+            "space": " "
+          },
+          {
+            "kind": "slots",
+            "slots": [
+              "prepend-toolbar",
+              "toolbar",
+              "append-toolbar",
+              "group-header",
+              "group-header-title",
+              "item.tile",
+              "item.top",
+              "item.bottom"
+            ],
+            "indent": "    ",
+            "spread": true,
+            "tag": "FSVirtualTableUI",
+            "closing": " />",
+            "text": " />"
+          },
+          "\n</template>"
+        ],
+        "warning": "Incomplete snippet: `items: [0, 2, 4, 1, 3, 5].map(index => devices[index])`, `rowColor: fn((device: { model: string }) => device.model === \"Pump\" ? ColorEnum.Error : null)`, `rowMarked: fn((device: { id: string }) => device.id === \"0\")`, `devices` could not be resolved statically."
+      },
       "shared-components-lists-virtualtable--events": {
         "id": "shared-components-lists-virtualtable--events",
         "name": "Events",
@@ -1712,6 +1785,99 @@
           "\n</template>"
         ],
         "warning": "Incomplete snippet: `items: Array.from({ length: 1000 }, (_, index) => ({\n  id: index.toString(),\n  label: `Device ${index + 1}`,\n  code: `D-${index + 1}`,\n  model: index % 2 === 0 ? \"Pump\" : \"Valve\"\n}))`, `onUpdate:sortBy: fn()` could not be resolved statically."
+      },
+      "shared-components-lists-virtualtable--tiles-without-search": {
+        "id": "shared-components-lists-virtualtable--tiles-without-search",
+        "name": "Tiles Without Search",
+        "snippet": "<script lang=\"ts\" setup>\nimport { ref } from \"vue\";\nimport FSVirtualTableUI from '@dative-gpi/foundation-shared-components/components/lists/FSVirtualTableUI.vue';\n\nconst filters = ref({\n  model: [{ value: \"Pump\", text: \"Pump\", checked: false }, { value: \"Valve\", text: \"Valve\", checked: false }]\n});\n\nconst headers = [\n  { text: \"Label\", value: \"label\", index: 0, hidden: false, sortable: true },\n  { text: \"Code\", value: \"code\", index: 1, hidden: false, width: 160 },\n  { text: \"Model\", value: \"model\", index: 2, hidden: false, filterable: true }\n];\n\nconst mode = ref(\"iterator\");\n</script>\n\n<template>\n  <FSVirtualTableUI\n    disableTable\n    v-model:filters=\"filters\"\n    :headers=\"headers\"\n    :height=\"400\"\n    v-model:mode=\"mode\"\n    :showSearch=\"false\"\n  />\n</template>",
+        "template": [
+          "<script lang=\"ts\" setup>\nimport { ref } from \"vue\";\nimport FSVirtualTableUI from '@dative-gpi/foundation-shared-components/components/lists/FSVirtualTableUI.vue';\n\nconst filters = ref(",
+          {
+            "kind": "value",
+            "in": "script",
+            "arg": "filters",
+            "text": "{\n  model: [{ value: \"Pump\", text: \"Pump\", checked: false }, { value: \"Valve\", text: \"Valve\", checked: false }]\n}"
+          },
+          ");\n\nconst headers = ",
+          {
+            "kind": "value",
+            "in": "script",
+            "arg": "headers",
+            "text": "[\n  { text: \"Label\", value: \"label\", index: 0, hidden: false, sortable: true },\n  { text: \"Code\", value: \"code\", index: 1, hidden: false, width: 160 },\n  { text: \"Model\", value: \"model\", index: 2, hidden: false, filterable: true }\n]"
+          },
+          ";\n\nconst mode = ref(",
+          {
+            "kind": "value",
+            "in": "script",
+            "arg": "mode",
+            "text": "\"iterator\""
+          },
+          ");\n</script>\n\n<template>\n  <FSVirtualTableUI",
+          {
+            "kind": "attr",
+            "arg": "disableTable",
+            "text": "\n    disableTable",
+            "space": "\n    "
+          },
+          "\n    v-model:filters=\"filters\"\n    :headers=\"headers\"",
+          {
+            "kind": "attr",
+            "arg": "height",
+            "text": "\n    :height=\"400\"",
+            "space": "\n    "
+          },
+          "\n    v-model:mode=\"mode\"",
+          {
+            "kind": "attr",
+            "arg": "showSearch",
+            "text": "\n    :showSearch=\"false\"",
+            "space": "\n    "
+          },
+          {
+            "kind": "props",
+            "except": [
+              "headers",
+              "height",
+              "filters",
+              "mode",
+              "showSearch",
+              "disableTable",
+              "prepend-toolbar",
+              "toolbar",
+              "append-toolbar",
+              "group-header",
+              "group-header-title",
+              "item.tile",
+              "item.top",
+              "item.bottom"
+            ],
+            "separator": "\n    ",
+            "spread": true,
+            "text": "",
+            "space": "\n    "
+          },
+          "\n  ",
+          {
+            "kind": "slots",
+            "slots": [
+              "prepend-toolbar",
+              "toolbar",
+              "append-toolbar",
+              "group-header",
+              "group-header-title",
+              "item.tile",
+              "item.top",
+              "item.bottom"
+            ],
+            "indent": "    ",
+            "spread": true,
+            "tag": "FSVirtualTableUI",
+            "closing": "/>",
+            "text": "/>"
+          },
+          "\n</template>"
+        ],
+        "warning": "Incomplete snippet: `items: Array.from({ length: 1000 }, (_, index) => ({\n  id: index.toString(),\n  label: `Device ${index + 1}`,\n  code: `D-${index + 1}`,\n  model: index % 2 === 0 ? \"Pump\" : \"Valve\"\n}))` could not be resolved statically."
       },
       "shared-components-lists-virtualtable--sort-without-column": {
         "id": "shared-components-lists-virtualtable--sort-without-column",

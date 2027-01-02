@@ -1,0 +1,37 @@
+{
+  "components": {
+    "core-components-lists-alerts-buttonacknowledgealert": {
+      "id": "core-components-lists-alerts-buttonacknowledgealert",
+      "name": "FSButtonAcknowledgeAlert",
+      "path": "./src/stories/core/lists/alerts/ButtonAcknowledgeAlert.stories.ts",
+      "stories": {
+        "core-components-lists-alerts-buttonacknowledgealert--default": {
+          "id": "core-components-lists-alerts-buttonacknowledgealert--default",
+          "name": "Default",
+          "snippet": "<script lang=\"ts\" setup>\nimport FSButtonAcknowledgeAlert from '@dative-gpi/foundation-core-components/components/lists/alerts/FSButtonAcknowledgeAlert.vue';\n</script>\n\n<template>\n  <FSButtonAcknowledgeAlert alertId=\"alert-1\" />\n</template>",
+          "template": [
+            "<script lang=\"ts\" setup>\nimport FSButtonAcknowledgeAlert from '@dative-gpi/foundation-core-components/components/lists/alerts/FSButtonAcknowledgeAlert.vue';\n</script>\n\n<template>\n  <FSButtonAcknowledgeAlert",
+            {
+              "kind": "attr",
+              "arg": "alertId",
+              "text": " alertId=\"alert-1\"",
+              "space": " "
+            },
+            {
+              "kind": "props",
+              "except": [
+                "alertId"
+              ],
+              "separator": " ",
+              "spread": true,
+              "text": "",
+              "space": " "
+            },
+            " />\n</template>"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

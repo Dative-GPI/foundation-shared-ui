@@ -16,6 +16,10 @@
       "tests-equalfilters--tile-list": {
         "id": "tests-equalfilters--tile-list",
         "name": "Tile List"
+      },
+      "tests-equalfilters--parent-changes-models": {
+        "id": "tests-equalfilters--parent-changes-models",
+        "name": "Parent Changes Models"
       }
     }
   }

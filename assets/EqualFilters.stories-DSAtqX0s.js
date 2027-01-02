@@ -1,0 +1,44 @@
+import{ae as r,r as w,af as b,ag as L,s as k}from"./iframe-DE0PSNpF.js";import{u as D}from"./visibility-BMPy-HuH.js";import M from"./FSBaseDeviceOrganisationsList-B7C0YL7R.js";import T from"./FSSimpleDeviceOrganisationsList-CVZAParK.js";import{F as x}from"./FSTileDeviceOrganisationsList-C40FqYQB.js";import{_ as y}from"./FSButton-C8y4Fd45.js";import"./preload-helper-Dp1pzeXC.js";import"./FSMetaValue-DJj5f7CD.js";import"./customProperties-DqkON8hk.js";import"./FSIconCheck-YRoHByjq.js";import"./FSIcon-D691SAmY.js";import"./useBreakpoints-C6_F8sBy.js";import"./useColors-Fl1lmcuN.js";import"./css-Vx_gdQ6_.js";import"./VIcon-BtfoQ3Lm.js";import"./color-CSCN9iko.js";import"./size-_Zvqg3hZ.js";import"./FSSpan-Dc3tA2yx.js";import"./useSlots-8z78zF_U.js";import"./useTextFonts-UiDDq2-4.js";import"./FSText-BHJjQfdE.js";import"./FSVirtualTable-Dh-_sIr1.js";import"./FSVirtualTableUI-Cm_7fs1z.js";import"./FSDataIteratorItem-B4o_W4R0.js";import"./FSRow-4-fufKzE.js";import"./FSCol-SFln5q6S.js";import"./FSTile-DN2Kw3Ip.js";import"./FSCard-DTGX-Qok.js";import"./FSRouterLink-peYKLZ9L.js";import"./VProgressCircular-CfHOzanm.js";import"./intersectionObserver-DXovxQU9.js";import"./FSCheckbox-D7zG8xv_.js";import"./useRules-BZhNjTTp.js";import"./attrs-MHE5gvkP.js";import"./VCheckboxBtn-BIgCmpN8.js";import"./VSelectionControl-B7e4C8Ih.js";import"./density-D8tUBPLx.js";import"./index-DQCVmCfB.js";import"./VLabel-B2mtnjlP.js";import"./VInput-BsWhr38M.js";import"./index-MUeCrDeF.js";import"./transition-CCN_XYGc.js";import"./FSVirtualCol-CDal5CHc.js";import"./FSFadeOut-DWZAwtgT.js";import"./index-D8VqtjGM.js";import"./useEagerImages-CInM4t1o.js";import"./FSSearchField-I55_4ZuF.js";import"./FSTextField-CCN-qLav.js";import"./FSBaseField-C0jsUpQy.js";import"./VTextField-B2EGZlaI.js";import"./VField-B7J62Tqd.js";import"./loader-aoK7dGbT.js";import"./VProgressLinear-Bu19yu2l.js";import"./location-BbSjO5nV.js";import"./anchor-BSGtnJlr.js";import"./rounded-DdyJDo-i.js";import"./easing-DY7PVvcf.js";import"./VDefaultsProvider-CU2E4UAU.js";import"./forwardRefs-C-GTDzx5.js";import"./index-BgljU0R7.js";import"./props-CkbQL5BV.js";import"./FSLink-D-Qktlf_.js";import"./FSChip-KV5fKH1L.js";import"./FSMenu-CVtC-E_d.js";import"./VMenu-BeNx_Y0H.js";import"./VOverlay-CcFeu1Q3.js";import"./lazy-Bde-i1Y5.js";import"./router-DYlWxc7o.js";import"./scopeId-BYkTf7IS.js";import"./dialog-transition-PBeQc2dR.js";import"./FSDivider-_22DEC3e.js";import"./FSBadge-jx38D_le.js";import"./FSVirtualGrid-BRDW27GD.js";import"./FSVirtualWrap-bNWwv99w.js";import"./FSOptionGroup-CEVNvNvc.js";import"./FSSlideGroup-BJBIZ8Qy.js";import"./FSButtonNextIcon-RW3dzcGt.js";import"./VSlideGroup-steRAFu2.js";import"./group-MUhr319V.js";import"./VSlideGroupItem-CNNGemtt.js";import"./FSWrapGroup-Cz9PA8a1.js";import"./FSLoader-oD3FVGdl.js";import"./elevation-DGIbz1Az.js";import"./FSLoadDataTable-B0yYzpSw.js";import"./composableFactory-C5I9e1F_.js";import"./base-DETXzOHY.js";import"./FSDeviceOrganisationTileUI-Hje2QBGf.js";import"./FSStatusesCarousel-ET4WNuTo.js";import"./FSStatus-BNbMsHCc.js";import"./FSColor-C4Zz93R7.js";import"./FSWindow-DS6CQtyL.js";import"./VWindowItem-F-GrX5if.js";import"./VBtn-DKRmqglV.js";import"./border-p01P-H_n.js";import"./variant-8ww4ZRAC.js";import"./position-BY71hR0B.js";import"./connectivities-QAv_oTwm.js";import"./alertsTools-Dn_AHC0d.js";import"./badge-D9p4Oj7n.js";import"./FSImage-BDLr84Hw.js";import"./FSImageUI-Cg1VHJX8.js";import"./VImg-D_d_1EC7.js";import"./useImages-qBmENObf.js";import"./base-CmdGny12.js";import"./useAppAuthToken-CG3T0r92.js";import"./FSSubgroupingChip-BFhak2dI.js";import"./FSTagGroup-CDMyfQZa.js";import"./FSTag-BCLmyGQG.js";import"./FSSubgroupingsChipGroup-CQFZp3QT.js";import"./FSChipGroup-DAJU5Jbo.js";import"./customPropertyInfos-wUt-hv2k.js";import"./useDeviceOrganisations-BXb7rp6N.js";import"./hubFactory-Ca58VyVq.js";import"./deviceConnectivityDetails-CkOb4WvW.js";import"./deviceOrganisationDetails-CzGHZK_5.js";import"./pathCrumb-Db-cq5HI.js";import"./address-CE2z3AEI.js";import"./subgroupingInfos-CBtJpNmo.js";import"./sort-CeEdGYWz.js";import"./useClientTable-kITOPHTk.js";import"./searchTools-BJkFNaqN.js";import"./useServerTable-B8K8Zqjv.js";import"./useModels-D1uUPZRX.js";import"./modelDetails-DjLhYWYo.js";import"./modelInfos-C734A82I.js";import"./FSSimpleList-DN5AdeW7.js";import"./FSButtonEditIcon-CWmbg6YJ.js";import"./FSButtonRemoveIcon-B7YqgBS7.js";import"./filter-Cb9QXRIV.js";import"./FSTileList-ER1XjQVs.js";import"./FSSimpleTileUI-5ChtUdJO.js";import"./FSIconCard-DgfnLEnJ.js";import"./lists-Dmp0D7yf.js";k();const{expect:i,screen:E,spyOn:_,waitFor:p,within:R}=__STORYBOOK_MODULE_TEST__,si={title:"Tests/EqualFilters",tags:["!dev","!autodocs","!manifest"]};let S;const n=()=>S.mock.calls.filter(([e])=>e.includes("/device-organisations")),h=e=>({beforeEach:()=>{S=_(L.http,"get")},render:()=>({components:{FSButton:y,DevicesList:e},setup(){const t=w({deviceOrganisationsIds:["1","2"]});return{filters:t,copyFilters:()=>{t.value={deviceOrganisationsIds:[...t.value.deviceOrganisationsIds]}},changeFilters:()=>{t.value={deviceOrganisationsIds:["1"]}}}},template:`
+      <FSButton label="Same filters" @click="copyFilters" />
+      <FSButton label="Other filters" @click="changeFilters" />
+      <DevicesList :deviceOrganisationFilters="filters" />
+    `}),play:async({canvas:t,userEvent:o})=>{await t.findByText("Device 1"),i(n()).toHaveLength(1),await o.click(t.getByText("Same filters")),i(t.getByText("Device 1")).toBeVisible(),i(n()).toHaveLength(1),await o.click(t.getByText("Other filters")),await p(()=>i(n()).toHaveLength(2)),i(await t.findByText("Device 1")).toBeVisible()}}),a=h(T),s=h(x),l=()=>{var e,t;return(t=(e=b(/\/device-organisations(\?|$)/).at(-1))==null?void 0:e.match(/[?&]modelsIds\[\d*\]=(\w+)/))==null?void 0:t[1]},m={render:()=>({components:{FSBaseDeviceOrganisationsList:M,FSButton:y},setup(){const e=w({locationId:"storybook-500-devices"});return{filters:e,chooseModel:()=>{e.value={...e.value,modelsIds:[r[1].id]}}}},template:`
+      <FSButton label="Choose a model" @click="chooseModel" />
+      <FSBaseDeviceOrganisationsList
+        tableCode="devices2"
+        loadMode="server"
+        :deviceOrganisationFilters="filters"
+      />
+    `}),play:async({canvas:e,userEvent:t})=>{await e.findByText("Device 1",{},{timeout:5e3}),await t.click(e.getByRole("button",{name:"Table"})),await t.click(await e.findByRole("button",{name:"Filter Model"}));const o=R(await E.findByRole("dialog",{name:"Model"}));await t.click(await D(await o.findByRole("menuitemcheckbox",{name:r[0].label}))),await p(()=>i(l()).toBe(r[0].id)),await t.keyboard("{Escape}"),await t.click(e.getByRole("button",{name:"Choose a model"})),await p(()=>i(l()).toBe(r[1].id))}},mi=["SimpleList","TileList","ParentChangesModels"];var c,d,u;a.parameters={...a.parameters,docs:{...(c=a.parameters)==null?void 0:c.docs,source:{originalSource:"reloadsOnlyForOtherFilters(FSSimpleDeviceOrganisationsList)",...(u=(d=a.parameters)==null?void 0:d.docs)==null?void 0:u.source}}};var g,v,F;s.parameters={...s.parameters,docs:{...(g=s.parameters)==null?void 0:g.docs,source:{originalSource:"reloadsOnlyForOtherFilters(FSTileDeviceOrganisationsList)",...(F=(v=s.parameters)==null?void 0:v.docs)==null?void 0:F.source}}};var f,B,O;m.parameters={...m.parameters,docs:{...(f=m.parameters)==null?void 0:f.docs,source:{originalSource:`{
+  render: () => ({
+    components: { FSBaseDeviceOrganisationsList, FSButton },
+    setup() {
+      const filters = ref<DeviceOrganisationFilters>({ locationId: "storybook-500-devices" });
+      const chooseModel = () => {
+        filters.value = { ...filters.value, modelsIds: [MODELS[1].id] };
+      };
+      return { filters, chooseModel };
+    },
+    template: \`
+      <FSButton label="Choose a model" @click="chooseModel" />
+      <FSBaseDeviceOrganisationsList
+        tableCode="devices2"
+        loadMode="server"
+        :deviceOrganisationFilters="filters"
+      />
+    \`
+  }),
+  play: async ({ canvas, userEvent }) => {
+    await canvas.findByText("Device 1", {}, { timeout: 5000 });
+    // La configuration enregistrée affiche des tuiles.
+    await userEvent.click(canvas.getByRole("button", { name: "Table" }));
+    await userEvent.click(await canvas.findByRole("button", { name: "Filter Model" }));
+    const menu = within(await screen.findByRole("dialog", { name: "Model" }));
+    await userEvent.click(await untilClickable(await menu.findByRole("menuitemcheckbox", { name: MODELS[0].label })));
+    await waitFor(() => expect(requestedModel()).toBe(MODELS[0].id));
+    await userEvent.keyboard("{Escape}");
+
+    await userEvent.click(canvas.getByRole("button", { name: "Choose a model" }));
+    await waitFor(() => expect(requestedModel()).toBe(MODELS[1].id));
+  }
+}`,...(O=(B=m.parameters)==null?void 0:B.docs)==null?void 0:O.source}}};export{m as ParentChangesModels,a as SimpleList,s as TileList,mi as __namedExportsOrder,si as default};

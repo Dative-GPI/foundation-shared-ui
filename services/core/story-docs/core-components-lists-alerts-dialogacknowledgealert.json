@@ -1,0 +1,82 @@
+{
+  "components": {
+    "core-components-lists-alerts-dialogacknowledgealert": {
+      "id": "core-components-lists-alerts-dialogacknowledgealert",
+      "name": "FSDialogAcknowledgeAlert",
+      "path": "./src/stories/core/lists/alerts/DialogAcknowledgeAlert.stories.ts",
+      "stories": {
+        "core-components-lists-alerts-dialogacknowledgealert--default": {
+          "id": "core-components-lists-alerts-dialogacknowledgealert--default",
+          "name": "Default",
+          "snippet": "<script lang=\"ts\" setup>\nimport { ref } from \"vue\";\nimport FSDialogAcknowledgeAlert from '@dative-gpi/foundation-core-components/components/lists/alerts/FSDialogAcknowledgeAlert.vue';\n\nconst modelValue = ref(true);\n</script>\n\n<template>\n  <FSDialogAcknowledgeAlert alertId=\"alert-2\" v-model=\"modelValue\" />\n</template>",
+          "template": [
+            "<script lang=\"ts\" setup>\nimport { ref } from \"vue\";\nimport FSDialogAcknowledgeAlert from '@dative-gpi/foundation-core-components/components/lists/alerts/FSDialogAcknowledgeAlert.vue';\n\nconst modelValue = ref(",
+            {
+              "kind": "value",
+              "in": "script",
+              "arg": "modelValue",
+              "text": "true"
+            },
+            ");\n</script>\n\n<template>\n  <FSDialogAcknowledgeAlert",
+            {
+              "kind": "attr",
+              "arg": "alertId",
+              "text": " alertId=\"alert-2\"",
+              "space": " "
+            },
+            " v-model=\"modelValue\"",
+            {
+              "kind": "props",
+              "except": [
+                "alertId",
+                "modelValue"
+              ],
+              "separator": " ",
+              "spread": true,
+              "text": "",
+              "space": " "
+            },
+            " />\n</template>"
+          ],
+          "warning": "Incomplete snippet: `onUpdate:modelValue: fn()` could not be resolved statically."
+        },
+        "core-components-lists-alerts-dialogacknowledgealert--refused": {
+          "id": "core-components-lists-alerts-dialogacknowledgealert--refused",
+          "name": "Refused",
+          "snippet": "<script lang=\"ts\" setup>\nimport { ref } from \"vue\";\nimport FSDialogAcknowledgeAlert from '@dative-gpi/foundation-core-components/components/lists/alerts/FSDialogAcknowledgeAlert.vue';\n\nconst modelValue = ref(true);\n</script>\n\n<template>\n  <FSDialogAcknowledgeAlert alertId=\"removed-alert\" v-model=\"modelValue\" />\n</template>",
+          "template": [
+            "<script lang=\"ts\" setup>\nimport { ref } from \"vue\";\nimport FSDialogAcknowledgeAlert from '@dative-gpi/foundation-core-components/components/lists/alerts/FSDialogAcknowledgeAlert.vue';\n\nconst modelValue = ref(",
+            {
+              "kind": "value",
+              "in": "script",
+              "arg": "modelValue",
+              "text": "true"
+            },
+            ");\n</script>\n\n<template>\n  <FSDialogAcknowledgeAlert",
+            {
+              "kind": "attr",
+              "arg": "alertId",
+              "text": " alertId=\"removed-alert\"",
+              "space": " "
+            },
+            " v-model=\"modelValue\"",
+            {
+              "kind": "props",
+              "except": [
+                "alertId",
+                "modelValue"
+              ],
+              "separator": " ",
+              "spread": true,
+              "text": "",
+              "space": " "
+            },
+            " />\n</template>"
+          ],
+          "warning": "Incomplete snippet: `onUpdate:modelValue: fn()` could not be resolved statically."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

@@ -19,6 +19,11 @@
           "id": "core-components-lists-base-lists-basedeviceorganisationslist--server-mode",
           "name": "Server Mode",
           "warning": "No static snippet: the story template could not be resolved statically."
+        },
+        "core-components-lists-base-lists-basedeviceorganisationslist--parent-filters": {
+          "id": "core-components-lists-base-lists-basedeviceorganisationslist--parent-filters",
+          "name": "Parent Filters",
+          "warning": "No static snippet: the story template could not be resolved statically."
         }
       }
     }

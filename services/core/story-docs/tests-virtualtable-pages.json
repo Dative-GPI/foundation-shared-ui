@@ -16,6 +16,10 @@
       "tests-virtualtable-pages--devices-list-page-view": {
         "id": "tests-virtualtable-pages--devices-list-page-view",
         "name": "Devices list page"
+      },
+      "tests-virtualtable-pages--alerts-page-view": {
+        "id": "tests-virtualtable-pages--alerts-page-view",
+        "name": "Alerts page"
       }
     }
   }

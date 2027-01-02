@@ -9,6 +9,41 @@
           "id": "core-components-lists-base-lists-basealertslist--default",
           "name": "Default",
           "warning": "No static snippet: the story template could not be resolved statically."
+        },
+        "core-components-lists-base-lists-basealertslist--to-acknowledge": {
+          "id": "core-components-lists-base-lists-basealertslist--to-acknowledge",
+          "name": "To Acknowledge",
+          "warning": "No static snippet: the story template could not be resolved statically."
+        },
+        "core-components-lists-base-lists-basealertslist--not-allowed": {
+          "id": "core-components-lists-base-lists-basealertslist--not-allowed",
+          "name": "Not Allowed",
+          "warning": "No static snippet: the story template could not be resolved statically."
+        },
+        "core-components-lists-base-lists-basealertslist--acknowledge": {
+          "id": "core-components-lists-base-lists-basealertslist--acknowledge",
+          "name": "Acknowledge",
+          "warning": "No static snippet: the story template could not be resolved statically."
+        },
+        "core-components-lists-base-lists-basealertslist--search-and-filters": {
+          "id": "core-components-lists-base-lists-basealertslist--search-and-filters",
+          "name": "Search And Filters",
+          "warning": "No static snippet: the story template could not be resolved statically."
+        },
+        "core-components-lists-base-lists-basealertslist--not-acknowledged": {
+          "id": "core-components-lists-base-lists-basealertslist--not-acknowledged",
+          "name": "Not Acknowledged",
+          "warning": "No static snippet: the story template could not be resolved statically."
+        },
+        "core-components-lists-base-lists-basealertslist--parent-filters": {
+          "id": "core-components-lists-base-lists-basealertslist--parent-filters",
+          "name": "Parent Filters",
+          "warning": "No static snippet: the story template could not be resolved statically."
+        },
+        "core-components-lists-base-lists-basealertslist--parent-filters-win": {
+          "id": "core-components-lists-base-lists-basealertslist--parent-filters-win",
+          "name": "Parent Filters Win",
+          "warning": "No static snippet: the story template could not be resolved statically."
         }
       }
     }

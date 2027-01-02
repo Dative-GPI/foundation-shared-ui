@@ -1,0 +1,184 @@
+import{ap as g,r,aw as V,aD as w,ax as S,az as o,b as l,aE as K,aF as N,c as J,B as y,s as W}from"./iframe-DE0PSNpF.js";import{F as i}from"./FSTranslateField-C72KrkrF.js";import{F as C}from"./FSCol-SFln5q6S.js";import{_ as F}from"./FSDivider-_22DEC3e.js";import{T as I}from"./rules-DTgju45E.js";import{_ as Y}from"./FSForm-B_CK4I8b.js";import{_ as A}from"./FSRow-4-fufKzE.js";import{_ as z}from"./FSText-BHJjQfdE.js";import"./preload-helper-Dp1pzeXC.js";import"./FSTextField-CCN-qLav.js";import"./FSBaseField-C0jsUpQy.js";import"./FSSpan-Dc3tA2yx.js";import"./useSlots-8z78zF_U.js";import"./useTextFonts-UiDDq2-4.js";import"./useBreakpoints-C6_F8sBy.js";import"./useRules-BZhNjTTp.js";import"./useColors-Fl1lmcuN.js";import"./VInput-BsWhr38M.js";import"./VIcon-BtfoQ3Lm.js";import"./color-CSCN9iko.js";import"./size-_Zvqg3hZ.js";import"./index-MUeCrDeF.js";import"./transition-CCN_XYGc.js";import"./density-D8tUBPLx.js";import"./FSButton-C8y4Fd45.js";import"./FSRouterLink-peYKLZ9L.js";import"./FSIcon-D691SAmY.js";import"./css-Vx_gdQ6_.js";import"./FSCard-DTGX-Qok.js";import"./VProgressCircular-CfHOzanm.js";import"./intersectionObserver-DXovxQU9.js";import"./attrs-MHE5gvkP.js";import"./VTextField-B2EGZlaI.js";import"./VField-B7J62Tqd.js";import"./VLabel-B2mtnjlP.js";import"./loader-aoK7dGbT.js";import"./VProgressLinear-Bu19yu2l.js";import"./location-BbSjO5nV.js";import"./anchor-BSGtnJlr.js";import"./rounded-DdyJDo-i.js";import"./easing-DY7PVvcf.js";import"./VDefaultsProvider-CU2E4UAU.js";import"./forwardRefs-C-GTDzx5.js";import"./index-BgljU0R7.js";import"./FSDialogSubmit-CoGdx7q8.js";import"./FSFadeOut-DWZAwtgT.js";import"./FSDialog-f-gyeEv0.js";import"./VDialog-BPRIqT-e.js";import"./VOverlay-CcFeu1Q3.js";import"./lazy-Bde-i1Y5.js";import"./router-DYlWxc7o.js";import"./scopeId-BYkTf7IS.js";import"./dialog-transition-PBeQc2dR.js";import"./useConfirmEdit-6jlOZbm0.js";import"./props-CkbQL5BV.js";import"./time-6P37cY7x.js";import"./times-CqUFey1a.js";const P=g({name:"TranslateFieldVariations",setup(){const e=r(null),a=r([]),t=r("Hello there"),s=r([{languageCode:"fr-FR",label:"Bonjour ici"}]),u=r("General Kenobi"),m=r([]);return{translations1:a,translations2:s,translations3:m,value1:e,value2:t,value3:u}}});function Q(e,a,t,s,u,m){return w(),S(C,null,{default:o(()=>[l(i,{label:e.$tr("ui.examples.translation","Translation"),modelValue:e.value1,"onUpdate:modelValue":a[0]||(a[0]=n=>e.value1=n),translations:e.translations1,"onUpdate:translations":a[1]||(a[1]=n=>e.translations1=n)},null,8,["label","modelValue","translations"]),l(F),l(i,{label:e.$tr("ui.examples.required-translation-with-description","Required translation, with description"),description:e.$tr("ui.examples.description-for-this-field","Description for this field"),required:!0,modelValue:e.value2,"onUpdate:modelValue":a[2]||(a[2]=n=>e.value2=n),translations:e.translations2,"onUpdate:translations":a[3]||(a[3]=n=>e.translations2=n)},null,8,["label","description","modelValue","translations"]),l(F),l(i,{label:e.$tr("ui.examples.disabled-translation-with-description","Disabled translation, with description"),description:e.$tr("ui.examples.description"," description"),disabled:!0,modelValue:e.value3,"onUpdate:modelValue":a[4]||(a[4]=n=>e.value3=n),translations:e.translations3,"onUpdate:translations":a[5]||(a[5]=n=>e.translations3=n)},null,8,["label","description","modelValue","translations"])]),_:1})}const X=V(P,[["render",Q]]),Z=`<template>
+  <FSCol>
+    <FSTranslateField
+      :label="$tr('ui.examples.translation', 'Translation')"
+      v-model="value1"
+      v-model:translations="translations1"
+    />
+    <FSDivider />
+    <FSTranslateField
+      :label="$tr('ui.examples.required-translation-with-description', 'Required translation, with description')"
+      :description="$tr('ui.examples.description-for-this-field', 'Description for this field')"
+      :required="true"
+      v-model="value2"
+      v-model:translations="translations2"
+    />
+    <FSDivider />
+    <FSTranslateField
+      :label="$tr('ui.examples.disabled-translation-with-description', 'Disabled translation, with description')"
+      :description="$tr('ui.examples.description', ' description')"
+      :disabled="true"
+      v-model="value3"
+      v-model:translations="translations3"
+    />
+  </FSCol>
+</template>
+
+<script lang="ts">
+import { defineComponent, ref } from "vue";
+
+import type { Translation } from "@dative-gpi/foundation-shared-components/models";
+
+export default defineComponent({
+  name: "TranslateFieldVariations",
+  setup() {
+    const value1 = ref<string | null>(null);
+    const translations1 = ref<Translation[]>([]);
+    const value2 = ref("Hello there");
+    const translations2 = ref([{ languageCode: "fr-FR", label: "Bonjour ici" }]);
+    const value3 = ref("General Kenobi");
+    const translations3 = ref<Translation[]>([]);
+
+    return {
+      translations1,
+      translations2,
+      translations3,
+      value1,
+      value2,
+      value3
+    };
+  }
+});
+<\/script>
+`,_=g({name:"TranslateFieldRules",setup(){const e=r(!1),a=r(""),t=r([]),s=r(""),u=r([]);return{TextRules:I,translations1:t,translations2:u,valid:e,value1:a,value2:s}}});function ee(e,a,t,s,u,m){return w(),S(Y,{modelValue:e.valid,"onUpdate:modelValue":a[4]||(a[4]=n=>e.valid=n)},{default:o(()=>[l(C,null,{default:o(()=>[l(A,null,{default:o(()=>[l(z,null,{default:o(()=>[K(" Form validity: "+N(e.valid??"false"),1)]),_:1})]),_:1}),l(F),l(i,{label:e.$tr("ui.examples.rules-required-min-10-characters","Rules: required & min 10 characters"),rules:[e.TextRules.required(),e.TextRules.min(10)],required:!0,modelValue:e.value1,"onUpdate:modelValue":a[0]||(a[0]=n=>e.value1=n),translations:e.translations1,"onUpdate:translations":a[1]||(a[1]=n=>e.translations1=n)},null,8,["label","rules","modelValue","translations"]),l(F),l(i,{label:e.$tr("ui.examples.rules-max-10-characters","Rules: max 10 characters"),rules:[e.TextRules.max(10)],required:!0,modelValue:e.value2,"onUpdate:modelValue":a[2]||(a[2]=n=>e.value2=n),translations:e.translations2,"onUpdate:translations":a[3]||(a[3]=n=>e.translations2=n)},null,8,["label","rules","modelValue","translations"])]),_:1})]),_:1},8,["modelValue"])}const ae=V(_,[["render",ee]]),ne=`<template>
+  <FSForm
+    v-model="valid"
+  >
+    <FSCol>
+      <FSRow>
+        <FSText>
+          Form validity: {{ valid ?? "false" }}
+        </FSText>
+      </FSRow>
+      <FSDivider />
+      <FSTranslateField
+        :label="$tr('ui.examples.rules-required-min-10-characters', 'Rules: required & min 10 characters')"
+        :rules="[TextRules.required(), TextRules.min(10)]"
+        :required="true"
+        v-model="value1"
+        v-model:translations="translations1"
+      />
+      <FSDivider />
+      <FSTranslateField
+        :label="$tr('ui.examples.rules-max-10-characters', 'Rules: max 10 characters')"
+        :rules="[TextRules.max(10)]"
+        :required="true"
+        v-model="value2"
+        v-model:translations="translations2"
+      />
+    </FSCol>
+  </FSForm>
+</template>
+
+<script lang="ts">
+import { defineComponent, ref } from "vue";
+
+import { TextRules, type Translation } from "@dative-gpi/foundation-shared-components/models";
+
+export default defineComponent({
+  name: "TranslateFieldRules",
+  setup() {
+    const valid = ref(false);
+    const value1 = ref("");
+    const translations1 = ref<Translation[]>([]);
+    const value2 = ref("");
+    const translations2 = ref<Translation[]>([]);
+
+    return {
+      TextRules,
+      translations1,
+      translations2,
+      valid,
+      value1,
+      value2
+    };
+  }
+});
+<\/script>
+`,te=g({name:"TranslateFieldCancel",setup(){const e=r("Hello"),a=r([{languageCode:"fr-FR",label:"Bonjour"}]),t=J(()=>JSON.stringify(a.value));return{label:e,translations:a,translationsLabel:t}}});function le(e,a,t,s,u,m){return w(),S(C,null,{default:o(()=>[l(i,{label:e.$tr("ui.examples.label","Label"),modelValue:e.label,"onUpdate:modelValue":a[0]||(a[0]=n=>e.label=n),translations:e.translations,"onUpdate:translations":a[1]||(a[1]=n=>e.translations=n)},null,8,["label","modelValue","translations"]),l(z,null,{default:o(()=>[K(N(e.$tr("ui.examples.value","Value: {0}",e.translationsLabel)),1)]),_:1})]),_:1})}const re=V(te,[["render",le]]),se=`<template>
+  <FSCol>
+    <FSTranslateField
+      :label="$tr('ui.examples.label', 'Label')"
+      v-model="label"
+      v-model:translations="translations"
+    />
+    <FSText>
+      {{ $tr("ui.examples.value", "Value: {0}", translationsLabel) }}
+    </FSText>
+  </FSCol>
+</template>
+
+<script lang="ts">
+import { computed, defineComponent, ref } from "vue";
+
+// Les traductions se modifient dans un dialog : rien ne change chez le parent avant « Validate ».
+export default defineComponent({
+  name: "TranslateFieldCancel",
+  setup() {
+    const label = ref<string | null>("Hello");
+    const translations = ref([{ languageCode: "fr-FR", label: "Bonjour" }]);
+
+    const translationsLabel = computed((): string => JSON.stringify(translations.value));
+
+    return {
+      label,
+      translations,
+      translationsLabel
+    };
+  }
+});
+<\/script>
+`;W();const{expect:p,fn:G,screen:d}=__STORYBOOK_MODULE_TEST__,da={title:"Shared/Components/Input fields/TranslateField",component:i,tags:["autodocs"],argTypes:{onClick:{action:"clicked"}}},c={args:{label:"Translated text",modelValue:"Hello there",onClick:G()},play:async({canvas:e,userEvent:a,args:t})=>{await p(await e.findByText("Translated text")).toBeVisible(),await a.click(e.getByRole("textbox")),await p(t.onClick).toHaveBeenCalledTimes(1)}},f={render:()=>y(X),parameters:{controls:{disable:!0},docs:{source:{code:Z}}}},v={render:()=>y(ae),parameters:{controls:{disable:!0},docs:{source:{code:ne}}}},b={args:{label:"Translated text",modelValue:"Hello",translations:[{languageCode:"fr-FR",label:"Bonjour"}],"onUpdate:translations":G()},play:async({canvasElement:e,userEvent:a,args:t})=>{await a.click(e.querySelector(".mdi-translate").closest("button, .fs-button"));const s=await d.findByDisplayValue("Bonjour");await a.click(s.closest(".v-field").querySelector(".v-field__clearable .v-icon")),await a.click(await d.findByRole("button",{name:"Validate"})),await p(t["onUpdate:translations"]).toHaveBeenCalledWith([{languageCode:"fr-FR",label:""}])}},T={render:()=>y(re),parameters:{controls:{disable:!0},docs:{source:{code:se}}},play:async({canvas:e,canvasElement:a,userEvent:t})=>{const s=()=>t.click(a.querySelector(".mdi-translate").closest("button, .fs-button"));await s(),await t.type(await d.findByDisplayValue("Bonjour")," !"),await t.click(await d.findByRole("button",{name:"Cancel"})),await p(await e.findByText('Value: [{"languageCode":"fr-FR","label":"Bonjour"}]')).toBeVisible(),await s(),await p(await d.findByDisplayValue("Bonjour")).toBeVisible()}},pa=["Default","Variations","Rules","ClearTranslation","CancelKeepsTranslations"];var B,R,$;c.parameters={...c.parameters,docs:{...(B=c.parameters)==null?void 0:B.docs,source:{originalSource:`{
+  args: {
+    label: "Translated text",
+    modelValue: "Hello there",
+    onClick: fn()
+  },
+  play: async ({ canvas, userEvent, args }) => {
+    await expect(await canvas.findByText("Translated text")).toBeVisible();
+    await userEvent.click(canvas.getByRole("textbox"));
+    await expect(args.onClick).toHaveBeenCalledTimes(1);
+  }
+}`,...($=(R=c.parameters)==null?void 0:R.docs)==null?void 0:$.source}}};var x,D,q;f.parameters={...f.parameters,docs:{...(x=f.parameters)==null?void 0:x.docs,source:{originalSource:`{
+  render: () => h(TranslateFieldVariations),
+  parameters: { controls: { disable: true }, docs: { source: { code: TranslateFieldVariationsSource } } }
+}`,...(q=(D=f.parameters)==null?void 0:D.docs)==null?void 0:q.source}}};var k,E,U;v.parameters={...v.parameters,docs:{...(k=v.parameters)==null?void 0:k.docs,source:{originalSource:`{
+  render: () => h(TranslateFieldRules),
+  parameters: { controls: { disable: true }, docs: { source: { code: TranslateFieldRulesSource } } }
+}`,...(U=(E=v.parameters)==null?void 0:E.docs)==null?void 0:U.source}}};var H,j,L;b.parameters={...b.parameters,docs:{...(H=b.parameters)==null?void 0:H.docs,source:{originalSource:`{
+  args: {
+    label: "Translated text",
+    modelValue: "Hello",
+    translations: [{ languageCode: "fr-FR", label: "Bonjour" }],
+    "onUpdate:translations": fn()
+  },
+  play: async ({ canvasElement, userEvent, args }) => {
+    await userEvent.click(canvasElement.querySelector<HTMLElement>(".mdi-translate")!.closest<HTMLElement>("button, .fs-button")!);
+    const translation = await screen.findByDisplayValue("Bonjour");
+    await userEvent.click(translation.closest(".v-field")!.querySelector<HTMLElement>(".v-field__clearable .v-icon")!);
+    await userEvent.click(await screen.findByRole("button", { name: "Validate" }));
+    await expect(args["onUpdate:translations"]).toHaveBeenCalledWith([{ languageCode: "fr-FR", label: "" }]);
+  }
+}`,...(L=(j=b.parameters)==null?void 0:j.docs)==null?void 0:L.source}}};var h,O,M;T.parameters={...T.parameters,docs:{...(h=T.parameters)==null?void 0:h.docs,source:{originalSource:`{
+  render: () => h(TranslateFieldCancel),
+  parameters: { controls: { disable: true }, docs: { source: { code: TranslateFieldCancelSource } } },
+  play: async ({ canvas, canvasElement, userEvent }) => {
+    const openDialog = () => userEvent.click(canvasElement.querySelector<HTMLElement>(".mdi-translate")!.closest<HTMLElement>("button, .fs-button")!);
+    await openDialog();
+    await userEvent.type(await screen.findByDisplayValue("Bonjour"), " !");
+    await userEvent.click(await screen.findByRole("button", { name: "Cancel" }));
+    await expect(await canvas.findByText('Value: [{"languageCode":"fr-FR","label":"Bonjour"}]')).toBeVisible();
+    await openDialog();
+    await expect(await screen.findByDisplayValue("Bonjour")).toBeVisible();
+  }
+}`,...(M=(O=T.parameters)==null?void 0:O.docs)==null?void 0:M.source}}};export{T as CancelKeepsTranslations,b as ClearTranslation,c as Default,v as Rules,f as Variations,pa as __namedExportsOrder,da as default};
