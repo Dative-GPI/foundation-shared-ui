@@ -12,7 +12,7 @@ what it shows yet: check here since which version a prop, an event or a behaviou
 
 ## Next version (unreleased, after 1.1.40)
 
-### In progress: `FSVirtualTableUI`, the table that will replace `FSDataTableUI` ([#810](https://github.com/Dative-GPI/foundation-shared-ui/pull/810), [#811](https://github.com/Dative-GPI/foundation-shared-ui/pull/811), [#812](https://github.com/Dative-GPI/foundation-shared-ui/pull/812), [#816](https://github.com/Dative-GPI/foundation-shared-ui/pull/816), [#817](https://github.com/Dative-GPI/foundation-shared-ui/pull/817), [#818](https://github.com/Dative-GPI/foundation-shared-ui/pull/818), [#821](https://github.com/Dative-GPI/foundation-shared-ui/pull/821), [#823](https://github.com/Dative-GPI/foundation-shared-ui/pull/823), [#824](https://github.com/Dative-GPI/foundation-shared-ui/pull/824))
+### In progress: `FSVirtualTableUI`, the table that will replace `FSDataTableUI` ([#810](https://github.com/Dative-GPI/foundation-shared-ui/pull/810), [#811](https://github.com/Dative-GPI/foundation-shared-ui/pull/811), [#812](https://github.com/Dative-GPI/foundation-shared-ui/pull/812), [#816](https://github.com/Dative-GPI/foundation-shared-ui/pull/816), [#817](https://github.com/Dative-GPI/foundation-shared-ui/pull/817), [#818](https://github.com/Dative-GPI/foundation-shared-ui/pull/818), [#821](https://github.com/Dative-GPI/foundation-shared-ui/pull/821), [#823](https://github.com/Dative-GPI/foundation-shared-ui/pull/823), [#824](https://github.com/Dative-GPI/foundation-shared-ui/pull/824), [#826](https://github.com/Dative-GPI/foundation-shared-ui/pull/826))
 
 `FSBaseDeviceOrganisationsList` and `FSBaseAlertsList` use it (see below); the other `FSBase…List` components keep
 `FSDataTable` and `FSDataTableUI` until they move to it, one at a time.
@@ -70,15 +70,24 @@ const onSelectAll = async (): Promise<void> => {
 the user (`tableCode`), like `FSDataTable`: hidden columns and their order, sort, table or tiles. It takes `extraHeaders` and
 `headersOptions` like `FSDataTable`, and emits the resulting columns (`update:headers`), which the list gives to its
 composable, then the saved sort (`update:sortBy`), then `load:configuration`: in server mode, the list calls `load` at
-that moment, so its first request already carries the saved sort; before `load`, `useServerTable` sends nothing. The
-table does not offer to hide or move a column for now: the saved configuration is read as it is.
+that moment, so its first request already carries the saved sort; before `load`, `useServerTable` sends nothing.
+
+The user moves a column by dragging its header, or with the arrow keys once it has the keyboard focus. The whole column
+follows the pointer, and another one steps aside as soon as it covers half of it; Escape gives up, and a click on the
+title still sorts. Three dots at the end of each header open the menu of the column: its sort, its filter, and `Hide
+column`. When columns are hidden, a button after the last column counts them and shows them again, each at its place.
+Hiding a column clears its filter. The table emits `update:headers` with all its columns, their `index` renumbered: a
+list that uses `FSVirtualTableUI` binds `v-model:headers`, and `FSVirtualTable` saves their order and the hidden ones
+for the user, as `FSDataTable` does. A list keeps a column at the head of the table with `movable: false`, and always
+shown with `hideable: false` (stories `Shared/Components/Lists/VirtualTable`, `…--movable-columns` and
+`…--hidden-columns`, and `Tests/VirtualTable/Simulator`, `…--saved-configuration`).
 
 The user changes the width of a column from the right edge of its header: by dragging it, or with the arrow keys once it
 has the focus. From then on, every column keeps the width it has on screen: only the one the user holds changes, the
 next ones move along without shrinking nor stretching, and the table scrolls sideways when they no longer fit. A column
-stops at 100 px, or at its own `width` when the list gave it less, and never cuts its `contentWidth`. When its cells need
-more than 100 px to be read, the list gives their smallest width (`minContentWidth`, in px): neither the user nor a small
-screen makes the column narrower. When the user lets go, the table emits `update:columnWidths`, with the width of every
+stops at 140 px, the room of its header, or at its own `width` when the list gave it less, and never cuts its
+`contentWidth`. When its cells need more than 140 px to be read, the list gives their smallest width (`minContentWidth`, in
+px): neither the user nor a small screen makes the column narrower. When the user lets go, the table emits `update:columnWidths`, with the width of every
 shown column, by `value`, and shows the widths it receives in `columnWidths`: a list that uses `FSVirtualTableUI` binds
 `v-model:columnWidths`. `FSVirtualTable` has nothing to bind: it keeps the widths itself, until the page is reloaded,
 since the server does not save them yet (stories `Shared/Components/Lists/VirtualTable`, `…--resizable-columns`, and
@@ -232,6 +241,7 @@ alerts the server sends, in one request; the list then searches, filters and sor
   cell is empty.
 - The criticity is an icon, whose name is read by screen readers; the status is an icon and its name. The criticity and
   the acknowledgement sort and filter from the menu of their header icon.
+- The criticity stays the first column. The name of the alert and its acknowledgement cannot be hidden.
 - **`selectable` is now `false` by default**: no action applies to several alerts. A screen that uses the selection
   passes `:selectable="true"`.
 - A date has no filter in its header: the period of the screen does it. The search no longer finds what the user does not
@@ -385,6 +395,13 @@ A column with `grow` takes its share of the remaining width, and never less than
 The grid then emits `resize:columns`, with the width of every column, by `value` (`ColumnWidths`, in
 `@dative-gpi/foundation-shared-components/utils`): the parent gives them back as the `width` of its `columns`, without
 `grow` (story `…-virtualgrid--resizable-columns`).
+
+A column with `movable` can be dragged by its header, or moved with the arrow keys, between the columns that are not.
+The grid then emits `move:column` (`{ column, before }`, `before` being `null` at the end), and the parent changes the
+order of its `columns` (story `…-virtualgrid--movable-columns`). A last column with `fill` takes all the width the
+others leave, during a resize too. The cells of a row are now keyed by the `value` of their column, which must be
+unique: a moved column keeps its cells, images included. The grid takes the width its parent gives it, never that of
+its columns: next to another element, it scrolls instead of pushing it.
 
 `useElementPosition` and `useVirtualAnchor` (`@dative-gpi/foundation-shared-components/composables`) and the
 `utils/virtuals` functions are exported for these components. Nothing to do: no application uses them yet.

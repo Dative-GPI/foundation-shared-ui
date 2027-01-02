@@ -217,7 +217,7 @@ import _ from "lodash";
 import { useTranslations as useTranslationsProvider } from "@dative-gpi/bones-ui";
 
 import { ConnectivityStatus, Criticity, PropertyEntity } from "@dative-gpi/foundation-shared-domain/enums";
-import { alphanumericSort, connectivityLabel, connectivityIcon, connectivityColor, TABLE_ICON_COLUMN_WIDTH, TABLE_IMAGE_COLUMN_WIDTH, type VirtualRange } from "@dative-gpi/foundation-shared-components/utils";
+import { alphanumericSort, connectivityLabel, connectivityIcon, connectivityColor, TABLE_ICON_COLUMN_WIDTH, type VirtualRange } from "@dative-gpi/foundation-shared-components/utils";
 import { ColorEnum, type FSDataTableColumn, type FSDataTableOrder } from "@dative-gpi/foundation-shared-components/models";
 import { useClientTable, useServerTable, useStatusesCarouselSize, type TableColumnFilters } from "@dative-gpi/foundation-shared-components/composables";
 import { AlertTools } from "@dative-gpi/foundation-shared-components/tools";
@@ -431,7 +431,7 @@ export default defineComponent({
 
     const headersOptions = computed((): Record<string, Partial<FSDataTableColumn>> => ({
       imageId: {
-        width: TABLE_IMAGE_COLUMN_WIDTH,
+        width: TABLE_ICON_COLUMN_WIDTH,
         align: "center",
         icon: "mdi-panorama-variant-outline"
       },

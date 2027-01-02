@@ -152,6 +152,7 @@
       :aria-busy="props.loading"
       @update:range="onUpdateRange"
       @resize:columns="onResizeColumns"
+      @move:column="onMoveColumn"
       @click:row="onClickRow"
       @auxclick:row="onAuxclickRow"
     >
@@ -184,6 +185,11 @@
             </template>
           </FSTooltip>
         </template>
+        <FSTableHiddenColumns
+          v-else-if="header.isHiddenColumns"
+          :columns="hiddenColumns"
+          @show="onShowColumns"
+        />
         <!-- Tout est sélectionné : un message remplace l'en-tête des colonnes. -->
         <template
           v-else-if="allSelected"
@@ -203,8 +209,8 @@
         </template>
         <!--
           Une colonne en icône seule (`icon`) : l'icône et un chevron, qui ouvrent le menu de la colonne (son tri, son
-          filtre), avec un point bleu au-dessus de l'icône quand elle est triée ou filtrée. Sans tri ni filtre, l'icône
-          seule.
+          filtre, la masquer), avec un point bleu au-dessus de l'icône quand elle est triée ou filtrée. Sans rien à y faire,
+          l'icône seule.
         -->
         <slot
           v-else-if="header.icon"
@@ -231,8 +237,10 @@
                 :sortable="header.sortable"
                 :sortOrder="header.order"
                 :options="header.filterOptions"
+                :hideable="header.hideable"
                 @update:sortOrder="onUpdateColumnSort(header.value, $event)"
                 @update:options="onUpdateFilter(header.value, $event)"
+                @hide="onHideColumn(header.value)"
               >
                 <template
                   #option="optionProps"
@@ -275,6 +283,7 @@
             :wrap="false"
           >
             <FSRow
+              class="fs-virtual-table__header-title"
               width="hug"
               gap="8px"
               :wrap="false"
@@ -289,6 +298,7 @@
               -->
               <FSButton
                 v-if="header.sortable"
+                class="fs-table-header-button"
                 variant="full"
                 padding="0"
                 :color="ColorEnum.Background"
@@ -310,6 +320,7 @@
                 >
                   <FSIcon
                     size="s"
+                    :class="header.sortClasses"
                     :color="header.sortColor"
                   >
                     {{ header.sortIcon }}
@@ -347,6 +358,27 @@
                 />
               </template>
             </FSTableColumnFilter>
+            <!-- Les trois points : tout ce qu'on peut faire de la colonne, la masquer compris. -->
+            <FSTableColumnMenu
+              v-if="header.hasMenu"
+              :title="header.name"
+              :sortable="header.sortable"
+              :sortOrder="header.order"
+              :options="header.filterOptions"
+              :hideable="header.hideable"
+              @update:sortOrder="onUpdateColumnSort(header.value, $event)"
+              @update:options="onUpdateFilter(header.value, $event)"
+              @hide="onHideColumn(header.value)"
+            >
+              <template
+                #option="optionProps"
+              >
+                <slot
+                  :name="header.filterSlot"
+                  v-bind="optionProps"
+                />
+              </template>
+            </FSTableColumnMenu>
           </FSRow>
         </slot>
       </template>
@@ -540,13 +572,14 @@ import { useTranslations as useTranslationsProvider } from "@dative-gpi/bones-ui
 
 import { ColorEnum, type FSDataTableColumn, type FSDataTableOrder } from "@dative-gpi/foundation-shared-components/models";
 import { isGroupRow, useBreakpoints, useColors, useTableColumns, useTableGroups, useTableStyles, type TableFilterOption, type TableGroupRow, type VirtualScrollOptions } from "@dative-gpi/foundation-shared-components/composables";
-import { SELECT_ALL_LIMIT, sizeToVar, TABLE_CELL_PADDING, type ColumnWidths, type VirtualRange } from "@dative-gpi/foundation-shared-components/utils";
+import { SELECT_ALL_LIMIT, sizeToVar, TABLE_CELL_PADDING, type ColumnMove, type ColumnWidths, type VirtualRange } from "@dative-gpi/foundation-shared-components/utils";
 import { useRouting } from "@dative-gpi/foundation-shared-services/composables";
 
 import FSDataIteratorItem from "@dative-gpi/foundation-shared-components/components/lists/FSDataIteratorItem.vue";
 import FSTableColumnFilter from "@dative-gpi/foundation-shared-components/components/lists/FSTableColumnFilter.vue";
 import FSTableColumnMenu from "@dative-gpi/foundation-shared-components/components/lists/FSTableColumnMenu.vue";
 import FSTableFiltersButton from "@dative-gpi/foundation-shared-components/components/lists/FSTableFiltersButton.vue";
+import FSTableHiddenColumns from "@dative-gpi/foundation-shared-components/components/lists/FSTableHiddenColumns.vue";
 import FSTableSortButton from "@dative-gpi/foundation-shared-components/components/lists/FSTableSortButton.vue";
 import FSVirtualGrid from "@dative-gpi/foundation-shared-components/components/virtuals/FSVirtualGrid.vue";
 import FSVirtualWrap from "@dative-gpi/foundation-shared-components/components/virtuals/FSVirtualWrap.vue";
@@ -565,14 +598,21 @@ import FSRow from "@dative-gpi/foundation-shared-components/components/FSRow.vue
 
 import { virtualTableUIEmitsDefinition, virtualTableUIPropsDefinition, type VirtualTableMode } from "./virtualTableUIDefinition";
 
-type ShownColumn = FSDataTableColumn & { value: string };
+// Une colonne de la table elle-même, et non de la liste : elle garde sa place et sa largeur, sans tri, ni filtre, ni menu.
+const TABLE_COLUMN = {
+  text: null, grow: false, resizable: false, movable: false, hideable: false, sortable: false, sort: null, sortIcon: null, order: null, sortColor: null,
+  sortClasses: [], icon: null, name: "", hasMenu: false, filterOptions: null, filterSlot: "", headerClasses: [], isFirst: false, filter: null
+};
 
-// La colonne des cases à cocher, avant les autres quand les lignes se sélectionnent. Elle ne se trie pas, et garde sa
-// largeur.
+// Celle des cases à cocher, avant les autres quand les lignes se sélectionnent.
 const SELECTION_COLUMN = {
-  value: "data-table-select", text: null, width: 56, grow: false, align: "end" as const, resizable: false, sortable: false, sort: null, sortIcon: null,
-  order: null, sortColor: null, icon: null, name: "", hasMenu: false, filterOptions: null, filterSlot: "", headerClasses: [],
-  isSelection: true, isFirst: false, filter: null
+  ...TABLE_COLUMN, value: "data-table-select", width: 56, align: "end" as const, isSelection: true, isHiddenColumns: false
+};
+
+// Celle du bouton qui réaffiche les colonnes masquées, quand il y en a : après les autres, avec lesquelles elle défile. Quand
+// elles ne remplissent pas la table, le bouton est au bout.
+const HIDDEN_COLUMNS_COLUMN = {
+  ...TABLE_COLUMN, value: "data-table-hidden-columns", width: 48, align: "end" as const, fill: true, isSelection: false, isHiddenColumns: true
 };
 
 // Le sens d'un tri, celui que choisit le menu d'une colonne en icône, son annonce aux lecteurs d'écran (`aria-sort`) et
@@ -615,6 +655,7 @@ export default defineComponent({
     FSTableColumnFilter,
     FSTableColumnMenu,
     FSTableFiltersButton,
+    FSTableHiddenColumns,
     FSTableSortButton,
     FSVirtualGrid,
     FSVirtualWrap,
@@ -634,7 +675,7 @@ export default defineComponent({
   props: virtualTableUIPropsDefinition,
   emits: virtualTableUIEmitsDefinition,
   setup(props, { emit, slots }) {
-    const { columns } = useTableColumns(() => props.headers, () => props.columnWidths);
+    const { columns, hiddenColumns, moveColumn, hideColumn, showColumns } = useTableColumns(() => props.headers, () => props.columnWidths);
     const { rows, itemRange, rowIndex } = useTableGroups(() => props.items, () => props.groupBy);
     const { tableStyles } = useTableStyles();
     const { handleRoutingEvent } = useRouting();
@@ -670,20 +711,19 @@ export default defineComponent({
     }));
 
     // Pour chaque colonne affichée qui a un filtre, son titre, ses valeurs et le slot de leur affichage.
-    const columnFilters = computed(() => props.headers
-      .filter((header): header is ShownColumn => !header.hidden && header.value != null && header.value in props.filters)
-      .sort((a, b) => a.index - b.index)
-      .map(header => ({
-        key: header.value,
-        title: header.text ?? header.value,
-        options: props.filters[header.value],
-        optionSlot: `filter.${header.value}`
+    const columnFilters = computed(() => columns.value
+      .filter(column => column.value in props.filters)
+      .map(column => ({
+        key: column.value,
+        title: column.text ?? column.value,
+        options: props.filters[column.value],
+        optionSlot: `filter.${column.value}`
       })));
 
     const hasFilters = computed((): boolean => columnFilters.value.length > 0);
 
-    // Les colonnes de la grille, avec le sens de leur tri, leur filtre et les noms des slots de leur en-tête, après
-    // celle des cases à cocher.
+    // Les colonnes de la grille, avec le sens de leur tri, leur filtre et les noms des slots de leur en-tête, entre celle des
+    // cases à cocher et celle qui réaffiche les colonnes masquées.
     const gridColumns = computed(() => {
       const shown = columns.value.map(column => {
         const filter = columnFilters.value.find(columnFilter => columnFilter.key === column.value) ?? null;
@@ -692,22 +732,30 @@ export default defineComponent({
           ...SORTS[orderOf(column.value)],
           // Gris clair au repos (« White/Dark » de la maquette), bleu quand la colonne est triée.
           sortColor: orderOf(column.value) === "none" ? lights.dark : ColorEnum.Primary,
+          sortClasses: orderOf(column.value) === "none" ? ["fs-table-header-button__mark"] : [],
           // L'en-tête d'une colonne en icône prend la place de son contenu, que la colonne place (`align`).
           headerClasses: column.icon ? ["fs-virtual-table__header", "fs-virtual-table__header--icon"] : ["fs-virtual-table__header"],
           prependSlot: `${column.headerSlot}-prepend`,
           titleSlot: `${column.headerSlot}-title`,
           appendSlot: `${column.headerSlot}-append`,
           filter,
-          // Le nom d'une colonne en icône, que lisent les lecteurs d'écran et que titre son menu.
+          // Le nom de la colonne, que titre son menu, et que lisent les lecteurs d'écran quand elle n'a qu'une icône.
           name: column.text ?? column.value,
-          // Une colonne en icône qui se trie ou se filtre a son menu ; il montre les valeurs de son filtre, par leur slot.
-          hasMenu: column.sortable || filter != null,
+          // Une colonne qui se trie, se filtre ou se masque a son menu ; il montre les valeurs de son filtre, par leur slot.
+          hasMenu: column.sortable || filter != null || column.hideable,
           filterOptions: filter?.options ?? null,
           filterSlot: `filter.${column.value}`,
-          isSelection: false
+          // Le message « tout est sélectionné » prend la place des en-têtes : rien à déplacer.
+          movable: column.movable && !allSelected.value,
+          isSelection: false,
+          isHiddenColumns: false
         };
       });
-      return props.selectable ? [SELECTION_COLUMN, ...shown] : shown;
+      return [
+        ...(props.selectable ? [SELECTION_COLUMN] : []),
+        ...shown,
+        ...(hiddenColumns.value.length > 0 ? [HIDDEN_COLUMNS_COLUMN] : [])
+      ];
     });
 
     // Les colonnes qui trient les tuiles, qui n'ont pas d'en-tête.
@@ -728,9 +776,8 @@ export default defineComponent({
     // Les colonnes d'une tuile, sans celles que la liste leur retire.
     const tileColumns = computed(() => columns.value.filter(column => !props.sneakyHeaders.includes(column.value)));
 
-    const tileHeaders = computed((): FSDataTableColumn[] => props.headers
-      .filter(header => header.value != null && tileColumns.value.some(column => column.value === header.value))
-      .sort((a, b) => a.index - b.index));
+    const tileHeaders = computed((): FSDataTableColumn[] => tileColumns.value
+      .flatMap(column => props.headers.filter(header => header.value === column.value)));
 
     const tileGap = computed((): number => TILE_GAP);
 
@@ -891,9 +938,25 @@ export default defineComponent({
       emit("update:mode", mode);
     };
 
-    // Une colonne masquée garde la largeur qu'elle avait. Celle des cases à cocher n'est pas une colonne de la liste.
+    // Une colonne masquée garde la largeur qu'elle avait. Les colonnes de la table elle-même ne sont pas à la liste.
     const onResizeColumns = (widths: ColumnWidths): void => {
-      emit("update:columnWidths", { ...props.columnWidths, ..._.omit(widths, SELECTION_COLUMN.value) });
+      emit("update:columnWidths", { ...props.columnWidths, ..._.omit(widths, [SELECTION_COLUMN.value, HIDDEN_COLUMNS_COLUMN.value]) });
+    };
+
+    const onMoveColumn = (move: ColumnMove): void => {
+      emit("update:headers", moveColumn(move));
+    };
+
+    // Un filtre qu'on ne voit plus ne doit pas continuer à cacher des lignes : masquer une colonne remet le sien à zéro.
+    const onHideColumn = async (key: string): Promise<void> => {
+      emit("update:headers", hideColumn(key));
+      if (props.filters[key]?.some(option => option.checked)) {
+        await onUpdateFilter(key, props.filters[key].map(option => ({ ...option, checked: false })));
+      }
+    };
+
+    const onShowColumns = (keys: string[]): void => {
+      emit("update:headers", showColumns(keys));
     };
 
     // Une recherche, un filtre ou un tri changé par l'utilisateur ramène en haut de la liste.
@@ -1003,6 +1066,7 @@ export default defineComponent({
       rows,
       cellColumns,
       gridColumns,
+      hiddenColumns,
       columnFilters,
       sortColumns,
       tileColumns,
@@ -1042,6 +1106,9 @@ export default defineComponent({
       onUpdateTilesRange,
       onUpdateMode,
       onResizeColumns,
+      onMoveColumn,
+      onHideColumn,
+      onShowColumns,
       onUpdateSearch,
       onUpdateFilter,
       onUncheck,

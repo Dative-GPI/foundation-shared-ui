@@ -14,6 +14,11 @@ export interface FSDataTableColumn {
   // la table y ajoute leurs marges. Ni la place qui manque ni l'utilisateur ne rendent la colonne plus étroite.
   minContentWidth?: number | null;
 
+  // Dans `FSVirtualTableUI`, l'utilisateur peut la déplacer, et la masquer. Vrai par défaut. Une colonne qui ne se déplace pas
+  // reste en tête de la table, devant les autres. La seule colonne affichée ne se masque pas.
+  movable?: boolean | null;
+  hideable?: boolean | null;
+
   sortable?: boolean | null;
   sort?: ((a: any, b: any) => number) | null;
   sortRaw?: ((a: any, b: any) => number) | null;

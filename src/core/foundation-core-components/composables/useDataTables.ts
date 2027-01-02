@@ -1,8 +1,8 @@
 import { ref, type Ref } from "vue";
 import _ from "lodash";
 
-import { type UpdateUserOrganisationTableDTO, type UserOrganisationTableDetails } from "@dative-gpi/foundation-core-domain/models";
-import { type FSDataTable, type FSDataTableColumn } from "@dative-gpi/foundation-shared-components/models";
+import type { UpdateUserOrganisationTableDTO, UserOrganisationTableDetails } from "@dative-gpi/foundation-core-domain/models";
+import type { FSDataTable, FSDataTableColumn } from "@dative-gpi/foundation-shared-components/models";
 
 export const useDataTables = () => {
   const initialized = ref(false);
@@ -37,7 +37,8 @@ export const useDataTables = () => {
     if (tableCode && table.value) {
       setTable(tableCode, table.value);
       updateUserOrganisationTable(tableCode, {
-        columns: table.value.headers.map(column => ({
+        // Le serveur ne connaît pas les colonnes que la liste ajoute (`extraHeaders`) : sans `columnId`, il refuserait tout.
+        columns: table.value.headers.filter(column => column.columnId != null).map(column => ({
           columnId: column.columnId,
           hidden: column.hidden,
           index: column.index

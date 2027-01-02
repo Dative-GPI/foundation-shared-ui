@@ -3,8 +3,8 @@ import { ref } from "vue";
 
 import { useTableColumns } from "../../src/shared/foundation-shared-components/composables/useTableColumns";
 import type { FSDataTableColumn } from "../../src/shared/foundation-shared-components/models/tables";
-import { TABLE_CELL_PADDING } from "../../src/shared/foundation-shared-components/utils/tables";
-import { DEFAULT_COLUMN_WIDTH, type ColumnWidths } from "../../src/shared/foundation-shared-components/utils/virtuals";
+import { TABLE_CELL_PADDING, TABLE_COLUMN_MIN_WIDTH } from "../../src/shared/foundation-shared-components/utils/tables";
+import type { ColumnWidths } from "../../src/shared/foundation-shared-components/utils/virtuals";
 
 // Lire une largeur (`"80px"`) demande la taille de la fenêtre, que Node n'a pas.
 vi.mock("../../src/shared/foundation-shared-components/composables/useBreakpoints", () => ({
@@ -47,15 +47,15 @@ describe("useTableColumns", () => {
 
   it("keeps room for the header when the content is narrow", () => {
     const { columns } = setup([{ ...label, contentWidth: 26 }]);
-    expect(columns.value[0]).toMatchObject({ width: DEFAULT_COLUMN_WIDTH, grow: false });
+    expect(columns.value[0]).toMatchObject({ width: TABLE_COLUMN_MIN_WIDTH, grow: false });
   });
 
   it("gives a column the width the user has chosen, in place of its own, and no longer stretches it", () => {
     const { columns, widths } = setup([label, code, { ...model, index: 3, contentWidth: 200 }]);
-    widths.value = { label: 320, code: 120, model: 260 };
+    widths.value = { label: 320, code: 150, model: 260 };
     expect(columns.value.map(({ width, grow }) => ({ width, grow }))).toEqual([
       { width: 320, grow: false },
-      { width: 120, grow: false },
+      { width: 150, grow: false },
       { width: 260, grow: false }
     ]);
   });
@@ -77,8 +77,8 @@ describe("useTableColumns", () => {
   it("lets the user narrow a column down to the room of its header, or to its own width when it is narrower", () => {
     const { columns } = setup([label, code, { ...model, index: 3, width: 56 }, { ...model, value: "status", index: 4, width: "80px" }]);
     expect(columns.value.map(({ resizable, minWidth }) => ({ resizable, minWidth }))).toEqual([
-      { resizable: true, minWidth: DEFAULT_COLUMN_WIDTH },
-      { resizable: true, minWidth: DEFAULT_COLUMN_WIDTH },
+      { resizable: true, minWidth: TABLE_COLUMN_MIN_WIDTH },
+      { resizable: true, minWidth: TABLE_COLUMN_MIN_WIDTH },
       { resizable: true, minWidth: 56 },
       { resizable: true, minWidth: 80 }
     ]);
@@ -86,7 +86,7 @@ describe("useTableColumns", () => {
 
   it("does not let the user cut a content whose width is known", () => {
     const { columns } = setup([{ ...label, contentWidth: 200 }, { ...code, contentWidth: 26 }]);
-    expect(columns.value.map(({ minWidth }) => minWidth)).toEqual([200 + 2 * TABLE_CELL_PADDING, DEFAULT_COLUMN_WIDTH]);
+    expect(columns.value.map(({ minWidth }) => minWidth)).toEqual([200 + 2 * TABLE_CELL_PADDING, TABLE_COLUMN_MIN_WIDTH]);
   });
 
   it("keeps the room its content needs to be read, whether the table lacks width or the user narrows the column", () => {
@@ -107,12 +107,56 @@ describe("useTableColumns", () => {
     expect(shown()).toEqual(["code", "label"]);
   });
 
-  it("says which columns are first and last, and names their header slot", () => {
+  it("says which column is first, and names their header slot", () => {
     const { columns } = setup([label, code, model]);
-    expect(columns.value.map(({ isFirst, isLast, headerSlot }) => ({ isFirst, isLast, headerSlot }))).toEqual([
-      { isFirst: true, isLast: false, headerSlot: "header.model" },
-      { isFirst: false, isLast: false, headerSlot: "header.label" },
-      { isFirst: false, isLast: true, headerSlot: "header.code" }
+    expect(columns.value.map(({ isFirst, headerSlot }) => ({ isFirst, headerSlot }))).toEqual([
+      { isFirst: true, headerSlot: "header.model" },
+      { isFirst: false, headerSlot: "header.label" },
+      { isFirst: false, headerSlot: "header.code" }
     ]);
+  });
+
+  it("lets the user move and hide every column, except those the list keeps and the last one shown", () => {
+    const { headers, columns } = setup([{ ...label, hideable: false }, code, { ...model, movable: false }]);
+    expect(columns.value.map(({ value, movable, hideable }) => ({ value, movable, hideable }))).toEqual([
+      { value: "model", movable: false, hideable: true },
+      { value: "label", movable: true, hideable: false },
+      { value: "code", movable: true, hideable: true }
+    ]);
+    headers.value = [code];
+    expect(columns.value[0].hideable).toBe(false);
+  });
+
+  it("keeps a column that does not move at the head of the table, whatever its index", () => {
+    const { shown, moveColumn } = setup([label, { ...code, movable: false }, model]);
+    expect(shown()).toEqual(["code", "model", "label"]);
+    expect(moveColumn({ column: "label", before: "model" }).map(({ value, index }) => [value, index])).toEqual([["code", 0], ["label", 1], ["model", 2]]);
+  });
+
+  it("moves a column before another, or to the end, and numbers the columns from 0, without changing the headers it received", () => {
+    const { headers, shown, moveColumn } = setup([label, code, model]);
+    expect(moveColumn({ column: "code", before: "model" })).toEqual([{ ...code, index: 0 }, { ...model, index: 1 }, { ...label, index: 2 }]);
+    expect(headers.value).toEqual([label, code, model]);
+    headers.value = moveColumn({ column: "model", before: null });
+    expect(shown()).toEqual(["label", "code", "model"]);
+  });
+
+  it("leaves a hidden column at its place among the others when one moves", () => {
+    const { headers, shown, moveColumn, showColumns } = setup([model, { ...label, hidden: true }, code, { text: "Status", value: "status", index: 3, hidden: true }]);
+    headers.value = moveColumn({ column: "model", before: null });
+    expect(shown()).toEqual(["code", "model"]);
+    headers.value = showColumns(["label", "status"]);
+    expect(shown()).toEqual(["label", "code", "model", "status"]);
+  });
+
+  it("hides a column, lists the hidden ones by name, and shows them again at their place", () => {
+    const { headers, shown, hiddenColumns, hideColumn, showColumns } = setup([label, { ...code, text: null }, model]);
+    headers.value = hideColumn("label");
+    headers.value = hideColumn("code");
+    expect(shown()).toEqual(["model"]);
+    expect(hiddenColumns.value).toEqual([{ key: "label", title: "Label" }, { key: "code", title: "code" }]);
+    headers.value = showColumns(["label"]);
+    expect(shown()).toEqual(["model", "label"]);
+    expect(label.hidden).toBe(false);
   });
 });

@@ -117,7 +117,12 @@ export const RowsNotReceived: Story = {
   }
 };
 
-// Les colonnes s'affichent selon leur `index`, sans celles qui sont masquées, après celle des cases à cocher.
+// Les titres des colonnes de la liste, dans l'ordre où ils s'affichent.
+const columnTitles = (canvas: { getAllByRole: (role: string) => HTMLElement[] }) => canvas.getAllByRole("columnheader")
+  .map(header => header.getAttribute("aria-label"))
+  .filter(title => title != null);
+
+// Les colonnes s'affichent selon leur `index`, sans celles qui sont masquées.
 export const HiddenAndMovedColumns: Story = {
   args: {
     headers: [
@@ -127,7 +132,135 @@ export const HiddenAndMovedColumns: Story = {
     ]
   },
   play: async ({ canvas }) => {
-    await expect(canvas.getAllByRole("columnheader").map(header => header.textContent?.trim())).toEqual(["", "Model", "Label"]);
+    await expect(columnTitles(canvas)).toEqual(["Model", "Label"]);
+  }
+};
+
+// L'utilisateur tire une colonne par son en-tête, ou la déplace avec les flèches du clavier. La table lève toutes ses
+// colonnes, une fois, avec leur nouvelle place. Une colonne que la liste ne laisse pas se déplacer (`movable`) reste en tête.
+// Un simple clic sur le titre trie toujours. Survolé, l'en-tête est gris : ses boutons n'ont pas de fond à eux. La story tient
+// lieu de v-model.
+export const MovableColumns: Story = {
+  args: {
+    headers: [
+      { text: "Label", value: "label", index: 0, hidden: false, sortable: true },
+      { text: "Code", value: "code", index: 1, hidden: false, width: 160 },
+      { text: "Model", value: "model", index: 2, hidden: false, sortable: true },
+      { text: "Number", value: "id", index: 3, hidden: false, width: 100, movable: false, icon: "mdi-counter" }
+    ],
+    items: devices.slice(0, 20),
+    filters: modelFilters,
+    "onUpdate:headers": fn(),
+    "onUpdate:sortBy": fn()
+  },
+  play: async ({ canvas, args, userEvent }) => {
+    await canvas.findByText("Device 1");
+    await expect(columnTitles(canvas)).toEqual(["Number", "Label", "Code", "Model"]);
+    await expect(canvas.queryByRole("button", { name: "Move Number" })).toBeNull();
+    for (const name of ["Model", "Filter Model", "Options of Model", "Number"]) {
+      const card = getComputedStyle(canvas.getByRole("button", { name }).firstElementChild!);
+      const backgrounds = ["background", "hover-background", "active-background"].map(state => card.getPropertyValue(`--fs-card-${state}-color`));
+      await expect([name, ...backgrounds]).toEqual([name, "transparent", "transparent", "transparent"]);
+    }
+
+    // Tirée par son titre, au-delà de la première : elle s'arrête juste après elle, et la liste n'est pas triée.
+    await dragColumn(userEvent, canvas.getByRole("button", { name: "Model" }), -2000);
+    await expect(args["onUpdate:headers"]).not.toHaveBeenCalled();
+    await dropColumn(userEvent);
+    await expect(args["onUpdate:headers"]).toHaveBeenCalledTimes(1);
+    await expect((args["onUpdate:headers"] as ReturnType<typeof fn>).mock.lastCall?.[0]).toMatchObject([
+      { value: "id", index: 0 }, { value: "model", index: 1 }, { value: "label", index: 2 }, { value: "code", index: 3 }
+    ]);
+    await waitFor(() => expect(columnTitles(canvas)).toEqual(["Number", "Model", "Label", "Code"]));
+    await expect(within(canvas.getAllByRole("row")[1]).getAllByRole("cell").map(cell => cell.textContent?.trim())).toEqual(["", "0", "Pump", "Device 1", "D-1"]);
+    await expect(args["onUpdate:sortBy"]).not.toHaveBeenCalled();
+
+    canvas.getByRole("button", { name: "Move Model" }).focus();
+    await userEvent.keyboard("{ArrowRight}");
+    await waitFor(() => expect(columnTitles(canvas)).toEqual(["Number", "Label", "Model", "Code"]));
+    await expect(canvas.getByRole("button", { name: "Move Model" })).toHaveFocus();
+
+    await userEvent.click(canvas.getByRole("button", { name: "Model" }));
+    await expect(args["onUpdate:sortBy"]).toHaveBeenLastCalledWith({ key: "model", order: "asc" });
+    await expect(args["onUpdate:headers"]).toHaveBeenCalledTimes(2);
+  }
+};
+
+// Les trois points d'une colonne, toujours visibles, ouvrent son menu : son tri, son filtre, et « Hide column ». Au bout de
+// l'en-tête, un œil barré compte les colonnes masquées et les réaffiche à leur place. Masquer une colonne remet son filtre à
+// zéro : il ne se voit plus. Une colonne que la liste garde (`hideable`), ou la seule affichée, ne se masque pas.
+export const HiddenColumns: Story = {
+  args: {
+    headers: [
+      { text: "Label", value: "label", index: 0, hidden: false, sortable: true, hideable: false },
+      { text: "Code", value: "code", index: 1, hidden: false, width: 160 },
+      { text: "Model", value: "model", index: 2, hidden: false, filterable: true }
+    ],
+    items: devices.slice(0, 20),
+    filters: { model: [{ value: "Pump", text: "Pump", checked: true }, { value: "Valve", text: "Valve", checked: false }] },
+    "onUpdate:headers": fn(),
+    "onUpdate:filters": fn()
+  },
+  play: async ({ canvas, canvasElement, args, userEvent }) => {
+    await canvas.findByText("Device 1");
+    const hide = async (title: string) => {
+      await userEvent.click(canvas.getByRole("button", { name: `Options of ${title}` }));
+      const menu = within(await screen.findByRole("dialog", { name: title }));
+      await userEvent.click(await untilClickable(await menu.findByRole("button", { name: "Hide column" })));
+    };
+    await expect(canvas.queryByRole("button", { name: /hidden column/ })).toBeNull();
+
+    // « Label » se trie, donc elle a son menu, mais rien n'y propose de la masquer.
+    await userEvent.click(canvas.getByRole("button", { name: "Options of Label" }));
+    const labelMenu = within(await screen.findByRole("dialog", { name: "Label" }));
+    await untilClickable(await labelMenu.findByRole("menuitemradio", { name: "From A to Z" }));
+    await expect(labelMenu.queryByRole("button", { name: "Hide column" })).toBeNull();
+    await userEvent.keyboard("{Escape}");
+
+    await hide("Model");
+    await waitFor(() => expect(columnTitles(canvas)).toEqual(["Label", "Code"]));
+    await expect(args["onUpdate:headers"]).toHaveBeenCalledTimes(1);
+    await expect(args["onUpdate:filters"]).toHaveBeenCalledTimes(1);
+    await expect((args["onUpdate:filters"] as ReturnType<typeof fn>).mock.lastCall?.[0].model.map((option: { checked: boolean }) => option.checked)).toEqual([false, false]);
+
+    // Le bouton est au bout de la table, y compris pendant qu'une colonne rétrécit : il a toute la place que les autres laissent.
+    const left = (element: Element) => Math.round(element.getBoundingClientRect().left);
+    const right = (element: Element) => Math.round(element.getBoundingClientRect().right);
+    const table = canvasElement.querySelector(".fs-virtual-table")!;
+    const scroller = canvasElement.querySelector(".fs-virtual-grid .fs-fade-out")!;
+    const code = canvas.getByRole("columnheader", { name: "Code" });
+    const eye = canvas.getByRole("button", { name: "1 hidden column(s)" });
+    const eyeColumn = eye.closest("[role=columnheader]")!;
+    await expect(right(eyeColumn)).toBe(right(table));
+    await dragColumn(userEvent, canvas.getByRole("separator", { name: "Resize Label" }), -200);
+    await expect([left(eyeColumn), right(eyeColumn)]).toEqual([right(code), right(table)]);
+    await dropColumn(userEvent);
+    await expect([left(eyeColumn), right(eyeColumn)]).toEqual([right(code), right(table)]);
+
+    // Quand la table est plus étroite que ses colonnes, il défile avec elles, juste après la dernière.
+    canvasElement.style.width = "300px";
+    await waitFor(() => expect(right(table)).toBeLessThanOrEqual(300));
+    await expect(left(eyeColumn)).toBe(right(code));
+    await expect(left(eyeColumn)).toBeGreaterThan(right(table));
+    scroller.scrollLeft = scroller.scrollWidth;
+    await waitFor(() => expect(right(eye)).toBeLessThanOrEqual(right(table)));
+    await expect(left(eyeColumn)).toBe(right(code));
+    canvasElement.style.width = "";
+
+    // Son nom n'est lu que par les lecteurs d'écran : rien ne s'affiche au survol.
+    await userEvent.hover(eye);
+    await new Promise(resolve => setTimeout(resolve, 400));
+    await expect(screen.queryByText("1 hidden column(s)")).toBeNull();
+
+    await hide("Code");
+    await waitFor(() => expect(columnTitles(canvas)).toEqual(["Label"]));
+    await userEvent.click(canvas.getByRole("button", { name: "2 hidden column(s)" }));
+    const list = within(await screen.findByRole("dialog", { name: "Hidden columns" }));
+    await userEvent.click(await untilClickable(await list.findByRole("button", { name: /^Code/ })));
+    await waitFor(() => expect(columnTitles(canvas)).toEqual(["Label", "Code"]));
+    await userEvent.click(list.getByRole("button", { name: "Show all" }));
+    await waitFor(() => expect(columnTitles(canvas)).toEqual(["Label", "Code", "Model"]));
+    await waitFor(() => expect(canvas.queryByRole("button", { name: /hidden column/ })).toBeNull());
   }
 };
 
@@ -158,17 +291,18 @@ export const ResizableColumns: Story = {
     await expect(Object.keys((args["onUpdate:columnWidths"] as ReturnType<typeof fn>).mock.lastCall?.[0] as object)).toEqual(["label", "code", "model"]);
     await expect(shownColumnWidths(canvas)).toEqual([selection, label + 100, code, model]);
 
-    // Au plus étroit, le titre finit par « … », et le filtre reste entier dans sa colonne.
+    // Au plus étroit, le titre finit par « … » s'il est long, et les boutons restent entiers dans la colonne.
     await dragColumn(userEvent, handles[2], -2000);
     await dropColumn(userEvent);
-    await expect(shownColumnWidths(canvas)).toEqual([selection, label + 100, code, 100]);
+    await expect(shownColumnWidths(canvas)).toEqual([selection, label + 100, code, 140]);
     const modelHeader = canvas.getAllByRole("columnheader")[3];
-    await expect(canvas.getByRole("button", { name: "Filter Model" }).getBoundingClientRect().right).toBeLessThan(modelHeader.getBoundingClientRect().right);
+    await expect(canvas.getByRole("button", { name: "Options of Model" }).getBoundingClientRect().right).toBeLessThan(modelHeader.getBoundingClientRect().right);
+    await expect(canvas.getByRole("button", { name: "Model" }).getBoundingClientRect().width).toBeGreaterThan(40);
 
     handles[2].focus();
     await userEvent.keyboard("{ArrowRight}{ArrowRight}{ArrowLeft}");
-    await expect(shownColumnWidths(canvas)).toEqual([selection, label + 100, code, 110]);
-    await expect(handles[2]).toHaveAttribute("aria-valuetext", "110px");
+    await expect(shownColumnWidths(canvas)).toEqual([selection, label + 100, code, 150]);
+    await expect(handles[2]).toHaveAttribute("aria-valuetext", "150px");
 
     // Changer une largeur ne trie pas la colonne.
     await expect(args["onUpdate:sortBy"]).not.toHaveBeenCalled();
@@ -628,6 +762,26 @@ export const LongFilterList: Story = {
     await expect(args["onUpdate:filters"]).toHaveBeenLastCalledWith({
       model: manyModels.map(option => option.value === "Model 500" ? { ...option, checked: true } : option)
     });
+  }
+};
+
+// Sur un écran bas, le menu d'une colonne ne dépasse pas : sa liste de valeurs rétrécit, et « Hide column » reste à portée.
+export const LowScreen: Story = {
+  args: {
+    headers: criteriaHeaders.map(header => ({ ...header, sortable: true })),
+    filters: { model: manyModels }
+  },
+  parameters: { viewport: { options: { low: { name: "Low screen", styles: { width: "1000px", height: "440px" } } } } },
+  globals: { viewport: { value: "low" } },
+  play: async ({ canvas, userEvent }) => {
+    await canvas.findByText("Device 1");
+    await userEvent.click(canvas.getByRole("button", { name: "Options of Model" }));
+    const dialog = await screen.findByRole("dialog", { name: "Model" });
+    const hide = await untilClickable(await within(dialog).findByRole("button", { name: "Hide column" }));
+    await expect(window.innerHeight).toBe(440);
+    await waitFor(() => expect(hide.getBoundingClientRect().bottom).toBeLessThanOrEqual(window.innerHeight));
+    await expect(dialog.getBoundingClientRect().top).toBeGreaterThanOrEqual(0);
+    await expect(within(dialog).getByRole("menuitemcheckbox", { name: "Model 1" })).toBeVisible();
   }
 };
 

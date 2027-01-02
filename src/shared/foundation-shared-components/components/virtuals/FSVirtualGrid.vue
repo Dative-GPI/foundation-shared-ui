@@ -27,18 +27,38 @@
       @scroll="onHeaderScroll"
     >
       <div
+        ref="headerRow"
         role="row"
         aria-rowindex="1"
         class="fs-virtual-grid__header"
         v-css-vars="columnsVars"
       >
+        <!--
+          Une colonne déplaçable se tire par tout son en-tête : un simple clic y garde son rôle (trier, ouvrir un menu).
+        -->
         <div
           v-for="(header, col) in props.columns"
-          :key="col"
+          :key="header.value"
           role="columnheader"
           :class="headerClasses[col]"
           v-bind="headerAria[col]"
+          @mousedown="onMousedownHeader"
+          @pointerdown="onPressColumn(header, $event)"
+          @pointermove="onMovePointer"
+          @pointerup="releaseMoved"
+          @pointercancel="cancelMove"
+          @click.capture="onClickHeader"
         >
+          <!-- Au clavier, les flèches la déplacent : cet élément, qui ne se voit pas, prend le focus et colore son en-tête. -->
+          <div
+            v-if="header.movable"
+            role="button"
+            tabindex="0"
+            class="fs-virtual-grid__mover"
+            :aria-label="moveLabels[col]"
+            @keydown.left.prevent="onMoveColumnBy(header.value, -1, $event)"
+            @keydown.right.prevent="onMoveColumnBy(header.value, 1, $event)"
+          />
           <slot
             name="header"
             v-bind="{ header }"
@@ -58,7 +78,7 @@
             :class="resizerClasses[col]"
             v-bind="resizerAria[col]"
             @mousedown.prevent
-            @pointerdown="onGrabColumn(header.value, $event)"
+            @pointerdown.stop="onGrabColumn(header.value, $event)"
             @pointermove="onDragColumn"
             @pointerup="release"
             @pointercancel="cancel"
@@ -86,6 +106,7 @@
         class="fs-virtual-grid__body"
       >
         <div
+          ref="rowsContainer"
           class="fs-virtual-grid__container"
           v-css-vars="columnsVars"
         >
@@ -132,19 +153,24 @@
 </template>
 
 <script lang="ts">
-import { Comment, Fragment, computed, defineComponent, h, isVNode, ref, watch, type PropType, type Slots, type StyleValue, type VNode, type VNodeArrayChildren } from "vue";
+import _ from "lodash";
+import { Comment, Fragment, computed, defineComponent, h, isVNode, nextTick, onBeforeUnmount, ref, watch, type PropType, type Slots, type StyleValue, type VNode, type VNodeArrayChildren } from "vue";
 import { useTranslations as useTranslationsProvider } from "@dative-gpi/bones-ui/composables";
 
-import { provideEagerImages, useColors, useColumnsResize, useElementPosition, useStickyOffset, useVirtualAnchor, type VirtualScrollOptions } from "@dative-gpi/foundation-shared-components/composables";
+import { provideEagerImages, useColors, useColumnsMove, useColumnsResize, useElementPosition, useStickyOffset, useVirtualAnchor, type VirtualScrollOptions } from "@dative-gpi/foundation-shared-components/composables";
 import { vCssVars } from "@dative-gpi/foundation-shared-components/directives";
 import { ColorEnum } from "@dative-gpi/foundation-shared-components/models";
-import { axisLayout, DEFAULT_COLUMN_WIDTH, growColumns, indexesInWindow, placeItems, sizeToVar, varToSize, type ColumnWidths, type VirtualGridColumn, type VirtualItemKey, type VirtualRowAttrs } from "@dative-gpi/foundation-shared-components/utils";
+import { axisLayout, DEFAULT_COLUMN_WIDTH, growColumns, indexesInWindow, placeItems, sizeToVar, varToSize, type ColumnMove, type ColumnWidths, type VirtualGridColumn, type VirtualItemKey, type VirtualRowAttrs } from "@dative-gpi/foundation-shared-components/utils";
 
 import FSFadeOut from "@dative-gpi/foundation-shared-components/components/FSFadeOut.vue";
 import FSCol from "@dative-gpi/foundation-shared-components/components/FSCol.vue";
 
 // De combien une flèche du clavier change la largeur d'une colonne, en px.
 const RESIZE_STEP = 10;
+
+// Une colonne tenue à moins de 48 px d'un bord de la partie visible fait défiler la grille, de 12 px par image.
+const SCROLL_EDGE = 48;
+const SCROLL_STEP = 12;
 
 // Un slot qui ne rend que des commentaires (un `v-if` faux) ne rend rien : la ligne affiche alors ses cellules, comme le
 // contenu par défaut d'un `<slot>`.
@@ -226,7 +252,7 @@ const FSVirtualGridRow = defineComponent({
     };
 
     const cells = (scope: object): VNode[] => props.columns.map((column, col) => h("div", {
-      key: col,
+      key: column.value,
       role: "cell",
       class: props.cellClasses[col]
     }, props.gridSlots[`cell.${column.value}`]?.(scope) ?? String(props.item?.[column.value as string] ?? "")));
@@ -339,9 +365,11 @@ export default defineComponent({
   // `update:range` : les lignes rendues (`VirtualRange`), à chaque fois qu'elles changent.
   // `resize:columns` : l'utilisateur a changé la largeur d'une colonne (`resizable`) et l'a lâchée. Les largeurs de toutes
   // les colonnes, en px (`ColumnWidths`) : le parent les donne à ses `columns`, sans `grow`, pour qu'elles y restent.
+  // `move:column` : il a déplacé une colonne (`movable`) et l'a lâchée (`ColumnMove`). Le parent change l'ordre de ses
+  // `columns` ; sinon, elle reprend sa place.
   // `click:row`, `auxclick:row` : un clic sur une ligne reçue (l'item, puis l'événement), du bouton principal ou d'un
   // autre (molette).
-  emits: ["update:range", "resize:columns", "click:row", "auxclick:row"],
+  emits: ["update:range", "resize:columns", "move:column", "click:row", "auxclick:row"],
   setup(props, { emit, slots }) {
     // Les lignes rendues d'avance, hors de l'écran, chargent leurs images tout de suite.
     provideEagerImages();
@@ -350,9 +378,12 @@ export default defineComponent({
 
     const backgrounds = getColors(ColorEnum.Background);
     const primaries = getColors(ColorEnum.Primary);
+    const lights = getColors(ColorEnum.Light);
 
     const root = ref<InstanceType<typeof FSCol> | null>(null);
     const headerViewport = ref<HTMLElement | null>(null);
+    const headerRow = ref<HTMLElement | null>(null);
+    const rowsContainer = ref<HTMLElement | null>(null);
     const container = ref<InstanceType<typeof FSFadeOut> | null>(null);
     const scrollbar = ref<InstanceType<typeof FSFadeOut> | null>(null);
     const scrollbarHeight = ref(0);
@@ -361,6 +392,11 @@ export default defineComponent({
     const scrollbarSyncedScrollLeft = ref<number | null>(null);
     // Celle où elle a laissé l'en-tête : à une autre, c'est le navigateur qui l'a fait défiler.
     const headerSyncedScrollLeft = ref(0);
+    // Le geste en cours a déplacé une colonne : le clic qui le termine n'en est pas un.
+    const ignoresClick = ref(false);
+    // L'en-tête sur lequel l'utilisateur a appuyé, et où est le pointeur depuis.
+    const pressedHeader = ref<HTMLElement | null>(null);
+    const pointerX = ref(0);
 
     const { top, scrollTop, scrollLeft, refresh, onScroll, viewportTop, viewportBottom, width } = useElementPosition(root, [".fs-fade-out", ...props.scrollableParentSelectors]);
     const stickyOffset = useStickyOffset();
@@ -369,6 +405,12 @@ export default defineComponent({
       () => Object.fromEntries(props.columns.map((column, index) => [column.value, columnsWidth.value[index]])),
       () => Object.fromEntries(props.columns.map(column => [column.value, column.minWidth ?? DEFAULT_COLUMN_WIDTH])),
       (widths: ColumnWidths) => emit("resize:columns", widths)
+    );
+    const { movedColumn, offsets, press, drag: dragMoved, release: releaseMoved, cancel: cancelMove, moveBy } = useColumnsMove(
+      () => props.columns.map((column, index) => ({ value: column.value, width: actualColumnsWidth.value[index], movable: !!column.movable })),
+      () => varToSize(props.gap),
+      () => scrollLeft.value,
+      (move: ColumnMove) => emit("move:column", move)
     );
 
     // Sans hauteur, la grille prend la hauteur de toutes ses lignes et défile avec la page ou le FSFadeOut parent. Ses
@@ -418,6 +460,9 @@ export default defineComponent({
       if (followsParentScroll.value) {
         classNames.push("fs-virtual-grid--sticky");
       }
+      if (movedColumn.value != null) {
+        classNames.push("fs-virtual-grid--moving");
+      }
       return classNames;
     });
 
@@ -459,12 +504,18 @@ export default defineComponent({
       ? [element, `${element}--${align}`]
       : [element]);
 
-    const headerClasses = computed((): string[][] => alignedClasses("fs-virtual-grid__header-cell"));
+    const headerClasses = computed((): string[][] => alignedClasses("fs-virtual-grid__header-cell")
+      .map((classNames, index) => props.columns[index].movable ? [...classNames, "fs-virtual-grid__header-cell--movable"] : classNames));
 
     const cellClasses = computed((): string[][] => alignedClasses("fs-virtual-grid__cell"));
 
-    // Le sens du tri, sur l'en-tête de la seule colonne qui trie la liste.
-    const headerAria = computed(() => props.columns.map(column => column.sort ? { "aria-sort": column.sort } : {}));
+    const moveLabels = computed((): string[] => props.columns.map(({ text, value }) => $tr("data-table.move-column", "Move {0}", text ?? value)));
+
+    // Le nom de la colonne, sans celui des commandes de son en-tête, et le sens du tri, sur la seule qui trie la liste.
+    const headerAria = computed(() => props.columns.map(({ text, sort }) => ({
+      ...(text ? { "aria-label": text } : null),
+      ...(sort ? { "aria-sort": sort } : null)
+    })));
 
     const columnsWidth = computed((): number[] => growColumns(props.columns.map(column => ({
       width: varToSize(column.width || DEFAULT_COLUMN_WIDTH),
@@ -472,8 +523,13 @@ export default defineComponent({
       grow: !!column.grow
     })), width.value - (props.columns.length - 1) * varToSize(props.gap)));
 
-    // Les largeurs à l'écran : celles des colonnes, ou celles du redimensionnement en cours.
-    const actualColumnsWidth = computed((): number[] => props.columns.map(column => actualWidths.value[column.value]));
+    // Les largeurs à l'écran : celles des colonnes, ou celles du redimensionnement en cours. Une colonne `fill` a la place que les
+    // autres laissent.
+    const actualColumnsWidth = computed((): number[] => {
+      const widths = props.columns.map(column => column.fill ? 0 : actualWidths.value[column.value]);
+      const freeWidth = width.value - _.sum(widths) - (widths.length - 1) * varToSize(props.gap);
+      return props.columns.map((column, index) => column.fill ? Math.max(varToSize(column.width || DEFAULT_COLUMN_WIDTH), freeWidth) : widths[index]);
+    });
 
     const totalWidth = computed((): number => actualColumnsWidth.value.reduce((acc, size) => acc + size, 0) + Math.max(0, props.columns.length - 1) * varToSize(props.gap));
 
@@ -485,7 +541,9 @@ export default defineComponent({
       "--fs-virtual-grid-gap": sizeToVar(props.gap),
       "--fs-virtual-grid-height": sizeToVar(rowsHeight.value),
       "--fs-virtual-grid-header-background-color": backgrounds.base,
-      "--fs-virtual-grid-resizer-color": primaries.base
+      "--fs-virtual-grid-resizer-color": primaries.base,
+      "--fs-virtual-grid-hovered-color": lights.base,
+      "--fs-virtual-grid-held-color": primaries.light
     }));
 
     const resizerClasses = computed((): string[][] => props.columns.map(column => column.value === resizedColumn.value
@@ -597,6 +655,98 @@ export default defineComponent({
       drag(event.clientX);
     };
 
+    // Pendant un déplacement, chaque cellule s'écarte de sa place avec sa colonne. Écrit sur les cellules elles-mêmes, à chaque
+    // mouvement du pointeur : ni rendu des lignes, ni nouveau calcul du style de tout leur contenu (0,8 ms par image au lieu de
+    // 10,6 avec des variables CSS sur la grille, pour 42 lignes d'équipements).
+    const placeCells = (): void => {
+      const held = props.columns.findIndex(column => column.value === movedColumn.value);
+      const place = (row: Element, cellClass: string): void => Array.from(row.children).forEach((cell, index) => {
+        // Un séparateur de groupe ou une ligne pas encore reçue n'a pas les cellules des colonnes : il reste en place.
+        if (cell instanceof HTMLElement && cell.classList.contains(cellClass)) {
+          const offset = offsets.value?.[index] ?? 0;
+          cell.style.transform = offset === 0 ? "" : `translateX(${offset}px)`;
+          cell.classList.toggle(`${cellClass}--held`, index === held);
+        }
+      });
+      if (headerRow.value) {
+        place(headerRow.value, "fs-virtual-grid__header-cell");
+      }
+      Array.from(rowsContainer.value?.children ?? []).forEach(row => place(row, "fs-virtual-grid__cell"));
+    };
+
+    // Au bouton principal, sur l'en-tête d'une colonne déplaçable.
+    const onPressColumn = (column: VirtualGridColumn, event: PointerEvent): void => {
+      ignoresClick.value = false;
+      if (column.movable && event.button === 0) {
+        pressedHeader.value = event.currentTarget as HTMLElement;
+        press(column.value, event.clientX);
+      }
+    };
+
+    // Une fois la colonne tenue, son en-tête garde le pointeur jusqu'à ce qu'il soit relâché : le geste continue hors de
+    // l'en-tête. Pas avant : un clic irait à l'en-tête, et non au bouton sous le pointeur.
+    const onMovePointer = (event: PointerEvent): void => {
+      // Relâché hors de l'en-tête avant que la colonne bouge : il ne l'a pas su.
+      if (event.buttons === 0) {
+        cancelMove();
+        return;
+      }
+      const wasMoving = movedColumn.value != null;
+      pointerX.value = event.clientX;
+      dragMoved(event.clientX);
+      if (!wasMoving && movedColumn.value != null) {
+        ignoresClick.value = true;
+        pressedHeader.value?.setPointerCapture(event.pointerId);
+        scrollAtEdges();
+      }
+    };
+
+    // Tant que la colonne est tenue contre un bord, la grille défile de ce côté : elle atteint celles qui ne se voient pas.
+    const scrollAtEdges = (): void => {
+      if (movedColumn.value == null || !container.value) {
+        return;
+      }
+      const scroller = container.value.$el as HTMLElement;
+      const { left, right } = scroller.getBoundingClientRect();
+      if (pointerX.value > right - SCROLL_EDGE) {
+        scroller.scrollLeft += SCROLL_STEP;
+      }
+      else if (pointerX.value < left + SCROLL_EDGE) {
+        scroller.scrollLeft -= SCROLL_STEP;
+      }
+      requestAnimationFrame(scrollAtEdges);
+    };
+
+    const onClickHeader = (event: MouseEvent): void => {
+      if (ignoresClick.value) {
+        ignoresClick.value = false;
+        event.stopPropagation();
+        event.preventDefault();
+      }
+    };
+
+    // Tirer un en-tête ne sélectionne pas de texte. Un bouton garde ce qu'il fait de l'appui (prendre le focus).
+    const onMousedownHeader = (event: MouseEvent): void => {
+      if (!(event.target as Element).closest("button")) {
+        event.preventDefault();
+      }
+    };
+
+    // Le focus reste sur la colonne, pour la déplacer encore.
+    const onMoveColumnBy = async (column: string, step: -1 | 1, event: KeyboardEvent): Promise<void> => {
+      const mover = event.currentTarget as HTMLElement;
+      moveBy(column, step);
+      await nextTick();
+      mover.focus();
+    };
+
+    const onEscape = (event: KeyboardEvent): void => {
+      if (event.key === "Escape") {
+        event.stopPropagation();
+        cancelMove();
+      }
+    };
+
     const onNarrowColumn = (column: string): void => {
       resizeBy(column, -RESIZE_STEP);
     };
@@ -613,8 +763,28 @@ export default defineComponent({
       emit("auxclick:row", item, event);
     };
 
+    onBeforeUnmount(() => window.removeEventListener("keydown", onEscape, true));
+
     // Après le rendu : la barre est affichée ou masquée, et mesurable.
     watch([width, totalHeight, horizontalOverflow], measureScrollbar, { flush: "post" });
+
+    // Après le rendu aussi : les lignes qui viennent d'entrer suivent le déplacement en cours, et une colonne lâchée est déjà à sa
+    // nouvelle place.
+    watch([offsets, renderedItems], (_value, [formerOffsets]) => {
+      if (offsets.value || formerOffsets) {
+        placeCells();
+      }
+    }, { flush: "post" });
+
+    // Échap abandonne le déplacement, où que soit le focus, sans rien fermer d'autre.
+    watch(movedColumn, (column) => {
+      if (column != null) {
+        window.addEventListener("keydown", onEscape, true);
+      }
+      else {
+        window.removeEventListener("keydown", onEscape, true);
+      }
+    });
 
     // Les deux bornes sont comparées : un défilement de quelques pixels, qui rend les mêmes lignes, ne lève rien.
     watch([renderedFirst, renderedEnd], ([first, end]) => emit("update:range", { first, end }));
@@ -623,6 +793,8 @@ export default defineComponent({
       props,
       root,
       headerViewport,
+      headerRow,
+      rowsContainer,
       container,
       scrollbar,
       anchor,
@@ -644,6 +816,7 @@ export default defineComponent({
       cellClasses,
       resizerClasses,
       resizerAria,
+      moveLabels,
       columnsVars,
       containerStyle,
       release,
@@ -653,6 +826,13 @@ export default defineComponent({
       onHeaderScroll,
       onScrollerScroll,
       onScrollbarScroll,
+      releaseMoved,
+      cancelMove,
+      onMousedownHeader,
+      onPressColumn,
+      onMovePointer,
+      onClickHeader,
+      onMoveColumnBy,
       onGrabColumn,
       onDragColumn,
       onNarrowColumn,

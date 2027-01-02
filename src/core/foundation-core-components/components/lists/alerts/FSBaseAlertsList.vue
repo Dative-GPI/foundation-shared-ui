@@ -283,7 +283,7 @@ import { useTranslations as useTranslationsProvider } from "@dative-gpi/bones-ui
 import { AlertStatus, Criticity } from "@dative-gpi/foundation-shared-domain/enums";
 import { useDateFormat } from "@dative-gpi/foundation-shared-services/composables";
 import { ColorEnum, type FSDataTableColumn } from "@dative-gpi/foundation-shared-components/models";
-import { TABLE_ICON_COLUMN_WIDTH, TABLE_IMAGE_COLUMN_WIDTH } from "@dative-gpi/foundation-shared-components/utils";
+import { TABLE_ICON_COLUMN_WIDTH } from "@dative-gpi/foundation-shared-components/utils";
 import { useClientTable, useColors } from "@dative-gpi/foundation-shared-components/composables";
 import { AlertTools } from "@dative-gpi/foundation-shared-components/tools";
 
@@ -420,16 +420,19 @@ export default defineComponent({
       onUpdateSearch, onUpdateFilters, onUpdateSortBy, selectAll
     } = useClientTable(orderedAlerts, fetching, () => headers.value);
 
-    // La criticité et l'image de l'équipement n'ont que leur icône dans l'en-tête, comme dans leurs cellules.
+    // La criticité et l'image de l'équipement n'ont que leur icône dans l'en-tête, comme dans leurs cellules. La criticité reste
+    // en tête ; le nom de l'alerte et son acquittement ne se masquent pas.
     const headersOptions = computed((): Record<string, Partial<FSDataTableColumn>> => ({
       criticity: {
         width: TABLE_ICON_COLUMN_WIDTH,
         align: "center",
         icon: "mdi-alert-circle-outline",
+        movable: false,
         searchable: false,
         fixedFilters: CRITICITIES.map(criticity => ({ value: criticity, text: AlertTools.criticityLabel(criticity) })),
         methodFilter: (value: Criticity, item: Criticity) => value === item
       },
+      label: { hideable: false },
       currentStatus: {
         searchable: false,
         fixedFilters: STATUSES.map(status => ({ value: status, text: AlertTools.statusLabel(status) })),
@@ -438,6 +441,7 @@ export default defineComponent({
       acknowledged: {
         width: ACKNOWLEDGED_COLUMN_WIDTH,
         icon: "mdi-checkbox-marked-outline",
+        hideable: false,
         searchable: false,
         fixedFilters: [
           { value: true, text: $tr("entity.alert.acknowledged", "Acknowledged") },
@@ -447,7 +451,7 @@ export default defineComponent({
       },
       deviceOrganisationImageId: {
         ...RAW_COLUMN,
-        width: TABLE_IMAGE_COLUMN_WIDTH,
+        width: TABLE_ICON_COLUMN_WIDTH,
         align: "center",
         icon: "mdi-panorama-variant-outline"
       },

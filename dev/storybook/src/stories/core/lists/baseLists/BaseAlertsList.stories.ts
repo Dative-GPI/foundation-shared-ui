@@ -133,6 +133,33 @@ export const ToAcknowledge: Story = {
   }
 };
 
+// La criticité reste en tête de la table. Le nom de l'alerte et son acquittement ne se masquent pas ; les autres colonnes, si.
+export const Columns: Story = {
+  render,
+  args: LAST_DAY,
+  play: async ({ canvas, canvasElement, userEvent }) => {
+    await waitForRows(canvasElement);
+    const titles = () => canvas.getAllByRole("columnheader").map(header => header.getAttribute("aria-label")).filter(title => title != null);
+    await expect(titles()).toEqual(["Criticity", "Type", "Date", "Device", "Status", "Acknowledged"]);
+    await expect(canvas.queryByRole("button", { name: "Move Criticity" })).toBeNull();
+    canvas.getByRole("button", { name: "Move Type" }).focus();
+    await userEvent.keyboard("{ArrowLeft}{ArrowRight}");
+    await waitFor(() => expect(titles()).toEqual(["Criticity", "Date", "Type", "Device", "Status", "Acknowledged"]));
+    // La table garde l'ordre en mémoire, pour les stories suivantes aussi : la colonne revient à sa place.
+    await userEvent.keyboard("{ArrowLeft}");
+    await waitFor(() => expect(titles()).toEqual(["Criticity", "Type", "Date", "Device", "Status", "Acknowledged"]));
+
+    for (const [button, column, hideable] of [["Options of Type", "Type", false], ["Acknowledged", "Acknowledged", false], ["Options of Device", "Device", true]] as const) {
+      await userEvent.click(canvas.getByRole("button", { name: button }));
+      const menu = within(await screen.findByRole("dialog", { name: column }));
+      await untilClickable(await menu.findByRole("menuitemradio", { name: "From A to Z" }));
+      await expect(menu.queryAllByRole("button", { name: "Hide column" })).toHaveLength(hideable ? 1 : 0);
+      await userEvent.keyboard("{Escape}");
+      await waitFor(() => expect(screen.queryByRole("dialog", { name: column })).toBeNull());
+    }
+  }
+};
+
 // Sans le droit d'acquitter, l'état remplace le bouton.
 export const NotAllowed: Story = {
   render,

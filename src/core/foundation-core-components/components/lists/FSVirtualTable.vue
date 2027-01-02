@@ -12,6 +12,7 @@
     v-bind="virtualTableUIProps"
     v-on="virtualTableUIListeners"
     @update:mode="onUpdateMode"
+    @update:headers="onUpdateHeaders"
     @update:columnWidths="onUpdateColumnWidths"
   >
     <template
@@ -42,16 +43,15 @@ import FSVirtualTableUI from "@dative-gpi/foundation-shared-components/component
 
 // Les colonnes, leur largeur et le mode viennent de la configuration de l'utilisateur : la table les tient.
 const virtualTableUIForwardedProps = omitProps(virtualTableUIPropsDefinition, ["headers", "columnWidths", "mode"]);
-const virtualTableUIForwardedEmits = omitEmits(virtualTableUIEmitsDefinition, ["update:columnWidths", "update:mode"]);
+const virtualTableUIForwardedEmits = omitEmits(virtualTableUIEmitsDefinition, ["update:headers", "update:columnWidths", "update:mode"]);
 
 // Un tri sans colonne n'en est pas un : la configuration enregistrée l'écrit `{ key: null, order: null }`.
 const savedOrder = (order: FSDataTableOrder | null): FSDataTableOrder | null => order?.key != null && order.order != null ? order : null;
 
 // La table d'une liste (D21) : `FSVirtualTableUI`, avec la configuration de l'utilisateur (`tableCode`), qu'elle charge
-// et enregistre comme `FSDataTable` : colonnes masquées et leur ordre, tri, tableau ou tuiles. La table ne propose pas,
-// pour le moment, de masquer ni de déplacer une colonne (D38) : la configuration enregistrée est lue telle quelle. Les
-// largeurs que l'utilisateur donne aux colonnes sont gardées en mémoire (`useTables`), donc jusqu'au rechargement de la
-// page : le serveur n'a pas encore de champ pour elles (https://www.wrike.com/open.htm?id=4634188495).
+// et enregistre comme `FSDataTable` : ordre des colonnes et celles qu'il masque, tri, tableau ou tuiles. Les largeurs qu'il
+// donne aux colonnes sont gardées en mémoire (`useTables`), donc jusqu'au rechargement de la page : le serveur n'a pas encore
+// de champ pour elles (https://www.wrike.com/open.htm?id=4634188495).
 // La liste charge les lignes, les cherche, les filtre, les trie et les groupe ; la table lui donne ses colonnes et son tri
 // enregistré.
 export default defineComponent({
@@ -142,6 +142,15 @@ export default defineComponent({
       }
     };
 
+    // La table rend ses colonnes avec les options de la liste (`headersOptions`), qui ne sont pas à l'utilisateur : la
+    // configuration n'en prend que la place, et si elles sont masquées.
+    const onUpdateHeaders = (value: FSDataTableColumn[]): void => {
+      if (table.value) {
+        table.value.headers = [...table.value.headers, ..._.differenceBy(props.extraHeaders, table.value.headers, "value")]
+          .map(header => ({ ...header, ..._.pick(_.find(value, { value: header.value }), ["index", "hidden"]) }));
+      }
+    };
+
     const onUpdateColumnWidths = (value: ColumnWidths): void => {
       if (table.value) {
         table.value.columnWidths = value;
@@ -202,6 +211,7 @@ export default defineComponent({
       virtualTableUIListeners,
       scrollToIndex,
       onUpdateMode,
+      onUpdateHeaders,
       onUpdateColumnWidths
     };
   }

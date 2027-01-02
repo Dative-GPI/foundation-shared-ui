@@ -76,9 +76,13 @@
     display: flex;
     flex: 1 1 auto;
     align-items: center;
-    justify-content: space-between;
-    gap: 8px;
+    gap: 4px;
     min-width: 0;
+}
+
+// Le titre prend la place libre : l'entonnoir et les trois points sont au bout de la colonne.
+.fs-virtual-table__header > .fs-virtual-table__header-title {
+    flex: 1 1 auto;
 }
 
 // Dans une colonne étroite, le titre rétrécit (« … ») ; l'icône de son tri et son filtre restent entiers.
@@ -91,6 +95,26 @@
 .fs-virtual-table__header > .fs-card-wrapper,
 .fs-virtual-table__header .v-icon {
     flex: none;
+}
+
+// Un bouton de l'en-tête n'a pas de fond à lui, même survolé : on voit celui de sa colonne, gris au survol, bleu pendant un
+// déplacement. Survolé, sa marque grise (entonnoir, flèches du tri, points, chevron) fonce.
+.fs-table-header-button > .fs-card {
+    --fs-card-background-color: transparent;
+    --fs-card-border-color: transparent;
+    --fs-card-hover-background-color: transparent;
+    --fs-card-hover-border-color: transparent;
+    --fs-card-active-background-color: transparent;
+    --fs-card-active-border-color: transparent;
+}
+
+.fs-table-header-button:hover .fs-table-header-button__mark {
+    color: var(--fs-virtual-table-secondary-text-color) !important;
+}
+
+// Une cellule de la colonne qu'on déplace passe au-dessus des autres : elle a le fond de sa ligne.
+.fs-virtual-table .fs-virtual-grid__cell--held {
+    background-color: var(--fs-virtual-table-row-color, var(--fs-virtual-table-background-color));
 }
 
 // Tout est sélectionné : le message remplace l'en-tête des colonnes et déborde sur les suivantes, vides, sans leurs traits
@@ -115,13 +139,14 @@
     background-color: var(--fs-virtual-table-row-color, var(--fs-virtual-table-background-color));
 }
 
-// Une ligne marquée : un trait épais à gauche, continu d'une ligne à la suivante.
+// Une ligne marquée : un trait épais à gauche, continu d'une ligne à la suivante, au-dessus d'une colonne qu'on y déplace.
 .fs-virtual-table__row--marked::before {
     content: "";
     position: absolute;
     top: 0;
     bottom: -1px;
     left: 0;
+    z-index: 2;
     width: 4px;
     background-color: var(--fs-virtual-table-row-marker-color);
 }
@@ -190,11 +215,14 @@
 }
 
 // Les menus : filtre d'une colonne, filtres de la table, tri des tuiles.
+// Un menu ne dépasse jamais l'écran, à la marge que Vuetify laisse autour (12 px) : sur un écran trop bas, sa liste de valeurs
+// rétrécit d'abord, puis il défile.
 .fs-table-menu {
     display: flex;
     flex-direction: column;
     gap: 16px;
-    flex: none;
+    max-height: calc(100vh - 24px);
+    overflow-y: auto;
     width: 393px;
     padding: 16px 16px 24px;
     border: 1px solid var(--fs-virtual-table-strong-border-color);
@@ -202,6 +230,24 @@
     color: var(--fs-virtual-table-text-color);
     background-color: var(--fs-virtual-table-background-color);
     box-shadow: 0 3px 12px 0 rgba(0, 0, 0, 0.11);
+}
+
+// Un menu sans valeurs à cocher : des actions, ou la liste des colonnes masquées.
+.fs-table-menu--narrow {
+    width: 256px;
+    padding: 16px;
+}
+
+// Ce que fait une action, au bout de sa ligne : au survol ou au clavier seulement, sans déplacer son nom.
+.fs-table-menu__hint {
+    flex: none;
+    margin-left: auto;
+    opacity: 0;
+}
+
+.fs-table-menu__item:hover .fs-table-menu__hint,
+.fs-table-menu__item:focus-visible .fs-table-menu__hint {
+    opacity: 1;
 }
 
 .fs-table-menu__title {
@@ -212,9 +258,16 @@
     min-height: 24px;
 }
 
-// La liste des valeurs (FSVirtualCol, qui défile seule) garde sa hauteur dans la colonne du menu.
-.fs-table-menu__options {
+// Sa hauteur est celle de son contenu : plus précis que la règle de `FSCol`, qui le ferait s'étirer à partir de zéro.
+.fs-table-menu.fs-col,
+.fs-table-menu > * {
     flex: none;
+}
+
+// La liste des valeurs (FSVirtualCol, qui défile seule), jusqu'à deux valeurs. Sa hauteur (`FSCol`) quand elle en a moins.
+.fs-table-menu > .fs-table-menu__options {
+    flex: 0 1 auto;
+    min-height: min(80px, var(--fs-col-height));
 }
 
 // Le lien du titre d'un menu (« Select all », « Clear filters ») garde sa largeur : c'est le titre qui rétrécit.
