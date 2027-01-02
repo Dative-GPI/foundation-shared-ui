@@ -1,6 +1,7 @@
 <template>
   <FSMenu
     :closeOnContentClick="false"
+    :lazy="true"
     v-model="menu"
     location="bottom center"
   >

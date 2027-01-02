@@ -26,6 +26,8 @@ import VirtualColReactiveSize from "./examples/VirtualColReactiveSize.vue";
 import VirtualColReactiveSizeSource from "./examples/VirtualColReactiveSize.vue?raw";
 import VirtualColNested from "./examples/VirtualColNested.vue";
 import VirtualColNestedSource from "./examples/VirtualColNested.vue?raw";
+import VirtualColInScaledParent from "./examples/VirtualColInScaledParent.vue";
+import VirtualColInScaledParentSource from "./examples/VirtualColInScaledParent.vue?raw";
 
 const items = Array.from({ length: 500 }, (_, index) => ({
   id: index.toString(),
@@ -153,5 +155,17 @@ export const ReactiveSize: Story = {
 
     await waitFor(() => expect(cardOf("Item 1").getBoundingClientRect().height).toBe(100));
     await expect(cardOf("Item 2").getBoundingClientRect().top).toBe(nextTop + 50);
+  }
+};
+
+// Avec une hauteur, la liste rend ce qui tient dans sa propre boîte, même mesurée dans un parent réduit par un zoom (un
+// menu pendant son animation d'ouverture) : 320 px de hauteur, 44 px par item, il en faut au moins 8.
+export const InScaledParent: Story = {
+  render: renderExample(VirtualColInScaledParent),
+  parameters: { controls: { disable: true }, docs: { source: { code: VirtualColInScaledParentSource } } },
+  play: async ({ canvas, canvasElement }) => {
+    await canvas.findByText("Item 1");
+    await new Promise(resolve => setTimeout(resolve, 300));
+    await expect(canvasElement.querySelectorAll(".fs-virtual-col__item").length).toBeGreaterThanOrEqual(8);
   }
 };

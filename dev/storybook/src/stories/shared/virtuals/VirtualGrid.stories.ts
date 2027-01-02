@@ -84,7 +84,9 @@ const checkStickyStage = async (
   await expect(gap(header.getBoundingClientRect().top, visibleArea().top)).toBeLessThanOrEqual(1);
   await expect(gap(scrollbar.getBoundingClientRect().bottom, visibleArea().bottom)).toBeLessThanOrEqual(1);
   await waitFor(() => expect(misplacedRows()).toEqual([]));
-  await expect(rendersDownToVisibleBottom(stage, rows())).toBe(true);
+  // Le navigateur déplace les lignes tout de suite ; celles qui entrent dans la partie visible se rendent à l'événement
+  // `scroll`, jusqu'en bas de celle-ci.
+  await waitFor(() => expect(rows().some(row => row.getBoundingClientRect().bottom >= visibleArea().bottom - 1)).toBe(true));
 
   scrollbar.scrollLeft = 300;
   await waitFor(() => expect(stage.scrollLeft).toBe(300));
@@ -177,6 +179,16 @@ export const InEntityView: Story = {
 
     await userEvent.click(canvas.getByRole("button", { name: "Remove" }));
     await waitFor(() => expect(rendersDownToVisibleBottom(list, items())).toBe(true));
+
+    // La vue défile au-delà du haut de la liste : l'en-tête reste visible sous le titre collé, que la vue lui donne.
+    const view = canvasElement.querySelector(".fs-fade-out") as HTMLElement;
+    view.scrollTop = list.offsetTop + 2000;
+    const header = list.querySelector(".fs-virtual-grid__header") as HTMLElement;
+    await waitFor(() => {
+      const rect = header.getBoundingClientRect();
+      const shown = document.elementFromPoint(rect.left + 10, rect.top + rect.height / 2);
+      expect(header.contains(shown)).toBe(true);
+    });
   }
 };
 

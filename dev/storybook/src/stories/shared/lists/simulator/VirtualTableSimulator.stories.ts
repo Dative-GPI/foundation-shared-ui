@@ -21,7 +21,8 @@ export default meta;
 
 type Story = StoryObj<typeof meta>;
 
-// Le nombre de lignes, de 40 px chacune, auquel correspond la barre de défilement (en-tête compris).
+// Le nombre de lignes, de 40 px chacune, auquel correspond la barre de défilement : l'en-tête, qui ne défile pas, n'y est
+// pas.
 const scrollableRows = (row: Element) => Math.floor(verticalScroller(row).scrollHeight / 40);
 
 const nextFrame = () => new Promise(resolve => requestAnimationFrame(resolve));
@@ -68,7 +69,7 @@ export const FrontMode: Story = {
     await expect(table).toHaveAttribute("aria-busy", "false");
     await expect(table).toHaveAttribute("aria-rowcount", "2001");
     await expect(canvas.getAllByRole("row").length).toBeLessThan(60);
-    await expect(scrollableRows(firstRow)).toBe(2001);
+    await expect(scrollableRows(firstRow)).toBe(2000);
 
     await userEvent.click(canvas.getByRole("button", { name: "Go to the last row" }));
     await expect(await canvas.findByText("Device 2000")).toBeVisible();
@@ -93,7 +94,7 @@ export const ServerMode: Story = {
     await expect(log).toHaveTextContent("GET ?skip=0&take=200: 200 rows");
     await expect(log).toHaveTextContent("GET /count: waiting");
     await waitFor(() => expect(canvas.getByRole("table")).toHaveAttribute("aria-rowcount", "50001"));
-    await expect(scrollableRows(firstRow)).toBe(50001);
+    await expect(scrollableRows(firstRow)).toBe(50000);
 
     // À la fin : une seule requête, pour les dernières lignes et celles d'avant. Elles ont déjà leur place, et s'affichent
     // à la réponse.
@@ -292,7 +293,7 @@ export const ServerSearch: Story = {
     await expect(table).toHaveAttribute("aria-busy", "false");
     const firstRow = await canvas.findByText("Device 12");
     await expect(firstRow).toBeVisible();
-    await expect(scrollableRows(firstRow)).toBe(1112);
+    await expect(scrollableRows(firstRow)).toBe(1111);
     // Une seule recherche pour toute la frappe : ses lignes et leur nombre.
     await expect(log.textContent?.match(/search=/g)).toHaveLength(2);
   }
@@ -489,8 +490,8 @@ export const SavedConfiguration: Story = {
   }
 };
 
-// Le filtre d'une colonne et le bouton « Filtrer » : cocher une valeur n'affiche qu'elle, rappelée sous la recherche, où
-// on peut la retirer ; rien de coché, tout est affiché (D38). Dans les deux modes, sans requête de plus en mode front.
+// En tableau, l'entonnoir d'une colonne filtre et compte ses valeurs cochées. En tuiles, le bouton « Filter » et le
+// rappel sous la recherche les remplacent. Rien de coché, tout est affiché (D38). Aucune requête de plus en mode front.
 export const FilterMenus: Story = {
   play: async ({ canvas, userEvent }) => {
     const table = await canvas.findByRole("table");
@@ -498,21 +499,23 @@ export const FilterMenus: Story = {
     await canvas.findByText("Device 1");
     await checkInFilter(canvas, userEvent, "Manufacturer", "DCorp");
     await waitFor(() => expect(rowCount()).toBeLessThan(2001));
-    const dcorp = rowCount();
-    await expect(canvas.getByRole("button", { name: "Remove DCorp" })).toBeVisible();
+    await expect(canvas.getByRole("button", { name: "Filter Manufacturer" })).toHaveTextContent("1");
+    await expect(canvas.queryByRole("button", { name: "Remove DCorp" })).toBeNull();
 
-    // Le bouton « Filtrer » : les colonnes, puis les valeurs de l'une d'elles.
+    // En tuiles : le rappel, puis le bouton « Filter », les colonnes, puis les valeurs de l'une d'elles.
+    await clickOn(canvas, userEvent, "Tiles");
+    await expect(await canvas.findByRole("button", { name: "Remove DCorp" })).toBeVisible();
     await userEvent.click(canvas.getByRole("button", { name: /^Filter( \d+)?$/ }));
-    await userEvent.click(await untilClickable(within(await screen.findByRole("dialog", { name: "Filter the content" })).getByRole("button", { name: /^Model/ })));
+    await userEvent.click(await untilClickable(await within(await screen.findByRole("dialog", { name: "Filter the content" })).findByRole("button", { name: /^Model/ })));
     await userEvent.click(await untilClickable(await screen.findByRole("menuitemcheckbox", { name: "Model 1" })));
     await userEvent.keyboard("{Escape}");
-    await waitFor(() => expect(rowCount()).toBeLessThan(dcorp));
+    await expect(await canvas.findByRole("button", { name: "Remove Model 1" })).toBeVisible();
 
-    // Retirer DCorp garde Model 1, la moitié des équipements.
     await clickOn(canvas, userEvent, "Remove DCorp");
-    await waitFor(() => expect(table).toHaveAttribute("aria-rowcount", "1001"));
     await clickOn(canvas, userEvent, "Clear filters");
-    await waitFor(() => expect(table).toHaveAttribute("aria-rowcount", "2001"));
+    await waitFor(() => expect(canvas.queryByRole("button", { name: "Clear filters" })).toBeNull());
+    await clickOn(canvas, userEvent, "Table");
+    await waitFor(() => expect(canvas.getByRole("table")).toHaveAttribute("aria-rowcount", "2001"));
     await expect(canvas.getByText("Requests: 1")).toBeVisible();
   }
 };

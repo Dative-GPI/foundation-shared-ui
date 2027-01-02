@@ -233,6 +233,37 @@
         :clickable="true"
       />
     </FSRow>
+    <FSDivider />
+    <FSText>
+      {{ $tr("ui.examples.padding-and-border-color", "Padding and border color") }}
+    </FSText>
+    <FSRow
+      gap="10px"
+      :wrap="false"
+    >
+      <FSChip
+        appendIcon="mdi-close"
+        padding="0 8px 0 16px"
+        :color="ColorEnum.Light"
+        :label="$tr('ui.examples.less-padding-next-to-the-icon', 'Less padding next to the icon')"
+        :clickable="true"
+      />
+      <FSChip
+        padding="0 8px"
+        label="+2"
+        :color="ColorEnum.Light"
+        :clickable="false"
+      />
+      <FSChip
+        prependIcon="mdi-close"
+        padding="0 16px 0 8px"
+        variant="background"
+        :color="ColorEnum.Light"
+        :borderColor="ColorEnum.Dark"
+        :label="$tr('ui.examples.dark-border', 'Dark border')"
+        :clickable="true"
+      />
+    </FSRow>
   </FSCol>
 </template>
 

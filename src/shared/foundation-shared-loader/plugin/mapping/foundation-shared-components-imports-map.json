@@ -474,6 +474,9 @@
         "FSFilterButton": {
             "from": "@dative-gpi/foundation-shared-components/components/lists/FSFilterButton.vue"
         },
+        "FSTableColumnMenu": {
+            "from": "@dative-gpi/foundation-shared-components/components/lists/FSTableColumnMenu.vue"
+        },
         "FSDraggable": {
             "from": "@dative-gpi/foundation-shared-components/components/lists/FSDraggable.vue"
         },
@@ -485,6 +488,9 @@
         },
         "FSHiddenButton": {
             "from": "@dative-gpi/foundation-shared-components/components/lists/FSHiddenButton.vue"
+        },
+        "FSTableMenuChoices": {
+            "from": "@dative-gpi/foundation-shared-components/components/lists/FSTableMenuChoices.vue"
         },
         "FSTableFilterMenu": {
             "from": "@dative-gpi/foundation-shared-components/components/lists/FSTableFilterMenu.vue"

@@ -1,8 +1,9 @@
 <template>
   <FSCard
     class="fs-chip"
-    padding="2px 20px"
+    :padding="props.padding"
     :borderRadius="50"
+    :borderColor="props.borderColor"
     :color="props.color"
     :variant="props.variant"
     :height="props.height"
@@ -92,6 +93,12 @@ export default defineComponent({
       required: false,
       default: () => [24, 20]
     },
+    // L'espace entre le bord du chip et son contenu : moins du côté d'une icône, par exemple (« 0 8px 0 16px »).
+    padding: {
+      type: [Array, String, Number] as PropType<string[] | number[] | string | number | null>,
+      required: false,
+      default: "2px 20px"
+    },
     variant: {
       type: String as PropType<CardVariant>,
       required: false,
@@ -101,6 +108,13 @@ export default defineComponent({
       type: [Array, String] as PropType<ColorBase | ColorBase[]>,
       required: false,
       default: ColorEnum.Primary
+    },
+    // La couleur du contour ; sans elle, celle de la variante. FSCard l'ignore pour un chip `standard` cliquable en
+    // Light ou Dark, qui garde le gris de ses boutons.
+    borderColor: {
+      type: String as PropType<ColorBase | null>,
+      required: false,
+      default: null
     },
     align: {
       type: String as PropType<"top-left" | "top-center" | "top-right" | "center-left" | "center-center" | "center-right" | "bottom-left" | "bottom-center" | "bottom-right">,

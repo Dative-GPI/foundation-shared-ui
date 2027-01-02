@@ -182,6 +182,7 @@ describe("bundle contents", () => {
       "shared/foundation-shared-components/composables/useDebounce.ts",
       "shared/foundation-shared-components/composables/useRules.ts",
       "shared/foundation-shared-components/composables/useSlots.ts",
+      "shared/foundation-shared-components/composables/useStickyOffset.ts",
       "shared/foundation-shared-components/composables/useTextFonts.ts",
       "shared/foundation-shared-components/models/colors.ts",
       "shared/foundation-shared-components/models/variants.ts",

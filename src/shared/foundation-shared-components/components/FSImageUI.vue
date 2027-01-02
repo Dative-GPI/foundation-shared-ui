@@ -7,14 +7,17 @@
     :cover="props.cover"
     :src="realSource"
     :style="style"
+    :eager="inVirtualList"
+    :transition="transition"
     @error="$emit('error')"
     v-bind="$attrs"
   >
+    <!-- Fourni vide, ce slot serait quand même affiché pendant le chargement, puis retiré avec une transition. -->
     <template
+      v-if="props.loading"
       #placeholder
     >
       <FSLoader
-        v-if="props.loading"
         class="fs-image-load"
         height="100%"
         width="100%"
@@ -39,13 +42,18 @@
 </template>
 
 <script lang="ts">
-import { computed, defineComponent, type PropType, ref, type StyleValue, watch } from "vue";
+import { computed, defineComponent, type FunctionalComponent, type PropType, ref, type StyleValue, watch } from "vue";
 import { decode, isBlurhashValid } from "blurhash";
 
 import { sizeToVar, varToSize } from "@dative-gpi/foundation-shared-components/utils";
+import { useEagerImages } from "@dative-gpi/foundation-shared-components/composables/useEagerImages";
 import { type ImageDetails } from "@dative-gpi/foundation-shared-domain/models";
 
 import FSLoader from "./FSLoader.vue";
+
+// Rend l'image telle quelle. Avec `transition: false`, `v-img` garde une `<Transition>` autour de l'image et de son
+// placeholder : dans une liste virtuelle, chaque ligne montée en paierait les classes et une mise en page forcée.
+const WithoutTransition: FunctionalComponent = (_props, { slots }) => slots.default?.();
 
 export default defineComponent({
   name: "FSImageUI",
@@ -101,6 +109,9 @@ export default defineComponent({
   },
   emits: ["error"],
   setup(props) {
+    // Dans une liste virtuelle, l'image se charge dès le montage de sa ligne, rendue d'avance hors de l'écran, et
+    // s'affiche sans fondu : une ligne qui arrive à l'écran a déjà son image, au lieu d'un blanc qui se remplit en 0,3 s.
+    const inVirtualList = useEagerImages();
 
     const imageRef = ref<HTMLFormElement | null>(null);
     const canvasRef = ref<HTMLCanvasElement | null>(null);
@@ -112,6 +123,9 @@ export default defineComponent({
       iVBORw0KGgo: "image/png",
       "/9j/"     : "image/jpg",
     });
+
+    // Le fondu de `v-img` (son défaut), sauf dans une liste virtuelle.
+    const transition = computed(() => inVirtualList ? { component: WithoutTransition } : "fade-transition");
 
     const style = computed((): StyleValue => ({
       "--fs-image-border-radius"   : sizeToVar(props.borderRadius),
@@ -201,6 +215,8 @@ export default defineComponent({
     });
 
     return {
+      inVirtualList,
+      transition,
       props,
       computedHeight,
       computedWidth,

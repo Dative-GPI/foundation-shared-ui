@@ -44,3 +44,14 @@ export const untilClickable = async <T extends Element>(element: T): Promise<T> 
   await waitFor(() => expect(getComputedStyle(element).pointerEvents).not.toBe("none"));
   return element;
 };
+
+// L'en-tête d'une grille est au premier plan en son milieu : rien (le titre collé d'une vue) ne le recouvre.
+export const isHeaderShown = (grid: Element): boolean => {
+  const header = grid.querySelector(".fs-virtual-grid__header");
+  if (!header) {
+    return false;
+  }
+  const rect = header.getBoundingClientRect();
+  const shown = document.elementFromPoint(rect.left + 30, rect.top + rect.height / 2);
+  return shown != null && header.contains(shown);
+};

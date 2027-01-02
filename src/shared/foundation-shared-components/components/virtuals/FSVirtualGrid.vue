@@ -15,23 +15,17 @@
       class="fs-virtual-anchor"
       :style="anchorStyle"
     />
-    <FSFadeOut
-      ref="container"
-      class="fs-virtual-grid__scroller"
-      :height="scrollerHeight"
-      :scrollOutside="scrollerScrollOutside"
-      :hideHorizontalOverflow="false"
-      :hideVerticalOverflow="followsParentScroll"
-      @scroll="onStageScroll"
+    <!--
+      L'en-tête est hors de la zone qui défile horizontalement : quand la grille défile avec la page, il y reste collé
+      (sticky) sans JavaScript ; avec une hauteur, il est au-dessus de la zone qui défile. Il suit le défilement
+      horizontal des lignes.
+    -->
+    <div
+      v-if="props.showHeader"
+      ref="headerViewport"
+      class="fs-virtual-grid__header-viewport"
     >
       <div
-        v-if="anchorInStage"
-        ref="anchor"
-        class="fs-virtual-anchor"
-        :style="anchorStyle"
-      />
-      <div
-        v-if="props.showHeader"
         role="row"
         aria-rowindex="1"
         class="fs-virtual-grid__header"
@@ -40,7 +34,7 @@
           v-for="(header, col) in props.columns"
           :key="col"
           role="columnheader"
-          class="fs-virtual-grid__header-cell"
+          :class="headerClasses[col]"
           v-bind="headerAria[col]"
         >
           <slot
@@ -51,48 +45,46 @@
           </slot>
         </div>
       </div>
+    </div>
+    <FSFadeOut
+      ref="container"
+      class="fs-virtual-grid__scroller"
+      :scrollOutside="scrollerScrollOutside"
+      :hideHorizontalOverflow="false"
+      :hideVerticalOverflow="followsParentScroll"
+      @scroll="onScrollerScroll"
+    >
+      <div
+        v-if="anchorInScroller"
+        ref="anchor"
+        class="fs-virtual-anchor"
+        :style="anchorStyle"
+      />
       <div
         class="fs-virtual-grid__body"
       >
         <div
-          v-css-vars="stageVars"
           class="fs-virtual-grid__container"
         >
-          <div
-            v-for="(item, index) in renderedItems"
+          <!--
+            Chaque ligne est un composant : quand une ligne entre ou sort, les autres, dont rien n'a changé, ne sont pas
+            rendues de nouveau. Elle lit les slots de la grille, avec les props de sa ligne.
+          -->
+          <FSVirtualGridRow
+            v-for="item in renderedItems"
             :key="item.key"
-            role="row"
-            class="fs-virtual-grid__row"
-            :style="rowStyles[index]"
-            v-bind="rowAria[index]"
-            @click="onClickRow(item.item, $event)"
-            @auxclick="onAuxclickRow(item.item, $event)"
-          >
-            <slot
-              v-if="item.item"
-              name="row"
-              v-bind="item"
-            >
-              <div
-                v-for="(column, col) in props.columns"
-                :key="col"
-                role="cell"
-                class="fs-virtual-grid__cell"
-              >
-                <slot
-                  :name="`cell.${column.value}`"
-                  v-bind="item"
-                >
-                  {{ item.item[column.value] }}
-                </slot>
-              </div>
-            </slot>
-            <slot
-              v-else
-              name="placeholder"
-              v-bind="item"
-            />
-          </div>
+            :item="item.item"
+            :itemKey="item.key"
+            :index="item.index"
+            :y="item.y"
+            :height="item.height"
+            :columns="props.columns"
+            :cellClasses="cellClasses"
+            :headerRowsCount="headerRowsCount"
+            :gridSlots="slots"
+            @click:row="onClickRow"
+            @auxclick:row="onAuxclickRow"
+          />
         </div>
       </div>
     </FSFadeOut>
@@ -115,24 +107,124 @@
 </template>
 
 <script lang="ts">
-import { ref, computed, defineComponent, watch, type PropType, type StyleValue } from "vue";
-import { useColors, useElementPosition, useVirtualAnchor, type VirtualScrollOptions } from "@dative-gpi/foundation-shared-components/composables";
+import { Comment, Fragment, computed, defineComponent, h, isVNode, ref, watch, type PropType, type Slots, type StyleValue, type VNode, type VNodeArrayChildren } from "vue";
+import { provideEagerImages, useColors, useElementPosition, useStickyOffset, useVirtualAnchor, type VirtualScrollOptions } from "@dative-gpi/foundation-shared-components/composables";
 import { ColorEnum } from "@dative-gpi/foundation-shared-components/models";
 import { axisLayout, indexesInWindow, placeItems, sizeToVar, varToSize, type VirtualGridColumn, type VirtualItemKey } from "@dative-gpi/foundation-shared-components/utils";
 
-import { vCssVars } from "@dative-gpi/foundation-shared-components/directives";
 
 import FSFadeOut from "@dative-gpi/foundation-shared-components/components/FSFadeOut.vue";
 import FSCol from "@dative-gpi/foundation-shared-components/components/FSCol.vue";
 
+// Un slot qui ne rend que des commentaires (un `v-if` faux) ne rend rien : la ligne affiche alors ses cellules, comme le
+// contenu par défaut d'un `<slot>`.
+const rendersSomething = (nodes: VNodeArrayChildren): boolean => nodes.some(node => !isVNode(node)
+  || (node.type !== Comment && !(node.type === Fragment && Array.isArray(node.children) && !rendersSomething(node.children))));
+
+// Une ligne de la grille, interne à elle. Un composant, pour que Vue compare ses props : quand les lignes rendues changent,
+// celles qui restent ne sont pas rendues de nouveau. Elle appelle les slots de la grille (`row`, `cell.<colonne>`,
+// `placeholder`) avec les props de la ligne, d'où une fonction de rendu : un gabarit ne rend que ses propres slots. Les
+// données que ces slots lisent sont suivies par son rendu : elle se met à jour quand elles changent.
+const FSVirtualGridRow = defineComponent({
+  name: "FSVirtualGridRow",
+  props: {
+    // La ligne de la liste ; `null` si elle n'est pas encore reçue.
+    item: {
+      type: Object as PropType<Record<string, any> | null>,
+      required: false,
+      default: null
+    },
+    itemKey: {
+      type: [String, Number],
+      required: true
+    },
+    index: {
+      type: Number,
+      required: true
+    },
+    y: {
+      type: Number,
+      required: true
+    },
+    height: {
+      type: Number,
+      required: true
+    },
+    columns: {
+      type: Array as PropType<VirtualGridColumn[]>,
+      required: true
+    },
+    cellClasses: {
+      type: Array as PropType<string[][]>,
+      required: true
+    },
+    headerRowsCount: {
+      type: Number,
+      required: true
+    },
+    gridSlots: {
+      type: Object as PropType<Slots>,
+      required: true
+    }
+  },
+  emits: {
+    "click:row": (item: unknown, event: MouseEvent) => item != null && event instanceof MouseEvent,
+    "auxclick:row": (item: unknown, event: MouseEvent) => item != null && event instanceof MouseEvent
+  },
+  setup(props, { emit }) {
+    const style = computed((): StyleValue => ({
+      "--fs-virtual-grid-row-top": sizeToVar(props.y),
+      "--fs-virtual-grid-row-size": sizeToVar(props.height)
+    }));
+
+    // Une ligne pas encore reçue n'a pas d'item à donner.
+    const onClick = (event: MouseEvent): void => {
+      if (props.item != null) {
+        emit("click:row", props.item, event);
+      }
+    };
+
+    const onAuxclick = (event: MouseEvent): void => {
+      if (props.item != null) {
+        emit("auxclick:row", props.item, event);
+      }
+    };
+
+    const cells = (scope: object): VNode[] => props.columns.map((column, col) => h("div", {
+      key: col,
+      role: "cell",
+      class: props.cellClasses[col]
+    }, props.gridSlots[`cell.${column.value}`]?.(scope) ?? String(props.item?.[column.value as string] ?? "")));
+
+    return () => {
+      const scope = { key: props.itemKey, index: props.index, row: props.index, y: props.y, height: props.height, item: props.item };
+      let content: VNodeArrayChildren;
+      if (props.item == null) {
+        content = props.gridSlots.placeholder?.(scope) ?? [];
+      }
+      else {
+        const custom = props.gridSlots.row?.(scope);
+        content = custom != null && rendersSomething(custom) ? custom : cells(scope);
+      }
+      return h("div", {
+        role: "row",
+        class: "fs-virtual-grid__row",
+        style: style.value,
+        "aria-rowindex": props.headerRowsCount + props.index + 1,
+        "aria-busy": props.item == null,
+        onClick,
+        onAuxclick
+      }, content);
+    };
+  }
+});
+
 export default defineComponent({
   name: "FSVirtualGrid",
   components: {
+    FSVirtualGridRow,
     FSFadeOut,
     FSCol
-  },
-  directives: {
-    cssVars: vCssVars
   },
   props: {
     items: {
@@ -203,33 +295,39 @@ export default defineComponent({
   // `click:row`, `auxclick:row` : un clic sur une ligne reçue (l'item, puis l'événement), du bouton principal ou d'un
   // autre (molette).
   emits: ["update:range", "click:row", "auxclick:row"],
-  setup(props, { emit }) {
+  setup(props, { emit, slots }) {
+    // Les lignes rendues d'avance, hors de l'écran, chargent leurs images tout de suite.
+    provideEagerImages();
     const { getColors } = useColors();
 
     const backgrounds = getColors(ColorEnum.Background);
 
     const root = ref<InstanceType<typeof FSCol> | null>(null);
+    const headerViewport = ref<HTMLElement | null>(null);
     const container = ref<InstanceType<typeof FSFadeOut> | null>(null);
     const scrollbar = ref<InstanceType<typeof FSFadeOut> | null>(null);
-    // Hauteur de la zone qui défile et décalage de son contenu, quand la grille défile avec la page ou un FSFadeOut parent.
-    const stageHeight = ref(0);
-    // Le décalage change à chaque défilement, après le rendu : `v-css-vars` l'écrit sur le seul conteneur des lignes,
-    // sans second rendu de la grille.
-    const stageOffset = ref(0);
     const scrollbarHeight = ref(0);
-    // Position horizontale que la synchronisation vient d'écrire dans la scène et dans la barre.
-    const stageSyncedScrollLeft = ref<number | null>(null);
+    // Position horizontale que la synchronisation vient d'écrire dans la zone qui défile et dans la barre.
+    const scrollerSyncedScrollLeft = ref<number | null>(null);
     const scrollbarSyncedScrollLeft = ref<number | null>(null);
 
     const { top, scrollTop, scrollLeft, refresh, onScroll, viewportTop, viewportBottom, width } = useElementPosition(root, [".fs-fade-out", ...props.scrollableParentSelectors]);
+    const stickyOffset = useStickyOffset();
     const { anchor, anchorBox, anchorStyle, scrollToBox } = useVirtualAnchor("vertical");
 
-    // Sans hauteur, la grille prend la hauteur de toutes ses lignes et défile avec la page ou le FSFadeOut parent.
-    // Elle ne montre alors qu'une scène collée (sticky) en haut de la partie visible, dont le contenu est décalé
-    // à chaque défilement, et une barre de défilement horizontal collée en bas de la partie visible dès que la grille
-    // y apparaît : ni l'en-tête ni la barre ne bougent pendant le défilement vertical, aucun JS ne les replace.
-    // Avec une hauteur, elle défile elle-même : l'en-tête est collé en haut de son propre défilement.
+    // Sans hauteur, la grille prend la hauteur de toutes ses lignes et défile avec la page ou le FSFadeOut parent. Ses
+    // lignes sont à leur place dans cette hauteur : c'est le navigateur qui les fait défiler, sans attendre le
+    // JavaScript. Son en-tête est collé (sticky) en haut de la partie visible, et une barre de défilement horizontal en
+    // bas, dès que la grille y apparaît. Avec une hauteur, elle défile elle-même, sous son en-tête.
     const followsParentScroll = computed((): boolean => props.height == null);
+    // Sans `topOffset`, l'en-tête se colle sous ce qui reste collé en haut du parent qui défile (le titre d'une vue).
+    // Une grille qui défile seule (`height`) colle le sien en haut de son propre défilement.
+    const actualTopOffset = computed((): number => {
+      if (props.topOffset != null) {
+        return varToSize(props.topOffset);
+      }
+      return followsParentScroll.value ? stickyOffset.value : 0;
+    });
 
     const rowSize = computed((): number => varToSize(props.rowHeight) + varToSize(props.gap));
 
@@ -250,15 +348,14 @@ export default defineComponent({
     // La barre a sa place sous la dernière ligne, pour que celle-ci reste visible au bout du défilement.
     const rootHeight = computed(() => followsParentScroll.value ? totalHeight.value + scrollbarHeight.value : props.height);
 
-    const scrollerHeight = computed((): number | string => followsParentScroll.value ? stageHeight.value : "100%");
 
     // Quand la grille défile avec son parent, c'est lui qui affiche la barre verticale.
     const scrollerScrollOutside = computed((): boolean => props.scrollOutside && !followsParentScroll.value);
 
-    // L'ancre est dans la hauteur totale de la grille quand elle défile avec son parent, dans la scène sinon.
+    // L'ancre est dans la hauteur totale de la grille quand elle défile avec son parent, parmi ses lignes sinon.
     const anchorInRoot = computed((): boolean => anchorBox.value != null && followsParentScroll.value);
 
-    const anchorInStage = computed((): boolean => anchorBox.value != null && !followsParentScroll.value);
+    const anchorInScroller = computed((): boolean => anchorBox.value != null && !followsParentScroll.value);
 
     const classes = computed((): string[] => {
       const classNames = ["fs-virtual-grid"];
@@ -282,15 +379,16 @@ export default defineComponent({
       return indexesInWindow(layout.value, absTop - offset, absBottom - offset);
     });
 
-    const renderedItems = computed(() => placeItems(props.items, props.itemKey, renderedRange.value.first, renderedRange.value.end, index => ({
+    // Le premier et le dernier item rendus : des nombres, qui ne changent qu'en passant d'un item à l'autre. Les items
+    // rendus, et le rendu de la liste et de ses cellules, ne suivent qu'eux, et non chaque pixel de défilement.
+    const renderedFirst = computed((): number => renderedRange.value.first);
+
+    const renderedEnd = computed((): number => renderedRange.value.end);
+
+    const renderedItems = computed(() => placeItems(props.items, props.itemKey, renderedFirst.value, renderedEnd.value, index => ({
       row: index,
       y: layout.value.start(index),
       height: layout.value.size(index)
-    })));
-
-    const rowStyles = computed((): StyleValue[] => renderedItems.value.map(item => ({
-      "--fs-virtual-grid-row-top": sizeToVar(item.y),
-      "--fs-virtual-grid-row-size": sizeToVar(item.height)
     })));
 
     // Les lignes hors de la fenêtre ne sont pas dans le DOM : ARIA dit combien la table en a, en-tête compris, et
@@ -299,10 +397,15 @@ export default defineComponent({
 
     const ariaRowCount = computed((): number => props.items.length + headerRowsCount.value);
 
-    const rowAria = computed(() => renderedItems.value.map(item => ({
-      "aria-rowindex": headerRowsCount.value + item.row + 1,
-      "aria-busy": item.item == null
-    })));
+
+    // Une colonne centrée l'est dans son en-tête et dans ses cellules.
+    const headerClasses = computed((): string[][] => props.columns.map(column => column.align === "center"
+      ? ["fs-virtual-grid__header-cell", "fs-virtual-grid__header-cell--center"]
+      : ["fs-virtual-grid__header-cell"]));
+
+    const cellClasses = computed((): string[][] => props.columns.map(column => column.align === "center"
+      ? ["fs-virtual-grid__cell", "fs-virtual-grid__cell--center"]
+      : ["fs-virtual-grid__cell"]));
 
     // Le sens du tri, sur l'en-tête de la seule colonne qui trie la liste.
     const headerAria = computed(() => props.columns.map(column => column.sort ? { "aria-sort": column.sort } : {}));
@@ -335,7 +438,7 @@ export default defineComponent({
     });
 
     const containerStyle = computed(() : StyleValue => ({
-      "--fs-virtual-grid-sticky-top": sizeToVar(varToSize(props.topOffset)),
+      "--fs-virtual-grid-sticky-top": sizeToVar(actualTopOffset.value),
       "--fs-virtual-grid-width": sizeToVar(columnsWidth.value.reduce((acc, size) => acc + size, 0) + Math.max(0, props.columns.length - 1) * varToSize(props.gap)),
       "--fs-virtual-grid-row-height": sizeToVar(props.rowHeight),
       "--fs-virtual-grid-template-columns": columnsWidth.value.map(size => sizeToVar(size)).join(" "),
@@ -344,26 +447,12 @@ export default defineComponent({
       "--fs-virtual-grid-header-background-color": backgrounds.base,
     }));
 
-    // Lu par `v-css-vars`, qui suit `stageOffset` lui-même : changer le décalage ne re-rend pas la grille.
-    const stageVars = () => ({ "--fs-virtual-grid-offset": sizeToVar(-stageOffset.value) });
-
-    // La scène prend la hauteur du parent qui défile, sous `topOffset` : collée, elle en occupe toute la partie visible.
-    // Son contenu est décalé d'autant qu'elle est descendue dans la grille : chaque ligne reste à sa place.
-    const syncStage = () => {
-      if (!followsParentScroll.value || !root.value || !container.value) {
-        return;
-      }
-      const rootElement = root.value.$el as HTMLElement;
-      const stageElement = container.value.$el as HTMLElement;
-      const scroller = rootElement.parentElement?.closest([".fs-fade-out", ...props.scrollableParentSelectors].join(", "));
-      const available = (scroller ? scroller.clientHeight : window.innerHeight) - varToSize(props.topOffset);
-
+    // La barre a sa place sous la dernière ligne : sa hauteur se mesure une fois affichée.
+    const measureScrollbar = (): void => {
       scrollbarHeight.value = scrollbar.value ? (scrollbar.value.$el as HTMLElement).offsetHeight : 0;
-      stageHeight.value = Math.max(0, Math.min(totalHeight.value, available));
-      stageOffset.value = Math.max(0, stageElement.getBoundingClientRect().top - rootElement.getBoundingClientRect().top);
     };
 
-    // La barre et la scène défilent ensemble horizontalement, chacune à partir de l'autre.
+    // La barre et la zone qui défile défilent ensemble horizontalement, chacune à partir de l'autre.
     // Le défilement qu'une écriture provoque n'est pas recopié en retour : il arrive une image plus tard,
     // avec une position déjà dépassée par l'élément de départ, et l'écrire là-bas annulerait son défilement
     // animé (molette avec défilement fluide), qui n'avancerait plus que d'une image par cran.
@@ -378,23 +467,36 @@ export default defineComponent({
       return to.scrollLeft;
     };
 
-    const onStageScroll = (event: Event) => {
-      onScroll(event);
-      if (scrollbar.value && container.value) {
-        scrollbarSyncedScrollLeft.value = syncScrollLeft(container.value.$el as HTMLElement, scrollbar.value.$el as HTMLElement, stageSyncedScrollLeft.value);
-        stageSyncedScrollLeft.value = null;
+    // L'en-tête suit le défilement horizontal des lignes ; le défilement vertical ne le touche pas.
+    const syncHeader = (scrollLeftValue: number): void => {
+      if (headerViewport.value && headerViewport.value.scrollLeft !== scrollLeftValue) {
+        headerViewport.value.scrollLeft = scrollLeftValue;
       }
     };
 
+    const onScrollerScroll = (event: Event) => {
+      onScroll(event);
+      const scroller = event.target as HTMLElement;
+      syncHeader(scroller.scrollLeft);
+      if (scrollbar.value) {
+        scrollbarSyncedScrollLeft.value = syncScrollLeft(scroller, scrollbar.value.$el as HTMLElement, scrollerSyncedScrollLeft.value);
+        scrollerSyncedScrollLeft.value = null;
+      }
+    };
+
+    // L'en-tête suit tout de suite, sans attendre l'événement `scroll` de la zone que la barre vient de déplacer.
     const onScrollbarScroll = () => {
       if (scrollbar.value && container.value) {
-        stageSyncedScrollLeft.value = syncScrollLeft(scrollbar.value.$el as HTMLElement, container.value.$el as HTMLElement, scrollbarSyncedScrollLeft.value);
+        const scroller = container.value.$el as HTMLElement;
+        scrollerSyncedScrollLeft.value = syncScrollLeft(scrollbar.value.$el as HTMLElement, scroller, scrollbarSyncedScrollLeft.value);
         scrollbarSyncedScrollLeft.value = null;
+        syncHeader(scroller.scrollLeft);
       }
     };
 
     // Amène l'item `index` dans la zone visible, même s'il n'est pas rendu ; ne fait rien hors de la liste.
-    // L'ancre est dans la hauteur totale de la grille quand elle défile avec son parent, dans son contenu sinon.
+    // L'ancre est dans la hauteur totale de la grille, sous son en-tête, quand elle défile avec son parent ; parmi ses
+    // lignes, sous lesquelles l'en-tête n'est pas, sinon.
     const scrollToIndex = async (index: number, options: Partial<VirtualScrollOptions> = {}): Promise<void> => {
       if (index < 0 || index >= props.items.length) {
         return;
@@ -402,36 +504,34 @@ export default defineComponent({
       // Sous l'en-tête, à la position horizontale actuelle, qui ne change pas.
       await scrollToBox({
         x: followsParentScroll.value ? 0 : scrollLeft.value,
-        y: headerSize.value + layout.value.start(index),
+        y: (followsParentScroll.value ? headerSize.value : 0) + layout.value.start(index),
         width: 1,
         height: layout.value.size(index),
-        scrollMarginTop: headerSize.value + (followsParentScroll.value ? varToSize(props.topOffset) : 0)
+        scrollMarginTop: followsParentScroll.value ? headerSize.value + actualTopOffset.value : 0
       }, options);
     };
 
-    // Une ligne pas encore reçue n'a pas d'item à donner.
+    // Le haut de la grille est visible, et elle n'a pas défilé : sa première ligne est à l'écran.
+    const isAtTop = (): boolean => top.value >= viewportTop.value - 1 && scrollTop.value <= 0;
+
     const onClickRow = (item: unknown, event: MouseEvent): void => {
-      if (item != null) {
-        emit("click:row", item, event);
-      }
+      emit("click:row", item, event);
     };
 
     const onAuxclickRow = (item: unknown, event: MouseEvent): void => {
-      if (item != null) {
-        emit("auxclick:row", item, event);
-      }
+      emit("auxclick:row", item, event);
     };
 
-    // Après le rendu : la barre est affichée ou masquée, et mesurable. Avant l'affichage quand même :
-    // Vue enchaîne le rendu du décalage dans le même passage.
-    watch([top, viewportTop, viewportBottom, totalHeight, horizontalOverflow], syncStage, { flush: "post" });
+    // Après le rendu : la barre est affichée ou masquée, et mesurable.
+    watch([width, totalHeight, horizontalOverflow], measureScrollbar, { flush: "post" });
 
     // Les deux bornes sont comparées : un défilement de quelques pixels, qui rend les mêmes lignes, ne lève rien.
-    watch([() => renderedRange.value.first, () => renderedRange.value.end], ([first, end]) => emit("update:range", { first, end }));
+    watch([renderedFirst, renderedEnd], ([first, end]) => emit("update:range", { first, end }));
 
     return {
       props,
       root,
+      headerViewport,
       container,
       scrollbar,
       anchor,
@@ -439,26 +539,27 @@ export default defineComponent({
       anchorStyle,
       classes,
       rootHeight,
-      scrollerHeight,
       followsParentScroll,
       scrollerScrollOutside,
       anchorInRoot,
-      anchorInStage,
-      stageVars,
+      anchorInScroller,
       horizontalOverflow,
+      slots,
       renderedItems,
-      rowStyles,
-      rowAria,
+      headerRowsCount,
       ariaRowCount,
       headerAria,
+      headerClasses,
+      cellClasses,
       containerStyle,
       refresh,
       onScroll,
-      onStageScroll,
+      onScrollerScroll,
       onScrollbarScroll,
       onClickRow,
       onAuxclickRow,
-      scrollToIndex
+      scrollToIndex,
+      isAtTop
     };
   }
 });

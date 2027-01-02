@@ -56,3 +56,40 @@ export const MODELSTATUSES: ModelStatusInfosDTO[] = [{
     colorDefault: "#E3E3E3",
     visible: true
 }];
+// Deux statuts sans `groupBy` de plus, pour les équipements générés de la liste des équipements (`axiosmock.ts`) : la
+// table en regroupe trois par page de son carrousel.
+export const SINGLE_MODELSTATUSES: ModelStatusInfosDTO[] = [{
+    id: "4",
+    modelId: MODELS[0].id,
+    dataCategoryId: DATACATEGORIES[0].id,
+    dataCategoryLabel: DATACATEGORIES[0].label,
+    dataDefinitionId: DATADEFINITIONS[0].id,
+    dataDefinitionLabel: DATADEFINITIONS[0].label,
+    groupById: null,
+    groupByLabel: null,
+    label: "Door",
+    index: 2,
+    lifetime: 24 * 3600,
+    timeToLive: 7 * 24 * 3600,
+    showDefault: true,
+    iconDefault: "mdi-door-closed",
+    colorDefault: "#3366FF",
+    visible: true
+}, {
+    id: "5",
+    modelId: MODELS[0].id,
+    dataCategoryId: DATACATEGORIES[0].id,
+    dataCategoryLabel: DATACATEGORIES[0].label,
+    dataDefinitionId: DATADEFINITIONS[0].id,
+    dataDefinitionLabel: DATADEFINITIONS[0].label,
+    groupById: null,
+    groupByLabel: null,
+    label: "Battery",
+    index: 3,
+    lifetime: 24 * 3600,
+    timeToLive: 7 * 24 * 3600,
+    showDefault: true,
+    iconDefault: "mdi-battery-high",
+    colorDefault: "#33CC66",
+    visible: true
+}];

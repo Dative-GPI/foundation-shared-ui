@@ -63,6 +63,7 @@
     <FSMenu
       v-if="props.maxItems && props.items.length > props.maxItems"
       location="bottom end"
+      :lazy="true"
       v-model="menuOpen"
     >
       <template

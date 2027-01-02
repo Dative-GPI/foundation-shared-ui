@@ -398,9 +398,9 @@ export const NotSelectable: Story = {
   }
 };
 
-// Le menu d'une colonne, ouvert par son entonnoir, et le bouton « Filtrer », qui ouvre les colonnes puis leurs valeurs.
-// Rien de coché, tout est affiché ; une valeur cochée est rappelée sous la recherche, où on peut la retirer (D38).
-// La story tient lieu de v-model : chaque changement revient à la table.
+// En tableau, une colonne se filtre par l'entonnoir de son en-tête, qui porte le nombre de valeurs cochées : ni bouton
+// « Filter » ni rappel sous la recherche (maquette « Filtres sur tableau »). Rien de coché, tout est affiché (D38). La
+// story tient lieu de v-model : chaque changement revient à la table.
 export const Filters: Story = {
   args: {
     headers: criteriaHeaders,
@@ -409,6 +409,7 @@ export const Filters: Story = {
   },
   play: async ({ canvas, args, userEvent }) => {
     await canvas.findByText("Device 1");
+    await expect(canvas.queryByRole("button", { name: /^Filter( \d+)?$/ })).toBeNull();
     await userEvent.click(canvas.getByRole("button", { name: "Filter Model" }));
     const menu = within(await screen.findByRole("dialog", { name: "Model" }));
     await userEvent.click(await untilClickable(menu.getByRole("button", { name: "Select all" })));
@@ -420,12 +421,119 @@ export const Filters: Story = {
     await userEvent.click(await untilClickable(menu.getByRole("menuitemcheckbox", { name: "Pump" })));
     await userEvent.keyboard("{Escape}");
 
-    // Le rappel sous la recherche, et le nombre de valeurs cochées sur l'entonnoir.
-    await expect(await canvas.findByRole("button", { name: "Remove Pump" })).toBeVisible();
     await expect(canvas.getByRole("button", { name: "Filter Model" })).toHaveTextContent("1");
+    await expect(canvas.queryByRole("button", { name: "Remove Pump" })).toBeNull();
+  }
+};
 
-    await userEvent.click(canvas.getByRole("button", { name: /^Filter\b(?! Model)/ }));
-    await userEvent.click(await untilClickable(within(await screen.findByRole("dialog", { name: "Filter the content" })).getByRole("button", { name: /^Model/ })));
+// Sans hauteur, la table défile avec la page. Cocher une valeur ne fait pas défiler la page quand la table est déjà en
+// haut : le menu reste ouvert, pour cocher la suivante.
+export const FiltersInPage: Story = {
+  args: {
+    headers: criteriaHeaders,
+    filters: modelFilters,
+    height: null
+  },
+  play: async ({ canvas, userEvent }) => {
+    await canvas.findByText("Device 1");
+    await userEvent.click(canvas.getByRole("button", { name: "Filter Model" }));
+    const menu = within(await screen.findByRole("dialog", { name: "Model" }));
+    await userEvent.click(await untilClickable(await menu.findByRole("menuitemcheckbox", { name: "Pump" })));
+    await new Promise(resolve => setTimeout(resolve, 500));
+    await expect(screen.getByRole("dialog", { name: "Model" })).toBeVisible();
+    await userEvent.click(await untilClickable(await menu.findByRole("menuitemcheckbox", { name: "Valve" })));
+    await expect(menu.getByRole("menuitemcheckbox", { name: "Valve" })).toHaveAttribute("aria-checked", "true");
+  }
+};
+
+// Une colonne en icône seule (`icon`) : l'icône et un chevron ouvrent le menu de la colonne, avec le sens de son tri
+// et les valeurs de son filtre. Triée ou filtrée, elle porte un point bleu au-dessus de son icône. Choisir de nouveau le
+// sens coché retire le tri.
+export const IconColumns: Story = {
+  args: {
+    headers: criteriaHeaders.map(header => header.value === "model"
+      ? { ...header, icon: "mdi-water-pump", align: "center", width: 80, sortable: true }
+      : header),
+    filters: modelFilters,
+    "onUpdate:filters": fn(),
+    "onUpdate:sortBy": fn()
+  },
+  play: async ({ canvas, args, userEvent }) => {
+    await canvas.findByText("Device 1");
+    const menuButton = canvas.getByRole("button", { name: "Model" });
+    await expect(within(menuButton).queryByRole("status")).toBeNull();
+
+    await userEvent.click(menuButton);
+    const menu = within(await screen.findByRole("dialog", { name: "Model" }));
+    await userEvent.click(await untilClickable(await menu.findByRole("menuitemradio", { name: "From A to Z" })));
+    await expect(args["onUpdate:sortBy"]).toHaveBeenLastCalledWith({ key: "model", order: "asc" });
+    await expect(canvas.getAllByRole("columnheader")[3]).toHaveAttribute("aria-sort", "ascending");
+    await expect(menu.getByRole("menuitemradio", { name: "From A to Z" })).toHaveAttribute("aria-checked", "true");
+    await expect(within(menuButton).getByRole("status")).toBeVisible();
+
+    await userEvent.click(menu.getByRole("menuitemcheckbox", { name: "Pump" }));
+    await expect(args["onUpdate:filters"]).toHaveBeenLastCalledWith({
+      model: [{ value: "Pump", text: "Pump", checked: true }, { value: "Valve", text: "Valve", checked: false }]
+    });
+
+    await userEvent.click(menu.getByRole("menuitemradio", { name: "From A to Z" }));
+    await expect(args["onUpdate:sortBy"]).toHaveBeenLastCalledWith(null);
+    await expect(canvas.getAllByRole("columnheader")[3]).not.toHaveAttribute("aria-sort");
+    // Toujours filtrée : le point reste.
+    await expect(within(menuButton).getByRole("status")).toBeVisible();
+    await userEvent.click(menu.getByRole("menuitemcheckbox", { name: "Pump" }));
+    await waitFor(() => expect(within(menuButton).queryByRole("status")).toBeNull());
+  }
+};
+
+// Une colonne qui propose des centaines de valeurs : son menu n'en rend que ce qu'il montre, et les remplit dès qu'il
+// s'ouvre, jusqu'en bas de sa liste ; les autres apparaissent au défilement.
+const manyModels = Array.from({ length: 500 }, (_, index) => ({ value: `Model ${index + 1}`, text: `Model ${index + 1}`, checked: false }));
+
+export const LongFilterList: Story = {
+  args: {
+    headers: criteriaHeaders,
+    filters: { model: manyModels },
+    "onUpdate:filters": fn()
+  },
+  play: async ({ canvas, args, userEvent }) => {
+    await canvas.findByText("Device 1");
+    await userEvent.click(canvas.getByRole("button", { name: "Filter Model" }));
+    const menu = await screen.findByRole("dialog", { name: "Model" });
+    await within(menu).findByRole("menuitemcheckbox", { name: "Model 1" });
+    // Dès l'ouverture, sans attendre une mesure : la liste rend ce qui tient dans sa hauteur, même pendant l'animation
+    // du menu, où sa place à l'écran n'est pas encore la bonne.
+    const list = menu.querySelector(".fs-table-menu__options") as HTMLElement;
+    const shownOptions = () => within(menu).queryAllByRole("menuitemcheckbox");
+    // Une valeur occupe 44 px (36 de haut, 8 d'écart) : sans défilement, il en faut assez pour toute la hauteur.
+    await expect(shownOptions().length).toBeGreaterThanOrEqual(Math.ceil(list.clientHeight / 44));
+    await expect(shownOptions().length).toBeLessThan(30);
+
+    verticalScroller(shownOptions()[0]).scrollTop = 100000;
+    await userEvent.click(await untilClickable(await within(menu).findByRole("menuitemcheckbox", { name: "Model 500" })));
+    await expect(args["onUpdate:filters"]).toHaveBeenLastCalledWith({
+      model: manyModels.map(option => option.value === "Model 500" ? { ...option, checked: true } : option)
+    });
+  }
+};
+
+// En tuiles, sans en-tête, le bouton « Filter » ouvre les colonnes, puis leurs valeurs ; les valeurs cochées sont
+// rappelées sous la recherche, où on peut les retirer.
+export const TileFilters: Story = {
+  args: {
+    headers: criteriaHeaders,
+    filters: modelFilters,
+    mode: "iterator",
+    "onUpdate:filters": fn()
+  },
+  play: async ({ canvas, args, userEvent }) => {
+    await canvas.findByText("Device 1");
+    await userEvent.click(canvas.getByRole("button", { name: /^Filter( \d+)?$/ }));
+    // Une colonne est un FSCard, visible une image après le menu (sa transition) : on l'attend, comme les valeurs.
+    await userEvent.click(await untilClickable(await within(await screen.findByRole("dialog", { name: "Filter the content" })).findByRole("button", { name: /^Model/ })));
+    await userEvent.click(await untilClickable(await screen.findByRole("menuitemcheckbox", { name: "Pump" })));
+    // Le rappel suit tout de suite : le bouton est au-dessus, rien ne se décale sous la souris.
+    await expect(await canvas.findByRole("button", { name: "Remove Pump" })).toBeVisible();
     await userEvent.click(await untilClickable(await screen.findByRole("menuitemcheckbox", { name: "Valve" })));
     await expect(args["onUpdate:filters"]).toHaveBeenLastCalledWith({
       model: [{ value: "Pump", text: "Pump", checked: true }, { value: "Valve", text: "Valve", checked: true }]
@@ -526,5 +634,30 @@ export const Tiles: Story = {
     await expect(await screen.findByRole("menuitemradio", { name: "Label" })).toHaveAttribute("aria-checked", "true");
     await userEvent.click(await untilClickable(screen.getByRole("menuitemradio", { name: "From Z to A" })));
     await expect(args["onUpdate:sortBy"]).toHaveBeenLastCalledWith({ key: "label", order: "desc" });
+  }
+};
+
+// Sans colonne choisie, le sens ne trie rien : désactivé, il n'émet rien, jusqu'au choix d'une colonne. La story tient
+// lieu de v-model : la colonne choisie revient à la table.
+export const SortWithoutColumn: Story = {
+  args: {
+    headers: criteriaHeaders,
+    mode: "iterator",
+    "onUpdate:sortBy": fn()
+  },
+  play: async ({ canvas, args, userEvent }) => {
+    await canvas.findByText("Device 1");
+    await userEvent.click(canvas.getByRole("button", { name: "Sort" }));
+    const ascending = await screen.findByRole("menuitemradio", { name: "From A to Z" });
+    await expect(ascending).toHaveAttribute("aria-disabled", "true");
+    await userEvent.click(await untilClickable(ascending));
+    await expect(args["onUpdate:sortBy"]).not.toHaveBeenCalled();
+
+    await userEvent.click(await untilClickable(screen.getByRole("menuitemradio", { name: "Label" })));
+    await expect(args["onUpdate:sortBy"]).toHaveBeenLastCalledWith({ key: "label", order: "asc" });
+    await waitFor(() => expect(screen.getByRole("menuitemradio", { name: "From Z to A" })).toHaveAttribute("aria-disabled", "false"));
+    await userEvent.click(screen.getByRole("menuitemradio", { name: "From Z to A" }));
+    await expect(args["onUpdate:sortBy"]).toHaveBeenLastCalledWith({ key: "label", order: "desc" });
+    await expect(args["onUpdate:sortBy"]).toHaveBeenCalledTimes(2);
   }
 };

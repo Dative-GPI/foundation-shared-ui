@@ -29,7 +29,7 @@
           @update:sortBy="onUpdateSortBy"
         />
         <FSTableFiltersButton
-          v-if="hasFilters"
+          v-if="showFiltersButton"
           :columns="columnFilters"
           @update:options="onUpdateFilter"
           @clear="onResetFilters"
@@ -51,27 +51,24 @@
           name="append-toolbar"
         />
       </FSRow>
-      <FSRow
+      <!-- Le cadre gris foncé des autres contrôles de la barre (recherche, « Filtrer »). -->
+      <FSOptionGroup
         v-if="canChangeMode"
-        class="fs-virtual-table__modes"
-        width="hug"
         role="group"
+        :borderColor="lights.dark"
         :aria-label="$tr('data-table.display', 'Display')"
       >
-        <button
+        <FSOptionItem
           v-for="mode in modeButtons"
           :key="mode.id"
-          type="button"
-          :class="mode.classes"
+          :icon="mode.icon"
+          :variant="mode.variant"
+          :color="mode.color"
           :aria-label="mode.label"
           :aria-pressed="mode.isActive"
           @click="onUpdateMode(mode.id)"
-        >
-          <FSIcon>
-            {{ mode.icon }}
-          </FSIcon>
-        </button>
-      </FSRow>
+        />
+      </FSOptionGroup>
     </FSRow>
     <FSRow
       v-if="recallColumns.length > 0"
@@ -88,46 +85,57 @@
           width="hug"
           :wrap="false"
         >
-          <span
-            class="text-overline"
+          <FSText
+            font="text-overline"
+            variant="soft"
           >
             {{ column.label }}
-          </span>
-          <button
+          </FSText>
+          <FSChip
             v-for="chip in column.chips"
             :key="chip.key"
-            type="button"
-            class="fs-virtual-table__recall-chip text-overline"
+            appendIcon="mdi-close"
+            padding="0 8px 0 16px"
+            :color="ColorEnum.Light"
+            :label="chip.text"
             :aria-label="chip.removeLabel"
             @click="onUncheck(column.key, chip.value)"
-          >
-            {{ chip.text }}
-            <FSIcon
-              size="s"
-            >
-              mdi-close
-            </FSIcon>
-          </button>
-          <span
+          />
+          <FSChip
             v-if="column.more"
-            class="fs-virtual-table__recall-chip fs-virtual-table__recall-more text-overline"
-          >
-            {{ column.more }}
-          </span>
+            padding="0 8px"
+            :color="ColorEnum.Light"
+            :label="column.more"
+            :clickable="false"
+          />
         </FSRow>
       </FSRow>
-      <button
-        type="button"
-        class="fs-virtual-table__recall-chip fs-virtual-table__recall-clear text-overline"
+      <!-- Contour et texte gris foncé (maquette), sur le fond de la table. -->
+      <FSChip
+        padding="0 16px 0 8px"
+        variant="background"
+        :color="ColorEnum.Light"
+        :borderColor="darks.soft"
         @click="onResetFilters"
       >
-        <FSIcon
-          size="s"
+        <template
+          #prepend
         >
-          mdi-close
-        </FSIcon>
-        {{ $tr("data-table.clear-filters", "Clear filters") }}
-      </button>
+          <FSIcon
+            size="s"
+            variant="soft"
+            :color="ColorEnum.Dark"
+          >
+            mdi-close
+          </FSIcon>
+        </template>
+        <FSText
+          font="text-overline"
+          variant="soft"
+        >
+          {{ $tr("data-table.clear-filters", "Clear filters") }}
+        </FSText>
+      </FSChip>
     </FSRow>
     <FSVirtualGrid
       v-if="isTable"
@@ -136,6 +144,7 @@
       :columns="gridColumns"
       :rowHeight="props.rowHeight"
       :itemHeight="rowHeightOf"
+      :bufferHeight="bufferHeight"
       :height="props.height"
       :aria-busy="props.loading"
       @update:range="onUpdateRange"
@@ -175,20 +184,86 @@
         <template
           v-else-if="allSelected"
         >
-          <span
+          <FSText
             v-if="header.isFirst"
-            class="fs-virtual-table__all-selected text-body"
+            class="fs-virtual-table__all-selected"
+            variant="dark"
+            :ellipsis="false"
           >
             {{ $tr("data-table.all-selected-count", "Warning: all elements are selected ({0} elements)", selectionCount) }}
-          </span>
+          </FSText>
         </template>
+        <!--
+          Une colonne en icône seule (`icon`) : l'icône et un chevron, qui ouvrent le menu de la colonne (son tri, son
+          filtre), avec un point bleu au-dessus de l'icône quand elle est triée ou filtrée. Sans tri ni filtre, l'icône
+          seule.
+        -->
+        <slot
+          v-else-if="header.icon"
+          :name="header.headerSlot"
+          v-bind="{ header }"
+        >
+          <FSRow
+            :class="header.headerClasses"
+            gap="8px"
+            :wrap="false"
+          >
+            <slot
+              :name="header.prependSlot"
+              v-bind="{ header }"
+            />
+            <slot
+              :name="header.titleSlot"
+              v-bind="{ header }"
+            >
+              <FSTableColumnMenu
+                v-if="header.hasMenu"
+                :title="header.name"
+                :icon="header.icon"
+                :sortable="header.sortable"
+                :sortOrder="header.order"
+                :options="header.filterOptions"
+                @update:sortOrder="onUpdateColumnSort(header.value, $event)"
+                @update:options="onUpdateFilter(header.value, $event)"
+              >
+                <template
+                  #option="optionProps"
+                >
+                  <slot
+                    :name="header.filterSlot"
+                    v-bind="optionProps"
+                  />
+                </template>
+              </FSTableColumnMenu>
+              <!-- Le nom de la colonne pour les lecteurs d'écran : Vuetify leur cache l'icône (`aria-hidden`). -->
+              <FSRow
+                v-else
+                width="hug"
+                role="img"
+                :aria-label="header.name"
+              >
+                <FSIcon
+                  size="l"
+                  variant="dark"
+                  :color="ColorEnum.Dark"
+                >
+                  {{ header.icon }}
+                </FSIcon>
+              </FSRow>
+            </slot>
+            <slot
+              :name="header.appendSlot"
+              v-bind="{ header }"
+            />
+          </FSRow>
+        </slot>
         <slot
           v-else
           :name="header.headerSlot"
           v-bind="{ header }"
         >
           <FSRow
-            class="fs-virtual-table__header"
+            :class="header.headerClasses"
             :wrap="false"
           >
             <FSRow
@@ -200,29 +275,49 @@
                 :name="header.prependSlot"
                 v-bind="{ header }"
               />
-              <slot
-                :name="header.titleSlot"
-                v-bind="{ header }"
+              <!--
+                Sans cadre : aux couleurs du fond de l'en-tête. Son titre a la couleur des autres. Remplacé par son slot (une
+                icône), il reste dans le bouton : il trie aussi.
+              -->
+              <FSButton
+                v-if="header.sortable"
+                variant="full"
+                padding="0"
+                :color="ColorEnum.Background"
+                :aria-label="header.text"
+                @click="onToggleSort(header.value)"
               >
-                <button
-                  v-if="header.sortable"
-                  type="button"
-                  class="fs-virtual-table__header-title text-body"
-                  @click="onToggleSort(header.value)"
+                <slot
+                  :name="header.titleSlot"
+                  v-bind="{ header }"
                 >
-                  {{ header.text }}
+                  <FSText
+                    variant="dark"
+                  >
+                    {{ header.text }}
+                  </FSText>
+                </slot>
+                <template
+                  #append
+                >
                   <FSIcon
                     size="s"
+                    :color="header.sortColor"
                   >
                     {{ header.sortIcon }}
                   </FSIcon>
-                </button>
-                <span
-                  v-else
-                  class="fs-virtual-table__header-title text-body"
+                </template>
+              </FSButton>
+              <slot
+                v-else
+                :name="header.titleSlot"
+                v-bind="{ header }"
+              >
+                <FSText
+                  variant="dark"
                 >
                   {{ header.text }}
-                </span>
+                </FSText>
               </slot>
               <slot
                 :name="header.appendSlot"
@@ -273,35 +368,52 @@
               name="group-header"
               v-bind="{ item: row }"
             >
-              <span
-                class="fs-virtual-table__group-label text-overline"
+              <FSChip
+                padding="0 16px"
+                maxWidth="100%"
+                variant="background"
+                :color="ColorEnum.Light"
+                :clickable="false"
               >
                 <slot
                   name="group-header-title"
                   v-bind="{ item: row }"
                 >
-                  {{ row.value }}
+                  <FSText
+                    font="text-overline"
+                    variant="dark"
+                  >
+                    {{ row.value }}
+                  </FSText>
                 </slot>
-              </span>
+              </FSChip>
             </slot>
           </div>
         </template>
       </template>
-      <!-- Du texte, sans composant : chaque nouvel écran de lignes (recherche, saut) en monte des centaines. -->
+      <!--
+        Le texte d'une cellule passe par `FSText`, comme toute la lib : même police, coupé par « … ». Une colonne qui a son
+        slot n'affiche que lui, même vide, dans un élément : sinon la grille afficherait la valeur brute (un objet).
+      -->
       <template
-        v-for="column in columns"
+        v-for="column in cellColumns"
         #[column.cellSlot]="{ item }"
       >
-        <slot
-          :name="column.itemSlot"
-          v-bind="{ item }"
+        <span
+          v-if="column.hasSlot"
+          class="fs-virtual-table__slot"
         >
-          <span
-            class="text-body"
-          >
-            {{ item[column.value] }}
-          </span>
-        </slot>
+          <slot
+            :name="column.itemSlot"
+            v-bind="{ item }"
+          />
+        </span>
+        <FSText
+          v-else
+          :key="column.value"
+        >
+          {{ item[column.value] }}
+        </FSText>
       </template>
       <template
         #[selectionCellSlot]="{ item }"
@@ -330,6 +442,7 @@
       :itemWidth="props.tileWidth"
       :itemHeight="props.tileHeight"
       :gap="tileGap"
+      :bufferHeight="tileBufferHeight"
       :height="props.height"
       :aria-busy="props.loading"
       @update:range="onUpdateTilesRange"
@@ -337,17 +450,18 @@
       @auxclick:item="onAuxclickRow"
     >
       <template
-        #item="{ item }"
+        #item="{ item, width }"
       >
+        <!-- `width` : la largeur de la case de la tuile, qui s'étire pour remplir la rangée. -->
         <slot
           name="item.tile"
-          v-bind="{ item, toggleSelect: onToggleRow }"
+          v-bind="{ item, width, toggleSelect: onToggleRow }"
         >
           <FSDataIteratorItem
             :headers="tileHeaders"
             :item="item"
             :modelValue="selected[item.id]"
-            :width="props.tileWidth"
+            :width="width"
             @update:modelValue="onToggleRow(item)"
           >
             <template
@@ -416,20 +530,25 @@ import { computed, defineComponent, ref, type StyleValue } from "vue";
 import { useTranslations as useTranslationsProvider } from "@dative-gpi/bones-ui/composables";
 
 import { ColorEnum, type FSDataTableColumn, type FSDataTableOrder } from "@dative-gpi/foundation-shared-components/models";
-import { isGroupRow, useTableColumns, useTableGroups, useTableStyles, type TableFilterOption, type TableGroupRow, type VirtualScrollOptions } from "@dative-gpi/foundation-shared-components/composables";
+import { isGroupRow, useBreakpoints, useColors, useTableColumns, useTableGroups, useTableStyles, type TableFilterOption, type TableGroupRow, type VirtualScrollOptions } from "@dative-gpi/foundation-shared-components/composables";
 import { SELECT_ALL_LIMIT, sizeToVar, type VirtualRange } from "@dative-gpi/foundation-shared-components/utils";
 import { useRouting } from "@dative-gpi/foundation-shared-services/composables";
 
 import FSDataIteratorItem from "@dative-gpi/foundation-shared-components/components/lists/FSDataIteratorItem.vue";
 import FSTableColumnFilter from "@dative-gpi/foundation-shared-components/components/lists/FSTableColumnFilter.vue";
+import FSTableColumnMenu from "@dative-gpi/foundation-shared-components/components/lists/FSTableColumnMenu.vue";
 import FSTableFiltersButton from "@dative-gpi/foundation-shared-components/components/lists/FSTableFiltersButton.vue";
 import FSTableSortButton from "@dative-gpi/foundation-shared-components/components/lists/FSTableSortButton.vue";
 import FSVirtualGrid from "@dative-gpi/foundation-shared-components/components/virtuals/FSVirtualGrid.vue";
 import FSVirtualWrap from "@dative-gpi/foundation-shared-components/components/virtuals/FSVirtualWrap.vue";
 import FSSearchField from "@dative-gpi/foundation-shared-components/components/fields/FSSearchField.vue";
+import FSOptionGroup from "@dative-gpi/foundation-shared-components/components/FSOptionGroup.vue";
+import FSOptionItem from "@dative-gpi/foundation-shared-components/components/FSOptionItem.vue";
 import FSCheckbox from "@dative-gpi/foundation-shared-components/components/FSCheckbox.vue";
 import FSTooltip from "@dative-gpi/foundation-shared-components/components/FSTooltip.vue";
+import FSButton from "@dative-gpi/foundation-shared-components/components/FSButton.vue";
 import FSLoader from "@dative-gpi/foundation-shared-components/components/FSLoader.vue";
+import FSChip from "@dative-gpi/foundation-shared-components/components/FSChip.vue";
 import FSIcon from "@dative-gpi/foundation-shared-components/components/FSIcon.vue";
 import FSText from "@dative-gpi/foundation-shared-components/components/FSText.vue";
 import FSCol from "@dative-gpi/foundation-shared-components/components/FSCol.vue";
@@ -442,15 +561,22 @@ type ShownColumn = FSDataTableColumn & { value: string };
 // La colonne des cases à cocher, avant les autres quand les lignes se sélectionnent. Elle ne se trie pas.
 const SELECTION_COLUMN = {
   value: "data-table-select", text: null, width: 56, grow: false, sortable: false, sort: null, sortIcon: null,
+  order: null, sortColor: null, icon: null, name: "", hasMenu: false, filterOptions: null, filterSlot: "", headerClasses: [],
   isSelection: true, isFirst: false, filter: null
 };
 
-// Le sens d'un tri, annoncé aux lecteurs d'écran (`aria-sort`), et l'icône de son bouton.
+// Le sens d'un tri, celui que choisit le menu d'une colonne en icône, son annonce aux lecteurs d'écran (`aria-sort`) et
+// l'icône de son bouton.
 const SORTS = {
-  asc: { sort: "ascending", sortIcon: "mdi-arrow-up" },
-  desc: { sort: "descending", sortIcon: "mdi-arrow-down" },
-  none: { sort: null, sortIcon: "mdi-swap-vertical" }
+  asc: { order: "asc", sort: "ascending", sortIcon: "mdi-arrow-up" },
+  desc: { order: "desc", sort: "descending", sortIcon: "mdi-arrow-down" },
+  none: { order: null, sort: null, sortIcon: "mdi-swap-vertical" }
 } as const;
+
+// Les lignes rendues d'avance, de part et d'autre de l'écran, et les rangées de tuiles : une ligne ou une tuile qui arrive à
+// l'écran est déjà rendue, son image comprise.
+const BUFFER_ROWS = 10;
+const BUFFER_TILE_ROWS = 2;
 
 // Une ligne fait 40 px, le séparateur d'un groupe 48 (maquette « Table separator »).
 const GROUP_HEIGHT = 48;
@@ -461,10 +587,12 @@ const TILE_GAP = 12;
 // Les valeurs cochées d'une colonne rappelées sous la recherche, avant « +N ».
 const RECALLED_VALUES = 2;
 
-// La hauteur de la barre d'outils et du rappel des filtres, et l'écart entre eux : le liseré d'un rechargement se place
-// en dessous.
+// La hauteur de la barre d'outils et du rappel des filtres, celle de leurs contrôles (FSSearchField, FSButton, FSChip),
+// plus petits sous 1264 px, et l'écart entre eux : le liseré d'un rechargement se place en dessous.
 const TOOLBAR_HEIGHT = 40;
+const MOBILE_TOOLBAR_HEIGHT = 36;
 const RECALL_HEIGHT = 24;
+const MOBILE_RECALL_HEIGHT = 20;
 const SECTIONS_GAP = 16;
 
 // La table affiche les lignes qu'elle reçoit et lève des événements. La liste qui l'utilise agit : elle charge les
@@ -475,14 +603,19 @@ export default defineComponent({
   components: {
     FSDataIteratorItem,
     FSTableColumnFilter,
+    FSTableColumnMenu,
     FSTableFiltersButton,
     FSTableSortButton,
     FSVirtualGrid,
     FSVirtualWrap,
     FSSearchField,
+    FSOptionGroup,
+    FSOptionItem,
     FSCheckbox,
     FSTooltip,
+    FSButton,
     FSLoader,
+    FSChip,
     FSIcon,
     FSText,
     FSCol,
@@ -496,6 +629,11 @@ export default defineComponent({
     const { tableStyles } = useTableStyles();
     const { handleRoutingEvent } = useRouting();
     const { $tr } = useTranslationsProvider();
+    const { getColors } = useColors();
+    const { isMobileSized } = useBreakpoints();
+
+    const lights = getColors(ColorEnum.Light);
+    const darks = getColors(ColorEnum.Dark);
 
     const grid = ref<InstanceType<typeof FSVirtualGrid> | null>(null);
     const wrap = ref<InstanceType<typeof FSVirtualWrap> | null>(null);
@@ -507,14 +645,19 @@ export default defineComponent({
 
     const canChangeMode = computed((): boolean => !props.disableTable && !props.disableIterator);
 
+    // Le mode actif sur fond gris, l'autre sur le fond de la barre d'outils (maquette « Switch view »).
     const modeButtons = computed(() => [
       { id: "iterator" as const, icon: "mdi-view-grid-outline", label: $tr("data-table.tiles-mode", "Tiles") },
       { id: "table" as const, icon: "mdi-format-list-bulleted", label: $tr("data-table.table-mode", "Table") }
-    ].map(mode => ({
-      ...mode,
-      isActive: mode.id === actualMode.value,
-      classes: mode.id === actualMode.value ? ["fs-virtual-table__mode", "fs-virtual-table__mode--active"] : ["fs-virtual-table__mode"]
-    })));
+    ].map((mode) => {
+      const isActive = mode.id === actualMode.value;
+      return {
+        ...mode,
+        isActive,
+        variant: isActive ? "full" as const : "background" as const,
+        color: isActive ? lights.dark : ColorEnum.Light
+      };
+    }));
 
     // Pour chaque colonne affichée qui a un filtre, son titre, ses valeurs et le slot de leur affichage.
     const columnFilters = computed(() => props.headers
@@ -532,15 +675,28 @@ export default defineComponent({
     // Les colonnes de la grille, avec le sens de leur tri, leur filtre et les noms des slots de leur en-tête, après
     // celle des cases à cocher.
     const gridColumns = computed(() => {
-      const shown = columns.value.map(column => ({
-        ...column,
-        ...SORTS[orderOf(column.value)],
-        prependSlot: `${column.headerSlot}-prepend`,
-        titleSlot: `${column.headerSlot}-title`,
-        appendSlot: `${column.headerSlot}-append`,
-        filter: columnFilters.value.find(filter => filter.key === column.value) ?? null,
-        isSelection: false
-      }));
+      const shown = columns.value.map(column => {
+        const filter = columnFilters.value.find(columnFilter => columnFilter.key === column.value) ?? null;
+        return {
+          ...column,
+          ...SORTS[orderOf(column.value)],
+          // Gris clair au repos (« White/Dark » de la maquette), bleu quand la colonne est triée.
+          sortColor: orderOf(column.value) === "none" ? lights.dark : ColorEnum.Primary,
+          // L'en-tête d'une colonne en icône prend la place de son contenu, que la colonne place (`align`).
+          headerClasses: column.icon ? ["fs-virtual-table__header", "fs-virtual-table__header--icon"] : ["fs-virtual-table__header"],
+          prependSlot: `${column.headerSlot}-prepend`,
+          titleSlot: `${column.headerSlot}-title`,
+          appendSlot: `${column.headerSlot}-append`,
+          filter,
+          // Le nom d'une colonne en icône, que lisent les lecteurs d'écran et que titre son menu.
+          name: column.text ?? column.value,
+          // Une colonne en icône qui se trie ou se filtre a son menu ; il montre les valeurs de son filtre, par leur slot.
+          hasMenu: column.sortable || filter != null,
+          filterOptions: filter?.options ?? null,
+          filterSlot: `filter.${column.value}`,
+          isSelection: false
+        };
+      });
       return props.selectable ? [SELECTION_COLUMN, ...shown] : shown;
     });
 
@@ -549,7 +705,14 @@ export default defineComponent({
       .filter(column => column.sortable)
       .map(column => ({ key: column.value, title: column.text ?? column.value })));
 
+    // Les colonnes de la grille, et si la liste remplace leurs cellules par un slot.
+    const cellColumns = computed(() => columns.value.map(column => ({ ...column, hasSlot: slots[column.itemSlot] != null })));
+
     const showSortButton = computed((): boolean => !isTable.value && sortColumns.value.length > 0);
+
+    // En tableau, chaque colonne a son entonnoir, qui montre ses valeurs cochées : ni bouton « Filter » ni rappel sous
+    // la recherche (maquette « Filtres sur tableau »). En tuiles, sans en-tête, le bouton et le rappel les remplacent.
+    const showFiltersButton = computed((): boolean => !isTable.value && hasFilters.value);
 
     // Les colonnes d'une tuile, sans celles que la liste leur retire.
     const tileColumns = computed(() => columns.value.filter(column => !props.sneakyHeaders.includes(column.value)));
@@ -561,7 +724,7 @@ export default defineComponent({
     const tileGap = computed((): number => TILE_GAP);
 
     // Les valeurs cochées, rappelées sous la recherche : les premières de chaque colonne, puis combien d'autres.
-    const recallColumns = computed(() => columnFilters.value
+    const recallColumns = computed(() => isTable.value ? [] : columnFilters.value
       .map((column) => {
         const checked = column.options.filter(option => option.checked);
         return {
@@ -626,7 +789,7 @@ export default defineComponent({
 
     const selectionCount = computed((): string => props.modelValue.length.toString());
 
-    const showToolbar = computed((): boolean => props.showSearch || hasFilters.value || canChangeMode.value || showSortButton.value
+    const showToolbar = computed((): boolean => props.showSearch || showFiltersButton.value || canChangeMode.value || showSortButton.value
       || slots["prepend-toolbar"] != null || slots["toolbar"] != null || slots["append-toolbar"] != null);
 
     const showLoader = computed((): boolean => props.loading && props.items.length === 0);
@@ -638,10 +801,10 @@ export default defineComponent({
     const reloadingTop = computed((): number => {
       let top = 0;
       if (showToolbar.value) {
-        top += TOOLBAR_HEIGHT + SECTIONS_GAP;
+        top += (isMobileSized.value ? MOBILE_TOOLBAR_HEIGHT : TOOLBAR_HEIGHT) + SECTIONS_GAP;
       }
       if (recallColumns.value.length > 0) {
-        top += RECALL_HEIGHT + SECTIONS_GAP;
+        top += (isMobileSized.value ? MOBILE_RECALL_HEIGHT : RECALL_HEIGHT) + SECTIONS_GAP;
       }
       return isTable.value ? top + props.rowHeight : top;
     });
@@ -656,6 +819,12 @@ export default defineComponent({
     // Le sens du tri d'une colonne, `none` si la liste n'est pas triée par elle.
     const orderOf = (key: string): keyof typeof SORTS => props.sortBy?.key === key && props.sortBy.order ? props.sortBy.order : "none";
 
+    // Dix lignes rendues d'avance, au-dessus et au-dessous de l'écran : une ligne qui apparaît (ses images, ses
+    // composants) le fait hors de l'écran, sans clignoter au moindre défilement.
+    const bufferHeight = computed((): number => props.rowHeight * BUFFER_ROWS);
+
+    const tileBufferHeight = computed((): number => (props.tileHeight + tileGap.value) * BUFFER_TILE_ROWS);
+
     // Un séparateur de groupe est plus haut qu'une ligne.
     const rowHeightOf = (row: unknown): number => isGroupRow(row) ? GROUP_HEIGHT : props.rowHeight;
 
@@ -669,6 +838,15 @@ export default defineComponent({
       }
       else {
         await wrap.value?.scrollToIndex(index, options);
+      }
+    };
+
+    // Ramène en haut de la liste, si elle n'y est pas déjà : un défilement fermerait le menu de filtre encore ouvert et
+    // cacherait la barre d'outils sans raison.
+    const scrollToStart = async (): Promise<void> => {
+      const isAtTop = isTable.value ? grid.value?.isAtTop() : wrap.value?.isAtTop();
+      if (!isAtTop) {
+        await scrollToIndex(0);
       }
     };
 
@@ -688,12 +866,12 @@ export default defineComponent({
     // Une recherche, un filtre ou un tri changé par l'utilisateur ramène en haut de la liste.
     const onUpdateSearch = async (value: string | null): Promise<void> => {
       emit("update:search", value);
-      await scrollToIndex(0);
+      await scrollToStart();
     };
 
     const onUpdateFilter = async (key: string, values: TableFilterOption[]): Promise<void> => {
       emit("update:filters", { ...props.filters, [key]: values });
-      await scrollToIndex(0);
+      await scrollToStart();
     };
 
     const onUncheck = async (key: string, value: unknown): Promise<void> => {
@@ -702,7 +880,7 @@ export default defineComponent({
 
     const onResetFilters = async (): Promise<void> => {
       emit("update:filters", _.mapValues(props.filters, values => values.map(value => ({ ...value, checked: false }))));
-      await scrollToIndex(0);
+      await scrollToStart();
     };
 
     // Un clic sur une colonne la trie dans l'ordre croissant, puis décroissant, puis retire le tri.
@@ -716,13 +894,18 @@ export default defineComponent({
       else {
         emit("update:sortBy", null);
       }
-      await scrollToIndex(0);
+      await scrollToStart();
     };
 
     // Le tri choisi dans le menu « Trier » des tuiles.
     const onUpdateSortBy = async (value: FSDataTableOrder | null): Promise<void> => {
       emit("update:sortBy", value);
-      await scrollToIndex(0);
+      await scrollToStart();
+    };
+
+    // Le menu d'une colonne en icône choisit le sens de son tri, ou le retire.
+    const onUpdateColumnSort = async (key: string, order: "asc" | "desc" | null): Promise<void> => {
+      await onUpdateSortBy(order != null ? { key, order } : null);
     };
 
     // Cocher une ligne l'ajoute à la sélection, ou la remplace quand on n'en sélectionne qu'une. La décocher l'en retire.
@@ -780,10 +963,12 @@ export default defineComponent({
     return {
       props,
       ColorEnum,
+      lights,
+      darks,
       grid,
       wrap,
       rows,
-      columns,
+      cellColumns,
       gridColumns,
       columnFilters,
       sortColumns,
@@ -798,6 +983,7 @@ export default defineComponent({
       selectionCellSlot: `cell.${SELECTION_COLUMN.value}`,
       selectAllLimit: SELECT_ALL_LIMIT.toString(),
       hasFilters,
+      showFiltersButton,
       isMultiple,
       showGroupSelection,
       groupClasses,
@@ -815,6 +1001,8 @@ export default defineComponent({
       showNoData,
       isGroupRow,
       rowHeightOf,
+      bufferHeight,
+      tileBufferHeight,
       scrollToIndex,
       onUpdateRange,
       onUpdateTilesRange,
@@ -825,6 +1013,7 @@ export default defineComponent({
       onResetFilters,
       onToggleSort,
       onUpdateSortBy,
+      onUpdateColumnSort,
       onToggleRow,
       onToggleGroup,
       onToggleAll,
