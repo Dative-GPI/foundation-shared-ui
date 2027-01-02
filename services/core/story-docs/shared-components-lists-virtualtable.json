@@ -12,16 +12,16 @@
       "shared-components-lists-virtualtable--default": {
         "id": "shared-components-lists-virtualtable--default",
         "name": "Default",
-        "snippet": "<script lang=\"ts\" setup>\nimport { ref } from \"vue\";\nimport FSVirtualTableUI from '@dative-gpi/foundation-shared-components/components/lists/FSVirtualTableUI.vue';\n\nconst headers = ref([\n  { text: \"Label\", value: \"label\", index: 0, hidden: false },\n  { text: \"Code\", value: \"code\", index: 1, hidden: false, width: 160 },\n  { text: \"Model\", value: \"model\", index: 2, hidden: false }\n]);\n</script>\n\n<template>\n  <FSVirtualTableUI v-model:headers=\"headers\" :height=\"400\" />\n</template>",
+        "snippet": "<script lang=\"ts\" setup>\nimport FSVirtualTableUI from '@dative-gpi/foundation-shared-components/components/lists/FSVirtualTableUI.vue';\n\nconst headers = [\n  { text: \"Label\", value: \"label\", index: 0, hidden: false },\n  { text: \"Code\", value: \"code\", index: 1, hidden: false, width: 160 },\n  { text: \"Model\", value: \"model\", index: 2, hidden: false }\n];\n</script>\n\n<template>\n  <FSVirtualTableUI :headers=\"headers\" :height=\"400\" />\n</template>",
         "template": [
-          "<script lang=\"ts\" setup>\nimport { ref } from \"vue\";\nimport FSVirtualTableUI from '@dative-gpi/foundation-shared-components/components/lists/FSVirtualTableUI.vue';\n\nconst headers = ref(",
+          "<script lang=\"ts\" setup>\nimport FSVirtualTableUI from '@dative-gpi/foundation-shared-components/components/lists/FSVirtualTableUI.vue';\n\nconst headers = ",
           {
             "kind": "value",
             "in": "script",
             "arg": "headers",
             "text": "[\n  { text: \"Label\", value: \"label\", index: 0, hidden: false },\n  { text: \"Code\", value: \"code\", index: 1, hidden: false, width: 160 },\n  { text: \"Model\", value: \"model\", index: 2, hidden: false }\n]"
           },
-          ");\n</script>\n\n<template>\n  <FSVirtualTableUI v-model:headers=\"headers\"",
+          ";\n</script>\n\n<template>\n  <FSVirtualTableUI :headers=\"headers\"",
           {
             "kind": "attr",
             "arg": "height",
@@ -72,35 +72,35 @@
       "shared-components-lists-virtualtable--loading": {
         "id": "shared-components-lists-virtualtable--loading",
         "name": "Loading",
-        "snippet": "<script lang=\"ts\" setup>\nimport { ref } from \"vue\";\nimport FSVirtualTableUI from '@dative-gpi/foundation-shared-components/components/lists/FSVirtualTableUI.vue';\n\nconst headers = ref([\n  { text: \"Label\", value: \"label\", index: 0, hidden: false },\n  { text: \"Code\", value: \"code\", index: 1, hidden: false, width: 160 },\n  { text: \"Model\", value: \"model\", index: 2, hidden: false }\n]);\n\nconst items = [];\n</script>\n\n<template>\n  <FSVirtualTableUI\n    v-model:headers=\"headers\"\n    :height=\"400\"\n    :items=\"items\"\n    loading\n  />\n</template>",
+        "snippet": "<script lang=\"ts\" setup>\nimport FSVirtualTableUI from '@dative-gpi/foundation-shared-components/components/lists/FSVirtualTableUI.vue';\n\nconst headers = [\n  { text: \"Label\", value: \"label\", index: 0, hidden: false },\n  { text: \"Code\", value: \"code\", index: 1, hidden: false, width: 160 },\n  { text: \"Model\", value: \"model\", index: 2, hidden: false }\n];\n\nconst items = [];\n</script>\n\n<template>\n  <FSVirtualTableUI :headers=\"headers\" :height=\"400\" :items=\"items\" loading />\n</template>",
         "template": [
-          "<script lang=\"ts\" setup>\nimport { ref } from \"vue\";\nimport FSVirtualTableUI from '@dative-gpi/foundation-shared-components/components/lists/FSVirtualTableUI.vue';\n\nconst headers = ref(",
+          "<script lang=\"ts\" setup>\nimport FSVirtualTableUI from '@dative-gpi/foundation-shared-components/components/lists/FSVirtualTableUI.vue';\n\nconst headers = ",
           {
             "kind": "value",
             "in": "script",
             "arg": "headers",
             "text": "[\n  { text: \"Label\", value: \"label\", index: 0, hidden: false },\n  { text: \"Code\", value: \"code\", index: 1, hidden: false, width: 160 },\n  { text: \"Model\", value: \"model\", index: 2, hidden: false }\n]"
           },
-          ");\n\nconst items = ",
+          ";\n\nconst items = ",
           {
             "kind": "value",
             "in": "script",
             "arg": "items",
             "text": "[]"
           },
-          ";\n</script>\n\n<template>\n  <FSVirtualTableUI\n    v-model:headers=\"headers\"",
+          ";\n</script>\n\n<template>\n  <FSVirtualTableUI :headers=\"headers\"",
           {
             "kind": "attr",
             "arg": "height",
-            "text": "\n    :height=\"400\"",
-            "space": "\n    "
+            "text": " :height=\"400\"",
+            "space": " "
           },
-          "\n    :items=\"items\"",
+          " :items=\"items\"",
           {
             "kind": "attr",
             "arg": "loading",
-            "text": "\n    loading",
-            "space": "\n    "
+            "text": " loading",
+            "space": " "
           },
           {
             "kind": "props",
@@ -118,12 +118,11 @@
               "item.top",
               "item.bottom"
             ],
-            "separator": "\n    ",
+            "separator": " ",
             "spread": true,
             "text": "",
-            "space": "\n    "
+            "space": " "
           },
-          "\n  ",
           {
             "kind": "slots",
             "slots": [
@@ -139,8 +138,8 @@
             "indent": "    ",
             "spread": true,
             "tag": "FSVirtualTableUI",
-            "closing": "/>",
-            "text": "/>"
+            "closing": " />",
+            "text": " />"
           },
           "\n</template>"
         ]
@@ -148,23 +147,23 @@
       "shared-components-lists-virtualtable--empty": {
         "id": "shared-components-lists-virtualtable--empty",
         "name": "Empty",
-        "snippet": "<script lang=\"ts\" setup>\nimport { ref } from \"vue\";\nimport FSVirtualTableUI from '@dative-gpi/foundation-shared-components/components/lists/FSVirtualTableUI.vue';\n\nconst headers = ref([\n  { text: \"Label\", value: \"label\", index: 0, hidden: false },\n  { text: \"Code\", value: \"code\", index: 1, hidden: false, width: 160 },\n  { text: \"Model\", value: \"model\", index: 2, hidden: false }\n]);\n\nconst items = [];\n</script>\n\n<template>\n  <FSVirtualTableUI v-model:headers=\"headers\" :height=\"400\" :items=\"items\" />\n</template>",
+        "snippet": "<script lang=\"ts\" setup>\nimport FSVirtualTableUI from '@dative-gpi/foundation-shared-components/components/lists/FSVirtualTableUI.vue';\n\nconst headers = [\n  { text: \"Label\", value: \"label\", index: 0, hidden: false },\n  { text: \"Code\", value: \"code\", index: 1, hidden: false, width: 160 },\n  { text: \"Model\", value: \"model\", index: 2, hidden: false }\n];\n\nconst items = [];\n</script>\n\n<template>\n  <FSVirtualTableUI :headers=\"headers\" :height=\"400\" :items=\"items\" />\n</template>",
         "template": [
-          "<script lang=\"ts\" setup>\nimport { ref } from \"vue\";\nimport FSVirtualTableUI from '@dative-gpi/foundation-shared-components/components/lists/FSVirtualTableUI.vue';\n\nconst headers = ref(",
+          "<script lang=\"ts\" setup>\nimport FSVirtualTableUI from '@dative-gpi/foundation-shared-components/components/lists/FSVirtualTableUI.vue';\n\nconst headers = ",
           {
             "kind": "value",
             "in": "script",
             "arg": "headers",
             "text": "[\n  { text: \"Label\", value: \"label\", index: 0, hidden: false },\n  { text: \"Code\", value: \"code\", index: 1, hidden: false, width: 160 },\n  { text: \"Model\", value: \"model\", index: 2, hidden: false }\n]"
           },
-          ");\n\nconst items = ",
+          ";\n\nconst items = ",
           {
             "kind": "value",
             "in": "script",
             "arg": "items",
             "text": "[]"
           },
-          ";\n</script>\n\n<template>\n  <FSVirtualTableUI v-model:headers=\"headers\"",
+          ";\n</script>\n\n<template>\n  <FSVirtualTableUI :headers=\"headers\"",
           {
             "kind": "attr",
             "arg": "height",
@@ -216,16 +215,16 @@
       "shared-components-lists-virtualtable--rows-not-received": {
         "id": "shared-components-lists-virtualtable--rows-not-received",
         "name": "Rows Not Received",
-        "snippet": "<script lang=\"ts\" setup>\nimport { ref } from \"vue\";\nimport FSVirtualTableUI from '@dative-gpi/foundation-shared-components/components/lists/FSVirtualTableUI.vue';\n\nconst headers = ref([\n  { text: \"Label\", value: \"label\", index: 0, hidden: false },\n  { text: \"Code\", value: \"code\", index: 1, hidden: false, width: 160 },\n  { text: \"Model\", value: \"model\", index: 2, hidden: false }\n]);\n</script>\n\n<template>\n  <FSVirtualTableUI v-model:headers=\"headers\" :height=\"400\" />\n</template>",
+        "snippet": "<script lang=\"ts\" setup>\nimport FSVirtualTableUI from '@dative-gpi/foundation-shared-components/components/lists/FSVirtualTableUI.vue';\n\nconst headers = [\n  { text: \"Label\", value: \"label\", index: 0, hidden: false },\n  { text: \"Code\", value: \"code\", index: 1, hidden: false, width: 160 },\n  { text: \"Model\", value: \"model\", index: 2, hidden: false }\n];\n</script>\n\n<template>\n  <FSVirtualTableUI :headers=\"headers\" :height=\"400\" />\n</template>",
         "template": [
-          "<script lang=\"ts\" setup>\nimport { ref } from \"vue\";\nimport FSVirtualTableUI from '@dative-gpi/foundation-shared-components/components/lists/FSVirtualTableUI.vue';\n\nconst headers = ref(",
+          "<script lang=\"ts\" setup>\nimport FSVirtualTableUI from '@dative-gpi/foundation-shared-components/components/lists/FSVirtualTableUI.vue';\n\nconst headers = ",
           {
             "kind": "value",
             "in": "script",
             "arg": "headers",
             "text": "[\n  { text: \"Label\", value: \"label\", index: 0, hidden: false },\n  { text: \"Code\", value: \"code\", index: 1, hidden: false, width: 160 },\n  { text: \"Model\", value: \"model\", index: 2, hidden: false }\n]"
           },
-          ");\n</script>\n\n<template>\n  <FSVirtualTableUI v-model:headers=\"headers\"",
+          ";\n</script>\n\n<template>\n  <FSVirtualTableUI :headers=\"headers\"",
           {
             "kind": "attr",
             "arg": "height",
@@ -276,16 +275,16 @@
       "shared-components-lists-virtualtable--hidden-and-moved-columns": {
         "id": "shared-components-lists-virtualtable--hidden-and-moved-columns",
         "name": "Hidden And Moved Columns",
-        "snippet": "<script lang=\"ts\" setup>\nimport { ref } from \"vue\";\nimport FSVirtualTableUI from '@dative-gpi/foundation-shared-components/components/lists/FSVirtualTableUI.vue';\n\nconst headers = ref([\n  { text: \"Label\", value: \"label\", index: 1, hidden: false },\n  { text: \"Code\", value: \"code\", index: 2, hidden: true },\n  { text: \"Model\", value: \"model\", index: 0, hidden: false }\n]);\n</script>\n\n<template>\n  <FSVirtualTableUI v-model:headers=\"headers\" :height=\"400\" />\n</template>",
+        "snippet": "<script lang=\"ts\" setup>\nimport FSVirtualTableUI from '@dative-gpi/foundation-shared-components/components/lists/FSVirtualTableUI.vue';\n\nconst headers = [\n  { text: \"Label\", value: \"label\", index: 1, hidden: false },\n  { text: \"Code\", value: \"code\", index: 2, hidden: true },\n  { text: \"Model\", value: \"model\", index: 0, hidden: false }\n];\n</script>\n\n<template>\n  <FSVirtualTableUI :headers=\"headers\" :height=\"400\" />\n</template>",
         "template": [
-          "<script lang=\"ts\" setup>\nimport { ref } from \"vue\";\nimport FSVirtualTableUI from '@dative-gpi/foundation-shared-components/components/lists/FSVirtualTableUI.vue';\n\nconst headers = ref(",
+          "<script lang=\"ts\" setup>\nimport FSVirtualTableUI from '@dative-gpi/foundation-shared-components/components/lists/FSVirtualTableUI.vue';\n\nconst headers = ",
           {
             "kind": "value",
             "in": "script",
             "arg": "headers",
             "text": "[\n  { text: \"Label\", value: \"label\", index: 1, hidden: false },\n  { text: \"Code\", value: \"code\", index: 2, hidden: true },\n  { text: \"Model\", value: \"model\", index: 0, hidden: false }\n]"
           },
-          ");\n</script>\n\n<template>\n  <FSVirtualTableUI v-model:headers=\"headers\"",
+          ";\n</script>\n\n<template>\n  <FSVirtualTableUI :headers=\"headers\"",
           {
             "kind": "attr",
             "arg": "height",
@@ -341,44 +340,35 @@
       "shared-components-lists-virtualtable--events": {
         "id": "shared-components-lists-virtualtable--events",
         "name": "Events",
-        "snippet": "<script lang=\"ts\" setup>\nimport { ref } from \"vue\";\nimport FSVirtualTableUI from '@dative-gpi/foundation-shared-components/components/lists/FSVirtualTableUI.vue';\n\nconst filters = ref({\n  model: [{ value: \"Pump\", text: \"Pump\", hidden: false }, { value: \"Valve\", text: \"Valve\", hidden: false }]\n});\n\nconst headers = ref([\n  { text: \"Label\", value: \"label\", index: 0, hidden: false, sortable: true },\n  { text: \"Code\", value: \"code\", index: 1, hidden: false, width: 160 },\n  { text: \"Model\", value: \"model\", index: 2, hidden: false, filterable: true }\n]);\n\nconst showFilters = ref(true);\n</script>\n\n<template>\n  <FSVirtualTableUI\n    v-model:filters=\"filters\"\n    v-model:headers=\"headers\"\n    :height=\"400\"\n    v-model:showFilters=\"showFilters\"\n  />\n</template>",
+        "snippet": "<script lang=\"ts\" setup>\nimport { ref } from \"vue\";\nimport FSVirtualTableUI from '@dative-gpi/foundation-shared-components/components/lists/FSVirtualTableUI.vue';\n\nconst filters = ref({\n  model: [{ value: \"Pump\", text: \"Pump\", checked: false }, { value: \"Valve\", text: \"Valve\", checked: false }]\n});\n\nconst headers = [\n  { text: \"Label\", value: \"label\", index: 0, hidden: false, sortable: true },\n  { text: \"Code\", value: \"code\", index: 1, hidden: false, width: 160 },\n  { text: \"Model\", value: \"model\", index: 2, hidden: false, filterable: true }\n];\n</script>\n\n<template>\n  <FSVirtualTableUI\n    v-model:filters=\"filters\"\n    :headers=\"headers\"\n    :height=\"400\"\n  />\n</template>",
         "template": [
           "<script lang=\"ts\" setup>\nimport { ref } from \"vue\";\nimport FSVirtualTableUI from '@dative-gpi/foundation-shared-components/components/lists/FSVirtualTableUI.vue';\n\nconst filters = ref(",
           {
             "kind": "value",
             "in": "script",
             "arg": "filters",
-            "text": "{\n  model: [{ value: \"Pump\", text: \"Pump\", hidden: false }, { value: \"Valve\", text: \"Valve\", hidden: false }]\n}"
+            "text": "{\n  model: [{ value: \"Pump\", text: \"Pump\", checked: false }, { value: \"Valve\", text: \"Valve\", checked: false }]\n}"
           },
-          ");\n\nconst headers = ref(",
+          ");\n\nconst headers = ",
           {
             "kind": "value",
             "in": "script",
             "arg": "headers",
             "text": "[\n  { text: \"Label\", value: \"label\", index: 0, hidden: false, sortable: true },\n  { text: \"Code\", value: \"code\", index: 1, hidden: false, width: 160 },\n  { text: \"Model\", value: \"model\", index: 2, hidden: false, filterable: true }\n]"
           },
-          ");\n\nconst showFilters = ref(",
-          {
-            "kind": "value",
-            "in": "script",
-            "arg": "showFilters",
-            "text": "true"
-          },
-          ");\n</script>\n\n<template>\n  <FSVirtualTableUI\n    v-model:filters=\"filters\"\n    v-model:headers=\"headers\"",
+          ";\n</script>\n\n<template>\n  <FSVirtualTableUI\n    v-model:filters=\"filters\"\n    :headers=\"headers\"",
           {
             "kind": "attr",
             "arg": "height",
             "text": "\n    :height=\"400\"",
             "space": "\n    "
           },
-          "\n    v-model:showFilters=\"showFilters\"",
           {
             "kind": "props",
             "except": [
               "headers",
               "height",
               "filters",
-              "showFilters",
               "prepend-toolbar",
               "toolbar",
               "append-toolbar",
@@ -419,44 +409,35 @@
       "shared-components-lists-virtualtable--filter-values": {
         "id": "shared-components-lists-virtualtable--filter-values",
         "name": "Filter Values",
-        "snippet": "<script lang=\"ts\" setup>\nimport { ref } from \"vue\";\nimport FSVirtualTableUI from '@dative-gpi/foundation-shared-components/components/lists/FSVirtualTableUI.vue';\n\nconst filters = ref({\n  model: [{ value: \"Pump\", text: \"Pump\", hidden: false }, { value: \"Valve\", text: \"Valve\", hidden: false }]\n});\n\nconst headers = ref([\n  { text: \"Label\", value: \"label\", index: 0, hidden: false, sortable: true },\n  { text: \"Code\", value: \"code\", index: 1, hidden: false, width: 160 },\n  { text: \"Model\", value: \"model\", index: 2, hidden: false, filterable: true }\n]);\n\nconst showFilters = ref(true);\n</script>\n\n<template>\n  <FSVirtualTableUI\n    v-model:filters=\"filters\"\n    v-model:headers=\"headers\"\n    :height=\"400\"\n    v-model:showFilters=\"showFilters\"\n  />\n</template>",
+        "snippet": "<script lang=\"ts\" setup>\nimport { ref } from \"vue\";\nimport FSVirtualTableUI from '@dative-gpi/foundation-shared-components/components/lists/FSVirtualTableUI.vue';\n\nconst filters = ref({\n  model: [{ value: \"Pump\", text: \"Pump\", checked: false }, { value: \"Valve\", text: \"Valve\", checked: false }]\n});\n\nconst headers = [\n  { text: \"Label\", value: \"label\", index: 0, hidden: false, sortable: true },\n  { text: \"Code\", value: \"code\", index: 1, hidden: false, width: 160 },\n  { text: \"Model\", value: \"model\", index: 2, hidden: false, filterable: true }\n];\n</script>\n\n<template>\n  <FSVirtualTableUI\n    v-model:filters=\"filters\"\n    :headers=\"headers\"\n    :height=\"400\"\n  />\n</template>",
         "template": [
           "<script lang=\"ts\" setup>\nimport { ref } from \"vue\";\nimport FSVirtualTableUI from '@dative-gpi/foundation-shared-components/components/lists/FSVirtualTableUI.vue';\n\nconst filters = ref(",
           {
             "kind": "value",
             "in": "script",
             "arg": "filters",
-            "text": "{\n  model: [{ value: \"Pump\", text: \"Pump\", hidden: false }, { value: \"Valve\", text: \"Valve\", hidden: false }]\n}"
+            "text": "{\n  model: [{ value: \"Pump\", text: \"Pump\", checked: false }, { value: \"Valve\", text: \"Valve\", checked: false }]\n}"
           },
-          ");\n\nconst headers = ref(",
+          ");\n\nconst headers = ",
           {
             "kind": "value",
             "in": "script",
             "arg": "headers",
             "text": "[\n  { text: \"Label\", value: \"label\", index: 0, hidden: false, sortable: true },\n  { text: \"Code\", value: \"code\", index: 1, hidden: false, width: 160 },\n  { text: \"Model\", value: \"model\", index: 2, hidden: false, filterable: true }\n]"
           },
-          ");\n\nconst showFilters = ref(",
-          {
-            "kind": "value",
-            "in": "script",
-            "arg": "showFilters",
-            "text": "true"
-          },
-          ");\n</script>\n\n<template>\n  <FSVirtualTableUI\n    v-model:filters=\"filters\"\n    v-model:headers=\"headers\"",
+          ";\n</script>\n\n<template>\n  <FSVirtualTableUI\n    v-model:filters=\"filters\"\n    :headers=\"headers\"",
           {
             "kind": "attr",
             "arg": "height",
             "text": "\n    :height=\"400\"",
             "space": "\n    "
           },
-          "\n    v-model:showFilters=\"showFilters\"",
           {
             "kind": "props",
             "except": [
               "headers",
               "height",
               "filters",
-              "showFilters",
               "prepend-toolbar",
               "toolbar",
               "append-toolbar",
@@ -502,30 +483,30 @@
       "shared-components-lists-virtualtable--selection": {
         "id": "shared-components-lists-virtualtable--selection",
         "name": "Selection",
-        "snippet": "<script lang=\"ts\" setup>\nimport { ref } from \"vue\";\nimport FSVirtualTableUI from '@dative-gpi/foundation-shared-components/components/lists/FSVirtualTableUI.vue';\n\nconst headers = ref([\n  { text: \"Label\", value: \"label\", index: 0, hidden: false },\n  { text: \"Code\", value: \"code\", index: 1, hidden: false, width: 160 },\n  { text: \"Model\", value: \"model\", index: 2, hidden: false }\n]);\n\nconst modelValue = ref([]);\n</script>\n\n<template>\n  <FSVirtualTableUI\n    v-model:headers=\"headers\"\n    :height=\"400\"\n    v-model=\"modelValue\"\n  />\n</template>",
+        "snippet": "<script lang=\"ts\" setup>\nimport { ref } from \"vue\";\nimport FSVirtualTableUI from '@dative-gpi/foundation-shared-components/components/lists/FSVirtualTableUI.vue';\n\nconst headers = [\n  { text: \"Label\", value: \"label\", index: 0, hidden: false },\n  { text: \"Code\", value: \"code\", index: 1, hidden: false, width: 160 },\n  { text: \"Model\", value: \"model\", index: 2, hidden: false }\n];\n\nconst modelValue = ref([]);\n</script>\n\n<template>\n  <FSVirtualTableUI :headers=\"headers\" :height=\"400\" v-model=\"modelValue\" />\n</template>",
         "template": [
-          "<script lang=\"ts\" setup>\nimport { ref } from \"vue\";\nimport FSVirtualTableUI from '@dative-gpi/foundation-shared-components/components/lists/FSVirtualTableUI.vue';\n\nconst headers = ref(",
+          "<script lang=\"ts\" setup>\nimport { ref } from \"vue\";\nimport FSVirtualTableUI from '@dative-gpi/foundation-shared-components/components/lists/FSVirtualTableUI.vue';\n\nconst headers = ",
           {
             "kind": "value",
             "in": "script",
             "arg": "headers",
             "text": "[\n  { text: \"Label\", value: \"label\", index: 0, hidden: false },\n  { text: \"Code\", value: \"code\", index: 1, hidden: false, width: 160 },\n  { text: \"Model\", value: \"model\", index: 2, hidden: false }\n]"
           },
-          ");\n\nconst modelValue = ref(",
+          ";\n\nconst modelValue = ref(",
           {
             "kind": "value",
             "in": "script",
             "arg": "modelValue",
             "text": "[]"
           },
-          ");\n</script>\n\n<template>\n  <FSVirtualTableUI\n    v-model:headers=\"headers\"",
+          ");\n</script>\n\n<template>\n  <FSVirtualTableUI :headers=\"headers\"",
           {
             "kind": "attr",
             "arg": "height",
-            "text": "\n    :height=\"400\"",
-            "space": "\n    "
+            "text": " :height=\"400\"",
+            "space": " "
           },
-          "\n    v-model=\"modelValue\"",
+          " v-model=\"modelValue\"",
           {
             "kind": "props",
             "except": [
@@ -541,12 +522,11 @@
               "item.top",
               "item.bottom"
             ],
-            "separator": "\n    ",
+            "separator": " ",
             "spread": true,
             "text": "",
-            "space": "\n    "
+            "space": " "
           },
-          "\n  ",
           {
             "kind": "slots",
             "slots": [
@@ -562,8 +542,8 @@
             "indent": "    ",
             "spread": true,
             "tag": "FSVirtualTableUI",
-            "closing": "/>",
-            "text": "/>"
+            "closing": " />",
+            "text": " />"
           },
           "\n</template>"
         ],
@@ -572,30 +552,30 @@
       "shared-components-lists-virtualtable--all-selected": {
         "id": "shared-components-lists-virtualtable--all-selected",
         "name": "All Selected",
-        "snippet": "<script lang=\"ts\" setup>\nimport { ref } from \"vue\";\nimport FSVirtualTableUI from '@dative-gpi/foundation-shared-components/components/lists/FSVirtualTableUI.vue';\n\nconst headers = ref([\n  { text: \"Label\", value: \"label\", index: 0, hidden: false },\n  { text: \"Code\", value: \"code\", index: 1, hidden: false, width: 160 },\n  { text: \"Model\", value: \"model\", index: 2, hidden: false }\n]);\n\nconst modelValue = ref([\"0\", \"1\", \"2\"]);\n</script>\n\n<template>\n  <FSVirtualTableUI\n    v-model:headers=\"headers\"\n    :height=\"400\"\n    v-model=\"modelValue\"\n  />\n</template>",
+        "snippet": "<script lang=\"ts\" setup>\nimport { ref } from \"vue\";\nimport FSVirtualTableUI from '@dative-gpi/foundation-shared-components/components/lists/FSVirtualTableUI.vue';\n\nconst headers = [\n  { text: \"Label\", value: \"label\", index: 0, hidden: false },\n  { text: \"Code\", value: \"code\", index: 1, hidden: false, width: 160 },\n  { text: \"Model\", value: \"model\", index: 2, hidden: false }\n];\n\nconst modelValue = ref([\"0\", \"1\", \"2\"]);\n</script>\n\n<template>\n  <FSVirtualTableUI :headers=\"headers\" :height=\"400\" v-model=\"modelValue\" />\n</template>",
         "template": [
-          "<script lang=\"ts\" setup>\nimport { ref } from \"vue\";\nimport FSVirtualTableUI from '@dative-gpi/foundation-shared-components/components/lists/FSVirtualTableUI.vue';\n\nconst headers = ref(",
+          "<script lang=\"ts\" setup>\nimport { ref } from \"vue\";\nimport FSVirtualTableUI from '@dative-gpi/foundation-shared-components/components/lists/FSVirtualTableUI.vue';\n\nconst headers = ",
           {
             "kind": "value",
             "in": "script",
             "arg": "headers",
             "text": "[\n  { text: \"Label\", value: \"label\", index: 0, hidden: false },\n  { text: \"Code\", value: \"code\", index: 1, hidden: false, width: 160 },\n  { text: \"Model\", value: \"model\", index: 2, hidden: false }\n]"
           },
-          ");\n\nconst modelValue = ref(",
+          ";\n\nconst modelValue = ref(",
           {
             "kind": "value",
             "in": "script",
             "arg": "modelValue",
             "text": "[\"0\", \"1\", \"2\"]"
           },
-          ");\n</script>\n\n<template>\n  <FSVirtualTableUI\n    v-model:headers=\"headers\"",
+          ");\n</script>\n\n<template>\n  <FSVirtualTableUI :headers=\"headers\"",
           {
             "kind": "attr",
             "arg": "height",
-            "text": "\n    :height=\"400\"",
-            "space": "\n    "
+            "text": " :height=\"400\"",
+            "space": " "
           },
-          "\n    v-model=\"modelValue\"",
+          " v-model=\"modelValue\"",
           {
             "kind": "props",
             "except": [
@@ -611,12 +591,11 @@
               "item.top",
               "item.bottom"
             ],
-            "separator": "\n    ",
+            "separator": " ",
             "spread": true,
             "text": "",
-            "space": "\n    "
+            "space": " "
           },
-          "\n  ",
           {
             "kind": "slots",
             "slots": [
@@ -632,8 +611,8 @@
             "indent": "    ",
             "spread": true,
             "tag": "FSVirtualTableUI",
-            "closing": "/>",
-            "text": "/>"
+            "closing": " />",
+            "text": " />"
           },
           "\n</template>"
         ],
@@ -642,23 +621,23 @@
       "shared-components-lists-virtualtable--single-select": {
         "id": "shared-components-lists-virtualtable--single-select",
         "name": "Single Select",
-        "snippet": "<script lang=\"ts\" setup>\nimport { ref } from \"vue\";\nimport FSVirtualTableUI from '@dative-gpi/foundation-shared-components/components/lists/FSVirtualTableUI.vue';\n\nconst headers = ref([\n  { text: \"Label\", value: \"label\", index: 0, hidden: false },\n  { text: \"Code\", value: \"code\", index: 1, hidden: false, width: 160 },\n  { text: \"Model\", value: \"model\", index: 2, hidden: false }\n]);\n\nconst modelValue = ref([]);\n</script>\n\n<template>\n  <FSVirtualTableUI\n    v-model:headers=\"headers\"\n    :height=\"400\"\n    v-model=\"modelValue\"\n    singleSelect\n  />\n</template>",
+        "snippet": "<script lang=\"ts\" setup>\nimport { ref } from \"vue\";\nimport FSVirtualTableUI from '@dative-gpi/foundation-shared-components/components/lists/FSVirtualTableUI.vue';\n\nconst headers = [\n  { text: \"Label\", value: \"label\", index: 0, hidden: false },\n  { text: \"Code\", value: \"code\", index: 1, hidden: false, width: 160 },\n  { text: \"Model\", value: \"model\", index: 2, hidden: false }\n];\n\nconst modelValue = ref([]);\n</script>\n\n<template>\n  <FSVirtualTableUI\n    :headers=\"headers\"\n    :height=\"400\"\n    v-model=\"modelValue\"\n    singleSelect\n  />\n</template>",
         "template": [
-          "<script lang=\"ts\" setup>\nimport { ref } from \"vue\";\nimport FSVirtualTableUI from '@dative-gpi/foundation-shared-components/components/lists/FSVirtualTableUI.vue';\n\nconst headers = ref(",
+          "<script lang=\"ts\" setup>\nimport { ref } from \"vue\";\nimport FSVirtualTableUI from '@dative-gpi/foundation-shared-components/components/lists/FSVirtualTableUI.vue';\n\nconst headers = ",
           {
             "kind": "value",
             "in": "script",
             "arg": "headers",
             "text": "[\n  { text: \"Label\", value: \"label\", index: 0, hidden: false },\n  { text: \"Code\", value: \"code\", index: 1, hidden: false, width: 160 },\n  { text: \"Model\", value: \"model\", index: 2, hidden: false }\n]"
           },
-          ");\n\nconst modelValue = ref(",
+          ";\n\nconst modelValue = ref(",
           {
             "kind": "value",
             "in": "script",
             "arg": "modelValue",
             "text": "[]"
           },
-          ");\n</script>\n\n<template>\n  <FSVirtualTableUI\n    v-model:headers=\"headers\"",
+          ");\n</script>\n\n<template>\n  <FSVirtualTableUI\n    :headers=\"headers\"",
           {
             "kind": "attr",
             "arg": "height",
@@ -719,16 +698,16 @@
       "shared-components-lists-virtualtable--select-all-limit": {
         "id": "shared-components-lists-virtualtable--select-all-limit",
         "name": "Select All Limit",
-        "snippet": "<script lang=\"ts\" setup>\nimport { ref } from \"vue\";\nimport FSVirtualTableUI from '@dative-gpi/foundation-shared-components/components/lists/FSVirtualTableUI.vue';\n\nconst headers = ref([\n  { text: \"Label\", value: \"label\", index: 0, hidden: false },\n  { text: \"Code\", value: \"code\", index: 1, hidden: false, width: 160 },\n  { text: \"Model\", value: \"model\", index: 2, hidden: false }\n]);\n</script>\n\n<template>\n  <FSVirtualTableUI v-model:headers=\"headers\" :height=\"400\" />\n</template>",
+        "snippet": "<script lang=\"ts\" setup>\nimport FSVirtualTableUI from '@dative-gpi/foundation-shared-components/components/lists/FSVirtualTableUI.vue';\n\nconst headers = [\n  { text: \"Label\", value: \"label\", index: 0, hidden: false },\n  { text: \"Code\", value: \"code\", index: 1, hidden: false, width: 160 },\n  { text: \"Model\", value: \"model\", index: 2, hidden: false }\n];\n</script>\n\n<template>\n  <FSVirtualTableUI :headers=\"headers\" :height=\"400\" />\n</template>",
         "template": [
-          "<script lang=\"ts\" setup>\nimport { ref } from \"vue\";\nimport FSVirtualTableUI from '@dative-gpi/foundation-shared-components/components/lists/FSVirtualTableUI.vue';\n\nconst headers = ref(",
+          "<script lang=\"ts\" setup>\nimport FSVirtualTableUI from '@dative-gpi/foundation-shared-components/components/lists/FSVirtualTableUI.vue';\n\nconst headers = ",
           {
             "kind": "value",
             "in": "script",
             "arg": "headers",
             "text": "[\n  { text: \"Label\", value: \"label\", index: 0, hidden: false },\n  { text: \"Code\", value: \"code\", index: 1, hidden: false, width: 160 },\n  { text: \"Model\", value: \"model\", index: 2, hidden: false }\n]"
           },
-          ");\n</script>\n\n<template>\n  <FSVirtualTableUI v-model:headers=\"headers\"",
+          ";\n</script>\n\n<template>\n  <FSVirtualTableUI :headers=\"headers\"",
           {
             "kind": "attr",
             "arg": "height",
@@ -779,16 +758,16 @@
       "shared-components-lists-virtualtable--select-all-allowed": {
         "id": "shared-components-lists-virtualtable--select-all-allowed",
         "name": "Select All Allowed",
-        "snippet": "<script lang=\"ts\" setup>\nimport { ref } from \"vue\";\nimport FSVirtualTableUI from '@dative-gpi/foundation-shared-components/components/lists/FSVirtualTableUI.vue';\n\nconst headers = ref([\n  { text: \"Label\", value: \"label\", index: 0, hidden: false },\n  { text: \"Code\", value: \"code\", index: 1, hidden: false, width: 160 },\n  { text: \"Model\", value: \"model\", index: 2, hidden: false }\n]);\n</script>\n\n<template>\n  <FSVirtualTableUI v-model:headers=\"headers\" :height=\"400\" />\n</template>",
+        "snippet": "<script lang=\"ts\" setup>\nimport FSVirtualTableUI from '@dative-gpi/foundation-shared-components/components/lists/FSVirtualTableUI.vue';\n\nconst headers = [\n  { text: \"Label\", value: \"label\", index: 0, hidden: false },\n  { text: \"Code\", value: \"code\", index: 1, hidden: false, width: 160 },\n  { text: \"Model\", value: \"model\", index: 2, hidden: false }\n];\n</script>\n\n<template>\n  <FSVirtualTableUI :headers=\"headers\" :height=\"400\" />\n</template>",
         "template": [
-          "<script lang=\"ts\" setup>\nimport { ref } from \"vue\";\nimport FSVirtualTableUI from '@dative-gpi/foundation-shared-components/components/lists/FSVirtualTableUI.vue';\n\nconst headers = ref(",
+          "<script lang=\"ts\" setup>\nimport FSVirtualTableUI from '@dative-gpi/foundation-shared-components/components/lists/FSVirtualTableUI.vue';\n\nconst headers = ",
           {
             "kind": "value",
             "in": "script",
             "arg": "headers",
             "text": "[\n  { text: \"Label\", value: \"label\", index: 0, hidden: false },\n  { text: \"Code\", value: \"code\", index: 1, hidden: false, width: 160 },\n  { text: \"Model\", value: \"model\", index: 2, hidden: false }\n]"
           },
-          ");\n</script>\n\n<template>\n  <FSVirtualTableUI v-model:headers=\"headers\"",
+          ";\n</script>\n\n<template>\n  <FSVirtualTableUI :headers=\"headers\"",
           {
             "kind": "attr",
             "arg": "height",
@@ -839,16 +818,16 @@
       "shared-components-lists-virtualtable--select-all-while-loading": {
         "id": "shared-components-lists-virtualtable--select-all-while-loading",
         "name": "Select All While Loading",
-        "snippet": "<script lang=\"ts\" setup>\nimport { ref } from \"vue\";\nimport FSVirtualTableUI from '@dative-gpi/foundation-shared-components/components/lists/FSVirtualTableUI.vue';\n\nconst headers = ref([\n  { text: \"Label\", value: \"label\", index: 0, hidden: false },\n  { text: \"Code\", value: \"code\", index: 1, hidden: false, width: 160 },\n  { text: \"Model\", value: \"model\", index: 2, hidden: false }\n]);\n</script>\n\n<template>\n  <FSVirtualTableUI v-model:headers=\"headers\" :height=\"400\" loading />\n</template>",
+        "snippet": "<script lang=\"ts\" setup>\nimport FSVirtualTableUI from '@dative-gpi/foundation-shared-components/components/lists/FSVirtualTableUI.vue';\n\nconst headers = [\n  { text: \"Label\", value: \"label\", index: 0, hidden: false },\n  { text: \"Code\", value: \"code\", index: 1, hidden: false, width: 160 },\n  { text: \"Model\", value: \"model\", index: 2, hidden: false }\n];\n</script>\n\n<template>\n  <FSVirtualTableUI :headers=\"headers\" :height=\"400\" loading />\n</template>",
         "template": [
-          "<script lang=\"ts\" setup>\nimport { ref } from \"vue\";\nimport FSVirtualTableUI from '@dative-gpi/foundation-shared-components/components/lists/FSVirtualTableUI.vue';\n\nconst headers = ref(",
+          "<script lang=\"ts\" setup>\nimport FSVirtualTableUI from '@dative-gpi/foundation-shared-components/components/lists/FSVirtualTableUI.vue';\n\nconst headers = ",
           {
             "kind": "value",
             "in": "script",
             "arg": "headers",
             "text": "[\n  { text: \"Label\", value: \"label\", index: 0, hidden: false },\n  { text: \"Code\", value: \"code\", index: 1, hidden: false, width: 160 },\n  { text: \"Model\", value: \"model\", index: 2, hidden: false }\n]"
           },
-          ");\n</script>\n\n<template>\n  <FSVirtualTableUI v-model:headers=\"headers\"",
+          ";\n</script>\n\n<template>\n  <FSVirtualTableUI :headers=\"headers\"",
           {
             "kind": "attr",
             "arg": "height",
@@ -906,16 +885,16 @@
       "shared-components-lists-virtualtable--row-click": {
         "id": "shared-components-lists-virtualtable--row-click",
         "name": "Row Click",
-        "snippet": "<script lang=\"ts\" setup>\nimport { ref } from \"vue\";\nimport FSVirtualTableUI from '@dative-gpi/foundation-shared-components/components/lists/FSVirtualTableUI.vue';\n\nconst headers = ref([\n  { text: \"Label\", value: \"label\", index: 0, hidden: false },\n  { text: \"Code\", value: \"code\", index: 1, hidden: false, width: 160 },\n  { text: \"Model\", value: \"model\", index: 2, hidden: false }\n]);\n</script>\n\n<template>\n  <FSVirtualTableUI v-model:headers=\"headers\" :height=\"400\" />\n</template>",
+        "snippet": "<script lang=\"ts\" setup>\nimport FSVirtualTableUI from '@dative-gpi/foundation-shared-components/components/lists/FSVirtualTableUI.vue';\n\nconst headers = [\n  { text: \"Label\", value: \"label\", index: 0, hidden: false },\n  { text: \"Code\", value: \"code\", index: 1, hidden: false, width: 160 },\n  { text: \"Model\", value: \"model\", index: 2, hidden: false }\n];\n</script>\n\n<template>\n  <FSVirtualTableUI :headers=\"headers\" :height=\"400\" />\n</template>",
         "template": [
-          "<script lang=\"ts\" setup>\nimport { ref } from \"vue\";\nimport FSVirtualTableUI from '@dative-gpi/foundation-shared-components/components/lists/FSVirtualTableUI.vue';\n\nconst headers = ref(",
+          "<script lang=\"ts\" setup>\nimport FSVirtualTableUI from '@dative-gpi/foundation-shared-components/components/lists/FSVirtualTableUI.vue';\n\nconst headers = ",
           {
             "kind": "value",
             "in": "script",
             "arg": "headers",
             "text": "[\n  { text: \"Label\", value: \"label\", index: 0, hidden: false },\n  { text: \"Code\", value: \"code\", index: 1, hidden: false, width: 160 },\n  { text: \"Model\", value: \"model\", index: 2, hidden: false }\n]"
           },
-          ");\n</script>\n\n<template>\n  <FSVirtualTableUI v-model:headers=\"headers\"",
+          ";\n</script>\n\n<template>\n  <FSVirtualTableUI :headers=\"headers\"",
           {
             "kind": "attr",
             "arg": "height",
@@ -966,23 +945,23 @@
       "shared-components-lists-virtualtable--item-to": {
         "id": "shared-components-lists-virtualtable--item-to",
         "name": "Item To",
-        "snippet": "<script lang=\"ts\" setup>\nimport { ref } from \"vue\";\nimport FSVirtualTableUI from '@dative-gpi/foundation-shared-components/components/lists/FSVirtualTableUI.vue';\n\nconst headers = ref([\n  { text: \"Label\", value: \"label\", index: 0, hidden: false },\n  { text: \"Code\", value: \"code\", index: 1, hidden: false, width: 160 },\n  { text: \"Model\", value: \"model\", index: 2, hidden: false }\n]);\n\nconst itemTo = (device: { id: string }) => ({ name: \"Home\", query: { device: device.id } });\n</script>\n\n<template>\n  <FSVirtualTableUI v-model:headers=\"headers\" :height=\"400\" :itemTo=\"itemTo\" />\n</template>",
+        "snippet": "<script lang=\"ts\" setup>\nimport FSVirtualTableUI from '@dative-gpi/foundation-shared-components/components/lists/FSVirtualTableUI.vue';\n\nconst headers = [\n  { text: \"Label\", value: \"label\", index: 0, hidden: false },\n  { text: \"Code\", value: \"code\", index: 1, hidden: false, width: 160 },\n  { text: \"Model\", value: \"model\", index: 2, hidden: false }\n];\n\nconst itemTo = (device: { id: string }) => ({ name: \"Home\", query: { device: device.id } });\n</script>\n\n<template>\n  <FSVirtualTableUI :headers=\"headers\" :height=\"400\" :itemTo=\"itemTo\" />\n</template>",
         "template": [
-          "<script lang=\"ts\" setup>\nimport { ref } from \"vue\";\nimport FSVirtualTableUI from '@dative-gpi/foundation-shared-components/components/lists/FSVirtualTableUI.vue';\n\nconst headers = ref(",
+          "<script lang=\"ts\" setup>\nimport FSVirtualTableUI from '@dative-gpi/foundation-shared-components/components/lists/FSVirtualTableUI.vue';\n\nconst headers = ",
           {
             "kind": "value",
             "in": "script",
             "arg": "headers",
             "text": "[\n  { text: \"Label\", value: \"label\", index: 0, hidden: false },\n  { text: \"Code\", value: \"code\", index: 1, hidden: false, width: 160 },\n  { text: \"Model\", value: \"model\", index: 2, hidden: false }\n]"
           },
-          ");\n\nconst itemTo = ",
+          ";\n\nconst itemTo = ",
           {
             "kind": "value",
             "in": "script",
             "arg": "itemTo",
             "text": "(device: { id: string }) => ({ name: \"Home\", query: { device: device.id } })"
           },
-          ";\n</script>\n\n<template>\n  <FSVirtualTableUI v-model:headers=\"headers\"",
+          ";\n</script>\n\n<template>\n  <FSVirtualTableUI :headers=\"headers\"",
           {
             "kind": "attr",
             "arg": "height",
@@ -1035,27 +1014,27 @@
       "shared-components-lists-virtualtable--not-selectable": {
         "id": "shared-components-lists-virtualtable--not-selectable",
         "name": "Not Selectable",
-        "snippet": "<script lang=\"ts\" setup>\nimport { ref } from \"vue\";\nimport FSVirtualTableUI from '@dative-gpi/foundation-shared-components/components/lists/FSVirtualTableUI.vue';\n\nconst headers = ref([\n  { text: \"Label\", value: \"label\", index: 0, hidden: false },\n  { text: \"Code\", value: \"code\", index: 1, hidden: false, width: 160 },\n  { text: \"Model\", value: \"model\", index: 2, hidden: false }\n]);\n</script>\n\n<template>\n  <FSVirtualTableUI\n    v-model:headers=\"headers\"\n    :height=\"400\"\n    :selectable=\"false\"\n  />\n</template>",
+        "snippet": "<script lang=\"ts\" setup>\nimport FSVirtualTableUI from '@dative-gpi/foundation-shared-components/components/lists/FSVirtualTableUI.vue';\n\nconst headers = [\n  { text: \"Label\", value: \"label\", index: 0, hidden: false },\n  { text: \"Code\", value: \"code\", index: 1, hidden: false, width: 160 },\n  { text: \"Model\", value: \"model\", index: 2, hidden: false }\n];\n</script>\n\n<template>\n  <FSVirtualTableUI :headers=\"headers\" :height=\"400\" :selectable=\"false\" />\n</template>",
         "template": [
-          "<script lang=\"ts\" setup>\nimport { ref } from \"vue\";\nimport FSVirtualTableUI from '@dative-gpi/foundation-shared-components/components/lists/FSVirtualTableUI.vue';\n\nconst headers = ref(",
+          "<script lang=\"ts\" setup>\nimport FSVirtualTableUI from '@dative-gpi/foundation-shared-components/components/lists/FSVirtualTableUI.vue';\n\nconst headers = ",
           {
             "kind": "value",
             "in": "script",
             "arg": "headers",
             "text": "[\n  { text: \"Label\", value: \"label\", index: 0, hidden: false },\n  { text: \"Code\", value: \"code\", index: 1, hidden: false, width: 160 },\n  { text: \"Model\", value: \"model\", index: 2, hidden: false }\n]"
           },
-          ");\n</script>\n\n<template>\n  <FSVirtualTableUI\n    v-model:headers=\"headers\"",
+          ";\n</script>\n\n<template>\n  <FSVirtualTableUI :headers=\"headers\"",
           {
             "kind": "attr",
             "arg": "height",
-            "text": "\n    :height=\"400\"",
-            "space": "\n    "
+            "text": " :height=\"400\"",
+            "space": " "
           },
           {
             "kind": "attr",
             "arg": "selectable",
-            "text": "\n    :selectable=\"false\"",
-            "space": "\n    "
+            "text": " :selectable=\"false\"",
+            "space": " "
           },
           {
             "kind": "props",
@@ -1063,6 +1042,74 @@
               "headers",
               "height",
               "selectable",
+              "prepend-toolbar",
+              "toolbar",
+              "append-toolbar",
+              "group-header",
+              "group-header-title",
+              "item.tile",
+              "item.top",
+              "item.bottom"
+            ],
+            "separator": " ",
+            "spread": true,
+            "text": "",
+            "space": " "
+          },
+          {
+            "kind": "slots",
+            "slots": [
+              "prepend-toolbar",
+              "toolbar",
+              "append-toolbar",
+              "group-header",
+              "group-header-title",
+              "item.tile",
+              "item.top",
+              "item.bottom"
+            ],
+            "indent": "    ",
+            "spread": true,
+            "tag": "FSVirtualTableUI",
+            "closing": " />",
+            "text": " />"
+          },
+          "\n</template>"
+        ],
+        "warning": "Incomplete snippet: `items: Array.from({ length: 1000 }, (_, index) => ({\n  id: index.toString(),\n  label: `Device ${index + 1}`,\n  code: `D-${index + 1}`,\n  model: index % 2 === 0 ? \"Pump\" : \"Valve\"\n}))` could not be resolved statically."
+      },
+      "shared-components-lists-virtualtable--filters": {
+        "id": "shared-components-lists-virtualtable--filters",
+        "name": "Filters",
+        "snippet": "<script lang=\"ts\" setup>\nimport { ref } from \"vue\";\nimport FSVirtualTableUI from '@dative-gpi/foundation-shared-components/components/lists/FSVirtualTableUI.vue';\n\nconst filters = ref({\n  model: [{ value: \"Pump\", text: \"Pump\", checked: false }, { value: \"Valve\", text: \"Valve\", checked: false }]\n});\n\nconst headers = [\n  { text: \"Label\", value: \"label\", index: 0, hidden: false, sortable: true },\n  { text: \"Code\", value: \"code\", index: 1, hidden: false, width: 160 },\n  { text: \"Model\", value: \"model\", index: 2, hidden: false, filterable: true }\n];\n</script>\n\n<template>\n  <FSVirtualTableUI\n    v-model:filters=\"filters\"\n    :headers=\"headers\"\n    :height=\"400\"\n  />\n</template>",
+        "template": [
+          "<script lang=\"ts\" setup>\nimport { ref } from \"vue\";\nimport FSVirtualTableUI from '@dative-gpi/foundation-shared-components/components/lists/FSVirtualTableUI.vue';\n\nconst filters = ref(",
+          {
+            "kind": "value",
+            "in": "script",
+            "arg": "filters",
+            "text": "{\n  model: [{ value: \"Pump\", text: \"Pump\", checked: false }, { value: \"Valve\", text: \"Valve\", checked: false }]\n}"
+          },
+          ");\n\nconst headers = ",
+          {
+            "kind": "value",
+            "in": "script",
+            "arg": "headers",
+            "text": "[\n  { text: \"Label\", value: \"label\", index: 0, hidden: false, sortable: true },\n  { text: \"Code\", value: \"code\", index: 1, hidden: false, width: 160 },\n  { text: \"Model\", value: \"model\", index: 2, hidden: false, filterable: true }\n]"
+          },
+          ";\n</script>\n\n<template>\n  <FSVirtualTableUI\n    v-model:filters=\"filters\"\n    :headers=\"headers\"",
+          {
+            "kind": "attr",
+            "arg": "height",
+            "text": "\n    :height=\"400\"",
+            "space": "\n    "
+          },
+          {
+            "kind": "props",
+            "except": [
+              "headers",
+              "height",
+              "filters",
               "prepend-toolbar",
               "toolbar",
               "append-toolbar",
@@ -1098,21 +1145,21 @@
           },
           "\n</template>"
         ],
-        "warning": "Incomplete snippet: `items: Array.from({ length: 1000 }, (_, index) => ({\n  id: index.toString(),\n  label: `Device ${index + 1}`,\n  code: `D-${index + 1}`,\n  model: index % 2 === 0 ? \"Pump\" : \"Valve\"\n}))` could not be resolved statically."
+        "warning": "Incomplete snippet: `items: Array.from({ length: 1000 }, (_, index) => ({\n  id: index.toString(),\n  label: `Device ${index + 1}`,\n  code: `D-${index + 1}`,\n  model: index % 2 === 0 ? \"Pump\" : \"Valve\"\n}))`, `onUpdate:filters: fn()` could not be resolved statically."
       },
-      "shared-components-lists-virtualtable--columns-and-display": {
-        "id": "shared-components-lists-virtualtable--columns-and-display",
-        "name": "Columns And Display",
-        "snippet": "<script lang=\"ts\" setup>\nimport { ref } from \"vue\";\nimport FSVirtualTableUI from '@dative-gpi/foundation-shared-components/components/lists/FSVirtualTableUI.vue';\n\nconst filters = ref({ model: [{ value: \"Pump\", text: \"Pump\", hidden: true }, { value: \"Valve\", text: \"Valve\", hidden: false }] });\n</script>\n\n<template>\n  <FSVirtualTableUI v-model:filters=\"filters\" :height=\"400\" />\n</template>",
+      "shared-components-lists-virtualtable--display": {
+        "id": "shared-components-lists-virtualtable--display",
+        "name": "Display",
+        "snippet": "<script lang=\"ts\" setup>\nimport FSVirtualTableUI from '@dative-gpi/foundation-shared-components/components/lists/FSVirtualTableUI.vue';\n\nconst headers = [\n  { text: \"Label\", value: \"label\", index: 0, hidden: false },\n  { text: \"Code\", value: \"code\", index: 1, hidden: false, width: 160 },\n  { text: \"Model\", value: \"model\", index: 2, hidden: false }\n];\n</script>\n\n<template>\n  <FSVirtualTableUI :headers=\"headers\" :height=\"400\" />\n</template>",
         "template": [
-          "<script lang=\"ts\" setup>\nimport { ref } from \"vue\";\nimport FSVirtualTableUI from '@dative-gpi/foundation-shared-components/components/lists/FSVirtualTableUI.vue';\n\nconst filters = ref(",
+          "<script lang=\"ts\" setup>\nimport FSVirtualTableUI from '@dative-gpi/foundation-shared-components/components/lists/FSVirtualTableUI.vue';\n\nconst headers = ",
           {
             "kind": "value",
             "in": "script",
-            "arg": "filters",
-            "text": "{ model: [{ value: \"Pump\", text: \"Pump\", hidden: true }, { value: \"Valve\", text: \"Valve\", hidden: false }] }"
+            "arg": "headers",
+            "text": "[\n  { text: \"Label\", value: \"label\", index: 0, hidden: false },\n  { text: \"Code\", value: \"code\", index: 1, hidden: false, width: 160 },\n  { text: \"Model\", value: \"model\", index: 2, hidden: false }\n]"
           },
-          ");\n</script>\n\n<template>\n  <FSVirtualTableUI v-model:filters=\"filters\"",
+          ";\n</script>\n\n<template>\n  <FSVirtualTableUI :headers=\"headers\"",
           {
             "kind": "attr",
             "arg": "height",
@@ -1122,8 +1169,8 @@
           {
             "kind": "props",
             "except": [
+              "headers",
               "height",
-              "filters",
               "prepend-toolbar",
               "toolbar",
               "append-toolbar",
@@ -1158,12 +1205,12 @@
           },
           "\n</template>"
         ],
-        "warning": "Incomplete snippet: `headers: [...criteriaHeaders, { text: \"Status\", value: \"status\", index: 3, hidden: true }]`, `items: Array.from({ length: 1000 }, (_, index) => ({\n  id: index.toString(),\n  label: `Device ${index + 1}`,\n  code: `D-${index + 1}`,\n  model: index % 2 === 0 ? \"Pump\" : \"Valve\"\n}))`, `onUpdate:headers: fn()`, `onUpdate:filters: fn()`, `onUpdate:showFilters: fn()`, `onUpdate:mode: fn()`, `criteriaHeaders` could not be resolved statically."
+        "warning": "Incomplete snippet: `items: Array.from({ length: 1000 }, (_, index) => ({\n  id: index.toString(),\n  label: `Device ${index + 1}`,\n  code: `D-${index + 1}`,\n  model: index % 2 === 0 ? \"Pump\" : \"Valve\"\n}))`, `onUpdate:mode: fn()` could not be resolved statically."
       },
       "shared-components-lists-virtualtable--groups": {
         "id": "shared-components-lists-virtualtable--groups",
         "name": "Groups",
-        "snippet": "<script lang=\"ts\" setup>\nimport { ref } from \"vue\";\nimport FSVirtualTableUI from '@dative-gpi/foundation-shared-components/components/lists/FSVirtualTableUI.vue';\n\nconst groupBy = { key: \"model\", order: \"asc\" };\n\nconst headers = ref([\n  { text: \"Label\", value: \"label\", index: 0, hidden: false },\n  { text: \"Code\", value: \"code\", index: 1, hidden: false, width: 160 },\n  { text: \"Model\", value: \"model\", index: 2, hidden: false }\n]);\n\nconst modelValue = ref([]);\n</script>\n\n<template>\n  <FSVirtualTableUI\n    :groupBy=\"groupBy\"\n    v-model:headers=\"headers\"\n    :height=\"400\"\n    v-model=\"modelValue\"\n  />\n</template>",
+        "snippet": "<script lang=\"ts\" setup>\nimport { ref } from \"vue\";\nimport FSVirtualTableUI from '@dative-gpi/foundation-shared-components/components/lists/FSVirtualTableUI.vue';\n\nconst groupBy = { key: \"model\", order: \"asc\" };\n\nconst headers = [\n  { text: \"Label\", value: \"label\", index: 0, hidden: false },\n  { text: \"Code\", value: \"code\", index: 1, hidden: false, width: 160 },\n  { text: \"Model\", value: \"model\", index: 2, hidden: false }\n];\n\nconst modelValue = ref([]);\n</script>\n\n<template>\n  <FSVirtualTableUI\n    :groupBy=\"groupBy\"\n    :headers=\"headers\"\n    :height=\"400\"\n    v-model=\"modelValue\"\n    selectableGroups\n  />\n</template>",
         "template": [
           "<script lang=\"ts\" setup>\nimport { ref } from \"vue\";\nimport FSVirtualTableUI from '@dative-gpi/foundation-shared-components/components/lists/FSVirtualTableUI.vue';\n\nconst groupBy = ",
           {
@@ -1172,21 +1219,21 @@
             "arg": "groupBy",
             "text": "{ key: \"model\", order: \"asc\" }"
           },
-          ";\n\nconst headers = ref(",
+          ";\n\nconst headers = ",
           {
             "kind": "value",
             "in": "script",
             "arg": "headers",
             "text": "[\n  { text: \"Label\", value: \"label\", index: 0, hidden: false },\n  { text: \"Code\", value: \"code\", index: 1, hidden: false, width: 160 },\n  { text: \"Model\", value: \"model\", index: 2, hidden: false }\n]"
           },
-          ");\n\nconst modelValue = ref(",
+          ";\n\nconst modelValue = ref(",
           {
             "kind": "value",
             "in": "script",
             "arg": "modelValue",
             "text": "[]"
           },
-          ");\n</script>\n\n<template>\n  <FSVirtualTableUI\n    :groupBy=\"groupBy\"\n    v-model:headers=\"headers\"",
+          ");\n</script>\n\n<template>\n  <FSVirtualTableUI\n    :groupBy=\"groupBy\"\n    :headers=\"headers\"",
           {
             "kind": "attr",
             "arg": "height",
@@ -1195,11 +1242,18 @@
           },
           "\n    v-model=\"modelValue\"",
           {
+            "kind": "attr",
+            "arg": "selectableGroups",
+            "text": "\n    selectableGroups",
+            "space": "\n    "
+          },
+          {
             "kind": "props",
             "except": [
               "headers",
               "height",
               "groupBy",
+              "selectableGroups",
               "modelValue",
               "prepend-toolbar",
               "toolbar",
@@ -1241,34 +1295,28 @@
       "shared-components-lists-virtualtable--groups-without-selection": {
         "id": "shared-components-lists-virtualtable--groups-without-selection",
         "name": "Groups Without Selection",
-        "snippet": "<script lang=\"ts\" setup>\nimport { ref } from \"vue\";\nimport FSVirtualTableUI from '@dative-gpi/foundation-shared-components/components/lists/FSVirtualTableUI.vue';\n\nconst groupBy = { key: \"model\", order: \"asc\" };\n\nconst headers = ref([\n  { text: \"Label\", value: \"label\", index: 0, hidden: false },\n  { text: \"Code\", value: \"code\", index: 1, hidden: false, width: 160 },\n  { text: \"Model\", value: \"model\", index: 2, hidden: false }\n]);\n</script>\n\n<template>\n  <FSVirtualTableUI\n    :groupBy=\"groupBy\"\n    v-model:headers=\"headers\"\n    :height=\"400\"\n    :selectableGroups=\"false\"\n  />\n</template>",
+        "snippet": "<script lang=\"ts\" setup>\nimport FSVirtualTableUI from '@dative-gpi/foundation-shared-components/components/lists/FSVirtualTableUI.vue';\n\nconst groupBy = { key: \"model\", order: \"asc\" };\n\nconst headers = [\n  { text: \"Label\", value: \"label\", index: 0, hidden: false },\n  { text: \"Code\", value: \"code\", index: 1, hidden: false, width: 160 },\n  { text: \"Model\", value: \"model\", index: 2, hidden: false }\n];\n</script>\n\n<template>\n  <FSVirtualTableUI :groupBy=\"groupBy\" :headers=\"headers\" :height=\"400\" />\n</template>",
         "template": [
-          "<script lang=\"ts\" setup>\nimport { ref } from \"vue\";\nimport FSVirtualTableUI from '@dative-gpi/foundation-shared-components/components/lists/FSVirtualTableUI.vue';\n\nconst groupBy = ",
+          "<script lang=\"ts\" setup>\nimport FSVirtualTableUI from '@dative-gpi/foundation-shared-components/components/lists/FSVirtualTableUI.vue';\n\nconst groupBy = ",
           {
             "kind": "value",
             "in": "script",
             "arg": "groupBy",
             "text": "{ key: \"model\", order: \"asc\" }"
           },
-          ";\n\nconst headers = ref(",
+          ";\n\nconst headers = ",
           {
             "kind": "value",
             "in": "script",
             "arg": "headers",
             "text": "[\n  { text: \"Label\", value: \"label\", index: 0, hidden: false },\n  { text: \"Code\", value: \"code\", index: 1, hidden: false, width: 160 },\n  { text: \"Model\", value: \"model\", index: 2, hidden: false }\n]"
           },
-          ");\n</script>\n\n<template>\n  <FSVirtualTableUI\n    :groupBy=\"groupBy\"\n    v-model:headers=\"headers\"",
+          ";\n</script>\n\n<template>\n  <FSVirtualTableUI :groupBy=\"groupBy\" :headers=\"headers\"",
           {
             "kind": "attr",
             "arg": "height",
-            "text": "\n    :height=\"400\"",
-            "space": "\n    "
-          },
-          {
-            "kind": "attr",
-            "arg": "selectableGroups",
-            "text": "\n    :selectableGroups=\"false\"",
-            "space": "\n    "
+            "text": " :height=\"400\"",
+            "space": " "
           },
           {
             "kind": "props",
@@ -1276,7 +1324,6 @@
               "headers",
               "height",
               "groupBy",
-              "selectableGroups",
               "prepend-toolbar",
               "toolbar",
               "append-toolbar",
@@ -1286,12 +1333,11 @@
               "item.top",
               "item.bottom"
             ],
-            "separator": "\n    ",
+            "separator": " ",
             "spread": true,
             "text": "",
-            "space": "\n    "
+            "space": " "
           },
-          "\n  ",
           {
             "kind": "slots",
             "slots": [
@@ -1307,8 +1353,8 @@
             "indent": "    ",
             "spread": true,
             "tag": "FSVirtualTableUI",
-            "closing": "/>",
-            "text": "/>"
+            "closing": " />",
+            "text": " />"
           },
           "\n</template>"
         ],
@@ -1317,28 +1363,21 @@
       "shared-components-lists-virtualtable--tiles": {
         "id": "shared-components-lists-virtualtable--tiles",
         "name": "Tiles",
-        "snippet": "<script lang=\"ts\" setup>\nimport { ref } from \"vue\";\nimport FSVirtualTableUI from '@dative-gpi/foundation-shared-components/components/lists/FSVirtualTableUI.vue';\n\nconst headers = ref([\n  { text: \"Label\", value: \"label\", index: 0, hidden: false },\n  { text: \"Code\", value: \"code\", index: 1, hidden: false, width: 160 },\n  { text: \"Model\", value: \"model\", index: 2, hidden: false }\n]);\n\nconst mode = ref(\"iterator\");\n\nconst modelValue = ref([]);\n\nconst sneakyHeaders = [\"code\"];\n</script>\n\n<template>\n  <FSVirtualTableUI\n    v-model:headers=\"headers\"\n    :height=\"400\"\n    v-model:mode=\"mode\"\n    v-model=\"modelValue\"\n    :sneakyHeaders=\"sneakyHeaders\"\n  />\n</template>",
+        "snippet": "<script lang=\"ts\" setup>\nimport { ref } from \"vue\";\nimport FSVirtualTableUI from '@dative-gpi/foundation-shared-components/components/lists/FSVirtualTableUI.vue';\n\nconst headers = [\n  { text: \"Label\", value: \"label\", index: 0, hidden: false, sortable: true },\n  { text: \"Code\", value: \"code\", index: 1, hidden: false, width: 160 },\n  { text: \"Model\", value: \"model\", index: 2, hidden: false, filterable: true }\n];\n\nconst mode = ref(\"iterator\");\n\nconst sneakyHeaders = [\"code\"];\n\nconst sortBy = ref({ key: \"label\", order: \"asc\" });\n</script>\n\n<template>\n  <FSVirtualTableUI\n    :headers=\"headers\"\n    :height=\"400\"\n    v-model:mode=\"mode\"\n    :sneakyHeaders=\"sneakyHeaders\"\n    v-model:sortBy=\"sortBy\"\n  />\n</template>",
         "template": [
-          "<script lang=\"ts\" setup>\nimport { ref } from \"vue\";\nimport FSVirtualTableUI from '@dative-gpi/foundation-shared-components/components/lists/FSVirtualTableUI.vue';\n\nconst headers = ref(",
+          "<script lang=\"ts\" setup>\nimport { ref } from \"vue\";\nimport FSVirtualTableUI from '@dative-gpi/foundation-shared-components/components/lists/FSVirtualTableUI.vue';\n\nconst headers = ",
           {
             "kind": "value",
             "in": "script",
             "arg": "headers",
-            "text": "[\n  { text: \"Label\", value: \"label\", index: 0, hidden: false },\n  { text: \"Code\", value: \"code\", index: 1, hidden: false, width: 160 },\n  { text: \"Model\", value: \"model\", index: 2, hidden: false }\n]"
+            "text": "[\n  { text: \"Label\", value: \"label\", index: 0, hidden: false, sortable: true },\n  { text: \"Code\", value: \"code\", index: 1, hidden: false, width: 160 },\n  { text: \"Model\", value: \"model\", index: 2, hidden: false, filterable: true }\n]"
           },
-          ");\n\nconst mode = ref(",
+          ";\n\nconst mode = ref(",
           {
             "kind": "value",
             "in": "script",
             "arg": "mode",
             "text": "\"iterator\""
-          },
-          ");\n\nconst modelValue = ref(",
-          {
-            "kind": "value",
-            "in": "script",
-            "arg": "modelValue",
-            "text": "[]"
           },
           ");\n\nconst sneakyHeaders = ",
           {
@@ -1347,14 +1386,21 @@
             "arg": "sneakyHeaders",
             "text": "[\"code\"]"
           },
-          ";\n</script>\n\n<template>\n  <FSVirtualTableUI\n    v-model:headers=\"headers\"",
+          ";\n\nconst sortBy = ref(",
+          {
+            "kind": "value",
+            "in": "script",
+            "arg": "sortBy",
+            "text": "{ key: \"label\", order: \"asc\" }"
+          },
+          ");\n</script>\n\n<template>\n  <FSVirtualTableUI\n    :headers=\"headers\"",
           {
             "kind": "attr",
             "arg": "height",
             "text": "\n    :height=\"400\"",
             "space": "\n    "
           },
-          "\n    v-model:mode=\"mode\"\n    v-model=\"modelValue\"\n    :sneakyHeaders=\"sneakyHeaders\"",
+          "\n    v-model:mode=\"mode\"\n    :sneakyHeaders=\"sneakyHeaders\"\n    v-model:sortBy=\"sortBy\"",
           {
             "kind": "props",
             "except": [
@@ -1362,7 +1408,7 @@
               "height",
               "mode",
               "sneakyHeaders",
-              "modelValue",
+              "sortBy",
               "prepend-toolbar",
               "toolbar",
               "append-toolbar",
@@ -1398,7 +1444,7 @@
           },
           "\n</template>"
         ],
-        "warning": "Incomplete snippet: `items: Array.from({ length: 1000 }, (_, index) => ({\n  id: index.toString(),\n  label: `Device ${index + 1}`,\n  code: `D-${index + 1}`,\n  model: index % 2 === 0 ? \"Pump\" : \"Valve\"\n}))`, `onUpdate:modelValue: fn()` could not be resolved statically."
+        "warning": "Incomplete snippet: `items: Array.from({ length: 1000 }, (_, index) => ({\n  id: index.toString(),\n  label: `Device ${index + 1}`,\n  code: `D-${index + 1}`,\n  model: index % 2 === 0 ? \"Pump\" : \"Valve\"\n}))`, `onUpdate:sortBy: fn()` could not be resolved statically."
       }
     }
   }
