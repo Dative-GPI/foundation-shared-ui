@@ -78,24 +78,27 @@
     overflow-y: clip;
 }
 
+// Les lignes sont placées à leur position, qui se calcule : elles peuvent avoir chacune sa hauteur. Le conteneur a la
+// largeur des colonnes, que ses lignes, placées, ne lui donnent pas.
 .fs-virtual-grid__container {
     position: relative;
-    display: grid;
 
+    width: var(--fs-virtual-grid-width);
+    min-width: 100%;
     height: var(--fs-virtual-grid-height);
     transform: translateY(var(--fs-virtual-grid-offset));
-
-    gap: var(--fs-virtual-grid-gap);
-    grid-template-columns: 1fr;
-    grid-template-rows: repeat(var(--fs-virtual-grid-rows-count), var(--fs-virtual-grid-row-height));
 }
 
 .fs-virtual-grid__row {
+    position: absolute;
+    left: 0;
     display: grid;
+
+    width: 100%;
+    top: var(--fs-virtual-grid-row-top);
+    height: var(--fs-virtual-grid-row-size);
 
     gap: var(--fs-virtual-grid-gap);
     grid-template-columns: var(--fs-virtual-grid-template-columns);
-    grid-template-rows: var(--fs-virtual-grid-row-height);
-    grid-column: 1 / -1;
-    grid-row: var(--fs-virtual-grid-row);
+    grid-template-rows: 100%;
 }

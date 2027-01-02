@@ -1,6 +1,6 @@
 import { defineComponent, h } from "vue";
 import type { Meta, StoryObj } from "@storybook/vue3-vite";
-import { expect, fn, screen, spyOn, waitFor } from "storybook/test";
+import { expect, fn, screen, spyOn, waitFor, within } from "storybook/test";
 
 import router from "@/plugins/router";
 import { untilClickable, verticalScroller } from "@/utils/visibility";
@@ -35,7 +35,7 @@ const criteriaHeaders = [
 ];
 
 const modelFilters = {
-  model: [{ value: "Pump", text: "Pump", hidden: false }, { value: "Valve", text: "Valve", hidden: false }]
+  model: [{ value: "Pump", text: "Pump", checked: false }, { value: "Valve", text: "Valve", checked: false }]
 };
 
 // En construction : aucune liste ne l'utilise encore. `!manifest` la garde hors de la doc servie aux agents, qui la
@@ -142,7 +142,6 @@ export const Events: Story = {
     headers: criteriaHeaders,
     items: devices.slice(0, 100),
     filters: modelFilters,
-    showFilters: true,
     "onUpdate:search": fn(),
     "onUpdate:filters": fn(),
     "onUpdate:sortBy": fn(),
@@ -159,14 +158,13 @@ export const Events: Story = {
     await expect(args["onUpdate:search"]).toHaveBeenCalledTimes(1);
     await expect(args["onUpdate:search"]).toHaveBeenCalledWith("7");
 
-    await userEvent.click(canvas.getByRole("button", { name: "Model: All visible" }));
-    await userEvent.click(await untilClickable(await screen.findByRole("button", { name: "Valve" })));
+    await userEvent.click(canvas.getByRole("button", { name: "Filter Model" }));
+    await userEvent.click(await untilClickable(await screen.findByRole("menuitemcheckbox", { name: "Valve" })));
     await expect(args["onUpdate:filters"]).toHaveBeenCalledTimes(1);
     await expect(args["onUpdate:filters"]).toHaveBeenCalledWith({
-      model: [{ value: "Pump", text: "Pump", hidden: true }, { value: "Valve", text: "Valve", hidden: false }]
+      model: [{ value: "Pump", text: "Pump", checked: false }, { value: "Valve", text: "Valve", checked: true }]
     });
     await userEvent.keyboard("{Escape}");
-    await expect(await canvas.findByRole("button", { name: "Model: 1 visible" })).toBeVisible();
 
     // Croissant, décroissant, puis sans tri.
     const sortButton = canvas.getByRole("button", { name: "Label" });
@@ -202,14 +200,13 @@ export const Events: Story = {
 export const FilterValues: Story = {
   args: {
     headers: criteriaHeaders,
-    filters: modelFilters,
-    showFilters: true
+    filters: modelFilters
   },
   play: async ({ canvas, userEvent }) => {
-    await userEvent.click(canvas.getByRole("button", { name: "Model: All visible" }));
-    await waitFor(() => expect(screen.getByRole("button", { name: "Pump" })).toBeVisible());
-    await expect(screen.getByRole("button", { name: "Valve" })).toBeVisible();
-    await expect(screen.getByRole("button", { name: "All values" })).toBeVisible();
+    await userEvent.click(canvas.getByRole("button", { name: "Filter Model" }));
+    await waitFor(() => expect(screen.getByRole("menuitemcheckbox", { name: "Pump" })).toBeVisible());
+    await expect(screen.getByRole("menuitemcheckbox", { name: "Valve" })).toBeVisible();
+    await expect(screen.getByRole("button", { name: "Select all" })).toBeVisible();
   }
 };
 
@@ -221,7 +218,7 @@ export const FilterSlot: Story = {
   }),
   parameters: { controls: { disable: true }, docs: { source: { code: VirtualTableFilterSlotSource } } },
   play: async ({ canvas, userEvent }) => {
-    await userEvent.click(canvas.getByRole("button", { name: "Model: All visible" }));
+    await userEvent.click(canvas.getByRole("button", { name: "Filter Model" }));
     await waitFor(() => expect(screen.getByText("Pump, 100 devices")).toBeVisible());
     await expect(screen.getByText("Valve, 100 devices")).toBeVisible();
   }
@@ -231,7 +228,7 @@ export const FilterSlot: Story = {
 const bodyRows = (canvas: { getAllByRole: (role: string) => HTMLElement[] }) => canvas.getAllByRole("row").slice(1);
 
 // Cocher des lignes les ajoute à la sélection, les décocher les en retire. L'en-tête montre si toutes les lignes, ou
-// certaines, sont cochées, et la table dit combien d'éléments sont sélectionnés. La story tient lieu de v-model.
+// certaines, sont cochées. La story tient lieu de v-model.
 export const Selection: Story = {
   args: {
     items: devices.slice(0, 100),
@@ -250,16 +247,15 @@ export const Selection: Story = {
     await expect(checkboxState(checkboxOf(bodyRows(canvas)[2]))).toBe("checked");
     await expect(checkboxState(checkboxOf(bodyRows(canvas)[1]))).toBe("unchecked");
     await expect(checkboxState(checkboxOf(canvas.getAllByRole("columnheader")[0]))).toBe("indeterminate");
-    await expect(canvas.getByText("2 element(s) selected")).toBeVisible();
 
     await userEvent.click(checkboxOf(bodyRows(canvas)[0]));
     await expect(args["onUpdate:modelValue"]).toHaveBeenLastCalledWith(["2"]);
-    await expect(canvas.getByText("1 element(s) selected")).toBeVisible();
     await expect(args["onUpdate:modelValue"]).toHaveBeenCalledTimes(3);
   }
 };
 
-// Toutes les lignes cochées : l'en-tête l'est aussi, la table prévient, et l'en-tête vide la sélection.
+// Toutes les lignes cochées : l'en-tête l'est aussi, un message remplace les titres des colonnes, et la case vide la
+// sélection.
 export const AllSelected: Story = {
   args: {
     items: devices.slice(0, 3),
@@ -270,12 +266,13 @@ export const AllSelected: Story = {
   play: async ({ canvas, args, userEvent }) => {
     await canvas.findByText("Device 1");
     await expect(checkboxState(checkboxOf(canvas.getAllByRole("columnheader")[0]))).toBe("checked");
-    await expect(canvas.getByText("All elements selected")).toBeVisible();
+    await expect(canvas.getByText("Warning: all elements are selected (3 elements)")).toBeVisible();
+    await expect(canvas.queryByRole("button", { name: "Label" })).toBeNull();
 
     await userEvent.click(checkboxOf(canvas.getAllByRole("columnheader")[0]));
     await expect(args["onUpdate:modelValue"]).toHaveBeenCalledWith([]);
     await expect(args["onSelect:all"]).not.toHaveBeenCalled();
-    await waitFor(() => expect(canvas.queryByText("All elements selected")).toBeNull());
+    await waitFor(() => expect(canvas.queryByText(/all elements are selected/)).toBeNull());
   }
 };
 
@@ -401,78 +398,88 @@ export const NotSelectable: Story = {
   }
 };
 
-// Les en-têtes, sans celui des cases à cocher.
-const columnNames = (canvas: { getAllByRole: (role: string) => HTMLElement[] }) => canvas.getAllByRole("columnheader").slice(1).map(header => header.textContent?.trim());
-
-// Le menu d'une colonne masque la colonne ou la déplace ; un bouton réaffiche les colonnes masquées, un autre la ligne
-// des filtres, un troisième passe aux tuiles. La table lève chaque changement : c'est `FSVirtualTable` qui l'enregistre.
-// Masquer une colonne filtrée remet son filtre à zéro.
-export const ColumnsAndDisplay: Story = {
+// Le menu d'une colonne, ouvert par son entonnoir, et le bouton « Filtrer », qui ouvre les colonnes puis leurs valeurs.
+// Rien de coché, tout est affiché ; une valeur cochée est rappelée sous la recherche, où on peut la retirer (D38).
+// La story tient lieu de v-model : chaque changement revient à la table.
+export const Filters: Story = {
   args: {
-    headers: [...criteriaHeaders, { text: "Status", value: "status", index: 3, hidden: true }],
-    filters: { model: [{ value: "Pump", text: "Pump", hidden: true }, { value: "Valve", text: "Valve", hidden: false }] },
-    "onUpdate:headers": fn(),
-    "onUpdate:filters": fn(),
-    "onUpdate:showFilters": fn(),
+    headers: criteriaHeaders,
+    filters: modelFilters,
+    "onUpdate:filters": fn()
+  },
+  play: async ({ canvas, args, userEvent }) => {
+    await canvas.findByText("Device 1");
+    await userEvent.click(canvas.getByRole("button", { name: "Filter Model" }));
+    const menu = within(await screen.findByRole("dialog", { name: "Model" }));
+    await userEvent.click(await untilClickable(menu.getByRole("button", { name: "Select all" })));
+    await expect(args["onUpdate:filters"]).toHaveBeenLastCalledWith({
+      model: [{ value: "Pump", text: "Pump", checked: true }, { value: "Valve", text: "Valve", checked: true }]
+    });
+    // Tout coché, le lien efface les filtres.
+    await userEvent.click(await untilClickable(menu.getByRole("button", { name: "Clear filters" })));
+    await userEvent.click(await untilClickable(menu.getByRole("menuitemcheckbox", { name: "Pump" })));
+    await userEvent.keyboard("{Escape}");
+
+    // Le rappel sous la recherche, et le nombre de valeurs cochées sur l'entonnoir.
+    await expect(await canvas.findByRole("button", { name: "Remove Pump" })).toBeVisible();
+    await expect(canvas.getByRole("button", { name: "Filter Model" })).toHaveTextContent("1");
+
+    await userEvent.click(canvas.getByRole("button", { name: /^Filter\b(?! Model)/ }));
+    await userEvent.click(await untilClickable(within(await screen.findByRole("dialog", { name: "Filter the content" })).getByRole("button", { name: /^Model/ })));
+    await userEvent.click(await untilClickable(await screen.findByRole("menuitemcheckbox", { name: "Valve" })));
+    await expect(args["onUpdate:filters"]).toHaveBeenLastCalledWith({
+      model: [{ value: "Pump", text: "Pump", checked: true }, { value: "Valve", text: "Valve", checked: true }]
+    });
+    await userEvent.keyboard("{Escape}");
+
+    await userEvent.click(canvas.getByRole("button", { name: "Remove Pump" }));
+    await expect(args["onUpdate:filters"]).toHaveBeenLastCalledWith({
+      model: [{ value: "Pump", text: "Pump", checked: false }, { value: "Valve", text: "Valve", checked: true }]
+    });
+    await userEvent.click(canvas.getByRole("button", { name: "Clear filters" }));
+    await expect(args["onUpdate:filters"]).toHaveBeenLastCalledWith({
+      model: [{ value: "Pump", text: "Pump", checked: false }, { value: "Valve", text: "Valve", checked: false }]
+    });
+    await waitFor(() => expect(canvas.queryByRole("button", { name: "Clear filters" })).toBeNull());
+  }
+};
+
+// Le bouton des tuiles et celui du tableau lèvent le mode choisi : c'est `FSVirtualTable` qui l'enregistre.
+export const Display: Story = {
+  args: {
     "onUpdate:mode": fn()
   },
   play: async ({ canvas, args, userEvent }) => {
     await canvas.findByText("Device 1");
-    await expect(columnNames(canvas)).toEqual(["Label", "Code", "Model"]);
-    const optionsOf = (index: number) => canvas.getAllByRole("button", { name: "Options for this column" })[index];
-    // Le bouton des filtres n'est là que pour une colonne affichée qui a un filtre : ici, « Model ».
-    await userEvent.click(canvas.getByRole("button", { name: "Filters" }));
-    await expect(args["onUpdate:showFilters"]).toHaveBeenCalledWith(true);
-
-    await userEvent.click(optionsOf(0));
-    await expect(screen.queryByRole("button", { name: "Move to the left" })).toBeNull();
-    await userEvent.click(await untilClickable(await screen.findByRole("button", { name: "Move to the right" })));
-    await expect(args["onUpdate:headers"]).toHaveBeenLastCalledWith([
-      expect.objectContaining({ value: "code", index: 0 }),
-      expect.objectContaining({ value: "label", index: 1 }),
-      expect.objectContaining({ value: "model", index: 2 }),
-      expect.objectContaining({ value: "status", index: 3, hidden: true })
-    ]);
-    await userEvent.keyboard("{Escape}");
-
-    await userEvent.click(optionsOf(2));
-    await userEvent.click(await untilClickable(await screen.findByRole("button", { name: "Hide column" })));
-    await expect(args["onUpdate:headers"]).toHaveBeenLastCalledWith(expect.arrayContaining([expect.objectContaining({ value: "model", hidden: true })]));
-    await expect(args["onUpdate:filters"]).toHaveBeenCalledWith({
-      model: [{ value: "Pump", text: "Pump", hidden: false }, { value: "Valve", text: "Valve", hidden: false }]
-    });
-    await userEvent.keyboard("{Escape}");
-
-    // La story tient lieu de v-model : la colonne masquée s'ajoute à celle qui l'était déjà.
-    await userEvent.click(canvas.getByRole("button", { name: "2 hidden column(s)" }));
-    await userEvent.click(await untilClickable(await screen.findByRole("button", { name: "Status" })));
-    await expect(args["onUpdate:headers"]).toHaveBeenLastCalledWith(expect.arrayContaining([expect.objectContaining({ value: "status", hidden: false })]));
-    await userEvent.keyboard("{Escape}");
-
+    await expect(canvas.getByRole("button", { name: "Table" })).toHaveAttribute("aria-pressed", "true");
     await userEvent.click(canvas.getByRole("button", { name: "Tiles" }));
     await expect(args["onUpdate:mode"]).toHaveBeenCalledWith("iterator");
-    await expect(args["onUpdate:headers"]).toHaveBeenCalledTimes(3);
   }
 };
 
-// Groupée, la table sépare les groupes : la liste a trié ses lignes par groupe (D19). La case d'un séparateur
-// sélectionne ses lignes, ou les retire de la sélection ; sans `selectableGroups`, il n'en a pas (CA-17, Q21). Le
-// défilement compte les lignes de la liste, pas les séparateurs.
+// Groupée, la table sépare les groupes : la liste a trié ses lignes par groupe (D19). En option, la case d'un
+// séparateur sélectionne ses lignes, ou les retire de la sélection (D38). Le défilement compte les lignes de la liste,
+// pas les séparateurs.
 export const Groups: Story = {
   args: {
     items: [...devices.filter(device => device.model === "Pump"), ...devices.filter(device => device.model === "Valve")],
     groupBy: { key: "model", order: "asc" },
+    selectableGroups: true,
     modelValue: [],
     "onUpdate:modelValue": fn(),
     "onUpdate:range": fn(),
     "onClick:row": fn()
   },
   play: async ({ canvas, args, userEvent }) => {
-    const firstCells = () => bodyRows(canvas).map(row => row.querySelectorAll("[role=cell]")[1]?.textContent?.trim());
+    const firstCells = () => bodyRows(canvas).map(row => (row.querySelectorAll("[role=cell]")[1] ?? row).textContent?.trim());
     await canvas.findByText("Device 1");
     await expect(firstCells().slice(0, 3)).toEqual(["Pump", "Device 1", "Device 3"]);
     await expect(canvas.getByRole("table")).toHaveAttribute("aria-rowcount", "1003");
     await expect(args["onUpdate:range"]).toHaveBeenLastCalledWith(expect.objectContaining({ first: 0 }));
+    // Le séparateur fait 48 px, une ligne 40 (maquette) : la grille place chaque ligne selon sa hauteur.
+    await expect(bodyRows(canvas)[0].getBoundingClientRect().height).toBe(48);
+    await expect(bodyRows(canvas)[1].getBoundingClientRect().height).toBe(40);
+    await expect(bodyRows(canvas)[1].getBoundingClientRect().top - bodyRows(canvas)[0].getBoundingClientRect().top).toBe(48);
 
     await userEvent.click(bodyRows(canvas)[0]);
     await expect(args["onClick:row"]).not.toHaveBeenCalled();
@@ -486,11 +493,11 @@ export const Groups: Story = {
   }
 };
 
+// Sans l'option, comme sur la maquette, le séparateur n'a pas de case.
 export const GroupsWithoutSelection: Story = {
   args: {
     items: devices.slice(0, 10),
-    groupBy: { key: "model", order: "asc" },
-    selectableGroups: false
+    groupBy: { key: "model", order: "asc" }
   },
   play: async ({ canvas }) => {
     await canvas.findByText("Device 1");
@@ -500,20 +507,24 @@ export const GroupsWithoutSelection: Story = {
 };
 
 // Les tuiles reprennent les colonnes, sauf celles de `sneakyHeaders`, et se cochent comme les lignes. Seules les tuiles
-// visibles sont rendues.
+// visibles sont rendues. Elles n'ont pas d'en-tête : le bouton « Trier » choisit la colonne et le sens.
 export const Tiles: Story = {
   args: {
+    headers: criteriaHeaders,
     mode: "iterator",
     sneakyHeaders: ["code"],
-    modelValue: [],
-    "onUpdate:modelValue": fn()
+    sortBy: { key: "label", order: "asc" },
+    "onUpdate:sortBy": fn()
   },
-  play: async ({ canvas }) => {
+  play: async ({ canvas, args, userEvent }) => {
     await expect(await canvas.findByText("Device 1")).toBeVisible();
     await expect(canvas.queryByRole("table")).toBeNull();
     await expect(canvas.queryByText("D-1")).toBeNull();
     await expect(canvas.queryByText("Device 1000")).toBeNull();
-    await expect(canvas.getAllByText("Model").length).toBeGreaterThan(0);
+
+    await userEvent.click(canvas.getByRole("button", { name: "Sort" }));
+    await expect(await screen.findByRole("menuitemradio", { name: "Label" })).toHaveAttribute("aria-checked", "true");
+    await userEvent.click(await untilClickable(screen.getByRole("menuitemradio", { name: "From Z to A" })));
+    await expect(args["onUpdate:sortBy"]).toHaveBeenLastCalledWith({ key: "label", order: "desc" });
   }
 };
-
