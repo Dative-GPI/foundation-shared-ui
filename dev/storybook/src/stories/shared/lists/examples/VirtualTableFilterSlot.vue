@@ -4,6 +4,7 @@
     :items="devices"
     :height="400"
     v-model:filters="filters"
+    v-model:columnWidths="columnWidths"
   >
     <template
       #filter.model="{ filter }"
@@ -20,6 +21,7 @@ import { defineComponent, ref } from "vue";
 
 import type { FSDataTableColumn } from "@dative-gpi/foundation-shared-components/models";
 import type { TableFilters } from "@dative-gpi/foundation-shared-components/composables";
+import type { ColumnWidths } from "@dative-gpi/foundation-shared-components/utils";
 
 export default defineComponent({
   name: "VirtualTableFilterSlot",
@@ -38,6 +40,8 @@ export default defineComponent({
     const filters = ref<TableFilters>({
       model: [{ value: "Pump", text: "Pump", checked: false }, { value: "Valve", text: "Valve", checked: false }]
     });
+    // Les largeurs que l'utilisateur a choisies.
+    const columnWidths = ref<ColumnWidths>({});
     const labels: Record<string, string> = {
       Pump: "Pump, 100 devices",
       Valve: "Valve, 100 devices"
@@ -47,6 +51,7 @@ export default defineComponent({
       headers,
       devices,
       filters,
+      columnWidths,
       labels
     };
   }

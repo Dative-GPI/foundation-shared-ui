@@ -151,6 +151,7 @@
       :height="props.height"
       :aria-busy="props.loading"
       @update:range="onUpdateRange"
+      @resize:columns="onResizeColumns"
       @click:row="onClickRow"
       @auxclick:row="onAuxclickRow"
     >
@@ -195,6 +196,10 @@
           >
             {{ $tr("data-table.all-selected-count", "Warning: all elements are selected ({0} elements)", selectionCount) }}
           </FSText>
+          <!-- Un élément vide : sans lui, la grille afficherait le titre de la colonne. -->
+          <span
+            v-else
+          />
         </template>
         <!--
           Une colonne en icône seule (`icon`) : l'icône et un chevron, qui ouvrent le menu de la colonne (son tri, son
@@ -432,6 +437,7 @@
         #placeholder
       >
         <FSLoader
+          class="fs-virtual-table__waiting-row"
           aria-hidden="true"
           width="100%"
           :height="props.rowHeight"
@@ -534,7 +540,7 @@ import { useTranslations as useTranslationsProvider } from "@dative-gpi/bones-ui
 
 import { ColorEnum, type FSDataTableColumn, type FSDataTableOrder } from "@dative-gpi/foundation-shared-components/models";
 import { isGroupRow, useBreakpoints, useColors, useTableColumns, useTableGroups, useTableStyles, type TableFilterOption, type TableGroupRow, type VirtualScrollOptions } from "@dative-gpi/foundation-shared-components/composables";
-import { SELECT_ALL_LIMIT, sizeToVar, TABLE_CELL_PADDING, type VirtualRange } from "@dative-gpi/foundation-shared-components/utils";
+import { SELECT_ALL_LIMIT, sizeToVar, TABLE_CELL_PADDING, type ColumnWidths, type VirtualRange } from "@dative-gpi/foundation-shared-components/utils";
 import { useRouting } from "@dative-gpi/foundation-shared-services/composables";
 
 import FSDataIteratorItem from "@dative-gpi/foundation-shared-components/components/lists/FSDataIteratorItem.vue";
@@ -561,9 +567,10 @@ import { virtualTableUIEmitsDefinition, virtualTableUIPropsDefinition, type Virt
 
 type ShownColumn = FSDataTableColumn & { value: string };
 
-// La colonne des cases à cocher, avant les autres quand les lignes se sélectionnent. Elle ne se trie pas.
+// La colonne des cases à cocher, avant les autres quand les lignes se sélectionnent. Elle ne se trie pas, et garde sa
+// largeur.
 const SELECTION_COLUMN = {
-  value: "data-table-select", text: null, width: 56, grow: false, align: "end" as const, sortable: false, sort: null, sortIcon: null,
+  value: "data-table-select", text: null, width: 56, grow: false, align: "end" as const, resizable: false, sortable: false, sort: null, sortIcon: null,
   order: null, sortColor: null, icon: null, name: "", hasMenu: false, filterOptions: null, filterSlot: "", headerClasses: [],
   isSelection: true, isFirst: false, filter: null
 };
@@ -627,7 +634,7 @@ export default defineComponent({
   props: virtualTableUIPropsDefinition,
   emits: virtualTableUIEmitsDefinition,
   setup(props, { emit, slots }) {
-    const { columns } = useTableColumns(() => props.headers);
+    const { columns } = useTableColumns(() => props.headers, () => props.columnWidths);
     const { rows, itemRange, rowIndex } = useTableGroups(() => props.items, () => props.groupBy);
     const { tableStyles } = useTableStyles();
     const { handleRoutingEvent } = useRouting();
@@ -884,6 +891,11 @@ export default defineComponent({
       emit("update:mode", mode);
     };
 
+    // Une colonne masquée garde la largeur qu'elle avait. Celle des cases à cocher n'est pas une colonne de la liste.
+    const onResizeColumns = (widths: ColumnWidths): void => {
+      emit("update:columnWidths", { ...props.columnWidths, ..._.omit(widths, SELECTION_COLUMN.value) });
+    };
+
     // Une recherche, un filtre ou un tri changé par l'utilisateur ramène en haut de la liste.
     const onUpdateSearch = async (value: string | null): Promise<void> => {
       emit("update:search", value);
@@ -1029,6 +1041,7 @@ export default defineComponent({
       onUpdateRange,
       onUpdateTilesRange,
       onUpdateMode,
+      onResizeColumns,
       onUpdateSearch,
       onUpdateFilter,
       onUncheck,

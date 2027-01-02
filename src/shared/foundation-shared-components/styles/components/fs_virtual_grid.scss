@@ -1,3 +1,14 @@
+// Les largeurs des colonnes : elles changent à chaque mouvement du pointeur pendant un redimensionnement. Non héritées, elles
+// ne font recalculer que le style des éléments qui les lisent, pas celui des cellules et de leur contenu.
+@property --fs-virtual-grid-template-columns {
+    syntax: "*";
+    inherits: false;
+}
+@property --fs-virtual-grid-width {
+    syntax: "*";
+    inherits: false;
+}
+
 .fs-virtual-grid {
     position: relative;
 }
@@ -74,6 +85,49 @@
     grid-template-rows: var(--fs-virtual-grid-row-height);
 }
 
+// Le repère de la poignée de sa colonne.
+.fs-virtual-grid__header-cell {
+    position: relative;
+}
+
+// La poignée d'une colonne redimensionnable, à cheval sur son bord droit. Son trait ne se voit qu'au survol, au clavier et
+// pendant le geste. Au doigt, elle ne fait pas défiler la page.
+.fs-virtual-grid__resizer {
+    position: absolute;
+    top: 0;
+    right: -5px;
+    bottom: 0;
+    z-index: 1;
+    width: 10px;
+    outline: none;
+    cursor: col-resize;
+    touch-action: none;
+}
+
+// Celle de la dernière colonne reste dans la grille, qui coupe ce qui en sort.
+.fs-virtual-grid__header-cell:last-child > .fs-virtual-grid__resizer {
+    right: 0;
+}
+
+.fs-virtual-grid__resizer::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 4px;
+    bottom: 0;
+    width: 2px;
+}
+
+.fs-virtual-grid__header-cell:last-child > .fs-virtual-grid__resizer::after {
+    right: 0;
+}
+
+.fs-virtual-grid__resizer:hover::after,
+.fs-virtual-grid__resizer:focus-visible::after,
+.fs-virtual-grid__resizer--active::after {
+    background-color: var(--fs-virtual-grid-resizer-color);
+}
+
 .fs-virtual-grid__body {
     flex: none;
     width: max-content;
@@ -81,13 +135,14 @@
 }
 
 // Les lignes sont placées à leur position, qui se calcule : elles peuvent avoir chacune sa hauteur. Le conteneur a la
-// largeur des colonnes, que ses lignes, placées, ne lui donnent pas.
+// largeur des colonnes, que ses lignes, placées, ne lui donnent pas. Il tient aussi leur grille, qu'elles prennent toutes.
 .fs-virtual-grid__container {
     position: relative;
 
     width: var(--fs-virtual-grid-width);
     min-width: 100%;
     height: var(--fs-virtual-grid-height);
+    grid-template-columns: var(--fs-virtual-grid-template-columns);
 }
 
 // Une colonne centrée (image, icône).
@@ -114,6 +169,6 @@
     height: var(--fs-virtual-grid-row-size);
 
     gap: var(--fs-virtual-grid-gap);
-    grid-template-columns: var(--fs-virtual-grid-template-columns);
+    grid-template-columns: inherit;
     grid-template-rows: 100%;
 }

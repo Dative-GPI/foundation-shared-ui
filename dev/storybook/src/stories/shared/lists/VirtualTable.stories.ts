@@ -5,6 +5,7 @@ import { expect, fn, screen, spyOn, waitFor, within } from "storybook/test";
 import router from "@/plugins/router";
 import { untilClickable, verticalScroller } from "@/utils/visibility";
 
+import { dragColumn, dropColumn, shownColumnWidths } from "../../utils/columns";
 import { checkboxOf, checkboxState } from "../../utils/selection";
 
 import { ColorEnum } from "@dative-gpi/foundation-shared-components/models";
@@ -104,7 +105,10 @@ export const RowsNotReceived: Story = {
   play: async ({ canvas, args, userEvent }) => {
     const row = (await canvas.findByText("Device 7")).closest("[role=row]");
     await expect(row).toHaveAttribute("aria-rowindex", "8");
-    await expect(canvas.getAllByRole("row", { busy: true })).toHaveLength(4);
+    const waitingRows = canvas.getAllByRole("row", { busy: true });
+    await expect(waitingRows).toHaveLength(4);
+    // L'attente se voit sur toute la ligne, pas seulement sous la case à cocher.
+    await expect(waitingRows[0].firstElementChild?.getBoundingClientRect().width).toBe(waitingRows[0].getBoundingClientRect().width);
     // Un lecteur d'écran n'annonce pas une alerte de chargement par ligne.
     await expect(canvas.queryAllByRole("alert")).toEqual([]);
     // Une ligne pas encore reçue n'a rien à signaler.
@@ -124,6 +128,50 @@ export const HiddenAndMovedColumns: Story = {
   },
   play: async ({ canvas }) => {
     await expect(canvas.getAllByRole("columnheader").map(header => header.textContent?.trim())).toEqual(["", "Model", "Label"]);
+  }
+};
+
+// L'utilisateur tire le bord droit d'une colonne, ou le déplace avec les flèches du clavier : elle seule change de largeur,
+// les autres gardent la leur et se décalent. Celle des cases à cocher ne change pas. La story tient lieu de v-model.
+export const ResizableColumns: Story = {
+  args: {
+    headers: [
+      { text: "Label", value: "label", index: 0, hidden: false, sortable: true },
+      { text: "Code", value: "code", index: 1, hidden: false, width: 160 },
+      { text: "Model", value: "model", index: 2, hidden: false, sortable: true, filterable: true }
+    ],
+    filters: modelFilters,
+    "onUpdate:columnWidths": fn(),
+    "onUpdate:sortBy": fn()
+  },
+  play: async ({ canvas, args, userEvent }) => {
+    await canvas.findByText("Device 1");
+    const [selection, label, code, model] = shownColumnWidths(canvas);
+    const handles = canvas.getAllByRole("separator");
+    await expect(handles.map(handle => handle.getAttribute("aria-label"))).toEqual(["Resize Label", "Resize Code", "Resize Model"]);
+
+    await dragColumn(userEvent, handles[0], 100);
+    await expect(shownColumnWidths(canvas)).toEqual([selection, label + 100, code, model]);
+    await expect(args["onUpdate:columnWidths"]).not.toHaveBeenCalled();
+    await dropColumn(userEvent);
+    await expect(args["onUpdate:columnWidths"]).toHaveBeenCalledTimes(1);
+    await expect(Object.keys((args["onUpdate:columnWidths"] as ReturnType<typeof fn>).mock.lastCall?.[0] as object)).toEqual(["label", "code", "model"]);
+    await expect(shownColumnWidths(canvas)).toEqual([selection, label + 100, code, model]);
+
+    // Au plus étroit, le titre finit par « … », et le filtre reste entier dans sa colonne.
+    await dragColumn(userEvent, handles[2], -2000);
+    await dropColumn(userEvent);
+    await expect(shownColumnWidths(canvas)).toEqual([selection, label + 100, code, 100]);
+    const modelHeader = canvas.getAllByRole("columnheader")[3];
+    await expect(canvas.getByRole("button", { name: "Filter Model" }).getBoundingClientRect().right).toBeLessThan(modelHeader.getBoundingClientRect().right);
+
+    handles[2].focus();
+    await userEvent.keyboard("{ArrowRight}{ArrowRight}{ArrowLeft}");
+    await expect(shownColumnWidths(canvas)).toEqual([selection, label + 100, code, 110]);
+    await expect(handles[2]).toHaveAttribute("aria-valuetext", "110px");
+
+    // Changer une largeur ne trie pas la colonne.
+    await expect(args["onUpdate:sortBy"]).not.toHaveBeenCalled();
   }
 };
 
@@ -326,7 +374,11 @@ export const AllSelected: Story = {
     await canvas.findByText("Device 1");
     await expect(checkboxState(checkboxOf(canvas.getAllByRole("columnheader")[0]))).toBe("checked");
     await expect(canvas.getByText("Warning: all elements are selected (3 elements)")).toBeVisible();
-    await expect(canvas.queryByRole("button", { name: "Label" })).toBeNull();
+    await expect(canvas.getAllByRole("columnheader").map(header => header.textContent?.trim())).toEqual(["", "Warning: all elements are selected (3 elements)", "", ""]);
+    // Comme sur la maquette, les traits des colonnes suivantes et leurs poignées disparaissent avec leurs titres.
+    const nextColumns = canvas.getAllByRole("columnheader").slice(2);
+    await expect(nextColumns.map(header => getComputedStyle(header).borderLeftColor)).toEqual(nextColumns.map(() => "rgba(0, 0, 0, 0)"));
+    await expect(canvas.queryAllByRole("separator")).toEqual([]);
 
     await userEvent.click(checkboxOf(canvas.getAllByRole("columnheader")[0]));
     await expect(args["onUpdate:modelValue"]).toHaveBeenCalledWith([]);
@@ -660,6 +712,11 @@ export const Groups: Story = {
     await expect(checkboxState(checkboxOf(bodyRows(canvas)[0]))).toBe("checked");
     await userEvent.click(checkboxOf(bodyRows(canvas)[0]));
     await expect(args["onUpdate:modelValue"]).toHaveBeenLastCalledWith([]);
+
+    // Des colonnes rétrécies ne remplissent plus la table : la bande du séparateur, si.
+    await dragColumn(userEvent, canvas.getByRole("separator", { name: "Resize Label" }), -200);
+    await dropColumn(userEvent);
+    await expect(bodyRows(canvas)[0].firstElementChild?.getBoundingClientRect().width).toBe(bodyRows(canvas)[0].getBoundingClientRect().width);
   }
 };
 

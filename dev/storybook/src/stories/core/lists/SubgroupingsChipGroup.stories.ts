@@ -1,11 +1,16 @@
 import type { Meta, StoryObj } from "@storybook/vue3-vite";
+import { expect } from "storybook/test";
 
 import { addComponentEmits, addSubcomponentsArgTypes } from "@/utils/properties";
 
 import FSSubgroupingsChipGroup from "@dative-gpi/foundation-core-components/components/lists/subgroupings/FSSubgroupingsChipGroup.vue";
+import { SUBGROUPINGS_CHIP_GROUP_MIN_WIDTH } from "@dative-gpi/foundation-core-components/components/lists/subgroupings/subgroupingsChipGroupSize";
 import FSChipGroup from "@dative-gpi/foundation-shared-components/components/FSChipGroup.vue";
+import FSRow from "@dative-gpi/foundation-shared-components/components/FSRow.vue";
 
 import { SubgroupingInfos } from "@dative-gpi/foundation-core-domain/models";
+
+import { subgroupingChipParts } from "../../utils/subgroupingChips";
 
 const meta: Meta<typeof FSSubgroupingsChipGroup> = {
     title: "Core/Components/Lists/SubgroupingsChipGroup",
@@ -95,5 +100,38 @@ export const Single: Story = {
     }),
     args: {
         subgroupings: [SUBGROUPINGS[0]],
+    },
+};
+
+// La plus petite largeur où un groupe se lit, celle que la liste des équipements garde à sa colonne : les deux icônes et le
+// début des deux libellés de la première chip, puis le nombre des autres, ici plus de neuf.
+export const Narrowest: Story = {
+    render: (args) => ({
+        components: { FSSubgroupingsChipGroup, FSRow },
+        setup() {
+            return { args, SUBGROUPINGS_CHIP_GROUP_MIN_WIDTH };
+        },
+        template: `
+            <FSRow
+                :width="SUBGROUPINGS_CHIP_GROUP_MIN_WIDTH"
+            >
+                <FSSubgroupingsChipGroup
+                    :subgroupings="args.subgroupings"
+                />
+            </FSRow>
+    `,
+    }),
+    args: {
+        subgroupings: [...SUBGROUPINGS, ...SUBGROUPINGS, ...SUBGROUPINGS],
+    },
+    play: async ({ canvas }) => {
+        const chip = canvas.getByTitle("Usage énergétique - Bâtiment");
+        const count = canvas.getByRole("button", { name: "+11" });
+        const { overlap, labelWidths } = subgroupingChipParts(chip);
+        await expect(overlap).toBe(false);
+        for (const labelWidth of labelWidths) {
+            await expect(labelWidth).toBeGreaterThanOrEqual(20);
+        }
+        await expect(count.getBoundingClientRect().right).toBeLessThanOrEqual(chip.parentElement!.getBoundingClientRect().right);
     },
 };

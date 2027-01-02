@@ -1,9 +1,11 @@
 import { type Component, defineComponent, h } from "vue";
 import type { Meta, StoryObj } from "@storybook/vue3-vite";
-import { expect, waitFor, within } from "storybook/test";
+import { expect, fireEvent, waitFor, within } from "storybook/test";
 
 import { addSubcomponentsArgTypes } from "@/utils/properties";
 import { isInVisibleArea, rendersDownToVisibleBottom } from "@/utils/visibility";
+
+import { dragColumn, dropColumn, shownColumnWidths } from "../../utils/columns";
 
 import FSVirtualGrid from "@dative-gpi/foundation-shared-components/components/virtuals/FSVirtualGrid.vue";
 import FSCol from "@dative-gpi/foundation-shared-components/components/FSCol.vue";
@@ -16,6 +18,8 @@ import VirtualGridInEntityView from "./examples/VirtualGridInEntityView.vue";
 import VirtualGridInEntityViewSource from "./examples/VirtualGridInEntityView.vue?raw";
 import VirtualGridInFadeOut from "./examples/VirtualGridInFadeOut.vue";
 import VirtualGridInFadeOutSource from "./examples/VirtualGridInFadeOut.vue?raw";
+import VirtualGridResizableColumns from "./examples/VirtualGridResizableColumns.vue";
+import VirtualGridResizableColumnsSource from "./examples/VirtualGridResizableColumns.vue?raw";
 import VirtualGridScrollToIndex from "./examples/VirtualGridScrollToIndex.vue";
 import VirtualGridScrollToIndexSource from "./examples/VirtualGridScrollToIndex.vue?raw";
 import VirtualGridScrollToIndexInPage from "./examples/VirtualGridScrollToIndexInPage.vue";
@@ -223,6 +227,45 @@ export const WideColumnsInFadeOut: Story = {
       pixels => { scrollingArea.scrollTop += pixels; },
       () => { scrollingArea.scrollTop = scrollingArea.scrollHeight; }
     );
+  }
+};
+
+// Au départ, les colonnes remplissent la grille. Dès que l'utilisateur tire le bord droit de l'une d'elles, chacune garde
+// la largeur qu'elle a à l'écran, et seule celle qu'il tient change : les suivantes se décalent, sans rétrécir ni s'étirer.
+export const ResizableColumns: Story = {
+  render: renderExample(VirtualGridResizableColumns),
+  parameters: { controls: { disable: true }, docs: { source: { code: VirtualGridResizableColumnsSource } } },
+  play: async ({ canvas, canvasElement, userEvent }) => {
+    await canvas.findByText("Item 1");
+    const scroller = canvasElement.querySelector(".fs-virtual-grid .fs-fade-out") as HTMLElement;
+    const header = canvasElement.querySelector(".fs-virtual-grid__header") as HTMLElement;
+    const row = canvas.getByText("Item 1").closest("[role=row]") as HTMLElement;
+    const lefts = (cells: Element) => [...cells.children].map(cell => Math.round(cell.getBoundingClientRect().left));
+    const [label, code, type, status] = shownColumnWidths(canvas);
+    await expect(scroller.scrollWidth).toBe(scroller.clientWidth);
+
+    // Sinon, Safari sélectionne le texte que le geste survole.
+    await expect(await fireEvent.mouseDown(canvas.getByRole("separator", { name: "Resize Label" }))).toBe(false);
+
+    // Elle suit le pointeur pendant le geste, et les cellules suivent l'en-tête.
+    await dragColumn(userEvent, canvas.getByRole("separator", { name: "Resize Label" }), 100);
+    await expect(shownColumnWidths(canvas)).toEqual([label + 100, code, type, status]);
+    await expect(lefts(row)).toEqual(lefts(header));
+    await dropColumn(userEvent);
+    await expect(shownColumnWidths(canvas)).toEqual([label + 100, code, type, status]);
+    await expect(scroller.scrollWidth).toBeGreaterThan(scroller.clientWidth);
+
+    // Rétrécie, elle laisse la place libre à droite, et s'arrête à la largeur minimale.
+    await dragColumn(userEvent, canvas.getByRole("separator", { name: "Resize Code" }), -2000);
+    await dropColumn(userEvent);
+    await expect(shownColumnWidths(canvas)).toEqual([label + 100, 100, type, status]);
+
+    // Le clavier atteint une poignée hors de la partie visible : l'en-tête défile jusqu'à elle, et les lignes avec lui.
+    await dragColumn(userEvent, canvas.getByRole("separator", { name: "Resize Label" }), 2000);
+    await dropColumn(userEvent);
+    canvas.getByRole("separator", { name: "Resize Status" }).focus();
+    await waitFor(() => expect(scroller.scrollLeft).toBeGreaterThan(0));
+    await expect(lefts(row)).toEqual(lefts(header));
   }
 };
 

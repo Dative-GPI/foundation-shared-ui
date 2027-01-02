@@ -7,6 +7,10 @@ import { addComponentEmits, addSubcomponentsArgTypes } from "@/utils/properties"
 
 import FSVirtualTable from "@dative-gpi/foundation-core-components/components/lists/FSVirtualTable.vue";
 import FSBaseDeviceOrganisationsList from "@dative-gpi/foundation-core-components/components/lists/deviceOrganisations/FSBaseDeviceOrganisationsList.vue";
+import { SUBGROUPINGS_CHIP_GROUP_MIN_WIDTH } from "@dative-gpi/foundation-core-components/components/lists/subgroupings/subgroupingsChipGroupSize";
+
+import { dragColumn, dropColumn } from "../../../utils/columns";
+import { subgroupingChipParts } from "../../../utils/subgroupingChips";
 
 const meta: Meta<typeof FSBaseDeviceOrganisationsList> = {
   title: "Core/Components/Lists/Base Lists/BaseDeviceOrganisationsList",
@@ -97,6 +101,47 @@ export const StatusColumn: Story = {
       const rowCell = row.children[column];
       await expect(rowCell.scrollWidth).toBe(rowCell.clientWidth);
     }
+  }
+};
+
+// La colonne des regroupements garde la place de ses chips (`SUBGROUPINGS_CHIP_GROUP_MIN_WIDTH`) quand la table manque de
+// largeur, et quand l'utilisateur la rétrécit.
+export const SubgroupingsColumn: Story = {
+  args: {
+    modelValue: [],
+    tableCode: "devices1",
+    deviceOrganisationFilters: MANY_DEVICES
+  },
+  render: (args) => ({
+    components: { FSBaseDeviceOrganisationsList },
+    setup() {
+      return { args };
+    },
+    template: `
+      <div style="width: 860px">
+        <FSBaseDeviceOrganisationsList
+          v-bind="args"
+        />
+      </div>
+    `,
+  }),
+  play: async ({ canvas, userEvent }) => {
+    await canvas.findByText(DEVICEORGANISATIONS[0].label, {}, { timeout: 5000 });
+    // La configuration enregistrée affiche des tuiles.
+    await userEvent.click(canvas.getByRole("button", { name: "Table" }));
+    const handle = await canvas.findByRole("separator", { name: "Resize Subgroupings" });
+    const expectReadableChips = async () => {
+      const chips = canvas.getAllByTitle("Usage énergétique - Neige");
+      for (const chip of chips) {
+        await expect(chip.closest(".fs-row")!.getBoundingClientRect().width).toBeGreaterThanOrEqual(SUBGROUPINGS_CHIP_GROUP_MIN_WIDTH);
+        await expect(subgroupingChipParts(chip).overlap).toBe(false);
+      }
+    };
+
+    await expectReadableChips();
+    await dragColumn(userEvent, handle, -600);
+    await dropColumn(userEvent);
+    await expectReadableChips();
   }
 };
 

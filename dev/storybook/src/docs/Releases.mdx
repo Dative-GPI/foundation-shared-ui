@@ -12,7 +12,7 @@ what it shows yet: check here since which version a prop, an event or a behaviou
 
 ## Next version (unreleased, after 1.1.40)
 
-### In progress: `FSVirtualTableUI`, the table that will replace `FSDataTableUI` ([#810](https://github.com/Dative-GPI/foundation-shared-ui/pull/810), [#811](https://github.com/Dative-GPI/foundation-shared-ui/pull/811), [#812](https://github.com/Dative-GPI/foundation-shared-ui/pull/812), [#816](https://github.com/Dative-GPI/foundation-shared-ui/pull/816), [#817](https://github.com/Dative-GPI/foundation-shared-ui/pull/817), [#818](https://github.com/Dative-GPI/foundation-shared-ui/pull/818), [#821](https://github.com/Dative-GPI/foundation-shared-ui/pull/821), [#823](https://github.com/Dative-GPI/foundation-shared-ui/pull/823))
+### In progress: `FSVirtualTableUI`, the table that will replace `FSDataTableUI` ([#810](https://github.com/Dative-GPI/foundation-shared-ui/pull/810), [#811](https://github.com/Dative-GPI/foundation-shared-ui/pull/811), [#812](https://github.com/Dative-GPI/foundation-shared-ui/pull/812), [#816](https://github.com/Dative-GPI/foundation-shared-ui/pull/816), [#817](https://github.com/Dative-GPI/foundation-shared-ui/pull/817), [#818](https://github.com/Dative-GPI/foundation-shared-ui/pull/818), [#821](https://github.com/Dative-GPI/foundation-shared-ui/pull/821), [#823](https://github.com/Dative-GPI/foundation-shared-ui/pull/823), [#824](https://github.com/Dative-GPI/foundation-shared-ui/pull/824))
 
 `FSBaseDeviceOrganisationsList` and `FSBaseAlertsList` use it (see below); the other `FSBase…List` components keep
 `FSDataTable` and `FSDataTableUI` until they move to it, one at a time.
@@ -72,6 +72,17 @@ the user (`tableCode`), like `FSDataTable`: hidden columns and their order, sort
 composable, then the saved sort (`update:sortBy`), then `load:configuration`: in server mode, the list calls `load` at
 that moment, so its first request already carries the saved sort; before `load`, `useServerTable` sends nothing. The
 table does not offer to hide or move a column for now: the saved configuration is read as it is.
+
+The user changes the width of a column from the right edge of its header: by dragging it, or with the arrow keys once it
+has the focus. From then on, every column keeps the width it has on screen: only the one the user holds changes, the
+next ones move along without shrinking nor stretching, and the table scrolls sideways when they no longer fit. A column
+stops at 100 px, or at its own `width` when the list gave it less, and never cuts its `contentWidth`. When its cells need
+more than 100 px to be read, the list gives their smallest width (`minContentWidth`, in px): neither the user nor a small
+screen makes the column narrower. When the user lets go, the table emits `update:columnWidths`, with the width of every
+shown column, by `value`, and shows the widths it receives in `columnWidths`: a list that uses `FSVirtualTableUI` binds
+`v-model:columnWidths`. `FSVirtualTable` has nothing to bind: it keeps the widths itself, until the page is reloaded,
+since the server does not save them yet (stories `Shared/Components/Lists/VirtualTable`, `…--resizable-columns`, and
+`Tests/VirtualTable/Simulator`, `…--column-widths`).
 
 A grouped table (`groupBy`) shows a separator, with its label (slots `group-header`, `group-header-title`), where the
 group changes from one row to the next: both composables take `groupBy` (`onUpdateGroupBy`) and sort by the group
@@ -192,9 +203,13 @@ only when visible, the filters and the tiles of the new design, filters where no
 - `DeviceOrganisationFilters` gains `skip`, `take`, `sortBy`, `sortDesc` and `seenOnly`.
 - The image, connectivity and alerts columns show their icon (`icon`), in 80 px for the last two, which open their menu
   from their chevron and show a blue dot when they sort or filter the list.
+- The subgroupings column keeps enough room for its chips on a small screen and when the user narrows it
+  ([#824](https://github.com/Dative-GPI/foundation-shared-ui/pull/824)). Another list that shows a
+  `FSSubgroupingsChipGroup` gives its column `minContentWidth: SUBGROUPINGS_CHIP_GROUP_MIN_WIDTH`, exported by
+  `subgroupingsChipGroupSize.ts`, next to the component.
 
-Stories `Core/Components/Lists/Base Lists/BaseDeviceOrganisationsList`, `…--default` (one request, no `skip` nor `take`)
-and `…--server-mode` (blocks and count).
+Stories `Core/Components/Lists/Base Lists/BaseDeviceOrganisationsList`, `…--default` (one request, no `skip` nor `take`),
+`…--subgroupings-column` and `…--server-mode` (blocks and count).
 
 ```vue
 <FSBaseDeviceOrganisationsList
@@ -364,6 +379,12 @@ loads them as the user scrolls. A row that is `null` in `items` is not received 
 The type of its `columns`, `VirtualGridColumn`, is exported from `@dative-gpi/foundation-shared-components/utils`. A
 column aligns its content (`align`: `"start"` by default, `"center"` or `"end"`), and `rowAttrs`, a function of the
 item, gives a received row a class and a style of its own.
+
+A column with `grow` takes its share of the remaining width, and never less than its `minWidth`. A column with
+`resizable` can be resized from the right edge of its header, down to its `minWidth` too (100 px by default).
+The grid then emits `resize:columns`, with the width of every column, by `value` (`ColumnWidths`, in
+`@dative-gpi/foundation-shared-components/utils`): the parent gives them back as the `width` of its `columns`, without
+`grow` (story `…-virtualgrid--resizable-columns`).
 
 `useElementPosition` and `useVirtualAnchor` (`@dative-gpi/foundation-shared-components/composables`) and the
 `utils/virtuals` functions are exported for these components. Nothing to do: no application uses them yet.
@@ -837,6 +858,10 @@ after a refused submission until the form is valid; an `FSBaseField` with `:rule
 - `FSInstantPicker`, `FSRangePicker`: the playback timer stops when the picker is unmounted (stories
   `shared-components-instantpicker--stops-playing-when-unmounted`, `shared-components-rangepicker--stops-playing-when-unmounted`).
 - `FSFolderTile` shows its number of dashboards (it always showed 0).
+- `FSSubgroupingChip` shrinks when it lacks room ([#824](https://github.com/Dative-GPI/foundation-shared-ui/pull/824)):
+  its icons stay whole, its longest label is cut first (« … »), and hovering it still gives both labels. It overflowed its
+  parent, and in a table cell its icons overlapped. Its padding is 8 px before the icon and 16 px after the text, instead
+  of 20 on both sides (story `shared-components-subgroupingchip--narrow`). Nothing to do.
 - `FSTranslateField`: a translation cleared with the clear button is saved as an empty string, not `null` (story
   `shared-components-input-fields-translatefield--clear-translation`).
 - `FSDialog` applies a responsive width given as an array.
