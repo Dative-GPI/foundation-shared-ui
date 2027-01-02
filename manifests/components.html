@@ -620,7 +620,7 @@
 <header>
   <div class="wrap">
     <h1>Manifest Debugger</h1>
-    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">5/217 API errors</a><a class="filter-pill info" data-k="infos" href="#filter-infos">217/217 infos</a><a class="filter-pill" data-k="no-api" href="#filter-no-api">3/217 without API description</a><span class="filter-pill ok" aria-disabled="true">551 stories ok</span><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">257/551 incomplete snippets</a><a class="filter-pill ok" data-k="docs" href="#filter-docs">1 doc ok</a></div>
+    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">5/217 API errors</a><a class="filter-pill info" data-k="infos" href="#filter-infos">217/217 infos</a><a class="filter-pill" data-k="no-api" href="#filter-no-api">3/217 without API description</a><span class="filter-pill ok" aria-disabled="true">553 stories ok</span><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">259/553 incomplete snippets</a><a class="filter-pill ok" data-k="docs" href="#filter-docs">1 doc ok</a></div>
   </div>
 </header>
 <main>
@@ -6047,7 +6047,7 @@ export type FSDataTableExposed = {
   gettingUserOrganisationTable: boolean;
   computedTable: { mode: &quot;table&quot; | &quot;iterator&quot;; headers: any; sortBy?: { key: string | null; order: &quot;asc&quot; | &quot;desc&quot; | null; } | null | undefined; rowsPerPage?: -1 | 10 | 30 | undefined; showFilters?: boolean | undefined; filters?: { [key: string]: FSDataTableFilter[]; } | undefined; page?: number | undefined; };
   initialized: boolean;
-  table: { headers: { [x: string]: any; text?: string | null | undefined; value?: string | null | undefined; index: number; hidden: boolean; width?: string | number | null | undefined; sortable?: boolean | null | undefined; sort?: ((a: any, b: any) =&gt; number) | null | undefined; sortRaw?: ((a: any, b: any) =&gt; number) | null | undefined; filterable?: boolean | null | undefined; fixedFilters?: { value: any; text: string; }[] | null | undefined; methodFilter?: ((value: any, property: any) =&gt; boolean) | null | undefined; methodFilterRaw?: ((value: any, item: any) =&gt; boolean) | null | undefined; filter?: ((value: any, search: string, item: any) =&gt; boolean) | null | undefined; innerValue?: ((value: any) =&gt; any) | null | undefined; searchable?: boolean | null | undefined; align?: &quot;center&quot; | &quot;start&quot; | null | undefined; icon?: string | null | undefined; slotName?: string | null | undefined; }[]; sortBy: { key: string | null; order: &quot;asc&quot; | &quot;desc&quot; | null; } | null; mode: &quot;table&quot; | &quot;iterator&quot; | null; rowsPerPage: -1 | 10 | 30; showFilters: boolean; filters: { [key: string]: FSDataTableFilter[]; }; page: number; } | null;
+  table: { headers: { [x: string]: any; text?: string | null | undefined; value?: string | null | undefined; index: number; hidden: boolean; width?: string | number | null | undefined; contentWidth?: number | null | undefined; sortable?: boolean | null | undefined; sort?: ((a: any, b: any) =&gt; number) | null | undefined; sortRaw?: ((a: any, b: any) =&gt; number) | null | undefined; filterable?: boolean | null | undefined; fixedFilters?: { value: any; text: string; }[] | null | undefined; methodFilter?: ((value: any, property: any) =&gt; boolean) | null | undefined; methodFilterRaw?: ((value: any, item: any) =&gt; boolean) | null | undefined; filter?: ((value: any, search: string, item: any) =&gt; boolean) | null | undefined; innerValue?: ((value: any) =&gt; any) | null | undefined; searchable?: boolean | null | undefined; align?: &quot;center&quot; | &quot;start&quot; | null | undefined; icon?: string | null | undefined; slotName?: string | null | undefined; }[]; sortBy: { key: string | null; order: &quot;asc&quot; | &quot;desc&quot; | null; } | null; mode: &quot;table&quot; | &quot;iterator&quot; | null; rowsPerPage: -1 | 10 | 30; showFilters: boolean; filters: { [key: string]: FSDataTableFilter[]; }; page: number; } | null;
 }
 ```</code></pre>
       
@@ -6363,7 +6363,7 @@ export type FSDataTableExposed = {
   gettingUserOrganisationTable: boolean;
   computedTable: { mode: &quot;table&quot; | &quot;iterator&quot;; headers: any; sortBy?: { key: string | null; order: &quot;asc&quot; | &quot;desc&quot; | null; } | null | undefined; rowsPerPage?: -1 | 10 | 30 | undefined; showFilters?: boolean | undefined; filters?: { [key: string]: FSDataTableFilter[]; } | undefined; page?: number | undefined; };
   initialized: boolean;
-  table: { headers: { [x: string]: any; text?: string | null | undefined; value?: string | null | undefined; index: number; hidden: boolean; width?: string | number | null | undefined; sortable?: boolean | null | undefined; sort?: ((a: any, b: any) =&gt; number) | null | undefined; sortRaw?: ((a: any, b: any) =&gt; number) | null | undefined; filterable?: boolean | null | undefined; fixedFilters?: { value: any; text: string; }[] | null | undefined; methodFilter?: ((value: any, property: any) =&gt; boolean) | null | undefined; methodFilterRaw?: ((value: any, item: any) =&gt; boolean) | null | undefined; filter?: ((value: any, search: string, item: any) =&gt; boolean) | null | undefined; innerValue?: ((value: any) =&gt; any) | null | undefined; searchable?: boolean | null | undefined; align?: &quot;center&quot; | &quot;start&quot; | null | undefined; icon?: string | null | undefined; slotName?: string | null | undefined; }[]; sortBy: { key: string | null; order: &quot;asc&quot; | &quot;desc&quot; | null; } | null; mode: &quot;table&quot; | &quot;iterator&quot; | null; rowsPerPage: -1 | 10 | 30; showFilters: boolean; filters: { [key: string]: FSDataTableFilter[]; }; page: number; } | null;
+  table: { headers: { [x: string]: any; text?: string | null | undefined; value?: string | null | undefined; index: number; hidden: boolean; width?: string | number | null | undefined; contentWidth?: number | null | undefined; sortable?: boolean | null | undefined; sort?: ((a: any, b: any) =&gt; number) | null | undefined; sortRaw?: ((a: any, b: any) =&gt; number) | null | undefined; filterable?: boolean | null | undefined; fixedFilters?: { value: any; text: string; }[] | null | undefined; methodFilter?: ((value: any, property: any) =&gt; boolean) | null | undefined; methodFilterRaw?: ((value: any, item: any) =&gt; boolean) | null | undefined; filter?: ((value: any, search: string, item: any) =&gt; boolean) | null | undefined; innerValue?: ((value: any) =&gt; any) | null | undefined; searchable?: boolean | null | undefined; align?: &quot;center&quot; | &quot;start&quot; | null | undefined; icon?: string | null | undefined; slotName?: string | null | undefined; }[]; sortBy: { key: string | null; order: &quot;asc&quot; | &quot;desc&quot; | null; } | null; mode: &quot;table&quot; | &quot;iterator&quot; | null; rowsPerPage: -1 | 10 | 30; showFilters: boolean; filters: { [key: string]: FSDataTableFilter[]; }; page: number; } | null;
 }
 ```</code></pre>
       
@@ -6555,7 +6555,7 @@ export type FSDataTableExposed = {
   gettingUserOrganisationTable: boolean;
   computedTable: { mode: &quot;table&quot; | &quot;iterator&quot;; headers: any; sortBy?: { key: string | null; order: &quot;asc&quot; | &quot;desc&quot; | null; } | null | undefined; rowsPerPage?: -1 | 10 | 30 | undefined; showFilters?: boolean | undefined; filters?: { [key: string]: FSDataTableFilter[]; } | undefined; page?: number | undefined; };
   initialized: boolean;
-  table: { headers: { [x: string]: any; text?: string | null | undefined; value?: string | null | undefined; index: number; hidden: boolean; width?: string | number | null | undefined; sortable?: boolean | null | undefined; sort?: ((a: any, b: any) =&gt; number) | null | undefined; sortRaw?: ((a: any, b: any) =&gt; number) | null | undefined; filterable?: boolean | null | undefined; fixedFilters?: { value: any; text: string; }[] | null | undefined; methodFilter?: ((value: any, property: any) =&gt; boolean) | null | undefined; methodFilterRaw?: ((value: any, item: any) =&gt; boolean) | null | undefined; filter?: ((value: any, search: string, item: any) =&gt; boolean) | null | undefined; innerValue?: ((value: any) =&gt; any) | null | undefined; searchable?: boolean | null | undefined; align?: &quot;center&quot; | &quot;start&quot; | null | undefined; icon?: string | null | undefined; slotName?: string | null | undefined; }[]; sortBy: { key: string | null; order: &quot;asc&quot; | &quot;desc&quot; | null; } | null; mode: &quot;table&quot; | &quot;iterator&quot; | null; rowsPerPage: -1 | 10 | 30; showFilters: boolean; filters: { [key: string]: FSDataTableFilter[]; }; page: number; } | null;
+  table: { headers: { [x: string]: any; text?: string | null | undefined; value?: string | null | undefined; index: number; hidden: boolean; width?: string | number | null | undefined; contentWidth?: number | null | undefined; sortable?: boolean | null | undefined; sort?: ((a: any, b: any) =&gt; number) | null | undefined; sortRaw?: ((a: any, b: any) =&gt; number) | null | undefined; filterable?: boolean | null | undefined; fixedFilters?: { value: any; text: string; }[] | null | undefined; methodFilter?: ((value: any, property: any) =&gt; boolean) | null | undefined; methodFilterRaw?: ((value: any, item: any) =&gt; boolean) | null | undefined; filter?: ((value: any, search: string, item: any) =&gt; boolean) | null | undefined; innerValue?: ((value: any) =&gt; any) | null | undefined; searchable?: boolean | null | undefined; align?: &quot;center&quot; | &quot;start&quot; | null | undefined; icon?: string | null | undefined; slotName?: string | null | undefined; }[]; sortBy: { key: string | null; order: &quot;asc&quot; | &quot;desc&quot; | null; } | null; mode: &quot;table&quot; | &quot;iterator&quot; | null; rowsPerPage: -1 | 10 | 30; showFilters: boolean; filters: { [key: string]: FSDataTableFilter[]; }; page: number; } | null;
 }
 ```</code></pre>
       
@@ -6970,7 +6970,7 @@ export type FSDataTableExposed = {
   gettingUserOrganisationTable: boolean;
   computedTable: { mode: &quot;table&quot; | &quot;iterator&quot;; headers: any; sortBy?: { key: string | null; order: &quot;asc&quot; | &quot;desc&quot; | null; } | null | undefined; rowsPerPage?: -1 | 10 | 30 | undefined; showFilters?: boolean | undefined; filters?: { [key: string]: FSDataTableFilter[]; } | undefined; page?: number | undefined; };
   initialized: boolean;
-  table: { headers: { [x: string]: any; text?: string | null | undefined; value?: string | null | undefined; index: number; hidden: boolean; width?: string | number | null | undefined; sortable?: boolean | null | undefined; sort?: ((a: any, b: any) =&gt; number) | null | undefined; sortRaw?: ((a: any, b: any) =&gt; number) | null | undefined; filterable?: boolean | null | undefined; fixedFilters?: { value: any; text: string; }[] | null | undefined; methodFilter?: ((value: any, property: any) =&gt; boolean) | null | undefined; methodFilterRaw?: ((value: any, item: any) =&gt; boolean) | null | undefined; filter?: ((value: any, search: string, item: any) =&gt; boolean) | null | undefined; innerValue?: ((value: any) =&gt; any) | null | undefined; searchable?: boolean | null | undefined; align?: &quot;center&quot; | &quot;start&quot; | null | undefined; icon?: string | null | undefined; slotName?: string | null | undefined; }[]; sortBy: { key: string | null; order: &quot;asc&quot; | &quot;desc&quot; | null; } | null; mode: &quot;table&quot; | &quot;iterator&quot; | null; rowsPerPage: -1 | 10 | 30; showFilters: boolean; filters: { [key: string]: FSDataTableFilter[]; }; page: number; } | null;
+  table: { headers: { [x: string]: any; text?: string | null | undefined; value?: string | null | undefined; index: number; hidden: boolean; width?: string | number | null | undefined; contentWidth?: number | null | undefined; sortable?: boolean | null | undefined; sort?: ((a: any, b: any) =&gt; number) | null | undefined; sortRaw?: ((a: any, b: any) =&gt; number) | null | undefined; filterable?: boolean | null | undefined; fixedFilters?: { value: any; text: string; }[] | null | undefined; methodFilter?: ((value: any, property: any) =&gt; boolean) | null | undefined; methodFilterRaw?: ((value: any, item: any) =&gt; boolean) | null | undefined; filter?: ((value: any, search: string, item: any) =&gt; boolean) | null | undefined; innerValue?: ((value: any) =&gt; any) | null | undefined; searchable?: boolean | null | undefined; align?: &quot;center&quot; | &quot;start&quot; | null | undefined; icon?: string | null | undefined; slotName?: string | null | undefined; }[]; sortBy: { key: string | null; order: &quot;asc&quot; | &quot;desc&quot; | null; } | null; mode: &quot;table&quot; | &quot;iterator&quot; | null; rowsPerPage: -1 | 10 | 30; showFilters: boolean; filters: { [key: string]: FSDataTableFilter[]; }; page: number; } | null;
 }
 ```</code></pre>
       
@@ -7151,7 +7151,7 @@ export type FSDataTableExposed = {
   gettingUserOrganisationTable: boolean;
   computedTable: { mode: &quot;table&quot; | &quot;iterator&quot;; headers: any; sortBy?: { key: string | null; order: &quot;asc&quot; | &quot;desc&quot; | null; } | null | undefined; rowsPerPage?: -1 | 10 | 30 | undefined; showFilters?: boolean | undefined; filters?: { [key: string]: FSDataTableFilter[]; } | undefined; page?: number | undefined; };
   initialized: boolean;
-  table: { headers: { [x: string]: any; text?: string | null | undefined; value?: string | null | undefined; index: number; hidden: boolean; width?: string | number | null | undefined; sortable?: boolean | null | undefined; sort?: ((a: any, b: any) =&gt; number) | null | undefined; sortRaw?: ((a: any, b: any) =&gt; number) | null | undefined; filterable?: boolean | null | undefined; fixedFilters?: { value: any; text: string; }[] | null | undefined; methodFilter?: ((value: any, property: any) =&gt; boolean) | null | undefined; methodFilterRaw?: ((value: any, item: any) =&gt; boolean) | null | undefined; filter?: ((value: any, search: string, item: any) =&gt; boolean) | null | undefined; innerValue?: ((value: any) =&gt; any) | null | undefined; searchable?: boolean | null | undefined; align?: &quot;center&quot; | &quot;start&quot; | null | undefined; icon?: string | null | undefined; slotName?: string | null | undefined; }[]; sortBy: { key: string | null; order: &quot;asc&quot; | &quot;desc&quot; | null; } | null; mode: &quot;table&quot; | &quot;iterator&quot; | null; rowsPerPage: -1 | 10 | 30; showFilters: boolean; filters: { [key: string]: FSDataTableFilter[]; }; page: number; } | null;
+  table: { headers: { [x: string]: any; text?: string | null | undefined; value?: string | null | undefined; index: number; hidden: boolean; width?: string | number | null | undefined; contentWidth?: number | null | undefined; sortable?: boolean | null | undefined; sort?: ((a: any, b: any) =&gt; number) | null | undefined; sortRaw?: ((a: any, b: any) =&gt; number) | null | undefined; filterable?: boolean | null | undefined; fixedFilters?: { value: any; text: string; }[] | null | undefined; methodFilter?: ((value: any, property: any) =&gt; boolean) | null | undefined; methodFilterRaw?: ((value: any, item: any) =&gt; boolean) | null | undefined; filter?: ((value: any, search: string, item: any) =&gt; boolean) | null | undefined; innerValue?: ((value: any) =&gt; any) | null | undefined; searchable?: boolean | null | undefined; align?: &quot;center&quot; | &quot;start&quot; | null | undefined; icon?: string | null | undefined; slotName?: string | null | undefined; }[]; sortBy: { key: string | null; order: &quot;asc&quot; | &quot;desc&quot; | null; } | null; mode: &quot;table&quot; | &quot;iterator&quot; | null; rowsPerPage: -1 | 10 | 30; showFilters: boolean; filters: { [key: string]: FSDataTableFilter[]; }; page: number; } | null;
 }
 ```</code></pre>
       
@@ -7714,7 +7714,7 @@ export type FSBaseDataDefinitionsListExposed = {
       <div class="badges">
         <label for="c-40-core-components-lists-base-lists-basedeviceorganisationslist-props" class="badge ok as-toggle">API description</label>
         <label for="c-40-core-components-lists-base-lists-basedeviceorganisationslist-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-40-core-components-lists-base-lists-basedeviceorganisationslist-stories" class="badge ok as-toggle">2 stories · 2 incomplete</label>
+        <label for="c-40-core-components-lists-base-lists-basedeviceorganisationslist-stories" class="badge ok as-toggle">3 stories · 3 incomplete</label>
         
         
       </div>
@@ -7827,7 +7827,7 @@ export type FSBaseDeviceOrganisationsListExposed = {
   headersOptions: Record&lt;string, Partial&lt;FSDataTableColumn&gt;&gt;;
   tileWidth: number;
   tileHeight: number;
-  STATUSES_PER_PAGE: number;
+  statusesPerPage: number;
   ConnectivityStatus: typeof ConnectivityStatus;
   ColorEnum: typeof ColorEnum;
   connectivityColor: (status: ConnectivityStatus) =&gt; string | null;
@@ -7856,6 +7856,16 @@ export type FSBaseDeviceOrganisationsListExposed = {
             <div class="note ok">
               <div class="row">
                 <span class="ex-name">Default</span>
+                <span class="badge info">incomplete example</span>
+              </div>
+              
+              
+              
+              <div class="snippet-warning">No static snippet: the story template could not be resolved statically.</div>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Status Column</span>
                 <span class="badge info">incomplete example</span>
               </div>
               
@@ -8206,7 +8216,7 @@ export type FSDataTableExposed = {
   gettingUserOrganisationTable: boolean;
   computedTable: { mode: &quot;table&quot; | &quot;iterator&quot;; headers: any; sortBy?: { key: string | null; order: &quot;asc&quot; | &quot;desc&quot; | null; } | null | undefined; rowsPerPage?: -1 | 10 | 30 | undefined; showFilters?: boolean | undefined; filters?: { [key: string]: FSDataTableFilter[]; } | undefined; page?: number | undefined; };
   initialized: boolean;
-  table: { headers: { [x: string]: any; text?: string | null | undefined; value?: string | null | undefined; index: number; hidden: boolean; width?: string | number | null | undefined; sortable?: boolean | null | undefined; sort?: ((a: any, b: any) =&gt; number) | null | undefined; sortRaw?: ((a: any, b: any) =&gt; number) | null | undefined; filterable?: boolean | null | undefined; fixedFilters?: { value: any; text: string; }[] | null | undefined; methodFilter?: ((value: any, property: any) =&gt; boolean) | null | undefined; methodFilterRaw?: ((value: any, item: any) =&gt; boolean) | null | undefined; filter?: ((value: any, search: string, item: any) =&gt; boolean) | null | undefined; innerValue?: ((value: any) =&gt; any) | null | undefined; searchable?: boolean | null | undefined; align?: &quot;center&quot; | &quot;start&quot; | null | undefined; icon?: string | null | undefined; slotName?: string | null | undefined; }[]; sortBy: { key: string | null; order: &quot;asc&quot; | &quot;desc&quot; | null; } | null; mode: &quot;table&quot; | &quot;iterator&quot; | null; rowsPerPage: -1 | 10 | 30; showFilters: boolean; filters: { [key: string]: FSDataTableFilter[]; }; page: number; } | null;
+  table: { headers: { [x: string]: any; text?: string | null | undefined; value?: string | null | undefined; index: number; hidden: boolean; width?: string | number | null | undefined; contentWidth?: number | null | undefined; sortable?: boolean | null | undefined; sort?: ((a: any, b: any) =&gt; number) | null | undefined; sortRaw?: ((a: any, b: any) =&gt; number) | null | undefined; filterable?: boolean | null | undefined; fixedFilters?: { value: any; text: string; }[] | null | undefined; methodFilter?: ((value: any, property: any) =&gt; boolean) | null | undefined; methodFilterRaw?: ((value: any, item: any) =&gt; boolean) | null | undefined; filter?: ((value: any, search: string, item: any) =&gt; boolean) | null | undefined; innerValue?: ((value: any) =&gt; any) | null | undefined; searchable?: boolean | null | undefined; align?: &quot;center&quot; | &quot;start&quot; | null | undefined; icon?: string | null | undefined; slotName?: string | null | undefined; }[]; sortBy: { key: string | null; order: &quot;asc&quot; | &quot;desc&quot; | null; } | null; mode: &quot;table&quot; | &quot;iterator&quot; | null; rowsPerPage: -1 | 10 | 30; showFilters: boolean; filters: { [key: string]: FSDataTableFilter[]; }; page: number; } | null;
 }
 ```</code></pre>
       
@@ -8541,7 +8551,7 @@ export type FSDataTableExposed = {
   gettingUserOrganisationTable: boolean;
   computedTable: { mode: &quot;table&quot; | &quot;iterator&quot;; headers: any; sortBy?: { key: string | null; order: &quot;asc&quot; | &quot;desc&quot; | null; } | null | undefined; rowsPerPage?: -1 | 10 | 30 | undefined; showFilters?: boolean | undefined; filters?: { [key: string]: FSDataTableFilter[]; } | undefined; page?: number | undefined; };
   initialized: boolean;
-  table: { headers: { [x: string]: any; text?: string | null | undefined; value?: string | null | undefined; index: number; hidden: boolean; width?: string | number | null | undefined; sortable?: boolean | null | undefined; sort?: ((a: any, b: any) =&gt; number) | null | undefined; sortRaw?: ((a: any, b: any) =&gt; number) | null | undefined; filterable?: boolean | null | undefined; fixedFilters?: { value: any; text: string; }[] | null | undefined; methodFilter?: ((value: any, property: any) =&gt; boolean) | null | undefined; methodFilterRaw?: ((value: any, item: any) =&gt; boolean) | null | undefined; filter?: ((value: any, search: string, item: any) =&gt; boolean) | null | undefined; innerValue?: ((value: any) =&gt; any) | null | undefined; searchable?: boolean | null | undefined; align?: &quot;center&quot; | &quot;start&quot; | null | undefined; icon?: string | null | undefined; slotName?: string | null | undefined; }[]; sortBy: { key: string | null; order: &quot;asc&quot; | &quot;desc&quot; | null; } | null; mode: &quot;table&quot; | &quot;iterator&quot; | null; rowsPerPage: -1 | 10 | 30; showFilters: boolean; filters: { [key: string]: FSDataTableFilter[]; }; page: number; } | null;
+  table: { headers: { [x: string]: any; text?: string | null | undefined; value?: string | null | undefined; index: number; hidden: boolean; width?: string | number | null | undefined; contentWidth?: number | null | undefined; sortable?: boolean | null | undefined; sort?: ((a: any, b: any) =&gt; number) | null | undefined; sortRaw?: ((a: any, b: any) =&gt; number) | null | undefined; filterable?: boolean | null | undefined; fixedFilters?: { value: any; text: string; }[] | null | undefined; methodFilter?: ((value: any, property: any) =&gt; boolean) | null | undefined; methodFilterRaw?: ((value: any, item: any) =&gt; boolean) | null | undefined; filter?: ((value: any, search: string, item: any) =&gt; boolean) | null | undefined; innerValue?: ((value: any) =&gt; any) | null | undefined; searchable?: boolean | null | undefined; align?: &quot;center&quot; | &quot;start&quot; | null | undefined; icon?: string | null | undefined; slotName?: string | null | undefined; }[]; sortBy: { key: string | null; order: &quot;asc&quot; | &quot;desc&quot; | null; } | null; mode: &quot;table&quot; | &quot;iterator&quot; | null; rowsPerPage: -1 | 10 | 30; showFilters: boolean; filters: { [key: string]: FSDataTableFilter[]; }; page: number; } | null;
 }
 ```</code></pre>
       
@@ -8732,7 +8742,7 @@ export type FSDataTableExposed = {
   gettingUserOrganisationTable: boolean;
   computedTable: { mode: &quot;table&quot; | &quot;iterator&quot;; headers: any; sortBy?: { key: string | null; order: &quot;asc&quot; | &quot;desc&quot; | null; } | null | undefined; rowsPerPage?: -1 | 10 | 30 | undefined; showFilters?: boolean | undefined; filters?: { [key: string]: FSDataTableFilter[]; } | undefined; page?: number | undefined; };
   initialized: boolean;
-  table: { headers: { [x: string]: any; text?: string | null | undefined; value?: string | null | undefined; index: number; hidden: boolean; width?: string | number | null | undefined; sortable?: boolean | null | undefined; sort?: ((a: any, b: any) =&gt; number) | null | undefined; sortRaw?: ((a: any, b: any) =&gt; number) | null | undefined; filterable?: boolean | null | undefined; fixedFilters?: { value: any; text: string; }[] | null | undefined; methodFilter?: ((value: any, property: any) =&gt; boolean) | null | undefined; methodFilterRaw?: ((value: any, item: any) =&gt; boolean) | null | undefined; filter?: ((value: any, search: string, item: any) =&gt; boolean) | null | undefined; innerValue?: ((value: any) =&gt; any) | null | undefined; searchable?: boolean | null | undefined; align?: &quot;center&quot; | &quot;start&quot; | null | undefined; icon?: string | null | undefined; slotName?: string | null | undefined; }[]; sortBy: { key: string | null; order: &quot;asc&quot; | &quot;desc&quot; | null; } | null; mode: &quot;table&quot; | &quot;iterator&quot; | null; rowsPerPage: -1 | 10 | 30; showFilters: boolean; filters: { [key: string]: FSDataTableFilter[]; }; page: number; } | null;
+  table: { headers: { [x: string]: any; text?: string | null | undefined; value?: string | null | undefined; index: number; hidden: boolean; width?: string | number | null | undefined; contentWidth?: number | null | undefined; sortable?: boolean | null | undefined; sort?: ((a: any, b: any) =&gt; number) | null | undefined; sortRaw?: ((a: any, b: any) =&gt; number) | null | undefined; filterable?: boolean | null | undefined; fixedFilters?: { value: any; text: string; }[] | null | undefined; methodFilter?: ((value: any, property: any) =&gt; boolean) | null | undefined; methodFilterRaw?: ((value: any, item: any) =&gt; boolean) | null | undefined; filter?: ((value: any, search: string, item: any) =&gt; boolean) | null | undefined; innerValue?: ((value: any) =&gt; any) | null | undefined; searchable?: boolean | null | undefined; align?: &quot;center&quot; | &quot;start&quot; | null | undefined; icon?: string | null | undefined; slotName?: string | null | undefined; }[]; sortBy: { key: string | null; order: &quot;asc&quot; | &quot;desc&quot; | null; } | null; mode: &quot;table&quot; | &quot;iterator&quot; | null; rowsPerPage: -1 | 10 | 30; showFilters: boolean; filters: { [key: string]: FSDataTableFilter[]; }; page: number; } | null;
 }
 ```</code></pre>
       
@@ -8924,7 +8934,7 @@ export type FSDataTableExposed = {
   gettingUserOrganisationTable: boolean;
   computedTable: { mode: &quot;table&quot; | &quot;iterator&quot;; headers: any; sortBy?: { key: string | null; order: &quot;asc&quot; | &quot;desc&quot; | null; } | null | undefined; rowsPerPage?: -1 | 10 | 30 | undefined; showFilters?: boolean | undefined; filters?: { [key: string]: FSDataTableFilter[]; } | undefined; page?: number | undefined; };
   initialized: boolean;
-  table: { headers: { [x: string]: any; text?: string | null | undefined; value?: string | null | undefined; index: number; hidden: boolean; width?: string | number | null | undefined; sortable?: boolean | null | undefined; sort?: ((a: any, b: any) =&gt; number) | null | undefined; sortRaw?: ((a: any, b: any) =&gt; number) | null | undefined; filterable?: boolean | null | undefined; fixedFilters?: { value: any; text: string; }[] | null | undefined; methodFilter?: ((value: any, property: any) =&gt; boolean) | null | undefined; methodFilterRaw?: ((value: any, item: any) =&gt; boolean) | null | undefined; filter?: ((value: any, search: string, item: any) =&gt; boolean) | null | undefined; innerValue?: ((value: any) =&gt; any) | null | undefined; searchable?: boolean | null | undefined; align?: &quot;center&quot; | &quot;start&quot; | null | undefined; icon?: string | null | undefined; slotName?: string | null | undefined; }[]; sortBy: { key: string | null; order: &quot;asc&quot; | &quot;desc&quot; | null; } | null; mode: &quot;table&quot; | &quot;iterator&quot; | null; rowsPerPage: -1 | 10 | 30; showFilters: boolean; filters: { [key: string]: FSDataTableFilter[]; }; page: number; } | null;
+  table: { headers: { [x: string]: any; text?: string | null | undefined; value?: string | null | undefined; index: number; hidden: boolean; width?: string | number | null | undefined; contentWidth?: number | null | undefined; sortable?: boolean | null | undefined; sort?: ((a: any, b: any) =&gt; number) | null | undefined; sortRaw?: ((a: any, b: any) =&gt; number) | null | undefined; filterable?: boolean | null | undefined; fixedFilters?: { value: any; text: string; }[] | null | undefined; methodFilter?: ((value: any, property: any) =&gt; boolean) | null | undefined; methodFilterRaw?: ((value: any, item: any) =&gt; boolean) | null | undefined; filter?: ((value: any, search: string, item: any) =&gt; boolean) | null | undefined; innerValue?: ((value: any) =&gt; any) | null | undefined; searchable?: boolean | null | undefined; align?: &quot;center&quot; | &quot;start&quot; | null | undefined; icon?: string | null | undefined; slotName?: string | null | undefined; }[]; sortBy: { key: string | null; order: &quot;asc&quot; | &quot;desc&quot; | null; } | null; mode: &quot;table&quot; | &quot;iterator&quot; | null; rowsPerPage: -1 | 10 | 30; showFilters: boolean; filters: { [key: string]: FSDataTableFilter[]; }; page: number; } | null;
 }
 ```</code></pre>
       
@@ -9115,7 +9125,7 @@ export type FSDataTableExposed = {
   gettingUserOrganisationTable: boolean;
   computedTable: { mode: &quot;table&quot; | &quot;iterator&quot;; headers: any; sortBy?: { key: string | null; order: &quot;asc&quot; | &quot;desc&quot; | null; } | null | undefined; rowsPerPage?: -1 | 10 | 30 | undefined; showFilters?: boolean | undefined; filters?: { [key: string]: FSDataTableFilter[]; } | undefined; page?: number | undefined; };
   initialized: boolean;
-  table: { headers: { [x: string]: any; text?: string | null | undefined; value?: string | null | undefined; index: number; hidden: boolean; width?: string | number | null | undefined; sortable?: boolean | null | undefined; sort?: ((a: any, b: any) =&gt; number) | null | undefined; sortRaw?: ((a: any, b: any) =&gt; number) | null | undefined; filterable?: boolean | null | undefined; fixedFilters?: { value: any; text: string; }[] | null | undefined; methodFilter?: ((value: any, property: any) =&gt; boolean) | null | undefined; methodFilterRaw?: ((value: any, item: any) =&gt; boolean) | null | undefined; filter?: ((value: any, search: string, item: any) =&gt; boolean) | null | undefined; innerValue?: ((value: any) =&gt; any) | null | undefined; searchable?: boolean | null | undefined; align?: &quot;center&quot; | &quot;start&quot; | null | undefined; icon?: string | null | undefined; slotName?: string | null | undefined; }[]; sortBy: { key: string | null; order: &quot;asc&quot; | &quot;desc&quot; | null; } | null; mode: &quot;table&quot; | &quot;iterator&quot; | null; rowsPerPage: -1 | 10 | 30; showFilters: boolean; filters: { [key: string]: FSDataTableFilter[]; }; page: number; } | null;
+  table: { headers: { [x: string]: any; text?: string | null | undefined; value?: string | null | undefined; index: number; hidden: boolean; width?: string | number | null | undefined; contentWidth?: number | null | undefined; sortable?: boolean | null | undefined; sort?: ((a: any, b: any) =&gt; number) | null | undefined; sortRaw?: ((a: any, b: any) =&gt; number) | null | undefined; filterable?: boolean | null | undefined; fixedFilters?: { value: any; text: string; }[] | null | undefined; methodFilter?: ((value: any, property: any) =&gt; boolean) | null | undefined; methodFilterRaw?: ((value: any, item: any) =&gt; boolean) | null | undefined; filter?: ((value: any, search: string, item: any) =&gt; boolean) | null | undefined; innerValue?: ((value: any) =&gt; any) | null | undefined; searchable?: boolean | null | undefined; align?: &quot;center&quot; | &quot;start&quot; | null | undefined; icon?: string | null | undefined; slotName?: string | null | undefined; }[]; sortBy: { key: string | null; order: &quot;asc&quot; | &quot;desc&quot; | null; } | null; mode: &quot;table&quot; | &quot;iterator&quot; | null; rowsPerPage: -1 | 10 | 30; showFilters: boolean; filters: { [key: string]: FSDataTableFilter[]; }; page: number; } | null;
 }
 ```</code></pre>
       
@@ -9306,7 +9316,7 @@ export type FSDataTableExposed = {
   gettingUserOrganisationTable: boolean;
   computedTable: { mode: &quot;table&quot; | &quot;iterator&quot;; headers: any; sortBy?: { key: string | null; order: &quot;asc&quot; | &quot;desc&quot; | null; } | null | undefined; rowsPerPage?: -1 | 10 | 30 | undefined; showFilters?: boolean | undefined; filters?: { [key: string]: FSDataTableFilter[]; } | undefined; page?: number | undefined; };
   initialized: boolean;
-  table: { headers: { [x: string]: any; text?: string | null | undefined; value?: string | null | undefined; index: number; hidden: boolean; width?: string | number | null | undefined; sortable?: boolean | null | undefined; sort?: ((a: any, b: any) =&gt; number) | null | undefined; sortRaw?: ((a: any, b: any) =&gt; number) | null | undefined; filterable?: boolean | null | undefined; fixedFilters?: { value: any; text: string; }[] | null | undefined; methodFilter?: ((value: any, property: any) =&gt; boolean) | null | undefined; methodFilterRaw?: ((value: any, item: any) =&gt; boolean) | null | undefined; filter?: ((value: any, search: string, item: any) =&gt; boolean) | null | undefined; innerValue?: ((value: any) =&gt; any) | null | undefined; searchable?: boolean | null | undefined; align?: &quot;center&quot; | &quot;start&quot; | null | undefined; icon?: string | null | undefined; slotName?: string | null | undefined; }[]; sortBy: { key: string | null; order: &quot;asc&quot; | &quot;desc&quot; | null; } | null; mode: &quot;table&quot; | &quot;iterator&quot; | null; rowsPerPage: -1 | 10 | 30; showFilters: boolean; filters: { [key: string]: FSDataTableFilter[]; }; page: number; } | null;
+  table: { headers: { [x: string]: any; text?: string | null | undefined; value?: string | null | undefined; index: number; hidden: boolean; width?: string | number | null | undefined; contentWidth?: number | null | undefined; sortable?: boolean | null | undefined; sort?: ((a: any, b: any) =&gt; number) | null | undefined; sortRaw?: ((a: any, b: any) =&gt; number) | null | undefined; filterable?: boolean | null | undefined; fixedFilters?: { value: any; text: string; }[] | null | undefined; methodFilter?: ((value: any, property: any) =&gt; boolean) | null | undefined; methodFilterRaw?: ((value: any, item: any) =&gt; boolean) | null | undefined; filter?: ((value: any, search: string, item: any) =&gt; boolean) | null | undefined; innerValue?: ((value: any) =&gt; any) | null | undefined; searchable?: boolean | null | undefined; align?: &quot;center&quot; | &quot;start&quot; | null | undefined; icon?: string | null | undefined; slotName?: string | null | undefined; }[]; sortBy: { key: string | null; order: &quot;asc&quot; | &quot;desc&quot; | null; } | null; mode: &quot;table&quot; | &quot;iterator&quot; | null; rowsPerPage: -1 | 10 | 30; showFilters: boolean; filters: { [key: string]: FSDataTableFilter[]; }; page: number; } | null;
 }
 ```</code></pre>
       
@@ -9497,7 +9507,7 @@ export type FSDataTableExposed = {
   gettingUserOrganisationTable: boolean;
   computedTable: { mode: &quot;table&quot; | &quot;iterator&quot;; headers: any; sortBy?: { key: string | null; order: &quot;asc&quot; | &quot;desc&quot; | null; } | null | undefined; rowsPerPage?: -1 | 10 | 30 | undefined; showFilters?: boolean | undefined; filters?: { [key: string]: FSDataTableFilter[]; } | undefined; page?: number | undefined; };
   initialized: boolean;
-  table: { headers: { [x: string]: any; text?: string | null | undefined; value?: string | null | undefined; index: number; hidden: boolean; width?: string | number | null | undefined; sortable?: boolean | null | undefined; sort?: ((a: any, b: any) =&gt; number) | null | undefined; sortRaw?: ((a: any, b: any) =&gt; number) | null | undefined; filterable?: boolean | null | undefined; fixedFilters?: { value: any; text: string; }[] | null | undefined; methodFilter?: ((value: any, property: any) =&gt; boolean) | null | undefined; methodFilterRaw?: ((value: any, item: any) =&gt; boolean) | null | undefined; filter?: ((value: any, search: string, item: any) =&gt; boolean) | null | undefined; innerValue?: ((value: any) =&gt; any) | null | undefined; searchable?: boolean | null | undefined; align?: &quot;center&quot; | &quot;start&quot; | null | undefined; icon?: string | null | undefined; slotName?: string | null | undefined; }[]; sortBy: { key: string | null; order: &quot;asc&quot; | &quot;desc&quot; | null; } | null; mode: &quot;table&quot; | &quot;iterator&quot; | null; rowsPerPage: -1 | 10 | 30; showFilters: boolean; filters: { [key: string]: FSDataTableFilter[]; }; page: number; } | null;
+  table: { headers: { [x: string]: any; text?: string | null | undefined; value?: string | null | undefined; index: number; hidden: boolean; width?: string | number | null | undefined; contentWidth?: number | null | undefined; sortable?: boolean | null | undefined; sort?: ((a: any, b: any) =&gt; number) | null | undefined; sortRaw?: ((a: any, b: any) =&gt; number) | null | undefined; filterable?: boolean | null | undefined; fixedFilters?: { value: any; text: string; }[] | null | undefined; methodFilter?: ((value: any, property: any) =&gt; boolean) | null | undefined; methodFilterRaw?: ((value: any, item: any) =&gt; boolean) | null | undefined; filter?: ((value: any, search: string, item: any) =&gt; boolean) | null | undefined; innerValue?: ((value: any) =&gt; any) | null | undefined; searchable?: boolean | null | undefined; align?: &quot;center&quot; | &quot;start&quot; | null | undefined; icon?: string | null | undefined; slotName?: string | null | undefined; }[]; sortBy: { key: string | null; order: &quot;asc&quot; | &quot;desc&quot; | null; } | null; mode: &quot;table&quot; | &quot;iterator&quot; | null; rowsPerPage: -1 | 10 | 30; showFilters: boolean; filters: { [key: string]: FSDataTableFilter[]; }; page: number; } | null;
 }
 ```</code></pre>
       
@@ -9688,7 +9698,7 @@ export type FSDataTableExposed = {
   gettingUserOrganisationTable: boolean;
   computedTable: { mode: &quot;table&quot; | &quot;iterator&quot;; headers: any; sortBy?: { key: string | null; order: &quot;asc&quot; | &quot;desc&quot; | null; } | null | undefined; rowsPerPage?: -1 | 10 | 30 | undefined; showFilters?: boolean | undefined; filters?: { [key: string]: FSDataTableFilter[]; } | undefined; page?: number | undefined; };
   initialized: boolean;
-  table: { headers: { [x: string]: any; text?: string | null | undefined; value?: string | null | undefined; index: number; hidden: boolean; width?: string | number | null | undefined; sortable?: boolean | null | undefined; sort?: ((a: any, b: any) =&gt; number) | null | undefined; sortRaw?: ((a: any, b: any) =&gt; number) | null | undefined; filterable?: boolean | null | undefined; fixedFilters?: { value: any; text: string; }[] | null | undefined; methodFilter?: ((value: any, property: any) =&gt; boolean) | null | undefined; methodFilterRaw?: ((value: any, item: any) =&gt; boolean) | null | undefined; filter?: ((value: any, search: string, item: any) =&gt; boolean) | null | undefined; innerValue?: ((value: any) =&gt; any) | null | undefined; searchable?: boolean | null | undefined; align?: &quot;center&quot; | &quot;start&quot; | null | undefined; icon?: string | null | undefined; slotName?: string | null | undefined; }[]; sortBy: { key: string | null; order: &quot;asc&quot; | &quot;desc&quot; | null; } | null; mode: &quot;table&quot; | &quot;iterator&quot; | null; rowsPerPage: -1 | 10 | 30; showFilters: boolean; filters: { [key: string]: FSDataTableFilter[]; }; page: number; } | null;
+  table: { headers: { [x: string]: any; text?: string | null | undefined; value?: string | null | undefined; index: number; hidden: boolean; width?: string | number | null | undefined; contentWidth?: number | null | undefined; sortable?: boolean | null | undefined; sort?: ((a: any, b: any) =&gt; number) | null | undefined; sortRaw?: ((a: any, b: any) =&gt; number) | null | undefined; filterable?: boolean | null | undefined; fixedFilters?: { value: any; text: string; }[] | null | undefined; methodFilter?: ((value: any, property: any) =&gt; boolean) | null | undefined; methodFilterRaw?: ((value: any, item: any) =&gt; boolean) | null | undefined; filter?: ((value: any, search: string, item: any) =&gt; boolean) | null | undefined; innerValue?: ((value: any) =&gt; any) | null | undefined; searchable?: boolean | null | undefined; align?: &quot;center&quot; | &quot;start&quot; | null | undefined; icon?: string | null | undefined; slotName?: string | null | undefined; }[]; sortBy: { key: string | null; order: &quot;asc&quot; | &quot;desc&quot; | null; } | null; mode: &quot;table&quot; | &quot;iterator&quot; | null; rowsPerPage: -1 | 10 | 30; showFilters: boolean; filters: { [key: string]: FSDataTableFilter[]; }; page: number; } | null;
 }
 ```</code></pre>
       
@@ -9890,7 +9900,7 @@ export type FSDataTableExposed = {
   gettingUserOrganisationTable: boolean;
   computedTable: { mode: &quot;table&quot; | &quot;iterator&quot;; headers: any; sortBy?: { key: string | null; order: &quot;asc&quot; | &quot;desc&quot; | null; } | null | undefined; rowsPerPage?: -1 | 10 | 30 | undefined; showFilters?: boolean | undefined; filters?: { [key: string]: FSDataTableFilter[]; } | undefined; page?: number | undefined; };
   initialized: boolean;
-  table: { headers: { [x: string]: any; text?: string | null | undefined; value?: string | null | undefined; index: number; hidden: boolean; width?: string | number | null | undefined; sortable?: boolean | null | undefined; sort?: ((a: any, b: any) =&gt; number) | null | undefined; sortRaw?: ((a: any, b: any) =&gt; number) | null | undefined; filterable?: boolean | null | undefined; fixedFilters?: { value: any; text: string; }[] | null | undefined; methodFilter?: ((value: any, property: any) =&gt; boolean) | null | undefined; methodFilterRaw?: ((value: any, item: any) =&gt; boolean) | null | undefined; filter?: ((value: any, search: string, item: any) =&gt; boolean) | null | undefined; innerValue?: ((value: any) =&gt; any) | null | undefined; searchable?: boolean | null | undefined; align?: &quot;center&quot; | &quot;start&quot; | null | undefined; icon?: string | null | undefined; slotName?: string | null | undefined; }[]; sortBy: { key: string | null; order: &quot;asc&quot; | &quot;desc&quot; | null; } | null; mode: &quot;table&quot; | &quot;iterator&quot; | null; rowsPerPage: -1 | 10 | 30; showFilters: boolean; filters: { [key: string]: FSDataTableFilter[]; }; page: number; } | null;
+  table: { headers: { [x: string]: any; text?: string | null | undefined; value?: string | null | undefined; index: number; hidden: boolean; width?: string | number | null | undefined; contentWidth?: number | null | undefined; sortable?: boolean | null | undefined; sort?: ((a: any, b: any) =&gt; number) | null | undefined; sortRaw?: ((a: any, b: any) =&gt; number) | null | undefined; filterable?: boolean | null | undefined; fixedFilters?: { value: any; text: string; }[] | null | undefined; methodFilter?: ((value: any, property: any) =&gt; boolean) | null | undefined; methodFilterRaw?: ((value: any, item: any) =&gt; boolean) | null | undefined; filter?: ((value: any, search: string, item: any) =&gt; boolean) | null | undefined; innerValue?: ((value: any) =&gt; any) | null | undefined; searchable?: boolean | null | undefined; align?: &quot;center&quot; | &quot;start&quot; | null | undefined; icon?: string | null | undefined; slotName?: string | null | undefined; }[]; sortBy: { key: string | null; order: &quot;asc&quot; | &quot;desc&quot; | null; } | null; mode: &quot;table&quot; | &quot;iterator&quot; | null; rowsPerPage: -1 | 10 | 30; showFilters: boolean; filters: { [key: string]: FSDataTableFilter[]; }; page: number; } | null;
 }
 ```</code></pre>
       
@@ -10231,7 +10241,7 @@ export type FSDataTableExposed = {
   gettingUserOrganisationTable: boolean;
   computedTable: { mode: &quot;table&quot; | &quot;iterator&quot;; headers: any; sortBy?: { key: string | null; order: &quot;asc&quot; | &quot;desc&quot; | null; } | null | undefined; rowsPerPage?: -1 | 10 | 30 | undefined; showFilters?: boolean | undefined; filters?: { [key: string]: FSDataTableFilter[]; } | undefined; page?: number | undefined; };
   initialized: boolean;
-  table: { headers: { [x: string]: any; text?: string | null | undefined; value?: string | null | undefined; index: number; hidden: boolean; width?: string | number | null | undefined; sortable?: boolean | null | undefined; sort?: ((a: any, b: any) =&gt; number) | null | undefined; sortRaw?: ((a: any, b: any) =&gt; number) | null | undefined; filterable?: boolean | null | undefined; fixedFilters?: { value: any; text: string; }[] | null | undefined; methodFilter?: ((value: any, property: any) =&gt; boolean) | null | undefined; methodFilterRaw?: ((value: any, item: any) =&gt; boolean) | null | undefined; filter?: ((value: any, search: string, item: any) =&gt; boolean) | null | undefined; innerValue?: ((value: any) =&gt; any) | null | undefined; searchable?: boolean | null | undefined; align?: &quot;center&quot; | &quot;start&quot; | null | undefined; icon?: string | null | undefined; slotName?: string | null | undefined; }[]; sortBy: { key: string | null; order: &quot;asc&quot; | &quot;desc&quot; | null; } | null; mode: &quot;table&quot; | &quot;iterator&quot; | null; rowsPerPage: -1 | 10 | 30; showFilters: boolean; filters: { [key: string]: FSDataTableFilter[]; }; page: number; } | null;
+  table: { headers: { [x: string]: any; text?: string | null | undefined; value?: string | null | undefined; index: number; hidden: boolean; width?: string | number | null | undefined; contentWidth?: number | null | undefined; sortable?: boolean | null | undefined; sort?: ((a: any, b: any) =&gt; number) | null | undefined; sortRaw?: ((a: any, b: any) =&gt; number) | null | undefined; filterable?: boolean | null | undefined; fixedFilters?: { value: any; text: string; }[] | null | undefined; methodFilter?: ((value: any, property: any) =&gt; boolean) | null | undefined; methodFilterRaw?: ((value: any, item: any) =&gt; boolean) | null | undefined; filter?: ((value: any, search: string, item: any) =&gt; boolean) | null | undefined; innerValue?: ((value: any) =&gt; any) | null | undefined; searchable?: boolean | null | undefined; align?: &quot;center&quot; | &quot;start&quot; | null | undefined; icon?: string | null | undefined; slotName?: string | null | undefined; }[]; sortBy: { key: string | null; order: &quot;asc&quot; | &quot;desc&quot; | null; } | null; mode: &quot;table&quot; | &quot;iterator&quot; | null; rowsPerPage: -1 | 10 | 30; showFilters: boolean; filters: { [key: string]: FSDataTableFilter[]; }; page: number; } | null;
 }
 ```</code></pre>
       
@@ -10439,7 +10449,7 @@ export type FSDataTableExposed = {
   gettingUserOrganisationTable: boolean;
   computedTable: { mode: &quot;table&quot; | &quot;iterator&quot;; headers: any; sortBy?: { key: string | null; order: &quot;asc&quot; | &quot;desc&quot; | null; } | null | undefined; rowsPerPage?: -1 | 10 | 30 | undefined; showFilters?: boolean | undefined; filters?: { [key: string]: FSDataTableFilter[]; } | undefined; page?: number | undefined; };
   initialized: boolean;
-  table: { headers: { [x: string]: any; text?: string | null | undefined; value?: string | null | undefined; index: number; hidden: boolean; width?: string | number | null | undefined; sortable?: boolean | null | undefined; sort?: ((a: any, b: any) =&gt; number) | null | undefined; sortRaw?: ((a: any, b: any) =&gt; number) | null | undefined; filterable?: boolean | null | undefined; fixedFilters?: { value: any; text: string; }[] | null | undefined; methodFilter?: ((value: any, property: any) =&gt; boolean) | null | undefined; methodFilterRaw?: ((value: any, item: any) =&gt; boolean) | null | undefined; filter?: ((value: any, search: string, item: any) =&gt; boolean) | null | undefined; innerValue?: ((value: any) =&gt; any) | null | undefined; searchable?: boolean | null | undefined; align?: &quot;center&quot; | &quot;start&quot; | null | undefined; icon?: string | null | undefined; slotName?: string | null | undefined; }[]; sortBy: { key: string | null; order: &quot;asc&quot; | &quot;desc&quot; | null; } | null; mode: &quot;table&quot; | &quot;iterator&quot; | null; rowsPerPage: -1 | 10 | 30; showFilters: boolean; filters: { [key: string]: FSDataTableFilter[]; }; page: number; } | null;
+  table: { headers: { [x: string]: any; text?: string | null | undefined; value?: string | null | undefined; index: number; hidden: boolean; width?: string | number | null | undefined; contentWidth?: number | null | undefined; sortable?: boolean | null | undefined; sort?: ((a: any, b: any) =&gt; number) | null | undefined; sortRaw?: ((a: any, b: any) =&gt; number) | null | undefined; filterable?: boolean | null | undefined; fixedFilters?: { value: any; text: string; }[] | null | undefined; methodFilter?: ((value: any, property: any) =&gt; boolean) | null | undefined; methodFilterRaw?: ((value: any, item: any) =&gt; boolean) | null | undefined; filter?: ((value: any, search: string, item: any) =&gt; boolean) | null | undefined; innerValue?: ((value: any) =&gt; any) | null | undefined; searchable?: boolean | null | undefined; align?: &quot;center&quot; | &quot;start&quot; | null | undefined; icon?: string | null | undefined; slotName?: string | null | undefined; }[]; sortBy: { key: string | null; order: &quot;asc&quot; | &quot;desc&quot; | null; } | null; mode: &quot;table&quot; | &quot;iterator&quot; | null; rowsPerPage: -1 | 10 | 30; showFilters: boolean; filters: { [key: string]: FSDataTableFilter[]; }; page: number; } | null;
 }
 ```</code></pre>
       
@@ -10785,7 +10795,7 @@ export type FSDataTableExposed = {
   gettingUserOrganisationTable: boolean;
   computedTable: { mode: &quot;table&quot; | &quot;iterator&quot;; headers: any; sortBy?: { key: string | null; order: &quot;asc&quot; | &quot;desc&quot; | null; } | null | undefined; rowsPerPage?: -1 | 10 | 30 | undefined; showFilters?: boolean | undefined; filters?: { [key: string]: FSDataTableFilter[]; } | undefined; page?: number | undefined; };
   initialized: boolean;
-  table: { headers: { [x: string]: any; text?: string | null | undefined; value?: string | null | undefined; index: number; hidden: boolean; width?: string | number | null | undefined; sortable?: boolean | null | undefined; sort?: ((a: any, b: any) =&gt; number) | null | undefined; sortRaw?: ((a: any, b: any) =&gt; number) | null | undefined; filterable?: boolean | null | undefined; fixedFilters?: { value: any; text: string; }[] | null | undefined; methodFilter?: ((value: any, property: any) =&gt; boolean) | null | undefined; methodFilterRaw?: ((value: any, item: any) =&gt; boolean) | null | undefined; filter?: ((value: any, search: string, item: any) =&gt; boolean) | null | undefined; innerValue?: ((value: any) =&gt; any) | null | undefined; searchable?: boolean | null | undefined; align?: &quot;center&quot; | &quot;start&quot; | null | undefined; icon?: string | null | undefined; slotName?: string | null | undefined; }[]; sortBy: { key: string | null; order: &quot;asc&quot; | &quot;desc&quot; | null; } | null; mode: &quot;table&quot; | &quot;iterator&quot; | null; rowsPerPage: -1 | 10 | 30; showFilters: boolean; filters: { [key: string]: FSDataTableFilter[]; }; page: number; } | null;
+  table: { headers: { [x: string]: any; text?: string | null | undefined; value?: string | null | undefined; index: number; hidden: boolean; width?: string | number | null | undefined; contentWidth?: number | null | undefined; sortable?: boolean | null | undefined; sort?: ((a: any, b: any) =&gt; number) | null | undefined; sortRaw?: ((a: any, b: any) =&gt; number) | null | undefined; filterable?: boolean | null | undefined; fixedFilters?: { value: any; text: string; }[] | null | undefined; methodFilter?: ((value: any, property: any) =&gt; boolean) | null | undefined; methodFilterRaw?: ((value: any, item: any) =&gt; boolean) | null | undefined; filter?: ((value: any, search: string, item: any) =&gt; boolean) | null | undefined; innerValue?: ((value: any) =&gt; any) | null | undefined; searchable?: boolean | null | undefined; align?: &quot;center&quot; | &quot;start&quot; | null | undefined; icon?: string | null | undefined; slotName?: string | null | undefined; }[]; sortBy: { key: string | null; order: &quot;asc&quot; | &quot;desc&quot; | null; } | null; mode: &quot;table&quot; | &quot;iterator&quot; | null; rowsPerPage: -1 | 10 | 30; showFilters: boolean; filters: { [key: string]: FSDataTableFilter[]; }; page: number; } | null;
 }
 ```</code></pre>
       
@@ -37364,7 +37374,7 @@ export type FSStatusExposed = {
       <div class="badges">
         <label for="c-167-shared-components-deviceorganisations-statusescarousel-props" class="badge ok as-toggle">API description</label>
         <label for="c-167-shared-components-deviceorganisations-statusescarousel-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-167-shared-components-deviceorganisations-statusescarousel-stories" class="badge ok as-toggle">3 stories · 3 incomplete</label>
+        <label for="c-167-shared-components-deviceorganisations-statusescarousel-stories" class="badge ok as-toggle">4 stories · 4 incomplete</label>
         
         
       </div>
@@ -37409,9 +37419,9 @@ export type FSStatusExposed = {
 ```
 export type FSStatusesCarouselProps = {
   /**
-   * Au plus ce nombre de statuts par page (au moins 1), pour un carrousel de largeur fixe : les statuts sans `groupBy`
-   * se partagent les premières pages, puis les groupes de chaque statut groupé se répartissent sur les suivantes, sans
-   * se mêler à un autre statut. `null` : une page par statut, avec tous ses groupes.
+   * Au plus ce nombre de statuts par page (au moins 1), pour un carrousel de largeur fixe (`useStatusesCarouselSize`) :
+   * les statuts sans `groupBy` se partagent les premières pages, puis les groupes de chaque statut groupé se répartissent
+   * sur les suivantes, sans se mêler à un autre statut. `null` : une page par statut, avec tous ses groupes.
    *
    * @default null
    */
@@ -37427,8 +37437,8 @@ Available on the component instance through a template ref.
 
 ```
 export type FSStatusesCarouselExposed = {
+  layout: { statusSize: &quot;m&quot;; statusesGap: number; arrowSize: string[]; arrowsGap: number; };
   singlePage: DisplayedStatus[] | null;
-  ColorEnum: typeof ColorEnum;
   pages: DisplayedStatus[][];
   tab: number;
   previous: () =&gt; void;
@@ -37497,6 +37507,92 @@ const deviceStatuses = [{
 &lt;template&gt;
   &lt;FSStatusesCarousel :deviceStatuses=&quot;deviceStatuses&quot; :statusesPerPage=&quot;3&quot; /&gt;
 &lt;/template&gt;</code></pre>
+              <div class="snippet-warning">Incomplete snippet: `modelStatuses: [...SINGLE_STATUSES, GROUPED_STATUS]`, `SINGLE_STATUSES`, `GROUPED_STATUS` could not be resolved statically.</div>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Common Size</span>
+                <span class="badge info">incomplete example</span>
+              </div>
+              
+              
+              <pre><code>&lt;template&gt;
+  &lt;!-- Des équipements qui n&#39;ont pas autant de statuts : leurs carrousels ont tous la place dont le plus large a besoin. --&gt;
+  &lt;FSCol
+    gap=&quot;8px&quot;
+  &gt;
+    &lt;FSRow
+      v-for=&quot;device in devices&quot;
+      align=&quot;center-left&quot;
+      gap=&quot;16px&quot;
+      :wrap=&quot;false&quot;
+      :key=&quot;device.label&quot;
+    &gt;
+      &lt;FSCol
+        data-carousel
+        style=&quot;flex: none&quot;
+        :width=&quot;carouselWidth&quot;
+      &gt;
+        &lt;FSStatusesCarousel
+          :modelStatuses=&quot;device.modelStatuses&quot;
+          :deviceStatuses=&quot;device.deviceStatuses&quot;
+          :statusesPerPage=&quot;statusesPerPage&quot;
+        /&gt;
+      &lt;/FSCol&gt;
+      &lt;FSText&gt;
+        {{ device.label }}
+      &lt;/FSText&gt;
+    &lt;/FSRow&gt;
+  &lt;/FSCol&gt;
+&lt;/template&gt;
+
+&lt;script lang=&quot;ts&quot;&gt;
+import { defineComponent, ref } from &quot;vue&quot;;
+
+import type { FSDeviceStatus, FSModelStatus } from &quot;@dative-gpi/foundation-shared-components/models&quot;;
+import { useStatusesCarouselSize } from &quot;@dative-gpi/foundation-shared-components/composables&quot;;
+
+const STATUSES = [
+  { id: &quot;power&quot;, label: &quot;Power&quot;, icon: &quot;mdi-power-standby&quot;, color: &quot;#33FF33&quot; },
+  { id: &quot;door&quot;, label: &quot;Door&quot;, icon: &quot;mdi-door-closed&quot;, color: &quot;#3366FF&quot; },
+  { id: &quot;battery&quot;, label: &quot;Battery&quot;, icon: &quot;mdi-battery-high&quot;, color: &quot;#33CC66&quot; },
+  { id: &quot;light&quot;, label: &quot;Light&quot;, icon: &quot;mdi-lightbulb-on&quot;, color: &quot;#FFCC33&quot; }
+];
+
+// Les statuts sans `groupBy` de l&#39;équipement, puis sa température dans chacune de ses zones.
+const deviceOf = (label: string, singles: number, zones: number) =&gt; ({
+  label,
+  modelStatuses: [
+    ...STATUSES.slice(0, singles).map((status, index): FSModelStatus =&gt; ({
+      id: status.id, label: status.label, index, groupById: null, showDefault: true, iconDefault: status.icon, colorDefault: status.color
+    })),
+    { id: &quot;temperature&quot;, label: &quot;Temperature&quot;, index: singles, groupById: &quot;zone&quot;, showDefault: false }
+  ],
+  deviceStatuses: zones === 0 ? [] : [{
+    modelStatusId: &quot;temperature&quot;,
+    statusGroups: Array.from({ length: zones }, (_, index) =&gt; ({
+      label: `Zone ${index + 1}`, groupByValue: `${index + 1}`, icon: &quot;mdi-thermometer&quot;, color: &quot;#FF9933&quot;
+    }))
+  }] as FSDeviceStatus[]
+});
+
+export default defineComponent({
+  name: &quot;StatusesCarouselSize&quot;,
+  setup() {
+    const devices = ref([deviceOf(&quot;Valve&quot;, 2, 0), deviceOf(&quot;Pump&quot;, 4, 5), deviceOf(&quot;Oven&quot;, 1, 8)]);
+
+    // Six statuts côte à côte au plus : les huit zones de « Oven » prennent deux pages.
+    const { statusesPerPage, carouselWidth } = useStatusesCarouselSize(() =&gt; devices.value, 6);
+
+    return {
+      statusesPerPage,
+      carouselWidth,
+      devices
+    };
+  }
+});
+&lt;/script&gt;
+</code></pre>
               <div class="snippet-warning">Incomplete snippet: `modelStatuses: [...SINGLE_STATUSES, GROUPED_STATUS]`, `SINGLE_STATUSES`, `GROUPED_STATUS` could not be resolved statically.</div>
             </div>
             <div class="note ok">
@@ -50596,21 +50692,38 @@ row of a list costs its activator only. `FSConnectivity`, `FSStatus`, `FSWorstAl
 &lt;/FSMenu&gt;
 ```
 
-### `FSStatusesCarousel` takes `statusesPerPage` ([#821](https://github.com/Dative-GPI/foundation-shared-ui/pull/821))
+### `FSStatusesCarousel` takes `statusesPerPage`, and `useStatusesCarouselSize` gives the size a list needs ([#821](https://github.com/Dative-GPI/foundation-shared-ui/pull/821), [#822](https://github.com/Dative-GPI/foundation-shared-ui/pull/822))
 
 With `statusesPerPage`, no page of the carousel shows more statuses than that: the statuses without `groupBy` (one group
 each) share the first pages, then the groups of each grouped status spread over the next ones, never mixed with another
-status. In a carousel of fixed width, no page overflows, and the arrows stay in place from one page to the next. The
-arrows show only when there is more than one page, and a single page shows without `v-window`. `null` (default) keeps
-one page per status with all its groups, as in the tiles. The table of `FSBaseDeviceOrganisationsList` shows 3 per
-page, in a status column of 166 px (story `Shared/Components/DeviceOrganisations/StatusesCarousel`,
-`…--statuses-per-page`).
+status. The arrows show only when there is more than one page, and a single page shows without `v-window`. `null`
+(default) keeps one page per status with all its groups, as in the tiles (story
+`Shared/Components/DeviceOrganisations/StatusesCarousel`, `…--statuses-per-page`).
+
+`useStatusesCarouselSize` (`@dative-gpi/foundation-shared-components/composables`) reads the statuses of the loaded
+devices and gives `statusesPerPage`, the statuses of the widest page, up to a limit, and `carouselWidth`, the width of
+such a page in px, with the arrows if a device has several pages. The carousel displays itself with the dimensions this
+width comes from: a list never repeats them. No page overflows, and the arrows stay in place from one page to the next.
+The size never shrinks while the list is shown: sorting, filtering or scrolling does not move the columns (story
+`…--common-size`).
+
+A column of `FSVirtualTable` takes `contentWidth`, the width of the content of its cells in px, when the list knows it.
+The table adds the margins of a cell, and the column does not stretch. The status column of
+`FSBaseDeviceOrganisationsList` uses both, with 6 statuses side by side at most (story
+`Core/Components/Lists/Base Lists/BaseDeviceOrganisationsList`, `…--status-column`).
+
+```ts
+const { statusesPerPage, carouselWidth } = useStatusesCarouselSize(() =&gt; devices.value
+  .map(({ modelStatuses, status }) =&gt; ({ modelStatuses, deviceStatuses: status.statuses })), 6);
+
+const headersOptions = computed(() =&gt; ({ status: { contentWidth: carouselWidth.value } }));
+```
 
 ```vue
 &lt;FSStatusesCarousel
-  :modelStatuses=&quot;modelStatuses&quot;
-  :deviceStatuses=&quot;deviceStatuses&quot;
-  :statusesPerPage=&quot;3&quot;
+  :modelStatuses=&quot;item.modelStatuses&quot;
+  :deviceStatuses=&quot;item.status.statuses&quot;
+  :statusesPerPage=&quot;statusesPerPage&quot;
 /&gt;
 ```
 

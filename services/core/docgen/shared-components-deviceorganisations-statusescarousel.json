@@ -15,7 +15,7 @@
             "name": "statusesPerPage",
             "global": false,
             "default": "null",
-            "description": "Au plus ce nombre de statuts par page (au moins 1), pour un carrousel de largeur fixe : les statuts sans `groupBy`\nse partagent les premières pages, puis les groupes de chaque statut groupé se répartissent sur les suivantes, sans\nse mêler à un autre statut. `null` : une page par statut, avec tous ses groupes.",
+            "description": "Au plus ce nombre de statuts par page (au moins 1), pour un carrousel de largeur fixe (`useStatusesCarouselSize`) :\nles statuts sans `groupBy` se partagent les premières pages, puis les groupes de chaque statut groupé se répartissent\nsur les suivantes, sans se mêler à un autre statut. `null` : une page par statut, avec tous ses groupes.",
             "tags": [],
             "required": false,
             "type": "number | null | undefined",
@@ -301,6 +301,17 @@
         "slots": [],
         "exposed": [
           {
+            "name": "layout",
+            "type": "{ statusSize: \"m\"; statusesGap: number; arrowSize: string[]; arrowsGap: number; }",
+            "description": "",
+            "tags": [],
+            "schema": {
+              "kind": "object",
+              "type": "{ statusSize: \"m\"; statusesGap: number; arrowSize: string[]; arrowsGap: number; }"
+            },
+            "declarations": []
+          },
+          {
             "name": "singlePage",
             "type": "DisplayedStatus[] | null",
             "description": "",
@@ -315,17 +326,6 @@
                   "type": "DisplayedStatus[]"
                 }
               ]
-            },
-            "declarations": []
-          },
-          {
-            "name": "ColorEnum",
-            "type": "typeof ColorEnum",
-            "description": "",
-            "tags": [],
-            "schema": {
-              "kind": "object",
-              "type": "typeof ColorEnum"
             },
             "declarations": []
           },
@@ -376,7 +376,7 @@
       "argTypes": {
         "statusesPerPage": {
           "name": "statusesPerPage",
-          "description": "Au plus ce nombre de statuts par page (au moins 1), pour un carrousel de largeur fixe : les statuts sans `groupBy`\nse partagent les premières pages, puis les groupes de chaque statut groupé se répartissent sur les suivantes, sans\nse mêler à un autre statut. `null` : une page par statut, avec tous ses groupes.",
+          "description": "Au plus ce nombre de statuts par page (au moins 1), pour un carrousel de largeur fixe (`useStatusesCarouselSize`) :\nles statuts sans `groupBy` se partagent les premières pages, puis les groupes de chaque statut groupé se répartissent\nsur les suivantes, sans se mêler à un autre statut. `null` : une page par statut, avec tous ses groupes.",
           "type": {
             "name": "union",
             "value": [
@@ -432,6 +432,23 @@
             "category": "props"
           }
         },
+        "layout": {
+          "name": "layout",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "{ statusSize: \"m\"; statusesGap: number; arrowSize: string[]; arrowsGap: number; }"
+          },
+          "table": {
+            "type": {
+              "summary": "{ statusSize: \"m\"; statusesGap: number; arrowSize: string[]; arrowsGap: number; }"
+            },
+            "category": "exposed"
+          },
+          "control": {
+            "disable": true
+          }
+        },
         "singlePage": {
           "name": "singlePage",
           "description": "",
@@ -442,23 +459,6 @@
           "table": {
             "type": {
               "summary": "DisplayedStatus[] | null"
-            },
-            "category": "exposed"
-          },
-          "control": {
-            "disable": true
-          }
-        },
-        "ColorEnum": {
-          "name": "ColorEnum",
-          "description": "",
-          "type": {
-            "name": "other",
-            "value": "typeof ColorEnum"
-          },
-          "table": {
-            "type": {
-              "summary": "typeof ColorEnum"
             },
             "category": "exposed"
           },
@@ -535,7 +535,7 @@
           }
         }
       },
-      "apiDescription": "## Props\n\n```\nexport type FSStatusesCarouselProps = {\n  /**\n   * Au plus ce nombre de statuts par page (au moins 1), pour un carrousel de largeur fixe : les statuts sans `groupBy`\n   * se partagent les premières pages, puis les groupes de chaque statut groupé se répartissent sur les suivantes, sans\n   * se mêler à un autre statut. `null` : une page par statut, avec tous ses groupes.\n   *\n   * @default null\n   */\n  statusesPerPage?: number | null;\n  modelStatuses: FSModelStatus[];\n  deviceStatuses: FSDeviceStatus[];\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSStatusesCarouselExposed = {\n  singlePage: DisplayedStatus[] | null;\n  ColorEnum: typeof ColorEnum;\n  pages: DisplayedStatus[][];\n  tab: number;\n  previous: () => void;\n  next: () => void;\n}\n```",
+      "apiDescription": "## Props\n\n```\nexport type FSStatusesCarouselProps = {\n  /**\n   * Au plus ce nombre de statuts par page (au moins 1), pour un carrousel de largeur fixe (`useStatusesCarouselSize`) :\n   * les statuts sans `groupBy` se partagent les premières pages, puis les groupes de chaque statut groupé se répartissent\n   * sur les suivantes, sans se mêler à un autre statut. `null` : une page par statut, avec tous ses groupes.\n   *\n   * @default null\n   */\n  statusesPerPage?: number | null;\n  modelStatuses: FSModelStatus[];\n  deviceStatuses: FSDeviceStatus[];\n}\n```\n\n## Exposed\n\nAvailable on the component instance through a template ref.\n\n```\nexport type FSStatusesCarouselExposed = {\n  layout: { statusSize: \"m\"; statusesGap: number; arrowSize: string[]; arrowsGap: number; };\n  singlePage: DisplayedStatus[] | null;\n  pages: DisplayedStatus[][];\n  tab: number;\n  previous: () => void;\n  next: () => void;\n}\n```",
       "renderer": "vue3"
     }
   }

@@ -10,6 +10,11 @@
           "name": "Default",
           "warning": "No static snippet: the story template could not be resolved statically."
         },
+        "core-components-lists-base-lists-basedeviceorganisationslist--status-column": {
+          "id": "core-components-lists-base-lists-basedeviceorganisationslist--status-column",
+          "name": "Status Column",
+          "warning": "No static snippet: the story template could not be resolved statically."
+        },
         "core-components-lists-base-lists-basedeviceorganisationslist--server-mode": {
           "id": "core-components-lists-base-lists-basedeviceorganisationslist--server-mode",
           "name": "Server Mode",
